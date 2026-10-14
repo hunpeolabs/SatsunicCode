@@ -1,0 +1,76 @@
+name: Production configuration preparation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/production-config.yml"
+      - "scripts/production-config*.mjs"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/production-config.yml"
+      - "scripts/production-config*.mjs"
+permissions:
+  contents: read
+concurrency:
+  group: production-configuration
+  cancel-in-progress: false
+jobs:
+  guard-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.2"
+      - run: npm ci --ignore-scripts --include=dev
+      - run: node --test scripts/production-config.test.mjs
+  prepare:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: guard-tests
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    env:
+      VITE_FIREBASE_ENV: ${{ vars.VITE_FIREBASE_ENV }}
+      VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+      VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+      VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+      VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+      VITE_FIREBASE_MEASUREMENT_ID: ${{ vars.VITE_FIREBASE_MEASUREMENT_ID }}
+      VITE_FIREBASE_ANALYTICS_REVIEWED: ${{ vars.VITE_FIREBASE_ANALYTICS_REVIEWED }}
+      VITE_FIREBASE_APPCHECK_SITE_KEY: ${{ vars.VITE_FIREBASE_APPCHECK_SITE_KEY }}
+      VITE_RECAPTCHA_ENABLED: ${{ vars.VITE_RECAPTCHA_ENABLED }}
+      VITE_RECAPTCHA_SCORE_SITE_KEY: ${{ vars.VITE_RECAPTCHA_SCORE_SITE_KEY }}
+      VITE_RECAPTCHA_CHALLENGE_SITE_KEY: ${{ vars.VITE_RECAPTCHA_CHALLENGE_SITE_KEY }}
+      STUDIO_ENABLED: ${{ vars.STUDIO_ENABLED }}
+      COMMUNITY_PROGRESS_ENABLED: ${{ vars.COMMUNITY_PROGRESS_ENABLED }}
+      LEARNER_PROGRESS_ENABLED: ${{ vars.LEARNER_PROGRESS_ENABLED }}
+      RECAPTCHA_MODE: ${{ vars.RECAPTCHA_MODE }}
+      RECAPTCHA_LIVE_ENABLED: ${{ vars.RECAPTCHA_LIVE_ENABLED }}
+      RECAPTCHA_SCORE_SITE_KEY: ${{ vars.RECAPTCHA_SCORE_SITE_KEY }}
+      RECAPTCHA_CHALLENGE_SITE_KEY: ${{ vars.RECAPTCHA_CHALLENGE_SITE_KEY }}
+      RECAPTCHA_ALLOWED_HOSTS: ${{ vars.RECAPTCHA_ALLOWED_HOSTS }}
+      RECAPTCHA_THRESHOLD: ${{ vars.RECAPTCHA_THRESHOLD }}
+      RECAPTCHA_MONTHLY_LIMIT: ${{ vars.RECAPTCHA_MONTHLY_LIMIT }}
+      PRODUCTION_FUNCTIONS_BASELINE: ${{ vars.PRODUCTION_FUNCTIONS_BASELINE }}
+      PRODUCTION_CONFIG_SHA256: ${{ vars.PRODUCTION_CONFIG_SHA256 }}
+      PRODUCTION_SOURCE_CONTRACT_JSON: ${{ vars.PRODUCTION_SOURCE_CONTRACT_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.2"
+          cache: npm
+      - name: Reject missing variables, wrong baseline and source overrides
+        run: node scripts/production-config.mjs check
+      - run: npm ci --ignore-scripts --include=dev
+      - name: Build using only GitHub production variables
+        run: node scripts/production-config.mjs prepare hosting
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-candidate-${{ github.sha }}
+          path: production-candidate/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
