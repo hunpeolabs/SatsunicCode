@@ -1,4 +1,20 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+import {
+  beginProtectionJob,
+  bindProtectionWork,
+  cancelProtectionJobs,
+  cancelVerification,
+  subscribeVerification,
+  verificationSnapshot,
+  VerificationError,
+} from "../../security/recaptcha";
 import { useLanguage, text } from "../../i18n";
 import { useSession } from "../../session";
 import GoogleAction from "../../components/GoogleAction";
@@ -63,6 +79,15 @@ export function Dialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null),
     frame = useRef<number | null>(null),
+    internalClose = useRef(0),
+    savedFocus = useRef<HTMLElement | null>(null),
+    restoreFrame = useRef<number | null>(null),
+    suspended = useRef(false),
+    wasOpen = useRef(open),
+    verification = useSyncExternalStore(
+      subscribeVerification,
+      verificationSnapshot,
+    ),
     { t } = useLanguage();
   function revealControl() {
     if (frame.current !== null) cancelAnimationFrame(frame.current);
@@ -90,10 +115,71 @@ export function Dialog({
         dialog.scrollTop -= head.bottom - bounds.top + 10;
     });
   }
-  useEffect(() => {
-    if (open && !ref.current?.open) ref.current?.showModal();
-    else if (!open && ref.current?.open) ref.current.close();
-  }, [open]);
+  useLayoutEffect(() => {
+    if (wasOpen.current && !open) cancelProtectionJobs();
+    wasOpen.current = open;
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && verification) {
+      if (dialog.open) {
+        savedFocus.current =
+          document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+        internalClose.current++;
+        dialog.close();
+      }
+      suspended.current = true;
+      dialog.classList.add("verification-suspended");
+    } else {
+      dialog.classList.remove("verification-suspended");
+      if (open && !dialog.open) dialog.showModal();
+      else if (!open && dialog.open) dialog.close();
+      if (suspended.current && !open) cancelVerification();
+      if (open && suspended.current) {
+        const restore = () => {
+          if (!dialog.open) return;
+          if (dialog.closest("[inert]")) {
+            restoreFrame.current = requestAnimationFrame(() => {
+              restoreFrame.current = null;
+              if (dialog.open && !dialog.closest("[inert]")) focus();
+            });
+            return;
+          }
+          focus();
+        };
+        const focus = () => {
+          const control = savedFocus.current;
+          if (control?.isConnected && !control.matches(":disabled"))
+            control.focus();
+          else {
+            const heading = dialog.querySelector<HTMLElement>(
+              ".community-dialog-head h2",
+            );
+            if (heading) {
+              heading.tabIndex = -1;
+              heading.focus();
+            }
+          }
+          savedFocus.current = null;
+        };
+        restoreFrame.current = requestAnimationFrame(() => {
+          restoreFrame.current = null;
+          restore();
+        });
+      }
+      suspended.current = false;
+    }
+  }, [open, !!verification]);
+  useEffect(
+    () => () => {
+      if (restoreFrame.current !== null)
+        cancelAnimationFrame(restoreFrame.current);
+      if (suspended.current) cancelVerification();
+      if (wasOpen.current) cancelProtectionJobs();
+    },
+    [],
+  );
   useEffect(() => {
     if (!open) return;
     window.addEventListener("resize", revealControl);
@@ -121,7 +207,13 @@ export function Dialog({
         onClose();
       }}
       onFocusCapture={revealControl}
-      onClose={onClose}
+      onClose={() => {
+        if (internalClose.current > 0) {
+          internalClose.current--;
+          return;
+        }
+        onClose();
+      }}
     >
       <div className="community-dialog-head">
         <h2>{title}</h2>
@@ -173,6 +265,35 @@ export function ErrorNotice({
   ) : null;
 }
 export function errorText(error: unknown, vi: boolean) {
+  if (error instanceof VerificationError) {
+    if (error.reason === "limited")
+      return vi
+        ? "Chưa thể xác minh lúc này. Thử lại sau; nội dung vẫn được giữ."
+        : "Verification is temporarily limited. Try again later; your edits are still here.";
+    if (error.reason === "session_changed")
+      return vi
+        ? "Phiên đăng nhập đã thay đổi. Đăng nhập lại để tiếp tục."
+        : "Your session changed. Sign in again to continue.";
+    if (error.reason === "not_sent")
+      return vi
+        ? "Logo đã được lưu. Hồ sơ công ty chưa gửi. Kiểm tra thông tin rồi gửi duyệt."
+        : "Your logo is saved. The company profile has not been sent. Review the details and send it.";
+    if (error.reason === "incomplete")
+      return vi
+        ? "Chưa hoàn tất xác minh. Nội dung vẫn được giữ. Thử lại để xác minh lần mới."
+        : "Verification did not finish. Your edits are still here. Try again for a new verification.";
+    if (error.reason === "expired")
+      return vi
+        ? "Lần xác minh đã hết hạn. Nội dung vẫn được giữ. Thử lại để xác minh lần mới."
+        : "Verification expired. Your edits are still here. Try again for a new verification.";
+    if (error.reason === "pending")
+      return vi
+        ? "Chưa xác nhận được kết quả. Kiểm tra lại lượt gửi trước; nội dung vẫn được giữ."
+        : "The result is not confirmed. Check the previous submission again. Your edits are still here.";
+    return vi
+      ? "Chưa hoàn tất xác minh. Nội dung vẫn được giữ. Kiểm tra kết nối và thử lại."
+      : "Verification did not finish. Your edits are still here. Check your connection and try again.";
+  }
   const code = (error as { code?: string })?.code;
   if (code?.includes("unauthenticated"))
     return vi
@@ -207,21 +328,109 @@ export function useAction() {
     [busy, setBusy] = useState(false),
     [error, setError] = useState<string | null>(null),
     [success, setSuccess] = useState<string | null>(null),
+    [uncertain, setUncertain] = useState(false),
     lock = useRef(false);
-  async function run(work: () => Promise<unknown>, message?: string) {
+  type Work = (
+    lookupOnly?: boolean,
+    signal?: AbortSignal,
+    requestId?: string,
+  ) => Promise<unknown>;
+  const activeJob = useRef<ReturnType<typeof beginProtectionJob> | null>(null);
+  useEffect(() => () => activeJob.current?.cancel(), []);
+  const previous = useRef<{
+    work: Work;
+    message?: string;
+    requestId: string;
+  } | null>(null);
+  async function run(
+    work: Work,
+    message?: string,
+    options: {
+      recoverable?: boolean;
+      lookupOnly?: boolean;
+      requestId?: string;
+    } = {},
+  ) {
     if (lock.current) return false;
     lock.current = true;
     setBusy(true);
     setError(null);
     setSuccess(null);
+    const operationId = options.recoverable
+      ? (options.requestId ?? crypto.randomUUID())
+      : undefined;
+    const ownedWork =
+      options.recoverable && !options.lookupOnly
+        ? bindProtectionWork(work)
+        : work;
+    if (options.recoverable && !options.lookupOnly)
+      previous.current = { work: ownedWork, message, requestId: operationId! };
+    let job: ReturnType<typeof beginProtectionJob> | undefined;
     try {
-      await work();
-      setSuccess(message ?? t(text("Đã lưu thay đổi.", "Changes saved.")));
+      if (options.recoverable) {
+        job = beginProtectionJob();
+        activeJob.current = job;
+      }
+      await ownedWork(options.lookupOnly, job?.signal, operationId);
+      previous.current = null;
+      setUncertain(false);
+      setSuccess(
+        options.lookupOnly
+          ? t(
+              text(
+                "Đã xác nhận lượt gửi trước.",
+                "Previous submission confirmed.",
+              ),
+            )
+          : (message ?? t(text("Đã lưu thay đổi.", "Changes saved."))),
+      );
       return true;
     } catch (e) {
-      setError(errorText(e, locale === "vi"));
+      if (e instanceof VerificationError && e.reason === "cancelled") {
+        previous.current = null;
+        setUncertain(false);
+        setError(null);
+        return false;
+      }
+      const code = (e as { code?: string })?.code ?? "";
+      const wrongRecoveryAccount =
+        options.lookupOnly === true &&
+        e instanceof VerificationError &&
+        e.reason === "session_changed";
+      const unknown =
+        options.recoverable === true &&
+        (wrongRecoveryAccount ||
+          (e instanceof VerificationError && e.reason === "pending") ||
+          [
+            "internal",
+            "deadline-exceeded",
+            "unknown",
+            "unavailable",
+            "network-request-failed",
+          ].some((value) => code.includes(value)));
+      if (!unknown) previous.current = null;
+      setUncertain(unknown);
+      setError(
+        wrongRecoveryAccount
+          ? t(
+              text(
+                "Đăng nhập lại bằng tài khoản vừa gửi để kiểm tra kết quả. Nội dung vẫn được giữ.",
+                "Sign in to the original account to check the result. Your edits are still here.",
+              ),
+            )
+          : unknown
+            ? t(
+                text(
+                  "Chưa xác nhận được kết quả. Kiểm tra lượt gửi trước; nội dung vẫn được giữ.",
+                  "The result is not confirmed. Check the previous submission. Your edits are still here.",
+                ),
+              )
+            : errorText(e, locale === "vi"),
+      );
       return false;
     } finally {
+      job?.finish();
+      if (activeJob.current === job) activeJob.current = null;
       lock.current = false;
       setBusy(false);
     }
@@ -231,9 +440,20 @@ export function useAction() {
     busy,
     error,
     success,
+    uncertain,
+    retry: async () =>
+      previous.current
+        ? run(previous.current.work, previous.current.message, {
+            recoverable: true,
+            lookupOnly: true,
+            requestId: previous.current.requestId,
+          })
+        : false,
     clear: () => {
       setError(null);
       setSuccess(null);
+      setUncertain(false);
+      previous.current = null;
     },
   };
 }

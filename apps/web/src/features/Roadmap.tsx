@@ -1,7 +1,9 @@
+import ComingSoon from "../components/ComingSoon";
 import { useActionNotice } from "../hooks/useToastNotice";
 import GoogleAction from "../components/GoogleAction";
 import { useEffect, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
+import { NavigationLink as Link } from "../components/NavigationLink";
 import { httpsCallable } from "firebase/functions";
 import { tracks, dsaNodes } from "../../../../packages/domain/src/catalog";
 import { functions } from "../firebase";
@@ -55,14 +57,11 @@ export default function Roadmap() {
       <p className="eyebrow">ROADMAP / {track.slug.toUpperCase()}</p>
       <h1>{t(track.title)}</h1>
       <p className="lede">{t(track.description)}</p>
-      <p className="notice">
-        {t(
-          text(
-            "Đang phát triển",
-            "Work in progress",
-          ),
-        )}
-      </p>
+      {track.version && (
+        <p className="notice">
+          {t(text("Đang phát triển", "Work in progress"))}
+        </p>
+      )}
       {track.version ? (
         <>
           <div className="actions">
@@ -202,9 +201,7 @@ export default function Roadmap() {
                       <Link to={`/learn/${n.lesson}`}>
                         {t(text("Đọc bài học", "Read lesson"))}
                       </Link>
-                      <Link to={`/practice/${n.challenge}`}>
-                        {t(text("Mở bài thực hành", "Open challenge"))}
-                      </Link>
+
                     </div>
                   </div>
                 </li>
@@ -213,12 +210,7 @@ export default function Roadmap() {
           )}
         </>
       ) : (
-        <p>
-          {t(track.practice)}{" "}
-          {t(
-            text("Chưa có bài được công bố.", "No published assignments yet."),
-          )}
-        </p>
+        <ComingSoon variant="panel" />
       )}
     </section>
   );

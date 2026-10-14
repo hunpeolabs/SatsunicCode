@@ -1,3 +1,4 @@
+import { trackAction, trackOutcome } from "../analytics";
 import { useToastNotice } from "../hooks/useToastNotice";
 import WorkspaceIcon from "../features/workspace/WorkspaceIcon";
 import { useEffect, useState } from "react";
@@ -32,20 +33,24 @@ export default function BookmarkButton({
     );
   }, [user?.uid, slug]);
   async function toggle() {
+    if (busy) return;
+    trackAction("bookmark_intent");
     if (!user || user.isAnonymous) {
       requestGoogle();
       return;
     }
+    const nextStarred = !starred;
     setBusy(true);
     const noticeId = notify(t(text("Đang lưu dấu…", "Saving bookmark…")), "info", { pending: true });
     try {
       await setDoc(doc(db, `users/${user.uid}/bookmarks/${slug}`), {
         problemSlug: slug,
-        starred: !starred,
+        starred: nextStarred,
         changedBy: user.uid,
         changedDate: serverTimestamp(),
         schemaVersion: 1,
       });
+      trackOutcome("bookmark_saved", nextStarred ? "added" : "removed");
       notify(t(starred ? text("Đã bỏ dấu bài tập.", "Bookmark removed.") : text("Đã lưu dấu bài tập.", "Problem bookmarked.")), "success");
     } catch {
       notify(t(text("Chưa lưu được dấu", "Bookmark not saved")), "error");

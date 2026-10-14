@@ -32,7 +32,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       value={{
         locale,
         t: (x) => x[locale],
-        toggle: () => setLocale((x) => (x === "vi" ? "en" : "vi")),
+        toggle: () => {
+          if (
+            window.dispatchEvent(
+              new Event("language:before-change", { cancelable: true }),
+            )
+          )
+            setLocale((x) => (x === "vi" ? "en" : "vi"));
+        },
       }}
     >
       {children}

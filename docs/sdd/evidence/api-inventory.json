@@ -1,0 +1,605 @@
+[
+  {
+    "name": "enrollRoadmap",
+    "implementation": "functions/src/index.ts",
+    "line": 38,
+    "kind": "onCall",
+    "options": "opts",
+    "entry": "functions/src/index.ts",
+    "status": "NONLOCAL_BLOCKED_OR_UNAVAILABLE"
+  },
+  {
+    "name": "getNextActions",
+    "implementation": "functions/src/index.ts",
+    "line": 88,
+    "kind": "onCall",
+    "options": "opts",
+    "entry": "functions/src/index.ts",
+    "status": "NONLOCAL_BLOCKED_OR_UNAVAILABLE"
+  },
+  {
+    "name": "createSubmission",
+    "implementation": "functions/src/index.ts",
+    "line": 95,
+    "kind": "onCall",
+    "options": "opts",
+    "entry": "functions/src/index.ts",
+    "status": "NONLOCAL_BLOCKED_OR_UNAVAILABLE"
+  },
+  {
+    "name": "sendAssistantMessage",
+    "implementation": "functions/src/index.ts",
+    "line": 128,
+    "kind": "onCallGenkit",
+    "options": "{ ...opts, authPolicy: (auth) => !!auth }",
+    "entry": "functions/src/index.ts",
+    "status": "NONLOCAL_BLOCKED_OR_UNAVAILABLE"
+  },
+  {
+    "name": "getExecutionCapabilities",
+    "implementation": "functions/src/index.ts",
+    "line": 134,
+    "kind": "onCall",
+    "options": "opts",
+    "entry": "functions/src/index.ts",
+    "status": "CAPABILITY_FALSE"
+  },
+  {
+    "name": "createRun",
+    "implementation": "functions/src/index.ts",
+    "line": 141,
+    "kind": "onCall",
+    "options": "opts",
+    "entry": "functions/src/index.ts",
+    "status": "NONLOCAL_BLOCKED_OR_UNAVAILABLE"
+  },
+  {
+    "name": "uploadCompanyLogo",
+    "implementation": "functions/src/community.ts",
+    "line": 844,
+    "kind": "onCall",
+    "options": "communityOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "discardCompanyLogo",
+    "implementation": "functions/src/community.ts",
+    "line": 937,
+    "kind": "onCall",
+    "options": "communityOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "changeCommunity",
+    "implementation": "functions/src/community.ts",
+    "line": 708,
+    "kind": "onCall",
+    "options": "communityOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listCommunityContributions",
+    "implementation": "functions/src/community.ts",
+    "line": 709,
+    "kind": "onCall",
+    "options": "communityOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getOwnCommunityContribution",
+    "implementation": "functions/src/community.ts",
+    "line": 788,
+    "kind": "onCall",
+    "options": "communityOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "changeLearningProgress",
+    "implementation": "functions/src/progress.ts",
+    "line": 34,
+    "kind": "onCall",
+    "options": "learnerOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getLearningProgress",
+    "implementation": "functions/src/progress.ts",
+    "line": 213,
+    "kind": "onCall",
+    "options": "learnerOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getStudioSession",
+    "implementation": "functions/src/studio.ts",
+    "line": 84,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listStudioContent",
+    "implementation": "functions/src/studio.ts",
+    "line": 105,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getStudioContent",
+    "implementation": "functions/src/studio.ts",
+    "line": 149,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "changeStudioContent",
+    "implementation": "functions/src/studio.ts",
+    "line": 600,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getStudioOverview",
+    "implementation": "functions/src/studio.ts",
+    "line": 603,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listStudioCatalog",
+    "implementation": "functions/src/studio.ts",
+    "line": 675,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getStudioCapabilities",
+    "implementation": "functions/src/studio-capabilities.ts",
+    "line": 13,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listAssignableStudioStaff",
+    "implementation": "functions/src/studio-capabilities.ts",
+    "line": 53,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "changeOwnProjectWork",
+    "implementation": "functions/src/studio-projects.ts",
+    "line": 46,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listOwnProjectWork",
+    "implementation": "functions/src/studio-projects.ts",
+    "line": 162,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getOwnProjectWork",
+    "implementation": "functions/src/studio-projects.ts",
+    "line": 171,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listProjectAttempts",
+    "implementation": "functions/src/studio-projects.ts",
+    "line": 219,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "assignProjectReviewer",
+    "implementation": "functions/src/studio-projects.ts",
+    "line": 253,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getProjectAttempt",
+    "implementation": "functions/src/studio-projects.ts",
+    "line": 298,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "reviewProjectAttempt",
+    "implementation": "functions/src/studio-projects.ts",
+    "line": 324,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "uploadStudioAsset",
+    "implementation": "functions/src/studio-assets.ts",
+    "line": 106,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getScopedAsset",
+    "implementation": "functions/src/studio-assets.ts",
+    "line": 205,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listStudioAssets",
+    "implementation": "functions/src/studio-assets.ts",
+    "line": 228,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listInterviewMaterials",
+    "implementation": "functions/src/studio-interviews.ts",
+    "line": 45,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getInterviewMaterial",
+    "implementation": "functions/src/studio-interviews.ts",
+    "line": 84,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "changeInterviewMaterial",
+    "implementation": "functions/src/studio-interviews.ts",
+    "line": 152,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "openOwnSupportCase",
+    "implementation": "functions/src/studio-support.ts",
+    "line": 26,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listSupportTriage",
+    "implementation": "functions/src/studio-support.ts",
+    "line": 70,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "assignSupportCase",
+    "implementation": "functions/src/studio-support.ts",
+    "line": 157,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listAssignedSupportCases",
+    "implementation": "functions/src/studio-support.ts",
+    "line": 101,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listOwnSupportCases",
+    "implementation": "functions/src/studio-support.ts",
+    "line": 135,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getSupportCase",
+    "implementation": "functions/src/studio-support.ts",
+    "line": 257,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "changeSupportCase",
+    "implementation": "functions/src/studio-support.ts",
+    "line": 338,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "changeOwnPublishedProgress",
+    "implementation": "functions/src/studio-progress.ts",
+    "line": 17,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getOwnVersionedProgress",
+    "implementation": "functions/src/studio-progress.ts",
+    "line": 89,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getStudioSiteConfig",
+    "implementation": "functions/src/studio-site.ts",
+    "line": 34,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "changeStudioSiteConfig",
+    "implementation": "functions/src/studio-site.ts",
+    "line": 69,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "revalidateStudioImport",
+    "implementation": "functions/src/studio-import.ts",
+    "line": 299,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "dryRunStudioImport",
+    "implementation": "functions/src/studio-import.ts",
+    "line": 41,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getStudioImport",
+    "implementation": "functions/src/studio-import.ts",
+    "line": 143,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listStudioImports",
+    "implementation": "functions/src/studio-import.ts",
+    "line": 157,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "applyStudioImportBatch",
+    "implementation": "functions/src/studio-import.ts",
+    "line": 190,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "lookupStudioAccount",
+    "implementation": "functions/src/studio-access.ts",
+    "line": 656,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listStudioStaff",
+    "implementation": "functions/src/studio-access.ts",
+    "line": 127,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listStudioAccessRequests",
+    "implementation": "functions/src/studio-access.ts",
+    "line": 174,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "proposeStudioAccess",
+    "implementation": "functions/src/studio-access.ts",
+    "line": 219,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "decideStudioAccess",
+    "implementation": "functions/src/studio-access.ts",
+    "line": 363,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "createStudioAccessLink",
+    "implementation": "functions/src/studio-access.ts",
+    "line": 437,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "revokeStudioAccessLink",
+    "implementation": "functions/src/studio-access.ts",
+    "line": 496,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "redeemStudioAccessLink",
+    "implementation": "functions/src/studio-access.ts",
+    "line": 533,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listStudioCommunity",
+    "implementation": "functions/src/studio-community.ts",
+    "line": 34,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getStudioCommunityCase",
+    "implementation": "functions/src/studio-community.ts",
+    "line": 79,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "changeStudioCommunity",
+    "implementation": "functions/src/studio-community.ts",
+    "line": 148,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "listStudioAudit",
+    "implementation": "functions/src/studio-operations.ts",
+    "line": 31,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getStudioOperations",
+    "implementation": "functions/src/studio-operations.ts",
+    "line": 149,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getStudioManagementOverview",
+    "implementation": "functions/src/studio-operations.ts",
+    "line": 177,
+    "kind": "onCall",
+    "options": "studioOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getLearnerProfile",
+    "implementation": "functions/src/learner-profile.ts",
+    "line": 43,
+    "kind": "onCall",
+    "options": "learnerOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "changeLearnerProfile",
+    "implementation": "functions/src/learner-profile.ts",
+    "line": 57,
+    "kind": "onCall",
+    "options": "learnerOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getLearnerDashboard",
+    "implementation": "functions/src/progress.ts",
+    "line": 248,
+    "kind": "onCall",
+    "options": "learnerOptions",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  }
+]

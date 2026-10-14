@@ -89,3 +89,27 @@ export const dsaGraph = [
 export type DsaSet = "neetcode150" | "blind75" | "all";
 export const problemsFor = (set: DsaSet) =>
   dsaProblems.filter((p) => set === "all" || p[set]);
+
+// Reference metadata never grants execution. Runtime policy is resolved server-side.
+export const bundledDsaRevisions: Readonly<Record<string, string>> =
+  Object.freeze({
+    "contains-duplicate": "duplicate-check-v1",
+    "peak-requests": "peak-requests-v1",
+  });
+export function dsaContentIdentity(slug: string) {
+  const revision = Object.hasOwn(bundledDsaRevisions, slug)
+    ? bundledDsaRevisions[slug]
+    : undefined;
+  if (revision)
+    return {
+      state: "AUTHORED" as const,
+      revision,
+      gradingAvailable: false as const,
+    };
+  if (dsaProblems.some((p) => p.slug === slug))
+    return {
+      state: "REFERENCE_ONLY" as const,
+      gradingAvailable: false as const,
+    };
+  return null;
+}

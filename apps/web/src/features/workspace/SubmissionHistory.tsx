@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   collection,
-  getDocs,
+  getDocsFromServer,
   limit,
   orderBy,
   where,
@@ -27,61 +27,6 @@ export default function SubmissionHistory({
 }) {
   const user = useSession(),
     { t } = useLanguage();
-  const [rows, setRows] = useState<QueryDocumentSnapshot[]>([]),
-    [cursor, setCursor] = useState<QueryDocumentSnapshot | null>(null),
-    [state, setState] = useState<"loading" | "ready" | "error">("loading"),
-    [more, setMore] = useState(false);
-  useEffect(() => {
-    let live = true;
-    setRows([]);
-    setCursor(null);
-    setMore(false);
-    setState("loading");
-    if (!user || user.isAnonymous) return;
-    getDocs(
-      query(
-        collection(db, `users/${user.uid}/submissions`),
-        where("problemRevision", "==", problemRevision),
-        orderBy("createdDate", "desc"),
-        limit(20),
-      ),
-    )
-      .then((snapshot) => {
-        if (live) {
-          setRows(snapshot.docs);
-          setCursor(snapshot.docs.at(-1) ?? null);
-          setMore(snapshot.size === 20);
-          setState("ready");
-        }
-      })
-      .catch(() => {
-        if (live) setState("error");
-      });
-    return () => {
-      live = false;
-    };
-  }, [user?.uid, problemRevision]);
-  async function next() {
-    if (!user || !cursor || state === "loading") return;
-    setState("loading");
-    try {
-      const snapshot = await getDocs(
-        query(
-          collection(db, `users/${user.uid}/submissions`),
-          where("problemRevision", "==", problemRevision),
-          orderBy("createdDate", "desc"),
-          startAfter(cursor),
-          limit(20),
-        ),
-      );
-      setRows((old) => [...old, ...snapshot.docs]);
-      setCursor(snapshot.docs.at(-1) ?? null);
-      setMore(snapshot.size === 20);
-      setState("ready");
-    } catch {
-      setState("error");
-    }
-  }
   if (!user || user.isAnonymous)
     return (
       <p>
@@ -93,9 +38,67 @@ export default function SubmissionHistory({
         )}
       </p>
     );
-  const visible = rows.filter(
-    (row) => row.data().problemRevision === problemRevision,
+  return (
+    <OwnerHistory
+      key={`${user.uid}:${problemRevision}`}
+      uid={user.uid}
+      problemRevision={problemRevision}
+    />
   );
+}
+function OwnerHistory({
+  uid,
+  problemRevision,
+}: {
+  uid: string;
+  problemRevision: string;
+}) {
+  const { t } = useLanguage();
+  const [rows, setRows] = useState<QueryDocumentSnapshot[]>([]),
+    [state, setState] = useState<"loading" | "ready" | "error">("loading"),
+    [more, setMore] = useState(false);
+  const cursor = useRef<QueryDocumentSnapshot | null>(null),
+    busy = useRef(false),
+    alive = useRef(true);
+  async function load() {
+    if (busy.current) return;
+    busy.current = true;
+    setState("loading");
+    try {
+      const constraints = [
+        where("problemRevision", "==", problemRevision),
+        orderBy("createdDate", "desc"),
+      ];
+      const snapshot = await getDocsFromServer(
+        query(
+          collection(db, `users/${uid}/submissions`),
+          ...constraints,
+          ...(cursor.current ? [startAfter(cursor.current)] : []),
+          limit(21),
+        ),
+      );
+      if (!alive.current) return;
+      const page = snapshot.docs.slice(0, 20);
+      setRows((old) => [
+        ...old,
+        ...page.filter((d) => !old.some((r) => r.id === d.id)),
+      ]);
+      cursor.current = page.at(-1) ?? cursor.current;
+      setMore(snapshot.size > 20);
+      setState("ready");
+    } catch {
+      if (alive.current) setState("error");
+    } finally {
+      busy.current = false;
+    }
+  }
+  useEffect(() => {
+    alive.current = true;
+    void load();
+    return () => {
+      alive.current = false;
+    };
+  }, []);
   return (
     <section>
       <h2>{t(text("Bài nộp", "Submissions"))}</h2>
@@ -105,36 +108,43 @@ export default function SubmissionHistory({
         </p>
       )}
       {state === "error" && (
-        <p role="alert">
-          {t(
-            text(
-              "Không đọc được lịch sử. Tải lại để thử lại.",
-              "History could not be loaded. Reload to try again.",
-            ),
-          )}
-        </p>
+        <div role="alert">
+          <p>
+            {t(
+              text(
+                "Chưa đọc được lịch sử. Các bài nộp đã lưu vẫn được giữ.",
+                "History could not be loaded. Stored submissions are preserved.",
+              ),
+            )}
+          </p>
+          <button onClick={() => void load()}>
+            {t(text("Thử đọc lại lịch sử", "Retry loading history"))}
+          </button>
+        </div>
       )}
-      {state === "ready" && visible.length === 0 && (
+      {state === "ready" && rows.length === 0 && (
         <p>{t(text("Chưa có bài nộp.", "No submissions yet."))}</p>
       )}
       <ul>
-        {visible.map((row) => {
-          const data = row.data(),
-            label = verdicts[data.verdict];
-          return (
-            <li key={row.id}>
-              {label
-                ? t(text(...label))
-                : t(
-                    text("Chưa có kết quả đã xác minh", "No verified result"),
-                  )}{" "}
-              · {typeof data.language === "string" ? data.language : "—"}
-            </li>
-          );
-        })}
+        {rows
+          .filter((r) => r.data().problemRevision === problemRevision)
+          .map((row) => {
+            const data = row.data(),
+              label = verdicts[data.verdict];
+            return (
+              <li key={row.id}>
+                {label
+                  ? t(text(...label))
+                  : t(
+                      text("Chưa có kết quả đã xác minh", "No verified result"),
+                    )}{" "}
+                · {typeof data.language === "string" ? data.language : "—"}
+              </li>
+            );
+          })}
       </ul>
-      {more && (
-        <button disabled={state === "loading"} onClick={() => void next()}>
+      {more && state !== "error" && (
+        <button disabled={state === "loading"} onClick={() => void load()}>
           {t(text("Đọc thêm lịch sử", "Load more history"))}
         </button>
       )}

@@ -4,7 +4,7 @@ service firebase.storage {
   function learner() { return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
   function moderator() { return learner() && request.auth.token.communityModerator == true; }
   match /companyUploads/{uid}/{uploadId}/logo.png {
-   allow get: if learner() && (request.auth.uid == uid || moderator());
+   allow get: if learner() && request.auth.uid == uid;
    allow write, list: if false;
   }
   match /companyLogos/{companyId}/{uploadId}/logo.png {

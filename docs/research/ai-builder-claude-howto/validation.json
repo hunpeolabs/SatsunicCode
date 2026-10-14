@@ -1,0 +1,152 @@
+{
+  "status": "PASSED",
+  "scope": "RESEARCH_DOCUMENTATION_ONLY",
+  "checks": [
+    {
+      "name": "node_identity_and_order",
+      "status": "PASSED",
+      "detail": "14 current map IDs retained; no graph change is implemented."
+    },
+    {
+      "name": "counts",
+      "status": "PASSED",
+      "detail": "14 nodes, 28 editorial units, 19 lab specs, 25 official sources, 18 import cautions."
+    },
+    {
+      "name": "unique_ids",
+      "status": "PASSED",
+      "detail": "No duplicate node/unit/lab/source IDs."
+    },
+    {
+      "name": "optional_nodes",
+      "status": "PASSED",
+      "detail": "13/14 remain optional."
+    },
+    {
+      "name": "unit_links",
+      "status": "PASSED",
+      "detail": "Every unit links a real node, lab and official source ID."
+    },
+    {
+      "name": "node_links",
+      "status": "PASSED",
+      "detail": "Every prerequisite and lab ID resolves."
+    },
+    {
+      "name": "lab_links",
+      "status": "PASSED",
+      "detail": "Lab prerequisites and source IDs resolve."
+    },
+    {
+      "name": "findings_links",
+      "status": "PASSED",
+      "detail": "All import cautions trace to the proposed curriculum."
+    },
+    {
+      "name": "capstone_scope",
+      "status": "PASSED",
+      "detail": "Eight later full-stack work packages remain separate from the nineteen current lab specs."
+    },
+    {
+      "name": "bilingual_concept_drafts",
+      "status": "PASSED",
+      "detail": "14 VI/EN concept drafts and 28 VI/EN titles; complete bilingual lab instructions explicitly deferred."
+    },
+    {
+      "name": "lab_quality_contract",
+      "status": "PASSED",
+      "detail": "Every lab specifies prerequisites/fixtures/action/negative/evidence/rubric/hint/recovery/transfer."
+    },
+    {
+      "name": "falsifiable_case_contracts",
+      "status": "PASSED",
+      "detail": "57 input-to-expected contracts across nineteen lab specifications."
+    },
+    {
+      "name": "graph_prerequisites_preserved",
+      "status": "PASSED",
+      "detail": "Existing graph parents are recorded separately from recommended exercise preparation."
+    },
+    {
+      "name": "evidence_truthfulness",
+      "status": "PASSED",
+      "detail": "No new lab or upstream code execution is claimed."
+    },
+    {
+      "name": "pinned_paths_and_line_anchors",
+      "status": "PASSED",
+      "detail": "84 reference instances checked against pinned checkout; no invented paths/line ranges."
+    },
+    {
+      "name": "upstream_inventory_hashes",
+      "status": "PASSED",
+      "detail": "All 669 file hashes match the pinned checkout; reading-depth limitations remain explicit."
+    },
+    {
+      "name": "upstream_commit",
+      "status": "PASSED",
+      "detail": "Immutable upstream snapshot matches all links."
+    },
+    {
+      "name": "csv_json_parity",
+      "status": "PASSED",
+      "detail": "CSV editorial rows agree with JSON source data."
+    },
+    {
+      "name": "all_main_modules_covered",
+      "status": "PASSED",
+      "detail": "734 H2/H3 structure sections across ten modules; structure coverage is not full semantic/runtime verification."
+    },
+    {
+      "name": "section_line_anchors",
+      "status": "PASSED",
+      "detail": "Section-map bounds exist at the pinned revision."
+    },
+    {
+      "name": "local_document_links",
+      "status": "PASSED",
+      "detail": "8 Markdown files checked; missing: []"
+    },
+    {
+      "name": "markdown_fences",
+      "status": "PASSED",
+      "detail": "Fenced-block structure checked; unmatched: []"
+    },
+    {
+      "name": "lab_anchors",
+      "status": "PASSED",
+      "detail": "Every lab deep link in the learning matrix resolves to an explicit anchor."
+    },
+    {
+      "name": "official_source_anchors",
+      "status": "PASSED",
+      "detail": "Twenty-five official source deep links resolve to explicit anchors."
+    },
+    {
+      "name": "capstone_deep_link",
+      "status": "PASSED",
+      "detail": "Full-stack work packages link to a stable explicit plan anchor."
+    },
+    {
+      "name": "integration_boundaries",
+      "status": "PASSED",
+      "detail": "Phases, responsive/localization acceptance, no-code scope and full-stack gap remain explicit."
+    },
+    {
+      "name": "research_scope_only",
+      "status": "PASSED",
+      "detail": "Matrix data is a proposal; it is not published curriculum or implementation approval."
+    },
+    {
+      "name": "no_new_runtime_or_prod_claims",
+      "status": "PASSED",
+      "detail": "Research and implementation evidence are explicitly separated."
+    }
+  ],
+  "upstream_commit": "065ab3734f640fd65ed7a5bb3be882d1d5d52a5a",
+  "new_labs": "NOT_RUN",
+  "application_build_browser_backend_db": "NOT_RUN_NO_APP_CHANGE",
+  "provider_calls": "NOT_RUN",
+  "token_usage": "Unavailable",
+  "actual_cost": "Unavailable"
+}

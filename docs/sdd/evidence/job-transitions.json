@@ -1,0 +1,56 @@
+[
+  {
+    "from": "PREPARED",
+    "to": [
+      "DISPATCHING",
+      "CANCELLED",
+      "FAILED_INFRA"
+    ]
+  },
+  {
+    "from": "DISPATCHING",
+    "to": [
+      "UNKNOWN",
+      "QUEUED",
+      "RUNNING",
+      "EVALUATED",
+      "FAILED_INFRA"
+    ]
+  },
+  {
+    "from": "UNKNOWN",
+    "to": [
+      "QUEUED",
+      "RUNNING",
+      "EVALUATED",
+      "FAILED_INFRA"
+    ]
+  },
+  {
+    "from": "QUEUED",
+    "to": [
+      "RUNNING",
+      "EVALUATED",
+      "FAILED_INFRA"
+    ]
+  },
+  {
+    "from": "RUNNING",
+    "to": [
+      "EVALUATED",
+      "FAILED_INFRA"
+    ]
+  },
+  {
+    "from": "EVALUATED",
+    "to": []
+  },
+  {
+    "from": "FAILED_INFRA",
+    "to": []
+  },
+  {
+    "from": "CANCELLED",
+    "to": []
+  }
+]

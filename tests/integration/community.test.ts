@@ -50,6 +50,16 @@ async function client(name: string, moderator = false) {
     "test-emulator-only-123",
   );
   if (moderator) {
+    await db
+      .doc(`studioManagementAccess/${user.uid}`)
+      .set({
+        active: true,
+        permissions: ["community", "salary"],
+        tracks: ["*"],
+        orgs: [],
+        expiresAtMs: Date.now() + 86400000,
+        revision: 1,
+      });
     await adminAuth(admin).setCustomUserClaims(user.uid, {
       communityModerator: true,
     });

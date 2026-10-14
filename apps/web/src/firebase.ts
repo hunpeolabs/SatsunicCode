@@ -1,3 +1,7 @@
+import {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider,
+} from "firebase/app-check";
 import { getStorage, connectStorageEmulator } from "firebase/storage";
 import { initializeApp } from "firebase/app";
 import {
@@ -11,6 +15,7 @@ import { getFunctions, connectFunctionsEmulator } from "firebase/functions";
 export const isEmulator = import.meta.env.VITE_FIREBASE_ENV !== "production";
 const productionConfig = {
   projectId: "satsuniccode",
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
   authDomain: "satsuniccode.firebaseapp.com",
@@ -19,7 +24,7 @@ const productionConfig = {
 };
 if (!isEmulator && (!productionConfig.apiKey || !productionConfig.appId))
   throw new Error("Firebase production web configuration missing");
-const app = initializeApp(
+export const app = initializeApp(
   isEmulator
     ? {
         projectId: "demo-satsuniccode",
@@ -29,6 +34,14 @@ const app = initializeApp(
       }
     : productionConfig,
 );
+const appCheckSiteKey = import.meta.env.VITE_FIREBASE_APPCHECK_SITE_KEY as
+  string | undefined;
+export const studioAppCheckConfigured = isEmulator || !!appCheckSiteKey;
+if (!isEmulator && appCheckSiteKey)
+  initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey),
+    isTokenAutoRefreshEnabled: true,
+  });
 export const auth = getAuth(app),
   db = getFirestore(app),
   functions = getFunctions(app, "us-central1");

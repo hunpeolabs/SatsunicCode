@@ -1,44 +1,40 @@
 import { useEffect, useRef, useState } from "react";
-import { parseDraft } from "./drafts";
+import {
+  parseDraft,
+  readDeviceDraft,
+  rememberDeviceDraft,
+  invalidateDeviceDraft,
+} from "./drafts";
 export function useLocalDraft(key: string, starter: string) {
   const initial = useRef<{
     source: string;
     revision: number;
+    savedSource: string | null;
     blocked: boolean;
     recovered: boolean;
     hasStored: boolean;
     conflicting: boolean;
   } | null>(null);
   if (!initial.current) {
-    try {
-      const saved = parseDraft(localStorage.getItem(key));
-      const recovery = parseDraft(sessionStorage.getItem(`${key}:recovery`));
-      initial.current = {
-        source: recovery?.source ?? saved?.source ?? starter,
-        revision: saved?.revision ?? -1,
-        blocked: false,
-        recovered: !!recovery && recovery.source !== saved?.source,
-        conflicting:
-          !!recovery &&
-          !!saved &&
-          recovery.source !== saved.source &&
-          saved.revision >= recovery.revision,
-        hasStored: !!(saved || recovery),
-      };
-    } catch {
-      initial.current = {
-        source: starter,
-        revision: -1,
-        blocked: true,
-        recovered: false,
-        conflicting: false,
-        hasStored: false,
-      };
-    }
+    const { saved, recovery, blocked } = readDeviceDraft(key);
+    initial.current = {
+      source: recovery?.source ?? saved?.source ?? starter,
+      revision: saved?.revision ?? -1,
+      savedSource: saved?.source ?? null,
+      blocked,
+      recovered: !!recovery && recovery.source !== saved?.source,
+      conflicting:
+        !!recovery &&
+        !!saved &&
+        recovery.source !== saved.source &&
+        saved.revision >= recovery.revision,
+      hasStored: !!(saved || recovery),
+    };
   }
+
   const [source, setSource] = useState(initial.current.source);
   const [state, setState] = useState<
-    "saved" | "changed" | "error" | "conflict"
+    "saved" | "changed" | "error" | "conflict" | "limit"
   >(
     initial.current.blocked
       ? "error"
@@ -49,6 +45,7 @@ export function useLocalDraft(key: string, starter: string) {
           : "saved",
   );
   const revision = useRef(initial.current.revision);
+  const savedSource = useRef(initial.current.savedSource);
   const current = useRef(source);
   const dirty = useRef(initial.current.recovered || !initial.current.hasStored);
   const conflict = useRef(initial.current.conflicting);
@@ -57,7 +54,11 @@ export function useLocalDraft(key: string, starter: string) {
     if (!dirty.current || conflict.current) return;
     try {
       const existing = parseDraft(localStorage.getItem(key));
-      if ((existing?.revision ?? -1) !== revision.current) {
+      if (
+        (existing?.revision ?? -1) !== revision.current ||
+        (existing?.source ?? null) !== savedSource.current
+      ) {
+        invalidateDeviceDraft(key);
         conflict.current = true;
         setState("conflict");
         return;
@@ -68,7 +69,9 @@ export function useLocalDraft(key: string, starter: string) {
         updatedAt: Date.now(),
       };
       localStorage.setItem(key, JSON.stringify(next));
+      rememberDeviceDraft(key, next, true);
       revision.current = next.revision;
+      savedSource.current = next.source;
       dirty.current = false;
       // Keep this tab's recovery copy: localStorage comparison is not atomic across tabs.
       setState("saved");
@@ -77,6 +80,17 @@ export function useLocalDraft(key: string, starter: string) {
     }
   }
   function edit(value: string) {
+    if (value.length > 100000) return false;
+    if (
+      !rememberDeviceDraft(key, {
+        source: value,
+        revision: revision.current + 1,
+        updatedAt: Date.now(),
+      })
+    ) {
+      setState("limit");
+      return false;
+    }
     current.current = value;
     dirty.current = true;
     setSource(value);
@@ -93,31 +107,47 @@ export function useLocalDraft(key: string, starter: string) {
     } catch {
       setState("error");
     }
+    return true;
   }
   function reload() {
     try {
       const latest = parseDraft(localStorage.getItem(key));
+      sessionStorage.removeItem(`${key}:recovery`);
       backup.current = current.current;
       current.current = latest?.source ?? starter;
       revision.current = latest?.revision ?? -1;
-      dirty.current = false;
+      savedSource.current = latest?.source ?? null;
+      dirty.current = !latest;
       conflict.current = false;
-      sessionStorage.removeItem(`${key}:recovery`);
+      rememberDeviceDraft(
+        key,
+        {
+          source: current.current,
+          revision: Math.max(0, revision.current),
+          updatedAt: Date.now(),
+        },
+        !!latest,
+      );
       setSource(current.current);
-      setState("saved");
+      setState(latest ? "saved" : "changed");
+      if (!latest) persist();
     } catch {
       setState("error");
     }
   }
+  function replace(value: string) {
+    const previous = current.current;
+    if (!edit(value)) return false;
+    backup.current = previous;
+    return true;
+  }
   function reset() {
-    backup.current = current.current;
-    edit(starter);
+    return replace(starter);
   }
   function undo() {
     if (backup.current !== null) {
       const previous = backup.current;
-      backup.current = null;
-      edit(previous);
+      if (edit(previous)) backup.current = null;
     }
   }
   useEffect(() => {
@@ -127,9 +157,11 @@ export function useLocalDraft(key: string, starter: string) {
   useEffect(() => {
     function external(e: StorageEvent) {
       if (
-        e.key === key &&
-        (parseDraft(e.newValue)?.revision ?? -1) !== revision.current
+        (e.key === key || e.key === null) &&
+        ((parseDraft(e.newValue)?.revision ?? -1) !== revision.current ||
+          parseDraft(e.newValue)?.source !== current.current)
       ) {
+        invalidateDeviceDraft(key);
         conflict.current = true;
         setState("conflict");
       }
@@ -161,6 +193,7 @@ export function useLocalDraft(key: string, starter: string) {
     persist,
     reload,
     reset,
+    replace,
     undo,
     hasStored: initial.current.hasStored,
     canUndo: backup.current !== null,

@@ -1,3 +1,9 @@
+import {
+  splitProtection,
+  protectionAction,
+} from "../../packages/contracts/src/protection";
+import { authorizeProtection, consumeProtection } from "./protection";
+import { requireManagement } from "./studio-core";
 import { z } from "zod";
 import {
   validatedCompanyLogo,
@@ -162,8 +168,14 @@ async function reviewAggregate(
   writes.push(() => tx.set(ref, value));
 }
 export async function runCommunity(request: CallableRequest) {
-  const uid = actor(request),
-    parsed = communityRequest.safeParse(request.data);
+  const uid = actor(request);
+  let security: ReturnType<typeof splitProtection>;
+  try {
+    security = splitProtection(request.data);
+  } catch {
+    throw new HttpsError("invalid-argument", "Invalid verification envelope.");
+  }
+  const parsed = communityRequest.safeParse(security.command);
   if (!parsed.success)
     throw new HttpsError("invalid-argument", "Check the fields and try again.");
   const input = parsed.data;
@@ -176,7 +188,24 @@ export async function runCommunity(request: CallableRequest) {
       "invalid-argument",
       "Complete the review and acknowledge the policy before submitting.",
     );
-  if (input.action === "moderate") actor(request, true);
+  const authorizeModeration = async (tx?: Transaction) => {
+    if (input.action !== "moderate") return;
+    const check = async (current: Transaction) => {
+      const g = await requireManagement(
+        current,
+        uid,
+        input.kind === "salary" ? "salary" : "community",
+      );
+      if (!g.tracks.includes("*"))
+        throw new HttpsError(
+          "permission-denied",
+          "Community-wide access required.",
+        );
+    };
+    if (tx) await check(tx);
+    else await getFirestore().runTransaction(check);
+  };
+  await authorizeModeration();
   if (
     (input.action === "saveReview" || input.action === "saveSalary") &&
     input.input.year > new Date().getUTCFullYear()
@@ -196,9 +225,17 @@ export async function runCommunity(request: CallableRequest) {
     if (prior.data()!.fingerprint !== fingerprint)
       throw new HttpsError("already-exists", "Request ID already used.");
     const result = prior.data()!.result;
-    if (result.logoPath) await publishCompanyLogo(result.logoPath);
+    if (result.logoPath && security.envelope?.stage !== "receipt") {
+      await authorizeModeration();
+      await publishCompanyLogo(result.logoPath);
+    }
     return result;
   }
+  if (security.envelope?.stage === "receipt")
+    throw new HttpsError("aborted", "Result is not confirmed.", {
+      kind: "recaptcha",
+      reason: "pending",
+    });
   let digest: string | undefined, stagedPath: string | undefined;
   if (input.action === "suggestCompanyProfile")
     digest = logoDigest(await readOwnedLogo(uid, input.input.logoUploadId));
@@ -213,6 +250,7 @@ export async function runCommunity(request: CallableRequest) {
     if (proposal?.input.logoUploadId) {
       if (proposal.revision !== input.revision) conflict();
       const profile = companyProfileInput.parse(proposal.input);
+      await authorizeModeration();
       stagedPath = await stageCompanyLogo(
         proposal.ownerUid,
         profile.logoUploadId,
@@ -222,7 +260,99 @@ export async function runCommunity(request: CallableRequest) {
       );
     }
   }
+  const protectedAction = protectionAction(input);
+  if (
+    protectedAction &&
+    process.env.RECAPTCHA_MODE &&
+    process.env.RECAPTCHA_MODE !== "off"
+  ) {
+    const rate = (await limitRef.get()).data();
+    if (rate?.hour === Math.floor(Date.now() / 3600000) && rate.count >= 30)
+      throw new HttpsError(
+        "resource-exhausted",
+        "Too many changes. Try again later.",
+      );
+    if (input.action === "saveReview" || input.action === "saveSalary") {
+      const salary = input.action === "saveSalary",
+        naturalKey = salary
+          ? cohortKey(input.input as SalaryInput)
+          : `${input.input.companyId}_${(input.input as { kind: string }).kind}`;
+      const id =
+        input.id ??
+        hash(`${uid}:${salary ? "salary" : "review"}:${naturalKey}`).slice(
+          0,
+          40,
+        );
+      const [existing, company] = await Promise.all([
+        db
+          .doc(`${salary ? "salarySubmissions" : "reviewSubmissions"}/${id}`)
+          .get(),
+        db.doc(`companies/${input.input.companyId}`).get(),
+      ]);
+      if (company.data()?.publicationState !== "PUBLISHED")
+        fail("Choose a published company first.");
+      const old = existing.data();
+      if (old && old.ownerUid !== uid)
+        throw new HttpsError(
+          "permission-denied",
+          "You cannot edit this contribution.",
+        );
+      if (
+        (old && input.revision !== old.revision) ||
+        (!old && (input.revision !== undefined || input.id !== undefined))
+      )
+        conflict();
+      if (old && old.input.companyId !== input.input.companyId)
+        fail("A contribution cannot be moved to another company.");
+      if (salary && old && old.cohort !== naturalKey)
+        fail(
+          "A contribution cannot be moved to another cohort. Withdraw and create a new contribution.",
+        );
+      if (
+        !salary &&
+        old &&
+        old.input.kind !== (input.input as { kind: string }).kind
+      )
+        fail(
+          "The experience type cannot be changed. Create the other experience separately.",
+        );
+    } else if (input.action === "report") {
+      const [pub, map] = await Promise.all([
+        db.doc(`publicReviews/${input.id}`).get(),
+        db.doc(`reviewPublicMappings/${input.id}`).get(),
+      ]);
+      if (!pub.exists || !map.exists)
+        fail("This review is no longer available.");
+    } else if (input.action === "suggestCompanyProfile") {
+      const id = hash(companyKey(input.input.name, input.input.country)).slice(
+          0,
+          40,
+        ),
+        [suggestion, published] = await Promise.all([
+          db.doc(`companySuggestions/${id}`).get(),
+          db.doc(`companies/${id}`).get(),
+        ]);
+      if (suggestion.exists || published.exists)
+        throw new HttpsError(
+          "already-exists",
+          "This company is already listed or awaiting review.",
+        );
+    }
+  }
+  const permit = protectedAction
+    ? await authorizeProtection(
+        {
+          uid,
+          namespace: "community",
+          operationId: input.requestId,
+          digest: fingerprint,
+          action: protectedAction,
+        },
+        security.envelope,
+      )
+    : null;
   const outcome = await db.runTransaction(async (tx) => {
+    await authorizeModeration(tx);
     const [receipt, limit] = await Promise.all([
       tx.get(receiptRef),
       tx.get(limitRef),
@@ -240,7 +370,8 @@ export async function runCommunity(request: CallableRequest) {
         "resource-exhausted",
         "Too many changes. Try again later.",
       );
-    const writes: Writes = [];
+    const consume = await consumeProtection(tx, permit);
+    const writes: Writes = [consume];
     let result: {
       id: string;
       revision?: number;
@@ -550,16 +681,28 @@ export async function runCommunity(request: CallableRequest) {
     for (const write of writes) write();
     tx.set(limitRef, { hour, count: count + 1 });
     tx.create(receiptRef, { fingerprint, result, createdDate: time() });
+    if (input.action === "moderate") tx.create(db.doc(`studioManagementAudit/community-${uid}-${input.requestId}`), { module: input.kind === "salary" ? "salary" : "community", action: input.decision === "PUBLISHED" && input.kind === "report" ? "uphold" : input.decision.toLowerCase().replaceAll("_","-"), actorUid: uid, resourceId: result.id, revision: result.revision ?? 0, atMs: Date.now() });
     tx.create(db.collection("communityAudit").doc(), {
       actorUid: uid,
       action: input.action,
       itemId: result.id,
+      ...(input.action === "moderate"
+        ? {
+            kind: input.kind,
+            decision: input.decision,
+            reason: input.reason,
+            revision: result.revision ?? null,
+          }
+        : {}),
       createdDate: time(),
       schemaVersion: 1,
     });
     return result;
   });
-  if (outcome.logoPath) await publishCompanyLogo(outcome.logoPath);
+  if (outcome.logoPath) {
+    await authorizeModeration();
+    await publishCompanyLogo(outcome.logoPath);
+  }
   return outcome;
 }
 export const changeCommunity = onCall(communityOptions, runCommunity);
@@ -568,7 +711,15 @@ export const listCommunityContributions = onCall(
   async (request) => {
     const uid = actor(request),
       moderator = request.data?.moderation === true;
-    if (moderator) actor(request, true);
+    if (moderator)
+      await getFirestore().runTransaction(async (tx) => {
+        const g = await requireManagement(tx, uid, "community");
+        if (!g.tracks.includes("*"))
+          throw new HttpsError(
+            "permission-denied",
+            "Community-wide access required.",
+          );
+      });
     if (
       request.data &&
       Object.keys(request.data).some(
@@ -584,6 +735,7 @@ export const listCommunityContributions = onCall(
       results: Contribution[] = [];
     // Fixed per-kind cap and cursor; cursor applies to each kind without exposing ownership to guests.
     for (const kind of ["company", "review", "salary", "report"] as const) {
+      if (moderator && kind === "salary") continue;
       let q = db
         .collection(collectionFor(kind))
         .where(
@@ -690,8 +842,14 @@ const uploadRequest = z
   })
   .strict();
 export const uploadCompanyLogo = onCall(communityOptions, async (request) => {
-  const uid = actor(request),
-    parsed = uploadRequest.safeParse(request.data);
+  const uid = actor(request);
+  let security: ReturnType<typeof splitProtection>;
+  try {
+    security = splitProtection(request.data);
+  } catch {
+    throw new HttpsError("invalid-argument", "Invalid verification envelope.");
+  }
+  const parsed = uploadRequest.safeParse(security.command);
   if (!parsed.success)
     throw new HttpsError("invalid-argument", "Choose a PNG logo up to 2 MiB.");
   const { uploadId, data } = parsed.data,
@@ -700,6 +858,44 @@ export const uploadCompanyLogo = onCall(communityOptions, async (request) => {
     db = getFirestore(),
     ref = db.doc(`companyLogoUploads/${uid}_${uploadId}`),
     rate = db.doc(`companyLogoUploadRate/${uid}`);
+  const prior = await ref.get();
+  if (prior.exists) {
+    if (prior.data()!.digest !== digest || prior.data()!.state === "DELETED")
+      throw new HttpsError("already-exists", "Upload ID already used.");
+    if (prior.data()!.state === "READY") return { uploadId };
+  }
+  if (security.envelope?.stage === "receipt")
+    throw new HttpsError("aborted", "Result is not confirmed.", {
+      kind: "recaptcha",
+      reason: "pending",
+    });
+  if (
+    !prior.exists &&
+    process.env.RECAPTCHA_MODE &&
+    process.env.RECAPTCHA_MODE !== "off"
+  ) {
+    const current = (await rate.get()).data();
+    if (
+      current?.hour === Math.floor(Date.now() / 3600000) &&
+      current.count >= 10
+    )
+      throw new HttpsError(
+        "resource-exhausted",
+        "Too many uploads. Try again later.",
+      );
+  }
+  const permit = prior.exists
+    ? null
+    : await authorizeProtection(
+        {
+          uid,
+          namespace: "upload",
+          operationId: uploadId,
+          digest,
+          action: "community_logo_upload",
+        },
+        security.envelope,
+      );
   await db.runTransaction(async (tx) => {
     const [snap, limit] = await Promise.all([tx.get(ref), tx.get(rate)]);
     if (snap.exists) {
@@ -714,6 +910,8 @@ export const uploadCompanyLogo = onCall(communityOptions, async (request) => {
         "resource-exhausted",
         "Too many uploads. Try again later.",
       );
+    const consume = await consumeProtection(tx, permit);
+    consume();
     tx.create(ref, {
       ownerUid: uid,
       digest,

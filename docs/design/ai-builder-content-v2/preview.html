@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI Builder · Content preview</title>
+    <link rel="stylesheet" href="/preview.css" />
+    <script type="module" src="/preview.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">AI Builder</p>
+        <h1 id="heading">Bản nháp nội dung</h1>
+      </div>
+      <div class="actions">
+        <button id="theme" aria-label="Đổi giao diện sáng/tối" type="button">
+          Sáng / Tối</button
+        ><button id="language" aria-label="Switch to English" type="button">
+          English
+        </button>
+      </div>
+    </header>
+    <div class="layout">
+      <nav aria-label="Chặng học" id="stages"></nav>
+      <main id="main">
+        <div class="stage-heading">
+          <span id="number"></span>
+          <div>
+            <h2 id="stage-title"></h2>
+            <p id="outcome"></p>
+          </div>
+        </div>
+        <div id="tabs" role="tablist" aria-label="Nội dung chặng"></div>
+        <section id="panel" role="tabpanel" tabindex="0"></section>
+      </main>
+    </div>
+  </body>
+</html>

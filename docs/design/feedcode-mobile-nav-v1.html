@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedcode — duyệt navigation màn hình nhỏ</title>
+<link rel="icon" href="../../apps/web/public/brand/feedcode/favicon.svg" type="image/svg+xml">
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#e7ecea;color:#192b25;font:14px/1.5 Arial,sans-serif}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--accent,#08765d);outline-offset:4px}.review{max-width:940px;margin:auto;padding:28px 20px}.review h1{font-size:20px;font-weight:500;margin:0 0 6px}.review p{margin:0;color:#52685f}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}.controls button,.controls select{padding:8px 12px;border:1px solid #bccfc6;border-radius:4px;background:white;color:#192b25}.stage{display:flex;justify-content:center}.phone{--bg:#0c1517;--surface:#111e20;--ink:#f2f7f5;--muted:#a8bdb5;--line:#2b403b;--accent:#65e7c2;position:relative;width:390px;height:844px;max-width:100%;overflow:hidden;background:var(--bg);color:var(--ink);border:1px solid #a9bcb3;box-shadow:0 12px 40px #10251b18}.phone.light{--bg:#f2f7f5;--surface:#fff;--ink:#0c1517;--muted:#52685f;--line:#d4e0da;--accent:#08765d}.page-context{width:100%;height:auto;display:block;pointer-events:none}.header{position:absolute;z-index:2;inset:0 0 auto;background:var(--surface);border-bottom:1px solid var(--line)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:12px 20px}.brand{display:flex;align-items:center;flex:none}.brand img{width:140px;height:30px}.actions{display:flex;align-items:center;gap:10px}.toggle{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-size:12px;letter-spacing:.03em;text-transform:uppercase}.lines,.lines:before{display:block;width:24px;height:1px;background:currentColor;transition:transform 180ms cubic-bezier(.22,1,.36,1)}.lines:before{content:"";transform:translateY(-6px)}.toggle[aria-expanded=true] .lines{transform:rotate(45deg)}.toggle[aria-expanded=true] .lines:before{transform:rotate(-90deg)}.avatar{display:none;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--accent);font-size:14px}.signed-in .avatar{display:grid}.panel{max-height:calc(844px - 72px);overflow-y:auto;overscroll-behavior:contain;background:var(--surface);padding:4px 20px 16px;opacity:1;visibility:visible;transform:translateY(0);transition:opacity 180ms cubic-bezier(.22,1,.36,1),transform 180ms cubic-bezier(.22,1,.36,1)}.panel[hidden]{display:none}.panel nav a{display:flex;align-items:center;min-height:56px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}.panel nav a:hover{color:var(--accent)}.panel nav a[aria-current=page]{color:var(--accent);font-weight:600}.settings{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:22px}.setting{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:52px;padding:0;border:0;background:none;color:var(--ink)}.setting small{color:var(--muted);font-size:11px}.setting span{font-size:13px}.note{margin-top:16px!important;font-size:12px}.status{min-height:24px;margin-top:10px;color:#52685f;font-size:12px}@media(max-width:450px){.review{padding:20px 12px}.top{padding-inline:16px}}@media(prefers-reduced-motion:reduce){.lines,.lines:before,.panel{transition:none}}
+</style>
+<main class="review">
+  <h1>Feedcode · navigation màn hình nhỏ</h1>
+  <p>Bản duyệt giao diện. Phần nền là ảnh website hiện có; chưa thay đổi ứng dụng.</p>
+  <div class="controls" aria-label="Tùy chọn bản duyệt">
+    <label>Chiều rộng <select id="width"><option>390</option><option>320</option><option>768</option></select> px</label>
+    <button id="theme">Xem nền sáng</button>
+    <label><input type="checkbox" id="account"> Xem vị trí avatar minh họa</label>
+  </div>
+  <div class="stage">
+    <section class="phone" aria-label="Bản duyệt Feedcode ở màn hình nhỏ">
+      <img class="page-context" src="../evidence/feedcode-brand-v1/home-vi-dark-390.png" alt="Ảnh trang chủ Feedcode hiện tại, dùng làm bối cảnh cho bản duyệt navigation">
+      <header class="header">
+        <div class="top">
+          <a class="brand" href="#home" aria-label="Feedcode — trang chủ"><img id="logo" src="../../apps/web/public/brand/feedcode/feedcode-lockup-dark.svg" alt="Feedcode"></a>
+          <div class="actions">
+            <button class="toggle" aria-expanded="true" aria-controls="preview-nav" aria-label="Đóng menu điều hướng"><span id="menu-label"></span><span class="lines" aria-hidden="true"></span></button>
+            <button class="avatar" aria-label="Tài khoản minh họa">F</button>
+          </div>
+        </div>
+        <div class="panel" id="preview-nav">
+          <nav aria-label="Điều hướng chính">
+            <a href="#roadmaps">Lộ trình</a><a href="#practice">Luyện tập</a><a href="#projects">AI Builder</a><a href="#interview-board">Phỏng vấn</a><a href="#companies">Đánh giá công ty</a><a href="#salaries">Thu nhập</a><a href="#progress">Tiến độ</a>
+          </nav>
+          <div class="settings">
+            <button class="setting" id="language" aria-label="Đổi ngôn ngữ, hiện tại Tiếng Việt"><small id="language-label">Ngôn ngữ</small><span id="language-value">Tiếng Việt ↔</span></button>
+            <button class="setting" id="appearance" aria-label="Đổi giao diện sáng/tối, hiện tại Tối"><small id="appearance-label">Giao diện</small><span id="appearance-value">Tối ◐</span></button>
+          </div>
+        </div>
+      </header>
+    </section>
+  </div>
+  <div class="status" role="status"></div>
+  <p class="note">Duyệt: mở/đóng, Escape, bấm ngoài menu, nhãn Việt/Anh, sáng/tối và chiều rộng 320/390/768. Liên kết chỉ minh họa điểm đến; không đăng nhập hoặc lưu thiết lập.</p>
+</main>
+<script>
+  const phone=document.querySelector('.phone'), toggle=document.querySelector('.toggle'), panel=document.querySelector('.panel');
+  let open=true, vi=true, dark=true;
+  const labelsVi=['Lộ trình','Luyện tập','AI Builder','Phỏng vấn','Đánh giá công ty','Thu nhập','Tiến độ'];
+  const labelsEn=['Roadmaps','Practice','AI Builder','Interviews','Company Reviews','Salaries','My Progress'];
+  function render(){
+    phone.lang=vi?'vi':'en';
+    phone.setAttribute('aria-label',vi?'Bản duyệt Feedcode ở màn hình nhỏ':'Feedcode mobile navigation preview');
+    document.querySelector('.panel nav').setAttribute('aria-label',vi?'Điều hướng chính':'Primary navigation');
+    document.querySelector('.brand').setAttribute('aria-label',vi?'Feedcode — trang chủ':'Feedcode — homepage');
+    document.querySelector('.avatar').setAttribute('aria-label',vi?'Tài khoản minh họa':'Illustrative account');
+    toggle.setAttribute('aria-expanded',String(open)); panel.hidden=!open;
+    document.querySelector('#menu-label').textContent=open?'':'Menu';
+    toggle.setAttribute('aria-label',open?(vi?'Đóng menu điều hướng':'Close navigation menu'):(vi?'Menu — mở điều hướng':'Menu — open navigation'));
+    phone.classList.toggle('light',!dark);
+    document.querySelector('#logo').src='../../apps/web/public/brand/feedcode/feedcode-lockup-'+(dark?'dark':'light')+'.svg';
+    document.querySelector('.page-context').src='../evidence/feedcode-brand-v1/home-'+(vi?'vi':'en')+'-'+(dark?'dark':'light')+'-390.png';
+    document.querySelectorAll('.panel nav a').forEach((a,i)=>a.textContent=(vi?labelsVi:labelsEn)[i]);
+    document.querySelector('#language-label').textContent=vi?'Ngôn ngữ':'Language';
+    document.querySelector('#language-value').textContent=(vi?'Tiếng Việt':'English')+' ↔';
+    document.querySelector('#language').setAttribute('aria-label',vi?'Đổi ngôn ngữ, hiện tại Tiếng Việt':'Change language, currently English');
+    document.querySelector('#appearance-label').textContent=vi?'Giao diện':'Theme';
+    document.querySelector('#appearance-value').textContent=(vi?(dark?'Tối':'Sáng'):(dark?'Dark':'Light'))+' ◐';
+    document.querySelector('#appearance').setAttribute('aria-label',vi?`Đổi giao diện sáng/tối, hiện tại ${dark?'Tối':'Sáng'}`:`Toggle light/dark theme, currently ${dark?'Dark':'Light'}`);
+    document.querySelector('#theme').textContent=dark?'Xem nền sáng':'Xem nền tối';
+  }
+  toggle.addEventListener('click',()=>{open=!open;render()});
+  document.querySelector('#language').addEventListener('click',()=>{vi=!vi;render()});
+  for(const id of ['theme','appearance'])document.querySelector('#'+id).addEventListener('click',()=>{dark=!dark;render()});
+  document.querySelector('#account').addEventListener('change',e=>phone.classList.toggle('signed-in',e.target.checked));
+  document.querySelector('#width').addEventListener('change',e=>{phone.style.width=e.target.value+'px';document.querySelector('.status').textContent=e.target.value==='768'?'Khung 768 px sẽ co lại nếu vùng duyệt hẹp hơn.':''});
+  document.querySelectorAll('.panel nav a,.brand,.avatar').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open=false;render();document.querySelector('.status').textContent='Bản duyệt: '+(a.textContent.trim()||'Trang chủ');toggle.focus()}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){open=false;render();toggle.focus()}});
+  phone.addEventListener('pointerdown',e=>{if(open&&!document.querySelector('.header').contains(e.target)){open=false;render()}});
+  render();
+</script>
+</html>

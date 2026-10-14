@@ -1,3 +1,4 @@
+import { trackAction } from "../analytics";
 import type { ReactNode } from "react";
 import { useAccountControls } from "../session";
 import { googleOneTapReady } from "../firebase";
@@ -16,15 +17,31 @@ export default function GoogleAction({
   return (
     <>
       <button
-        className={className}
+        className={`${className} google-signin`}
         onClick={() => {
+          if (!googleOneTapReady) trackAction("login_intent");
           if (googleOneTapReady) requestGoogle();
-          else notify(t(text("Đăng nhập Google chưa khả dụng ở môi trường này.", "Google sign-in is unavailable in this environment.")), "warning");
+          else
+            notify(
+              t(
+                text(
+                  "Đăng nhập Google chưa khả dụng ở môi trường này.",
+                  "Google sign-in is unavailable in this environment.",
+                ),
+              ),
+              "warning",
+            );
         }}
       >
-        {children}
+        <img
+          src="/brand/google-g.png"
+          width="20"
+          height="20"
+          alt=""
+          aria-hidden="true"
+        />
+        <span>{children}</span>
       </button>
-
     </>
   );
 }

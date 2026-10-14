@@ -156,3 +156,76 @@ export {
   getOwnCommunityContribution,
 } from "./community";
 export { changeLearningProgress, getLearningProgress } from "./progress";
+export {
+  getStudioSession,
+  listStudioContent,
+  getStudioContent,
+  changeStudioContent,
+  getStudioOverview,
+} from "./studio";
+
+export { listStudioCatalog } from "./studio";
+
+export { getStudioCapabilities, listAssignableStudioStaff } from "./studio-capabilities";
+export {
+  changeOwnProjectWork,
+  listOwnProjectWork,
+  getOwnProjectWork,
+  listProjectAttempts,
+  assignProjectReviewer,
+  getProjectAttempt,
+  reviewProjectAttempt,
+} from "./studio-projects";
+export {
+  uploadStudioAsset,
+  getScopedAsset,
+  listStudioAssets,
+} from "./studio-assets";
+export {
+  listInterviewMaterials,
+  getInterviewMaterial,
+  changeInterviewMaterial,
+} from "./studio-interviews";
+export {
+  openOwnSupportCase,
+  listSupportTriage,
+  assignSupportCase,
+  listAssignedSupportCases,
+  listOwnSupportCases,
+  getSupportCase,
+  changeSupportCase,
+} from "./studio-support";
+export {
+  changeOwnPublishedProgress,
+  getOwnVersionedProgress,
+} from "./studio-progress";
+export { getStudioSiteConfig, changeStudioSiteConfig } from "./studio-site";
+export {
+  revalidateStudioImport,
+  dryRunStudioImport,
+  getStudioImport,
+  listStudioImports,
+  applyStudioImportBatch,
+} from "./studio-import";
+export {
+  lookupStudioAccount,
+  listStudioStaff,
+  listStudioAccessRequests,
+  proposeStudioAccess,
+  decideStudioAccess,
+  createStudioAccessLink,
+  revokeStudioAccessLink,
+  redeemStudioAccessLink,
+} from "./studio-access";
+export {
+  listStudioCommunity,
+  getStudioCommunityCase,
+  changeStudioCommunity,
+} from "./studio-community";
+export {
+  listStudioAudit,
+  getStudioOperations,
+  getStudioManagementOverview,
+} from "./studio-operations";
+export { getLearnerProfile, changeLearnerProfile } from "./learner-profile";
+export { getLearnerDashboard } from "./progress";

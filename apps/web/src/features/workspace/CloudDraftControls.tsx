@@ -1,123 +1,171 @@
-import { useToastNotice } from "../../hooks/useToastNotice";
-import WorkspaceIcon from "./WorkspaceIcon";
 import { useEffect, useRef, useState } from "react";
 import {
   doc,
-  getDoc,
+  getDocFromServer,
   runTransaction,
   serverTimestamp,
 } from "firebase/firestore";
 import { db } from "../../firebase";
 import { useSession } from "../../session";
 import { text, useLanguage } from "../../i18n";
-export default function CloudDraftControls({
-  revision,
-  language,
-  source,
-  restore,
-  compact = false,
-}: {
+import WorkspaceIcon from "./WorkspaceIcon";
+import { parseCloudDraft } from "./drafts";
+
+type Props = {
   revision: string;
   language: string;
   source: string;
   restore: (source: string) => void;
   compact?: boolean;
-}) {
-  const user = useSession(),
-    { t } = useLanguage();
-  const { notify, dismiss } = useToastNotice();
-  const pending = useRef<number | null>(null);
-  useEffect(() => () => { if (pending.current !== null) dismiss(pending.current); }, [dismiss]);
-  const [remote, setRemote] = useState<{
-    revision: number | null;
-    source: string;
-  } | null>(null);
-  const [status, setStatus] = useState<
-    "loading" | "ready" | "saving" | "saved" | "error"
-  >("loading");
-  useEffect(() => {
-    let live = true;
-    if (!user || user.isAnonymous) return;
-    setRemote(null);
+};
+type State =
+  | "loading"
+  | "ready"
+  | "saving"
+  | "saved"
+  | "conflict"
+  | "offline"
+  | "forbidden"
+  | "invalid";
+function failure(error: unknown): State {
+  const e = error as { code?: string; message?: string };
+  if (e.message === "CONFLICT") return "conflict";
+  if (e.message === "INVALID_DRAFT") return "invalid";
+  if (["permission-denied", "unauthenticated"].includes(e.code ?? ""))
+    return "forbidden";
+  return "offline";
+}
+export default function CloudDraftControls(props: Props) {
+  const user = useSession();
+  if (!user || user.isAnonymous) return null;
+  return (
+    <OwnerDraft
+      key={`${user.uid}:${props.revision}:${props.language}`}
+      {...props}
+      uid={user.uid}
+    />
+  );
+}
+function OwnerDraft({
+  revision,
+  language,
+  source,
+  restore,
+  compact = false,
+  uid,
+}: Props & { uid: string }) {
+  const { t } = useLanguage();
+  const [remote, setRemote] = useState<ReturnType<
+    typeof parseCloudDraft
+  > | null>(null);
+  const [status, setStatus] = useState<State>("loading");
+  const alive = useRef(true),
+    busy = useRef(false);
+  const ref = doc(db, `users/${uid}/drafts/${revision}-${language}-learning`);
+  async function read() {
+    if (busy.current) return;
+    busy.current = true;
     setStatus("loading");
-    getDoc(doc(db, `users/${user.uid}/drafts/${revision}-${language}-learning`))
-      .then((snapshot) => {
-        if (!live) return;
-        const data = snapshot.data();
-        if (
-          data &&
-          (typeof data.source !== "string" ||
-            !Number.isSafeInteger(data.revision))
-        )
-          throw Error("INVALID_DRAFT");
-        setRemote({
-          revision: data?.revision ?? null,
-          source: data?.source ?? "",
-        });
+    try {
+      const snapshot = await getDocFromServer(ref);
+      const value = parseCloudDraft(snapshot.data(), revision, language);
+      if (alive.current) {
+        setRemote(value);
         setStatus("ready");
-      })
-      .catch(() => {
-        if (live) setStatus("error");
-      });
+      }
+    } catch (error) {
+      if (alive.current) setStatus(failure(error));
+    } finally {
+      busy.current = false;
+    }
+  }
+  useEffect(() => {
+    alive.current = true;
+    void read();
     return () => {
-      live = false;
+      alive.current = false;
     };
-  }, [user?.uid, revision, language]);
+  }, []);
   async function save() {
-    if (!user || user.isAnonymous || !remote || status === "saving") return;
+    if (
+      busy.current ||
+      !remote ||
+      !["ready", "saved"].includes(status) ||
+      source.length > 100000
+    )
+      return;
+    busy.current = true;
     const snapshotSource = source,
       expected = remote.revision;
     setStatus("saving");
-    const noticeId = notify(t(text("Đang đồng bộ…", "Syncing…")), "info", { pending: true });
-    pending.current = noticeId;
     try {
       await runTransaction(db, async (tx) => {
-        const ref = doc(
-            db,
-            `users/${user.uid}/drafts/${revision}-${language}-learning`,
-          ),
-          snapshot = await tx.get(ref);
-        if ((snapshot.data()?.revision ?? null) !== expected)
-          throw Error("CONFLICT");
+        const snapshot = await tx.get(ref);
+        const current = parseCloudDraft(snapshot.data(), revision, language);
+        if (current.revision !== expected) throw Error("CONFLICT");
         tx.set(ref, {
           source: snapshotSource,
           language,
           challengeRevision: revision,
           context: "learning",
           revision: expected === null ? 0 : expected + 1,
-          createdBy: user.uid,
-          changedBy: user.uid,
+          createdBy: uid,
+          changedBy: uid,
           createdDate: snapshot.data()?.createdDate ?? serverTimestamp(),
           changedDate: serverTimestamp(),
           schemaVersion: 1,
         });
       });
-      setRemote({
-        revision: expected === null ? 0 : expected + 1,
-        source: snapshotSource,
-      });
-      setStatus("saved");
-      notify(t(text("Đã đồng bộ bản mã tại thời điểm bấm lưu.", "The code snapshot was synced.")), "success");
-    } catch {
-      setStatus("error");
-      notify(t(text("Chưa đồng bộ được. Giữ mã hiện tại và tải lại để kiểm tra bản mới.", "Sync failed. Keep your code and reload to check the latest draft.")), "error");
+      if (alive.current) {
+        setRemote({
+          revision: expected === null ? 0 : expected + 1,
+          source: snapshotSource,
+        });
+        setStatus("saved");
+      }
+    } catch (error) {
+      if (alive.current) setStatus(failure(error));
     } finally {
-      dismiss(noticeId);
-      pending.current = null;
+      busy.current = false;
     }
   }
-  if (!user || user.isAnonymous) return null;
+  const labels: Record<State, [string, string]> = {
+    loading: ["Đang kiểm tra bản đã đồng bộ…", "Checking synced draft…"],
+    ready: [
+      "Sẵn sàng đồng bộ. Mã đang sửa được giữ nguyên.",
+      "Sync ready. Your current code is preserved.",
+    ],
+    saving: ["Đang đồng bộ…", "Syncing…"],
+    saved: [
+      "Đã đồng bộ bản mã tại thời điểm bấm lưu.",
+      "The code snapshot was synced.",
+    ],
+    conflict: [
+      "Bản trên tài khoản đã thay đổi. Kiểm tra bản mới trước khi đồng bộ; mã đang sửa vẫn được giữ.",
+      "The account draft changed. Check the latest draft before syncing; your current code is preserved.",
+    ],
+    offline: [
+      "Chưa kiểm tra được đồng bộ. Mã đang sửa vẫn được giữ. Thử kiểm tra lại khi có kết nối.",
+      "Sync could not be checked. Your current code is preserved. Check again when connected.",
+    ],
+    forbidden: [
+      "Tài khoản hiện tại không có quyền đồng bộ. Mã vẫn ở trên thiết bị này.",
+      "This account cannot sync this draft. Your code remains on this device.",
+    ],
+    invalid: [
+      "Bản trên tài khoản không hợp lệ. Giữ mã hiện tại và liên hệ hỗ trợ.",
+      "The account draft is invalid. Keep your current code and contact support.",
+    ],
+  };
   return (
     <div className={`workspace-cloud-draft${compact ? " compact" : ""}`}>
       <button
         className={compact ? "workspace-icon-control" : undefined}
         aria-label={t(text("Đồng bộ bản nháp", "Sync draft"))}
         title={t(text("Đồng bộ bản nháp", "Sync draft"))}
-        data-tooltip={t(text("Đồng bộ bản nháp", "Sync draft"))}
         disabled={
           !remote ||
-          status === "saving" ||
-          status === "error" ||
+          !["ready", "saved"].includes(status) ||
           source.length > 100000
         }
         onClick={() => void save()}
@@ -127,20 +175,16 @@ export default function CloudDraftControls({
           {t(text("Đồng bộ bản nháp", "Sync draft"))}
         </span>
       </button>
-      {remote?.revision !== null && remote && (
+      {remote && remote.revision !== null && (
         <button
-          className={compact ? "workspace-icon-control" : undefined}
-          aria-label={t(text("Đọc bản đã đồng bộ", "Load synced draft"))}
-          title={t(text("Đọc bản đã đồng bộ", "Load synced draft"))}
-          data-tooltip={t(text("Đọc bản đã đồng bộ", "Load synced draft"))}
-          disabled={status === "saving"}
+          disabled={!["ready", "saved"].includes(status)}
           onClick={() => {
             if (
               window.confirm(
                 t(
                   text(
-                    "Thay mã hiện tại bằng bản đã đồng bộ? Hãy sao chép mã hiện tại nếu cần giữ lại.",
-                    "Replace current code with the synced draft? Copy your current code first if you need it.",
+                    "Thay mã hiện tại bằng bản đã đồng bộ? Bạn có thể hoàn tác sau khi đọc.",
+                    "Replace current code with the synced draft? You can undo after loading.",
                   ),
                 ),
               )
@@ -148,44 +192,23 @@ export default function CloudDraftControls({
               restore(remote.source);
           }}
         >
-          <WorkspaceIcon name="load" />
-          <span className={compact ? "sr-only" : undefined}>
-            {t(text("Đọc bản đã đồng bộ", "Load synced draft"))}
-          </span>
+          {t(text("Đọc bản đã đồng bộ", "Load synced draft"))}
+        </button>
+      )}
+      {(status === "offline" || status === "conflict") && (
+        <button onClick={() => void read()}>
+          {t(text("Kiểm tra bản mới", "Check latest draft"))}
         </button>
       )}
       <span
-        role={status === "saved" || status === "error" ? undefined : "status"}
+        role="status"
         className={
-          compact
-            ? status === "saved" || status === "error"
-              ? "workspace-sync-feedback"
-              : "sr-only"
+          compact && ["ready", "loading"].includes(status)
+            ? "sr-only"
             : undefined
         }
       >
-        {t(
-          text(
-            status === "loading"
-              ? "Đang đọc trạng thái đồng bộ…"
-              : status === "saving"
-                ? "Đang đồng bộ…"
-                : status === "saved"
-                  ? "Đã đồng bộ bản mã tại thời điểm bấm lưu."
-                  : status === "error"
-                    ? "Chưa đồng bộ được. Giữ mã hiện tại và tải lại để kiểm tra bản mới."
-                    : "Đồng bộ sẵn sàng.",
-            status === "loading"
-              ? "Loading sync state…"
-              : status === "saving"
-                ? "Syncing…"
-                : status === "saved"
-                  ? "The code snapshot was synced."
-                  : status === "error"
-                    ? "Sync failed. Keep your code and reload to check the latest draft."
-                    : "Sync ready.",
-          ),
-        )}
+        {t(text(...labels[status]))}
       </span>
     </div>
   );

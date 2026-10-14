@@ -1,5 +1,5 @@
 import CompanyLogo from "./community/CompanyLogo";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useLanguage, text } from "../i18n";
 import { useSession } from "../session";
@@ -39,7 +39,9 @@ export default function CompanyDetail() {
     [kind, setKind] = useState("ALL"),
     [stats, setStats] =
       useState<Awaited<ReturnType<typeof loadCompanyStats>>>(null),
-    a = useAction();
+    a = useAction(),
+    reportAction = useAction(),
+    reportIntent = useRef<string | null>(null);
   async function load(cursor?: string) {
     if (!companyId) return;
     setLoading(true);
@@ -318,9 +320,14 @@ export default function CompanyDetail() {
                           text("Báo cáo đánh giá", "Report review"),
                         )}
                         onClick={() => {
+                          if (reportAction.uncertain) {
+                            setReport(reportIntent.current);
+                            return;
+                          }
                           setReason("");
+                          reportIntent.current = r.id;
                           setReport(r.id);
-                          a.clear();
+                          reportAction.clear();
                         }}
                       >
                         <Icon name="flag" />
@@ -401,13 +408,20 @@ export default function CompanyDetail() {
             className="community-form"
             onSubmit={(e) => {
               e.preventDefault();
-              void a.run(
-                async () => {
-                  await changeCommunity({
-                    action: "report",
-                    id: report,
-                    reason,
-                  });
+              if (reportAction.uncertain) {
+                void reportAction.retry();
+                return;
+              }
+              void reportAction.run(
+                async (lookupOnly, signal, requestId) => {
+                  await changeCommunity(
+                    {
+                      action: "report",
+                      id: report,
+                      reason,
+                    },
+                    { lookupOnly, signal, requestId },
+                  );
                   setReport(null);
                 },
                 t(
@@ -416,6 +430,7 @@ export default function CompanyDetail() {
                     "Report sent privately to moderators.",
                   ),
                 ),
+                { recoverable: true },
               );
             }}
           >
@@ -425,14 +440,17 @@ export default function CompanyDetail() {
                 minLength={10}
                 maxLength={500}
                 required
+                disabled={reportAction.busy || reportAction.uncertain}
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
               />
             </label>
-            <ErrorNotice error={a.error} />
+            <ErrorNotice error={reportAction.error} />
             <div className="community-form-footer">
-              <button className="primary" disabled={a.busy}>
-                {t(text("Gửi báo cáo", "Send report"))}
+              <button className="primary" disabled={reportAction.busy}>
+                {reportAction.uncertain
+                  ? t(text("Kiểm tra kết quả", "Check result"))
+                  : t(text("Gửi báo cáo", "Send report"))}
               </button>
             </div>
           </form>

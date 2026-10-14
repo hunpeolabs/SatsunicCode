@@ -1,0 +1,52 @@
+{
+  "reviewer": "Root agent, serial review; no independent reviewer claimed.",
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "BLOCKED",
+      "focus": "Source import review",
+      "finding_ids": [
+        "D02",
+        "D05",
+        "D08"
+      ]
+    },
+    {
+      "cycle": 2,
+      "decision": "BLOCKED",
+      "focus": "Draft completeness and integrity review",
+      "finding_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11"
+      ]
+    },
+    {
+      "cycle": 3,
+      "decision": "PASSED",
+      "focus": "Fresh full package readback and complete scoped validation",
+      "finding_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11"
+      ],
+      "evidence": "validation.json"
+    }
+  ]
+}

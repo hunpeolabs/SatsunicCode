@@ -1,0 +1,782 @@
+[
+  {
+    "source": "packages/contracts/src/index.ts",
+    "line": 2,
+    "name": "slugSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/index.ts",
+    "line": 3,
+    "name": "enrollSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/index.ts",
+    "line": 10,
+    "name": "draftSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/index.ts",
+    "line": 19,
+    "name": "assistantInputSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/index.ts",
+    "line": 26,
+    "name": "assistantEventSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/index.ts",
+    "line": 34,
+    "name": "Draft",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/index.ts",
+    "line": 35,
+    "name": "AssistantEvent",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/index.ts",
+    "line": 37,
+    "name": "executionInputSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/index.ts",
+    "line": 54,
+    "name": "ExecutionInput",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 3,
+    "name": "executionJobQuerySchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 6,
+    "name": "executionCancelSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 7,
+    "name": "executionBindingSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 15,
+    "name": "ExecutionBinding",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 18,
+    "name": "DSA_EXECUTION_PROTOCOL",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 19,
+    "name": "DSA_PUBLIC_HASH_FORMAT",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 20,
+    "name": "DSA_EXECUTION_SOURCE_BYTES",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 21,
+    "name": "DSA_CAPABILITIES_TTL_MS",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 52,
+    "name": "dsaSourceSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 59,
+    "name": "dsaPublicIdentitySchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 60,
+    "name": "dsaExecutionContextSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 64,
+    "name": "dsaExecutionInputSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 71,
+    "name": "DsaPublicIdentity",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 72,
+    "name": "DsaExecutionContext",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 73,
+    "name": "DsaExecutionInput",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 86,
+    "name": "dsaCapabilitiesInputSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 89,
+    "name": "dsaModeAvailabilitySchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 96,
+    "name": "dsaCapabilitiesResultSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 105,
+    "name": "DsaCapabilitiesInput",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 106,
+    "name": "DsaModeAvailability",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 107,
+    "name": "DsaCapabilitiesResult",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 117,
+    "name": "dsaExecutionJobSnapshotSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 127,
+    "name": "dsaExecutionJobResultSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 133,
+    "name": "dsaExecutionCancelResultSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 146,
+    "name": "DsaExecutionJobSnapshot",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 147,
+    "name": "DsaExecutionJobResult",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/execution.ts",
+    "line": 148,
+    "name": "DsaExecutionCancelResult",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 2,
+    "name": "learningRequest",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 30,
+    "name": "LearningStatus",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 32,
+    "name": "ProgressSummary",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 41,
+    "name": "timezoneInput",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 52,
+    "name": "learnerProfileInput",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 61,
+    "name": "changeLearnerProfileRequest",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 68,
+    "name": "learnerDashboardRequest",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 76,
+    "name": "LearnerProfileInput",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 77,
+    "name": "LearnerProfile",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 82,
+    "name": "PracticeStatus",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 84,
+    "name": "PracticeEntry",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 85,
+    "name": "LearningEvent",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 93,
+    "name": "LearnerDashboard",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 112,
+    "name": "learnerProfileSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/progress.ts",
+    "line": 118,
+    "name": "learnerDashboardSchema",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/protection.ts",
+    "line": 4,
+    "name": "protectionEnvelope",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/protection.ts",
+    "line": 15,
+    "name": "ProtectionEnvelope",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/protection.ts",
+    "line": 16,
+    "name": "AssessmentEnvelope",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/protection.ts",
+    "line": 20,
+    "name": "ProtectionAction",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/protection.ts",
+    "line": 26,
+    "name": "ProtectionDetails",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 2,
+    "name": "PUBLIC_INDEX_FORMAT",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 3,
+    "name": "PUBLIC_ARCHIVE_FORMAT",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 4,
+    "name": "PUBLIC_ARCHIVE_MAX_ROWS",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 5,
+    "name": "PUBLIC_ARCHIVE_MAX_PER_SLUG",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 6,
+    "name": "PUBLIC_REVISION_MAX_BINDINGS",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 7,
+    "name": "PUBLIC_ARCHIVE_MAX_BYTES",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 8,
+    "name": "PUBLIC_ARCHIVE_MAX_NODES",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 9,
+    "name": "PUBLIC_ARTIFACT_HASH_FORMAT",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 10,
+    "name": "ALGORITHM_CHUNKS",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 16,
+    "name": "AlgorithmChunk",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 18,
+    "name": "SemanticChunk",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 19,
+    "name": "DsaChunk",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 20,
+    "name": "ALGORITHM_LANGUAGES",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 21,
+    "name": "SEMANTIC_LANGUAGES",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 22,
+    "name": "DsaLanguage",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 23,
+    "name": "PublicText",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 24,
+    "name": "PublicJson",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 39,
+    "name": "AlgorithmPublicArtifact",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 45,
+    "name": "SEMANTIC_RESOURCE_KEYS",
+    "kind": "const"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 52,
+    "name": "SemanticPublicArtifact",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 65,
+    "name": "DsaPublicArtifact",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 66,
+    "name": "DsaReaderBinding",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 78,
+    "name": "DsaDraftIndexEntry",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 81,
+    "name": "DsaDraftIndex",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 85,
+    "name": "DsaArchiveChunk",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 86,
+    "name": "DsaArchiveIndexEntry",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 90,
+    "name": "DsaPublicArchiveIndex",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 94,
+    "name": "PublicDigest",
+    "kind": "type"
+  },
+  {
+    "source": "packages/contracts/src/dsa-public.ts",
+    "line": 295,
+    "name": "browserPublicDigest",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 10,
+    "name": "studioKind",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 17,
+    "name": "studioRole",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 18,
+    "name": "studioGrant",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 29,
+    "name": "STUDIO_DEPENDENCY_LIMIT",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 30,
+    "name": "STUDIO_NODE_LINK_LIMIT",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 42,
+    "name": "studioInput",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 104,
+    "name": "StudioInput",
+    "kind": "type"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 105,
+    "name": "StudioGrant",
+    "kind": "type"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 106,
+    "name": "StudioKind",
+    "kind": "type"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 107,
+    "name": "StudioStatus",
+    "kind": "type"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 108,
+    "name": "StudioRecord",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 129,
+    "name": "StudioSummary",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 141,
+    "name": "StudioPublication",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 148,
+    "name": "StudioIssue",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 269,
+    "name": "publicationKey",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 272,
+    "name": "reservedStudioSlugs",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 287,
+    "name": "studioCommand",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio.ts",
+    "line": 310,
+    "name": "StudioSource",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 3,
+    "name": "managementPermission",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 21,
+    "name": "managementGrant",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 34,
+    "name": "ManagementGrant",
+    "kind": "type"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 35,
+    "name": "ManagementPermission",
+    "kind": "type"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 36,
+    "name": "StudioCapabilities",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 46,
+    "name": "revisionCommand",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 50,
+    "name": "supportInput",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 58,
+    "name": "SupportCase",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 72,
+    "name": "SupportNote",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 79,
+    "name": "assetInput",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 90,
+    "name": "StudioAsset",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio-management.ts",
+    "line": 103,
+    "name": "StudioAuditEvent",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio-projects.ts",
+    "line": 2,
+    "name": "studioId",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-projects.ts",
+    "line": 51,
+    "name": "projectDefinition",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-projects.ts",
+    "line": 108,
+    "name": "ProjectDefinition",
+    "kind": "type"
+  },
+  {
+    "source": "packages/domain/src/studio-projects.ts",
+    "line": 109,
+    "name": "emptyProject",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-projects.ts",
+    "line": 142,
+    "name": "criterionResult",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-projects.ts",
+    "line": 148,
+    "name": "projectSubmission",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-projects.ts",
+    "line": 169,
+    "name": "projectReview",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-projects.ts",
+    "line": 206,
+    "name": "ProjectWork",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio-projects.ts",
+    "line": 216,
+    "name": "ProjectAttempt",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio-projects.ts",
+    "line": 231,
+    "name": "ProjectReviewRecord",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio-projects.ts",
+    "line": 240,
+    "name": "ProjectEvidence",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio-interviews.ts",
+    "line": 3,
+    "name": "interviewMaterial",
+    "kind": "const"
+  },
+  {
+    "source": "packages/domain/src/studio-interviews.ts",
+    "line": 43,
+    "name": "InterviewMaterial",
+    "kind": "type"
+  },
+  {
+    "source": "packages/domain/src/studio-interviews.ts",
+    "line": 44,
+    "name": "InterviewRecord",
+    "kind": "interface"
+  },
+  {
+    "source": "packages/domain/src/studio-interviews.ts",
+    "line": 76,
+    "name": "emptyInterview",
+    "kind": "const"
+  }
+]

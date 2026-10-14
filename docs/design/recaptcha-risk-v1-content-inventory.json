@@ -1,0 +1,853 @@
+{
+  "scope": "Complete VI/EN prototype copy; proposed content only, not production strings",
+  "rows": [
+    {
+      "key": "previewTitle",
+      "vi": "Xác minh theo rủi ro · Bản thiết kế v1",
+      "en": "Risk-based verification · Design v1",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "previewNote",
+      "vi": "Prototype độc lập. Không gửi dữ liệu, không tải Google. Khung challenge chỉ minh họa; vị trí và focus với Google thật chưa được xác minh.",
+      "en": "Standalone prototype. No data is sent and Google is not loaded. The challenge area is illustrative; real Google placement and focus are unverified.",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "stateLabel",
+      "vi": "Trạng thái minh họa",
+      "en": "Preview state",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "languageLabel",
+      "vi": "Ngôn ngữ",
+      "en": "Language",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "themeLabel",
+      "vi": "Giao diện",
+      "en": "Appearance",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "light",
+      "vi": "Sáng",
+      "en": "Light",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "dark",
+      "vi": "Tối",
+      "en": "Dark",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "iframeTitle",
+      "vi": "Bản minh họa xác minh khi gửi nội dung",
+      "en": "Content submission verification preview",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "brand",
+      "vi": "Feedcode",
+      "en": "Feedcode",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "nav",
+      "vi": "Lộ trình",
+      "en": "Roadmaps",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "nav2",
+      "vi": "Công ty",
+      "en": "Companies",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "crumb",
+      "vi": "Đóng góp cộng đồng",
+      "en": "Community contributions",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "formTitle",
+      "vi": "Chia sẻ trải nghiệm",
+      "en": "Share your experience",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "formNote",
+      "vi": "Xem lại nội dung trước khi gửi.",
+      "en": "Review your content before sending.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "step",
+      "vi": "3 / 3 · Xem lại",
+      "en": "3 / 3 · Review",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "company",
+      "vi": "Công ty",
+      "en": "Company",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "companyValue",
+      "vi": "Công ty minh họa",
+      "en": "Example company",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "headline",
+      "vi": "Tiêu đề đánh giá",
+      "en": "Review headline",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "headlineValue",
+      "vi": "Một môi trường giúp mình phát triển",
+      "en": "A place that helps me grow",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "bodyLabel",
+      "vi": "Điểm bạn đánh giá cao",
+      "en": "What you appreciate",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "bodyValue",
+      "vi": "Đồng đội hỗ trợ nhau và có thời gian trao đổi về giải pháp kỹ thuật.",
+      "en": "Teammates support each other and make time to discuss technical solutions.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "ack",
+      "vi": "Tôi đã đọc chính sách đóng góp.",
+      "en": "I have read the contribution policy.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "send",
+      "vi": "Gửi đánh giá",
+      "en": "Send review",
+      "surface": "product design proxy",
+      "usage": [
+        "new contribution form CTA; requires contribution acknowledgement"
+      ]
+    },
+    {
+      "key": "draft",
+      "vi": "Nội dung đang nhập chỉ ở trang này.",
+      "en": "Your edits are only on this page.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "title",
+      "vi": "Xác minh để gửi",
+      "en": "Verify before sending",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "description",
+      "vi": "Hoàn thành bước xác minh để gửi nội dung. Phần đang nhập vẫn được giữ.",
+      "en": "Complete verification to send your content. Your edits are still here.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "provider",
+      "vi": "Khu vực xác minh Google",
+      "en": "Google verification area",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "providerNote",
+      "vi": "Minh họa — không phải challenge thật",
+      "en": "Illustration — not a real challenge",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "primary",
+      "vi": "Xác minh và gửi",
+      "en": "Verify and send",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "back",
+      "vi": "Quay lại",
+      "en": "Back",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "close",
+      "vi": "Đóng xác minh",
+      "en": "Close verification",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "pending",
+      "vi": "Đang gửi…",
+      "en": "Sending…",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "pendingDescription",
+      "vi": "Đã hoàn thành bước xác minh. Đang gửi nội dung của bạn.",
+      "en": "Verification is complete. Your content is being sent.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "expired",
+      "vi": "Bước xác minh đã hết hạn. Xác minh lại để gửi.",
+      "en": "Verification expired. Verify again to send.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "verifyAgain",
+      "vi": "Xác minh lại",
+      "en": "Verify again",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "error",
+      "vi": "Chưa kết nối được bước xác minh. Phần đang nhập vẫn ở đây.",
+      "en": "Verification could not connect. Your edits are still here.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "retry",
+      "vi": "Thử lại",
+      "en": "Try again",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "offline",
+      "vi": "Bạn đang mất kết nối. Kết nối lại để gửi.",
+      "en": "You are offline. Reconnect to send.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "limited",
+      "vi": "Chưa thể gửi lúc này. Phần đang nhập vẫn ở đây. Thử lại sau.",
+      "en": "Content cannot be sent right now. Your edits are still here. Try again later.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "unknown",
+      "vi": "Chưa xác nhận được kết quả gửi. Kiểm tra lại trước khi gửi tiếp.",
+      "en": "The submission result could not be confirmed. Check before sending again.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "checkResult",
+      "vi": "Kiểm tra kết quả",
+      "en": "Check result",
+      "surface": "product design proxy",
+      "usage": [
+        "unknown-result dialog action",
+        "form CTA when original submission outcome is unresolved"
+      ]
+    },
+    {
+      "key": "success",
+      "vi": "Đã gửi đánh giá, đang chờ duyệt.",
+      "en": "Review sent and awaiting moderation.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "privacyPrefix",
+      "vi": "Được bảo vệ bằng reCAPTCHA.",
+      "en": "Protected by reCAPTCHA.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "privacy",
+      "vi": "Quyền riêng tư",
+      "en": "Privacy Policy",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "terms",
+      "vi": "Điều khoản",
+      "en": "Terms of Service",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "googleSuffix",
+      "vi": "của Google.",
+      "en": "apply.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "returnInfo",
+      "vi": "Phần đang nhập vẫn ở đây.",
+      "en": "Your edits are still here.",
+      "surface": "product design proxy"
+    },
+    {
+      "key": "checking",
+      "vi": "Đang xác minh…",
+      "en": "Verifying…",
+      "surface": "verification pending"
+    },
+    {
+      "key": "checkingDescription",
+      "vi": "Đang kiểm tra bước xác minh của bạn.",
+      "en": "Your verification is being checked.",
+      "surface": "verification pending"
+    },
+    {
+      "key": "states.normal",
+      "vi": "Ít rủi ro · Không popup",
+      "en": "Low risk · No popup",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "states.challenge",
+      "vi": "Cần xác minh",
+      "en": "Verification needed",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "states.verifying",
+      "vi": "Đang gửi sau xác minh",
+      "en": "Sending after verification",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "states.expired",
+      "vi": "Xác minh hết hạn",
+      "en": "Verification expired",
+      "surface": "prototype annotation",
+      "usage": [
+        "prototype state selector",
+        "state-specific dialog heading"
+      ]
+    },
+    {
+      "key": "states.error",
+      "vi": "Không tải được xác minh",
+      "en": "Verification unavailable",
+      "surface": "prototype annotation",
+      "usage": [
+        "prototype state selector",
+        "state-specific dialog heading"
+      ]
+    },
+    {
+      "key": "states.offline",
+      "vi": "Mất kết nối",
+      "en": "Offline",
+      "surface": "prototype annotation",
+      "usage": [
+        "prototype state selector",
+        "state-specific dialog heading"
+      ]
+    },
+    {
+      "key": "states.limited",
+      "vi": "Tạm giới hạn gửi",
+      "en": "Sending temporarily limited",
+      "surface": "prototype annotation",
+      "usage": [
+        "prototype state selector",
+        "state-specific dialog heading"
+      ]
+    },
+    {
+      "key": "states.unknown",
+      "vi": "Chưa rõ kết quả gửi",
+      "en": "Submission result unknown",
+      "surface": "prototype annotation",
+      "usage": [
+        "prototype state selector",
+        "state-specific dialog heading"
+      ]
+    },
+    {
+      "key": "states.success",
+      "vi": "Đã gửi · Chờ duyệt",
+      "en": "Sent · Awaiting moderation",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "states.checking",
+      "vi": "Đang xác minh",
+      "en": "Verifying",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "states.recovering",
+      "vi": "Đang kiểm tra kết quả gửi",
+      "en": "Checking submission result",
+      "surface": "prototype annotation"
+    },
+    {
+      "key": "recovering",
+      "vi": "Đang kiểm tra kết quả…",
+      "en": "Checking result…",
+      "surface": "verification recovery"
+    },
+    {
+      "key": "recoveringDescription",
+      "vi": "Đang kiểm tra nội dung đã được gửi hay chưa.",
+      "en": "Checking whether your content was sent.",
+      "surface": "verification recovery"
+    }
+  ],
+  "document_metadata": {
+    "prototype_title": {
+      "vi": "Feedcode · reCAPTCHA risk v1 · Design preview",
+      "en": "Feedcode · reCAPTCHA risk v1 · Design preview",
+      "scope": "reviewer document title; customer shell brand COPY remains in rows"
+    }
+  },
+  "operator_strings": [
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:title",
+      "locale": "vi",
+      "text": "S0 · Google reCAPTCHA · Feedcode",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:h1",
+      "locale": "vi",
+      "text": "Kiểm thử Google reCAPTCHA — S0",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:p",
+      "locale": "vi",
+      "text": "Trang kiểm thử nội bộ trên localhost. Project: satsuniccode. Không gửi đóng góp và không thay đổi nội dung của người dùng.",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:label",
+      "locale": "vi",
+      "text": "Nội dung để kiểm tra khả năng giữ bản nhập",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:textarea",
+      "locale": "vi",
+      "text": "Nội dung vẫn được giữ sau khi kiểm tra.",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:button",
+      "locale": "vi",
+      "text": "Kiểm tra ngầm",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:button",
+      "locale": "vi",
+      "text": "Kiểm tra action không khớp",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:button",
+      "locale": "vi",
+      "text": "Kiểm tra token dùng lại",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:output",
+      "locale": "vi",
+      "text": "Chưa gọi Google. Bấm một nút kiểm thử để bắt đầu.",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:p",
+      "locale": "vi",
+      "text": "Tối đa 40 lần đặt chỗ cho phiên kiểm thử, gồm cả lần lỗi hoặc chưa rõ kết quả. Hạn mức này dành cho kiểm thử, chưa phải giới hạn chi phí của production.",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:p",
+      "locale": "vi",
+      "text": "Trang dùng reCAPTCHA của Google:",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:a",
+      "locale": "vi",
+      "text": "Quyền riêng tư",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:a",
+      "locale": "vi",
+      "text": "Điều khoản",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:script",
+      "locale": "vi",
+      "text": "Chưa thể hoàn tất kiểm thử.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:script",
+      "locale": "vi",
+      "text": "Chưa có key SCORE đúng cấu hình.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:script",
+      "locale": "vi",
+      "text": "Google tải quá lâu. Nội dung vẫn được giữ.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:script",
+      "locale": "vi",
+      "text": "Chưa tải được Google. Nội dung vẫn được giữ.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:script",
+      "locale": "vi",
+      "text": "Đang kiểm tra. Nội dung vẫn được giữ.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:script",
+      "locale": "vi",
+      "text": "Google chưa trả kết quả. Không tự gửi lại.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0.html:script",
+      "locale": "vi",
+      "text": "Chưa rõ kết quả kiểm thử. Không tự gửi lại.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:title",
+      "locale": "vi",
+      "text": "S0 · Policy challenge · Feedcode",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:h1",
+      "locale": "vi",
+      "text": "Feedcode · Kiểm thử challenge thật",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:p",
+      "locale": "vi",
+      "text": "S0 nội bộ · Project satsuniccode · Chế độ __S0_MODE_LABEL__. Không gửi đóng góp.",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:dialog@aria-label",
+      "locale": "vi",
+      "text": "Form kiểm thử giữ bản nhập",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:h2",
+      "locale": "vi",
+      "text": "Giữ nội dung khi xác minh",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:label",
+      "locale": "vi",
+      "text": "Nội dung kiểm thử",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:textarea",
+      "locale": "vi",
+      "text": "Bản nhập vẫn được giữ khi đóng và mở lại xác minh.",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:p",
+      "locale": "vi",
+      "text": "Chuẩn bị là bước điều khiển của bộ test, không phải bước của giao diện người dùng.",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:button",
+      "locale": "vi",
+      "text": "Kiểm tra App Check",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:button",
+      "locale": "vi",
+      "text": "Chuẩn bị lượt test",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:button",
+      "locale": "vi",
+      "text": "Xác minh S0",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:output",
+      "locale": "vi",
+      "text": "Chưa gọi assessment.",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:section@aria-label",
+      "locale": "vi",
+      "text": "Xác minh Google",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:h2",
+      "locale": "vi",
+      "text": "Xác minh để tiếp tục",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:button",
+      "locale": "vi",
+      "text": "Quay lại form",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:p",
+      "locale": "vi",
+      "text": "Được bảo vệ bằng reCAPTCHA.",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:a",
+      "locale": "vi",
+      "text": "Quyền riêng tư",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:a",
+      "locale": "vi",
+      "text": "Điều khoản",
+      "state": "operator static, action or diagnostic; not shipping customer copy"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:script",
+      "locale": "vi",
+      "text": "Chưa thể kiểm thử.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:script",
+      "locale": "vi",
+      "text": "Đang kiểm tra kết quả với Google.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:script",
+      "locale": "vi",
+      "text": "Google chưa hoàn tất xác minh. Có thể quay lại form, phần nhập vẫn còn.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:script",
+      "locale": "vi",
+      "text": "Lần xác minh đã hết hạn. Quay lại form để bắt đầu lượt test mới.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:script",
+      "locale": "vi",
+      "text": "Đang kiểm tra App Check. Nội dung vẫn được giữ.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:script",
+      "locale": "vi",
+      "text": "Chưa tải được SDK App Check.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-policy.html:script",
+      "locale": "vi",
+      "text": "App Check chưa trả kết quả. Không tự gọi lại.",
+      "state": "operator pending/error/recovery announcement"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Phiên test tạm dừng để giữ khoảng dự phòng miễn phí.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Chưa xác minh được hạn mức dùng chung. Chưa gọi assessment.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Không đúng địa chỉ kiểm thử.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Không đúng phiên kiểm thử.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Phiên kiểm thử đã hết hạn. Không tự mở phiên mới.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Dữ liệu kiểm thử không hợp lệ.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Thao tác kiểm thử không hợp lệ.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Lần đặt chỗ không còn hiệu lực. Không tự gọi lại.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Có dữ liệu kiểm thử chưa được phép.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Token kiểm thử đã quá cũ để kiểm tra replay.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Chưa có token hợp lệ để kiểm thử.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Số liệu hạn mức chưa đầy đủ. Chưa gọi assessment.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Chưa có policy key đã xác minh.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Dữ liệu đặt chỗ không hợp lệ.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Đã đạt giới hạn 40 lần kiểm thử.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "App Check chưa có lượt test hợp lệ.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Chưa có App Check token hợp lệ.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "App Check token chưa được xác minh server-side.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Google chưa trả kết quả dùng được. Không tự gọi lại.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "bắt challenge cho bộ test",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "không challenge cho bộ test",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "locale": "vi",
+      "text": "Kết nối chưa hoàn tất. Không tự gọi lại.",
+      "state": "operator error/recovery or test-mode template label"
+    },
+    {
+      "location": "docs/design/recaptcha-risk-v1-s0-appcheck.js",
+      "locale": "vi",
+      "text": "Chưa xác minh cấu hình App Check.",
+      "state": "operator error/recovery or test-mode template label"
+    }
+  ],
+  "operator_data_contract": {
+    "surface": "VI-only developer diagnostics, never customer UI",
+    "fields": {
+      "providerValid": "Google token validity boolean",
+      "expectedActionMatches": "Exact action binding boolean",
+      "hostnameAllowed": "localhost/127.0.0.1 allowlist boolean",
+      "acceptedByProbe": "Conjunction of validity, action, hostname and supported policy result; never business success",
+      "invalidReason": "Google token invalidity enum; unspecified differs from valid",
+      "score": "Google risk score, 0..1; unavailable is null, not zero",
+      "challenge": "Google verdict enum PASSED/NOCAPTCHA/other; no contribution receipt",
+      "canReplay": "Probe in-memory replay fixture availability",
+      "reservationsUsed": "Conservative spent slot units, maximum40; not money or invoiced assessments",
+      "businessWrites": "This harness makes0 contribution writes",
+      "businessCloseEvents": "Native form business close count; internal suspension excluded",
+      "signatureVerified": "Official Admin SDK verification boolean",
+      "appIdMatches": "Verified exact existing web app binding boolean",
+      "audIncludesExpectedProjectNumber": "Expected project-number audience presence boolean, not signature proof alone",
+      "issuerMatches": "Expected AppCheck issuer equality boolean, not signature proof alone",
+      "httpStatus": "Dependency HTTP status; not business result",
+      "reason": "Sanitized verifier diagnostic enum"
+    },
+    "dynamic_templates": [
+      "__S0_MODE_LABEL__: test-only challenge/no-challenge mode",
+      "Unknown exception text: safe error string, no raw token or credential"
+    ],
+    "states_not_certified": [
+      "real screen reader/audio",
+      "native zoom",
+      "real mobile provider flow",
+      "customer localization"
+    ]
+  }
+}

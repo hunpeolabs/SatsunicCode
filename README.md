@@ -1,4 +1,4 @@
-# SatsunicCode by HunpeoLabs
+# Feedcode by HunpeoLabs
 
 React + TypeScript + Vite + Firebase learning/interview platform under development, implementing `SatsunicCode-Master-Prompt-FINAL.md` FINAL v1.2 only. This checkpoint is an emulator-only DSA learning slice, not a release candidate.
 
@@ -23,7 +23,7 @@ Open http://127.0.0.1:5173 . `/settings` shows Google One Tap readiness; real Go
 
 Homepage track picker changes the destination and explanation for all six disciplines. Only DSA has preview content (3 nodes, 1 lesson, 1 challenge). Five other tracks are honestly marked in preparation. Company/Salary/Projects/Interview routes are placeholders, not working workflows. No community contribution or accepted result is seeded.
 
-Ask Satsunic composer is fixed and centered on the homepage. Hide/reopen preserves text. Sending establishes anonymous emulator identity and reaches real Functions callable, which rejects unavailable Gemini configuration. No simulated AI message/history. Code submission likewise fails unavailable without approved isolated runner.
+Ask Feedcode composer is fixed and centered on the homepage. Hide/reopen preserves text. Sending establishes anonymous emulator identity and reaches real Functions callable, which rejects unavailable Gemini configuration. No simulated AI message/history. Code submission likewise fails unavailable without approved isolated runner.
 
 ## Validate
 
@@ -45,3 +45,10 @@ Production target: `satsuniccode` (explicit `.firebaserc` production alias, no d
 
 Live partial UI: https://satsuniccode.web.app/roadmaps/dsa . Firebase project satsuniccode, Firestore asia-southeast1, billing off.450 public reference metadata records are inventory, not450 runnable reviewed exercises. Google One Tap, sandbox and Gemini production readiness remain blocked; see docs/provider-readiness.md and docs/next-session.md. For local emulators use a dedicated writable TMPDIR and ensure its firebase/storage/blobs directory exists; do not seed emulator fixtures into production.
 
+## Feedcode identity
+
+The existing application uses the Feedcode mint/obsidian identity, with a slender outlined f/ wordmark and supported light mode. Saved theme, locale and editor/draft preferences retain their existing compatibility keys. Design and assets: `docs/design/feedcode-v1/`; implementation scope: `docs/plans/feedcode-brand-v1.md`. The owner-supplied domain is `feedcode.me`; production DNS, OAuth, TLS, Hosting mapping and deployment require their own verified release procedure. Existing Firebase identifiers and historical evidence keep their original names.
+
+### Optional Firebase Analytics
+
+Consent-controlled public/learner usage tracking, source attribution and the deployment checklist are documented in [Firebase Analytics operations](docs/operations/firebase-analytics.md). Collection stays off without production configuration, a measurement ID and the reviewed-settings flag. Local tests do not verify GA4 delivery.

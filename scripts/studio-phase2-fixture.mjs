@@ -1,0 +1,9 @@
+import { initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
+import { getFirestore } from "firebase-admin/firestore";
+if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080" || process.env.FIREBASE_AUTH_EMULATOR_HOST !== "127.0.0.1:9099") throw Error("Explicit localhost emulators required");
+const app=initializeApp({projectId:"demo-satsuniccode"}),auth=getAuth(app),db=getFirestore(app),adminUids=[];
+const permissions=["project-dispatch","project-review","interview-edit","interview-review","interview-release","community","salary","support-dispatch","support","site-edit","site-review","site-publish","assets","import","access","operations"];
+for(const [name,role] of [["author","editor"],["reviewer","reviewer"],["publisher","publisher"],["learner",null]]) { const email=`studio-${name}@example.test`;let user;try{user=await auth.getUserByEmail(email);}catch(e){if(e.code!=="auth/user-not-found")throw e;user=await auth.createUser({email,password:"local-studio-test-123",displayName:`Studio ${name}`});}if(!role)continue;adminUids.push(user.uid);await db.doc(`studioAccess/${user.uid}`).set({active:true,roles:[role],tracks:["*"],expiresAtMs:Date.now()+86400000});await db.doc(`studioManagementAccess/${user.uid}`).set({active:true,permissions,tracks:["*"],orgs:["studio-fixture-alpha","studio-fixture-beta"],expiresAtMs:Date.now()+86400000,revision:1});for(const org of ["studio-fixture-alpha","studio-fixture-beta"])await db.doc(`organizations/${org}/members/${user.uid}`).set({active:true,expiresAtMs:Date.now()+86400000,source:"synthetic-local"});}
+await db.doc("studioAccessPolicy/current").set({adminUids,revision:1,source:"synthetic-local"});
+console.log("Synthetic phase2 staff, learner, two organizations and three approvers ready. No existing learning data reset.");

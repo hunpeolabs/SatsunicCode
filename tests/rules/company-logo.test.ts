@@ -56,8 +56,8 @@ it("denies all direct client media writes, other-user and anonymous private read
   await assertFails(deleteObject(ref(owner, privatePath)));
   await assertFails(getBytes(ref(anon, publicPath)));
 });
-it("permits trusted moderator preview and only post-commit published public media", async () => {
-  await assertSucceeds(
+it("denies stale moderator claims and permits only post-commit public media", async () => {
+  await assertFails(
     getBytes(
       ref(
         env

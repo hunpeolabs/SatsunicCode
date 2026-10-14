@@ -238,8 +238,8 @@ export default function Assistant({ collapsed = false, routeKey = "/" }: { colla
         setStatus(
           t(
             text(
-              "Ask Satsunic chưa khả dụng. Câu hỏi vẫn được giữ; chưa có câu trả lời hoặc lịch sử được lưu.",
-              "Ask Satsunic is currently unavailable. Your draft is preserved; no answer or history was saved.",
+              "Ask Feedcode chưa khả dụng. Câu hỏi vẫn được giữ; chưa có câu trả lời hoặc lịch sử được lưu.",
+              "Ask Feedcode is currently unavailable. Your draft is preserved; no answer or history was saved.",
             ),
           ),
          "warning");
@@ -262,7 +262,7 @@ export default function Assistant({ collapsed = false, routeKey = "/" }: { colla
   function composer(expanded: boolean) {
     const closeLabel = expanded
       ? t(text("Thu gọn hội thoại", "Collapse conversation"))
-      : t(text("Ẩn Ask Satsunic", "Hide Ask Satsunic"));
+      : t(text("Ẩn Ask Feedcode", "Hide Ask Feedcode"));
     return (
       <form
         className={styles.composer}
@@ -273,7 +273,7 @@ export default function Assistant({ collapsed = false, routeKey = "/" }: { colla
       >
         <textarea
           ref={expanded ? chatInput : idleInput}
-          aria-label={t(text("Hỏi Ask Satsunic", "Ask Satsunic a question"))}
+          aria-label={t(text("Hỏi Ask Feedcode", "Ask Feedcode a question"))}
           rows={1}
           maxLength={8000}
           placeholder={t(text("Hỏi bất cứ điều gì…", "Ask anything…"))}
@@ -325,8 +325,8 @@ export default function Assistant({ collapsed = false, routeKey = "/" }: { colla
           data-emerging={hiding || undefined}
           data-hint={hint || undefined}
           disabled={hiding}
-          aria-label={t(text("Mở Ask Satsunic", "Open Ask Satsunic"))}
-          title="Ask Satsunic"
+          aria-label={t(text("Mở Ask Feedcode", "Open Ask Feedcode"))}
+          title="Ask Feedcode"
           onClick={() => { if (collapsed) setOpen(true); else setHidden(false); }}
         >
           <Icon kind="chat" />
@@ -344,7 +344,7 @@ export default function Assistant({ collapsed = false, routeKey = "/" }: { colla
           ref={shell}
           data-hiding={hiding || undefined}
           className={styles.idle}
-          aria-label="Ask Satsunic"
+          aria-label="Ask Feedcode"
         >
           {composer(false)}
         </aside>
@@ -371,7 +371,7 @@ export default function Assistant({ collapsed = false, routeKey = "/" }: { colla
       >
         <div className={styles.header}>
           <strong id="ask-satsunic-title">
-            Ask <span>Satsunic</span>
+            Ask <span>Feedcode</span>
           </strong>
           <span>{t(text("Trợ lý học tập", "Learning assistant"))}</span>
         </div>
@@ -379,8 +379,8 @@ export default function Assistant({ collapsed = false, routeKey = "/" }: { colla
           <p className={styles.empty}>
             {t(
               text(
-                "Ask Satsunic đang phát triển.",
-                "Ask Satsunic is in development.",
+                "Ask Feedcode đang phát triển.",
+                "Ask Feedcode is in development.",
               ),
             )}
           </p>

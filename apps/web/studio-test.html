@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Local Studio test sign-in</title><body><main><h1>Local Studio test sign-in</h1><p>Only synthetic accounts in demo-satsuniccode emulators.</p><label>Account <select id="role"><option>author</option><option>reviewer</option><option>publisher</option></select></label><button id="signin">Sign in</button><p id="status" role="status"></p><a href="/studio">Open Studio</a></main><script type="module">
+import {auth,authReady,isEmulator} from '/src/firebase.ts';
+import {signInWithEmailAndPassword} from 'firebase/auth';
+if (!isEmulator || location.hostname !== '127.0.0.1' || auth.app.options.projectId !== 'demo-satsuniccode') throw Error('Local emulator only');
+document.querySelector('#signin').onclick = async () => {try {await authReady; const role=document.querySelector('#role').value; await signInWithEmailAndPassword(auth,`studio-${role}@example.test`,'local-studio-test-123'); document.querySelector('#status').textContent=`Signed in as ${role}`;} catch {document.querySelector('#status').textContent='Sign-in failed';}};
+</script></body></html>

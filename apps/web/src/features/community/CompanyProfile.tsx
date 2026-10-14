@@ -23,7 +23,8 @@ import {
   ErrorNotice,
   useAction,
 } from "./shared";
-import { changeCommunity } from "./api";
+import { changeCommunity, uploadCommunityLogo } from "./api";
+import { VerificationError } from "../../security/recaptcha";
 import Icon from "./Icon";
 async function prepareLogo(file: File) {
   if (
@@ -157,9 +158,12 @@ export function CompanySuggestion({
     [preparing, setPreparing] = useState(false);
   const upload = useRef<string | null>(null),
     submitted = useRef(false),
-    generation = useRef(0);
+    generation = useRef(0),
+    unresolved = useRef(false);
+  unresolved.current = a.uncertain;
   const busy = a.busy || preparing;
   const discard = () => {
+    if (unresolved.current) return;
     const id = upload.current;
     upload.current = null;
     if (id && !submitted.current)
@@ -168,7 +172,7 @@ export function CompanySuggestion({
       }).catch(() => {});
   };
   useLayoutEffect(() => {
-    if (open) {
+    if (open && !unresolved.current) {
       setName(initialName);
       setStep(0);
       setAck(false);
@@ -197,6 +201,10 @@ export function CompanySuggestion({
   );
   function close() {
     if (busy) return;
+    if (a.uncertain) {
+      onClose();
+      return;
+    }
     generation.current++;
     discard();
     setLogo(null);
@@ -225,7 +233,21 @@ export function CompanySuggestion({
   }
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (busy || existing) return;
+    if (busy) return;
+    if (a.uncertain) {
+      if (await a.retry()) {
+        setLogo(null);
+        upload.current = null;
+        setIndustry("");
+        setHeadquarters("");
+        setPhone("");
+        setWebsite("");
+        onSaved();
+        onClose();
+      }
+      return;
+    }
+    if (existing) return;
     if (step === 0) {
       const valid =
         companyInput.safeParse({ name, industry, country }).success &&
@@ -256,16 +278,28 @@ export function CompanySuggestion({
     }
     if (!ack) return;
     upload.current = id;
+    let profileStarted = false;
     if (
       await a.run(
-        async () => {
-          await httpsCallable(functions, "uploadCompanyLogo", {
-            timeout: 30000,
-          })({ uploadId: id, data: await base64(logo) });
-          await changeCommunity({
-            action: "suggestCompanyProfile",
-            input: parsed.data,
-          });
+        async (lookupOnly, signal, requestId) => {
+          if (lookupOnly && !profileStarted) {
+            await uploadCommunityLogo(id, await base64(logo), {
+              lookupOnly: true,
+              signal,
+            });
+            throw new VerificationError("not_sent");
+          }
+          if (!lookupOnly) {
+            await uploadCommunityLogo(id, await base64(logo), { signal });
+            profileStarted = true;
+          }
+          await changeCommunity(
+            {
+              action: "suggestCompanyProfile",
+              input: parsed.data,
+            },
+            { lookupOnly, signal, requestId },
+          );
           submitted.current = true;
         },
         t(
@@ -274,6 +308,7 @@ export function CompanySuggestion({
             "Company profile sent and awaiting moderation.",
           ),
         ),
+        { recoverable: true },
       )
     ) {
       setLogo(null);
@@ -302,14 +337,18 @@ export function CompanySuggestion({
           <FormStepper
             step={step}
             onStep={setStep}
-            disabled={busy}
+            disabled={busy || a.uncertain}
             labels={[
               t(text("Công ty", "Company")),
               t(text("Thông tin", "Details")),
               t(text("Xem lại", "Review")),
             ]}
           />
-          <fieldset data-step="0" hidden={step !== 0} disabled={busy}>
+          <fieldset
+            data-step="0"
+            hidden={step !== 0}
+            disabled={busy || a.uncertain}
+          >
             <legend tabIndex={-1} data-step-title>
               <span>01</span>
               {t(text("Thông tin công ty", "Company information"))}
@@ -351,7 +390,11 @@ export function CompanySuggestion({
               </Field>
             </div>
           </fieldset>
-          <fieldset data-step="1" hidden={step !== 1} disabled={busy}>
+          <fieldset
+            data-step="1"
+            hidden={step !== 1}
+            disabled={busy || a.uncertain}
+          >
             <legend tabIndex={-1} data-step-title>
               <span>02</span>
               {t(
@@ -521,7 +564,7 @@ export function CompanySuggestion({
           <div className="community-form-footer">
             <button
               type="button"
-              disabled={busy}
+              disabled={busy || (a.uncertain && step > 0)}
               onClick={() => (step > 0 ? setStep(step - 1) : close())}
             >
               {step > 0
@@ -530,15 +573,19 @@ export function CompanySuggestion({
             </button>
             <button
               className="primary"
-              disabled={busy || existing || (step === 2 && !ack)}
+              disabled={
+                busy || (!a.uncertain && (existing || (step === 2 && !ack)))
+              }
             >
               {busy
                 ? t(text("Đang xử lý…", "Processing…"))
-                : step === 2
-                  ? t(text("Gửi duyệt", "Send for review"))
-                  : step === 1
-                    ? t(text("Xem trước", "Preview"))
-                    : t(text("Tiếp tục", "Continue"))}
+                : a.uncertain
+                  ? t(text("Kiểm tra kết quả", "Check result"))
+                  : step === 2
+                    ? t(text("Gửi duyệt", "Send for review"))
+                    : step === 1
+                      ? t(text("Xem trước", "Preview"))
+                      : t(text("Tiếp tục", "Continue"))}
               <Icon name="arrow" />
             </button>
           </div>

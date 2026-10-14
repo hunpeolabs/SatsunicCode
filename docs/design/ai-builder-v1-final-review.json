@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-v1",
+  "scope": "Research, existing-system impact plan and standalone design prototype only",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "status": "BLOCKED",
+  "plan_status": "AWAITING_PLAN_APPROVAL",
+  "production_readiness": "NOT_READY",
+  "application_implementation": "NOT_STARTED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Research and design cover idea-to-product, setup, prompts, rules, production checks and DSA-like interactions. Curriculum is an outline, not a completed course.",
+      "evidence_refs": [
+        "docs/plans/ai-builder-v1.md",
+        "docs/design/ai-builder-v1.data.js"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Static prototype uses local assets, textContent and explicit HTTPS source links. No backend/model calls, personal storage, permissions, uploads or deployment.",
+      "evidence_refs": ["docs/design/ai-builder-v1-static-checks.json"]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "JavaScript parses; graph/resource/locale invariants and DOM anchors pass. Limited to static prototype checks.",
+      "evidence_refs": ["docs/design/ai-builder-v1-static-checks.json"]
+    },
+    "failure_paths": {
+      "status": "NOT_RUN",
+      "summary": "Search-empty and clipboard fallback reviewed in source, not executed in browser.",
+      "evidence_refs": ["docs/design/ai-builder-v1-review.md"]
+    },
+    "error_handling": {
+      "status": "NOT_RUN",
+      "summary": "Browser policy rejects file URLs and forbids circumvention; no runtime recovery claims.",
+      "evidence_refs": ["docs/design/ai-builder-v1-review.md"]
+    },
+    "product_language": {
+      "status": "NOT_RUN",
+      "summary": "Inventory and eight-principle mapping recorded. Product Language Gate BLOCKED because rendered, keyboard, mobile, accessibility and localization evidence is missing.",
+      "evidence_refs": [
+        "docs/design/ai-builder-v1-review.md",
+        "docs/design/ai-builder-v1-content-inventory.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_RUN",
+      "summary": "No approved application implementation, authored full curriculum, production validation or release.",
+      "evidence_refs": ["docs/plans/ai-builder-v1.md"]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Preserve /projects and existing learner/review flows; public config can override labels. Read-only pilot first; persistent evidence and paid AI require later scoped plans.",
+      "evidence_refs": ["docs/plans/ai-builder-v1.md"]
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "status": "BLOCKED",
+      "findings": [
+        {
+          "id": "DESIGN-01",
+          "severity": "Low",
+          "location": "docs/design/ai-builder-v1.html:renderGraph",
+          "issue": "Reverse horizontal edges used the wrong node sides.",
+          "fix": "Select start/end sides using horizontal direction.",
+          "validation": "Static syntax/invariant checks pass; visual correction NOT_VERIFIED."
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "status": "BLOCKED",
+      "findings": [],
+      "summary": "Fresh static review passed executed checks. In-context browser and independent review evidence remain unavailable. No implementation-success handoff."
+    }
+  ],
+  "findings": [],
+  "residual_risks": [
+    "Current prototype render, focus, history, clipboard, mobile and accessibility are not verified.",
+    "Target audience is a documented assumption pending user input.",
+    "Published navigation configuration may keep the existing label until separately approved publication.",
+    "Workshop agenda and official pages were read; full recordings and learner certificates were not verified."
+  ],
+  "limitations": [
+    "Standalone design source only; application WIP was not authored by this task.",
+    "Initial intelligence READY; final gate DEGRADED/stale despite one successful refresh command. Bounded source and candidate checks used for final design review.",
+    "No commit, push, live-data write or deploy.",
+    "Token usage and billed/API-equivalent cost unavailable.",
+    "Memory candidates: None."
+  ]
+}

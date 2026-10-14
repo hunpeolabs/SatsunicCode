@@ -1,0 +1,116 @@
+.verification-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(12 21 23 / 0.3);
+  backdrop-filter: blur(3px);
+  overflow: auto;
+}
+.verification-card {
+  width: min(440px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid var(--fc-line, #d4e0da);
+  border-radius: 14px;
+  background: var(--fc-surface, #fff);
+  color: var(--fc-ink, #0c1517);
+  box-shadow: 0 16px 56px rgb(0 0 0 / 0.18);
+  font: inherit;
+}
+.verification-card header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.verification-card h2 {
+  font-size: 1.2rem;
+  margin: 0;
+  line-height: 1.4;
+}
+.verification-card p {
+  color: var(--fc-muted, #52685f);
+  line-height: 1.6;
+}
+.verification-card button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.verification-card button:focus-visible,
+.verification-card a:focus-visible,
+.verification-card h2:focus {
+  outline: 2px solid var(--fc-accent, #08765d);
+  outline-offset: 4px;
+}
+.verification-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.5rem !important;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+.verification-primary,
+.verification-back {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid transparent;
+}
+.verification-primary {
+  background: var(--fc-accent, #08765d);
+  color: var(--fc-accent-ink, #fff);
+  font-weight: 600 !important;
+}
+.verification-card button[hidden] {
+  display: none !important;
+}
+.verification-primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.verification-back {
+  background: transparent;
+  color: inherit;
+  margin-top: 8px;
+}
+.verification-status {
+  min-height: 1.6em;
+}
+.verification-disclosure {
+  text-align: center;
+  font-size: 0.75rem;
+  margin-bottom: 0;
+}
+.verification-disclosure a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.community-dialog.verification-suspended {
+  display: block;
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  pointer-events: none;
+}
+
+@media (max-height: 480px) {
+  .verification-shield {
+    place-items: start center;
+  }
+  .verification-card {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verification-card * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

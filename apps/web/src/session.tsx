@@ -1,3 +1,4 @@
+import { trackAction, trackOutcome } from "./analytics";
 import {
   createContext,
   useContext,
@@ -34,10 +35,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let live = true;
     let stop: (() => void) | undefined;
+    let observed = false, signedIn = false;
     void authReady
       .then(() => {
         if (live)
           stop = onAuthStateChanged(auth, (u) => {
+            const next = !!u && !u.isAnonymous;
+            if (observed && !signedIn && next && u?.providerData.some(p => p.providerId === "google.com")) trackOutcome("login", "google");
+            observed = true;
+            signedIn = next;
             setUser(u);
             setReady(true);
           });
@@ -58,6 +64,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         promptVersion,
         suppressed,
         requestGoogle: () => {
+          trackAction("login_intent");
           setSuppressed(false);
           try {
             sessionStorage.removeItem("satsuniccode.one-tap-suppressed");

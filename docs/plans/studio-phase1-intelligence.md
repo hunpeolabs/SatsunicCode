@@ -1,0 +1,9 @@
+# Studio phase 1 repository brief
+
+Intelligence READY on 2026-10-10, approval `docs/plans/studio-phase1-approval.md`; source base d72dfb0605416752da8590206e33a932a673e9c0. Source verified React/Vite/TS strict, Firebase Auth/Functions/Firestore, Zod4, Node22. New dependencies prohibited. User approved V2 revised phase 1 real content Studio. Preserve 34 dirty evidence screenshots and all unrelated work.
+
+Root is sole implementation writer. Scope new `packages/domain/src/studio.ts`, `functions/src/studio.ts`, `apps/web/src/studio/*`, App route wrappers, scoped AccountMenu entry, rules/indexes, focused tests, docs. Shared authoring schema, current Firestore scoped grant per transaction, optimistic revision/idempotent receipts, separate reviewer/publisher, safe immutable publications, preserved source-bundled URLs, private tests not accepted. No production activation or deploy authorized.
+
+Read path: Studio session → live grant → query/get scoped content; command → live grant/role/track → receipt/revision → domain transition/dependencies → transaction private state + immutable public snapshot + audit/receipt. Public readers only safe projections. Sources current functions/src/community.ts, App.tsx, firebase.ts, session.tsx, packages/domain/src/dsa-catalog.ts; source catalog is still reference metadata, not prior memory's authored catalog. Existing source URLs preserved via reserve set and reader fallback.
+
+Validation planned domain unit, callable integration with separate staff identities, rules bypass/privacy, browser real UI author/reviewer/publisher, desktop/mobile, a11y, regression typecheck/build/unit. Emulators owned by current task on standard ports previously free. Production App Check/service activation/grants remain deployment gates. ai-agent-kit executable unavailable; use native bounded read-only review and local evidence; no fabricated runtime receipt.

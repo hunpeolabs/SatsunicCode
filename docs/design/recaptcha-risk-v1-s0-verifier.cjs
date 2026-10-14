@@ -1,0 +1,7 @@
+const req = require('node:module').createRequire(require('node:path').resolve(__dirname,'../../package.json'));
+const {initializeApp}=req('firebase-admin/app');
+const {getAppCheck}=req('firebase-admin/app-check');
+const persist=value=>{require('node:fs').writeFileSync('/private/tmp/recaptcha-risk-v1-appcheck-verifier-status.json',JSON.stringify(value));return value;};
+let input='';
+process.stdin.on('data',chunk=>{input+=chunk;if(input.length>16384)process.exit(2);});
+process.stdin.on('end',async()=>{let meta={};try{const parts=input.trim().split('.');const payload=JSON.parse(Buffer.from(parts[1],'base64url'));meta={audIncludesExpectedProjectNumber:Array.isArray(payload.aud)&&payload.aud.includes('projects/295420145391'),issuerMatches:payload.iss==='https://firebaseappcheck.googleapis.com/295420145391',appIdMatches:payload.sub==='1:295420145391:web:3c6214c32e10c00acab51a'};const decoded=await getAppCheck(initializeApp({projectId:'295420145391'})).verifyToken(input.trim());const matched=decoded.appId==='1:295420145391:web:3c6214c32e10c00acab51a'&&meta.issuerMatches&&meta.audIncludesExpectedProjectNumber;process.stdout.write(JSON.stringify(persist({...meta,signatureVerified:true,appIdMatches:matched})));process.exit(matched?0:1);}catch(error){process.stdout.write(JSON.stringify(persist({...meta,signatureVerified:false,reason:typeof error.code==='string'?error.code:'VERIFICATION_ERROR'})));process.exit(1);}});

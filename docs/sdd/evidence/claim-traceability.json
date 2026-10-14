@@ -1,0 +1,177 @@
+[
+  {
+    "id": "H01",
+    "claim": "Production client branch exists",
+    "source": "apps/web/src/firebase.ts",
+    "line": 15,
+    "pattern": "export const isEmulator"
+  },
+  {
+    "id": "H02",
+    "claim": "Cloud alias names",
+    "source": ".firebaserc",
+    "line": 1,
+    "pattern": "production"
+  },
+  {
+    "id": "H03",
+    "claim": "Auth session persistence",
+    "source": "apps/web/src/firebase.ts",
+    "line": 62,
+    "pattern": "export const authReady"
+  },
+  {
+    "id": "H04",
+    "claim": "Top-level account remount",
+    "source": "apps/web/src/session.tsx",
+    "line": 85,
+    "pattern": "<div key="
+  },
+  {
+    "id": "H05",
+    "claim": "Nonlocal enrollment blocks",
+    "source": "functions/src/index.ts",
+    "line": 26,
+    "pattern": "Staging authorization/readiness"
+  },
+  {
+    "id": "H06",
+    "claim": "Execution callable unavailable",
+    "source": "functions/src/index.ts",
+    "line": 141,
+    "pattern": "export const createRun"
+  },
+  {
+    "id": "H07",
+    "claim": "Ask unavailable",
+    "source": "functions/src/index.ts",
+    "line": 124,
+    "pattern": "Ask Satsunic has no approved"
+  },
+  {
+    "id": "H08",
+    "claim": "Studio activation",
+    "source": "functions/src/studio-core.ts",
+    "line": 42,
+    "pattern": "STUDIO_ENABLED"
+  },
+  {
+    "id": "H09",
+    "claim": "Management grant expiry",
+    "source": "functions/src/studio-core.ts",
+    "line": 59,
+    "pattern": "p.data.expiresAtMs"
+  },
+  {
+    "id": "H10",
+    "claim": "Mutation receipt fingerprint",
+    "source": "functions/src/studio-core.ts",
+    "line": 112,
+    "pattern": "fingerprint = hash"
+  },
+  {
+    "id": "H11",
+    "claim": "Private SDK default deny",
+    "source": "firestore.rules",
+    "line": 60,
+    "pattern": "match /\\{document=\\*\\*\\}"
+  },
+  {
+    "id": "H12",
+    "claim": "Private Storage default deny",
+    "source": "storage.rules",
+    "line": 14,
+    "pattern": "match /\\{allPaths=\\*\\*\\}"
+  },
+  {
+    "id": "H13",
+    "claim": "RTDB denied",
+    "source": "database.rules.json",
+    "line": 1,
+    "pattern": "\\.read"
+  },
+  {
+    "id": "H14",
+    "claim": "Published projection transaction",
+    "source": "functions/src/studio.ts",
+    "line": 563,
+    "pattern": "tx.create\\(db.doc\\(`publicStudioVersions"
+  },
+  {
+    "id": "H15",
+    "claim": "Learner pilot gate",
+    "source": "functions/src/learner-access.ts",
+    "line": 53,
+    "pattern": "LEARNER_PROGRESS_ENABLED"
+  },
+  {
+    "id": "H16",
+    "claim": "Analytics activation",
+    "source": "apps/web/src/analytics.ts",
+    "line": 262,
+    "pattern": "VITE_FIREBASE_ANALYTICS_REVIEWED"
+  },
+  {
+    "id": "H17",
+    "claim": "Risk live admission",
+    "source": "functions/src/recaptcha.ts",
+    "line": 96,
+    "pattern": "RECAPTCHA_LIVE_ENABLED"
+  },
+  {
+    "id": "H18",
+    "claim": "Modal network off",
+    "source": "functions/src/execution/modal.ts",
+    "line": 107,
+    "pattern": "blockNetwork: true"
+  },
+  {
+    "id": "H19",
+    "claim": "Execution transitions",
+    "source": "packages/domain/src/execution-job.ts",
+    "line": 29,
+    "pattern": "const transitions"
+  },
+  {
+    "id": "H20",
+    "claim": "Source release gate blocks",
+    "source": "scripts/release-gate.mjs",
+    "line": 2,
+    "pattern": "process.exit\\(1\\)"
+  },
+  {
+    "id": "H21",
+    "claim": "CI local verification",
+    "source": ".github/workflows/verify.yml",
+    "line": 19,
+    "pattern": "npm run verify:local"
+  },
+  {
+    "id": "H22",
+    "claim": "Asset format bound",
+    "source": "functions/src/studio-assets.ts",
+    "line": 34,
+    "pattern": "bytes.length > 2 \\* 1024 \\* 1024"
+  },
+  {
+    "id": "H25",
+    "claim": "Practice navigation wrapper",
+    "source": "apps/web/src/components/NavigationLink.tsx",
+    "line": 14,
+    "pattern": "export function NavigationLink"
+  },
+  {
+    "id": "H24",
+    "claim": "Publication locale override",
+    "source": "apps/web/src/studio/components/publication-locale.ts",
+    "line": 12,
+    "pattern": "publicationLocale\\(params.get"
+  },
+  {
+    "id": "H23",
+    "claim": "Studio statuses exclude published",
+    "source": "packages/domain/src/studio.ts",
+    "line": 107,
+    "pattern": "export type StudioStatus"
+  }
+]

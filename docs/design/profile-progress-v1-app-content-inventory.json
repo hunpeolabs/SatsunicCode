@@ -1,0 +1,1690 @@
+{
+  "task": "SATSCODE-PROFILE-PROGRESS-v1 + navigation delta",
+  "status": "CURRENT_SOURCE_INVENTORY; rendered evidence mapped in app-content-review.md",
+  "entries": [
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 33,
+      "vi": "\"Chưa ghi nhận lịch sử\"",
+      "en": "\"History not recorded\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 36,
+      "vi": "`${countFor(day)} nội dung có mốc học mới`",
+      "en": "`${countFor(day)} resources with new learning milestones`",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 41,
+      "vi": "\"Không có mốc học mới\"",
+      "en": "\"No new learning milestones\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 46,
+      "vi": "\"Lịch học · 12 tuần gần đây\"",
+      "en": "\"Learning calendar · Last 12 weeks\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 54,
+      "vi": "\"Tuần từ thứ Hai\"",
+      "en": "\"Weeks start on Monday\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 60,
+      "vi": "\"Chưa tải được lịch học. Số ngày tuần này chưa xác định.\"",
+      "en": "\"The calendar could not be loaded. This week's active days are unknown.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 67,
+      "vi": "\"Tải lại lịch\"",
+      "en": "\"Reload calendar\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 75,
+      "vi": "\"Lịch học theo ngày\"",
+      "en": "\"Daily learning calendar\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 103,
+      "vi": "\"Chọn một ngày để xem chi tiết.\"",
+      "en": "\"Select a day for details.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 111,
+      "vi": "\"Chuỗi hiện tại\"",
+      "en": "\"Current streak\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 113,
+      "vi": "\"ngày\"",
+      "en": "\"days\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 119,
+      "vi": "\"Chuỗi dài nhất trong kỳ múi giờ này\"",
+      "en": "\"Best streak in this timezone period\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 126,
+      "vi": "\"ngày\"",
+      "en": "\"days\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 132,
+      "vi": "\"Xem lịch dạng danh sách\"",
+      "en": "\"View calendar as a list\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 145,
+      "vi": "\"Chưa có ngày ghi nhận mốc học trong kỳ này.\"",
+      "en": "\"No days with recorded milestones in this period.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 157,
+      "vi": "\"Một nội dung chỉ tính một lần mỗi ngày. Lịch ghi lần đầu bạn đánh dấu một mốc học; đổi qua lại không thêm hoạt động. Mở bài và lưu nháp không tính ngày học.\"",
+      "en": "\"Each resource counts once per day. The calendar records the first time you mark a learning milestone; toggling does not add activity. Opening pages and saving drafts do not count.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 165,
+      "vi": "\"Kỳ múi giờ bắt đầu\"",
+      "en": "\"Timezone period starts\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ActivityCalendar.tsx",
+      "line": 172,
+      "vi": "\"Hoạt động trước kỳ này giữ múi giờ cũ trong lịch sử bên dưới.\"",
+      "en": "\"Earlier activity keeps its original timezone in the history below.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerLayout.tsx",
+      "line": 11,
+      "vi": "\"Tiến độ học của tôi\"",
+      "en": "\"My progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerLayout.tsx",
+      "line": 13,
+      "vi": "\"Cài đặt\"",
+      "en": "\"Settings\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerLayout.tsx",
+      "line": 15,
+      "vi": "\"Bài đã lưu\"",
+      "en": "\"Saved problems\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerLayout.tsx",
+      "line": 17,
+      "vi": "\"Bài đã nộp\"",
+      "en": "\"My submissions\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerLayout.tsx",
+      "line": 18,
+      "vi": "\"Hồ sơ của tôi\"",
+      "en": "\"My profile\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerLayout.tsx",
+      "line": 26,
+      "vi": "\"Đang tải…\"",
+      "en": "\"Loading…\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerNav.tsx",
+      "line": 10,
+      "vi": "\"Quản lý tài khoản\"",
+      "en": "\"Account pages\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerNav.tsx",
+      "line": 13,
+      "vi": "\"Hồ sơ\"",
+      "en": "\"Profile\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerNav.tsx",
+      "line": 14,
+      "vi": "\"Tiến độ\"",
+      "en": "\"Progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerNav.tsx",
+      "line": 15,
+      "vi": "\"Bài đã lưu\"",
+      "en": "\"Saved problems\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerNav.tsx",
+      "line": 16,
+      "vi": "\"Bài đã nộp\"",
+      "en": "\"Submissions\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerNav.tsx",
+      "line": 17,
+      "vi": "\"Cài đặt\"",
+      "en": "\"Settings\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerSignIn.tsx",
+      "line": 8,
+      "vi": "\"Lưu tiến độ của bạn\"",
+      "en": "\"Save your progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerSignIn.tsx",
+      "line": 10,
+      "vi": "\"Mở bài đã lưu\"",
+      "en": "\"Open your saved problems\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerSignIn.tsx",
+      "line": 12,
+      "vi": "\"Xem bài đã nộp\"",
+      "en": "\"View your submissions\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerSignIn.tsx",
+      "line": 13,
+      "vi": "\"Hồ sơ của bạn\"",
+      "en": "\"Your profile\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerSignIn.tsx",
+      "line": 16,
+      "vi": "\"Đăng nhập để đồng bộ việc học.\"",
+      "en": "\"Sign in to sync your learning.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerSignIn.tsx",
+      "line": 18,
+      "vi": "\"Đăng nhập để xem bài bạn đã lưu.\"",
+      "en": "\"Sign in to see your saved problems.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerSignIn.tsx",
+      "line": 23,
+      "vi": "\"Đăng nhập để xem bài bạn đã nộp.\"",
+      "en": "\"Sign in to see your submissions.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerSignIn.tsx",
+      "line": 27,
+      "vi": "\"Đăng nhập để xem và sửa hồ sơ.\"",
+      "en": "\"Sign in to view and edit your profile.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LearnerSignIn.tsx",
+      "line": 37,
+      "vi": "\"Tiếp tục với Google\"",
+      "en": "\"Continue with Google\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 16,
+      "vi": "\"Chưa bắt đầu\"",
+      "en": "\"Not started\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 17,
+      "vi": "\"Đang học\"",
+      "en": "\"Learning\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 18,
+      "vi": "\"Đã xem lại\"",
+      "en": "\"Reviewed\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 19,
+      "vi": "\"Cần ôn lại\"",
+      "en": "\"Needs review\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 92,
+      "vi": "\"Trạng thái tự ghi nhận\"",
+      "en": "\"Self-reported status\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 96,
+      "vi": "\"Trạng thái tự ghi nhận\"",
+      "en": "\"Self-reported status\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 128,
+      "vi": "\"Tải tiến độ mới\"",
+      "en": "\"Load latest progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 132,
+      "vi": "\"Đã lưu thay đổi.\"",
+      "en": "\"Changes saved.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 150,
+      "vi": "\"Tiến độ chủ đề đã lưu\"",
+      "en": "\"Saved topic progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 154,
+      "vi": "\"Giữ nguyên tiến độ chủ đề của bạn. Các trạng thái này tách biệt với số bài đã luyện.\"",
+      "en": "\"Your existing topic progress is preserved. These statuses are separate from practiced problem counts.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 173,
+      "vi": "\"Mở lại nhanh\"",
+      "en": "\"Quick access\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 176,
+      "vi": "\"Tối đa 10 bản nháp trên tài khoản và 10 bài đã lưu. Bản nháp chỉ trên trình duyệt nằm tại bài đang mở.\"",
+      "en": "\"Up to 10 account drafts and 10 saved problems. Browser-only drafts stay in their workspace.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 196,
+      "vi": "\"Bản nháp\"",
+      "en": "\"Draft\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 200,
+      "vi": "\"Bản nháp thuộc phiên bản hiện không có trang thực hành.\"",
+      "en": "\"This draft belongs to a version without an available workspace.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 221,
+      "vi": "\"Chưa có bản nháp hoặc bài đã lưu.\"",
+      "en": "\"No drafts or saved problems yet.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "line": 229,
+      "vi": "\"Tất cả bài đã lưu\"",
+      "en": "\"All saved problems\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 37,
+      "vi": "\"Tiến độ từng bài\"",
+      "en": "\"Problem progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 40,
+      "vi": "\"Tìm bài\"",
+      "en": "\"Find a problem\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 51,
+      "vi": "\"Độ khó\"",
+      "en": "\"Difficulty\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 59,
+      "vi": "\"Tất cả\"",
+      "en": "\"All\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 63,
+      "vi": "v === \"Easy\" ? \"Dễ\" : v === \"Medium\" ? \"Trung bình\" : \"Khó\"",
+      "en": "v",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 73,
+      "vi": "\"Tiến độ\"",
+      "en": "\"Progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 81,
+      "vi": "\"Tất cả\"",
+      "en": "\"All\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 92,
+      "vi": "`${rows.length} / ${collection.length} bài khớp bộ lọc`",
+      "en": "`${rows.length} / ${collection.length} problems match the filters`",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 101,
+      "vi": "\"Không có bài phù hợp. Thử đổi bộ lọc.\"",
+      "en": "\"No matching problems. Try changing the filters.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 127,
+      "vi": "\"đã luyện\"",
+      "en": "\"practiced\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 140,
+      "vi": "p.difficulty === \"Easy\"\n                              ? \"Dễ\"\n                              : p.difficulty === \"Medium\"\n                                ? \"Trung bình\"\n                                : \"Khó\"",
+      "en": "p.difficulty",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 149,
+      "vi": "\"Tham chiếu\"",
+      "en": "\"Reference\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 168,
+      "vi": "`Hiện thêm bài (${Math.min(limit, rows.length)} / ${rows.length})`",
+      "en": "`Show more problems (${Math.min(limit, rows.length)} / ${rows.length})`",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeProgressList.tsx",
+      "line": 177,
+      "vi": "\"Trạng thái do bạn tự ghi nhận, không mở khóa điều kiện yêu cầu bằng chứng đã xác minh.\"",
+      "en": "\"Statuses are self-reported and do not unlock prerequisites that require verified evidence.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeStatusControl.tsx",
+      "line": 14,
+      "vi": "\"Chưa bắt đầu\"",
+      "en": "\"Not started\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeStatusControl.tsx",
+      "line": 15,
+      "vi": "\"Đang học\"",
+      "en": "\"Learning\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeStatusControl.tsx",
+      "line": 16,
+      "vi": "\"Đã luyện · Tự ghi nhận\"",
+      "en": "\"Practiced · Self-reported\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeStatusControl.tsx",
+      "line": 17,
+      "vi": "\"Cần ôn\"",
+      "en": "\"Needs review\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeStatusControl.tsx",
+      "line": 89,
+      "vi": "\"Tiến độ tự ghi nhận\"",
+      "en": "\"Self-reported progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeStatusControl.tsx",
+      "line": 92,
+      "vi": "\"Tiến độ tự ghi nhận\"",
+      "en": "\"Self-reported progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeStatusControl.tsx",
+      "line": 124,
+      "vi": "\"Tải tiến độ mới\"",
+      "en": "\"Load latest progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/PracticeStatusControl.tsx",
+      "line": 129,
+      "vi": "\"Đã lưu thay đổi.\"",
+      "en": "\"Changes saved.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 35,
+      "vi": "\"HỒ SƠ RIÊNG TƯ\"",
+      "en": "\"PRIVATE PROFILE\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 40,
+      "vi": "\"Người học\"",
+      "en": "\"Learner\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 54,
+      "vi": "\"Chỉnh sửa hồ sơ\"",
+      "en": "\"Edit profile\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 58,
+      "vi": "\"Đã lưu hồ sơ.\"",
+      "en": "\"Profile saved.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 61,
+      "vi": "\"Tài khoản đăng nhập\"",
+      "en": "\"Sign-in account\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 67,
+      "vi": "\"Email và mật khẩu\"",
+      "en": "\"Email and password\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 68,
+      "vi": "\"Nhà cung cấp tài khoản\"",
+      "en": "\"Account provider\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 72,
+      "vi": "\"Tên học tập chỉ dùng trong hồ sơ này. Tên và ảnh ở thanh tài khoản lấy từ tài khoản đăng nhập.\"",
+      "en": "\"Your learning name applies to this profile. The account menu uses your sign-in name and photo.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 81,
+      "vi": "\"Nhịp học của bạn\"",
+      "en": "\"Your learning rhythm\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 88,
+      "vi": "`Mục tiêu ${profile.weeklyDayGoal} ngày học / tuần`",
+      "en": "`Goal: ${profile.weeklyDayGoal} learning days / week`",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 93,
+      "vi": "\"Chưa đặt mục tiêu tuần.\"",
+      "en": "\"No weekly goal set.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 102,
+      "vi": "\"Bài tự ghi nhận đã luyện\"",
+      "en": "\"Self-reported practiced\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 113,
+      "vi": "\"Bài cần ôn\"",
+      "en": "\"Problems to review\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 119,
+      "vi": "\"Xem tiến độ học\"",
+      "en": "\"View my progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 123,
+      "vi": "\"Kết quả được chấm\"",
+      "en": "\"Graded results\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/Profile.tsx",
+      "line": 126,
+      "vi": "\"Chấm code chưa khả dụng. Tiến độ tự ghi nhận không phải kết quả được chấm.\"",
+      "en": "\"Code grading is unavailable. Self-reported progress is separate from graded results.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 58,
+      "vi": "\"Chưa xác nhận được lần lưu. Đóng hộp này và kiểm tra hồ sơ sau?\"",
+      "en": "\"The save is unconfirmed. Close this form and check your profile later?\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 62,
+      "vi": "\"Bỏ các thay đổi chưa lưu?\"",
+      "en": "\"Discard your unsaved changes?\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 141,
+      "vi": "\"Chỉnh sửa hồ sơ học tập\"",
+      "en": "\"Edit learning profile\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 145,
+      "vi": "\"Chỉ bạn xem được hồ sơ này. Thông tin đăng nhập giữ nguyên.\"",
+      "en": "\"Only you can view this profile. Your sign-in identity stays the same.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 153,
+      "vi": "\"Tên hiển thị\"",
+      "en": "\"Display name\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 163,
+      "vi": "\"Để trống để dùng tên tài khoản.\"",
+      "en": "\"Leave blank to use your account name.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 170,
+      "vi": "\"Giới thiệu\"",
+      "en": "\"About you\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 179,
+      "vi": "\"Vai trò hướng tới\"",
+      "en": "\"Target role\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 187,
+      "vi": "\"Mục tiêu mỗi tuần\"",
+      "en": "\"Weekly goal\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 198,
+      "vi": "\"Chưa đặt mục tiêu\"",
+      "en": "\"No goal set\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 203,
+      "vi": "`${n} ngày học / tuần`",
+      "en": "`${n} learning ${n === 1 ? \"day\" : \"days\"} / week`",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 213,
+      "vi": "\"Múi giờ IANA\"",
+      "en": "\"IANA timezone\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 238,
+      "vi": "\"Tuần bắt đầu vào thứ Hai. Đổi múi giờ mở kỳ lịch mới; lịch sử cũ vẫn nằm trong hoạt động gần đây.\"",
+      "en": "\"Weeks start on Monday. Changing timezone starts a new calendar period; earlier history remains in recent activity.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 248,
+      "vi": "\"Kiểm tra độ dài thông tin và múi giờ IANA, ví dụ Asia/Ho_Chi_Minh.\"",
+      "en": "\"Check text lengths and enter a valid IANA timezone, for example America/Chicago.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 259,
+      "vi": "\"Tải bản mới, giữ nội dung đang nhập\"",
+      "en": "\"Load latest, keep my input\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 269,
+      "vi": "\"Đóng\"",
+      "en": "\"Close\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 269,
+      "vi": "\"Hủy\"",
+      "en": "\"Cancel\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 274,
+      "vi": "\"Kiểm tra lại lần lưu\"",
+      "en": "\"Retry profile save\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProfileForm.tsx",
+      "line": 275,
+      "vi": "\"Lưu hồ sơ\"",
+      "en": "\"Save profile\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 103,
+      "vi": "\"Đã xem lại\"",
+      "en": "\"Reviewed\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 106,
+      "vi": "\"Mốc học tự ghi nhận\"",
+      "en": "\"Self-reported milestone\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 129,
+      "vi": "\"Đã luyện · Tự ghi nhận\"",
+      "en": "\"Practiced · Self-reported\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 137,
+      "vi": "\"Cần ôn trong bộ bài\"",
+      "en": "\"To review in collection\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 143,
+      "vi": "\"Ngày học tuần này\"",
+      "en": "\"Learning days this week\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 159,
+      "vi": "\"TIẾP TỤC HỌC\"",
+      "en": "\"RESUME LEARNING\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 161,
+      "vi": "\"ÔN LẠI\"",
+      "en": "\"REVIEW NEXT\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 162,
+      "vi": "\"BƯỚC TIẾP THEO\"",
+      "en": "\"NEXT STEP\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 168,
+      "vi": "\"Bạn đã đánh dấu luyện hết bộ bài này.\"",
+      "en": "\"You marked every problem in this collection as practiced.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 177,
+      "vi": "\"Bài mở gần nhất. Mở bài chưa có nghĩa đã hoàn thành.\"",
+      "en": "\"Your most recently opened destination. Opening it does not mark completion.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 183,
+      "vi": "\"Gợi ý từ bài cần ôn, rồi bài chưa đánh dấu đã luyện. Bạn luôn có thể chọn bài khác.\"",
+      "en": "\"Suggestions use review flags, then the first unpracticed problem. You can always choose another.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 193,
+      "vi": "\"Bài gần nhất hiện không còn trang học. Bạn có thể chọn bài bên dưới hoặc mở lộ trình đã lưu.\"",
+      "en": "\"Your last destination is unavailable. Choose a problem below or open your saved roadmap.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 203,
+      "vi": "\"Tiếp tục học\"",
+      "en": "\"Continue learning\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 209,
+      "vi": "\"Bộ bài\"",
+      "en": "\"Collection\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 211,
+      "vi": "\"Bộ bài\"",
+      "en": "\"Collection\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 219,
+      "vi": "\"Tất cả bài tham chiếu\"",
+      "en": "\"All reference problems\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 226,
+      "vi": "\"Mỗi bài tính một lần trong bộ đang chọn.\"",
+      "en": "\"Each problem counts once in the selected collection.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 248,
+      "vi": "\"Hoạt động gần đây\"",
+      "en": "\"Recent activity\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 253,
+      "vi": "\"Chưa tải được lịch sử hoạt động.\"",
+      "en": "\"Activity history could not be loaded.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 260,
+      "vi": "\"Tải lại hoạt động\"",
+      "en": "\"Reload activity\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 278,
+      "vi": "\"Nội dung hiện không khả dụng\"",
+      "en": "\"Content is currently unavailable\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 301,
+      "vi": "\"Chưa có mốc học mới. Lịch sử cũ không được suy đoán từ bản nháp hoặc bài đã mở.\"",
+      "en": "\"No new learning milestones yet. Earlier history is not inferred from drafts or opened pages.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 315,
+      "vi": "\"Xem hoạt động trước đó\"",
+      "en": "\"Load earlier activity\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 322,
+      "vi": "\"Mục tiêu tuần\"",
+      "en": "\"Weekly goal\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 327,
+      "vi": "\"Chưa xác định số ngày đã học tuần này.\"",
+      "en": "\"This week's active days are unknown.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 333,
+      "vi": "`${week} / ${data.profile.weeklyDayGoal} ngày có mốc học mới`",
+      "en": "`${week} / ${data.profile.weeklyDayGoal} days with new learning milestones`",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 339,
+      "vi": "\"Đặt số ngày bạn muốn dành cho việc học mỗi tuần.\"",
+      "en": "\"Choose how many days you want to learn each week.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 347,
+      "vi": "\"Chỉnh mục tiêu trong hồ sơ\"",
+      "en": "\"Edit goal in profile\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 357,
+      "vi": "\"Kết quả được chấm\"",
+      "en": "\"Graded results\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 360,
+      "vi": "\"Chấm code chưa khả dụng. Tự ghi nhận đã luyện không tạo kết quả Accepted.\"",
+      "en": "\"Code grading is unavailable. Marking a problem as practiced does not create an Accepted result.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 367,
+      "vi": "\"Xem bài đã nộp\"",
+      "en": "\"View submissions\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 373,
+      "vi": "\"Đồng bộ gần nhất\"",
+      "en": "\"Last synced\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "line": 385,
+      "vi": "\"Làm mới\"",
+      "en": "\"Refresh\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ReviewQueue.tsx",
+      "line": 24,
+      "vi": "\"Cần ôn lại\"",
+      "en": "\"Review queue\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ReviewQueue.tsx",
+      "line": 28,
+      "vi": "\"Các bài bạn đánh dấu cần ôn trong bộ đang chọn.\"",
+      "en": "\"Problems you marked for review in this collection.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ReviewQueue.tsx",
+      "line": 44,
+      "vi": "\"Chưa có bài cần ôn.\"",
+      "en": "\"No problems marked for review.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/ReviewQueue.tsx",
+      "line": 49,
+      "vi": "\"Xem thêm bài cần ôn\"",
+      "en": "\"Show more review problems\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/StateNotice.tsx",
+      "line": 15,
+      "vi": "\"Đang đồng bộ…\"",
+      "en": "\"Syncing…\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/learner/StateNotice.tsx",
+      "line": 20,
+      "vi": "\"Thử lại\"",
+      "en": "\"Retry\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 133,
+      "vi": "\"Tùy chọn được lưu trên trình duyệt này.\"",
+      "en": "\"Preferences are stored in this browser.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 140,
+      "vi": "\"Ngôn ngữ\"",
+      "en": "\"Language\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 146,
+      "vi": "\"Giao diện\"",
+      "en": "\"Appearance\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 148,
+      "vi": "\"Tối\"",
+      "en": "\"Dark\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 148,
+      "vi": "\"Sáng\"",
+      "en": "\"Light\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 153,
+      "vi": "\"Trình soạn thảo\"",
+      "en": "\"Code editor\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 167,
+      "vi": "\"Chưa lưu được tùy chọn. Trình duyệt có thể đang chặn bộ nhớ.\"",
+      "en": "\"The preference was not saved. Browser storage may be blocked.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 179,
+      "vi": "\"Văn bản thuần\"",
+      "en": "\"Plain text\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 186,
+      "vi": "\"Chưa lưu được tùy chọn. Trình duyệt có thể đang chặn bộ nhớ.\"",
+      "en": "\"The preference was not saved. Browser storage may be blocked.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 198,
+      "vi": "\"Chưa khôi phục được phiên đăng nhập. Tải lại trang để thử lại.\"",
+      "en": "\"Your session could not be restored. Reload to retry.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 202,
+      "vi": "\"Đang khôi phục phiên đăng nhập…\"",
+      "en": "\"Restoring your session…\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 216,
+      "vi": "\"Tìm bài đã lưu\"",
+      "en": "\"Find saved problems\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 224,
+      "vi": "\"Đang tải…\"",
+      "en": "\"Loading…\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 228,
+      "vi": "\"Chưa tải được dữ liệu. Kiểm tra kết nối và thử tải lại trang.\"",
+      "en": "\"Your data could not be loaded. Check your connection and reload the page.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 249,
+      "vi": "\"Không có bài phù hợp trong các mục đã tải. Tải thêm hoặc đổi từ khóa.\"",
+      "en": "\"No matching problems in the loaded items. Load more or change the search.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 253,
+      "vi": "\"Bạn chưa lưu bài nào.\"",
+      "en": "\"You have no saved problems yet.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 257,
+      "vi": "\"Bạn chưa có bài nộp được lưu.\"",
+      "en": "\"You have no stored submissions yet.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 300,
+      "vi": "\"Đúng\"",
+      "en": "\"Accepted\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 301,
+      "vi": "\"Sai kết quả\"",
+      "en": "\"Wrong answer\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 305,
+      "vi": "\"Lỗi biên dịch\"",
+      "en": "\"Compile error\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 309,
+      "vi": "\"Lỗi thực thi\"",
+      "en": "\"Runtime error\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 313,
+      "vi": "\"Quá thời gian\"",
+      "en": "\"Time limit\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 317,
+      "vi": "\"Quá bộ nhớ\"",
+      "en": "\"Memory limit\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 326,
+      "vi": "\"Chưa có kết quả chấm\"",
+      "en": "\"No graded result\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 340,
+      "vi": "`${rows.length} mục đã tải`",
+      "en": "`${rows.length} items loaded`",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 349,
+      "vi": "\"Chưa tải được trang tiếp theo. Thử lại để giữ các mục đang xem.\"",
+      "en": "\"The next page could not be loaded. Retry to keep your current items.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 360,
+      "vi": "\"Đang tải…\"",
+      "en": "\"Loading…\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 361,
+      "vi": "\"Tải thêm\"",
+      "en": "\"Load more\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 366,
+      "vi": "\"Làm mới danh sách\"",
+      "en": "\"Refresh list\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Account.tsx",
+      "line": 371,
+      "vi": "\"Còn mục chưa tải. Tìm kiếm áp dụng cho các mục đã tải.\"",
+      "en": "\"More items are available. Search applies to loaded items.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Progress.tsx",
+      "line": 16,
+      "vi": "\"Chưa khôi phục được phiên đăng nhập. Tải lại trang để thử lại.\"",
+      "en": "\"Your session could not be restored. Reload to retry.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Progress.tsx",
+      "line": 20,
+      "vi": "\"Đang khôi phục phiên đăng nhập…\"",
+      "en": "\"Restoring your session…\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 14,
+      "vi": "\"Không tìm thấy bài học\"",
+      "en": "\"Lesson not found\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 18,
+      "vi": "\"DSA · NỘI DUNG THỬ NGHIỆM\"",
+      "en": "\"DSA · CONTENT PREVIEW\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 22,
+      "vi": "\"Đếm yêu cầu trong một cửa sổ thời gian\"",
+      "en": "\"Count requests in a time window\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 30,
+      "vi": "\"Học xong, bạn có thể duyệt mảng thời điểm, phân biệt biên mở/đóng và giải thích vì sao hai con trỏ chỉ cần đi về phía trước.\"",
+      "en": "\"After this lesson, you can traverse timestamps, distinguish open and closed interval boundaries, and explain why two pointers only move forward.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 36,
+      "vi": "\"Hình dung một hàng chờ\"",
+      "en": "\"Imagine a queue\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 39,
+      "vi": "\"Mỗi người đến có một thời điểm. Bạn muốn biết có nhiều nhất bao nhiêu người đến trong bất kỳ ba giây liên tiếp nào. Với [1, 2, 3, 10], khoảng [1, 4) chứa ba người; người đến lúc 4 không thuộc khoảng này.\"",
+      "en": "\"Each arrival has a timestamp. You want the largest number of arrivals within any three-second interval. For [1, 2, 3, 10], [1, 4) contains three arrivals; an arrival at 4 is excluded.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 47,
+      "vi": "\"Từ cách đơn giản đến hai con trỏ\"",
+      "en": "\"From a simple scan to two pointers\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 55,
+      "vi": "\"Bắt đầu ở mỗi thời điểm, rồi đếm các thời điểm tiếp theo còn trong cửa sổ: cách này có thể duyệt lại nhiều lần, O(n²). Vì dữ liệu đã sắp xếp, khi tăng đầu trái, đầu phải không cần lùi. Mỗi con trỏ đi tối đa n bước, tổng O(n), bộ nhớ phụ O(1).\"",
+      "en": "\"Starting at each timestamp and counting later timestamps can repeat work: O(n²). Because the data is sorted, advancing the left pointer never requires moving the right pointer backward. Each advances at most n times: O(n) time and O(1) extra space.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 63,
+      "vi": "\"Kiểm tra các biên trước khi nộp\"",
+      "en": "\"Check boundaries before submitting\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 70,
+      "vi": "\"Mảng rỗng trả 0.\"",
+      "en": "\"An empty array returns 0.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 73,
+      "vi": "\"Thời điểm trùng nhau được đếm riêng.\"",
+      "en": "\"Repeated timestamps count separately.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 81,
+      "vi": "\"So sánh hiệu < w, không phải ≤ w.\"",
+      "en": "\"Compare the difference < w, not ≤ w.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 90,
+      "vi": "\"Bài nguyên bản HunpeoLabs; cần đánh giá chuyên môn. Chỉ đọc bài không tạo bằng chứng đã xác minh.\"",
+      "en": "\"Original HunpeoLabs lesson; specialist review required. Reading alone does not create verified evidence.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/Lesson.tsx",
+      "line": 100,
+      "vi": "\"Thực hành: Đỉnh lưu lượng yêu cầu\"",
+      "en": "\"Practice: Peak request window\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 29,
+      "vi": "value === \"Easy\" ? \"Dễ\" : value === \"Medium\" ? \"Trung bình\" : \"Khó\"",
+      "en": "value",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 35,
+      "vi": "\"Chuyên ngành thực hành\"",
+      "en": "\"Practice disciplines\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 37,
+      "vi": "\"Chuyên ngành\"",
+      "en": "\"Discipline\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 52,
+      "vi": "\"LUYỆN TẬP\"",
+      "en": "\"PRACTICE\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 57,
+      "vi": "\"Đang phát triển\"",
+      "en": "\"Work in progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 58,
+      "vi": "\"Sắp ra mắt\"",
+      "en": "\"Coming soon\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 61,
+      "vi": "\"Xem tiến độ của tôi\"",
+      "en": "\"View my progress\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 64,
+      "vi": "\"Tìm bài tập\"",
+      "en": "\"Search challenges\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 69,
+      "vi": "\"Tên bài tập…\"",
+      "en": "\"Challenge title…\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 73,
+      "vi": "\"Độ khó\"",
+      "en": "\"Difficulty\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 78,
+      "vi": "\"Tất cả\"",
+      "en": "\"All\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 79,
+      "vi": "\"Dễ\"",
+      "en": "\"Easy\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 80,
+      "vi": "\"Trung bình\"",
+      "en": "\"Medium\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 81,
+      "vi": "\"Khó\"",
+      "en": "\"Hard\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 88,
+      "vi": "\"Cửa sổ trượt\"",
+      "en": "\"Sliding window\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 89,
+      "vi": "\"Bài thực hành\"",
+      "en": "\"Assignments\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 95,
+      "vi": "\"Trạng thái\"",
+      "en": "\"Status\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 96,
+      "vi": "\"Bài tập\"",
+      "en": "\"Challenge\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 97,
+      "vi": "\"Độ khó\"",
+      "en": "\"Difficulty\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 104,
+      "vi": "\"Chưa chấm\"",
+      "en": "\"Not graded\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 113,
+      "vi": "\"Dễ\"",
+      "en": "\"Easy\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 122,
+      "vi": "\"Không có bài tập khớp bộ lọc.\"",
+      "en": "\"No challenges match these filters.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 128,
+      "vi": "\"Chuyên ngành này chưa có bài được công bố.\"",
+      "en": "\"This discipline has no published challenges yet.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 139,
+      "vi": "\"Danh mục tham chiếu NeetCode\"",
+      "en": "\"NeetCode reference catalog\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 144,
+      "vi": "\"Metadata MIT · Giữ tên bài gốc để đối chiếu. Đề và bộ chấm Feedcode đang phát triển.\"",
+      "en": "\"MIT metadata · Original titles retained for reference. Feedcode exercises and evaluators: Work in progress.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 150,
+      "vi": "\"Không có bài tập khớp bộ lọc.\"",
+      "en": "\"No challenges match these filters.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 164,
+      "vi": "\"Bài tập\"",
+      "en": "\"Problem\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 165,
+      "vi": "\"Độ khó\"",
+      "en": "\"Difficulty\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 166,
+      "vi": "\"Nội dung\"",
+      "en": "\"Content\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/features/PracticeCatalog.tsx",
+      "line": 177,
+      "vi": "\"Tham chiếu\"",
+      "en": "\"Reference\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    },
+    {
+      "file": "apps/web/src/components/GoogleAction.tsx",
+      "line": 25,
+      "vi": "\"Đăng nhập Google chưa khả dụng ở môi trường này.\"",
+      "en": "\"Google sign-in is unavailable in this environment.\"",
+      "states": "default/associated control or recovery; see review state matrix"
+    }
+  ],
+  "error_dictionary": [
+    {
+      "file": "apps/web/src/features/learner/api.ts",
+      "line": 96,
+      "state": "aborted",
+      "vi": "Dữ liệu đã đổi ở phiên khác. Tải bản mới rồi lưu lại; nội dung bạn nhập vẫn được giữ.",
+      "en": "Data changed in another session. Load the latest version before saving; your input is kept."
+    },
+    {
+      "file": "apps/web/src/features/learner/api.ts",
+      "line": 100,
+      "state": "unavailable",
+      "vi": "Chưa kết nối được dịch vụ. Dữ liệu hiển thị có thể đã cũ. Thử lại khi có kết nối.",
+      "en": "The service is unavailable. Displayed data may be stale. Retry when connected."
+    },
+    {
+      "file": "apps/web/src/features/learner/api.ts",
+      "line": 104,
+      "state": "permission-denied",
+      "vi": "Tài khoản này chưa có quyền dùng tính năng. Hãy kiểm tra lại tài khoản.",
+      "en": "This account cannot use this feature. Check the signed-in account."
+    },
+    {
+      "file": "apps/web/src/features/learner/api.ts",
+      "line": 108,
+      "state": "unauthenticated",
+      "vi": "Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.",
+      "en": "Your session ended. Sign in again to continue."
+    },
+    {
+      "file": "apps/web/src/features/learner/api.ts",
+      "line": 112,
+      "state": "resource-exhausted",
+      "vi": "Có nhiều yêu cầu đang chờ. Chờ một phút rồi thử lại.",
+      "en": "There are too many updates. Wait a minute and retry."
+    },
+    {
+      "file": "apps/web/src/features/learner/api.ts",
+      "line": 116,
+      "state": "invalid-argument",
+      "vi": "Thông tin chưa hợp lệ. Kiểm tra các trường và thử lại.",
+      "en": "Some information is invalid. Check the fields and retry."
+    },
+    {
+      "file": "apps/web/src/features/learner/api.ts",
+      "line": 121,
+      "state": "unknown result",
+      "vi": "Chưa xác nhận được kết quả. Thử lại để kiểm tra cùng yêu cầu; nội dung bạn nhập vẫn được giữ.",
+      "en": "The result could not be confirmed. Retry the same update to reconcile it; your input is kept."
+    }
+  ],
+  "fixed_terms": [
+    "Google",
+    "Continue with Google / Tiếp tục với Google",
+    "NeetCode 150",
+    "Blind 75",
+    "Monaco",
+    "UTC",
+    "IANA timezone",
+    "SELF_REPORTED maps to localized self-report; no Accepted or VERIFIED mapping"
+  ],
+  "additional_mapping": {
+    "api.ts": "learnerError VI/EN error dictionary reviewed in source and retry/conflict/offline/partial E2E",
+    "PracticeStatusControl.tsx": "practiceLabels dictionary used across workspace/catalog/roadmap/Profile/Progress",
+    "LegacyProgress.tsx": "legacy learning labels remain separate",
+    "ActivityCalendar.tsx": "Intl locale dates, timezone periods, zero vs unrecorded, resource/day, list alternative"
+  },
+  "source_hashes": {
+    "apps/web/src/features/learner/ActivityCalendar.tsx": "89a859f588a8d4c71ab204351d2bc9bdc2756d086ecb53bd141cd6f05c7a137f",
+    "apps/web/src/features/learner/LearnerLayout.tsx": "e26b4f86f5b35602163a1c06f5c1bcecf8d4a6f32fdaa5981f0d604daa74f31b",
+    "apps/web/src/features/learner/LearnerNav.tsx": "bc28c97f569cca8a1ff2d82df95f48a5c329b788e0f1f657710df80a95daa32e",
+    "apps/web/src/features/learner/LearnerSignIn.tsx": "d7e8ef5e9ea3de3e4983c1b141e6fe9e877251567e89c3cdd8e6809a5358afdd",
+    "apps/web/src/features/learner/LegacyProgress.tsx": "01511519a1c1c2dfb6c13c2abe9e4d11c1c340f075e0f9ed8750a9514e84f6d5",
+    "apps/web/src/features/learner/PracticeProgressList.tsx": "f21a05845b609f1cdf97999c9404bd426ee56053b880fd2766f3d5db7d11dc94",
+    "apps/web/src/features/learner/PracticeStatusControl.tsx": "a8a9701853b9f41a40a557da97d42bed7967a3b6cdb1fd3a4015cdb74f9f4a58",
+    "apps/web/src/features/learner/Profile.tsx": "36147d8a91443ca77bce68114a629d6fb6f1f19676bfa8cd1ecf527be716f736",
+    "apps/web/src/features/learner/ProfileForm.tsx": "d6a9f6f7b323fa90dfd9476ab923096542ae7e425793c1e3c8f26abfb57f1c16",
+    "apps/web/src/features/learner/ProgressDashboard.tsx": "8788285716b3ff46d28f42966cf0b1303598ab6d7b03312c53f75a7b61dc9401",
+    "apps/web/src/features/learner/ReviewQueue.tsx": "6c4864c08bbe1cb83c6f93a2ef8e6bab815e9a33559d9911da9cba1a5f097831",
+    "apps/web/src/features/learner/StateNotice.tsx": "5b099c4791db88ae532781a1d45770aa866c9ae923963c6fa5b5c35d614c3df1",
+    "apps/web/src/features/learner/api.ts": "bf30f6c4697b588fec25e157a4600f5a6d36ef2a87bf8c34177c3f6a6925bb00",
+    "apps/web/src/features/learner/useLearnerData.ts": "b2e7ce5538b75fd1ded86aaab5a3aa4fcad45e1c77e36a6324b21242d996964a",
+    "apps/web/src/features/Account.tsx": "3312c47c1c0a03f25bda157e9732669259ee2fa8fad9386738632127e2824072",
+    "apps/web/src/features/Progress.tsx": "76307d8f258d417cda78b4c4b0d5d86659fb98905a421d9bd650798c303b4cdf",
+    "apps/web/src/features/Lesson.tsx": "e5d3ca3ba6f2efb4c3d49d0d79ba8ef1acf7795e00278d9d84c9f515113ba1cd",
+    "apps/web/src/features/PracticeCatalog.tsx": "adc5cf8a1875457458d9402fcd0d2d9744778b26b53271b65529bc8ce23e6aa4",
+    "apps/web/src/components/GoogleAction.tsx": "63093e7542636d307fdd54d88c8d0440fd8101ac874251a32b98852534fb01e1"
+  }
+}

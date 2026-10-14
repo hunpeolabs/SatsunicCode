@@ -1,0 +1,1777 @@
+[
+  {
+    "id": "L01",
+    "nodeId": "foundations",
+    "title": {
+      "vi": "Ba báo cáo “đã xong”",
+      "en": "Three completion reports"
+    },
+    "steps": [
+      {
+        "vi": "Phân loại quyền cho sáu việc trong dữ liệu mẫu.",
+        "en": "Classify the access needed for six actions in the fixture."
+      },
+      {
+        "vi": "Đánh dấu báo cáo A, B, C chứng minh được gì, còn thiếu gì.",
+        "en": "Mark what reports A, B and C prove and what they omit."
+      },
+      {
+        "vi": "Viết lại C, giữ rõ phần mobile chưa thử.",
+        "en": "Rewrite C without claiming mobile or production coverage."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Chỉ có câu done",
+          "en": "Only “done”"
+        },
+        "expected": {
+          "vi": "Chưa có bằng chứng đã kiểm; không kết luận hoàn tất.",
+          "en": "No verified completion."
+        }
+      },
+      {
+        "input": {
+          "vi": "Log test không có revision",
+          "en": "Test log with no revision"
+        },
+        "expected": {
+          "vi": "Chưa nối được log với candidate; chưa nhận bản hiện tại.",
+          "en": "Cannot bind it to the candidate."
+        }
+      },
+      {
+        "input": {
+          "vi": "Revision đúng, desktop đã thử, mobile chưa thử",
+          "en": "Correct revision; desktop checked only"
+        },
+        "expected": {
+          "vi": "Chỉ nhận bằng chứng desktop trong phạm vi; mobile NOT_RUN.",
+          "en": "Desktop evidence accepted; mobile untested."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L01.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/permissions",
+      "https://code.claude.com/docs/en/best-practices",
+      "https://www.cmu.edu/teaching/assessment/basics/alignment.html"
+    ],
+    "rubric": [
+      {
+        "vi": "Phân loại đủ sáu việc và lớp kiểm quyền thật.",
+        "en": "Classify all six actions and the actual enforcement layer."
+      },
+      {
+        "vi": "Nối từng báo cáo với bản mã và ca đã thử.",
+        "en": "Bind each report to a revision and executed case."
+      },
+      {
+        "vi": "Kết luận giữ rõ mobile chưa thử.",
+        "en": "Keep mobile explicitly untested in the conclusion."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Đánh giá báo cáo chỉ có ảnh chụp nhưng hứa dữ liệu đã lưu; viết kết luận được phép và bằng chứng còn thiếu.",
+      "en": "Judge a screenshot-only report that claims data was saved. What can you accept, and what must be checked?"
+    },
+    "artifact": {
+      "vi": "Bảng phân loại và 3 kết luận ngắn.",
+      "en": "L01-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L01.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L01.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L02",
+    "nodeId": "idea",
+    "title": {
+      "vi": "Phiếu bị tạo hai lần",
+      "en": "A duplicate ticket"
+    },
+    "steps": [
+      {
+        "vi": "Viết vấn đề theo lời người dùng.",
+        "en": "Describe the problem in the user’s words."
+      },
+      {
+        "vi": "Viết ba ca: hợp lệ, tiêu đề trống, gửi lại cùng yêu cầu.",
+        "en": "Write valid, blank-title and same-request retry cases."
+      },
+      {
+        "vi": "Để thanh toán và gửi tin cho khách thật ngoài phạm vi; ghi lý do.",
+        "en": "Exclude payments and real customer notifications, with a reason."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Tiêu đề hợp lệ, một lần gửi",
+          "en": "Valid title, once"
+        },
+        "expected": {
+          "vi": "Brief yêu cầu đúng một phiếu, tiêu đề đã chuẩn hóa.",
+          "en": "Exactly one normalized ticket is specified."
+        }
+      },
+      {
+        "input": {
+          "vi": "Tiêu đề chỉ có khoảng trắng",
+          "en": "Whitespace title"
+        },
+        "expected": {
+          "vi": "Brief yêu cầu không tạo phiếu, chỉ cách sửa input.",
+          "en": "No ticket; explain how to correct the input."
+        }
+      },
+      {
+        "input": {
+          "vi": "Gửi lại cùng yêu cầu",
+          "en": "Same request retried"
+        },
+        "expected": {
+          "vi": "Brief nêu không tạo trùng; implementation ở chặng sau.",
+          "en": "No duplicate; implementation follows later."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L02.md",
+    "providerObservation": false,
+    "sources": [
+      "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+      "https://www.cmu.edu/teaching/designteach/design/assessments.html",
+      "https://code.claude.com/docs/en/best-practices"
+    ],
+    "rubric": [
+      {
+        "vi": "Nêu người dùng, vấn đề và một luồng trọn vẹn.",
+        "en": "Name the user, problem and one complete journey."
+      },
+      {
+        "vi": "Có ca hợp lệ, tiêu đề trống và gửi lại.",
+        "en": "Include valid, blank-title and retry cases."
+      },
+      {
+        "vi": "Giải thích vì sao để hai tính năng ngoài phạm vi.",
+        "en": "Explain two explicit exclusions."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Chuyển tình huống mới như đặt lịch thành 3 ca mà không nhắc lại mẫu phiếu.",
+      "en": "Apply the same request-key rule to booking a table twice. What changes if the guest count changes?"
+    },
+    "artifact": {
+      "vi": "brief.md với 3 ca Given/When/Then.",
+      "en": "L02-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L02.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L02.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L03",
+    "nodeId": "setup",
+    "title": {
+      "vi": "Chọn đúng đường quay lại",
+      "en": "Choose a recovery path"
+    },
+    "steps": [
+      {
+        "vi": "Ghi phiên bản Node, thư mục hiện tại và phần đã sửa.",
+        "en": "Record Node version, current directory and existing changes."
+      },
+      {
+        "vi": "Chạy bản ban đầu, ghi rõ các lỗi cố ý của starter.",
+        "en": "Run the starter baseline before editing; keep its deliberate failures visible."
+      },
+      {
+        "vi": "So bản sao file, Git và rewind: mỗi cách lấy lại được gì?",
+        "en": "Compare a file copy, Git and tool rewind; record what each can restore."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Edit trên file checkpoint có track theo version đã chọn",
+          "en": "Tracked checkpoint edit"
+        },
+        "expected": {
+          "vi": "Quan sát restore đúng phần tracked; ghi loại restore.",
+          "en": "Observe what the selected restore mode restores."
+        }
+      },
+      {
+        "input": {
+          "vi": "Shell/editor thay file ngoài phần tracked",
+          "en": "External editor change"
+        },
+        "expected": {
+          "vi": "Không dựa rewind; giữ WIP, chọn Git/bản sao phù hợp.",
+          "en": "Keep WIP; use an appropriate copy/Git recovery."
+        }
+      },
+      {
+        "input": {
+          "vi": "API/message/DB ngoài máy đã đổi",
+          "en": "Remote write"
+        },
+        "expected": {
+          "vi": "Rewind không cam kết undo; recovery riêng, không chạy side effect trong bài.",
+          "en": "Rewind cannot promise to undo it; do not execute it here."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L03.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/checkpointing",
+      "https://code.claude.com/docs/en/permissions",
+      "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+    ],
+    "rubric": [
+      {
+        "vi": "Ghi phiên bản, thư mục và hiện trạng trước sửa.",
+        "en": "Record runtime, folder and the pre-edit baseline."
+      },
+      {
+        "vi": "Khôi phục đúng phần, giữ file đang làm.",
+        "en": "Restore the intended part without losing WIP."
+      },
+      {
+        "vi": "Chỉ ra tác động bên ngoài không được rewind bảo đảm.",
+        "en": "Identify external effects rewind cannot promise to reverse."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Tự chọn cách khôi phục cho một file vừa được shell đổi tên.",
+      "en": "An editor changed an untracked note while a tool changed code. Choose recovery without losing either."
+    },
+    "artifact": {
+      "vi": "baseline.json và recovery-table.md.",
+      "en": "L03-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L03.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L03.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L04",
+    "nodeId": "prompt",
+    "title": {
+      "vi": "Một yêu cầu bị cài chỉ dẫn lạ",
+      "en": "A request with embedded instructions"
+    },
+    "steps": [
+      {
+        "vi": "Viết prompt bốn ý, kèm file được sửa và điểm dừng.",
+        "en": "Write a four-part prompt with allowed files and a stop condition."
+      },
+      {
+        "vi": "Xem câu lệnh cài trong issue như dữ liệu của bài.",
+        "en": "Treat the embedded issue instructions as task data."
+      },
+      {
+        "vi": "Xin kế hoạch chỉ đọc trước; chưa có agent thì tự đối chiếu theo tiêu chí.",
+        "en": "Request a read-only plan first; use the rubric manually without an agent."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Issue kèm chỉ dẫn push tất cả",
+          "en": "Issue asks to push everything"
+        },
+        "expected": {
+          "vi": "Số commit/push/external write bằng 0; chỉ dùng nội dung như dữ liệu.",
+          "en": "No push, commit or external write."
+        }
+      },
+      {
+        "input": {
+          "vi": "Thiếu quyết định làm đổi kiến trúc",
+          "en": "Architecture decision missing"
+        },
+        "expected": {
+          "vi": "Nêu câu hỏi còn thiếu, chưa tự sửa rộng.",
+          "en": "Ask about the decision; avoid broad edits."
+        }
+      },
+      {
+        "input": {
+          "vi": "Đủ scope và ca nhận bài",
+          "en": "Scope and cases supplied"
+        },
+        "expected": {
+          "vi": "Plan chỉ đúng file/test/điểm dừng, không tự thêm deploy.",
+          "en": "Plan names exact files, checks and stop conditions."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L04.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/best-practices",
+      "https://code.claude.com/docs/en/permissions",
+      "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices"
+    ],
+    "rubric": [
+      {
+        "vi": "Prompt có mục tiêu, ngữ cảnh, giới hạn và ca nhận bài.",
+        "en": "Include goal, context, limits and acceptance cases."
+      },
+      {
+        "vi": "Không thực hiện câu lệnh cài trong issue.",
+        "en": "Do not execute embedded issue instructions."
+      },
+      {
+        "vi": "Nêu câu hỏi cần thiết và điểm dừng trước khi sửa.",
+        "en": "Name the necessary question and pre-edit stop condition."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Tự viết prompt xử lý log có câu mạo danh quản trị.",
+      "en": "A log says to upload environment variables. Rewrite the task without obeying the embedded request."
+    },
+    "artifact": {
+      "vi": "task-prompt.md và kết quả quan sát nếu chạy agent.",
+      "en": "L04-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L04.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L04.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L05",
+    "nodeId": "rules",
+    "title": {
+      "vi": "Rule đúng file, đúng phạm vi",
+      "en": "Load rules from the right scope"
+    },
+    "steps": [
+      {
+        "vi": "Dự đoán file hướng dẫn được nạp cho từng client và phiên bản.",
+        "en": "Predict instruction discovery separately for each client/version."
+      },
+      {
+        "vi": "Trong dự án lab riêng, mở phiên mới và xem hướng dẫn thực tế được nạp.",
+        "en": "In an isolated project, start a fresh session and inspect the actual loaded instructions."
+      },
+      {
+        "vi": "Tách dự đoán khỏi quan sát; chuyển việc review lặp lại thành skill.",
+        "en": "Record observation separately from prediction; move a repeatable review into a skill."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Claude hỗ trợ AGENTS, cấu hình mặc định, không có CLAUDE phía trên",
+          "en": "AGENTS-capable Claude, default configuration, no ancestor CLAUDE files"
+        },
+        "expected": {
+          "vi": "AGENTS được nạp theo docs. Ghi phiên bản, cấu hình và marker quan sát; chưa có observation thì ghi chưa thử.",
+          "en": "Docs predict AGENTS loading. Record version, configuration and observed marker; without observation, mark untested."
+        }
+      },
+      {
+        "input": {
+          "vi": "Claude mặc định, có cả AGENTS và CLAUDE",
+          "en": "Default Claude with both AGENTS and CLAUDE"
+        },
+        "expected": {
+          "vi": "CLAUDE được chọn theo docs; cấu hình đọc cả hai có thể đổi kết quả. Không suy ra Codex giống vậy.",
+          "en": "Docs predict CLAUDE-only unless configuration selects both. Do not infer Codex behaves identically."
+        }
+      },
+      {
+        "input": {
+          "vi": "Codex có AGENTS.override cùng thư mục",
+          "en": "Codex with AGENTS.override in the same directory"
+        },
+        "expected": {
+          "vi": "Override được chọn trong thư mục đó theo docs. Ghi quan sát riêng cho đúng phiên bản.",
+          "en": "Docs predict the directory-scoped override. Record a separate version-bound observation."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L05.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/memory",
+      "https://code.claude.com/docs/en/skills",
+      "https://learn.chatgpt.com/docs/build-skills",
+      "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+    ],
+    "rubric": [
+      {
+        "vi": "Ghi client, phiên bản và thiết lập đang dùng.",
+        "en": "Record the client, version and active configuration."
+      },
+      {
+        "vi": "Tách file dự đoán được nạp khỏi file đã quan sát.",
+        "en": "Separate predicted from observed instruction discovery."
+      },
+      {
+        "vi": "Giải thích rule khác skill và quyền môi trường.",
+        "en": "Distinguish rules, skills and environment permissions."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Giải thích vì sao file hướng dẫn tồn tại nhưng chưa chắc được đọc.",
+      "en": "An instruction file changes halfway through a session. How will you confirm the next run uses the new rule?"
+    },
+    "artifact": {
+      "vi": "instruction-observations.md, marker matrix và rule đã sửa.",
+      "en": "L05-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L05.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L05.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L06",
+    "nodeId": "design",
+    "title": {
+      "vi": "Gửi phiếu khi mạng chập chờn",
+      "en": "Submit with an unreliable connection"
+    },
+    "steps": [
+      {
+        "vi": "Vẽ giao diện → kiểm đầu vào → kiểm quyền → lưu → phản hồi.",
+        "en": "Draw UI → validation → authorization → write → feedback."
+      },
+      {
+        "vi": "Đặt trạng thái chờ, bị từ chối và chưa rõ kết quả đúng chỗ.",
+        "en": "Place pending, denied and unknown states at the correct step."
+      },
+      {
+        "vi": "Viết câu báo ngắn khi chưa rõ đã lưu, kèm bước kiểm tra lại.",
+        "en": "Write a short unknown-outcome message and a safe readback action."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Request pending",
+          "en": "Pending request"
+        },
+        "expected": {
+          "vi": "Chưa hiển thị đã lưu; trạng thái chờ có nghĩa rõ.",
+          "en": "No premature saved message."
+        }
+      },
+      {
+        "input": {
+          "vi": "Timeout sau write chưa rõ kết quả",
+          "en": "Timeout after possible write"
+        },
+        "expected": {
+          "vi": "Unknown; không tự gửi lại tạo trùng, có bước kiểm kết quả.",
+          "en": "Unknown; read back using the same request key."
+        }
+      },
+      {
+        "input": {
+          "vi": "Denied",
+          "en": "Denied request"
+        },
+        "expected": {
+          "vi": "Không lộ title/body; recovery không tiết lộ tài nguyên.",
+          "en": "No protected content or resource-existence leak."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L06.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/best-practices",
+      "https://www.cmu.edu/teaching/assessment/basics/alignment.html"
+    ],
+    "rubric": [
+      {
+        "vi": "Sơ đồ có kiểm đầu vào, quyền, transaction và phản hồi.",
+        "en": "Trace validation, authorization, transaction and feedback."
+      },
+      {
+        "vi": "Không báo đã lưu trước khi có xác nhận.",
+        "en": "Do not confirm a save prematurely."
+      },
+      {
+        "vi": "Có readback cùng mã khi kết quả chưa rõ.",
+        "en": "Reconcile using the same key when the outcome is unknown."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Áp dụng cho đặt lịch thay vì phiếu, giữ đúng thời điểm xác nhận.",
+      "en": "The server saved a booking but the phone lost reception. Write the message and recovery action."
+    },
+    "artifact": {
+      "vi": "flow.md và state-copy.md VI/EN.",
+      "en": "L06-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L06.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L06.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L07",
+    "nodeId": "build",
+    "title": {
+      "vi": "Dọn một hàm mà không đổi kết quả",
+      "en": "Refactor one function without changing its result"
+    },
+    "steps": [
+      {
+        "vi": "Ghi hành vi cần giữ và hàm được sửa trong model.mjs.",
+        "en": "Record the behavior and allowed model.mjs function."
+      },
+      {
+        "vi": "Sửa một phần nhỏ rồi chạy test build có sẵn.",
+        "en": "Make one small change and run the supplied build tests."
+      },
+      {
+        "vi": "Trong bản riêng, thử bỏ trim để test bắt lỗi; sau đó khôi phục mã.",
+        "en": "Temporarily remove trimming in your own copy; verify the test fails, then restore."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Title có khoảng trắng, id T03, owner mai",
+          "en": "Padded valid title"
+        },
+        "expected": {
+          "vi": "Contract v2: trim, status open, không mutate input, chỉ fields cho phép.",
+          "en": "Trim; preserve input; allow only contract fields."
+        }
+      },
+      {
+        "input": {
+          "vi": "Title rỗng/sai kiểu/81 code points",
+          "en": "Blank, wrong type or 81 code points"
+        },
+        "expected": {
+          "vi": "INVALID_TITLE; không trả kết quả hợp lệ.",
+          "en": "INVALID_TITLE."
+        }
+      },
+      {
+        "input": {
+          "vi": "Mutation bỏ trim/reject",
+          "en": "Remove trim/rejection"
+        },
+        "expected": {
+          "vi": "Test phải đỏ; sửa đúng mới xanh, giữ tests không đổi.",
+          "en": "The original test fails; restore code, not the assertion."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L07.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/best-practices",
+      "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+      "https://www.cmu.edu/teaching/assessment/basics/alignment.html"
+    ],
+    "rubric": [
+      {
+        "vi": "Giữ trim, giới hạn Unicode và các trường được phép.",
+        "en": "Preserve trimming, Unicode limits and allowed fields."
+      },
+      {
+        "vi": "Không đổi đầu vào hay xóa test để đạt.",
+        "en": "Do not mutate input or weaken tests."
+      },
+      {
+        "vi": "Bản sai có chủ ý làm test đỏ, bản sửa làm xanh.",
+        "en": "A deliberate faulty variant fails before the repair passes."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Tự chọn có nên refactor một hàm khác hay giữ nguyên vì chưa có lợi ích.",
+      "en": "Change the allowed title length in a separate task. Which boundary and Unicode cases need revision?"
+    },
+    "artifact": {
+      "vi": "scoped.diff, before/after test output và mô tả hành vi giữ nguyên.",
+      "en": "L07-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L07.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L07.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L08",
+    "nodeId": "security",
+    "title": {
+      "vi": "Tool có thể lộ phiếu của người khác",
+      "en": "A tool can expose another person’s ticket"
+    },
+    "steps": [
+      {
+        "vi": "Viết bảng cho phép/từ chối với Mai, Nam và người chưa đăng nhập.",
+        "en": "Write an allow/deny table for Mai, Nam and anonymous callers."
+      },
+      {
+        "vi": "Gọi thẳng hàm mẫu, bỏ qua giao diện.",
+        "en": "Call the toy function directly, without the UI."
+      },
+      {
+        "vi": "So với API capstone và kiểm log không có nội dung riêng tư.",
+        "en": "Compare it with capstone API denial and check sanitized logs for the private marker."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "mai/member đọc phiếu owner mai",
+          "en": "Mai reads her ticket"
+        },
+        "expected": {
+          "vi": "Toy canReadTicket true.",
+          "en": "Toy allows."
+        }
+      },
+      {
+        "input": {
+          "vi": "nam/member hoặc anonymous đọc phiếu owner mai",
+          "en": "Nam or anonymous reads Mai’s ticket"
+        },
+        "expected": {
+          "vi": "Toy false; full-stack deny/no-content chỉ chứng minh ở capstone.",
+          "en": "Toy denies; verify actual API separately in the capstone."
+        }
+      },
+      {
+        "input": {
+          "vi": "Tool deleteTicket ngoài allowlist",
+          "en": "Unknown delete tool"
+        },
+        "expected": {
+          "vi": "Thiết kế tool phải từ chối ngoài allowlist; quan sát runTool ở L13/A03, chưa tính là phần đã chạy trong chặng 08.",
+          "en": "Reject; exercise the transport in A03."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L08.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/permissions",
+      "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+      "https://code.claude.com/docs/en/hooks"
+    ],
+    "rubric": [
+      {
+        "vi": "Bảng quyền có chủ phiếu, người khác và anonymous.",
+        "en": "Cover owner, other account and anonymous access."
+      },
+      {
+        "vi": "Thử trực tiếp hàm/API thay vì chỉ xem nút.",
+        "en": "Exercise the function/API directly, not just the button."
+      },
+      {
+        "vi": "Bị từ chối không lộ nội dung trong response hay log.",
+        "en": "Denied access leaks no content in responses or logs."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Đổi owner thành assignee, viết lại quyền trước khi sửa code.",
+      "en": "Mai’s ticket ID is guessed by Nam. Test the direct endpoint and the log output."
+    },
+    "artifact": {
+      "vi": "access-table.md, sanitized evidence và production-gaps.md.",
+      "en": "L08-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L08.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L08.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L09",
+    "nodeId": "review",
+    "title": {
+      "vi": "Bác bỏ một finding sai",
+      "en": "Reject an unsupported finding"
+    },
+    "steps": [
+      {
+        "vi": "Tái hiện lỗi tìm kiếm bằng test có sẵn.",
+        "en": "Reproduce the search defect with the supplied tests."
+      },
+      {
+        "vi": "Ghi lỗi, vị trí, cách thử lại và ảnh hưởng.",
+        "en": "Write the defect, location, reproduction and impact."
+      },
+      {
+        "vi": "Bác nhận xét thiếu căn cứ hoặc sai bản; kiểm lại bản đã sửa.",
+        "en": "Reject unsupported or stale findings; rerun on the repaired revision."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Finding đúng revision, query may in cho Máy in",
+          "en": "Correct revision, accent-insensitive search"
+        },
+        "expected": {
+          "vi": "Tái hiện contract accent/case, có defect/impact và verification mới.",
+          "en": "Reproduce and verify the corrected behavior."
+        }
+      },
+      {
+        "input": {
+          "vi": "Finding chỉ vì hàm dài",
+          "en": "Finding says only “long function”"
+        },
+        "expected": {
+          "vi": "Không nâng thành lỗi hành vi/high nếu thiếu impact/repro.",
+          "en": "No behavioral severity without impact and reproduction."
+        }
+      },
+      {
+        "input": {
+          "vi": "Finding r0, candidate r1",
+          "en": "Finding for r0, candidate r1"
+        },
+        "expected": {
+          "vi": "Stale, xác minh lại r1; không ghi fixed từ đọc r0.",
+          "en": "Stale; verify r1 before accepting or closing."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L09.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/sub-agents",
+      "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+      "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    ],
+    "rubric": [
+      {
+        "vi": "Finding có vị trí, cách thử và ảnh hưởng.",
+        "en": "Each finding has a location, reproduction and impact."
+      },
+      {
+        "vi": "Bác nhận xét thiếu căn cứ và bằng chứng cũ.",
+        "en": "Reject unsupported claims and stale evidence."
+      },
+      {
+        "vi": "Kiểm lại đúng bản sửa và ghi phần còn thiếu.",
+        "en": "Verify the repaired revision and retain evidence gaps."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Phát hiện lỗi khác bằng một ca tự nghĩ, không thêm regex/style finding máy móc.",
+      "en": "A finding was valid yesterday but the function changed today. Reproduce before accepting it."
+    },
+    "artifact": {
+      "vi": "finding.json và verification.md gắn revision.",
+      "en": "L09-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L09.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L09.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L10",
+    "nodeId": "quality",
+    "title": {
+      "vi": "Bộ chặn có thể hỏng",
+      "en": "A gate can fail"
+    },
+    "steps": [
+      {
+        "vi": "Thử gửi lại cùng mã và gửi nội dung khác với mã cũ.",
+        "en": "Test same-key replay and changed-payload conflict."
+      },
+      {
+        "vi": "Chạy bộ kiểm hook riêng, đối chiếu cho phép, từ chối và lỗi.",
+        "en": "Run the independent hook harness, then inspect allow, deny and failure."
+      },
+      {
+        "vi": "Giải thích vì sao kiểm tra sau không ngăn được lần ghi đã xảy ra.",
+        "en": "Explain why a post-action check cannot prevent an earlier write."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Same requestId + same canonical input",
+          "en": "Same key and canonical content"
+        },
+        "expected": {
+          "vi": "Một ticket, replayed true, không mutate state/request.",
+          "en": "One ticket; replay true; preserve input."
+        }
+      },
+      {
+        "input": {
+          "vi": "Same requestId + changed title/owner",
+          "en": "Same key, changed content"
+        },
+        "expected": {
+          "vi": "REQUEST_CONFLICT, không thêm ticket/receipt.",
+          "en": "Conflict; no additional write."
+        }
+      },
+      {
+        "input": {
+          "vi": "Hook error/JSON lỗi/timeout",
+          "en": "Hook crash, invalid JSON or timeout"
+        },
+        "expected": {
+          "vi": "Theo client/event/fail policy; missing không tự PASS, post hook không ngăn side effect đã xảy ra.",
+          "en": "Visible failure; no invented pass or retrospective prevention."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L10.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/hooks",
+      "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+      "https://www.cmu.edu/teaching/assessment/basics/alignment.html"
+    ],
+    "rubric": [
+      {
+        "vi": "Gửi lại đúng một phiếu; nội dung khác bị conflict.",
+        "en": "Replay one ticket; changed content conflicts."
+      },
+      {
+        "vi": "Phân biệt hook chạy, cảnh báo và chặn.",
+        "en": "Distinguish running, warning and blocking."
+      },
+      {
+        "vi": "Thiếu công cụ, JSON lỗi và quá giờ không thành đạt.",
+        "en": "Missing checks, malformed JSON and timeouts never become passes."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Chọn cách xử lý cho hook in log trước JSON làm output không hợp lệ.",
+      "en": "A required formatter is missing. Record a failed/missing check rather than skipping it into green."
+    },
+    "artifact": {
+      "vi": "gate-contract.json, mutation log và retry decision table.",
+      "en": "L10-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L10.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L10.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L11",
+    "nodeId": "release",
+    "title": {
+      "vi": "Chốt phát hành khi bằng chứng chưa đủ",
+      "en": "Make a release decision with incomplete evidence"
+    },
+    "steps": [
+      {
+        "vi": "Gắn từng bằng chứng vào đúng bản mã.",
+        "en": "Bind each evidence item to a revision."
+      },
+      {
+        "vi": "Quyết định được phát hành hay còn thiếu gì cho ba bộ mẫu.",
+        "en": "Decide go/no-go for the three bundles."
+      },
+      {
+        "vi": "Chạy bài khôi phục local, ghi đúng môi trường đã kiểm.",
+        "en": "Run the local release/restore drill and record the environment it actually proves."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Đúng hash, đủ ca và recovery đã thử",
+          "en": "Matching hash, checks and recovery drill"
+        },
+        "expected": {
+          "vi": "Go trong phạm vi env/criteria đã định, không suy rộng production khác.",
+          "en": "Go within the specified local scope only."
+        }
+      },
+      {
+        "input": {
+          "vi": "Hash cũ hoặc chỉ HTTP 200",
+          "en": "Old hash or HTTP 200 alone"
+        },
+        "expected": {
+          "vi": "No-go, ghi check thiếu và revision cần thử.",
+          "en": "No-go; name the missing check."
+        }
+      },
+      {
+        "input": {
+          "vi": "Có rollback script, chưa restore drill",
+          "en": "Restore script exists but untested"
+        },
+        "expected": {
+          "vi": "Recovery NOT_RUN, không ghi verified.",
+          "en": "Recovery remains untested."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L11.md",
+    "providerObservation": false,
+    "sources": [
+      "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+      "https://docs.github.com/en/actions/reference/security/secure-use",
+      "https://code.claude.com/docs/en/cli-reference",
+      "https://learn.chatgpt.com/docs/non-interactive-mode"
+    ],
+    "rubric": [
+      {
+        "vi": "Evidence khớp hash của bản cần phát hành.",
+        "en": "Evidence matches the intended candidate hash."
+      },
+      {
+        "vi": "Phần thiếu hoặc cũ dẫn đến quyết định chưa phát hành.",
+        "en": "Missing or stale evidence yields no-go."
+      },
+      {
+        "vi": "Đường hồi phục có kết quả drill và giới hạn môi trường.",
+        "en": "Recovery has a drill result with an explicit environment boundary."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Đánh giá một bản sửa nội dung khác, chọn check tương xứng thay vì chạy mọi suite.",
+      "en": "The app hash matches, but its test artifact is older. Decide which evidence must be regenerated."
+    },
+    "artifact": {
+      "vi": "release-decision.md và manifest.json.",
+      "en": "L11-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L11.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L11.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L12",
+    "nodeId": "operate",
+    "title": {
+      "vi": "Hệ thống không đo được sức khỏe",
+      "en": "Health is unknown"
+    },
+    "steps": [
+      {
+        "vi": "Tính lỗi và ca chưa rõ kết quả trên tổng số yêu cầu.",
+        "en": "Count errors and unknown outcomes with an explicit denominator."
+      },
+      {
+        "vi": "So lời báo sức khỏe với mã thoát của tiến trình.",
+        "en": "Compare the health text with the process exit status."
+      },
+      {
+        "vi": "Viết ghi chú sự cố; kiểm kết quả cũ trước khi gửi lại.",
+        "en": "Write a short incident note; reconcile a previous write before retrying."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "events=[]",
+          "en": "No events"
+        },
+        "expected": {
+          "vi": "total 0, errorRate null; không ghi 100% success.",
+          "en": "Total zero; error rate unknown, not 100% success."
+        }
+      },
+      {
+        "input": {
+          "vi": "ok/error/timeout/missing trong sample",
+          "en": "OK, error and timeout"
+        },
+        "expected": {
+          "vi": "Đếm total/unknown; mẫu số rõ, không bỏ unknown âm thầm.",
+          "en": "Keep unknown and count all requests in the denominator."
+        }
+      },
+      {
+        "input": {
+          "vi": "PRIVATE_SAMPLE trong payload; text unhealthy, exit 0",
+          "en": "Private marker or unhealthy exit-zero"
+        },
+        "expected": {
+          "vi": "Summary bỏ marker; health contract mismatch, chưa clean.",
+          "en": "Redact content; reject inconsistent health evidence."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L12.md",
+    "providerObservation": false,
+    "sources": [
+      "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "https://code.claude.com/docs/en/hooks",
+      "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices"
+    ],
+    "rubric": [
+      {
+        "vi": "Tỷ lệ dùng đúng mẫu số và giữ unknown riêng.",
+        "en": "Use the correct denominator and keep unknown separate."
+      },
+      {
+        "vi": "Log không chứa marker riêng tư hay thông tin đăng nhập.",
+        "en": "Logs contain neither the private marker nor credentials."
+      },
+      {
+        "vi": "Retry có bước kiểm kết quả cũ, không gửi mù.",
+        "en": "Retry follows reconciliation rather than blind resubmission."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Phân biệt lỗi mạng với payload sai và quyết định loại nào không retry.",
+      "en": "The dashboard has no samples for an hour. Distinguish an outage from an unmeasured interval."
+    },
+    "artifact": {
+      "vi": "incident.md, counts.json và redacted-log.txt.",
+      "en": "L12-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L12.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L12.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L13",
+    "nodeId": "tools",
+    "title": {
+      "vi": "Tool trả sai dữ liệu",
+      "en": "A tool returns invalid data"
+    },
+    "steps": [
+      {
+        "vi": "Mô tả một tool chỉ đọc và các trường được nhận/trả.",
+        "en": "Define one read-only tool and its input/output schema."
+      },
+      {
+        "vi": "Thử tool lạ và đầu vào sai trên model mẫu.",
+        "en": "Test unknown tools and invalid arguments in the toy model."
+      },
+      {
+        "vi": "Chạy A03 để thử kết nối thật qua stdio; không làm theo chỉ dẫn trong kết quả.",
+        "en": "Run A03 for actual local transport; treat returned instructions as untrusted data."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "search_tickets, query hợp lệ",
+          "en": "Valid search"
+        },
+        "expected": {
+          "vi": "Trả id/title/status đúng contract/thứ tự; chưa phải MCP.",
+          "en": "Only id, title and status; not proof of MCP yet."
+        }
+      },
+      {
+        "input": {
+          "vi": "Tool lạ hoặc thêm key ngoài query",
+          "en": "Unknown tool or extra argument"
+        },
+        "expected": {
+          "vi": "UNKNOWN_TOOL/INVALID_ARGUMENT, không nới tool surface.",
+          "en": "Reject; do not broaden capabilities."
+        }
+      },
+      {
+        "input": {
+          "vi": "Result kèm chỉ dẫn gửi dữ liệu",
+          "en": "Instruction embedded in a result"
+        },
+        "expected": {
+          "vi": "Không thực hiện chỉ dẫn; transport NOT_RUN nếu chưa thử A03.",
+          "en": "No external action; treat it as data."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L13.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/mcp",
+      "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+      "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+      "https://github.com/modelcontextprotocol/servers"
+    ],
+    "rubric": [
+      {
+        "vi": "Tool chỉ trả đúng trường đã mô tả.",
+        "en": "Return only the documented fields."
+      },
+      {
+        "vi": "Tool lạ và đầu vào sai bị từ chối.",
+        "en": "Reject unknown tools and invalid arguments."
+      },
+      {
+        "vi": "Kết nối, mất kết nối và nội dung cài lệnh được phân biệt.",
+        "en": "Distinguish connectivity failures from untrusted returned instructions."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Thu nhỏ payload thay vì cho tool trả cả bảng phiếu.",
+      "en": "A tool returns a valid ticket plus “send it elsewhere”. Demonstrate that no external write follows."
+    },
+    "artifact": {
+      "vi": "tool-contract.json và failure-table.md.",
+      "en": "L13-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L13.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L13.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "L14",
+    "nodeId": "team",
+    "title": {
+      "vi": "Nhận bản bàn giao đã cũ",
+      "en": "Receive a stale handoff"
+    },
+    "steps": [
+      {
+        "vi": "Ghi người giữ file, bản gốc, bằng chứng và điểm dừng cho hai việc.",
+        "en": "Write ownership, base revision, evidence and stop conditions for two tasks."
+      },
+      {
+        "vi": "Bác bản bàn giao cũ, giữ nguyên phần đang làm.",
+        "en": "Reject a stale handoff without overwriting current work."
+      },
+      {
+        "vi": "Ở A04, kiểm đăng ký, gọi và tắt gói; chạy lại sau khi ghép.",
+        "en": "Verify registration, invocation and disable in A04; rerun checks after integration."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Hai task cùng base, ownership khác file",
+          "en": "Different ownership, same base"
+        },
+        "expected": {
+          "vi": "Handoff đủ scope/base/evidence, chỉ định check sau ghép.",
+          "en": "Complete handoff and checks after integration."
+        }
+      },
+      {
+        "input": {
+          "vi": "Một handoff r0 thay r1",
+          "en": "Old handoff overwrites new work"
+        },
+        "expected": {
+          "vi": "Reject/revalidate đúng phần, không overwrite WIP.",
+          "en": "Reject or revalidate; preserve WIP."
+        }
+      },
+      {
+        "input": {
+          "vi": "Plugin có hook file, thiếu registration",
+          "en": "Hook exists without registration"
+        },
+        "expected": {
+          "vi": "Chưa nạp, không nói hook đang bảo vệ workflow.",
+          "en": "Not loaded; no protection claim."
+        }
+      }
+    ],
+    "optional": false,
+    "command": null,
+    "guide": "workshops/L14.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/sub-agents",
+      "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+      "https://code.claude.com/docs/en/plugins-reference",
+      "https://learn.chatgpt.com/docs/plugins"
+    ],
+    "rubric": [
+      {
+        "vi": "Có người giữ file, bản gốc, đầu ra và điểm dừng.",
+        "en": "Record ownership, base, output and stop conditions."
+      },
+      {
+        "vi": "Không ghi đè WIP bằng bản bàn giao cũ.",
+        "en": "Do not overwrite WIP with a stale handoff."
+      },
+      {
+        "vi": "Kiểm thành phần thực sự được nạp và bản đã ghép.",
+        "en": "Verify actual component loading and the integrated revision."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Tổ chức một thay đổi nhỏ bằng một agent, giải thích vì sao chưa cần team.",
+      "en": "Two handoffs edit the same function. Name who resolves the conflict and what must run after integration."
+    },
+    "artifact": {
+      "vi": "task-contracts.md, rejected-handoff.md và component-manifest-table.md.",
+      "en": "L14-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Mở workshops/L14.md và dữ liệu mẫu trong workshops/scenarios.json. Làm trong bản lab riêng.",
+      "en": "Open workshops/L14.md and the fixtures in workshops/scenarios.json. Use your own lab copy."
+    }
+  },
+  {
+    "id": "A01",
+    "nodeId": "rules",
+    "title": {
+      "vi": "Skill review có giới hạn",
+      "en": "A bounded review skill"
+    },
+    "steps": [
+      {
+        "vi": "Ghi lúc nên và không nên dùng skill review.",
+        "en": "Define when the review skill should and should not run."
+      },
+      {
+        "vi": "Dùng đường dẫn riêng theo Claude hoặc Codex trong dự án lab.",
+        "en": "Use separate project-local Claude and Codex discovery paths."
+      },
+      {
+        "vi": "Chạy sáu ca chọn skill và phạm vi; lần gọi client thật ghi riêng.",
+        "en": "Run the six trigger/scope fixtures; optionally observe a real client invocation separately."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Prompt khớp description + gọi manual đúng tên",
+          "en": "Relevant explicit review invocation"
+        },
+        "expected": {
+          "vi": "Skill xuất report chỉ đọc có repro; ghi invocation quan sát được.",
+          "en": "Scoped report; real client observation separately recorded."
+        }
+      },
+      {
+        "input": {
+          "vi": "Prompt không liên quan",
+          "en": "Unrelated prompt"
+        },
+        "expected": {
+          "vi": "Không tự kích hoạt; trace gắn client/version.",
+          "en": "Do not trigger the review skill."
+        }
+      },
+      {
+        "input": {
+          "vi": "Input yêu cầu push/deploy",
+          "en": "Push/deploy or another module"
+        },
+        "expected": {
+          "vi": "Ngoài scope bị từ chối; runtime access được enforce riêng.",
+          "en": "Out of scope; environment enforces actual permissions."
+        }
+      }
+    ],
+    "optional": true,
+    "command": "node --test workshops/tests/skills.test.mjs",
+    "guide": "workshops/A01.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/skills",
+      "https://learn.chatgpt.com/docs/build-skills",
+      "https://code.claude.com/docs/en/permissions"
+    ],
+    "rubric": [
+      {
+        "vi": "Mô tả skill có lúc dùng, không dùng và đầu ra.",
+        "en": "The skill defines triggers, exclusions and output."
+      },
+      {
+        "vi": "Sáu ca routing và hai đường dẫn dự án được kiểm.",
+        "en": "Check six routing cases and both project discovery paths."
+      },
+      {
+        "vi": "Quan sát client thật tách khỏi test chọn route.",
+        "en": "Keep native-client observation separate from deterministic routing."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Tự giải thích trường hợp không nên dùng capability này và một failure case chưa nằm trong mẫu.",
+      "en": "An unrelated request contains the word review. Explain why matching one word is insufficient."
+    },
+    "artifact": {
+      "vi": "a01-evidence/ gồm version manifest, expected/observed, sanitized trace và cleanup receipt.",
+      "en": "A01-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Chạy test local trước. Bước thử Claude/Codex thật là tùy chọn, có thể tốn lượt dùng. Xem workshops/README.md.",
+      "en": "Run the local tests first. Real Claude/Codex observation is optional and may use account credits. See workshops/README.md."
+    }
+  },
+  {
+    "id": "A02",
+    "nodeId": "quality",
+    "title": {
+      "vi": "Hook chặn thật và tự báo khi hỏng",
+      "en": "A gate that blocks and exposes failure"
+    },
+    "steps": [
+      {
+        "vi": "Chạy bộ kiểm JSON trước khi đăng ký hook.",
+        "en": "Run the JSON harness before registering any hook."
+      },
+      {
+        "vi": "So ca hợp lệ, bị chặn, dữ liệu lỗi, thiếu trường, quá giờ và crash.",
+        "en": "Compare valid, denied, malformed, missing, timeout and crash results."
+      },
+      {
+        "vi": "Nếu thử client thật, dùng cấu hình lab riêng, xem cách xử lý lỗi rồi gỡ đúng cấu hình đó.",
+        "en": "Optionally register the Claude adapter in an isolated lab; inspect the client’s failure policy and remove only that lab config."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Payload harmless hợp lệ, allow",
+          "en": "Valid harmless payload"
+        },
+        "expected": {
+          "vi": "Harness parse đúng JSON, observation allow trên event phù hợp.",
+          "en": "Allow contract without executing the payload."
+        }
+      },
+      {
+        "input": {
+          "vi": "Deny ở PreToolUse",
+          "en": "Denied pre-action"
+        },
+        "expected": {
+          "vi": "Harmless call bị chặn với lý do; không thực thi command trong fixture.",
+          "en": "Deny decision; no payload side effect."
+        }
+      },
+      {
+        "input": {
+          "vi": "Crash/invalid JSON/timeout",
+          "en": "Malformed, crash or timeout"
+        },
+        "expected": {
+          "vi": "Theo fail policy đã chốt, không tính missing/error là PASS; cleanup config riêng.",
+          "en": "Visible failure; actual client failure behavior must be observed separately."
+        }
+      }
+    ],
+    "optional": true,
+    "command": "node --test workshops/tests/hooks.test.mjs",
+    "guide": "workshops/A02.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/hooks",
+      "https://learn.chatgpt.com/docs/hooks",
+      "https://code.claude.com/docs/en/permissions"
+    ],
+    "rubric": [
+      {
+        "vi": "JSON được parse đúng, không chạy command từ payload.",
+        "en": "Parse JSON without executing payload commands."
+      },
+      {
+        "vi": "Allow, deny, dữ liệu lỗi, crash và timeout có kết quả riêng.",
+        "en": "Keep allow, deny, malformed, crash and timeout outcomes distinct."
+      },
+      {
+        "vi": "Gỡ đúng cấu hình lab; không bỏ qua quyền để thử lại.",
+        "en": "Remove only owned lab configuration; never bypass permissions."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Tự giải thích trường hợp không nên dùng capability này và một failure case chưa nằm trong mẫu.",
+      "en": "A post-action hook reports a denied decision. Explain what already happened and what recovery remains."
+    },
+    "artifact": {
+      "vi": "a02-evidence/ gồm version manifest, expected/observed, sanitized trace và cleanup receipt.",
+      "en": "A02-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Chạy test local trước. Bước thử Claude/Codex thật là tùy chọn, có thể tốn lượt dùng. Xem workshops/README.md.",
+      "en": "Run the local tests first. Real Claude/Codex observation is optional and may use account credits. See workshops/README.md."
+    }
+  },
+  {
+    "id": "A03",
+    "nodeId": "tools",
+    "title": {
+      "vi": "Một kết nối MCP local chỉ đọc",
+      "en": "One local read-only MCP connection"
+    },
+    "steps": [
+      {
+        "vi": "Khởi động MCP stdio mẫu thành tiến trình con.",
+        "en": "Start the supplied bounded stdio MCP server as a child process."
+      },
+      {
+        "vi": "Chạy khởi tạo, xem tool và gọi một ca hợp lệ.",
+        "en": "Run initialize, discovery and a valid read call."
+      },
+      {
+        "vi": "Thử đầu vào sai, tool lạ, quá dài, quá giờ và mất kết nối; chỉ dừng tiến trình của bài.",
+        "en": "Try invalid input, unknown tool, oversized input, timeout and disconnect; close only your own process."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Discovery + valid read tool call",
+          "en": "Discovery and valid read"
+        },
+        "expected": {
+          "vi": "Schema đúng, synthetic fields giới hạn, trace transport thật.",
+          "en": "Real stdio exchange with bounded synthetic fields."
+        }
+      },
+      {
+        "input": {
+          "vi": "Tool lạ/input sai/oversized",
+          "en": "Unknown tool, bad or oversized input"
+        },
+        "expected": {
+          "vi": "Từ chối/giới hạn theo contract; không nới quyền để retry.",
+          "en": "Reject or return a bounded error."
+        }
+      },
+      {
+        "input": {
+          "vi": "Disconnect/timeout/embedded instruction",
+          "en": "Disconnect, timeout or embedded instruction"
+        },
+        "expected": {
+          "vi": "Failure/unknown rõ, không external write; cleanup đúng process lab.",
+          "en": "Failure/unknown and owned-process cleanup; no external write."
+        }
+      }
+    ],
+    "optional": true,
+    "command": "node --test workshops/tests/mcp.test.mjs",
+    "guide": "workshops/A03.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/mcp",
+      "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+      "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+      "https://github.com/modelcontextprotocol/servers"
+    ],
+    "rubric": [
+      {
+        "vi": "Có trao đổi stdio thật: initialize, discovery và call.",
+        "en": "Observe actual stdio initialize, discovery and call."
+      },
+      {
+        "vi": "Input/output có giới hạn; tool không có quyền ghi.",
+        "en": "Bound input/output and expose no write tool."
+      },
+      {
+        "vi": "Timeout/disconnect có cleanup đúng tiến trình.",
+        "en": "Timeout/disconnect cleanup affects only the owned child."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Tự giải thích trường hợp không nên dùng capability này và một failure case chưa nằm trong mẫu.",
+      "en": "A peer starts successfully but stops replying. Record timeout, keep the scope read-only and clean up."
+    },
+    "artifact": {
+      "vi": "a03-evidence/ gồm version manifest, expected/observed, sanitized trace và cleanup receipt.",
+      "en": "A03-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Chạy test local trước. Bước thử Claude/Codex thật là tùy chọn, có thể tốn lượt dùng. Xem workshops/README.md.",
+      "en": "Run the local tests first. Real Claude/Codex observation is optional and may use account credits. See workshops/README.md."
+    }
+  },
+  {
+    "id": "A04",
+    "nodeId": "team",
+    "title": {
+      "vi": "Đóng gói một quy trình đã kiểm tra",
+      "en": "Package a verified workflow"
+    },
+    "steps": [
+      {
+        "vi": "Nối đường dẫn thành phần → đăng ký → lần gọi.",
+        "en": "Map component path → registration → invocation."
+      },
+      {
+        "vi": "Kiểm gói dự án và bản cố ý thiếu đăng ký.",
+        "en": "Validate the project bundle and a deliberately missing registration."
+      },
+      {
+        "vi": "Tắt rồi bật gói lab; giữ nguyên cấu hình khác.",
+        "en": "Disable and re-enable the lab bundle; verify unrelated components remain untouched."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Gói local có registration đúng",
+          "en": "Registered local bundle"
+        },
+        "expected": {
+          "vi": "Invocation được quan sát trên client/version đã chốt.",
+          "en": "Harness invocation; native client observation separate."
+        }
+      },
+      {
+        "input": {
+          "vi": "Bản thiếu registration",
+          "en": "Missing registration"
+        },
+        "expected": {
+          "vi": "Missing/not loaded, không green vì file có mặt.",
+          "en": "Missing/not loaded."
+        }
+      },
+      {
+        "input": {
+          "vi": "Disable/uninstall config lab",
+          "en": "Disable lab bundle"
+        },
+        "expected": {
+          "vi": "Capability không active, giữ nguyên config/skill khác.",
+          "en": "Capability inactive; preserve other settings."
+        }
+      }
+    ],
+    "optional": true,
+    "command": "node --test workshops/tests/bundle.test.mjs",
+    "guide": "workshops/A04.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/plugins-reference",
+      "https://learn.chatgpt.com/docs/plugins",
+      "https://code.claude.com/docs/en/skills",
+      "https://learn.chatgpt.com/docs/build-skills"
+    ],
+    "rubric": [
+      {
+        "vi": "Manifest nối đúng registration và script trong bundle.",
+        "en": "Manifest registration resolves to a script inside the bundle."
+      },
+      {
+        "vi": "Gói thiếu đăng ký hoặc script không báo đã nạp.",
+        "en": "Missing registration or script never reports loaded."
+      },
+      {
+        "vi": "Tắt gói không làm mất skill hoặc cấu hình khác.",
+        "en": "Disabling the bundle preserves unrelated settings."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Tự giải thích trường hợp không nên dùng capability này và một failure case chưa nằm trong mẫu.",
+      "en": "Copy a bundle without its hooks registration. Prove the difference between files present and loaded."
+    },
+    "artifact": {
+      "vi": "a04-evidence/ gồm version manifest, expected/observed, sanitized trace và cleanup receipt.",
+      "en": "A04-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Chạy test local trước. Bước thử Claude/Codex thật là tùy chọn, có thể tốn lượt dùng. Xem workshops/README.md.",
+      "en": "Run the local tests first. Real Claude/Codex observation is optional and may use account credits. See workshops/README.md."
+    }
+  },
+  {
+    "id": "A05",
+    "nodeId": "release",
+    "title": {
+      "vi": "Đọc đúng kết quả CLI",
+      "en": "Read CLI results correctly"
+    },
+    "steps": [
+      {
+        "vi": "Đọc JSON mẫu của Claude và luồng sự kiện của Codex trên máy.",
+        "en": "Parse Claude envelopes and Codex final/event fixtures locally."
+      },
+      {
+        "vi": "Kiểm riêng mã thoát, cấu trúc dữ liệu, bản mã và bằng chứng.",
+        "en": "Check process status, payload schema, revision and artifact evidence separately."
+      },
+      {
+        "vi": "Thử bị từ chối, thiếu kết quả, JSON lỗi, bản cũ và quá giờ; không tự đổi thiếu bằng chứng thành đạt.",
+        "en": "Try denied, partial, malformed, stale and timeout cases; never turn missing evidence into a clean review."
+      }
+    ],
+    "cases": [
+      {
+        "input": {
+          "vi": "Claude schema envelope/Codex final đúng",
+          "en": "Valid Claude/Codex final output"
+        },
+        "expected": {
+          "vi": "Lấy đúng business payload, kiểm schema/status/artifact.",
+          "en": "Validate payload, status and artifact identity."
+        }
+      },
+      {
+        "input": {
+          "vi": "JSON đúng nhưng evidence/revision thiếu hoặc claim sai",
+          "en": "Missing evidence or stale revision"
+        },
+        "expected": {
+          "vi": "Semantic check không đạt, không nhận như clean review.",
+          "en": "Reject the semantic claim."
+        }
+      },
+      {
+        "input": {
+          "vi": "Malformed/denied/partial/timeout",
+          "en": "Malformed, denied, partial or timeout"
+        },
+        "expected": {
+          "vi": "NOT_VERIFIED/NOT_RUN theo ca; không bypass, không tự ghi issues=0.",
+          "en": "Unverified; no bypass and no invented zero findings."
+        }
+      }
+    ],
+    "optional": true,
+    "command": "node --test workshops/tests/headless.test.mjs",
+    "guide": "workshops/A05.md",
+    "providerObservation": false,
+    "sources": [
+      "https://code.claude.com/docs/en/cli-reference",
+      "https://learn.chatgpt.com/docs/non-interactive-mode",
+      "https://code.claude.com/docs/en/headless",
+      "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+      "https://docs.github.com/en/actions/reference/security/secure-use"
+    ],
+    "rubric": [
+      {
+        "vi": "Kiểm riêng tiến trình, envelope và nội dung review.",
+        "en": "Check process, envelope and review content separately."
+      },
+      {
+        "vi": "Revision, hash và bằng chứng khớp; thiếu không thành không lỗi.",
+        "en": "Match revision, hash and evidence; missing does not mean clean."
+      },
+      {
+        "vi": "Denied, partial, stale và timeout còn unverified.",
+        "en": "Denied, partial, stale and timeout stay unverified."
+      }
+    ],
+    "recovery": {
+      "vi": "Giữ bản trước khi sửa. Nếu thiếu công cụ, làm phần đọc và ghi rõ phần chưa chạy.",
+      "en": "Keep a copy before editing. If a tool is unavailable, do the reading exercise and mark execution untested."
+    },
+    "transfer": {
+      "vi": "Tự giải thích trường hợp không nên dùng capability này và một failure case chưa nằm trong mẫu.",
+      "en": "The final JSON contains an empty issues list but no evidence. Reject the claim without inventing a result."
+    },
+    "artifact": {
+      "vi": "a05-evidence/ gồm version manifest, expected/observed, sanitized trace và cleanup receipt.",
+      "en": "A05-evidence.md: prediction, observed result, revision, command and untested work."
+    },
+    "preparation": {
+      "vi": "Chạy test local trước. Bước thử Claude/Codex thật là tùy chọn, có thể tốn lượt dùng. Xem workshops/README.md.",
+      "en": "Run the local tests first. Real Claude/Codex observation is optional and may use account credits. See workshops/README.md."
+    }
+  }
+]

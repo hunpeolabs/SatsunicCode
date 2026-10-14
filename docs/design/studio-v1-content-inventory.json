@@ -1,0 +1,989 @@
+{
+  "source": "studio-v1.html:words and render functions",
+  "scope": "Standalone design prototype only",
+  "locales": [
+    "vi",
+    "en"
+  ],
+  "stringCountPerLocale": 194,
+  "strings": [
+    {
+      "key": "skip",
+      "vi": "Đến nội dung chính",
+      "en": "Skip to content"
+    },
+    {
+      "key": "workspace",
+      "vi": "Không gian làm việc",
+      "en": "Workspace"
+    },
+    {
+      "key": "closeNav",
+      "vi": "Đóng điều hướng",
+      "en": "Close navigation"
+    },
+    {
+      "key": "menu",
+      "vi": "Điều hướng",
+      "en": "Navigation"
+    },
+    {
+      "key": "demoSession",
+      "vi": "Phiên thiết kế",
+      "en": "Design session"
+    },
+    {
+      "key": "demoIdentity",
+      "vi": "Vai trò minh họa · không có quyền thật",
+      "en": "Illustrative role · no actual access"
+    },
+    {
+      "key": "readPlan",
+      "vi": "Đọc thiết kế kỹ thuật ↗",
+      "en": "Read technical design ↗"
+    },
+    {
+      "key": "demoTag",
+      "vi": "BẢN MẪU · DỮ LIỆU MINH HỌA",
+      "en": "PROTOTYPE · SAMPLE DATA"
+    },
+    {
+      "key": "theme",
+      "vi": "Giao diện tối",
+      "en": "Dark theme"
+    },
+    {
+      "key": "themeLight",
+      "vi": "Giao diện sáng",
+      "en": "Light theme"
+    },
+    {
+      "key": "scenarioLabel",
+      "vi": "Thử trạng thái giao diện",
+      "en": "Preview interface state"
+    },
+    {
+      "key": "noWrites",
+      "vi": "Mọi thao tác chỉ diễn ra trong bản mẫu. Tải lại sẽ đặt lại dữ liệu.",
+      "en": "All actions stay in this prototype. Reload resets the data."
+    },
+    {
+      "key": "overview",
+      "vi": "Tổng quan",
+      "en": "Overview"
+    },
+    {
+      "key": "content",
+      "vi": "Nội dung học",
+      "en": "Learning content"
+    },
+    {
+      "key": "editor",
+      "vi": "Biên tập bài học",
+      "en": "Lesson editor"
+    },
+    {
+      "key": "publications",
+      "vi": "Xuất bản",
+      "en": "Publishing"
+    },
+    {
+      "key": "community",
+      "vi": "Kiểm duyệt",
+      "en": "Moderation"
+    },
+    {
+      "key": "operations",
+      "vi": "Vận hành",
+      "en": "Operations"
+    },
+    {
+      "key": "access",
+      "vi": "Phân quyền",
+      "en": "Access"
+    },
+    {
+      "key": "audit",
+      "vi": "Nhật ký",
+      "en": "Activity log"
+    },
+    {
+      "key": "hello",
+      "vi": "Công việc cần bạn xử lý",
+      "en": "Your work, in focus"
+    },
+    {
+      "key": "overviewSub",
+      "vi": "Tập trung vào nội dung đang chờ duyệt và những điểm đang cản trở xuất bản.",
+      "en": "Review waiting content and resolve the conditions blocking publication."
+    },
+    {
+      "key": "prototype",
+      "vi": "Bản thiết kế Studio nội bộ. Các hàng đợi và số liệu dưới đây đều là dữ liệu minh họa; không phản ánh production.",
+      "en": "Internal Studio design. All queue entries and numbers below are illustrative and do not reflect production."
+    },
+    {
+      "key": "queue",
+      "vi": "Chờ kiểm duyệt",
+      "en": "Awaiting moderation"
+    },
+    {
+      "key": "review",
+      "vi": "Chờ duyệt nội dung",
+      "en": "Content to review"
+    },
+    {
+      "key": "reviewType",
+      "vi": "Đánh giá",
+      "en": "Review"
+    },
+    {
+      "key": "blocked",
+      "vi": "Vướng điều kiện xuất bản",
+      "en": "Publication blockers"
+    },
+    {
+      "key": "providers",
+      "vi": "AI / thực thi mã",
+      "en": "AI / code execution"
+    },
+    {
+      "key": "unavailable",
+      "vi": "Chưa sẵn sàng",
+      "en": "Not ready"
+    },
+    {
+      "key": "sample",
+      "vi": "Dữ liệu minh họa",
+      "en": "Sample data"
+    },
+    {
+      "key": "viewQueue",
+      "vi": "Mở hàng đợi",
+      "en": "Open queue"
+    },
+    {
+      "key": "assigned",
+      "vi": "Việc cần xử lý",
+      "en": "Work to pick up"
+    },
+    {
+      "key": "assignedSub",
+      "vi": "Một nơi để tiếp tục công việc đang dang dở.",
+      "en": "Continue where you left off."
+    },
+    {
+      "key": "view",
+      "vi": "Xem chi tiết",
+      "en": "View details"
+    },
+    {
+      "key": "draft",
+      "vi": "Bản nháp",
+      "en": "Draft"
+    },
+    {
+      "key": "waiting",
+      "vi": "Chờ duyệt",
+      "en": "Awaiting review"
+    },
+    {
+      "key": "readiness",
+      "vi": "Điều kiện cần hoàn tất",
+      "en": "Conditions to resolve"
+    },
+    {
+      "key": "readinessSub",
+      "vi": "Kiểm tra điều kiện backend trước khi mở tính năng.",
+      "en": "Verify backend readiness before enabling a feature."
+    },
+    {
+      "key": "runner",
+      "vi": "Thực thi và chấm mã",
+      "en": "Code execution and grading"
+    },
+    {
+      "key": "runnerDetail",
+      "vi": "Chưa có runner được duyệt. Không tạo kết quả chấm.",
+      "en": "No approved runner. No grading result can be created."
+    },
+    {
+      "key": "ai",
+      "vi": "Ask Satsunic",
+      "en": "Ask Satsunic"
+    },
+    {
+      "key": "aiDetail",
+      "vi": "Backend hiện trả về trạng thái chưa khả dụng.",
+      "en": "The exported flow currently returns unavailable."
+    },
+    {
+      "key": "roles",
+      "vi": "Quyền truy cập Studio",
+      "en": "Studio access"
+    },
+    {
+      "key": "rolesDetail",
+      "vi": "Cần cấp quyền có phạm vi từ server.",
+      "en": "Scoped access must be granted by the server."
+    },
+    {
+      "key": "recent",
+      "vi": "Hoạt động minh họa",
+      "en": "Sample activity"
+    },
+    {
+      "key": "recentDetail",
+      "vi": "Đầu việc, phiên bản và kết quả xác nhận luôn đi cùng nhau.",
+      "en": "Work items, revisions and acknowledged results stay connected."
+    },
+    {
+      "key": "lesson",
+      "vi": "Bài học",
+      "en": "Lesson"
+    },
+    {
+      "key": "challenge",
+      "vi": "Bài tập",
+      "en": "Challenge"
+    },
+    {
+      "key": "track",
+      "vi": "Lộ trình",
+      "en": "Roadmap"
+    },
+    {
+      "key": "translations",
+      "vi": "Bản dịch",
+      "en": "Translations"
+    },
+    {
+      "key": "contentSub",
+      "vi": "Quản lý bản nháp, quyền nội dung và phiên bản đã xuất bản.",
+      "en": "Manage drafts, content rights and published revisions."
+    },
+    {
+      "key": "search",
+      "vi": "Tìm trong danh sách minh họa",
+      "en": "Search sample list"
+    },
+    {
+      "key": "allStates",
+      "vi": "Tất cả trạng thái",
+      "en": "All states"
+    },
+    {
+      "key": "name",
+      "vi": "Tên nội dung",
+      "en": "Content name"
+    },
+    {
+      "key": "type",
+      "vi": "Loại",
+      "en": "Type"
+    },
+    {
+      "key": "state",
+      "vi": "Trạng thái",
+      "en": "State"
+    },
+    {
+      "key": "revision",
+      "vi": "Phiên bản",
+      "en": "Revision"
+    },
+    {
+      "key": "action",
+      "vi": "Thao tác",
+      "en": "Action"
+    },
+    {
+      "key": "edit",
+      "vi": "Biên tập",
+      "en": "Edit"
+    },
+    {
+      "key": "reference",
+      "vi": "Chỉ tham khảo",
+      "en": "Reference only"
+    },
+    {
+      "key": "previewState",
+      "vi": "Nội dung thử nghiệm",
+      "en": "Content preview"
+    },
+    {
+      "key": "rowsNote",
+      "vi": "Ví dụ bố cục. Danh sách thực tế cần API phân trang có kiểm tra quyền.",
+      "en": "Layout examples. Actual lists need an authorized paginated API."
+    },
+    {
+      "key": "editorSub",
+      "vi": "Bản nháp tách khỏi nội dung người học đang xem.",
+      "en": "Drafts stay separate from what learners see."
+    },
+    {
+      "key": "backContent",
+      "vi": "← Danh sách nội dung",
+      "en": "← Content list"
+    },
+    {
+      "key": "save",
+      "vi": "Giữ bản nháp trong phiên",
+      "en": "Keep draft in session"
+    },
+    {
+      "key": "preview",
+      "vi": "Xem trước",
+      "en": "Preview"
+    },
+    {
+      "key": "submitReview",
+      "vi": "Thử gửi duyệt",
+      "en": "Try review submission"
+    },
+    {
+      "key": "title",
+      "vi": "Tên bài học",
+      "en": "Lesson title"
+    },
+    {
+      "key": "outcome",
+      "vi": "Mục tiêu học tập",
+      "en": "Learning outcome"
+    },
+    {
+      "key": "body",
+      "vi": "Nội dung",
+      "en": "Content"
+    },
+    {
+      "key": "locale",
+      "vi": "Ngôn ngữ nội dung",
+      "en": "Content language"
+    },
+    {
+      "key": "vi",
+      "vi": "Tiếng Việt",
+      "en": "Vietnamese"
+    },
+    {
+      "key": "en",
+      "vi": "Tiếng Anh",
+      "en": "English"
+    },
+    {
+      "key": "rights",
+      "vi": "Nguồn và quyền sử dụng",
+      "en": "Source and usage rights"
+    },
+    {
+      "key": "rightsValue",
+      "vi": "Nội dung nguyên bản HunpeoLabs — cần duyệt chuyên môn",
+      "en": "Original HunpeoLabs content — specialist review needed"
+    },
+    {
+      "key": "saveHelp",
+      "vi": "Bản mẫu chỉ giữ nội dung trong bộ nhớ của trang.",
+      "en": "This prototype keeps content only in page memory."
+    },
+    {
+      "key": "validation",
+      "vi": "Kiểm tra trước khi duyệt",
+      "en": "Before review"
+    },
+    {
+      "key": "schema",
+      "vi": "Cấu trúc nội dung",
+      "en": "Content schema"
+    },
+    {
+      "key": "notExecuted",
+      "vi": "Chưa chạy kiểm tra",
+      "en": "Validation not run"
+    },
+    {
+      "key": "translation",
+      "vi": "Bản dịch VI / EN",
+      "en": "VI / EN translation"
+    },
+    {
+      "key": "needsReview",
+      "vi": "Cần người duyệt",
+      "en": "Human review needed"
+    },
+    {
+      "key": "dependency",
+      "vi": "Liên kết bài tập",
+      "en": "Challenge link"
+    },
+    {
+      "key": "previewLabel",
+      "vi": "Bản xem trước dành cho người học",
+      "en": "Learner preview"
+    },
+    {
+      "key": "previewHelp",
+      "vi": "Bản mẫu hiển thị văn bản an toàn; renderer dùng chung sẽ được xây ở giai đoạn 2.",
+      "en": "This prototype renders safe text. A shared renderer is planned for phase 2."
+    },
+    {
+      "key": "saved",
+      "vi": "Đã giữ bản nháp trong phiên thiết kế. Chưa lưu lên server.",
+      "en": "Draft kept in this design session. Not saved to the server."
+    },
+    {
+      "key": "submitNote",
+      "vi": "Mô phỏng gửi duyệt. Bản thật cần kiểm tra schema, quyền nội dung và revision trước khi tiếp nhận.",
+      "en": "Review submission simulated. The actual system must validate schema, rights and revision before accepting it."
+    },
+    {
+      "key": "communitySub",
+      "vi": "Xem nội dung, kiểm tra ảnh hưởng công khai và ghi rõ lý do quyết định.",
+      "en": "Inspect content, check its public effect and explain the decision."
+    },
+    {
+      "key": "company",
+      "vi": "Công ty",
+      "en": "Company"
+    },
+    {
+      "key": "salary",
+      "vi": "Thu nhập",
+      "en": "Compensation"
+    },
+    {
+      "key": "report",
+      "vi": "Báo cáo",
+      "en": "Report"
+    },
+    {
+      "key": "case",
+      "vi": "Đóng góp",
+      "en": "Contribution"
+    },
+    {
+      "key": "context",
+      "vi": "Ngữ cảnh",
+      "en": "Context"
+    },
+    {
+      "key": "openCase",
+      "vi": "Mở hồ sơ",
+      "en": "Open case"
+    },
+    {
+      "key": "caseTitle",
+      "vi": "Đánh giá công ty minh họa",
+      "en": "Illustrative company review"
+    },
+    {
+      "key": "caseSub",
+      "vi": "Hồ sơ minh họa · chưa có quyết định thật",
+      "en": "Sample case · no actual decision"
+    },
+    {
+      "key": "backQueue",
+      "vi": "← Hàng đợi kiểm duyệt",
+      "en": "← Moderation queue"
+    },
+    {
+      "key": "publicPreview",
+      "vi": "Người đọc sẽ thấy",
+      "en": "What readers will see"
+    },
+    {
+      "key": "caseHeadline",
+      "vi": "Quy trình phỏng vấn rõ ràng",
+      "en": "A clear interview process"
+    },
+    {
+      "key": "caseBody",
+      "vi": "Nội dung tổng hợp dùng để minh họa cách đọc một review. Không phải đánh giá của người dùng thật.",
+      "en": "Synthetic content illustrating how a review is inspected. This is not a real user review."
+    },
+    {
+      "key": "casePros",
+      "vi": "Điểm tích cực",
+      "en": "What went well"
+    },
+    {
+      "key": "caseCons",
+      "vi": "Điểm cần cải thiện",
+      "en": "What could improve"
+    },
+    {
+      "key": "caseConsText",
+      "vi": "Nên thông báo kết quả sớm hơn.",
+      "en": "Communicate the result sooner."
+    },
+    {
+      "key": "privacy",
+      "vi": "Thông tin người gửi không xuất hiện trong bản xem trước công khai.",
+      "en": "Contributor identity does not appear in the public preview."
+    },
+    {
+      "key": "decision",
+      "vi": "Quyết định",
+      "en": "Decision"
+    },
+    {
+      "key": "approve",
+      "vi": "Duyệt đăng",
+      "en": "Approve publication"
+    },
+    {
+      "key": "changes",
+      "vi": "Yêu cầu chỉnh sửa",
+      "en": "Request changes"
+    },
+    {
+      "key": "reject",
+      "vi": "Từ chối",
+      "en": "Reject"
+    },
+    {
+      "key": "checklist",
+      "vi": "Kiểm tra trước khi quyết định",
+      "en": "Before deciding"
+    },
+    {
+      "key": "piiCheck",
+      "vi": "Thông tin dễ nhận diện",
+      "en": "Identifying information"
+    },
+    {
+      "key": "policyCheck",
+      "vi": "Nội dung phù hợp quy định",
+      "en": "Policy compliance"
+    },
+    {
+      "key": "sourceCheck",
+      "vi": "Nguồn và phạm vi công khai",
+      "en": "Source and public scope"
+    },
+    {
+      "key": "checkRequired",
+      "vi": "Cần kiểm tra",
+      "en": "Review needed"
+    },
+    {
+      "key": "effectApprove",
+      "vi": "Mô phỏng duyệt review phiên bản r3. Bản thật sẽ tạo bản công khai và cập nhật thống kê công ty.",
+      "en": "Simulate approving review r3. The actual system would create a public projection and update company statistics."
+    },
+    {
+      "key": "effectChanges",
+      "vi": "Mô phỏng yêu cầu chỉnh sửa review r3. Bản thật sẽ ẩn nội dung công khai nếu đang hiển thị.",
+      "en": "Simulate requesting changes to review r3. The actual system would hide its public content if currently visible."
+    },
+    {
+      "key": "effectReject",
+      "vi": "Mô phỏng từ chối review r3. Bản thật sẽ không hiển thị review công khai.",
+      "en": "Simulate rejecting review r3. The actual system would not display the review publicly."
+    },
+    {
+      "key": "decisionTitle",
+      "vi": "Xem lại quyết định",
+      "en": "Review the decision"
+    },
+    {
+      "key": "dialogDemo",
+      "vi": "Đây là mô phỏng. Không xuất bản hoặc thay đổi dữ liệu thật.",
+      "en": "This is a simulation. No actual content is published or changed."
+    },
+    {
+      "key": "reason",
+      "vi": "Lý do gửi cho người đóng góp",
+      "en": "Reason shared with the contributor"
+    },
+    {
+      "key": "reasonHelp",
+      "vi": "5–500 ký tự. Không nhập ghi chú nội bộ hoặc thông tin nhận diện.",
+      "en": "5–500 characters. Do not include internal notes or identifying information."
+    },
+    {
+      "key": "cancel",
+      "vi": "Hủy",
+      "en": "Cancel"
+    },
+    {
+      "key": "confirmDemo",
+      "vi": "Xác nhận trong bản mẫu",
+      "en": "Confirm in prototype"
+    },
+    {
+      "key": "decisionDone",
+      "vi": "Đã mô phỏng quyết định. Dữ liệu thật chưa thay đổi.",
+      "en": "Decision simulated. Actual data has not changed."
+    },
+    {
+      "key": "operationsSub",
+      "vi": "Đọc trạng thái quan sát được, thời điểm kiểm tra và điều kiện mở tính năng.",
+      "en": "Inspect observed state, verification time and activation conditions."
+    },
+    {
+      "key": "unknown",
+      "vi": "Chưa kiểm chứng",
+      "en": "Not verified"
+    },
+    {
+      "key": "sourceCode",
+      "vi": "Theo mã nguồn hiện tại",
+      "en": "According to current source"
+    },
+    {
+      "key": "live",
+      "vi": "Trạng thái production",
+      "en": "Production status"
+    },
+    {
+      "key": "liveUnknown",
+      "vi": "Chưa đọc lại từ nhà cung cấp trong lượt này.",
+      "en": "Provider state was not read back in this session."
+    },
+    {
+      "key": "backend",
+      "vi": "Backend cộng đồng",
+      "en": "Community backend"
+    },
+    {
+      "key": "backendDetail",
+      "vi": "Có kiểm tra quyền, revision và chống lặp. Production cần xác minh kích hoạt.",
+      "en": "Authorization, revisions and replay protection exist. Production activation needs verification."
+    },
+    {
+      "key": "opsNotice",
+      "vi": "Màn hình vận hành chỉ đọc ở giai đoạn 1. Cấu hình hiện diện không đồng nghĩa dịch vụ hoạt động.",
+      "en": "Operations is read-only in phase 1. Configured does not mean operational."
+    },
+    {
+      "key": "accessSub",
+      "vi": "Phân quyền theo nhiệm vụ và phạm vi dữ liệu.",
+      "en": "Permissions follow tasks and data scope."
+    },
+    {
+      "key": "accessNotice",
+      "vi": "Thiết kế đề xuất cho giai đoạn 3. Chưa có người dùng hay quyền nào được cấp từ bản mẫu.",
+      "en": "Proposed phase 3 design. No users or permissions are created by this prototype."
+    },
+    {
+      "key": "capability",
+      "vi": "Nhiệm vụ",
+      "en": "Task"
+    },
+    {
+      "key": "scope",
+      "vi": "Phạm vi",
+      "en": "Scope"
+    },
+    {
+      "key": "editorRole",
+      "vi": "Biên tập viên",
+      "en": "Content editor"
+    },
+    {
+      "key": "publisherRole",
+      "vi": "Người duyệt / xuất bản",
+      "en": "Reviewer / publisher"
+    },
+    {
+      "key": "moderatorRole",
+      "vi": "Kiểm duyệt viên",
+      "en": "Community moderator"
+    },
+    {
+      "key": "salaryRole",
+      "vi": "Người duyệt thu nhập",
+      "en": "Compensation reviewer"
+    },
+    {
+      "key": "opsRole",
+      "vi": "Người vận hành",
+      "en": "Operator"
+    },
+    {
+      "key": "editorScope",
+      "vi": "Bản nháp được phân công",
+      "en": "Assigned content drafts"
+    },
+    {
+      "key": "publisherScope",
+      "vi": "Phiên bản đã duyệt, đúng hash",
+      "en": "Approved revisions with exact hashes"
+    },
+    {
+      "key": "moderatorScope",
+      "vi": "Công ty / review / báo cáo",
+      "en": "Companies / reviews / reports"
+    },
+    {
+      "key": "salaryScope",
+      "vi": "Thu nhập riêng tư, cấp quyền riêng",
+      "en": "Private compensation, separate grant"
+    },
+    {
+      "key": "opsScope",
+      "vi": "Trạng thái dịch vụ, không có khóa bí mật",
+      "en": "Service state; no secret keys"
+    },
+    {
+      "key": "safeguards",
+      "vi": "Quy tắc cấp quyền",
+      "en": "Access safeguards"
+    },
+    {
+      "key": "noSelf",
+      "vi": "Không tự cấp hoặc tự duyệt quyền",
+      "en": "No self-grant or self-approval"
+    },
+    {
+      "key": "lastOwner",
+      "vi": "Bảo vệ owner cuối cùng",
+      "en": "Protect the last owner"
+    },
+    {
+      "key": "expiry",
+      "vi": "Kiểm tra hết hạn và thu hồi ở server",
+      "en": "Enforce expiry and revocation on the server"
+    },
+    {
+      "key": "anonymous",
+      "vi": "Tách ánh xạ danh tính người đóng góp",
+      "en": "Separate contributor identity mappings"
+    },
+    {
+      "key": "auditSub",
+      "vi": "Theo dõi thao tác đã được server xác nhận, trong phạm vi được phép.",
+      "en": "Inspect server-acknowledged actions within your permitted scope."
+    },
+    {
+      "key": "auditNotice",
+      "vi": "Các sự kiện dưới đây là minh họa. Nhật ký thật cần API đọc có phân quyền và dữ liệu được che phù hợp.",
+      "en": "These events are illustrative. Actual logs need an authorized API and appropriate redaction."
+    },
+    {
+      "key": "audit1",
+      "vi": "Duyệt bản nháp bài học",
+      "en": "Reviewed a lesson draft"
+    },
+    {
+      "key": "audit2",
+      "vi": "Yêu cầu chỉnh sửa review",
+      "en": "Requested changes to a review"
+    },
+    {
+      "key": "audit3",
+      "vi": "Phát hiện xung đột phiên bản",
+      "en": "Detected a revision conflict"
+    },
+    {
+      "key": "auditMeta",
+      "vi": "Ví dụ · không có actor hoặc thời điểm thật",
+      "en": "Illustrative · no actual actor or timestamp"
+    },
+    {
+      "key": "publicationSub",
+      "vi": "Duyệt đúng phiên bản và kiểm tra tác động trước khi xuất bản.",
+      "en": "Review the exact revision and its impact before publishing."
+    },
+    {
+      "key": "publicationNotice",
+      "vi": "Cơ chế xuất bản chưa được triển khai. Bản mẫu mô tả quy trình giai đoạn 2.",
+      "en": "Publishing is not implemented. This prototype describes the phase 2 workflow."
+    },
+    {
+      "key": "stage1",
+      "vi": "Soạn nội dung",
+      "en": "Author"
+    },
+    {
+      "key": "stage2",
+      "vi": "Kiểm tra",
+      "en": "Validate"
+    },
+    {
+      "key": "stage3",
+      "vi": "Duyệt phiên bản",
+      "en": "Review revision"
+    },
+    {
+      "key": "stage4",
+      "vi": "Xuất bản",
+      "en": "Publish"
+    },
+    {
+      "key": "manifest",
+      "vi": "Bản phát hành",
+      "en": "Release manifest"
+    },
+    {
+      "key": "hashBound",
+      "vi": "Duyệt gắn với nội dung và phụ thuộc cụ thể. Sửa bản nháp làm mất hiệu lực duyệt.",
+      "en": "Approval is bound to exact content and dependencies. Editing a draft invalidates it."
+    },
+    {
+      "key": "restore",
+      "vi": "Khôi phục bằng bản xuất bản mới",
+      "en": "Restore through a new publication"
+    },
+    {
+      "key": "restoreDetail",
+      "vi": "Giữ lịch sử, kiểm tra phiên bản hiện tại và không ghi lại tiến độ cũ.",
+      "en": "Preserve history, check the current version and keep old progress intact."
+    },
+    {
+      "key": "normal",
+      "vi": "Bình thường",
+      "en": "Normal"
+    },
+    {
+      "key": "loading",
+      "vi": "Đang tải",
+      "en": "Loading"
+    },
+    {
+      "key": "empty",
+      "vi": "Không có kết quả",
+      "en": "No results"
+    },
+    {
+      "key": "error",
+      "vi": "Lỗi tải dữ liệu",
+      "en": "Load error"
+    },
+    {
+      "key": "offline",
+      "vi": "Mất kết nối",
+      "en": "Offline"
+    },
+    {
+      "key": "conflict",
+      "vi": "Xung đột phiên bản",
+      "en": "Revision conflict"
+    },
+    {
+      "key": "forbidden",
+      "vi": "Không có quyền",
+      "en": "Access denied"
+    },
+    {
+      "key": "stale",
+      "vi": "Dữ liệu cũ",
+      "en": "Stale data"
+    },
+    {
+      "key": "partial",
+      "vi": "Dữ liệu chưa đủ",
+      "en": "Partial data"
+    },
+    {
+      "key": "loadingBody",
+      "vi": "Đang tải dữ liệu minh họa…",
+      "en": "Loading sample data…"
+    },
+    {
+      "key": "emptyBody",
+      "vi": "Không có mục phù hợp bộ lọc hiện tại.",
+      "en": "No items match the current filters."
+    },
+    {
+      "key": "errorBody",
+      "vi": "Chưa tải được danh sách. Thử lại để tiếp tục.",
+      "en": "The list could not be loaded. Retry to continue."
+    },
+    {
+      "key": "offlineBody",
+      "vi": "Mất kết nối. Chưa có thay đổi nào được gửi. Nội dung đang sửa vẫn ở trong phiên này.",
+      "en": "Connection lost. No changes were sent. Your edits remain in this session."
+    },
+    {
+      "key": "conflictBody",
+      "vi": "Nội dung đã thay đổi. Tải phiên bản mới trước khi quyết định lại.",
+      "en": "This content changed. Load the latest revision before deciding again."
+    },
+    {
+      "key": "forbiddenBody",
+      "vi": "Tài khoản hiện không có quyền truy cập nội dung này.",
+      "en": "This account does not have permission to access this content."
+    },
+    {
+      "key": "staleBody",
+      "vi": "Dữ liệu đang xem chưa được cập nhật. Tải lại trước khi quyết định.",
+      "en": "The displayed data is out of date. Reload before deciding."
+    },
+    {
+      "key": "partialBody",
+      "vi": "Chỉ có một phần dữ liệu minh họa. Chưa đủ để kết luận trạng thái hệ thống.",
+      "en": "Only part of the sample data is available. System state cannot be concluded."
+    },
+    {
+      "key": "retry",
+      "vi": "Thử lại bản mẫu",
+      "en": "Retry prototype"
+    },
+    {
+      "key": "reset",
+      "vi": "Đặt lại bộ lọc",
+      "en": "Reset filters"
+    },
+    {
+      "key": "reload",
+      "vi": "Tải phiên bản mới",
+      "en": "Load latest revision"
+    },
+    {
+      "key": "accessHelp",
+      "vi": "Bản thật cần người quản lý cấp đúng phạm vi quyền. Bản mẫu không cấp quyền.",
+      "en": "The actual system needs a manager to grant the appropriate scope. This prototype grants no access."
+    },
+    {
+      "key": "salaryInfo",
+      "vi": "Bản ghi lương luôn riêng tư. Duyệt một bản ghi chưa chắc làm đổi thống kê công khai.",
+      "en": "Salary records remain private. Approving one record may not change public statistics."
+    },
+    {
+      "key": "salaryExample",
+      "vi": "Ví dụ: 30.000.000 VND/tháng × 13 kỳ = 390.000.000 VND/năm, trước thuế. Không phải dữ liệu người dùng.",
+      "en": "Example: 30,000,000 VND/month × 13 periods = 390,000,000 VND/year, gross. Not user data."
+    },
+    {
+      "key": "salaryPrivacy",
+      "vi": "Chỉ công bố khi đủ điều kiện riêng tư: ít nhất 10 người khác nhau, đúng cohort và quy tắc cập nhật snapshot.",
+      "en": "Publication requires privacy eligibility: at least 10 distinct contributors, the same cohort and snapshot update rules."
+    },
+    {
+      "key": "reportInfo",
+      "vi": "Duyệt báo cáo nghĩa là chấp nhận báo cáo và gỡ review công khai; không phải đăng báo cáo.",
+      "en": "Upholding a report removes the public review; it does not publish the report."
+    },
+    {
+      "key": "companyInfo",
+      "vi": "Kiểm tra nguồn, quyền logo và thông tin liên hệ công khai. Công ty đã xuất bản cần quy trình tác động riêng để gỡ.",
+      "en": "Check provenance, logo rights and public contact information. Removing a published company needs a separate impact workflow."
+    },
+    {
+      "key": "toReview",
+      "vi": "Xem ví dụ review",
+      "en": "View review example"
+    },
+    {
+      "key": "emptySearch",
+      "vi": "Không tìm thấy nội dung minh họa phù hợp.",
+      "en": "No matching sample content."
+    },
+    {
+      "key": "reasonInvalid",
+      "vi": "Nhập lý do có ít nhất 5 ký tự có nghĩa.",
+      "en": "Enter a meaningful reason of at least 5 characters."
+    }
+  ],
+  "dynamicValues": [
+    "synthetic counts 04/02/03 explicitly labeled sample",
+    "draft title/outcome/body rendered with escaping or textContent",
+    "immutable sample resource/revision IDs",
+    "NOT_VERIFIED readiness code",
+    "SatsunicCode / STUDIO brand",
+    "VI/EN language toggle"
+  ]
+}

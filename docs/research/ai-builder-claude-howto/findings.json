@@ -1,0 +1,491 @@
+[
+  {
+    "id": "F01",
+    "severity_for_curriculum_import": "HIGH",
+    "title": "Thứ tự skill tự mâu thuẫn",
+    "evidence": "Dòng 96 nói enterprise > personal > project; dòng 682 nói project thắng mặc định.",
+    "source_refs": [
+      {
+        "path": "03-skills/README.md",
+        "start": 96,
+        "end": 108,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/03-skills/README.md#L96-L108"
+      },
+      {
+        "path": "03-skills/README.md",
+        "start": 680,
+        "end": 699,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/03-skills/README.md#L680-L699"
+      }
+    ],
+    "decision": "Đối chiếu O01 và thử discovery; không dạy skillOverrides khi chưa có reference/runtime tương ứng.",
+    "node_ids": [
+      "rules"
+    ],
+    "official_refs": [
+      "O01"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F02",
+    "severity_for_curriculum_import": "HIGH",
+    "title": "allowed-tools không phải tool whitelist",
+    "evidence": "Chú thích trường allowed-tools nói restrict; giải thích khác trong cùng repo/quiz.",
+    "source_refs": [
+      {
+        "path": "03-skills/README.md",
+        "start": 148,
+        "end": 184,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/03-skills/README.md#L148-L184"
+      }
+    ],
+    "decision": "Giải thích đây là permission grant của Claude, dùng quyền/sandbox thực và adapter riêng Codex.",
+    "node_ids": [
+      "rules",
+      "security"
+    ],
+    "official_refs": [
+      "O01",
+      "O09",
+      "O13"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F03",
+    "severity_for_curriculum_import": "HIGH",
+    "title": "JSON parse và audit raw command không hợp làm security boundary",
+    "evidence": "sed không xử lý JSON escaped quotes đầy đủ; command raw được append vào audit.",
+    "source_refs": [
+      {
+        "path": "06-hooks/pre-tool-check.sh",
+        "start": 42,
+        "end": 69,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/06-hooks/pre-tool-check.sh#L42-L69"
+      }
+    ],
+    "decision": "Viết parser JSON và log tối thiểu, test malformed/quotes; không dùng command blacklist để hứa isolation.",
+    "node_ids": [
+      "security",
+      "quality",
+      "operate"
+    ],
+    "official_refs": [
+      "O05",
+      "O23"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F04",
+    "severity_for_curriculum_import": "HIGH",
+    "title": "Cảnh báo vẫn allow",
+    "evidence": "Warning patterns gồm destructive operations; cuối script exit 0.",
+    "source_refs": [
+      {
+        "path": "06-hooks/pre-tool-check.sh",
+        "start": 89,
+        "end": 130,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/06-hooks/pre-tool-check.sh#L89-L130"
+      }
+    ],
+    "decision": "Dạy WARN khác DENY; chỉ harmless fixtures, kiểm event-specific decision.",
+    "node_ids": [
+      "security",
+      "quality"
+    ],
+    "official_refs": [
+      "O05",
+      "O09"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F05",
+    "severity_for_curriculum_import": "MEDIUM",
+    "title": "Pre-commit sample không filter command",
+    "evidence": "Comment nói kiểm git commit nhưng implementation không đọc stdin hoặc command; không có test runner vẫn in All tests passed.",
+    "source_refs": [
+      {
+        "path": "06-hooks/pre-commit.sh",
+        "start": 1,
+        "end": 54,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/06-hooks/pre-commit.sh#L1-L54"
+      }
+    ],
+    "decision": "Filter theo event input đúng, runner missing=NOT_RUN; không trigger tests trên mọi Bash.",
+    "node_ids": [
+      "quality"
+    ],
+    "official_refs": [
+      "O05"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F06",
+    "severity_for_curriculum_import": "HIGH",
+    "title": "Scanner vắng có thể được báo pass",
+    "evidence": "ISSUES_FOUND khởi tạo 0; các scanner guarded bởi command -v, final passed khi không tìm issue.",
+    "source_refs": [
+      {
+        "path": "06-hooks/dependency-check.sh",
+        "start": 136,
+        "end": 162,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/06-hooks/dependency-check.sh#L136-L162"
+      }
+    ],
+    "decision": "Phân biệt absent/error/clean/findings; không dùng script như bằng chứng dependencies an toàn.",
+    "node_ids": [
+      "quality",
+      "release"
+    ],
+    "official_refs": [
+      "O05",
+      "O11"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F07",
+    "severity_for_curriculum_import": "HIGH",
+    "title": "Notify sample có side effect mà không xác minh thành công",
+    "evidence": "Không filter git push từ input trong implementation; curl không kiểm status trước câu sent; nội suy commit message vào JSON.",
+    "source_refs": [
+      {
+        "path": "06-hooks/notify-team.sh",
+        "start": 1,
+        "end": 39,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/06-hooks/notify-team.sh#L1-L39"
+      }
+    ],
+    "decision": "Chỉ preview payload giả, JSON serialization đúng, confirmation sau provider response; gửi thật ngoài phạm vi.",
+    "node_ids": [
+      "operate"
+    ],
+    "official_refs": [
+      "O05",
+      "O23"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F08",
+    "severity_for_curriculum_import": "HIGH",
+    "title": "File plugin tồn tại chưa có nghĩa đã đăng ký",
+    "evidence": "Manifest chỉ identity; bundles không có hooks/hooks.json/.mcp.json hay trường registration tương ứng.",
+    "source_refs": [
+      {
+        "path": "07-plugins/pr-review/.claude-plugin/plugin.json",
+        "start": 1,
+        "end": 9,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/07-plugins/pr-review/.claude-plugin/plugin.json#L1-L9"
+      },
+      {
+        "path": "07-plugins/pr-review",
+        "inspection": "DIRECTORY_INVENTORY_NO_DEFAULT_HOOKS_OR_MCP_CONFIG",
+        "url": "https://github.com/luongnv89/claude-howto/tree/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/07-plugins/pr-review"
+      },
+      {
+        "path": "07-plugins/documentation",
+        "inspection": "DIRECTORY_INVENTORY_NO_DEFAULT_HOOKS_OR_MCP_CONFIG",
+        "url": "https://github.com/luongnv89/claude-howto/tree/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/07-plugins/documentation"
+      },
+      {
+        "path": "07-plugins/devops-automation",
+        "inspection": "DIRECTORY_INVENTORY_NO_DEFAULT_HOOKS_OR_MCP_CONFIG",
+        "url": "https://github.com/luongnv89/claude-howto/tree/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/07-plugins/devops-automation"
+      }
+    ],
+    "decision": "Bài component-path/registration/invocation; không import nguyên bundle với lời hứa hoạt động.",
+    "node_ids": [
+      "team"
+    ],
+    "official_refs": [
+      "O06",
+      "O19"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F09",
+    "severity_for_curriculum_import": "MEDIUM",
+    "title": "Author field chưa chứng minh provenance",
+    "evidence": "author.name là Anthropic trong repo cộng đồng.",
+    "source_refs": [
+      {
+        "path": "07-plugins/pr-review/.claude-plugin/plugin.json",
+        "start": 1,
+        "end": 9,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/07-plugins/pr-review/.claude-plugin/plugin.json#L1-L9"
+      }
+    ],
+    "decision": "Attribution đúng tác giả/source; Feedcode tự viết ví dụ, không gọi official Anthropic plugin.",
+    "node_ids": [
+      "team"
+    ],
+    "official_refs": [
+      "O06"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F10",
+    "severity_for_curriculum_import": "HIGH",
+    "title": "Health report/smoke test chưa là release gate",
+    "evidence": "Script in unhealthy rồi tiếp tục, không tổng hợp failing exit; post-deploy có smoke test TODO.",
+    "source_refs": [
+      {
+        "path": "07-plugins/devops-automation/scripts/health-check.sh",
+        "start": 1,
+        "end": 28,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/07-plugins/devops-automation/scripts/health-check.sh#L1-L28"
+      },
+      {
+        "path": "07-plugins/devops-automation/hooks/post-deploy.js",
+        "start": 18,
+        "end": 34,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/07-plugins/devops-automation/hooks/post-deploy.js#L18-L34"
+      }
+    ],
+    "decision": "Expected exit/state contract và restore/smoke evidence; no-go nếu thiếu.",
+    "node_ids": [
+      "release",
+      "operate"
+    ],
+    "official_refs": [
+      "O11",
+      "O20",
+      "O24"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F11",
+    "severity_for_curriculum_import": "HIGH",
+    "title": "Parser CLI bỏ qua JSON envelope",
+    "evidence": "Nhiều jq paths coi business fields ở top level; output-format JSON không làm mọi schema field ở envelope root.",
+    "source_refs": [
+      {
+        "path": "10-cli/README.md",
+        "start": 738,
+        "end": 787,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/10-cli/README.md#L738-L787"
+      }
+    ],
+    "decision": "Claude structured_output khác result/metadata; Codex events/final khác; parser và semantic validation riêng.",
+    "node_ids": [
+      "quality",
+      "release"
+    ],
+    "official_refs": [
+      "O25",
+      "O16"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F12",
+    "severity_for_curriculum_import": "HIGH",
+    "title": "Bypass không phải cách sửa permission denied mặc định",
+    "evidence": "Troubleshooting gợi dangerously-skip-permissions cho automation.",
+    "source_refs": [
+      {
+        "path": "10-cli/README.md",
+        "start": 1057,
+        "end": 1064,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/10-cli/README.md#L1057-L1064"
+      }
+    ],
+    "decision": "Giữ deny, xác định quyền thiếu hoặc làm bài read-only; không nới control để lấy pass.",
+    "node_ids": [
+      "setup",
+      "security",
+      "release"
+    ],
+    "official_refs": [
+      "O09"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F13",
+    "severity_for_curriculum_import": "MEDIUM",
+    "title": "Metrics ước lượng dễ bị gọi nhầm bằng chứng",
+    "evidence": "Regex đếm keyword kể cả trong text; không phải AST cyclomatic metric tổng quát. Context tracker dùng transcript chars/tiktoken khác tokenizer thực.",
+    "source_refs": [
+      {
+        "path": "03-skills/code-review-specialist/scripts/analyze-metrics.py",
+        "start": 1,
+        "end": 27,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/03-skills/code-review-specialist/scripts/analyze-metrics.py#L1-L27"
+      }
+    ],
+    "decision": "Ghi heuristic/estimate; dùng behavior/repro và provider metadata khi có, không bịa token/cost.",
+    "node_ids": [
+      "review",
+      "operate"
+    ],
+    "official_refs": [
+      "O11"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F14",
+    "severity_for_curriculum_import": "MEDIUM",
+    "title": "Self-report được gắn mastered/proficient",
+    "evidence": "Checklist đã dùng feature được quy đổi thành mastery và skip mastered topics.",
+    "source_refs": [
+      {
+        "path": ".claude/skills/self-assessment/SKILL.md",
+        "start": 175,
+        "end": 240,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/.claude/skills/self-assessment/SKILL.md#L175-L240"
+      }
+    ],
+    "decision": "Diagnostic gợi ý bài, thêm artifact/negative/transfer; không cert hoặc khóa node theo score.",
+    "node_ids": [
+      "foundations",
+      "quality"
+    ],
+    "official_refs": [
+      "O21",
+      "O22"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F15",
+    "severity_for_curriculum_import": "MEDIUM",
+    "title": "Bản dịch không cùng phiên bản nghĩa",
+    "evidence": "Quick reference còn # remember; main/quiz đã mô tả cơ chế cũ bị discontinued.",
+    "source_refs": [
+      {
+        "path": "vi/02-memory/README.md",
+        "start": 22,
+        "end": 35,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/vi/02-memory/README.md#L22-L35"
+      }
+    ],
+    "decision": "Viết VI/EN song hành từ behavior đã kiểm; không dịch từng file cũ nguyên văn.",
+    "node_ids": [
+      "rules"
+    ],
+    "official_refs": [
+      "O02"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F16",
+    "severity_for_curriculum_import": "MEDIUM",
+    "title": "Slide SDK không xác nhận là workshop gốc",
+    "evidence": "PDF raster 15 trang, watermark NotebookLM được quan sát khi native render.",
+    "source_refs": [
+      {
+        "path": "slides/The_Anthropic_Agent_SDK.pdf",
+        "pages": [
+          1,
+          15
+        ],
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/slides/The_Anthropic_Agent_SDK.pdf",
+        "inspection": "NATIVE_PDF_RENDER_15_PAGES"
+      }
+    ],
+    "decision": "Dùng làm đầu mối ý tưởng; docs chính thức là nguồn kỹ thuật; không tái xuất slide/claim tác giả.",
+    "node_ids": [
+      "foundations",
+      "tools",
+      "team"
+    ],
+    "official_refs": [
+      "O03",
+      "O04"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F17",
+    "severity_for_curriculum_import": "HIGH",
+    "title": "Setup mẫu rộng hơn nhãn conservative",
+    "evidence": "Allowlist có env/printenv, find, make/package installation option; có thể chạy code/read data ngoài dự định.",
+    "source_refs": [
+      {
+        "path": "09-advanced-features/setup-auto-mode-permissions.py",
+        "start": 25,
+        "end": 108,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/09-advanced-features/setup-auto-mode-permissions.py#L25-L108"
+      }
+    ],
+    "decision": "Không chạy global seeding; profile lab riêng, quyền cụ thể, dry-run, kiểm provenance và cleanup.",
+    "node_ids": [
+      "setup",
+      "security"
+    ],
+    "official_refs": [
+      "O09"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  },
+  {
+    "id": "F18",
+    "severity_for_curriculum_import": "MEDIUM",
+    "title": "Version/claim marketing không phải outcome học",
+    "evidence": "Level/time từ self-check; các trang/slide khác có model, giá, phần trăm và lời hứa productivity.",
+    "source_refs": [
+      {
+        "path": "LEARNING-ROADMAP.md",
+        "start": 27,
+        "end": 47,
+        "url": "https://github.com/luongnv89/claude-howto/blob/065ab3734f640fd65ed7a5bb3be882d1d5d52a5a/LEARNING-ROADMAP.md#L27-L47"
+      }
+    ],
+    "decision": "Bỏ guarantee chưa đo, ghi prerequisite và learning evidence; timing sau learner pilot.",
+    "node_ids": [
+      "idea",
+      "quality"
+    ],
+    "official_refs": [
+      "O21"
+    ],
+    "status": "ADDRESSED_IN_RESEARCH_PLAN",
+    "upstream_patch": "NOT_REQUESTED_NOT_MADE",
+    "runtime_reproduction": "NOT_RUN_STATIC_OR_DOCUMENT_EVIDENCE"
+  }
+]

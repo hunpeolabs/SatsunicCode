@@ -1,9 +1,14 @@
+import { TopicStatus } from "./learner/LegacyProgress";
+import { getProgress } from "./learner/api";
+import { useLearnerData } from "./learner/useLearnerData";
+import { StateNotice } from "./learner/StateNotice";
 import { useLearningActivity } from "../hooks/useLearningActivity";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useLanguage, text } from "../i18n";
 export default function Lesson() {
   const { lessonSlug } = useParams();
   const { t } = useLanguage();
+  const progress = useLearnerData(getProgress);
   useLearningActivity(lessonSlug === "request-window" ? "/learn/request-window" : null);
   if (lessonSlug !== "request-window")
     return <h1>{t(text("Không tìm thấy bài học", "Lesson not found"))}</h1>;
@@ -88,14 +93,9 @@ export default function Lesson() {
           ),
         )}
       </p>
-      <Link className="button primary" to="/practice/peak-requests">
-        {t(
-          text(
-            "Thực hành: Đỉnh lưu lượng yêu cầu",
-            "Practice: Peak request window",
-          ),
-        )}
-      </Link>
+      <StateNotice error={progress.error} retry={() => void progress.reload()} />
+      {progress.data && <TopicStatus topicId="sliding-window" data={progress.data} refresh={progress.reload} />}
+
     </article>
   );
 }
