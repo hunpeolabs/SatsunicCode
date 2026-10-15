@@ -328,7 +328,7 @@ function context() {
     runAttempt: Number(process.env.GITHUB_RUN_ATTEMPT),
   };
 }
-async function downloadInput(
+export async function downloadInput(
   runId,
   artifactId,
   digest,
@@ -416,7 +416,7 @@ async function downloadInput(
   );
   return { dir, files };
 }
-async function readInputs(dir) {
+export async function readInputs(dir) {
   const hashes = JSON.parse(await readFile(path.join(dir, "file-digests")));
   const files = {};
   for (const [n, hash] of Object.entries(hashes)) {

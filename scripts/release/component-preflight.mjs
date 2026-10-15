@@ -74,7 +74,11 @@ export const READ_URLS = {
 const execute = promisify(execFile);
 export function validateContext(env, admin, main, stage = "verify-components") {
   assert(
-    ["verify-components", "finish-components"].includes(stage) &&
+    [
+      "verify-components",
+      "finish-components",
+      "verify-public-release",
+    ].includes(stage) &&
       env.RELEASE_STAGE === stage &&
       env.GITHUB_WORKFLOW_REF ===
         "phamhungptithcm/SatsunicCode/.github/workflows/release.yml@refs/heads/main" &&

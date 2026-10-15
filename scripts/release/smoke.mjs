@@ -36,7 +36,7 @@ try {
     if (/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/)/.test(req.url()))
       emulatorRequests.push("EMULATOR_REQUEST");
   });
-  const routes = ["/", "/roadmaps", "/ai-builder", "/settings"];
+  const routes = ["/", "/roadmaps", "/projects", "/settings"];
   for (let i = 0; i < routes.length; i++) {
     const response = await page.goto(`${origin}${routes[i]}`, {
       waitUntil: "networkidle",
@@ -47,6 +47,15 @@ try {
     assert(
       (await page.locator("#root").innerText()).trim().length > 20,
       "BROWSER_EMPTY_APP",
+    );
+    const titles = await page.locator("h1,h2").allTextContents();
+    assert(
+      !titles.some((t) =>
+        /^(?:404|page not found|not found|không tìm thấy trang)$/i.test(
+          t.trim(),
+        ),
+      ),
+      "BROWSER_NOT_FOUND_ROUTE",
     );
     await page.screenshot({
       path: path.join(output, `route-${i}.png`),

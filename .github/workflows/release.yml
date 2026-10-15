@@ -8,7 +8,7 @@ on:
       stage:
         description: Preparation, approved closed-bootstrap proof, or exact bootstrap deployment
         type: choice
-        options: [prepare, qualify-bootstrap, deploy-bootstrap, reconcile-registry, verify-components, finish-components]
+        options: [prepare, qualify-bootstrap, deploy-bootstrap, reconcile-registry, verify-components, finish-components, verify-public-release]
         default: prepare
       defer_e2e:
         description: Defer browser E2E only for the externally pinned human-approved candidate
@@ -45,7 +45,7 @@ env:
 
 jobs:
   policy:
-    if: github.event_name != 'workflow_dispatch' || (inputs.stage != 'reconcile-registry' && inputs.stage != 'verify-components' && inputs.stage != 'finish-components')
+    if: github.event_name != 'workflow_dispatch' || (inputs.stage != 'reconcile-registry' && inputs.stage != 'verify-components' && inputs.stage != 'finish-components' && inputs.stage != 'verify-public-release')
     name: Validate release lifecycle policy
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -73,7 +73,7 @@ jobs:
         run: node scripts/release/e2e-deferral.mjs
 
   verify:
-    if: github.event_name != 'workflow_dispatch' || (inputs.stage != 'reconcile-registry' && inputs.stage != 'verify-components' && inputs.stage != 'finish-components')
+    if: github.event_name != 'workflow_dispatch' || (inputs.stage != 'reconcile-registry' && inputs.stage != 'verify-components' && inputs.stage != 'finish-components' && inputs.stage != 'verify-public-release')
     name: Required quality checks
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -693,6 +693,56 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: targeted-production-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ env.RELEASE_EVIDENCE_DIR }}
+          if-no-files-found: ignore
+          retention-days: 30
+
+  public-readback:
+    name: Verify applied public production without resource writes
+    if: github.event_name == 'workflow_dispatch' && inputs.stage == 'verify-public-release' && github.repository == 'phamhungptithcm/SatsunicCode' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: production
+    concurrency:
+      group: satsuniccode-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APPROVED_OPERATOR_REVISION: ${{ inputs.approved_revision }}
+      RELEASE_STAGE: verify-public-release
+      RELEASE_EVIDENCE_DIR: .ai-agent-kit/runtime/public-production-readback
+      PREFLIGHT_EVIDENCE_DIR: .ai-agent-kit/runtime/public-production-readback
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.22.2"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Verify exact admin, app and applied-deployment provenance before cloud credentials
+        run: node scripts/release/public-readback.mjs precheck
+      - run: npx --no-install playwright install --with-deps chromium
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          project_id: satsuniccode
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+      - name: Read-only full backend, Rules, Hosting and public asset verification
+        run: node scripts/release/public-readback.mjs verify
+      - name: Public supported routes and unauthenticated backend denial
+        run: node scripts/release/smoke.mjs
+      - name: Preserve immutable public verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-production-readback-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ env.RELEASE_EVIDENCE_DIR }}
           if-no-files-found: ignore
           retention-days: 30

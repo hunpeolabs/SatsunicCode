@@ -1,3 +1,8 @@
+import {
+  validateHostingInventory,
+  validateManagedHosting,
+  MANAGED_HOSTING_PATHS,
+} from "./hosting-inventory.mjs";
 import { classifyFirebaseFailure } from "./cli-error.mjs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -292,7 +297,7 @@ export async function verifyHosting(m, origin = `https://${PROJECT}.web.app`) {
     "files",
   );
   const expected = publishedHostingFiles(m);
-  assert(files.length === expected.length, "HOSTING_FILE_COUNT_MISMATCH");
+  validateHostingInventory(files, expected);
   for (const row of expected) {
     const file = row.path.slice("hosting/".length);
     assert(
@@ -317,7 +322,26 @@ export async function verifyHosting(m, origin = `https://${PROJECT}.web.app`) {
         row.sha256,
       );
   }
-  return { version, assets: expected.length };
+  const managed = await Promise.all(
+    ["__/firebase/init.json", "__/firebase/init.js"].map(async (name) => {
+      const response = await fetch(origin + "/" + name, {
+        redirect: "error",
+        signal: AbortSignal.timeout(15000),
+        headers: { "Cache-Control": "no-cache" },
+      });
+      assert(response.ok, "HOSTING_MANAGED_FETCH_FAILED");
+      const bytes = Buffer.from(await response.arrayBuffer());
+      assert(bytes.length <= 16384, "HOSTING_MANAGED_RESPONSE_TOO_LARGE");
+      return bytes;
+    }),
+  );
+  const managedConfig = validateManagedHosting(managed[0], managed[1]);
+  return {
+    version,
+    assets: expected.length,
+    managedAssets: MANAGED_HOSTING_PATHS.length,
+    managedConfig,
+  };
 }
 export async function verifyFunctions(m, root) {
   const runtime = m.productionConfigHash

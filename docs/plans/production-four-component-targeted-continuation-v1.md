@@ -24,3 +24,11 @@ Do not reuse the old 21-receipt snapshot or expired original proof/waiver. A new
 6. Only after actual successful readback/smoke, create the already-requested version tag and accurate professional release notes tied to the application artifact and operator provenance. Do not claim authenticated DSA acceptance or runner qualification.
 
 Root final technical review is required for the frozen operator and actual preflight results before the single deployment. No further human confirmation is required for compatible implementation within the already-authorized scope. Any genuinely new access, cost or product scope remains outside this plan.
+
+## Applied release: readback-only completion
+
+Run 38783374465 applied Hosting version sites/satsuniccode/versions/0e8c0794535f39b0 and verified all three Rules components. Its final Hosting verifier failed because Firebase exposes two provider-managed reserved initialization files in addition to the 123 application assets. Root independently verified every application SHA-256 on feedcode.me, no missing files and no private discovery shell. The exact additional paths are __/firebase/init.js and __/firebase/init.json, documented by Firebase Hosting reserved URLs.
+
+The compatible repair only reads the existing deployment: authenticate the exact administrator/operator and immutable app, verify the prior signed intent and failed-run artifact, re-read all 76 backend/source/IAM protections and Rules, accept only the exact two documented reserved paths with project/config and safe fixed-wrapper validation, verify all 123 public application hashes, and run supported public routes plus unauthenticated protected-endpoint denial. The /projects route replaces nonexistent /ai-builder; reject not-found headings. No deployment, rollback, new KMS intent, backend/IAM/index/data mutation or original application rebuild is permitted in this verification mode. Preserve application revision 8451e68 separately from the writing and readback operator revisions. A success tag requires this actual readback/browser evidence; DSA catalog publication and runner qualification are separate facts and must not be implied.
+
+Primary provider contract: https://firebase.google.com/docs/hosting/reserved-urls?hl=en .
