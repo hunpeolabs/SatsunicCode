@@ -1,3 +1,9 @@
+import { reconcileBootstrapRecovery } from "./bootstrap-recovery.mjs";
+import { readPriorJournal } from "./recovery-journal.mjs";
+import {
+  completeRecoveryInvokers,
+  verifyRecoveryInvokers,
+} from "./recovery-invokers.mjs";
 import {
   cp,
   readFile,
@@ -40,7 +46,15 @@ import { admitCandidate, requireVerifiedAdmission } from "./admission.mjs";
 export async function preflight(
   r,
   m,
-  ports = { request, listAll, currentHosting, ruleRelease, runnerBinding },
+  ports = {
+    request,
+    listAll,
+    currentHosting,
+    ruleRelease,
+    runnerBinding,
+    verifyIndexes,
+    readPriorJournal,
+  },
   admission = null,
 ) {
   requireVerifiedAdmission(admission);
@@ -151,8 +165,24 @@ export async function preflight(
     `https://cloudfunctions.googleapis.com/v2/projects/${PROJECT}/locations/us-central1/functions?pageSize=100`,
     "functions",
   );
-  if (admission.policy.mode === "bootstrap")
-    assert(functions.length === 0, "BOOTSTRAP_ALREADY_STARTED_RECONCILE_FIRST");
+  if (admission.policy.mode === "bootstrap") {
+    if (r.bootstrapContinuation) {
+      const observed = await reconcileBootstrapRecovery(
+        m,
+        process.cwd(),
+        candidateDir(),
+        ports,
+      );
+      assert(
+        canonical(observed) === canonical(r.bootstrapContinuation),
+        "RECOVERY_SIGNED_SNAPSHOT_MISMATCH",
+      );
+    } else
+      assert(
+        functions.length === 0,
+        "BOOTSTRAP_ALREADY_STARTED_RECONCILE_FIRST",
+      );
+  }
   if (admission.policy.mode === "automatic") await runnerBinding(r);
   return {
     previousHosting,
@@ -288,6 +318,7 @@ async function main() {
     );
     state.status = "DEPLOYING";
     const tag = `feedcode-runner:sha-${m.revision}`;
+    let recoveryInvokerReceipt;
     await runStages(
       [
         ["indexes", () => deployIndexes(workspace)],
@@ -298,7 +329,16 @@ async function main() {
           "functions",
           async () => {
             await firebaseDeploy("functions", workspace);
-            return verifyFunctions(m, workspace);
+            const verified = await verifyFunctions(m, workspace);
+            const invokers = await completeRecoveryInvokers(
+              admission,
+              m,
+              workspace,
+              { request, verifyFunctions },
+              evidenceDir(),
+            );
+            recoveryInvokerReceipt = invokers;
+            return { ...verified, recoveryInvokers: invokers };
           },
         ],
         [
@@ -341,6 +381,13 @@ async function main() {
             await verifyCandidate(root);
             await verifyIndexes(workspace);
             await verifyFunctions(m, workspace);
+            await verifyRecoveryInvokers(
+              admission,
+              m,
+              workspace,
+              { request },
+              recoveryInvokerReceipt,
+            );
             await verifyRule(
               "cloud.firestore",
               path.join(workspace, "firestore.rules"),

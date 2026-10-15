@@ -1,0 +1,2484 @@
+{
+  "schemaVersion": 1,
+  "project": "satsuniccode",
+  "projectNumber": "295420145391",
+  "region": "us-central1",
+  "eventRegion": "asia-southeast1",
+  "priorRunId": 38742371405,
+  "priorRevision": "eeb3fc4b889a74150bd67f5ea3912a58b8171ada",
+  "priorRunAttempt": 1,
+  "journalArtifactId": 11978488084,
+  "journalArtifactDigest": "sha256:47c5b534b59aed1c2b62770a651a9315ed975e58037b660cd566670e1bcc37b4",
+  "observedAt": "2026-10-15T14:30:33.781015+00:00",
+  "expiresAt": "2026-10-15T18:00:00Z",
+  "payloadHash": "6b27deb1a67e4551978a0d55cc16902a21780e739108955750f4d31b52bf66fe",
+  "productionConfigHash": "cd92ebf08486d29b760073bdede34220a03ef245995769eea53d3dda489fe335",
+  "productionSourceHash": "9c82c314a84803b391077cc3707f11b59acc606db4413e733d0319671f98f610",
+  "runnerSourceHash": "4ee540b4f9d516f04167ed396fc8d43551a7d703ab6e2e700b73392d93458381",
+  "functionFilesDigest": "ecc17451f6ac7c558690350ec24d90569f7ab459ff90621d8d2fa6b64dba5947",
+  "snapshotDigest": "bd2d9914666bf950f3cebeae108f0a45963197dfd3fe48e98ae1bb944d4efecf",
+  "invokerMappingHash": "2aeb9e78aa76d04d066fb41750f2823ad9d8bef924b6d08c4603df4c26de85c1",
+  "declarations": {
+    "enrollRoadmap": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getNextActions": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "createSubmission": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "sendAssistantMessage": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {
+        "genkitAction": "sendAssistantMessage"
+      }
+    },
+    "getExecutionCapabilities": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "createRun": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "uploadCompanyLogo": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "discardCompanyLogo": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "changeCommunity": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listCommunityContributions": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getOwnCommunityContribution": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "changeLearningProgress": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getLearningProgress": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getStudioSession": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listStudioContent": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getStudioContent": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "changeStudioContent": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getStudioOverview": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listStudioCatalog": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getStudioCapabilities": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listAssignableStudioStaff": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "changeOwnProjectWork": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listOwnProjectWork": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getOwnProjectWork": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listProjectAttempts": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "assignProjectReviewer": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getProjectAttempt": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "reviewProjectAttempt": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "uploadStudioAsset": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getScopedAsset": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listStudioAssets": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listInterviewMaterials": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getInterviewMaterial": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "changeInterviewMaterial": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "openOwnSupportCase": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listSupportTriage": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "assignSupportCase": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listAssignedSupportCases": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listOwnSupportCases": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getSupportCase": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "changeSupportCase": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "changeOwnPublishedProgress": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getOwnVersionedProgress": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getStudioSiteConfig": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "changeStudioSiteConfig": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "revalidateStudioImport": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "dryRunStudioImport": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getStudioImport": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listStudioImports": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "applyStudioImportBatch": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "lookupStudioAccount": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listStudioStaff": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listStudioAccessRequests": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "proposeStudioAccess": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "decideStudioAccess": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "createStudioAccessLink": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "revokeStudioAccessLink": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "redeemStudioAccessLink": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listStudioCommunity": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getStudioCommunityCase": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "changeStudioCommunity": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "listStudioAudit": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getStudioOperations": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getStudioManagementOverview": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getLearnerProfile": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "changeLearnerProfile": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getLearnerDashboard": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getPublishedDsaV1": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getDsaExecutionCapabilitiesV1": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "createDsaRunV1": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "createDsaSubmissionV1": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "getDsaExecutionJobV1": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "cancelDsaExecutionV1": {
+      "availableMemoryMb": null,
+      "timeoutSeconds": null,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "callableTrigger": {}
+    },
+    "dispatchDsaExecutionV1": {
+      "availableMemoryMb": 1024,
+      "timeoutSeconds": 120,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 1,
+      "serviceAccountEmail": "release-runner-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "eventTrigger": {
+        "eventType": "google.cloud.firestore.document.v1.created",
+        "eventFilters": {
+          "database": "(default)",
+          "namespace": "(default)"
+        },
+        "eventFilterPathPatterns": {
+          "document": "executionDispatchQueue/{dispatchId}"
+        },
+        "retry": false
+      }
+    },
+    "recoverDsaExecutionsV1": {
+      "availableMemoryMb": 1024,
+      "timeoutSeconds": 540,
+      "minInstances": 0,
+      "maxInstances": 1,
+      "ingressSettings": null,
+      "concurrency": 1,
+      "serviceAccountEmail": "release-runner-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "scheduleTrigger": {
+        "schedule": "every 1 minutes",
+        "retryConfig": {}
+      }
+    },
+    "publicDiscovery": {
+      "availableMemoryMb": 512,
+      "timeoutSeconds": 15,
+      "minInstances": 0,
+      "maxInstances": 2,
+      "ingressSettings": null,
+      "concurrency": 2,
+      "serviceAccountEmail": "release-runtime@satsuniccode.iam.gserviceaccount.com",
+      "vpc": null,
+      "platform": "gcfv2",
+      "region": [
+        "us-central1"
+      ],
+      "labels": {},
+      "httpsTrigger": {
+        "invoker": [
+          "public"
+        ]
+      }
+    }
+  },
+  "databaseUrl": "https://satsuniccode-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "storageBucket": "satsuniccode.firebasestorage.app",
+  "databaseRulesSha256": "05c29e1d3198e68b33d9931086890252dc2ae5e0a97c5e241756865a74456ea7",
+  "previousHosting": "sites/satsuniccode/versions/34248b5bc8bc5415",
+  "previousRules": {
+    "cloud.firestore": "projects/satsuniccode/rulesets/972f7b6b-4dad-4348-9e25-1d236b5087ef",
+    "firebase.storage/satsuniccode.firebasestorage.app": "projects/satsuniccode/rulesets/f7768bec-30bb-453b-adac-754008d049bd"
+  },
+  "resources": [
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/applyStudioImportBatch",
+      "build": "projects/satsuniccode/locations/us-central1/builds/09a99f62-2af6-44f3-b981-8a32ae8205af",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072517631-65de165d33fe3-c0de0e03-0d55818e",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "applyStudioImportBatch/function-source.zip",
+        "generation": "1792072517802877"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "applyStudioImportBatch/function-source.zip",
+        "generation": "1792072517802877"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/assignProjectReviewer",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e29793eb-ea43-4e43-aa5e-cd610667870b",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480991-65de163a4282e-5c66576f-c3c9fae9",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "assignProjectReviewer/function-source.zip",
+        "generation": "1792072481136265"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "assignProjectReviewer/function-source.zip",
+        "generation": "1792072481136265"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/assignSupportCase",
+      "build": "projects/satsuniccode/locations/us-central1/builds/2ee059ee-4591-46e2-a881-f2485c9e70fd",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480955-65de163a39b68-2035f39e-dc20584f",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "assignSupportCase/function-source.zip",
+        "generation": "1792072481148914"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "assignSupportCase/function-source.zip",
+        "generation": "1792072481148914"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/cancelDsaExecutionV1",
+      "build": "projects/satsuniccode/locations/us-central1/builds/1155451d-8f66-4cbc-bd69-473918653284",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072548052-65de167a36df1-c87e0d1e-39085491",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "cancelDsaExecutionV1/function-source.zip",
+        "generation": "1792072548235069"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "cancelDsaExecutionV1/function-source.zip",
+        "generation": "1792072548235069"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeCommunity",
+      "build": "projects/satsuniccode/locations/us-central1/builds/9d8142ff-6944-4e3d-a6f2-6313f6d6dc2e",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480946-65de163a378d6-c64ce73f-2a77a914",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeCommunity/function-source.zip",
+        "generation": "1792072481122214"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeCommunity/function-source.zip",
+        "generation": "1792072481122214"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeInterviewMaterial",
+      "build": "projects/satsuniccode/locations/us-central1/builds/c9258515-04c9-47e8-84aa-1260e1d50f02",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480985-65de163a41007-98909dbf-ec22e85c",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeInterviewMaterial/function-source.zip",
+        "generation": "1792072481146925"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeInterviewMaterial/function-source.zip",
+        "generation": "1792072481146925"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeLearnerProfile",
+      "build": "projects/satsuniccode/locations/us-central1/builds/4f84f141-8583-46a4-9d17-39f50b259cbc",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072544112-65de167674dc6-8a781a6a-345d26f8",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeLearnerProfile/function-source.zip",
+        "generation": "1792072544248509"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeLearnerProfile/function-source.zip",
+        "generation": "1792072544248509"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeLearningProgress",
+      "build": "projects/satsuniccode/locations/us-central1/builds/9bda4e4a-30d1-4291-a257-1fd30b531276",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480985-65de163a41022-24e59c2b-9bd48c34",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeLearningProgress/function-source.zip",
+        "generation": "1792072481164393"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeLearningProgress/function-source.zip",
+        "generation": "1792072481164393"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeOwnProjectWork",
+      "build": "projects/satsuniccode/locations/us-central1/builds/02c9d225-be7e-4d07-8113-ce2147003a70",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480970-65de163a3d8a1-a9a56fc7-7eefc0be",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeOwnProjectWork/function-source.zip",
+        "generation": "1792072481126396"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeOwnProjectWork/function-source.zip",
+        "generation": "1792072481126396"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeOwnPublishedProgress",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e6e6f89d-4002-4e80-9a31-59807cbe118c",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072507546-65de165395b00-c170daa3-794714a0",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeOwnPublishedProgress/function-source.zip",
+        "generation": "1792072507697796"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeOwnPublishedProgress/function-source.zip",
+        "generation": "1792072507697796"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeStudioCommunity",
+      "build": "projects/satsuniccode/locations/us-central1/builds/5bef023c-c979-49cf-bb98-1f9cb61148b5",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072537919-65de16708d0d7-32868859-2ca42623",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeStudioCommunity/function-source.zip",
+        "generation": "1792072538039844"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeStudioCommunity/function-source.zip",
+        "generation": "1792072538039844"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeStudioContent",
+      "build": "projects/satsuniccode/locations/us-central1/builds/4a3a46d4-4b44-4707-8cd9-cbf9a03f06ee",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480955-65de163a39b6a-45dcb174-61b2557c",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeStudioContent/function-source.zip",
+        "generation": "1792072481107941"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeStudioContent/function-source.zip",
+        "generation": "1792072481107941"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeStudioSiteConfig",
+      "build": "projects/satsuniccode/locations/us-central1/builds/57a0c62b-330a-42c5-976d-ebd99e890d7a",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072507610-65de1653a53f6-3bf7e0d7-17d9084d",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeStudioSiteConfig/function-source.zip",
+        "generation": "1792072507748033"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeStudioSiteConfig/function-source.zip",
+        "generation": "1792072507748033"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeSupportCase",
+      "build": "projects/satsuniccode/locations/us-central1/builds/707ac265-b561-4c49-a223-35cc2b45989a",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480969-65de163a3d233-419ec0de-24a6fd70",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeSupportCase/function-source.zip",
+        "generation": "1792072481122945"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeSupportCase/function-source.zip",
+        "generation": "1792072481122945"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/createDsaRunV1",
+      "build": "projects/satsuniccode/locations/us-central1/builds/4213565e-32eb-4050-ac76-1e7424c0c964",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072547907-65de167a13629-85e58550-41e69d92",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createDsaRunV1/function-source.zip",
+        "generation": "1792072548069793"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createDsaRunV1/function-source.zip",
+        "generation": "1792072548069793"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/createDsaSubmissionV1",
+      "build": "projects/satsuniccode/locations/us-central1/builds/dd931dad-b9aa-4b91-a480-97166ad11176",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072547890-65de167a0f5c0-9e887363-94703fdd",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createDsaSubmissionV1/function-source.zip",
+        "generation": "1792072548059291"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createDsaSubmissionV1/function-source.zip",
+        "generation": "1792072548059291"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/createRun",
+      "build": "projects/satsuniccode/locations/us-central1/builds/8e2653e4-2b02-434c-a666-8cebe4280702",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072481001-65de163a450c6-36122dcb-579b94aa",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createRun/function-source.zip",
+        "generation": "1792072481167285"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createRun/function-source.zip",
+        "generation": "1792072481167285"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/createStudioAccessLink",
+      "build": "projects/satsuniccode/locations/us-central1/builds/1025bd15-f41d-4609-9b69-cc93f9109935",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072527843-65de1666f0fa4-9b9c1a11-10358ec4",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createStudioAccessLink/function-source.zip",
+        "generation": "1792072528019627"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createStudioAccessLink/function-source.zip",
+        "generation": "1792072528019627"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/createSubmission",
+      "build": "projects/satsuniccode/locations/us-central1/builds/99e7992c-13e2-4fde-8f11-5721161b4021",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480983-65de163a40ae5-3fad3594-75b7bcb5",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createSubmission/function-source.zip",
+        "generation": "1792072481174229"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createSubmission/function-source.zip",
+        "generation": "1792072481174229"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/decideStudioAccess",
+      "build": "projects/satsuniccode/locations/us-central1/builds/879f42ee-a17d-4ee3-973b-3ab026046c23",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072527803-65de1666e7625-02c36de1-d2bb8546",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "decideStudioAccess/function-source.zip",
+        "generation": "1792072528123010"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "decideStudioAccess/function-source.zip",
+        "generation": "1792072528123010"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/discardCompanyLogo",
+      "build": "projects/satsuniccode/locations/us-central1/builds/11d808bd-3a27-4e72-9fc0-0df4cf6b3ba0",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480968-65de163a3cfeb-f318a7ef-9eb5ca78",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "discardCompanyLogo/function-source.zip",
+        "generation": "1792072481138249"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "discardCompanyLogo/function-source.zip",
+        "generation": "1792072481138249"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/dispatchDsaExecutionV1",
+      "build": "projects/satsuniccode/locations/us-central1/builds/2968bb67-1f1f-48d3-9e0f-feea69a46ba4",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072554031-65de167fea7d6-31402b27-59f9c5d8",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "dispatchDsaExecutionV1/function-source.zip",
+        "generation": "1792072554178200"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "dispatchDsaExecutionV1/function-source.zip",
+        "generation": "1792072554178200"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/dryRunStudioImport",
+      "build": "projects/satsuniccode/locations/us-central1/builds/d559d430-be6b-49e8-b6d6-e0e83e3ebff9",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072508581-65de1654924f5-e4aeab2d-b8aaed3d",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "dryRunStudioImport/function-source.zip",
+        "generation": "1792072508725080"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "dryRunStudioImport/function-source.zip",
+        "generation": "1792072508725080"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/enrollRoadmap",
+      "build": "projects/satsuniccode/locations/us-central1/builds/b4277c96-afb1-4700-a510-8fd52ddc457b",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072453278-65de161fd4c43-57df8b46-2c549ce3",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "enrollRoadmap/function-source.zip",
+        "generation": "1792072454062845"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "enrollRoadmap/function-source.zip",
+        "generation": "1792072454062845"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getDsaExecutionCapabilitiesV1",
+      "build": "projects/satsuniccode/locations/us-central1/builds/f548105a-85db-410a-8890-7c60f64beeb0",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072547810-65de1679fbe15-dd9eae1f-1315d19d",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getDsaExecutionCapabilitiesV1/function-source.zip",
+        "generation": "1792072547939972"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getDsaExecutionCapabilitiesV1/function-source.zip",
+        "generation": "1792072547939972"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getDsaExecutionJobV1",
+      "build": "projects/satsuniccode/locations/us-central1/builds/da3e6e26-92e5-47c0-a5d0-7d470cf8ac8a",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072548032-65de167a31f96-4647ae05-37cbea91",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getDsaExecutionJobV1/function-source.zip",
+        "generation": "1792072548179606"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getDsaExecutionJobV1/function-source.zip",
+        "generation": "1792072548179606"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getExecutionCapabilities",
+      "build": "projects/satsuniccode/locations/us-central1/builds/4feb128b-0731-485a-9b87-33910f16863a",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480968-65de163a3d026-c375cd9b-a1931f8a",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getExecutionCapabilities/function-source.zip",
+        "generation": "1792072481136322"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getExecutionCapabilities/function-source.zip",
+        "generation": "1792072481136322"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getInterviewMaterial",
+      "build": "projects/satsuniccode/locations/us-central1/builds/890c32f5-ac0b-45a0-8524-53de450a4066",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480970-65de163a3d69d-d2228cd5-adf1de60",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getInterviewMaterial/function-source.zip",
+        "generation": "1792072481121150"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getInterviewMaterial/function-source.zip",
+        "generation": "1792072481121150"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getLearnerDashboard",
+      "build": "projects/satsuniccode/locations/us-central1/builds/c5b95b2d-46e9-426b-8374-56af95adc632",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072544187-65de16768729e-eaa4bbdb-d7088de5",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getLearnerDashboard/function-source.zip",
+        "generation": "1792072544326362"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getLearnerDashboard/function-source.zip",
+        "generation": "1792072544326362"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getLearnerProfile",
+      "build": "projects/satsuniccode/locations/us-central1/builds/bd82e4a2-ca95-405f-aa5d-d5686e4cfad5",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072543947-65de16764cc8d-d398fd8b-12c0428f",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getLearnerProfile/function-source.zip",
+        "generation": "1792072544084507"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getLearnerProfile/function-source.zip",
+        "generation": "1792072544084507"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getLearningProgress",
+      "build": "projects/satsuniccode/locations/us-central1/builds/2c88fdd5-9d2c-4f8c-9b29-b8a51fe0cce6",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480960-65de163a3b090-15dbc033-7d06499b",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getLearningProgress/function-source.zip",
+        "generation": "1792072481141748"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getLearningProgress/function-source.zip",
+        "generation": "1792072481141748"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getNextActions",
+      "build": "projects/satsuniccode/locations/us-central1/builds/429909ac-9b7e-48dd-a155-4230d4f7d292",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480934-65de163a34a6e-27a0c8c6-0d1a2b36",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getNextActions/function-source.zip",
+        "generation": "1792072481085612"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getNextActions/function-source.zip",
+        "generation": "1792072481085612"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getOwnCommunityContribution",
+      "build": "projects/satsuniccode/locations/us-central1/builds/eb747884-11e1-4d79-8582-861165395f1a",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480973-65de163a3e0d0-10e9d113-d5562779",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getOwnCommunityContribution/function-source.zip",
+        "generation": "1792072481112081"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getOwnCommunityContribution/function-source.zip",
+        "generation": "1792072481112081"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getOwnProjectWork",
+      "build": "projects/satsuniccode/locations/us-central1/builds/20ae3f94-636a-49f0-954b-5570373c1708",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480983-65de163a409ef-f888eda1-2bf0c7ed",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getOwnProjectWork/function-source.zip",
+        "generation": "1792072481145381"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getOwnProjectWork/function-source.zip",
+        "generation": "1792072481145381"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getOwnVersionedProgress",
+      "build": "projects/satsuniccode/locations/us-central1/builds/60e06bb2-1062-4675-b241-4df65a0d2f54",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072507559-65de165398f6f-d7e31209-eb1089e1",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getOwnVersionedProgress/function-source.zip",
+        "generation": "1792072507699542"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getOwnVersionedProgress/function-source.zip",
+        "generation": "1792072507699542"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getProjectAttempt",
+      "build": "projects/satsuniccode/locations/us-central1/builds/5cc045ad-0e02-46dd-8516-bd112acc58aa",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480966-65de163a3c644-ff7dfd96-9d72a05c",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getProjectAttempt/function-source.zip",
+        "generation": "1792072481151401"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getProjectAttempt/function-source.zip",
+        "generation": "1792072481151401"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getPublishedDsaV1",
+      "build": "projects/satsuniccode/locations/us-central1/builds/98c4e798-28bf-4545-8167-4fa7ccc0999d",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072547752-65de1679eda66-f1184604-c6632b98",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getPublishedDsaV1/function-source.zip",
+        "generation": "1792072547894852"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getPublishedDsaV1/function-source.zip",
+        "generation": "1792072547894852"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getScopedAsset",
+      "build": "projects/satsuniccode/locations/us-central1/builds/21eff569-9612-4908-8f1b-ec98d7e88cdb",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480986-65de163a41551-21b8a929-2027f2fc",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getScopedAsset/function-source.zip",
+        "generation": "1792072481140404"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getScopedAsset/function-source.zip",
+        "generation": "1792072481140404"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioCapabilities",
+      "build": "projects/satsuniccode/locations/us-central1/builds/655f9272-36c6-42f9-9741-6bd130f66fc7",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480961-65de163a3b230-0308dc0b-eaae97c5",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioCapabilities/function-source.zip",
+        "generation": "1792072481104188"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioCapabilities/function-source.zip",
+        "generation": "1792072481104188"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioCommunityCase",
+      "build": "projects/satsuniccode/locations/us-central1/builds/7a61b28c-c87b-44d8-ac1d-8bc3e92b0487",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072537890-65de167085ce3-aa3046af-2d4c8e6b",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioCommunityCase/function-source.zip",
+        "generation": "1792072538039654"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioCommunityCase/function-source.zip",
+        "generation": "1792072538039654"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioContent",
+      "build": "projects/satsuniccode/locations/us-central1/builds/8db25046-5a99-4b5f-86d3-db16edf3884d",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480981-65de163a40193-38c76cee-d776f617",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioContent/function-source.zip",
+        "generation": "1792072481158457"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioContent/function-source.zip",
+        "generation": "1792072481158457"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioImport",
+      "build": "projects/satsuniccode/locations/us-central1/builds/5807e9ad-8265-4df2-a082-b879f064a940",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072517607-65de165d2de60-cb702df2-cd23b5d4",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioImport/function-source.zip",
+        "generation": "1792072517739599"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioImport/function-source.zip",
+        "generation": "1792072517739599"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioManagementOverview",
+      "build": "projects/satsuniccode/locations/us-central1/builds/14156eba-585a-43b6-9b69-0c50813fb48d",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072538697-65de16714b0ae-e10457c2-4d1a3f8f",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioManagementOverview/function-source.zip",
+        "generation": "1792072538859176"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioManagementOverview/function-source.zip",
+        "generation": "1792072538859176"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioOperations",
+      "build": "projects/satsuniccode/locations/us-central1/builds/181a089e-8634-4e1a-97ae-3ed943314e1c",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072538040-65de1670aa9f9-ab6e9f09-9de733f8",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioOperations/function-source.zip",
+        "generation": "1792072538185343"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioOperations/function-source.zip",
+        "generation": "1792072538185343"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioOverview",
+      "build": "projects/satsuniccode/locations/us-central1/builds/9836afa4-f2f5-4058-ae6c-f711731a51b1",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480970-65de163a3d807-e54cf1fb-69a53d1e",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioOverview/function-source.zip",
+        "generation": "1792072481108596"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioOverview/function-source.zip",
+        "generation": "1792072481108596"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioSession",
+      "build": "projects/satsuniccode/locations/us-central1/builds/02a22709-5eaf-41a4-975f-8703f76ec03b",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480949-65de163a38384-bbc15ab5-17b950d8",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioSession/function-source.zip",
+        "generation": "1792072481120251"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioSession/function-source.zip",
+        "generation": "1792072481120251"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioSiteConfig",
+      "build": "projects/satsuniccode/locations/us-central1/builds/da2e4224-b3de-4f82-882f-9ce011f8d72b",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072507594-65de1653a187c-d4f51fcf-bd4d3539",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioSiteConfig/function-source.zip",
+        "generation": "1792072507743825"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioSiteConfig/function-source.zip",
+        "generation": "1792072507743825"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getSupportCase",
+      "build": "projects/satsuniccode/locations/us-central1/builds/32a0280f-de89-4a36-b55e-a3ece4df94d4",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480984-65de163a40fa5-7f998d34-cff1bee1",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getSupportCase/function-source.zip",
+        "generation": "1792072481142627"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getSupportCase/function-source.zip",
+        "generation": "1792072481142627"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listAssignableStudioStaff",
+      "build": "projects/satsuniccode/locations/us-central1/builds/27bf1975-1d8d-45b4-a4c3-820ded2ae298",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480980-65de163a3fc33-d44b67fd-44ae6c45",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listAssignableStudioStaff/function-source.zip",
+        "generation": "1792072481187962"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listAssignableStudioStaff/function-source.zip",
+        "generation": "1792072481187962"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listAssignedSupportCases",
+      "build": "projects/satsuniccode/locations/us-central1/builds/947e4845-1ccf-4412-8cfb-8b11e0ef3400",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480995-65de163a437c2-05dfe56c-c8b5540d",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listAssignedSupportCases/function-source.zip",
+        "generation": "1792072481136240"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listAssignedSupportCases/function-source.zip",
+        "generation": "1792072481136240"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listCommunityContributions",
+      "build": "projects/satsuniccode/locations/us-central1/builds/30edd8ba-b473-4d2a-97e0-407b11d640c9",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480989-65de163a42125-e0e4a9cd-61842544",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listCommunityContributions/function-source.zip",
+        "generation": "1792072481143274"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listCommunityContributions/function-source.zip",
+        "generation": "1792072481143274"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listInterviewMaterials",
+      "build": "projects/satsuniccode/locations/us-central1/builds/072dd3af-a4cb-4f0b-81a4-7fe539b34a0f",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072481010-65de163a474b5-4430e413-a41b44f6",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listInterviewMaterials/function-source.zip",
+        "generation": "1792072481169199"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listInterviewMaterials/function-source.zip",
+        "generation": "1792072481169199"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listOwnProjectWork",
+      "build": "projects/satsuniccode/locations/us-central1/builds/a55b5f56-0738-4d65-92f3-182014cb0bb1",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480977-65de163a3f100-1733f249-5783a65f",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listOwnProjectWork/function-source.zip",
+        "generation": "1792072481130899"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listOwnProjectWork/function-source.zip",
+        "generation": "1792072481130899"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listOwnSupportCases",
+      "build": "projects/satsuniccode/locations/us-central1/builds/9a34c76e-cac2-4c17-aa6f-3a08da3e0997",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480969-65de163a3d19e-8a1216d5-31a0196d",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listOwnSupportCases/function-source.zip",
+        "generation": "1792072481137916"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listOwnSupportCases/function-source.zip",
+        "generation": "1792072481137916"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listProjectAttempts",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e892087a-1e31-43ca-b4fa-f44737f94393",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480974-65de163a3e503-4ac001b8-f5901c77",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listProjectAttempts/function-source.zip",
+        "generation": "1792072481131191"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listProjectAttempts/function-source.zip",
+        "generation": "1792072481131191"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioAccessRequests",
+      "build": "projects/satsuniccode/locations/us-central1/builds/45d950ce-c054-4680-85a6-2d445606465a",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072517990-65de165d8b95b-35de8e78-b7536b0c",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioAccessRequests/function-source.zip",
+        "generation": "1792072518162233"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioAccessRequests/function-source.zip",
+        "generation": "1792072518162233"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioAssets",
+      "build": "projects/satsuniccode/locations/us-central1/builds/fe563631-8dc5-4fb6-b199-5cf5dddd8c3c",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480997-65de163a44259-c3c1f41a-8988aa2d",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioAssets/function-source.zip",
+        "generation": "1792072481143706"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioAssets/function-source.zip",
+        "generation": "1792072481143706"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioAudit",
+      "build": "projects/satsuniccode/locations/us-central1/builds/8d7f2191-1bfa-401a-a581-0b60fd3754dc",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072537927-65de16708efa4-7704e11b-14b5da7d",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioAudit/function-source.zip",
+        "generation": "1792072538074383"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioAudit/function-source.zip",
+        "generation": "1792072538074383"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioCatalog",
+      "build": "projects/satsuniccode/locations/us-central1/builds/fb2079ea-d072-40f3-9a9a-e0d2519b9d2c",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480976-65de163a3ecf4-ffb1f6a2-b97662a6",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioCatalog/function-source.zip",
+        "generation": "1792072481186285"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioCatalog/function-source.zip",
+        "generation": "1792072481186285"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioCommunity",
+      "build": "projects/satsuniccode/locations/us-central1/builds/23e0434a-f103-474d-b416-31324537b07a",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072537818-65de1670746be-ad005707-fc9c18a2",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioCommunity/function-source.zip",
+        "generation": "1792072537985518"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioCommunity/function-source.zip",
+        "generation": "1792072537985518"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioContent",
+      "build": "projects/satsuniccode/locations/us-central1/builds/238f64b9-c1de-41c8-87dc-6ee765ee82e7",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480968-65de163a3d069-c615d0d4-5e81ab48",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioContent/function-source.zip",
+        "generation": "1792072481161092"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioContent/function-source.zip",
+        "generation": "1792072481161092"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioImports",
+      "build": "projects/satsuniccode/locations/us-central1/builds/b7f34955-0254-438c-ad77-c254e545fec0",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072517619-65de165d30ee8-651978a6-0ae5f45b",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioImports/function-source.zip",
+        "generation": "1792072517745103"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioImports/function-source.zip",
+        "generation": "1792072517745103"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioStaff",
+      "build": "projects/satsuniccode/locations/us-central1/builds/fc8a4470-f2cc-4637-978d-27eee1f91627",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072517887-65de165d72745-8d67024c-07cbe8b9",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioStaff/function-source.zip",
+        "generation": "1792072518031884"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioStaff/function-source.zip",
+        "generation": "1792072518031884"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listSupportTriage",
+      "build": "projects/satsuniccode/locations/us-central1/builds/2526acd6-10f3-454e-9c82-bffd8cdf34c5",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480969-65de163a3d176-49b2f8bc-9450daa3",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listSupportTriage/function-source.zip",
+        "generation": "1792072481103041"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listSupportTriage/function-source.zip",
+        "generation": "1792072481103041"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/lookupStudioAccount",
+      "build": "projects/satsuniccode/locations/us-central1/builds/b8520a0e-1a9a-420f-8f57-9effc1c08fa6",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072517658-65de165d3a95e-644d7878-98182d5d",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "lookupStudioAccount/function-source.zip",
+        "generation": "1792072517805342"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "lookupStudioAccount/function-source.zip",
+        "generation": "1792072517805342"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/openOwnSupportCase",
+      "build": "projects/satsuniccode/locations/us-central1/builds/8c011c7b-1b58-465d-ad3c-469b51583bdc",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480994-65de163a43561-436fba3b-6e9f584c",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "openOwnSupportCase/function-source.zip",
+        "generation": "1792072481137746"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "openOwnSupportCase/function-source.zip",
+        "generation": "1792072481137746"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/proposeStudioAccess",
+      "build": "projects/satsuniccode/locations/us-central1/builds/b37154f2-e8d2-4a41-a147-6e41c2c608fa",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072519161-65de165ea9600-7b1c8a81-0b6babdb",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "proposeStudioAccess/function-source.zip",
+        "generation": "1792072519291170"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "proposeStudioAccess/function-source.zip",
+        "generation": "1792072519291170"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/publicDiscovery",
+      "build": "projects/satsuniccode/locations/us-central1/builds/a64ba843-5c88-4ce4-9bca-0c4efbc93b2a",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072554311-65de16802f0d5-287622cc-bbecd7a9",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "publicDiscovery/function-source.zip",
+        "generation": "1792072554440521"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "publicDiscovery/function-source.zip",
+        "generation": "1792072554440521"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/recoverDsaExecutionsV1",
+      "build": "projects/satsuniccode/locations/us-central1/builds/d970b878-f9fd-435a-b406-38abbdcec5ff",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072611846-65de16b70d7b0-b2ba0f20-2735f000",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "recoverDsaExecutionsV1/function-source.zip",
+        "generation": "1792072611979409"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "recoverDsaExecutionsV1/function-source.zip",
+        "generation": "1792072611979409"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/redeemStudioAccessLink",
+      "build": "projects/satsuniccode/locations/us-central1/builds/ea538fdf-ea78-453e-a8a9-0645ba102246",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072537796-65de16706f095-3c96ed22-1d1cff80",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "redeemStudioAccessLink/function-source.zip",
+        "generation": "1792072537930191"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "redeemStudioAccessLink/function-source.zip",
+        "generation": "1792072537930191"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/revalidateStudioImport",
+      "build": "projects/satsuniccode/locations/us-central1/builds/2872929c-43a9-4006-8e1d-b05e2e47aef3",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072507733-65de1653c340a-0d44c61a-000cb85e",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "revalidateStudioImport/function-source.zip",
+        "generation": "1792072507895081"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "revalidateStudioImport/function-source.zip",
+        "generation": "1792072507895081"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/reviewProjectAttempt",
+      "build": "projects/satsuniccode/locations/us-central1/builds/a6158a09-8e5f-412d-9f78-0024fc17992b",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480979-65de163a3fb2a-8f4c7687-c4f06ef6",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "reviewProjectAttempt/function-source.zip",
+        "generation": "1792072481146915"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "reviewProjectAttempt/function-source.zip",
+        "generation": "1792072481146915"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/revokeStudioAccessLink",
+      "build": "projects/satsuniccode/locations/us-central1/builds/c56eb492-163a-4dfd-ac5d-76c3b79f74ff",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072537773-65de1670693f1-bc1d6023-e9ebfc9b",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "revokeStudioAccessLink/function-source.zip",
+        "generation": "1792072537928881"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "revokeStudioAccessLink/function-source.zip",
+        "generation": "1792072537928881"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/sendAssistantMessage",
+      "build": "projects/satsuniccode/locations/us-central1/builds/d1ca2f29-ad49-48e2-903a-241a65bd1ed9",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480976-65de163a3ee16-01b8113d-494af2d7",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "sendAssistantMessage/function-source.zip",
+        "generation": "1792072481131011"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "sendAssistantMessage/function-source.zip",
+        "generation": "1792072481131011"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/uploadCompanyLogo",
+      "build": "projects/satsuniccode/locations/us-central1/builds/01fb6c92-8f13-416d-a6bd-f2feecea1864",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480968-65de163a3d10c-3a0b9e25-5e3c2bd0",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "uploadCompanyLogo/function-source.zip",
+        "generation": "1792072481130652"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "uploadCompanyLogo/function-source.zip",
+        "generation": "1792072481130652"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/uploadStudioAsset",
+      "build": "projects/satsuniccode/locations/us-central1/builds/801448a3-9990-4d12-9742-333dd0c776f8",
+      "operation": "projects/satsuniccode/locations/us-central1/operations/operation-1792072480946-65de163a377e1-4fa09445-ca20abd1",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "uploadStudioAsset/function-source.zip",
+        "generation": "1792072481108073"
+      },
+      "uploadSource": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "uploadStudioAsset/function-source.zip",
+        "generation": "1792072481108073"
+      },
+      "archiveSha256": "9668ff1322f7d6833d180bd19a0a1ab2236a61239cf1308ece2a9ace7e0b45ce"
+    }
+  ]
+}

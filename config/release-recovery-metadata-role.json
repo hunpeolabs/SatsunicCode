@@ -1,0 +1,25 @@
+{
+  "title": "Production failed bootstrap recovery metadata",
+  "description": "Read-only control-plane reconciliation for one interrupted closed bootstrap; no entity, logs, secret or mutation permissions. Source archives use a separate exact bucket-scoped reader.",
+  "stage": "GA",
+  "includedPermissions": [
+    "cloudbuild.builds.get",
+    "cloudbuild.builds.list",
+    "cloudfunctions.operations.get",
+    "cloudfunctions.operations.list",
+    "cloudscheduler.jobs.get",
+    "cloudscheduler.jobs.list",
+    "datastore.operations.get",
+    "datastore.operations.list",
+    "datastore.schemas.get",
+    "datastore.schemas.list",
+    "eventarc.operations.get",
+    "eventarc.operations.list",
+    "eventarc.triggers.get",
+    "eventarc.triggers.list",
+    "run.operations.get",
+    "run.operations.list",
+    "run.services.get",
+    "run.services.list"
+  ]
+}

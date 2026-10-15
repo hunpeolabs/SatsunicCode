@@ -22,7 +22,7 @@ const auth = new GoogleAuth({
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export async function request(
   url,
-  { method = "GET", body, binary = false } = {},
+  { method = "GET", body, binary = false, maxBytes = 32 * 1024 * 1024 } = {},
 ) {
   const parsed = new URL(url);
   assert(
@@ -46,9 +46,28 @@ export async function request(
       signal: AbortSignal.timeout(30000),
     });
     assert(response.ok, `PROVIDER_HTTP_${response.status}`);
-    return binary
-      ? Buffer.from(await response.arrayBuffer())
-      : await response.json();
+    if (!binary) return await response.json();
+    assert(
+      Number.isSafeInteger(maxBytes) &&
+        maxBytes > 0 &&
+        maxBytes <= 32 * 1024 * 1024,
+      "PROVIDER_RESPONSE_LIMIT_INVALID",
+    );
+    const reader = response.body.getReader(),
+      chunks = [];
+    let total = 0;
+    try {
+      while (true) {
+        const row = await reader.read();
+        if (row.done) break;
+        total += row.value.byteLength;
+        assert(total <= maxBytes, "PROVIDER_RESPONSE_LIMIT");
+        chunks.push(Buffer.from(row.value));
+      }
+      return Buffer.concat(chunks, total);
+    } finally {
+      await reader.cancel().catch(() => {});
+    }
   } catch (error) {
     if (/^[A-Z][A-Z0-9_]{1,100}$/.test(error?.message ?? "")) throw error;
     throw new Error("PROVIDER_REQUEST_FAILED");
@@ -147,8 +166,7 @@ export async function verifyIndexes(root) {
     await readFile(path.join(root, "firestore.indexes.json"), "utf8"),
   );
   await waitFor(
-    async () =>
-      listAll(`${fsBase}/collectionGroups/-/indexes`, "indexes"),
+    async () => listAll(`${fsBase}/collectionGroups/-/indexes`, "indexes"),
     (rows) =>
       spec.indexes.every((index) =>
         rows.some(

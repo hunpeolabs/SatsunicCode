@@ -1,7 +1,19 @@
+import {
+  reconcileBootstrapRecovery,
+  validateRecoveryBinding,
+  requireReconciledRecovery,
+} from "./bootstrap-recovery.mjs";
+import { readPriorJournal } from "./recovery-journal.mjs";
 import { githubRead } from "./github-read.mjs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { request, listAll, currentHosting, ruleRelease } from "./provider.mjs";
+import {
+  request,
+  listAll,
+  currentHosting,
+  ruleRelease,
+  verifyIndexes,
+} from "./provider.mjs";
 import { loadPolicy, validatePolicy, policyDigest } from "./policy.mjs";
 import { preparedAssessment } from "./evidence.mjs";
 import {
@@ -40,7 +52,16 @@ export const CLOSED_SERVICES = [
   "storage",
 ].map((name) => `${name}.googleapis.com`);
 export async function readBootstrapPrerequisites(
-  ports = { request, listAll, currentHosting, ruleRelease },
+  ports = {
+    request,
+    listAll,
+    currentHosting,
+    ruleRelease,
+    verifyIndexes,
+    readPriorJournal,
+  },
+  manifest = null,
+  sourceRoot = process.cwd(),
 ) {
   const project = await ports.request(
     `https://firebase.googleapis.com/v1beta1/projects/${PROJECT}?fields=projectId,projectNumber,state,resources(storageBucket)`,
@@ -69,7 +90,20 @@ export async function readBootstrapPrerequisites(
     `https://cloudfunctions.googleapis.com/v2/projects/${PROJECT}/locations/-/functions?pageSize=100&fields=functions(name,state),nextPageToken`,
     "functions",
   );
-  assert(functions.length === 0, "BOOTSTRAP_ALREADY_STARTED_RECONCILE_FIRST");
+  let bootstrapContinuation = null;
+  if (manifest)
+    bootstrapContinuation = await reconcileBootstrapRecovery(
+      manifest,
+      sourceRoot,
+      process.env.RELEASE_DIR ??
+        path.join(
+          sourceRoot,
+          ".ai-agent-kit/runtime/cicd-full-release-v1/candidate",
+        ),
+      ports,
+    );
+  else
+    assert(functions.length === 0, "BOOTSTRAP_ALREADY_STARTED_RECONCILE_FIRST");
   const provider = await ports.request(
     `https://identitytoolkit.googleapis.com/admin/v2/projects/${PROJECT}/defaultSupportedIdpConfigs/google.com?fields=name,enabled,clientId`,
   );
@@ -133,7 +167,8 @@ export async function readBootstrapPrerequisites(
       storage: rules.storage.rulesetName,
     },
     billingEnabled: true,
-    functionCount: 0,
+    functionCount: functions.length,
+    bootstrapContinuation,
     dataProtectionVerified: true,
     googleEnabled: true,
     requiredServices: CLOSED_SERVICES,
@@ -191,7 +226,15 @@ export async function issueBootstrap(
       CLOSED_SERVICES.every((service) =>
         providerSnapshot.requiredServices?.includes(service),
       ) &&
-      providerSnapshot.functionCount === 0 &&
+      ((providerSnapshot.functionCount === 0 &&
+        !providerSnapshot.bootstrapContinuation) ||
+        (providerSnapshot.functionCount === 76 &&
+          requireReconciledRecovery(providerSnapshot.bootstrapContinuation) &&
+          validateRecoveryBinding(
+            providerSnapshot.bootstrapContinuation,
+            manifest,
+            now,
+          ))) &&
       providerSnapshot.secretValuesRead === 0 &&
       providerSnapshot.providerMutations === 0 &&
       providerSnapshot.paidCalls === 0,
@@ -229,6 +272,13 @@ export async function issueBootstrap(
     storageBucket: providerSnapshot.storageBucket,
     rollbackHostingCompatible: true,
     recovery,
+    ...(providerSnapshot.bootstrapContinuation
+      ? {
+          bootstrapContinuation: structuredClone(
+            providerSnapshot.bootstrapContinuation,
+          ),
+        }
+      : {}),
   };
   validateBootstrapBindings(bindings, manifest, now);
   assessment.runtimeBindingsDigest = sha256(canonical(bindings));
@@ -338,7 +388,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       closedRuntime = await verifyClosedBootstrapRuntime(
         process.env.RELEASE_DIR,
       );
-    const snapshot = await readBootstrapPrerequisites();
+    const snapshot = await readBootstrapPrerequisites(undefined, manifest);
     const result = await issueBootstrap(
       manifest,
       policy,

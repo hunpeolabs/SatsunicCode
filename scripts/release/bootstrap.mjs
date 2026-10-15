@@ -1,3 +1,4 @@
+import { validateRecoveryBinding } from "./bootstrap-recovery.mjs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { assert, PROJECT, canonical, REQUIRED_CHECKS } from "./core.mjs";
@@ -69,6 +70,8 @@ export function validateBootstrapBindings(value, manifest, now = Date.now()) {
       value.recovery.previousBackend === null,
     "BOOTSTRAP_RECOVERY_PLAN_REQUIRED",
   );
+  if (value.bootstrapContinuation)
+    validateRecoveryBinding(value.bootstrapContinuation, manifest, now);
   return value;
 }
 export function checkBootstrapAssessment(assessment) {
