@@ -145,7 +145,7 @@ test("all27 E2E pairs consume current-run exact builds and gate candidate", () =
     e2e = workflow.jobs.e2e,
     aggregate = workflow.jobs["e2e-aggregate"];
   strict.ok(workflow.jobs.candidate.needs.includes("e2e-aggregate"));
-  strict.deepEqual(e2e.needs, ["verify"]);
+  strict.deepEqual(e2e.needs, ["verify", "policy"]);
   strict.equal(e2e.strategy["fail-fast"], false);
   strict.equal(e2e.strategy["max-parallel"], 4);
   strict.match(
@@ -153,7 +153,7 @@ test("all27 E2E pairs consume current-run exact builds and gate candidate", () =
     /fromJSON\(needs.verify.outputs.e2e-matrix\)/,
   );
   strict.match(aggregate.if, /always\(\).*needs.verify.result == 'success'/);
-  strict.deepEqual(aggregate.needs, ["verify", "e2e"]);
+  strict.deepEqual(aggregate.needs, ["verify", "e2e", "policy"]);
   strict.equal(aggregate.permissions.actions, "read");
   for (const job of [e2e, aggregate]) {
     strict.equal(
@@ -221,4 +221,19 @@ test("build artifact IDs extract into the validated checkout and early attempts 
       s.with?.["artifact-ids"] === "${{ needs.verify.outputs.e2e-build-id }}",
   );
   strict.ok(begin >= 0 && begin < download);
+});
+
+
+test("temporary deferral cannot bypass retained quality and signed bootstrap deployment gates", () => {
+  const candidate = workflow.jobs.candidate;
+  strict.match(candidate.if, /always\(\) && !cancelled\(\)/);
+  strict.match(candidate.if, /needs.verify.result == 'success' && needs.policy.result == 'success'/);
+  strict.match(candidate.if, /needs.e2e-aggregate.result == 'success' \|\| \(github.event_name == 'workflow_dispatch' && needs.policy.outputs.e2e-deferred == 'true'\)/);
+  strict.equal(workflow.on.workflow_dispatch.inputs.defer_e2e.default, false);
+  const step = workflow.jobs.policy.steps.find(s => s.id === 'deferral');
+  strict.equal(step.run, 'node scripts/release/e2e-deferral.mjs');
+  strict.equal(step.env.RELEASE_E2E_DEFERRAL_REVISION, '${{ vars.RELEASE_E2E_DEFERRAL_REVISION }}');
+  for (const name of ['e2e', 'e2e-aggregate']) strict.match(workflow.jobs[name].if, /needs.policy.outputs.e2e-deferred != 'true'/);
+  strict.doesNotMatch(workflow.jobs.production.if, /e2e-deferred|defer_e2e/);
+  strict.ok(workflow.jobs.production.steps.some(s => s.run?.includes('node scripts/release/run.mjs')));
 });

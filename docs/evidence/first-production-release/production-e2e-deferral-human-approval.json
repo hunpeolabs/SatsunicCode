@@ -1,0 +1,25 @@
+{
+  "status": "DIRECT_HUMAN_AUTHORIZED",
+  "recordedAt": "2026-10-15T05:00:07.270271+00:00",
+  "instruction": "let deploy all to production skip e2e foe nơ",
+  "source": "Direct human message in root thread 01a13ad5-10ac-7082-a3c8-64cbd977d627, immediately after approved preview direction",
+  "plan": "docs/plans/production-deploy-e2e-deferral-delta-v1.md",
+  "planSha256": "4bcf3433dee208a36c9e0d7f15d4f918400238b8d49b88b3970f4935b4cf17ce",
+  "scope": [
+    "Deploy previously approved production components",
+    "Temporarily defer full browser E2E for this deployment",
+    "Exact candidate bootstrap policy/config/source-contract activation within reviewed existing contracts",
+    "Preserve security, authentication, App Check, Rules, budgets, signed provenance and rollback",
+    "Keep unqualified learner runner closed"
+  ],
+  "notAuthorized": [
+    "Permanent E2E bypass on normal pushes",
+    "False passing evidence",
+    "New unrelated IAM/provider/schema change",
+    "Unapproved extra VM",
+    "Opening unqualified learner execution"
+  ],
+  "qualificationAllInUsd": 5,
+  "monthlyUsd": 100,
+  "deployment": "NOT_RUN"
+}

@@ -6,6 +6,9 @@
       "VITE_FIREBASE_ENV",
       "VITE_FIREBASE_MEASUREMENT_ID"
     ],
+    "apps/web/src/components/SeoHead.tsx": [
+      "DEV"
+    ],
     "apps/web/src/features/Projects.tsx": [
       "DEV"
     ],
@@ -37,7 +40,15 @@
       "FUNCTIONS_EMULATOR"
     ],
     "functions/src/dsa-callables.ts": [
+      "DSA_VERCEL_RUNTIME_REVISION",
       "FUNCTIONS_EMULATOR"
+    ],
+    "functions/src/dsa-runtime-source.ts": [
+      "DSA_VERCEL_IMPLEMENTATION_REVISION"
+    ],
+    "functions/src/dsa-runtime-workers.ts": [
+      "DSA_VERCEL_CREDENTIAL_REVISION",
+      "DSA_VERCEL_RUNTIME_REVISION"
     ],
     "functions/src/execution/actor.ts": [
       "FUNCTIONS_EMULATOR"

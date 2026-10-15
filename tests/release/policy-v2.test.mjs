@@ -25,7 +25,14 @@ import {
   PREDICATE,
 } from "../../scripts/release/evidence.mjs";
 import { syntheticCandidate } from "./fixtures.mjs";
-const prepare = await loadPolicy();
+const shippedPolicy = await loadPolicy();
+// Keep preparation denial tests independent of the currently shipped lifecycle.
+const prepare = {
+  ...structuredClone(shippedPolicy), mode: "prepare", bootstrap: null, baseline: null,
+  qualification: { ...shippedPolicy.qualification, maxPaidCalls: 0,
+    budgetApproved: false, providerMutationApproved: false, credentialAccessApproved: false },
+};
+validatePolicy(prepare);
 const manifest = {
   project: prepare.project,
   revision: "a".repeat(40),
@@ -224,6 +231,7 @@ test("source discovery parses new env consumers without regex prefilter", async 
 test("real prepare deploy and recovery CLI stop before any provider requests", async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "v2-prepare-"));
   try {
+    await saveJson(path.join(root, "config/release-policy.json"), prepare);
     const candidate = path.join(root, "candidate");
     const m = await syntheticCandidate(candidate);
     Object.assign(m, {
@@ -246,11 +254,12 @@ test("real prepare deploy and recovery CLI stop before any provider requests", a
         process.execPath,
         [
           "--import",
-          "./tests/release/mock-hosting.mjs",
-          `scripts/release/${file}.mjs`,
+          path.resolve("./tests/release/mock-hosting.mjs"),
+          path.resolve(`scripts/release/${file}.mjs`),
         ],
         {
           encoding: "utf8",
+          cwd: root,
           env: {
             ...process.env,
             RELEASE_DIR: candidate,

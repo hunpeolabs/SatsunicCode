@@ -10,6 +10,10 @@ on:
         type: choice
         options: [prepare, qualify-bootstrap, deploy-bootstrap, reconcile-registry]
         default: prepare
+      defer_e2e:
+        description: Defer browser E2E only for the externally pinned human-approved candidate
+        type: boolean
+        default: false
       approved_revision:
         description: Exact reviewed candidate commit for bootstrap proof issuance
         type: string
@@ -48,6 +52,7 @@ jobs:
     outputs:
       mode: ${{ steps.policy.outputs.mode }}
       provenance: ${{ steps.policy.outputs.provenance }}
+      e2e-deferred: ${{ steps.deferral.outputs.deferred }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -57,6 +62,15 @@ jobs:
           node-version: "22.22.2"
       - id: policy
         run: node scripts/release/policy.mjs
+      - id: deferral
+        name: Validate exact candidate temporary E2E deferral
+        env:
+          RELEASE_DEFER_E2E: ${{ inputs.defer_e2e || 'false' }}
+          RELEASE_STAGE: ${{ inputs.stage }}
+          RELEASE_APPROVED_REVISION: ${{ inputs.approved_revision }}
+          RELEASE_E2E_DEFERRAL_REVISION: ${{ vars.RELEASE_E2E_DEFERRAL_REVISION }}
+          RELEASE_E2E_DEFERRAL_EXPIRES_AT: ${{ vars.RELEASE_E2E_DEFERRAL_EXPIRES_AT }}
+        run: node scripts/release/e2e-deferral.mjs
 
   verify:
     if: github.event_name != 'workflow_dispatch' || inputs.stage != 'reconcile-registry'
@@ -144,8 +158,8 @@ jobs:
 
   e2e:
     name: E2E ${{ matrix.lane }} / ${{ matrix.browser }}
-    needs: [verify]
-    if: needs.verify.result == 'success'
+    needs: [verify, policy]
+    if: needs.verify.result == 'success' && needs.policy.result == 'success' && needs.policy.outputs.e2e-deferred != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -208,8 +222,8 @@ jobs:
 
   e2e-aggregate:
     name: Required complete E2E evidence
-    needs: [verify, e2e]
-    if: always() && needs.verify.result == 'success'
+    needs: [verify, e2e, policy]
+    if: always() && needs.verify.result == 'success' && needs.policy.result == 'success' && needs.policy.outputs.e2e-deferred != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -257,7 +271,7 @@ jobs:
   candidate:
     name: Build immutable production candidate
     needs: [verify, e2e-aggregate, policy]
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && needs.verify.result == 'success' && needs.policy.result == 'success' && (needs.e2e-aggregate.result == 'success' || (github.event_name == 'workflow_dispatch' && needs.policy.outputs.e2e-deferred == 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: production
