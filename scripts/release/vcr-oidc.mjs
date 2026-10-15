@@ -47,12 +47,18 @@ function requestHttps(url, options) {
 }
 
 export const OAUTH_FAILURE_CODES = Object.freeze(["invalid_request", "invalid_grant", "access_denied", "unauthorized_client", "invalid_client", "unsupported_grant_type", "invalid_scope", "server_error", "temporarily_unavailable", "UNKNOWN"]);
+export const OAUTH_DESCRIPTION_HINTS = Object.freeze(["POLICY","SUBJECT","AUDIENCE","ISSUER","TEAM","CLIENT","TOKEN","PERMISSION"]);
+export function oauthDescriptionHints(text) {
+ if (typeof text !== "string" || text.length > 4096) return [];
+ const words = {POLICY:/\bpolic(?:y|ies)\b/i,SUBJECT:/\bsubject\b/i,AUDIENCE:/\baudience\b/i,ISSUER:/\bissuer\b/i,TEAM:/\bteam\b/i,CLIENT:/\bclient\b/i,TOKEN:/\btoken\b/i,PERMISSION:/\bpermissions?\b/i};
+ return OAUTH_DESCRIPTION_HINTS.filter(key => words[key].test(text));
+}
 export function githubClaimChecks(token) {
  try {
   if (typeof token !== "string" || token.length > 16384 || token.split(".").length !== 3) return undefined;
   const claims = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString("utf8"));
   if (!claims || typeof claims !== "object" || Array.isArray(claims)) return undefined;
-  return Object.freeze({ issuer: claims.iss === "https://token.actions.githubusercontent.com", audience: claims.aud === VCR_AUDIENCE, repository: claims.repository === REPOSITORY, repositoryOwner: claims.repository_owner === "phamhungptithcm", ref: claims.ref === "refs/heads/main", workflowRef: claims.workflow_ref === `${REPOSITORY}/.github/workflows/release.yml@refs/heads/main`, productionSubject: claims.sub === `repo:${REPOSITORY}:environment:production` });
+  return Object.freeze({ issuer: claims.iss === "https://token.actions.githubusercontent.com", audience: claims.aud === VCR_AUDIENCE, repository: claims.repository === REPOSITORY, repositoryOwner: claims.repository_owner === "phamhungptithcm", ref: claims.ref === "refs/heads/main", workflowRef: claims.workflow_ref === `${REPOSITORY}/.github/workflows/release.yml@refs/heads/main`, productionSubject: claims.sub === `repo:${REPOSITORY}:environment:production`, immutableProductionSubject: claims.sub === "repo:phamhungptithcm@32831453/SatsunicCode@1403508327:environment:production", productionEnvironment: claims.environment === "production" });
  } catch { return undefined; }
 }
 async function boundedJson(response, onFailureCode) {
@@ -69,7 +75,7 @@ async function boundedJson(response, onFailureCode) {
       chunks.push(chunk);
     }
     const value = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-    if (!response.ok) { onFailureCode?.(OAUTH_FAILURE_CODES.includes(value?.error) ? value.error : "UNKNOWN"); throw Error("VCR_AUTH_HTTP_FAILED"); }
+    if (!response.ok) { onFailureCode?.(OAUTH_FAILURE_CODES.includes(value?.error) ? value.error : "UNKNOWN", oauthDescriptionHints(value?.error_description)); throw Error("VCR_AUTH_HTTP_FAILED"); }
     return value;
   } finally {
     response.body?.destroy?.();
@@ -144,6 +150,7 @@ export async function withVcrLogin(options, operation, dependencies = {}) {
   let diagnosticStage = "OIDC_REQUEST";
   let diagnosticHttpStatus;
   let diagnosticOAuthErrorCode;
+  let diagnosticOAuthDescriptionHints;
   let diagnosticGithubClaims;
   const observedRequest = async (...args) => { const response = await request(...args); diagnosticHttpStatus = Number.isInteger(response.status) ? response.status : undefined; return response; };
   try {
@@ -178,7 +185,7 @@ export async function withVcrLogin(options, operation, dependencies = {}) {
           policy_id: options.policyId,
         }),
       }),
-      code => { diagnosticOAuthErrorCode = code; },
+      (code, hints) => { diagnosticOAuthErrorCode = code; diagnosticOAuthDescriptionHints = hints; },
     );
     diagnosticStage = "TOKEN_VALIDATION";
     if (
@@ -207,7 +214,7 @@ export async function withVcrLogin(options, operation, dependencies = {}) {
       Object.freeze({ dockerConfig: directory, registry: REGISTRY, expiresAt }),
     );
   } catch {
-    failure = Object.assign(Error("VCR_AUTH_OR_OPERATION_FAILED"), { diagnosticStage, ...(diagnosticOAuthErrorCode === undefined ? {} : { diagnosticOAuthErrorCode }), ...(diagnosticGithubClaims === undefined ? {} : { diagnosticGithubClaims }), ...(diagnosticHttpStatus === undefined ? {} : { diagnosticHttpStatus }) });
+    failure = Object.assign(Error("VCR_AUTH_OR_OPERATION_FAILED"), { diagnosticStage, ...(diagnosticOAuthDescriptionHints === undefined ? {} : { diagnosticOAuthDescriptionHints }), ...(diagnosticOAuthErrorCode === undefined ? {} : { diagnosticOAuthErrorCode }), ...(diagnosticGithubClaims === undefined ? {} : { diagnosticGithubClaims }), ...(diagnosticHttpStatus === undefined ? {} : { diagnosticHttpStatus }) });
   } finally {
     if (token) {
       try {
