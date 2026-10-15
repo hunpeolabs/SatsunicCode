@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { withVcrLogin, VCR_POLICY_ID } from './vcr-oidc.mjs';
+import { withVcrLogin, VCR_POLICY_ID, OAUTH_FAILURE_CODES } from './vcr-oidc.mjs';
 
 export const IMAGES = Object.freeze({
   json: 'vcr.vercel.com/hunpeolabs/feedcode-dsa/feedcode-json@sha256:7e98e6cae604d043340c83bf13fa3a5f400e458a44952b7341fe110e03a0e402',
@@ -58,6 +58,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const stages = ['OIDC_REQUEST','TOKEN_EXCHANGE','TOKEN_VALIDATION','DOCKER_LOGIN','MANIFEST_OPERATION'];
     if (stages.includes(error?.diagnosticStage)) report.failureStage = error.diagnosticStage;
     if (Number.isInteger(error?.diagnosticHttpStatus) && error.diagnosticHttpStatus >= 100 && error.diagnosticHttpStatus <= 599) report.httpStatus = error.diagnosticHttpStatus;
+    if (OAUTH_FAILURE_CODES.includes(error?.diagnosticOAuthErrorCode)) report.oauthErrorCode = error.diagnosticOAuthErrorCode;
+    const keys = ['issuer','audience','repository','repositoryOwner','ref','workflowRef','productionSubject'];
+    const claims = error?.diagnosticGithubClaims;
+    if (claims && keys.every(key => typeof claims[key] === 'boolean') && Object.keys(claims).length === keys.length) report.githubClaimMatches = Object.fromEntries(keys.map(key => [key, claims[key]]));
     const owned = ['VCR_CONTEXT_DENIED','VCR_POLICY_REQUIRED','VCR_OPERATION_REQUIRED','VCR_GITHUB_OIDC_DESTINATION_DENIED','VCR_GITHUB_OIDC_CREDENTIAL_REQUIRED','VCR_CREDENTIAL_CLEANUP_FAILED'];
     if (owned.includes(error?.message)) report.failureCode = error.message;
   }
