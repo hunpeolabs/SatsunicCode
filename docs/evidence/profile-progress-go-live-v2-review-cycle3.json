@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-PROFILE-PROGRESS-GOLIVE-v2",
+  "reviewer": "independent assurance_plan",
+  "cycle": 3,
+  "status": "BLOCKED",
+  "merge_readiness": "BLOCKED",
+  "reviewed_at_utc": "2026-10-13T16:29:13Z",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "candidate_sha256": "753aa19cfc81a00409354f50e33ff6eeb1fd7e4f30aff2523ad1a51f52295365",
+  "approval_plan_sha256": "76db2a021bf11a3d99119e2fcbb8e250f81b94ab7c4d9c6bee982304eb5be514",
+  "decision_scope": "Approved local batch A. Its eleven-path core fixes and equivalent-source private validation pass; integrated Profile/My Progress final acceptance remains blocked by PPV2-F04. This grants no out-of-batch edit, deployment, activation, provider or live-data authority.",
+  "findings": [
+    {
+      "id": "PPV2-F04",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "status_at_cycle": "OPEN",
+      "location": "apps/web/src/features/Account.tsx — loadPage getDocs at line 82, unconditional ready state and Saved/Submissions empty rendering",
+      "problem": "Default getDocs may return cached results when the server is unavailable. loadPage ignores snapshot.metadata.fromCache, marks the read ready and presents cached emptiness as 'You have no saved problems yet' or 'You have no stored submissions yet'.",
+      "production_impact": "A learner can be told saved work/submissions do not exist when the service is unreachable and only the local cache is empty. This misrepresents availability as authoritative emptiness and can appear to be data loss. It is a preexisting related-flow defect, not data deletion or a new batch-A authorization regression.",
+      "evidence": "Current Account source SHA3312c47c1c0a03f25bda157e9732669259ee2fa8fad9386738632127e2824072 is unchanged. Installed primary SDK contract node_modules/@firebase/firestore/dist/index.d.ts:1687–1721 permits cached getDocs fallback and documents server-only reads rejecting when network is unavailable. Bound shared post-CAS/focused logs fail Saved readback despite synthetic fixture writes; root recorded cached-empty/0-items and WebChannel failure. The healthy private57 pass does not exercise or close this offline fallback.",
+      "recommended_correction": "Obtain explicit reviewed-delta approval for the already prepared two-line Account import/call substitution to getDocsFromServer, or another explicitly approved metadata-aware unavailable/stale treatment. Retain UID/generation fences, pagination and existing error copy. Verify both Saved and Submissions with actual SDK offline reads against known server fixtures, no false empty/current success, reconnect via native document reload, plus owner replacement/pagination/denial and fresh product/independent review.",
+      "approval_blocker": "Account.tsx is outside the exact current batch-A approved source list. Original v1 PP-07 requires offline/unavailable states, so this cannot be waived for the integrated end-to-end acceptance. Neither historical v1 approval nor present batch-A approval is inferred to authorize this behavior change. The ignored account-cache-delta-plan.md and account-cache-proposal.patch remain unapplied/PENDING human delta approval.",
+      "evidence_refs": [
+        "apps/web/src/features/Account.tsx",
+        "docs/plans/profile-progress-v1.md",
+        "docs/plans/profile-progress-go-live-v2-approval.md",
+        "docs/evidence/profile-progress-go-live-v2-cas-browser-attempt1.log",
+        "docs/evidence/profile-progress-go-live-v2-cas-focused.log",
+        "docs/evidence/profile-progress-go-live-v2-batch-a-completion.md",
+        ".ai/local/profile-progress-go-live-v2/account-cache-delta-plan.md",
+        ".ai/local/profile-progress-go-live-v2/account-cache-proposal.patch"
+      ]
+    },
+    {
+      "id": "PPV2-F01",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "resolution": "FIXED_AND_VERIFIED",
+      "status_at_cycle": "RESOLVED",
+      "location": "apps/web/src/features/learner/api.ts — uncertain command/admission-denial handling",
+      "problem": "A later pre-receipt admission denial must not disprove an earlier unknown commit.",
+      "correction": "Original ID and uncertain bit are retained; later activation/permission/auth rejection normalizes to functions/unknown. Fresh definitive rejection releases its ID.",
+      "evidence": "Current source, focused units and private three-engine lost-ACK→injected-denial→actual receipt replay preserve the same ID on all three attempts and revision1 for profile and practice.",
+      "evidence_refs": [
+        "apps/web/src/features/learner/api.ts",
+        "tests/unit/learner-access.test.ts",
+        "tests/e2e/profile.spec.ts",
+        "docs/evidence/profile-progress-go-live-v2-browser-results.json"
+      ]
+    },
+    {
+      "id": "PPV2-F02",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "resolution": "FIXED_AND_VERIFIED",
+      "status_at_cycle": "RESOLVED",
+      "location": "apps/web/src/features/learner/api.ts and StateNotice.tsx — local pending capacity",
+      "problem": "Non-expiring local50 capacity was mislabeled as a temporary minute quota.",
+      "correction": "Typed LEARNER_PENDING_CAPACITY has distinct VI/EN copy: copy edits before deliberate native reload to check stored data. Futile Retry is hidden; all50 original IDs remain, with no timer/eviction. Existing original-command reconciliation can free a slot. ProfileForm is unchanged.",
+      "evidence": "28-unit suite includes50/51st/time passage/no eviction/same-ID reconciliation and unchanged server-quota copy. Actual rendered capacity case in all three engines checks retained input, canceled native beforeunload, accepted native reload and subsequent durable profile save. Reviewer inspected current VI/dark and EN/light captures.",
+      "evidence_refs": [
+        "tests/unit/learner-access.test.ts",
+        "tests/e2e/profile.spec.ts",
+        "docs/evidence/profile-progress-go-live-v2-browser-results.json",
+        "docs/evidence/profile-progress-go-live-v2-capacity-vi-dark.png",
+        "docs/evidence/profile-progress-go-live-v2-capacity-en-light.png"
+      ]
+    },
+    {
+      "id": "PPV2-F03",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "resolution": "FIXED_AND_VERIFIED_LOCAL",
+      "status_at_cycle": "RESOLVED",
+      "location": "functions/src/learner-access.ts — read admission",
+      "problem": "Root observed SDK transaction-lock timeouts during the old counter approach; stacks did not attribute them conclusively to this helper.",
+      "correction": "One fixed counter now uses create-if-absent or update-with-lastUpdateTime CAS, at most16 known-conflict attempts with bounded jitter. Corrupt state, read/storage ambiguity and exhausted attempts fail closed before business reads. Auth/App Check, pilot configuration, schema/path and60/minute limit are unchanged.",
+      "evidence": "Source/precondition checks,28 focused units, shared9/private9 integration groups including12 simultaneous reads and two-of-three final slots, plus private57 pass support current atomic behavior. Current selected compiled modules match exactly. No production-causation/performance claim or assertion that shared WebChannel recovered.",
+      "evidence_refs": [
+        "functions/src/learner-access.ts",
+        "tests/unit/learner-access.test.ts",
+        "tests/integration/learner-profile.test.ts",
+        "docs/evidence/profile-progress-go-live-v2-integration.log",
+        "docs/evidence/profile-progress-go-live-v2-private-integration.log",
+        "docs/community-progress-operations.md"
+      ]
+    }
+  ],
+  "intelligence": {
+    "status": "READY",
+    "codegraph": "Current/health Passed; version1.5.0",
+    "cocoindex": "Current/health Passed",
+    "verification": "Reviewer independently checked READY before CodeGraph→CocoIndex→source review and again immediately before recording. No reviewer refresh.",
+    "query_order": [
+      "CodeGraph changed symbols/callers: learnerActor/admitLearnerRead/command/StateNotice/AccountContent",
+      "CocoIndex current candidate, CAS/private adapter/content/related evidence",
+      "Bounded critical source, SDK contract, source/test/hash/artifact/image verification"
+    ],
+    "indexed_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+    "limitation": "Graph test coverage is incomplete; actual source/assertions/results take precedence."
+  },
+  "dimensions": {
+    "requirement_match": {
+      "status": "BLOCKED",
+      "summary": "The exact batch-A core matches approval and F01–F03 close. Integrated v1 PP-07 offline/unavailable acceptance still fails for Saved/Submissions; out-of-batch approval is required.",
+      "evidence_refs": [
+        "docs/plans/profile-progress-v1.md",
+        "docs/plans/profile-progress-go-live-v2-approval.md",
+        "apps/web/src/features/Account.tsx"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Production remains default-closed with server-derived non-anonymous identity, enforced App Check and strict1–5 server-only pilots. Community guard remains separate. Client counter/receipt denial and UID/generation isolation are preserved; no secrets/private sessions/provider data inspected.",
+      "evidence_refs": [
+        "functions/src/learner-access.ts",
+        "firestore.rules",
+        "docs/evidence/profile-progress-go-live-v2-rules.log"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Approved core source is bounded, compatible and current compile/build/unit evidence matches. CAS uses atomic server preconditions and finite retries; pending IDs are bounded/preserved. Related Account failure is explicitly blocked under requirement/failure/error/product dimensions.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-go-live-v2-compile-unit-snapshot.json",
+        "docs/evidence/profile-progress-go-live-v2-unit-results.json",
+        "functions/src/learner-access.ts"
+      ]
+    },
+    "failure_paths": {
+      "status": "BLOCKED",
+      "summary": "Current core adversity and private57 are meaningful, including pending capacity/native reload, unknown ACK, conflict/UID/history/partial recovery. Healthy private runtime does not cover the demonstrated cached-empty Saved/Submissions failure, PPV2-F04.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-go-live-v2-browser-results.json",
+        "docs/evidence/profile-progress-go-live-v2-cas-focused.log",
+        "apps/web/src/features/Account.tsx"
+      ]
+    },
+    "error_handling": {
+      "status": "BLOCKED",
+      "summary": "F01/F02 and admission CAS now handle uncertainty/temporary failure correctly. Account cache fallback bypasses its error branch and can label unavailable data empty. Existing initial-error recovery is native page reload; Refresh list is inside ready, not the initial error branch.",
+      "evidence_refs": [
+        "apps/web/src/features/learner/api.ts",
+        "apps/web/src/features/learner/StateNotice.tsx",
+        "apps/web/src/features/Account.tsx"
+      ]
+    },
+    "product_language": {
+      "status": "BLOCKED",
+      "summary": "Changed learner notices, five-item inventory/two hashes, all-eight-principle scoped review and current capacity images pass. Integrated Saved/Submissions emptiness does not agree with availability; the explicitly limited content pass cannot waive PPV2-F04.",
+      "evidence_refs": [
+        "docs/design/profile-progress-go-live-v2-content-review.md",
+        "docs/design/profile-progress-go-live-v2-content-inventory.json",
+        "apps/web/src/features/Account.tsx"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Local boundary/provenance/operations are transparent. Production stays NOT_READY; shared transport remains failed, batchB/config/provider/spend/live-write/combined-release authority held. Private cleanup/handoff is still root's recorded completion work, not claimed done.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-go-live-v2-candidate.json",
+        "docs/evidence/profile-progress-go-live-v2-private-runtime-plan.md",
+        "docs/community-progress-operations.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "CAS source-read bounds123/68/17 and up to16 conditional write attempts precede SDK retries; normal108/53/2. They are not billed costs or a monetary cap. Unknown admission may conservatively consume capacity; direct owner reads remain separate. No data is deleted for rollback.",
+      "evidence_refs": [
+        "docs/community-progress-operations.md",
+        "functions/src/learner-access.ts"
+      ]
+    }
+  },
+  "product_principles": {
+    "Purpose": "PASSED for current core notice/destination jobs.",
+    "Agency": "FAILED for integrated F04: apparent empty data hides the actual unavailable condition.",
+    "Responsibility": "FAILED for integrated F04: cache emptiness is presented as an authoritative data fact.",
+    "Familiarity": "PASSED within inspected native web controls and terminology.",
+    "Flexibility": "PASSED within current local VI/EN/themes/viewports/keyboard/axe/text200 proxy; physical AT unverified.",
+    "Simplicity": "PASSED for concise current core recovery copy.",
+    "Craft": "FAILED for integrated F04: unavailable/empty state distinction remains incomplete.",
+    "Delight": "FAILED for integrated F04: false apparent loss undermines continuity despite correct core ID preservation."
+  },
+  "verification": {
+    "candidate": {
+      "own": 11,
+      "regression": 24,
+      "shared": 25,
+      "evidence": 94,
+      "mismatches_before": 0,
+      "mismatches_at_close": 0
+    },
+    "global_inputs": {
+      "files": 320,
+      "mismatches": 0
+    },
+    "normal_web_build": {
+      "files": 80,
+      "mismatches": 0,
+      "private_adapter": false
+    },
+    "inventory": {
+      "source_hashes": 2,
+      "items": 5,
+      "mismatches": 0
+    },
+    "units": "1013/1013 across30 files PASS; no failed/pending;28 focused learner tests included. Global units do not certify every peer product.",
+    "types_builds": "Current web/test+Functions noEmit and tmp builds reported PASS; current bound inputs/artifacts verified. No reviewer build/emit/reload.",
+    "api": "Shared9/9 in14.15s and private9/9 in13.01s, each including actual loaded-app Rules semantic probe, CAS burst/final-slot and lifecycle cases.",
+    "rules": "Exact current Rules1group PASS; unique namespace/no shared Rules reload.",
+    "browser": "Private57/57,19 scenarios per Chromium/Firefox/WebKit,224.18s, workers1/retries0, no unexpected/skipped/flaky/global errors.",
+    "private_adapter": "Original firebase.ts unchanged. Four literal single-match emulator endpoint relocations verified. Five original/copy spec hashes match; reversing only documented host guards/import resolution yields exact original assertion sources. Five harness hashes match.",
+    "compiled_proof": "All50 private compiled files match frozen runtime record; six selected learner/profile/progress/direct contract/domain modules match current compiled bytes and recorded equivalence. Unrelated DSA execution differences are not certified.",
+    "output_provenance": "20 current v2 outputs and20 restored historical originals match; historical failures are retained.",
+    "visual": "Current synthetic capacity VI/dark and EN/light images inspected: retained input/readable copy; native dialog scroll is supported. No human chooser/session/private identity image inspected.",
+    "history": "Prior intake BLOCKED/eightNOT_RUN; cycle2 BLOCKED/F02; earlier51/54 attempts, intentional interruption, pre-CAS54/57, post-CAS shared53/57 and focused3PASS6FAIL, failed setup/smoke, initial1001PASS12FAIL/types, and current1013/private57 are distinct. No historical failure was relabeled as a pass."
+  },
+  "scope_traceability": {
+    "approval": "Exact current plan76db2a... and batch-A-only human approval matched; no Account delta approval exists in this reviewed snapshot.",
+    "baseline": "Complete eleven-path delta/affected dependencies reviewed using saved before copies, bound patch and historical candidate; shared-layout original is disclosed reconstruction. Current test changes preserve assertions and synchronize expected rendered data/intended href.",
+    "peer_scope": "Global/source hashes bind validation context, not peer ownership or combined release. Peer Projects/identity/DSA/AI Builder/branding/reCAPTCHA readiness and future fixes remain separately unqualified.",
+    "docs_specs_diagrams": "CAS/activation/cost/rollback and limitations are documented. No new topology requiring a separate diagram. Integrated Account data semantics need the explicit delta and product-state verification.",
+    "pr_mr": "NOT_APPLICABLE; no PR/MR created or claimed",
+    "jira": "NOT_APPLICABLE; no verified issue/update authority or Jira package claimed",
+    "demo": "Equivalent-source private browser/API, current images, metrics/traces and normal build artifacts verified; no shared8080 repair/cloud/provider claim.",
+    "approval_requirement": "Repository instructions require reviewed-plan approval before protected existing-system changes and a delta for material scope change. Do not edit Account.tsx under batch-A-only authority. The two-line proposal is concrete and reviewable; human delta approval remains necessary.",
+    "completion_binding": "Completion/review/current READY audit outside candidate maps avoids circular decision hashes. Root may reconcile ledger/report after this immutable review."
+  },
+  "detected_context": "React19.3/Router7.18/TypeScript7/Vite8.3; Firebase12.19 Functions7.4/Admin14.5 Node22; Vitest/Playwright; private web learner UI and Firestore callable backend.",
+  "skills": [
+    "repository-intelligence",
+    "final-implementation-review",
+    "code-review",
+    "code-quality-review",
+    "security-review",
+    "write-product-content"
+  ],
+  "quality_profiles": [
+    "universal",
+    "typescript-javascript",
+    "web-app",
+    "frontend-html-css",
+    "api",
+    "database",
+    "concurrency",
+    "memory",
+    "product-content",
+    "visual-design",
+    "animation-motion"
+  ],
+  "production_status": "NOT_READY",
+  "residual_risks": [
+    "PPV2-F04 needs explicit outside-batch delta approval, actual offline/reconnect Saved/Submissions verification and fresh independent review.",
+    "Shared8080 WebChannel ERR_EMPTY_RESPONSE/thread exhaustion remains unresolved and untouched. CAS correctness does not prove that runtime recovered or establish timeout causation.",
+    "No batchB deployment/activation/provider/config/live-data/spend/QA-account or combined artifact approval. Physical-device/native AT and real cloud acceptance remain unverified.",
+    "Source operation bounds exclude SDK retries and do not establish billing hard caps. Retention/read-abuse/alerts and authorized rollout/rollback remain production gates."
+  ],
+  "limitations": [
+    "Reviewer only read/check/hash/image-inspected; root executed tests. Sole write is this canonical cycle3 artifact.",
+    "Canonical findings explicitly resolve F01/F02/F03; the older seven-dimension runtime adapter must preserve the canonical eighth product_language dimension and open F04.",
+    "This is a BLOCKED integrated final decision despite passing scoped core checks. No successful handoff or automatic outside-scope fix is authorized."
+  ],
+  "token_usage": "Unavailable",
+  "cost_status": "Unavailable",
+  "memory_candidates": "None"
+}

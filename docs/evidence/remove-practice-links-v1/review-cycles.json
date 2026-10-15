@@ -1,0 +1,25 @@
+[
+  {
+    "cycle": 1,
+    "status": "FAILED",
+    "findings": [
+      "Unused Lesson import after CTA removal",
+      "Unreachable challenge comparison after reader-nav condition",
+      "Relative-path test expected path-relative behavior without specifying relative mode",
+      "Catalog skip-to-content fragment counted as a Practice destination; it does not open another page"
+    ],
+    "fixes": [
+      "Removed unused import",
+      "Simplified preserved roadmap label",
+      "Corrected relative destination fixture",
+      "Distinguished same-document fragments from navigation destinations"
+    ],
+    "verification": "Fresh TypeScript and 16 focused tests passed; catalog expanded DOM has zero Practice destination anchors."
+  },
+  {
+    "cycle": 2,
+    "status": "PASSED",
+    "findings": [],
+    "verification": "Reviewed task-only patch and consumer inventory; 16 focused tests, TypeScript, frontend build and EN/VI desktop/mobile browser evidence passed within disclosed limits."
+  }
+]

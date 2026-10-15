@@ -1,0 +1,72 @@
+{
+  "observedAt": "2026-10-14T22:06:13.962421+00:00",
+  "scope": "Coordinator readback of owner browser reports, source hashes and admission-close evidence; not fresh cloud calls",
+  "browser": {
+    "chromium": {
+      "startTime": "2026-10-14T21:56:26.782Z",
+      "duration": 56921.602,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "firefox": {
+      "startTime": "2026-10-14T21:57:39.715Z",
+      "duration": 67750.807,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "webkit": {
+      "startTime": "2026-10-14T21:59:03.385Z",
+      "duration": 76746.629,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "unit": {
+    "passed": 23,
+    "failed": 0
+  },
+  "sourceHashes": {
+    "apps/web/src/studio/Studio.tsx": "5471c70e14b90b43b8789d597469f02062cd5029b7875b8cf08a0d6286f43aff",
+    "apps/web/src/studio/StudioEditorialEntry.tsx": "1fb06fcdd9d7e935e45ef203aeddec69dabbc7918145e7a78e630af1c5ad194f",
+    "apps/web/src/studio/StudioDsaPublishing.tsx": "8f77f08561d150c44edd03b39eca95a882fafc7c121d526c11a3c714e60ef94e",
+    "apps/web/src/studio/dsa-publishing-client.ts": "f2fbf4e518430554e9da29d146e74f848220567b69163790344f231809a1807f",
+    "apps/web/src/studio/dsa-publishing-journal.ts": "c6447f71ff7e22293f040c38bf1137719880bd1d8df335013d5bc83d34ca217b",
+    "apps/web/src/studio/dsa-publishing-manifest.ts": "114c7ff53fbfb0bfc8dc35f1fd810bed14131e15f8d6bba5d5d41b4d009e16ea",
+    "apps/web/src/studio/dsa-publishing-preflight-pins.ts": "cc45e0d71e5dbd1131a8e53ada69d227b22d6b2a9ef6c718097526c2e9b70bba",
+    "apps/web/src/studio/dsa-publishing-preflight.ts": "b7c7bb452e72ed1fb37a9e67d8c9b337d005fc288ad069dc5b3fa402079a4a50",
+    "apps/web/src/studio/dsa-publishing-readback.ts": "c518c5de0a0921e04cbebf5cc153f07d169f3e24ea7080c91b3472553e8c72cc",
+    "apps/web/src/studio/dsa-publishing-session.ts": "0976a3674a5c514c0556878241bd8d2a68fb1aeb78a5971d945f5fb7a1821fde"
+  },
+  "sourceDrift": [],
+  "files": {
+    "docs/evidence/dsa-execution-ui-v1/studio-publishing-results-chromium.json": "17d322c7ae1e97aeae59018504e929917e69020e6cca1b004d24f06a0fd65613",
+    "docs/evidence/dsa-execution-ui-v1/studio-publishing-results-firefox.json": "147bfef17e4c94c9eec97241989777c768d4cf6c5f57f6e795ff691eed26d7e1",
+    "docs/evidence/dsa-execution-ui-v1/studio-publishing-results-webkit.json": "f73f5f9e753890f79a5c92aecbac862a3a02fb2d9dfdf387d9a86beb5b6f0e03",
+    "docs/evidence/dsa-execution-ui-v1/studio-publishing/unit-results.json": "af6a87e6eaf65a9311c2e94ba2b118cca09e0bb66391aadc1db5aac5b5675663",
+    "docs/evidence/first-production-release/first-json-smoke-close-readback.json": "041edaf5e25902463dd54cbdde9f426160071795020c0fd37f3f11d078bf5577"
+  },
+  "limits": [
+    "Browser actors and data use isolated demo Firebase fixtures and synthetic manifest pins; expiry UI case injects response state",
+    "Production Google/AppCheck, full450publication, runner qualification and deployment not established",
+    "Owner final product and implementation-review handoff still pending"
+  ],
+  "closedAdmission": {
+    "commitTime": "2026-10-14T22:00:31.723344Z",
+    "bothEnabledFlags": false,
+    "paidSandboxCalls": 0,
+    "qualifierHolds": 0
+  },
+  "independentCommand": {
+    "command": "node_modules/node/bin/node node_modules/typescript/bin/tsc -p functions/tsconfig.json --noEmit",
+    "exitCode": 0,
+    "observedAt": "2026-10-14T22:04:09Z",
+    "scope": "Shared worktree snapshot; backend remains WIP"
+  },
+  "productionReadiness": "NOT_READY"
+}

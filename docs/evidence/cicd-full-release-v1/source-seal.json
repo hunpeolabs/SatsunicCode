@@ -1,0 +1,33 @@
+{
+  "revision": "6af34c133f01e566d25f0cd0142cc2e4c3eea3df",
+  "hashes": {
+    ".github/workflows/release.yml": "085703983459e6dec8979ccf09c002b8e6e422394065eecb60e064553fcdaadf",
+    "scripts/release-gate.mjs": "85d702fea129feed8751a045850386b8ca3cc720691fe80cfd26a30ce34dc2ab",
+    "scripts/production-config.mjs": "036deae7421835052322608a4558db80fc28764e1acf61d363d60119da1cae6a",
+    "scripts/production-config.test.mjs": "a364f2d5658d15c6586f404246624caad07003dfeb98c03ee3f920ed4d631b5f",
+    "docs/plans/cicd-full-release-v1-approval.md": "d5c7bfda89f40d2c5165d5b6ffd2e5b987f4819342add19b18b346846f02989c",
+    "docs/operations/cicd-full-release-v1.md": "3b34af1b00d028850bbfee42a10a47b2e67b0a4a3beb84fb0e47d183aaf53381",
+    "docs/production-environment.md": "87b92cdbb6e1e817b9fb4011b9a0d07b9b156ea5d9147c2b36b656be61a7cefe",
+    "scripts/release/check.mjs": "ef70d2c5171064f5984e20d8adea69429f25c9abe16da7e3fb269b0aa726cc48",
+    "scripts/release/core.mjs": "cde93face6cf1800e2f2272f890faa7333c154323a3dbe8bc0ab56ead9702595",
+    "scripts/release/package.mjs": "b2b659423c29628f765df0cabc2f19bc179d502e40d08b2d8f9f68f6d2afd395",
+    "scripts/release/provider.mjs": "2abfd4aafc39aa518c9bd1464659942fe222ffe78adbffb12285f8de2beb0992",
+    "scripts/release/publish.mjs": "22f5297c8a82d17cc8156b0a8d068c832f911f4e6f34fb6a8cecb68249ae621b",
+    "scripts/release/recover.mjs": "546e328bc86a9b37167a010f36e2caf27e5e33b7c76dfc29bf6a455c615556a7",
+    "scripts/release/run.mjs": "ce80adb3136e3dddeed30032628db2a83fe3703cdefc711bb222bfb3f4a503b7",
+    "scripts/release/smoke.mjs": "50f19af0a74c34753fbbb8d96eeeb84ecc3731c8da99f154cfcdefaac15e07d9",
+    "tests/release/core.test.mjs": "e37fdd2bf839285a0bf3df4d795acb9db39e0210712c143199a3097f7a9645ba",
+    "tests/release/fixtures.mjs": "352e7b5fb8083e1e85372fec437dd8bbe434d7a1e493c943df8f0fb6e0799a37",
+    "tests/release/mock-hosting.mjs": "2b3b0ed730047563279d1c0d966c345c2caac1ade7d1aff682d62750e66ac432",
+    "tests/release/package.test.mjs": "696a713e7184982ee57172ad67fe4e1af20eed0e1772b5c1275287b02d8ead54",
+    "tests/release/preflight.test.mjs": "e52f737f41ed2a71879f6511bb1c51c1b7589314746c61c651679289930717fa",
+    "tests/release/recovery.test.mjs": "34714c7ad5faa1b0a2b25fa39678f643a44b5152849344a08a1abcfe4b5b063c",
+    "tests/release/source-readback.test.mjs": "73f37efa3a8be6aa072a17e61a53977287ab37c1f1ad5478da9db356c4abd76f",
+    "tests/release/vitest.config.mjs": "49d995c98be34b8df13095c044c1027fbfedcd26a67e3e393e1c461102f853f5",
+    "tests/release/workflow.test.mjs": "b04fcfb226bbcdc1bd33a7e6f1ba0372f78b69c52fa41846514218270c63da10"
+  },
+  "deleted_paths": [
+    ".github/workflows/verify.yml",
+    ".github/workflows/production-config.yml"
+  ]
+}

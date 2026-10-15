@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-PROFILE-PROGRESS-OFFLINE-v3",
+  "reviewer": "independent assurance_plan",
+  "cycle": 4,
+  "status": "PASSED",
+  "merge_readiness": "APPROVED_SCOPED_LOCAL_ONLY",
+  "reviewed_at_utc": "2026-10-13T19:50:46.924862+00:00",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "candidate_sha256": "261e2eba54f39b03088191730d7959c62c8fa2d311df60d6059a8be5cfb42041",
+  "approval_plan_sha256": "7a29ff71183466b90607724f08167a9f4bbd3ac6591127e15934282424befeee",
+  "approval_receipt_sha256": "baa08959a059ac54c198de4800b72d7569ddd256cbb29bbc4d27d228621244b0",
+  "decision_scope": "Approved local offline-v3 two-file delta and matching inherited learner scope. No actionable open finding. This is not a combined-platform release, deployment, production activation, provider or live-data authorization.",
+  "findings": [
+    {
+      "id": "PPV2-F01",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "resolution": "FIXED_AND_VERIFIED",
+      "status_at_cycle": "RESOLVED",
+      "location": "apps/web/src/features/learner/api.ts — uncertain command/admission-denial handling",
+      "problem": "A later pre-receipt admission denial must not disprove an earlier unknown commit.",
+      "correction": "Original ID and uncertain bit are retained; later activation/permission/auth rejection normalizes to functions/unknown. Fresh definitive rejection releases its ID.",
+      "evidence": "Current source, focused units and private three-engine lost-ACK→injected-denial→actual receipt replay preserve the same ID on all three attempts and revision1 for profile and practice.",
+      "evidence_refs": [
+        "apps/web/src/features/learner/api.ts",
+        "tests/unit/learner-access.test.ts",
+        "tests/e2e/profile.spec.ts",
+        "docs/evidence/profile-progress-go-live-v2-browser-results.json"
+      ],
+      "current_cycle_verification": "Matching inherited source and current63 three-engine regression results; retained backend9+9/Rules evidence applies only to unchanged selected learner/direct modules."
+    },
+    {
+      "id": "PPV2-F02",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "resolution": "FIXED_AND_VERIFIED",
+      "status_at_cycle": "RESOLVED",
+      "location": "apps/web/src/features/learner/api.ts and StateNotice.tsx — local pending capacity",
+      "problem": "Non-expiring local50 capacity was mislabeled as a temporary minute quota.",
+      "correction": "Typed LEARNER_PENDING_CAPACITY has distinct VI/EN copy: copy edits before deliberate native reload to check stored data. Futile Retry is hidden; all50 original IDs remain, with no timer/eviction. Existing original-command reconciliation can free a slot. ProfileForm is unchanged.",
+      "evidence": "28-unit suite includes50/51st/time passage/no eviction/same-ID reconciliation and unchanged server-quota copy. Actual rendered capacity case in all three engines checks retained input, canceled native beforeunload, accepted native reload and subsequent durable profile save. Reviewer inspected current VI/dark and EN/light captures.",
+      "evidence_refs": [
+        "tests/unit/learner-access.test.ts",
+        "tests/e2e/profile.spec.ts",
+        "docs/evidence/profile-progress-go-live-v2-browser-results.json",
+        "docs/evidence/profile-progress-go-live-v2-capacity-vi-dark.png",
+        "docs/evidence/profile-progress-go-live-v2-capacity-en-light.png"
+      ],
+      "current_cycle_verification": "Matching inherited source and current63 three-engine regression results; retained backend9+9/Rules evidence applies only to unchanged selected learner/direct modules."
+    },
+    {
+      "id": "PPV2-F03",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "resolution": "FIXED_AND_VERIFIED_LOCAL",
+      "status_at_cycle": "RESOLVED",
+      "location": "functions/src/learner-access.ts — read admission",
+      "problem": "Root observed SDK transaction-lock timeouts during the old counter approach; stacks did not attribute them conclusively to this helper.",
+      "correction": "One fixed counter now uses create-if-absent or update-with-lastUpdateTime CAS, at most16 known-conflict attempts with bounded jitter. Corrupt state, read/storage ambiguity and exhausted attempts fail closed before business reads. Auth/App Check, pilot configuration, schema/path and60/minute limit are unchanged.",
+      "evidence": "Source/precondition checks,28 focused units, shared9/private9 integration groups including12 simultaneous reads and two-of-three final slots, plus private57 pass support current atomic behavior. Current selected compiled modules match exactly. No production-causation/performance claim or assertion that shared WebChannel recovered.",
+      "evidence_refs": [
+        "functions/src/learner-access.ts",
+        "tests/unit/learner-access.test.ts",
+        "tests/integration/learner-profile.test.ts",
+        "docs/evidence/profile-progress-go-live-v2-integration.log",
+        "docs/evidence/profile-progress-go-live-v2-private-integration.log",
+        "docs/community-progress-operations.md"
+      ],
+      "current_cycle_verification": "Matching inherited source and current63 three-engine regression results; retained backend9+9/Rules evidence applies only to unchanged selected learner/direct modules."
+    },
+    {
+      "id": "PPV2-F04",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "resolution": "FIXED_AND_VERIFIED",
+      "status_at_cycle": "RESOLVED",
+      "location": "apps/web/src/features/Account.tsx:9,82; tests/e2e/progress.spec.ts:194–332",
+      "problem": "Default getDocs could present an empty offline cache as an authoritative empty Saved/Submissions list.",
+      "production_impact": "Unavailable stored work could appear absent. No deletion was demonstrated.",
+      "correction": "Explicitly approved two-line import/call change to getDocsFromServer. Server-unconfirmed reads now reach the existing unavailable/native-reload alert. Owner/generation fences, 51/50 pagination, ordering/filter/cursor, preserved rows on append failure and ready-only controls remain unchanged.",
+      "evidence": "Installed Firestore SDK contract documents server-only rejection when network is unavailable. Two actual SDK cases abort loopback Firestore transport against known owner fixtures, observe real aborted requests, require the alert and absence of empty/zero claims, restore transport and native-reload to one confirmed row, then switch to a fresh owner and verify true empty/zero. Both cases pass in Chromium/Firefox/WebKit (focused6 and full63); ungraded stored fixtures remain No graded result. Exact approved patch independently reconstructed and matched.",
+      "recommended_correction": "Completed within the human-approved offline-v3 delta; retain these regression cases. No new edit requested.",
+      "approval_blocker": "CLOSED: exact plan and direct human Apporved receipt verified; no deployment/provider/live-write authority inferred.",
+      "evidence_refs": [
+        "docs/plans/profile-progress-offline-read-delta-v3.md",
+        "docs/plans/profile-progress-offline-read-delta-v3-approval.md",
+        "docs/evidence/profile-progress-offline-read-v3-approved-delta.patch",
+        "apps/web/src/features/Account.tsx",
+        "node_modules/@firebase/firestore/dist/index.d.ts:1687–1721",
+        "tests/e2e/progress.spec.ts",
+        "docs/evidence/profile-progress-offline-read-v3-focused-results.json",
+        "docs/evidence/profile-progress-offline-read-v3-browser-results.json",
+        "docs/design/profile-progress-offline-read-v3-content-review.md"
+      ]
+    }
+  ],
+  "intelligence": {
+    "status": "READY",
+    "codegraph": "Current/health Passed; version1.5.0",
+    "cocoindex": "Current/health Passed",
+    "verification": "Reviewer independently ran the actual checker before review and immediately before this record; both exit0, mode READY/ready true. No refresh or fabricated metadata.",
+    "query_order": [
+      "CodeGraph AccountContent/loadPage/getDocsFromServer/learnerActor/admitLearnerRead impact",
+      "CocoIndex related offline-v3 approval/spec/content/SDK-recovery evidence, refresh_index=false",
+      "Current critical source, pinned installed SDK, exact patch, hashes, executable results and safe synthetic images"
+    ],
+    "indexed_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+    "limitation": "Graph covering-test links are incomplete; source and actual assertions/results are primary."
+  },
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Exact approved Account two-line delta plus two real-SDK cases and settled-animation synchronization matches the reviewed plan. F04 offline/unavailable acceptance now closes; F01–F03 remain verified. No new application control/string/schema/API change.",
+      "evidence_refs": [
+        "docs/plans/profile-progress-offline-read-delta-v3.md",
+        "docs/evidence/profile-progress-offline-read-v3-approved-delta.patch",
+        "apps/web/src/features/Account.tsx",
+        "tests/e2e/progress.spec.ts"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Owner-scoped query and keyed UID/generation isolation remain intact. Parent server-derived identity, default-closed App Check/pilot admission and server-only counter/receipts remain unchanged with matching backend/Rules evidence. Only synthetic demo data was inspected; no human Google/session data or provider call.",
+      "evidence_refs": [
+        "apps/web/src/features/Account.tsx",
+        "functions/src/learner-access.ts",
+        "firestore.rules",
+        "docs/evidence/profile-progress-offline-read-v3-trace-safety.json"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Small SDK-native change preserves existing lifecycle/pagination and uses established error handling. Exact patch/source equivalence verified; current compiler,1286 units and normal85-file web build pass. No generated/shared runtime change or unrelated refactor.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-offline-read-v3-checks.json",
+        "docs/evidence/profile-progress-offline-read-v3-input-snapshot.json",
+        "docs/evidence/profile-progress-offline-read-v3-web-build-manifest.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Actual offline Saved/Submissions transport failure, reconnect/native reload and fresh-owner true empty pass in all three engines. Current63 retains conflict/unknown/pending capacity/UID/history/partial recovery, pagination, denial, navigation and text200 checks.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-offline-read-v3-focused-results.json",
+        "docs/evidence/profile-progress-offline-read-v3-browser-results.json",
+        "tests/e2e/progress.spec.ts"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Server-unconfirmed read reaches existing role=alert without false empty/zero. Native reload is tested; no fictional initial-error Refresh control. Append failure preserves confirmed rows/cursor and existing Load more recovery. Original uncertain IDs and non-futile capacity recovery remain intact.",
+      "evidence_refs": [
+        "apps/web/src/features/Account.tsx",
+        "apps/web/src/features/learner/api.ts",
+        "apps/web/src/features/learner/StateNotice.tsx",
+        "tests/e2e/profile.spec.ts"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Local provenance, operations, rollback limits and cleanup evidence are adequate for this local review. Production deliberately remains NOT_READY: no cloud qualification, rollout/activation/live-write/provider/spend authority or combined release. Passing this dimension means truthful local boundary, not production certification.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-offline-read-v3-candidate.json",
+        "docs/evidence/profile-progress-offline-read-v3-operations.md",
+        "docs/evidence/profile-progress-offline-read-v3-harness.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Server-only reads intentionally replace offline cached success with explicit unavailable state; this protects data meaning at the cost of offline access. Loaded counts remain page counts. No schema/retention/rollback deletion or new server quota assumption. Parent CAS source-read bounds exclude SDK retries and billed-cost guarantees.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-offline-read-v3-operations.md",
+        "docs/community-progress-operations.md",
+        "apps/web/src/features/Account.tsx"
+      ]
+    },
+    "product_language": {
+      "status": "PASSED",
+      "summary": "All8 affected existing states/EN+VI strings match actual data behavior, all8 Human Interface principles pass within the target web context. Reviewer inspected current synthetic VI/dark Saved and EN/light Submissions unavailable captures and centered guest Google card. Existing concise native-reload guidance is accurate; unknown is no longer zero.",
+      "evidence_refs": [
+        "docs/design/profile-progress-offline-read-v3-content-inventory.json",
+        "docs/design/profile-progress-offline-read-v3-content-review.md",
+        "docs/evidence/profile-progress-offline-read-v3-saved-vi-dark-offline.png",
+        "docs/evidence/profile-progress-offline-read-v3-submissions-en-light-offline.png",
+        "docs/evidence/profile-progress-offline-read-v3-regression-guest-en-light.png"
+      ]
+    }
+  },
+  "product_principles": {
+    "Purpose": "PASSED: distinguish unavailable owner data from confirmed empty and restore actual records.",
+    "Agency": "PASSED: truthful connection/native-reload guidance; existing ready controls and interruption choices work.",
+    "Responsibility": "PASSED: no unknown-to-zero, cross-owner data, graded/solved inflation or invented provider assurance.",
+    "Familiarity": "PASSED: existing web links, inline alert, native history/reload and official Google mark retained.",
+    "Flexibility": "PASSED within current EN/VI, themes, narrow/wide/tablet/text200, keyboard and reduced-motion coverage; physical AT unverified.",
+    "Simplicity": "PASSED: retained concise copy, no added control or modal.",
+    "Craft": "PASSED for inspected current states and unchanged full axe after finite animation.finished plus opacity1; no CSS/threshold weakening.",
+    "Delight": "PASSED within preserved stable tabs, recovery/history and lightweight motion; no false apparent data loss."
+  },
+  "verification": {
+    "candidate_maps": {
+      "approved_delta": 2,
+      "inherited_batch_a": 11,
+      "regression": 22,
+      "shared": 25,
+      "evidence": 148,
+      "mismatches_before": 0,
+      "mismatches_at_close": 0
+    },
+    "input_maps": {
+      "files": 396,
+      "current_mismatches": 0,
+      "final_browser_vs_final_global_mismatches": 0,
+      "browser_snapshot_at": "2026-10-13T18:44:28.394129+00:00",
+      "global_snapshot_at": "2026-10-13T18:57:09.833552+00:00"
+    },
+    "chronology": "The smaller ignored before-browser-context map is an earlier checkpoint with older Projects/community hashes. Actual396 browser-current-inputs already contain current hashes before18:45 final63 and exactly match final global/current source; no current drift.",
+    "exact_delta": "Two Account substitutions reverse to original3312c47c...; complete two-file unified diff reconstructed from saved baseline equals approved patch. Original57 scenarios/assertions retained; new cases wait actual finite entrance only.",
+    "focused": "6/6 PASS51.584s, two scenarios per engine; retries/skips/flaky/unexpected0.",
+    "browser": "63/63 PASS266.245s,21 scenarios per Chromium/Firefox/WebKit, workers1/retries0; skipped/unexpected/flaky/errors0.",
+    "units": "1286/1286 PASS across34 files; failed/pending0; current396 inputs match.",
+    "types_builds": "Web/test and Functions noEmit exit0/zero diagnostics. Normal web build PASS1.67s;85 output hashes match, no private adapter/static Hosting claim. No new shared Functions emit/reload.",
+    "retained_api_rules": "Parent shared9/private9 and exact Rules1group/8subgroups retained only for unchanged six learner/direct modules and Rules; v3 does not claim a new backend run or certify unrelated exports.",
+    "private_adapter": "DEV-only exact original firebase.ts hash guard and four single-match loopback endpoint relocations. Four copied specs verified; reversing only documented host guards/import resolution yields original assertions. Normal build uses original source.",
+    "compiled_proof": "Frozen50-file demo runtime is not a current complete backend release; only six selected learner/direct modules retain current compiled equivalence. S1/DSA/other exports are unqualified.",
+    "provenance": "26 current output files and current normal85-file build hashes verified. Historical outputs restored/retained with recorded hashes. Trace safety reports guest-only synthetic navigation, no sensitive network markers; no human chooser/session inspected.",
+    "visual": "Current VI/dark Saved offline, EN/light Submissions offline and centered EN/light guest images independently inspected; no false empty/count and no launcher overlap in inspected current state.",
+    "history": "Prior cycle1 intake BLOCKED, cycle2 F02 BLOCKED and cycle3 F04 BLOCKED remain immutable. Earlier60/63 with three fade-time ready-state axe failures is retained. Fixture now waits animation.finished and opacity1 before unchanged axe; settled-state accessibility is the verified scope."
+  },
+  "scope_traceability": {
+    "approval": "Exact immutable v3 plan and direct Apporved receipt hashes matched. Inherited batch-A scope unchanged. No further application fix or expanded authority inferred.",
+    "docs_specs_diagrams": "Original PP-07 unavailable acceptance, approved delta, content inventory/review and operations align with source. No new topology warrants a separate diagram.",
+    "pr_mr": "NOT_APPLICABLE; no PR/MR created or claimed.",
+    "jira": "NOT_APPLICABLE; no authenticated verified issue/update authority or package claimed.",
+    "demo": "Actual SDK/private demo63 and safe current rendered captures verified; no shared8080 recovery, static Hosting, provider or production proof.",
+    "peer_scope": "Current peer source hashes bind context, not ownership/certification or combined-platform acceptance.",
+    "coordination": "Fresh DSA/S1/AI Builder owner ACKs are recorded. Older active research owner has no ACK; coordinator inspected bounded latest12 completed read-only/temp-only commands and delivered explicit human-sync hold. This is a disclosed finite quiescence limitation, not a fabricated ACK.",
+    "runtime_contract": "Department runtime contract remains PLANNED; independent review is actual assurance reuse, not evidence of production workcell readiness.",
+    "completion_binding": "Final completion/review/READY/ledger intentionally excluded from candidate to avoid circular hashes. Root may render this decision and release holds after immutable review."
+  },
+  "detected_context": "React19.3/Router7.18/TypeScript7/Vite8.3; Firebase12.19 Functions7.4/Admin14.5 Node22; Vitest/Playwright; private web learner UI and Firestore callable backend.",
+  "skills": [
+    "repository-intelligence",
+    "final-implementation-review",
+    "code-review",
+    "code-quality-review",
+    "security-review",
+    "write-product-content"
+  ],
+  "quality_profiles": [
+    "universal",
+    "typescript-javascript",
+    "web-app",
+    "frontend-html-css",
+    "api",
+    "database",
+    "concurrency",
+    "memory",
+    "product-content",
+    "visual-design",
+    "animation-motion"
+  ],
+  "production_status": "NOT_READY",
+  "residual_risks": [
+    "Shared8080 transport/thread exhaustion remains unresolved and untouched; private demo success does not prove shared recovery or timeout causation.",
+    "BatchB requires compatible cloud artifacts/Rules/indexes, production App Check/pilot config, authorized QA accounts, actual Google-to-durable learner writes/reload/second-session/isolation/failure recovery, cost/admission/monitoring and immutable rollout/rollback approval.",
+    "Historical real Google identity/navigation proof qualifies the older hosted release only; no new cloud learner write or provider/config change occurred.",
+    "Physical-device/native screen reader and all-animation-frame contrast are NOT_VERIFIED. Current axe covers settled visible states; existing150ms fade remains unchanged.",
+    "Existing large vendor/Monaco chunk warning retained. S1/AI Builder/DSA/reCAPTCHA/full platform is independently unqualified."
+  ],
+  "limitations": [
+    "Reviewer performed read-only checker/query/source/hash/SDK/artifact/image inspection. Root executed checks. Sole write is this canonical cycle4 review; no browser/build/runtime/provider/index refresh by reviewer.",
+    "Canonical eight dimensions include product_language despite older seven-dimension adapter. F01–F04 explicitly close with source/executable evidence; prior BLOCKED history is not rewritten.",
+    "PASSED is confined to approved local scope; production remains NOT_READY and no live action is authorized."
+  ],
+  "token_usage": "Unavailable",
+  "cost_status": "Unavailable",
+  "memory_candidates": "None"
+}

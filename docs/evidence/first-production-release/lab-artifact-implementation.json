@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-10-14T19:39:16.011466+00:00",
+  "status": "LOCAL_VERIFICATION_REVIEW_PASS_HOSTING_NOT_VERIFIED",
+  "scope": "Existing14-node AI Builder curriculum starter ZIP; new Workspace deferred",
+  "sourceOwnership": "No curriculum source/archive modified or regenerated",
+  "zipSha256": "f70fb54b25eaa0f556ffc66642632e6bfbe7d16245df2d4a73b17ad0a499f5f6",
+  "entries": 62,
+  "bytes": 262875,
+  "files": {
+    "scripts/release/lab-artifact.mjs": "15351a7f8e0307a8f4f00ebd996212bdb18eacd6ea338e82e07c0a15d5208771",
+    "scripts/release/package.mjs": "e6bae461b30ad875c8eee673eb2de11d191837f45d7c8b245f34d7b18c6a96c9",
+    "scripts/release/provider.mjs": "8ec56cb216e5d034ba948ca35a1a85833ae287907118840554c5559a8fc05d65",
+    "tests/release/lab-artifact.test.mjs": "9fab0e5baab114f207a01dec2a95021c03c2bfab46edb73d8671fc1ee405ac37"
+  },
+  "focusedTests": {
+    "passed": 8,
+    "failed": 0,
+    "evidence": "lab-artifact-tests.log"
+  },
+  "reviewCycles": [
+    {
+      "cycle": 1,
+      "finding": "P2 archive entry attributes could differ from regular source files",
+      "decision": "FIX_REQUIRED"
+    },
+    {
+      "cycle": 2,
+      "fix": "Source-generator exact archive structure and regular Unix0644 entry attributes; symlink/special/directory metadata tests",
+      "decision": "SCOPED_PASS",
+      "reviewer": "bounded_review"
+    }
+  ],
+  "hostingReadback": "NOT_RUN_FOR_NEW_CANDIDATE",
+  "paidProviderCalls": 0
+}

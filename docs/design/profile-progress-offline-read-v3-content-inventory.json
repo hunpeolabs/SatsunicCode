@@ -1,0 +1,54 @@
+{
+  "scope": "Displayed-data semantics in approved Account offline delta; no user-facing strings changed",
+  "source_hash": "d8926d5d53cf3396e8a9e8a788d2d7a87e1441935eaeee05bc720e49a7e96ca8",
+  "items": [
+    {
+      "state": "offline/error",
+      "vi": "Chưa tải được dữ liệu. Kiểm tra kết nối và thử tải lại trang.",
+      "en": "Your data could not be loaded. Check your connection and reload the page.",
+      "meaning": "Server cannot confirm query; do not substitute cached empty/zero. Native reload is supported; no error-state Refresh control."
+    },
+    {
+      "state": "confirmed empty saved",
+      "vi": "Bạn chưa lưu bài nào.",
+      "en": "You have no saved problems yet.",
+      "meaning": "Current owner server query returned no starred records; not unknown/offline."
+    },
+    {
+      "state": "confirmed empty submissions",
+      "vi": "Bạn chưa có bài nộp được lưu.",
+      "en": "You have no stored submissions yet.",
+      "meaning": "Current owner server query returned no stored submissions; no claim about solved/graded outcomes."
+    },
+    {
+      "state": "loaded count",
+      "vi": "{N} mục đã tải",
+      "en": "{N} items loaded",
+      "meaning": "Number of records in the confirmed loaded pages, not total/solved count;50-row page plus51st lookahead unchanged."
+    },
+    {
+      "state": "loading",
+      "vi": "Đang tải…",
+      "en": "Loading…",
+      "meaning": "Existing status while awaiting query; do not show ready/empty before server response."
+    },
+    {
+      "state": "partial next-page failure",
+      "vi": "Chưa tải được trang tiếp theo. Thử lại để giữ các mục đang xem.",
+      "en": "The next page could not be loaded. Retry to keep your current items.",
+      "meaning": "Existing catch preserves current rows/cursor on append failure; no silent cached-zero pagination completion."
+    },
+    {
+      "state": "ready controls",
+      "vi": "Làm mới danh sách / Tải thêm",
+      "en": "Refresh list / Load more",
+      "meaning": "Existing ready-state controls only; no new retry/reload button promised."
+    },
+    {
+      "state": "ungraded stored row",
+      "vi": "Chưa có kết quả chấm",
+      "en": "No graded result",
+      "meaning": "Synthetic stored-row fixture has no verdict; UI/network proof does not certify a runner or ACCEPTED result."
+    }
+  ]
+}

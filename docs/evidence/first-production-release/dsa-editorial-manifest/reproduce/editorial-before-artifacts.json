@@ -1,0 +1,1087 @@
+{
+  "artifacts": [
+    {
+      "authorship": "INDEPENDENT_DRAFT_REVIEW_REQUIRED",
+      "comparison": "exact-json-v1",
+      "constraints": {
+        "en": "Both strings use lowercase ASCII letters; lengths are 0..1000.",
+        "vi": "Hai chuỗi chỉ dùng chữ cái ASCII thường; độ dài từ 0 đến 1000."
+      },
+      "difficulty": "Easy",
+      "examples": [
+        {
+          "input": {
+            "large": "abcde",
+            "small": "ace"
+          },
+          "output": true
+        },
+        {
+          "input": {
+            "large": "abc",
+            "small": "ca"
+          },
+          "output": false
+        },
+        {
+          "input": {
+            "large": "abc",
+            "small": ""
+          },
+          "output": true
+        }
+      ],
+      "gradingAvailable": false,
+      "hints": [
+        {
+          "en": "Only advance the next required letter when it matches.",
+          "vi": "Chỉ chuyển sang chữ cần tìm tiếp theo khi gặp chữ khớp."
+        }
+      ],
+      "interface": "json-solve-v1",
+      "revision": "dsa-005-v1",
+      "slug": "is-subsequence",
+      "solution": {
+        "en": "Scan large once with a pointer into small. Accept when every required letter was matched. O(large.length) time, O(1) space.",
+        "vi": "Duyệt large một lần với con trỏ trong small. Thành công khi đã khớp hết chữ cần tìm. Thời gian O(large.length), bộ nhớ O(1)."
+      },
+      "starters": {
+        "java": "import java.util.*;\nclass Solution {\n    public static Object solve(Object data) {\n        // JSON objects: LinkedHashMap<String,Object>; arrays: ArrayList<Object>.\n        // JSON integers: Long; fractional numbers: Double.\n        // Read integers with Number.longValue(); fractions with Number.doubleValue().\n        // Return the JSON result described in the problem.\n        throw new UnsupportedOperationException();\n    }\n}\n",
+        "javascript": "export function solve(data) {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n",
+        "python": "def solve(data):\n    # Return the JSON result described in the problem.\n    raise NotImplementedError\n",
+        "typescript": "type Json = null | boolean | number | string | Json[] | { [key: string]: Json };\nexport function solve(data: Json): Json {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n"
+      },
+      "statement": {
+        "en": "Input {small,large}. Return whether deleting zero or more letters from large, without reordering, can produce small.",
+        "vi": "Đầu vào {small,large}. Trả về liệu có thể xóa một số chữ cái trong large để được small, đồng thời giữ nguyên thứ tự hay không."
+      },
+      "title": {
+        "en": "Is Subsequence",
+        "vi": "Kiểm tra dãy con"
+      },
+      "topic": "Arrays & Hashing"
+    },
+    {
+      "authorship": "INDEPENDENT_DRAFT_REVIEW_REQUIRED",
+      "comparison": "exact-json-v1",
+      "constraints": {
+        "en": "0 ≤ values.length ≤1000; integer elements in [-1000000,1000000]. Empty-side sums are 0.",
+        "vi": "0 ≤ values.length ≤ 1000; phần tử nguyên trong [-1000000,1000000]. Tổng của phía rỗng bằng 0."
+      },
+      "difficulty": "Easy",
+      "examples": [
+        {
+          "input": {
+            "values": [
+              1,
+              7,
+              3,
+              6,
+              5,
+              6
+            ]
+          },
+          "output": 3
+        },
+        {
+          "input": {
+            "values": [
+              4
+            ]
+          },
+          "output": 0
+        },
+        {
+          "input": {
+            "values": []
+          },
+          "output": -1
+        }
+      ],
+      "gradingAvailable": false,
+      "hints": [
+        {
+          "en": "Derive the right sum from the total and the running left sum.",
+          "vi": "Tính tổng bên phải từ tổng toàn mảng và tổng bên trái đang có."
+        }
+      ],
+      "interface": "json-solve-v1",
+      "revision": "dsa-017-v1",
+      "slug": "find-pivot-index",
+      "solution": {
+        "en": "Compute total, then test total-left-current==left before adding current to left. O(n) time and O(1) space.",
+        "vi": "Tính tổng toàn mảng rồi kiểm tra total-left-current==left trước khi cộng phần tử hiện tại vào left. Thời gian O(n), bộ nhớ O(1)."
+      },
+      "starters": {
+        "java": "import java.util.*;\nclass Solution {\n    public static Object solve(Object data) {\n        // JSON objects: LinkedHashMap<String,Object>; arrays: ArrayList<Object>.\n        // JSON integers: Long; fractional numbers: Double.\n        // Read integers with Number.longValue(); fractions with Number.doubleValue().\n        // Return the JSON result described in the problem.\n        throw new UnsupportedOperationException();\n    }\n}\n",
+        "javascript": "export function solve(data) {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n",
+        "python": "def solve(data):\n    # Return the JSON result described in the problem.\n    raise NotImplementedError\n",
+        "typescript": "type Json = null | boolean | number | string | Json[] | { [key: string]: Json };\nexport function solve(data: Json): Json {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n"
+      },
+      "statement": {
+        "en": "Input {values}. Return the smallest index whose sum strictly to the left equals the sum strictly to the right. The current element is excluded from both sums. Return-1 if no index works.",
+        "vi": "Đầu vào {values}. Trả về chỉ số nhỏ nhất có tổng bên trái bằng tổng bên phải, không tính phần tử tại chỉ số đó. Không có chỉ số phù hợp thì trả về -1."
+      },
+      "title": {
+        "en": "Find Pivot Index",
+        "vi": "Chỉ số cân bằng tổng"
+      },
+      "topic": "Arrays & Hashing"
+    },
+    {
+      "authorship": "INDEPENDENT_DRAFT_REVIEW_REQUIRED",
+      "comparison": "exact-json-v1",
+      "constraints": {
+        "en": "grid is n×n, 1<=n<=50; cells are0 or1. Objects contain only the stated keys; all numeric inputs are integers.",
+        "vi": "grid có kích thước n×n, 1<=n<=50; ô chỉ chứa0 hoặc1. Mỗi đối tượng chỉ có các khóa đã nêu; mọi số đầu vào là số nguyên."
+      },
+      "difficulty": "Medium",
+      "examples": [
+        {
+          "input": {
+            "grid": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "output": 4
+        },
+        {
+          "input": {
+            "grid": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          "output": -1
+        },
+        {
+          "input": {
+            "grid": [
+              [
+                0
+              ]
+            ]
+          },
+          "output": -1
+        }
+      ],
+      "gradingAvailable": false,
+      "hints": [
+        {
+          "en": "Start breadth-first search from every land cell at once.",
+          "vi": "Bắt đầu duyệt theo chiều rộng từ tất cả ô đất cùng lúc."
+        }
+      ],
+      "interface": "json-solve-v1",
+      "revision": "dsa-276-v1",
+      "slug": "as-far-from-land-as-possible",
+      "solution": {
+        "en": "Use multi-source BFS, assigning each water cell its first arrival distance. The last assigned distance is the maximum nearest-land distance. O(n²) time and space.",
+        "vi": "Dùng BFS nhiều nguồn, gán cho mỗi ô nước khoảng cách ở lần tới đầu tiên. Khoảng cách được gán cuối cùng là khoảng cách tới đất gần nhất lớn nhất. Thời gian và bộ nhớ O(n²)."
+      },
+      "starters": {
+        "java": "import java.util.*;\nclass Solution {\n    public static Object solve(Object data) {\n        // JSON objects: LinkedHashMap<String,Object>; arrays: ArrayList<Object>.\n        // JSON integers: Long; fractional numbers: Double.\n        // Read integers with Number.longValue(); fractions with Number.doubleValue().\n        // Return the JSON result described in the problem.\n        throw new UnsupportedOperationException();\n    }\n}\n",
+        "javascript": "export function solve(data) {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n",
+        "python": "def solve(data):\n    # Return the JSON result described in the problem.\n    raise NotImplementedError\n",
+        "typescript": "type Json = null | boolean | number | string | Json[] | { [key: string]: Json };\nexport function solve(data: Json): Json {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n"
+      },
+      "statement": {
+        "en": "Input {grid}, a square map with 1 for land and 0 for water. For each water cell, measure the Manhattan distance to its nearest land cell. Return the largest such distance. Return -1 if the map contains only water or only land. Movement uses four directions.",
+        "vi": "Đầu vào {grid}, bản đồ vuông với 1 là đất, 0 là nước. Với mỗi ô nước, tính khoảng cách Manhattan tới ô đất gần nhất. Trả khoảng cách lớn nhất trong các kết quả đó. Nếu bản đồ chỉ có nước hoặc chỉ có đất, trả -1. Di chuyển theo bốn hướng."
+      },
+      "title": {
+        "en": "As Far from Land as Possible",
+        "vi": "Ô nước xa đất nhất"
+      },
+      "topic": "Graphs"
+    },
+    {
+      "authorship": "INDEPENDENT_DRAFT_REVIEW_REQUIRED",
+      "comparison": "exact-json-v1",
+      "constraints": {
+        "en": "Rectangular grid, 1..50 rows and 1..50 columns; cells0 or1. Objects contain only the stated keys; all numeric inputs are integers.",
+        "vi": "Lưới chữ nhật, 1..50 hàng và 1..50 cột; ô chứa0 hoặc1. Mỗi đối tượng chỉ có các khóa đã nêu; mọi số đầu vào là số nguyên."
+      },
+      "difficulty": "Medium",
+      "examples": [
+        {
+          "input": {
+            "grid": [
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          "output": 1
+        },
+        {
+          "input": {
+            "grid": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "output": 0
+        },
+        {
+          "input": {
+            "grid": [
+              [
+                1
+              ]
+            ]
+          },
+          "output": 0
+        }
+      ],
+      "gradingAvailable": false,
+      "hints": [
+        {
+          "en": "Touching the border at even one cell makes the entire component open.",
+          "vi": "Chỉ một ô chạm biên cũng khiến cả thành phần không còn kín."
+        }
+      ],
+      "interface": "json-solve-v1",
+      "revision": "dsa-280-v1",
+      "slug": "number-of-closed-islands",
+      "solution": {
+        "en": "Flood-fill each unvisited land component and record whether it touches a border. Count only components with no border contact. O(RC) time and space.",
+        "vi": "Tô loang từng thành phần đất chưa thăm và ghi nhận có chạm biên không. Chỉ đếm thành phần không chạm biên. Thời gian và bộ nhớ O(RC)."
+      },
+      "starters": {
+        "java": "import java.util.*;\nclass Solution {\n    public static Object solve(Object data) {\n        // JSON objects: LinkedHashMap<String,Object>; arrays: ArrayList<Object>.\n        // JSON integers: Long; fractional numbers: Double.\n        // Read integers with Number.longValue(); fractions with Number.doubleValue().\n        // Return the JSON result described in the problem.\n        throw new UnsupportedOperationException();\n    }\n}\n",
+        "javascript": "export function solve(data) {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n",
+        "python": "def solve(data):\n    # Return the JSON result described in the problem.\n    raise NotImplementedError\n",
+        "typescript": "type Json = null | boolean | number | string | Json[] | { [key: string]: Json };\nexport function solve(data: Json): Json {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n"
+      },
+      "statement": {
+        "en": "Input {grid};0 is land and 1 is water. Land cells connect in four directions. A closed island is a land component containing no boundary cell. Return the number of closed islands, counting components rather than cells.",
+        "vi": "Đầu vào {grid};0 là đất, 1 là nước. Các ô đất nối theo bốn hướng. Đảo kín là thành phần đất không chứa ô nào ở biên bản đồ. Trả số đảo kín, đếm thành phần thay vì số ô."
+      },
+      "title": {
+        "en": "Number of Closed Islands",
+        "vi": "Đếm đảo đất kín"
+      },
+      "topic": "Graphs"
+    },
+    {
+      "authorship": "INDEPENDENT_DRAFT_REVIEW_REQUIRED",
+      "comparison": "exact-json-v1",
+      "constraints": {
+        "en": "Rectangular grid, 1..50 rows and 1..50 columns; cells0 or1. Objects contain only the stated keys; all numeric inputs are integers.",
+        "vi": "Lưới chữ nhật, 1..50 hàng và 1..50 cột; ô chứa0 hoặc1. Mỗi đối tượng chỉ có các khóa đã nêu; mọi số đầu vào là số nguyên."
+      },
+      "difficulty": "Medium",
+      "examples": [
+        {
+          "input": {
+            "grid": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "output": 3
+        },
+        {
+          "input": {
+            "grid": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "output": 0
+        },
+        {
+          "input": {
+            "grid": [
+              [
+                0
+              ]
+            ]
+          },
+          "output": 0
+        }
+      ],
+      "gradingAvailable": false,
+      "hints": [
+        {
+          "en": "All cells in a border-connected land component can leave the map.",
+          "vi": "Mọi ô trong thành phần đất nối với biên đều có thể ra ngoài bản đồ."
+        }
+      ],
+      "interface": "json-solve-v1",
+      "revision": "dsa-281-v1",
+      "slug": "number-of-enclaves",
+      "solution": {
+        "en": "Find each land component with flood fill. Add its size only if it contains no boundary cell. O(RC) time and space.",
+        "vi": "Tìm từng thành phần đất bằng tô loang. Chỉ cộng kích thước nếu thành phần không có ô biên. Thời gian và bộ nhớ O(RC)."
+      },
+      "starters": {
+        "java": "import java.util.*;\nclass Solution {\n    public static Object solve(Object data) {\n        // JSON objects: LinkedHashMap<String,Object>; arrays: ArrayList<Object>.\n        // JSON integers: Long; fractional numbers: Double.\n        // Read integers with Number.longValue(); fractions with Number.doubleValue().\n        // Return the JSON result described in the problem.\n        throw new UnsupportedOperationException();\n    }\n}\n",
+        "javascript": "export function solve(data) {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n",
+        "python": "def solve(data):\n    # Return the JSON result described in the problem.\n    raise NotImplementedError\n",
+        "typescript": "type Json = null | boolean | number | string | Json[] | { [key: string]: Json };\nexport function solve(data: Json): Json {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n"
+      },
+      "statement": {
+        "en": "Input {grid};1 is land and 0 is water. From land, movement is allowed only to land in four directions. Return the number of land cells that cannot reach the boundary, counting cells rather than islands.",
+        "vi": "Đầu vào {grid};1 là đất, 0 là nước. Từ đất chỉ được đi sang đất theo bốn hướng. Trả số ô đất không thể đi tới biên, đếm ô thay vì số đảo."
+      },
+      "title": {
+        "en": "Number of Enclaves",
+        "vi": "Đếm ô đất không thể ra biên"
+      },
+      "topic": "Graphs"
+    },
+    {
+      "authorship": "INDEPENDENT_DRAFT_REVIEW_REQUIRED",
+      "comparison": "exact-json-v1",
+      "constraints": {
+        "en": "0..100 equations, at most 30 distinct equation variables, 0..100 queries. Variable names match [a-z][a-z0-9]{0, 7}. Input numerators/denominators are 1..1000 and need not be reduced. Output decimal strings are canonical positive integers; denominator>0 and gcd=1. Products may exceed 53-bit integers. Objects contain only the stated keys; all numeric inputs are integers.",
+        "vi": "Có 0..100 phương trình, tối đa30 biến khác nhau trong phương trình, 0..100 truy vấn. Tên biến khớp [a-z][a-z0-9]{0, 7}. Tử/mẫu đầu vào trong 1..1000, không cần tối giản. Chuỗi số đầu ra là số nguyên dương chuẩn; mẫu>0 và gcd=1. Tích có thể vượt số nguyên53 bit. Mỗi đối tượng chỉ có các khóa đã nêu; mọi số đầu vào là số nguyên."
+      },
+      "difficulty": "Medium",
+      "examples": [
+        {
+          "input": {
+            "equations": [
+              {
+                "a": "x",
+                "b": "y",
+                "ratio": {
+                  "denominator": 2,
+                  "numerator": 3
+                }
+              },
+              {
+                "a": "y",
+                "b": "z",
+                "ratio": {
+                  "denominator": 3,
+                  "numerator": 5
+                }
+              }
+            ],
+            "queries": [
+              [
+                "x",
+                "z"
+              ],
+              [
+                "z",
+                "x"
+              ],
+              [
+                "x",
+                "x"
+              ],
+              [
+                "q",
+                "q"
+              ]
+            ]
+          },
+          "output": [
+            {
+              "denominator": "2",
+              "numerator": "5"
+            },
+            {
+              "denominator": "5",
+              "numerator": "2"
+            },
+            {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            null
+          ]
+        },
+        {
+          "input": {
+            "equations": [],
+            "queries": [
+              [
+                "q",
+                "q"
+              ]
+            ]
+          },
+          "output": [
+            null
+          ]
+        },
+        {
+          "input": {
+            "equations": [
+              {
+                "a": "a",
+                "b": "b",
+                "ratio": {
+                  "denominator": 4,
+                  "numerator": 2
+                }
+              }
+            ],
+            "queries": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "b",
+                "a"
+              ]
+            ]
+          },
+          "output": [
+            {
+              "denominator": "2",
+              "numerator": "1"
+            },
+            {
+              "denominator": "1",
+              "numerator": "2"
+            }
+          ]
+        }
+      ],
+      "gradingAvailable": false,
+      "hints": [
+        {
+          "en": "Store a variable's ratio to its component root, not just component membership.",
+          "vi": "Lưu tỉ lệ của biến so với gốc thành phần, không chỉ lưu thuộc thành phần nào."
+        }
+      ],
+      "interface": "json-solve-v1",
+      "revision": "dsa-284-v1",
+      "slug": "evaluate-division",
+      "solution": {
+        "en": "Use a weighted disjoint-set forest storing exact rational node/parent ratios. Joining an equation aligns root ratios; queries divide the two node/root ratios. This reference uses union without path compression: O((E+Q)V) parent steps and O(V) rational state, with big-integer gcd costs depending on operand length.",
+        "vi": "Dùng rừng tập hợp rời có trọng số lưu phân số chính xác nút/cha. Ghép phương trình sẽ điều chỉnh tỉ lệ hai gốc; truy vấn chia hai tỉ lệ nút/gốc. Bản tham chiếu dùng phép hợp không nén đường: O((E+Q)V) bước đi qua cha, lưu O(V) phân số; chi phí gcd số lớn phụ thuộc độ dài toán hạng."
+      },
+      "starters": {
+        "java": "import java.util.*;\nclass Solution {\n    public static Object solve(Object data) {\n        // JSON objects: LinkedHashMap<String,Object>; arrays: ArrayList<Object>.\n        // JSON integers: Long; fractional numbers: Double.\n        // Read integers with Number.longValue(); fractions with Number.doubleValue().\n        // Return the JSON result described in the problem.\n        throw new UnsupportedOperationException();\n    }\n}\n",
+        "javascript": "export function solve(data) {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n",
+        "python": "def solve(data):\n    # Return the JSON result described in the problem.\n    raise NotImplementedError\n",
+        "typescript": "type Json = null | boolean | number | string | Json[] | { [key: string]: Json };\nexport function solve(data: Json): Json {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n"
+      },
+      "statement": {
+        "en": "Input {equations,queries}. Each equation {a,b,ratio:{numerator,denominator}} states a/b=numerator/denominator, a positive exact rational. All equations are mutually consistent. For each query [a,b], return their reduced exact ratio as {numerator:decimalString,denominator:decimalString}, or null when either variable is unknown or they are disconnected. A known variable divided by itself returns 1/1; an unknown variable divided by itself returns null. Never return floating-point approximations.",
+        "vi": "Đầu vào {equations,queries}. Mỗi phương trình {a,b,ratio:{numerator,denominator}} nói a/b=numerator/denominator, là phân số dương chính xác. Các phương trình nhất quán với nhau. Với mỗi truy vấn [a,b], trả phân số tối giản chính xác dạng {numerator:chuỗiSố,denominator:chuỗiSố}, hoặc null nếu có biến chưa biết hay hai biến không liên thông. Biến đã biết chia chính nó trả 1/1; biến chưa biết chia chính nó trả null. Không trả số thực xấp xỉ."
+      },
+      "title": {
+        "en": "Evaluate Division",
+        "vi": "Tính thương từ các phương trình tỉ lệ"
+      },
+      "topic": "Graphs"
+    },
+    {
+      "authorship": "INDEPENDENT_DRAFT_REVIEW_REQUIRED",
+      "comparison": "exact-json-v1",
+      "constraints": {
+        "en": "0..150 points; coordinates -1000000..1000000. Result<=596000000. Objects contain only the stated keys; all numeric inputs are integers.",
+        "vi": "Có 0..150 điểm; tọa độ -1000000..1000000. Kết quả<=596000000. Mỗi đối tượng chỉ có các khóa đã nêu; mọi số đầu vào là số nguyên."
+      },
+      "difficulty": "Medium",
+      "examples": [
+        {
+          "input": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "output": 4
+        },
+        {
+          "input": {
+            "points": []
+          },
+          "output": 0
+        },
+        {
+          "input": {
+            "points": [
+              [
+                2,
+                -3
+              ],
+              [
+                2,
+                -3
+              ]
+            ]
+          },
+          "output": 0
+        }
+      ],
+      "gradingAvailable": false,
+      "hints": [
+        {
+          "en": "For each unconnected point, keep its cheapest edge to the growing connected set.",
+          "vi": "Với mỗi điểm chưa nối, giữ cạnh rẻ nhất tới tập điểm đã nối."
+        }
+      ],
+      "interface": "json-solve-v1",
+      "revision": "dsa-291-v1",
+      "slug": "min-cost-to-connect-all-points",
+      "solution": {
+        "en": "Use dense Prim: repeatedly choose the unvisited point with minimum connection cost, then update all remaining point distances. O(n²) time and O(n) space without constructing all edges.",
+        "vi": "Dùng Prim cho đồ thị đầy đủ: chọn điểm chưa thăm có chi phí nối nhỏ nhất, rồi cập nhật khoảng cách tới các điểm còn lại. Thời gian O(n²), bộ nhớ O(n), không cần tạo toàn bộ cạnh."
+      },
+      "starters": {
+        "java": "import java.util.*;\nclass Solution {\n    public static Object solve(Object data) {\n        // JSON objects: LinkedHashMap<String,Object>; arrays: ArrayList<Object>.\n        // JSON integers: Long; fractional numbers: Double.\n        // Read integers with Number.longValue(); fractions with Number.doubleValue().\n        // Return the JSON result described in the problem.\n        throw new UnsupportedOperationException();\n    }\n}\n",
+        "javascript": "export function solve(data) {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n",
+        "python": "def solve(data):\n    # Return the JSON result described in the problem.\n    raise NotImplementedError\n",
+        "typescript": "type Json = null | boolean | number | string | Json[] | { [key: string]: Json };\nexport function solve(data: Json): Json {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n"
+      },
+      "statement": {
+        "en": "Input {points}, integer coordinate pairs [x,y]. An edge between two point indices costs their Manhattan distance |dx|+|dy|. Return the minimum total cost of connecting all point indices. Coincident points remain separate vertices with zero-cost connections. Zero or one point costs 0.",
+        "vi": "Đầu vào {points}, các cặp tọa độ nguyên [x,y]. Cạnh giữa hai chỉ số điểm có chi phí Manhattan |dx|+|dy|. Trả tổng chi phí nhỏ nhất để nối mọi chỉ số điểm. Các điểm trùng tọa độ vẫn là nút riêng, có cạnh chi phí0. Có 0 hoặc1 điểm thì chi phí0."
+      },
+      "title": {
+        "en": "Min Cost to Connect All Points",
+        "vi": "Chi phí nhỏ nhất để nối mọi điểm"
+      },
+      "topic": "Advanced Graphs"
+    },
+    {
+      "authorship": "INDEPENDENT_DRAFT_REVIEW_REQUIRED",
+      "comparison": "exact-json-v1",
+      "constraints": {
+        "en": "n×n grid, 1<=n<=25; all elevations are distinct and form a permutation of 0..n²-1. Objects contain only the stated keys; all numeric inputs are integers.",
+        "vi": "Lưới n×n, 1<=n<=25; mọi độ cao khác nhau, tạo hoán vị của0..n²-1. Mỗi đối tượng chỉ có các khóa đã nêu; mọi số đầu vào là số nguyên."
+      },
+      "difficulty": "Hard",
+      "examples": [
+        {
+          "input": {
+            "grid": [
+              [
+                0,
+                3
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          "output": 2
+        },
+        {
+          "input": {
+            "grid": [
+              [
+                0
+              ]
+            ]
+          },
+          "output": 0
+        },
+        {
+          "input": {
+            "grid": [
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          "output": 3
+        }
+      ],
+      "gradingAvailable": false,
+      "hints": [
+        {
+          "en": "A path's required time is its largest cell elevation, including both endpoints.",
+          "vi": "Thời gian cần cho một đường là độ cao ô lớn nhất trên đường, gồm cả hai đầu."
+        }
+      ],
+      "interface": "json-solve-v1",
+      "revision": "dsa-294-v1",
+      "slug": "swim-in-rising-water",
+      "solution": {
+        "en": "Run minimax Dijkstra with initial cost grid[0][0]; relaxing a cell takes max(previousCost,cellElevation). O(n² log(n²)) time and O(n²) space.",
+        "vi": "Chạy Dijkstra min-max với chi phí ban đầu grid[0][0]; cập nhật ô bằng max(chiPhíTrước,độCaoÔ). Thời gian O(n² log(n²)), bộ nhớ O(n²)."
+      },
+      "starters": {
+        "java": "import java.util.*;\nclass Solution {\n    public static Object solve(Object data) {\n        // JSON objects: LinkedHashMap<String,Object>; arrays: ArrayList<Object>.\n        // JSON integers: Long; fractional numbers: Double.\n        // Read integers with Number.longValue(); fractions with Number.doubleValue().\n        // Return the JSON result described in the problem.\n        throw new UnsupportedOperationException();\n    }\n}\n",
+        "javascript": "export function solve(data) {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n",
+        "python": "def solve(data):\n    # Return the JSON result described in the problem.\n    raise NotImplementedError\n",
+        "typescript": "type Json = null | boolean | number | string | Json[] | { [key: string]: Json };\nexport function solve(data: Json): Json {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n"
+      },
+      "statement": {
+        "en": "Input {grid}, a square elevation map. At time t, cells of elevation<=t are available. Starting at the top-left, move in four directions through available cells to the bottom-right. Return the smallest t that permits a route; the starting cell must also be available. Movement itself adds no time.",
+        "vi": "Đầu vào {grid}, bản đồ độ cao vuông. Tại thời điểm t, ô có độ cao<=t được đi qua. Từ góc trên trái, đi theo bốn hướng qua các ô được phép tới góc dưới phải. Trả t nhỏ nhất cho phép có tuyến; ô bắt đầu cũng phải được phép. Việc di chuyển không tốn thêm thời gian."
+      },
+      "title": {
+        "en": "Swim In Rising Water",
+        "vi": "Thời điểm sớm nhất bơi qua bản đồ"
+      },
+      "topic": "Advanced Graphs"
+    },
+    {
+      "authorship": "INDEPENDENT_DRAFT_REVIEW_REQUIRED",
+      "comparison": "exact-json-v1",
+      "constraints": {
+        "en": "0..256 integers in [-1000,1000].",
+        "vi": "Có 0..256 số nguyên trong [-1000,1000]."
+      },
+      "difficulty": "Hard",
+      "examples": [
+        {
+          "input": {
+            "values": [
+              -3,
+              -3,
+              -3,
+              2,
+              -3
+            ]
+          },
+          "output": "Bob"
+        },
+        {
+          "input": {
+            "values": []
+          },
+          "output": "Tie"
+        },
+        {
+          "input": {
+            "values": [
+              4
+            ]
+          },
+          "output": "Alice"
+        }
+      ],
+      "gradingAvailable": false,
+      "hints": [
+        {
+          "en": "Use the best score difference the current player can force.",
+          "vi": "Dùng độ chênh điểm tốt nhất người đang chơi có thể bảo đảm."
+        }
+      ],
+      "interface": "json-solve-v1",
+      "revision": "dsa-329-v1",
+      "slug": "stone-game-iii",
+      "solution": {
+        "en": "Backward minimax DP: each take gives its sum minus the opponent future advantage. O(n) time and space.",
+        "vi": "DP minimax từ phải sang trái: mỗi lượt cho tổng lấy trừ lợi thế tương lai của đối thủ. Thời gian và bộ nhớ O(n)."
+      },
+      "starters": {
+        "java": "import java.util.*;\nclass Solution {\n    public static Object solve(Object data) {\n        // JSON objects: LinkedHashMap<String,Object>; arrays: ArrayList<Object>.\n        // JSON integers: Long; fractional numbers: Double.\n        // Read integers with Number.longValue(); fractions with Number.doubleValue().\n        // Return the JSON result described in the problem.\n        throw new UnsupportedOperationException();\n    }\n}\n",
+        "javascript": "export function solve(data) {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n",
+        "python": "def solve(data):\n    # Return the JSON result described in the problem.\n    raise NotImplementedError\n",
+        "typescript": "type Json = null | boolean | number | string | Json[] | { [key: string]: Json };\nexport function solve(data: Json): Json {\n  // Return the JSON result described in the problem.\n  throw new Error('Implement solve');\n}\n"
+      },
+      "statement": {
+        "en": "Input {values}. Alice and Bob alternate taking 1,2 or3 remaining values from the left, adding them to their own score. Both play optimally to maximize final score. Return \"Alice\", \"Bob\" or \"Tie\" by the final comparison. Empty input is a tie.",
+        "vi": "Đầu vào {values}. Alice và Bob luân phiên lấy 1,2 hoặc 3 giá trị còn lại bên trái, cộng vào điểm riêng. Cả hai chơi tối ưu để tối đa điểm cuối. Trả \"Alice\", \"Bob\" hoặc \"Tie\" theo so sánh cuối. Mảng rỗng hòa."
+      },
+      "title": {
+        "en": "Stone Game III",
+        "vi": "Người thắng khi lần lượt lấy đá"
+      },
+      "topic": "1-D Dynamic Programming"
+    },
+    {
+      "authorship": "INDEPENDENT_DRAFT_REVIEW_REQUIRED",
+      "constraints": {
+        "en": "Integer keys 0..1000, safe integer values±1000000, durations 0..1000 ms; use the shared virtual current time. Shared bounds: at most 96 control actions and 128 callback events; native input arrays have at most 64 elements, objects 32 own properties, depth 8, and the peak retained materialized input/callback graph 2048 nodes. Input strings have at most 256 well-formed UTF-16 units; numeric scalar inputs are safe integers within ±1000000; fractional numeric inputs are unsupported. Arguments are at most 64 per call, callback arity 0..8; arithmetic intermediates/results may exceed the input range but remain safe integers. Aggregate observations are limited to 64 KiB/12000 nodes/depth 32. Timed cases use integer times 0..10000ms, delays 0..1000ms (throttle 1..1000), at most 256 registered timers, 64 active timers and 64 pending tasks. Timed clock: advancing first drains native microtasks to a trusted host-task boundary. Due timers run chronologically, with registration FIFO at equal deadlines; now is set to each callback deadline before it runs, followed by another full native checkpoint. New same-time timers join that FIFO. After due timers, now becomes the requested time before the external action. Date.now() and performance.now() expose this same virtual time. Backward, noninteger or out-of-horizon advances are invalid.",
+        "vi": "Khóa nguyên 0..1000, giá trị nguyên an toàn±1000000, thời hạn 0..1000 ms; dùng thời gian ảo hiện tại chung. Giới hạn chung: tối đa 96 thao tác điều khiển và 128 lượt callback; mảng giá trị đầu vào tối đa 64 phần tử, đối tượng 32 thuộc tính riêng, sâu 8, đồ thị giá trị đầu vào/callback được giữ đồng thời tối đa 2048 nút. Chuỗi đầu vào tối đa 256 đơn vị UTF-16 hợp lệ; giá trị số đầu vào là số nguyên an toàn trong ±1000000; không hỗ trợ số có phần lẻ. Mỗi lần gọi tối đa 64 đối số, arity callback 0..8; số trung gian/kết quả có thể vượt miền đầu vào nhưng vẫn là số nguyên an toàn. Tổng quan sát tối đa 64KiB/12000 nút/sâu 32. Ca có thời gian dùng mốc nguyên 0..10000ms, trễ 0..1000ms (throttle 1..1000), tối đa 256 timer đã đặt, 64 timer hoạt động và 64 tác vụ đang chờ. Đồng hồ của ca thời gian: trước khi tiến, xả microtask thật đến ranh giới tác vụ host đáng tin. Timer đến hạn chạy theo thời gian, cùng hạn theo thứ tự đăng ký; đặt now bằng hạn của callback trước khi chạy, rồi xả hết microtask ở checkpoint kế. Timer mới cùng thời điểm vào cuối hàng đó. Sau các timer đến hạn, đặt now bằng mốc yêu cầu rồi mới làm thao tác ngoài. Date.now() và performance.now() cùng trả thời gian ảo này. Không chấp nhận tiến lùi, mốc không nguyên hay ngoài chân trời."
+      },
+      "difficulty": "Medium",
+      "entrypoint": {
+        "kind": "class",
+        "name": "TimeLimitedCache",
+        "signature": "new TimeLimitedCache(); set(key,value,duration); get(key); count()"
+      },
+      "examples": [
+        {
+          "calls": {
+            "en": "c.set(2,8,4); get at 3 and 4",
+            "vi": "c.set(2,8,4); get ở 3 và 4"
+          },
+          "observed": {
+            "en": "false;8 at 3,-1 at 4",
+            "vi": "false;8 ở 3,-1 ở 4"
+          },
+          "setup": {
+            "en": "c=new TimeLimitedCache() at 0",
+            "vi": "c=new TimeLimitedCache() ở 0"
+          }
+        },
+        {
+          "calls": {
+            "en": "c.set(1,7,0); c.count()",
+            "vi": "c.set(1,7,0); c.count()"
+          },
+          "observed": {
+            "en": "false,0",
+            "vi": "false,0"
+          },
+          "setup": {
+            "en": "c at 0",
+            "vi": "c ở 0"
+          }
+        },
+        {
+          "calls": {
+            "en": "c.set(1,9,5) at 2",
+            "vi": "c.set(1,9,5) ở 2"
+          },
+          "observed": {
+            "en": "true despite previous stored value-1",
+            "vi": "true dù giá trị trước là-1"
+          },
+          "setup": {
+            "en": "c.set(1,-1,8) at 0",
+            "vi": "c.set(1,-1,8) ở 0"
+          }
+        }
+      ],
+      "gradingAvailable": false,
+      "harness": {
+        "clockRevision": "native-microtask-virtual-timer-v1",
+        "id": "cache-with-time-limit",
+        "revision": "js-semantics-author-v1"
+      },
+      "hints": [
+        {
+          "en": "Presence and stored value are different facts.",
+          "vi": "Sự tồn tại và giá trị đã lưu là hai điều khác nhau."
+        }
+      ],
+      "interface": "js-semantics-v1",
+      "resources": {
+        "actions": 96,
+        "activeTimers": 64,
+        "arrayLength": 64,
+        "callArguments": 64,
+        "callbackArity": 8,
+        "callbackEvents": 128,
+        "delayMs": 1000,
+        "depth": 8,
+        "horizonMs": 10000,
+        "objectProperties": 32,
+        "observedBytes": 65536,
+        "observedDepth": 32,
+        "observedNodes": 12000,
+        "pendingTasks": 64,
+        "registeredTimers": 256,
+        "stringUnits": 256,
+        "valueNodes": 2048
+      },
+      "revision": "dsa-434-v1",
+      "slug": "cache-with-time-limit",
+      "solution": {
+        "en": "Store value and deadline per key; check or remove expired entries before set/get/count. A deadline check avoids stale timer deletion after replacement. O(1) set/get, O(k) count for k stored keys.",
+        "vi": "Lưu giá trị và hạn cho mỗi khóa; kiểm tra hoặc xóa mục hết hạn trước set/get/count. Kiểm tra hạn tránh timer cũ xóa mục đã thay. set/get O(1), count O(k) với k khóa đã lưu."
+      },
+      "starters": {
+        "javascript": "export class TimeLimitedCache { set(key,value,duration){throw new Error(\"Implement set\")} get(key){throw new Error(\"Implement get\")} count(){throw new Error(\"Implement count\")} }\n",
+        "typescript": "export class TimeLimitedCache { set(key:number,value:number,duration:number):boolean{throw new Error(\"Implement set\")} get(key:number):number{throw new Error(\"Implement get\")} count():number{throw new Error(\"Implement count\")} }\n"
+      },
+      "statement": {
+        "en": "set stores value until now+duration and returns whether the key was unexpired immediately before replacement. get returns the stored number or-1 when absent/expired; count returns unexpired keys. Expiration begins at now>=deadline, so duration 0 expires immediately. Replacing a key replaces its deadline; an old expiry must not remove the new entry. Instances are independent, including stored value-1.",
+        "vi": "set lưu value đến now+duration, trả liệu khóa còn hạn ngay trước khi thay. get trả số đã lưu hoặc-1 khi thiếu/hết hạn; count đếm khóa còn hạn. Hết hạn từ now>=deadline, nên duration 0 hết hạn ngay. Thay khóa cũng thay hạn; hạn cũ không được xóa mục mới. Các đối tượng độc lập, kể cả khi lưu giá trị-1."
+      },
+      "title": {
+        "en": "Cache With Time Limit",
+        "vi": "Cache có thời hạn"
+      },
+      "topic": "JavaScript"
+    },
+    {
+      "authorship": "INDEPENDENT_DRAFT_REVIEW_REQUIRED",
+      "constraints": {
+        "en": "Only the named prototype property may change; fresh realm per scenario; dense arrays 0..64 elements. Shared bounds: at most 96 control actions and 128 callback events; native input arrays have at most 64 elements, objects 32 own properties, depth 8, and the peak retained materialized input/callback graph 2048 nodes. Input strings have at most 256 well-formed UTF-16 units; numeric scalar inputs are safe integers within ±1000000; fractional numeric inputs are unsupported. Arguments are at most 64 per call, callback arity 0..8; arithmetic intermediates/results may exceed the input range but remain safe integers. Aggregate observations are limited to 64 KiB/12000 nodes/depth 32. Timed cases use integer times 0..10000ms, delays 0..1000ms (throttle 1..1000), at most 256 registered timers, 64 active timers and 64 pending tasks.",
+        "vi": "Chỉ thuộc tính prototype được nêu được đổi; realm mới mỗi kịch bản; mảng đặc 0..64 phần tử. Giới hạn chung: tối đa 96 thao tác điều khiển và 128 lượt callback; mảng giá trị đầu vào tối đa 64 phần tử, đối tượng 32 thuộc tính riêng, sâu 8, đồ thị giá trị đầu vào/callback được giữ đồng thời tối đa 2048 nút. Chuỗi đầu vào tối đa 256 đơn vị UTF-16 hợp lệ; giá trị số đầu vào là số nguyên an toàn trong ±1000000; không hỗ trợ số có phần lẻ. Mỗi lần gọi tối đa 64 đối số, arity callback 0..8; số trung gian/kết quả có thể vượt miền đầu vào nhưng vẫn là số nguyên an toàn. Tổng quan sát tối đa 64KiB/12000 nút/sâu 32. Ca có thời gian dùng mốc nguyên 0..10000ms, trễ 0..1000ms (throttle 1..1000), tối đa 256 timer đã đặt, 64 timer hoạt động và 64 tác vụ đang chờ."
+      },
+      "difficulty": "Easy",
+      "entrypoint": {
+        "kind": "prototype",
+        "name": "installLast",
+        "signature": "installLast(); Array.prototype.last()"
+      },
+      "examples": [
+        {
+          "calls": {
+            "en": "a.last()",
+            "vi": "a.last()"
+          },
+          "observed": {
+            "en": "0",
+            "vi": "0"
+          },
+          "setup": {
+            "en": "installLast(); a=[5,0]",
+            "vi": "installLast(); a=[5,0]"
+          }
+        },
+        {
+          "calls": {
+            "en": "a.last()",
+            "vi": "a.last()"
+          },
+          "observed": {
+            "en": "-1",
+            "vi": "-1"
+          },
+          "setup": {
+            "en": "installLast(); a=[]",
+            "vi": "installLast(); a=[]"
+          }
+        },
+        {
+          "calls": {
+            "en": "a.last()",
+            "vi": "a.last()"
+          },
+          "observed": {
+            "en": "undefined; method is nonenumerable",
+            "vi": "undefined; phương thức không liệt kê được"
+          },
+          "setup": {
+            "en": "installLast(); a=[undefined]",
+            "vi": "installLast(); a=[undefined]"
+          }
+        }
+      ],
+      "gradingAvailable": false,
+      "harness": {
+        "id": "array-prototype-last",
+        "revision": "js-semantics-author-v1"
+      },
+      "hints": [
+        {
+          "en": "Check length and the property descriptor explicitly.",
+          "vi": "Kiểm tra length và descriptor rõ ràng."
+        }
+      ],
+      "interface": "js-semantics-v1",
+      "resources": {
+        "actions": 96,
+        "activeTimers": 64,
+        "arrayLength": 64,
+        "callArguments": 64,
+        "callbackArity": 8,
+        "callbackEvents": 128,
+        "delayMs": 1000,
+        "depth": 8,
+        "horizonMs": 10000,
+        "objectProperties": 32,
+        "observedBytes": 65536,
+        "observedDepth": 32,
+        "observedNodes": 12000,
+        "pendingTasks": 64,
+        "registeredTimers": 256,
+        "stringUnits": 256,
+        "valueNodes": 2048
+      },
+      "revision": "dsa-443-v1",
+      "slug": "array-prototype-last",
+      "solution": {
+        "en": "Use Object.defineProperty with exact flags; validate the array receiver and index length-1 only when nonempty. O(1) per call.",
+        "vi": "Dùng Object.defineProperty với đúng cờ; kiểm tra receiver là mảng, chỉ lấy length-1 khi không rỗng. O(1) mỗi lần gọi."
+      },
+      "starters": {
+        "javascript": "export function installLast() { throw new Error(\"Implement installLast\"); }\n",
+        "typescript": "export function installLast():void { throw new Error(\"Implement installLast\"); }\n"
+      },
+      "statement": {
+        "en": "In a fresh realm, install only Array.prototype.last as nonenumerable/configurable/writable. Return the exact last element of an array, or-1 when empty. Non-array receivers throw TypeError. Falsy values and undefined are real elements, not empty-array sentinels.",
+        "vi": "Trong realm mới, chỉ cài Array.prototype.last không liệt kê được/configurable/writable. Trả đúng phần tử cuối của mảng, hoặc-1 khi rỗng. Receiver không phải mảng ném TypeError. Giá trị falsy và undefined là phần tử thật, không phải dấu hiệu mảng rỗng."
+      },
+      "title": {
+        "en": "Array Prototype Last",
+        "vi": "Cài phương thức lấy phần tử cuối"
+      },
+      "topic": "JavaScript"
+    }
+  ],
+  "bindings": [
+    {
+      "slug": "is-subsequence",
+      "revision": "dsa-005-v1",
+      "interface": "json-solve-v1",
+      "hashFormat": "dsa-public-artifact-v1",
+      "publicArtifactHash": "967db3345eadb941da3ec459d84e6653ac44a8bc034825edf67d4b75c4ab52c6"
+    },
+    {
+      "slug": "find-pivot-index",
+      "revision": "dsa-017-v1",
+      "interface": "json-solve-v1",
+      "hashFormat": "dsa-public-artifact-v1",
+      "publicArtifactHash": "a4b358b68039e77bddbc788cd02012cb51a4d679d97c29fba83d6f2ad1df2f88"
+    },
+    {
+      "slug": "as-far-from-land-as-possible",
+      "revision": "dsa-276-v1",
+      "interface": "json-solve-v1",
+      "hashFormat": "dsa-public-artifact-v1",
+      "publicArtifactHash": "c41e6ff9d3c0bb4041ee6a3c67552067e8e8e79744142d79c03e5b9d7ec4da4c"
+    },
+    {
+      "slug": "number-of-closed-islands",
+      "revision": "dsa-280-v1",
+      "interface": "json-solve-v1",
+      "hashFormat": "dsa-public-artifact-v1",
+      "publicArtifactHash": "ca45556341a193f808651c22e18fe885d2fda7863a34364b1ac913d058c79cc3"
+    },
+    {
+      "slug": "number-of-enclaves",
+      "revision": "dsa-281-v1",
+      "interface": "json-solve-v1",
+      "hashFormat": "dsa-public-artifact-v1",
+      "publicArtifactHash": "740fb88de36e8f0e69ff694f3df5ca4afab12767adab0e8968c8f6b924f7ebba"
+    },
+    {
+      "slug": "evaluate-division",
+      "revision": "dsa-284-v1",
+      "interface": "json-solve-v1",
+      "hashFormat": "dsa-public-artifact-v1",
+      "publicArtifactHash": "a314fa0c83225a7e49bc57f2ae9bf9db9518a6a882b222312aa3155f96f2a74f"
+    },
+    {
+      "slug": "min-cost-to-connect-all-points",
+      "revision": "dsa-291-v1",
+      "interface": "json-solve-v1",
+      "hashFormat": "dsa-public-artifact-v1",
+      "publicArtifactHash": "66029e3f61f1ff818f7ffe158e293e90234f5f97f62ae3441607783df10489f4"
+    },
+    {
+      "slug": "swim-in-rising-water",
+      "revision": "dsa-294-v1",
+      "interface": "json-solve-v1",
+      "hashFormat": "dsa-public-artifact-v1",
+      "publicArtifactHash": "42453d65108de9ba1e550f5436a15922323a55645aea2625f621379eeaf2cc85"
+    },
+    {
+      "slug": "stone-game-iii",
+      "revision": "dsa-329-v1",
+      "interface": "json-solve-v1",
+      "hashFormat": "dsa-public-artifact-v1",
+      "publicArtifactHash": "d9e84ccbe831d7028c62c0c28f7939cae8a199aeb9df117f574a4c5428c6984c"
+    },
+    {
+      "slug": "cache-with-time-limit",
+      "revision": "dsa-434-v1",
+      "interface": "js-semantics-v1",
+      "hashFormat": "dsa-public-artifact-v1",
+      "publicArtifactHash": "d19b35ed33a76791c475dbb2fdcfcff71569701bdf471e0b194dba5668c2e1d2"
+    },
+    {
+      "slug": "array-prototype-last",
+      "revision": "dsa-443-v1",
+      "interface": "js-semantics-v1",
+      "hashFormat": "dsa-public-artifact-v1",
+      "publicArtifactHash": "0074cd2db18a73ec4c7fad375514a927e649e8a3644aba3f03cb94a76dfdf693"
+    }
+  ],
+  "slugs": [
+    "array-prototype-last",
+    "as-far-from-land-as-possible",
+    "cache-with-time-limit",
+    "evaluate-division",
+    "find-pivot-index",
+    "is-subsequence",
+    "min-cost-to-connect-all-points",
+    "number-of-closed-islands",
+    "number-of-enclaves",
+    "stone-game-iii",
+    "swim-in-rising-water"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "at": "2026-10-14T20:02:52.985915+00:00",
+  "decision": "PASSED_SCOPED_LOCAL_UI",
+  "production": "NOT_READY",
+  "sourceHashes": {
+    "apps/web/src/features/workspace/DsaExecutionPanel.tsx": "d44c3f5a2cde860addc9fe421ea86dda428f81dcef6882539881ceb92ef14fc9",
+    "apps/web/src/features/workspace/dsa-execution-session.ts": "97dde5d0888eb275e4bcbab37932068586c29658941c773e4920f8f8af348459",
+    "apps/web/src/features/workspace/dsa-execution-errors.ts": "85980d985d2a93a9d0eb7a7755ee90b7baf14639dcb63e7db22d8707ad3bae73",
+    "apps/web/src/features/workspace/dsa-callable-port.ts": "ae2b7017b7cf823a0d34fc2eb5574007d6ffa8d8dba4a2ea33af12eb17231f1a",
+    "apps/web/src/features/workspace/dsa-published-model.ts": "d34ec1c5a0a2f596ed998965da12652d6fe1d6337ccc4b5c497555fecaba2365",
+    "apps/web/src/features/workspace/PublishedDsaReader.tsx": "c8d7d784ae073c76429bac1a5731a2a2221b0c4688d167889825d94510915c92",
+    "apps/web/src/features/workspace/PublishedDsaWorkspace.tsx": "af59d6a08a930b836ec63987bf58a2305463701500de94d5be6930a7ed159dbc",
+    "apps/web/src/features/workspace/PublishedDsaCatalogLinks.tsx": "528b39c02a24541efb11833ee07f4dfc056ad8e1fd1c598ce8262687545417d4",
+    "apps/web/src/features/workspace/dsa-published-catalog.ts": "05acd72ca4d4a9aab6231e5b188a1dd02f36fa7d3e10d99763a06e77d171db82",
+    "apps/web/src/features/workspace/dsa-execution.css": "652b0ab3ceaeba1d2343fa35212509a9852fd97aa93f04aff252b5a011f042c3",
+    "apps/web/src/features/DsaRoadmap.tsx": "be756e0c00d17d2d41d7e3d7ceaf8f146ffb6f04d459a26f26c8285900e59a9c",
+    "apps/web/src/firebase.ts": "3c58f391d5404523ddb1cb0a62407112ec1585f15c94231d22f8c8908689f0ea",
+    "apps/web/src/firebase-emulator-config.ts": "e749427f61d4d15d0dffd121fb40beae60c691065e22d16e34891845c6716c57",
+    "apps/web/src/studio/PublicContent.tsx": "f28c3228e1f34c2301141c71d303dba73840aae493911473eeffb8fc95ee1421",
+    "apps/web/src/studio/PublicSiteConfig.tsx": "8ccc06783d5d25164cc680d265ec82c166b1cd003e4f5b26c4d384464b933522",
+    "tests/e2e/dsa-real-app.spec.ts": "054a9d961d5a4f65e717816b6579e267ca1d3d3957ef38b5ef32735311e48676",
+    "tests/e2e/dsa-editorial-render.spec.ts": "8421c868a87c8fe11ea724422146e2613aaa578f044d446b55554db84482ea27",
+    "tests/e2e/dsa-published-sdk-runtime.cjs": "eeb02926f267d26ad98387bf497477b988c3940860c1c316ddfa9e50e14be641",
+    "tests/unit/dsa-published-catalog.test.ts": "9a47e106090e9f9ac7c724c26b910104997f2b3767508bb18b3e23a0f5519c80",
+    "tests/unit/firebase-emulator-config.test.ts": "2858a2f22a6ddf6f7ae4ceafe06d4c31e153a34811db231aeea0968d1d129f12"
+  },
+  "unit": {
+    "passed": 50,
+    "failed": 0
+  },
+  "rootTypecheck": "PASS",
+  "actualAppBrowser": {
+    "startTime": "2026-10-14T19:52:37.831Z",
+    "duration": 63980.114,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "editorialRender": {
+    "startTime": "2026-10-14T19:59:19.619Z",
+    "duration": 7931.129,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "sourceReceipt": "real-app-source-readback.json",
+  "remaining": [
+    "Final combinedcandidate validation after backend/CI freeze",
+    "Actual Vercel qualification/performance/headroom",
+    "Production Google OAuth/AppCheck/readback",
+    "Physicaldevice/actualscreenreader speech NOT_RUN"
+  ],
+  "ports": {
+    "28611": "CLOSED",
+    "28612": "CLOSED",
+    "28613": "CLOSED",
+    "28614": "CLOSED",
+    "28615": "CLOSED",
+    "28616": "CLOSED",
+    "28617": "CLOSED",
+    "28618": "CLOSED"
+  },
+  "tokenUsage": "UNAVAILABLE",
+  "actualBilledCost": "UNAVAILABLE",
+  "newPaidProviderCalls": 0,
+  "memoryCandidates": "None"
+}

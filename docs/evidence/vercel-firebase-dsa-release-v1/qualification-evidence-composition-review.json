@@ -1,0 +1,44 @@
+{
+  "observedAt": "2026-10-14T21:13:39.120836+00:00",
+  "decision": "CONSISTENT_WITH_APPROVED_SCOPE_SUBJECT_TO_EXECUTABLE_EVIDENCE",
+  "authority": "Coordinator interpretation of approved plan section7 Runtime coverage, not a new human approval or a coverage waiver",
+  "approvedPlan": {
+    "path": "docs/plans/feedcode-vercel-firebase-dsa-release-v1.md",
+    "sha256": "e65aac8e5099a93bf96114a758a183342565675c70bc018b1cda03fb8a015479"
+  },
+  "proposal": {
+    "path": "docs/evidence/vercel-firebase-dsa-release-v1/backend-qualification-coverage-cost-plan.md",
+    "sha256": "b2b9ba04b7a7611b14de0a426252c37c389c289558e2050dad96da7efa4c750c"
+  },
+  "requiredComposition": [
+    {
+      "layer": "Every advertised tuple",
+      "requirement": "Exhaustive1740 correctness suite executing meaningful valid/wrong/invalid code through each advertised language/interface on exact sealed OCI image; include public ordinal/private bank/revision/grader semantics",
+      "allowedEnvironment": "Local execution of same immutable OCI image; artifacts bind image and tuple identities",
+      "insufficient": [
+        "Static registration",
+        "Schema/hash checks only",
+        "Content tests alone"
+      ],
+      "status": "NOT_RUN_UNLESS_SEPARATELY_EVIDENCED"
+    },
+    {
+      "layer": "Actual provider boundary",
+      "requirement": "Both images/all six language-interface profiles; actualVercel transport, physical isolation/resources, all30native program behaviors, lifecycle/fault/recovery and cold/warm performance",
+      "status": "NOT_RUN"
+    },
+    {
+      "layer": "105scenario matrix",
+      "requirement": "Each assertion has appropriate exactsource, actualprovider, genuineAuth/business/UI or hybrid evidence. No row passes from sixsmokes alone.",
+      "status": "NOT_RUN"
+    },
+    {
+      "layer": "Production acceptance",
+      "requirement": "GenuineGoogle/AppCheck, exactcandidate deployed source/config/readback, publication/catalog, Run/Submit/history/progress, fullproduct and rollback/canary",
+      "status": "NOT_RUN"
+    }
+  ],
+  "budget": "Combined100USD/month and qualification10USD remain binding; account sharedimage storage once; retain holds until authoritative settlement; no blind1740VM campaign or silent cap increase",
+  "sourceMutation": "No application change by coordinator",
+  "releaseReadiness": "NOT_READY"
+}

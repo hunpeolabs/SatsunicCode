@@ -1,0 +1,17 @@
+# Bound DSA editorial client feasibility — read-only
+
+Decision BLOCKED for ordinary UI save/submit/approve/publish of900boundrecords. No application source edits in this review. CodeGraph structural and CocoIndex semantic queries performed; bounded current source verified, no exhaustive claim.
+
+Current callers: Studio.tsx renders StudioEditor; StudioLibrary creates legacy inputs; studioApi.detail/getStudioContent and studioApi.change/changeStudioContent use authenticated callable transport. StudioEditor API/detail types model legacy StudioRecord/StudioInput only. Detail response is placed straight into legacy state (StudioEditor75–82), not a bound-aware parser/view. Backend getStudioContent recognizes isStudioDsaInput and returns dsaPublication (studio.ts169/219), but StudioDetail omits this projection.
+
+Observed blockers:
+1. StudioEditor.check at183 validates only studioInput. Independent read-only probe of exactv2manifest:900records,0accepted bylegacyeditor schema; missingbody/examples/constraints/starters/nodes, incompatible Easy/Medium/Hard vsbeginner/intermediate/advanced and strictformat/binding extras. Editor save at340 uses check(false); submit at955 uses check(true). validatePublication(boundInput) throws onmissingbody.trim. This is source/schema evidence, not a browser/editorial execution.
+2. Step3 preview passes bound input to ContentView (917), which reads body.split at38, examples.map at45, starters.map at62. Legacy editor challenge fields also map these arrays at600/678. Raw modern metadata cannot be silently projected as proof that ordinary controls work.
+3. StudioChange client type has no expectedPromotionRevision, promotionIntent or publication-result projection. Publish button1023 calls command('publish') with expectedRevision only; backend planStudioDsaChange273 explicitly requires expectedPromotionRevision (and279 rejects stale). dsaPublication pending/current eligibility/promotion projection ignored byUI.
+4. Backend changeStudioContent has actualbounddispatch via isStudioDsaInput/planStudioDsaChange at261–269; offline900/3600planner/replay tests validatebackend semantics, not missingtypedauthenticatededitor/client flow.
+
+Limit: getStudioSession/author/reviewer grants, realGoogle/AppCheck, actual900save/submit/approve/publish and productionpublication remainNOT_RUN. No delegation, impersonation, financial/prod write, actor-role expansion or apppatch performed.
+
+Smallest candidate for coordinator impact plan: separate typed bound-DSA client/editor branch using existingcallables and strictstudioDsaInput/record/result/detail, artifactreview renderer, frozenbindingmetadata, savedcanonicalinput fingerprint/UUID unknown-outcome reconciliation, exactexpectedRevision/dependency/promotion CAS and pairedlocale STAGED/PROMOTED states. Keep legacyeditor unchanged; use true authenticated independentactors. Ownership/approval and genuineSDK/browser acceptance must precede implementation. This document is a finding, not implementation approval.
+
+Rights text: exactv2manifest b363ee40649dfbe99eec1fc1b924cc3348e9eb846bc367ccc69faca9d04549de has900localizedstrings/provenance retained;4sharedContentView previewprojection cases passed. Projection adds inertlegacybody/arrays only for isolatedtextdisplay. It is NOTproduct-gate substitute for modernpublic route or ordinaryeditorialflow. ActualPublishedDsaWorkspace bypassesContentView and hasno rightsdisclosure atpresent; no misleading fullpathPASS.

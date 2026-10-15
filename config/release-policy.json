@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "policyVersion": "cicd-production-only-v3-prepare",
+  "mode": "prepare",
+  "repository": "phamhungptithcm/SatsunicCode",
+  "project": "satsuniccode",
+  "ref": "refs/heads/main",
+  "workflow": ".github/workflows/release.yml",
+  "configDigest": "2678e4c316f2d78997e0dc50921abfe146d48c9c91fc1eb798ede263d2588d4c",
+  "provenance": {
+    "adapter": "kms",
+    "issuer": "https://token.actions.githubusercontent.com",
+    "predicateType": "https://hunpeolabs.com/attestations/release-readiness/v2",
+    "configured": true,
+    "algorithm": "RSA_SIGN_PKCS1_3072_SHA256",
+    "keyVersion": "projects/satsuniccode/locations/asia-southeast1/keyRings/production-release/cryptoKeys/readiness/cryptoKeyVersions/1",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAndmnGwrODguhQf0BGBMw\nKguHw7IC4Btx+716nR1o2D1iiTfwlW5xhRFJSu7CjgKsmq9Lu2OJfHVCVPHLKgFK\naWqtXCElpcEZFLOcKqyD7huseMyhOe+V6gDmYZGON+r5+/MZrh++i4IJT4wY4ZBa\n8da7FvD4Nfo2t80c21CjrhZTMTi2BBs5NfPSUZEdL3AImRJJxMUHGooFuTKVqz/e\nXMBWQbvZWOwIffx/CHi5yB/yF/Qm9rnZPzJeL0JSG2MudTTrQcvFgGgdg3FA12ww\nZhIsNAnXpUjiTjm/TWi2SV4Q1lGeD3TOBHW7IGoywCUsRnh7D/uRYBV5W+KMYkZx\n8W4AbDF5UHPwb3ZD9RNX9HOS+6vmmQ66J2XuQJmcZYoWFfz/WE/+QVRfGhZtqvmA\nqLjymKJBzHwHU6zCY622RBDYhklXDC0nAAIJIWdVBGHojTTpLJVezCCbGXJPdeRx\noknt8xQIq8zNjEg8LOpLA6gstb1upB3DeeuWDESSb6uhAgMBAAE=\n-----END PUBLIC KEY-----\n",
+    "keyFingerprint": "2247890eb75dc0868745647a7ada6cb326adfe16ce24239f6cc183cd464b3fa5"
+  },
+  "bootstrap": null,
+  "baseline": null,
+  "qualification": {
+    "project": "satsuniccode",
+    "geminiModel": null,
+    "maxPaidCalls": 0,
+    "budgetApproved": false,
+    "providerMutationApproved": false,
+    "credentialAccessApproved": false,
+    "environment": "production-only",
+    "operatingProfile": {
+      "runnerMonthlyCeilingUSD": 100,
+      "respectExistingProviderCaps": true,
+      "concurrency": 2,
+      "rtoTargetSeconds": 3600,
+      "rpoTargetSeconds": 300,
+      "targetsVerified": false,
+      "pilotIdentityRef": "operator-provided-google-account",
+      "unknownProviderLiabilityMustReconcile": true
+    }
+  },
+  "requiredChecks": [
+    "acceptance",
+    "privacy",
+    "authentication",
+    "appCheck",
+    "collaboration",
+    "runnerIsolation",
+    "content",
+    "restoreDrill",
+    "rollbackDrill",
+    "observability",
+    "backwardCompatibility"
+  ],
+  "deferredCapabilities": ["gemini"],
+  "repositoryId": 1403508327
+}

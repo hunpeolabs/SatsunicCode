@@ -1,0 +1,63 @@
+{
+  "observedAt": "2026-10-14T20:13:08.781233+00:00",
+  "scope": "Approved public rights metadata correction only",
+  "status": "OFFLINE_PASSED_PRODUCT_RENDER_PENDING",
+  "manifestSha256": "b363ee40649dfbe99eec1fc1b924cc3348e9eb846bc367ccc69faca9d04549de",
+  "reviewedOriginalSha256": "a1768d0519cca4c5fdd2210a05535e8f02dfcbdfeff1578ad55bc5a5fc0f371b",
+  "metadataPredecessorSha256": "383baab75a858f80e39b296b165cc4ae2a5eaf1e15f9e9571a502698cd6a235a",
+  "cycles": [
+    {
+      "cycle": 1,
+      "finding": "ContentView renders rights publicly; v1rights exposed internal sourcepath and English sourceprefix inVI",
+      "status": "FIX_REQUIRED",
+      "evidence": "apps/web/src/studio/ContentView.tsx:177"
+    },
+    {
+      "cycle": 2,
+      "fix": "Use exact approved concise ENVI rights; source provenance remains record.source; preserve both predecessors and rederive UUIDs",
+      "status": "OFFLINE_PASSED_RENDER_PENDING"
+    }
+  ],
+  "checks": {
+    "testPasses": 4,
+    "failures": 0,
+    "exitCode": 0,
+    "localeInputs": 900,
+    "commands": 3600,
+    "identicalReplayChecks": 3600,
+    "canonicalHashesAndUuidDerivation": "PASSED",
+    "original57SourceAnd507Evidence": "UNCHANGED",
+    "metadataV1EvidenceHashes": "UNCHANGED",
+    "publicBindingsActorMappingGrantExpiry": "UNCHANGED"
+  },
+  "productLanguage": {
+    "inventory": {
+      "en": "Rights to use and publish this content have been confirmed.",
+      "vi": "Đã xác nhận quyền sử dụng và xuất bản nội dung."
+    },
+    "surface": "Public ContentView expandable Source & rights section",
+    "meaning": "Directhuman permission confirmation; no identity disclosure or legal certification",
+    "principles": {
+      "Purpose": "PASSED source meaning",
+      "Agency": "PASSED no controls or authority changes",
+      "Responsibility": "PASSED exact humanapproval/no license invented",
+      "Familiarity": "PASSED naturalENVI",
+      "Flexibility": "NOT_RUN awaiting1280/390 actualcomponent",
+      "Simplicity": "PASSED removed internalpaths and approverphrase",
+      "Craft": "NOT_RUN currentrender pending",
+      "Delight": "NOT_RUN currentrender pending"
+    },
+    "gate": "BLOCKED_PENDING_RENDER"
+  },
+  "productionReady": false,
+  "remaining": [
+    "UI actualContentView rightsENVI1280/390",
+    "Finaltechnical/qualifiedprovider/AuthAppCheck/currentgrants",
+    "Read allthreepredecessor/current receiptsets and reconcile beforedispatch",
+    "Normaldistinctactor handler publication andreadback"
+  ],
+  "productionWrites": 0,
+  "usage": "Unavailable",
+  "actualBilledCost": "Unavailable",
+  "memoryCandidates": "None"
+}

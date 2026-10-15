@@ -1,0 +1,53 @@
+{
+  "decision": "BLOCKED",
+  "localBoundedReview": "PASSED_WITH_READINESS_LIMITS",
+  "sourceManifest": "SOURCE-MANIFEST.json",
+  "cycles": [
+    {
+      "cycle": 1,
+      "findings": [
+        "Proof acquisition downloaded by name after verifying numeric ID",
+        "Bootstrap proof issuance circularity",
+        "Recovery retry after unknown outcome"
+      ],
+      "fixes": [
+        "Acquire exact artifact ID and bounded ZIP inventory",
+        "Manual nondeploying exact-candidate issuance lane",
+        "Read current Hosting before recovery and deny unknown retry"
+      ]
+    },
+    {
+      "cycle": 2,
+      "findings": [
+        "Bootstrap input prerequisites incomplete"
+      ],
+      "fixes": [
+        "Enforce billing, Google, data protection and required services; add 3 focused synthetic tests"
+      ]
+    },
+    {
+      "cycle": 3,
+      "findings": [
+        "Historical baseline still bound to fresh candidate",
+        "Actual postdeploy producer and baseline promotion unfinished",
+        "Provider KMS/OIDC setup not verified",
+        "Release artifact versus unfinished product scope pending",
+        "First deploy/acceptance/recovery not run"
+      ],
+      "status": "BLOCKED"
+    }
+  ],
+  "checks": {
+    "releaseTests": {
+      "passed": 100,
+      "failed": 0,
+      "level": "local"
+    },
+    "actionlint": "PASSED",
+    "providerQualification": "NOT_RUN",
+    "deployment": "NOT_RUN"
+  },
+  "tokenUsage": "Unavailable",
+  "actualCost": "Unavailable",
+  "memoryCandidates": "None"
+}

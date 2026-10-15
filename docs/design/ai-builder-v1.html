@@ -1,0 +1,1677 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>AI Builder · SatsunicCode · Bản thiết kế</title>
+    <style>
+      :root {
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color-scheme: light;
+        --ink: #111c35;
+        --muted: #55627a;
+        --line: #dbe0eb;
+        --surface: #fff;
+        --bg: #f8f9fc;
+        --blue: #163cff;
+        --soft: #eef1ff;
+        --node: #bec9fc;
+        --shadow: 0 6px 24px #163cff0a;
+      }
+      :root.dark {
+        color-scheme: dark;
+        --ink: #eef2ff;
+        --muted: #b9c2d8;
+        --line: #35425e;
+        --surface: #1a2640;
+        --bg: #111a2c;
+        --blue: #b6c4ff;
+        --soft: #22345a;
+        --node: #4c5d85;
+        --shadow: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      button,
+      select {
+        min-height: 42px;
+      }
+      button {
+        padding: 8px 13px;
+        cursor: pointer;
+        font-weight: 550;
+      }
+      button:hover {
+        border-color: var(--blue);
+        background: var(--soft);
+      }
+      button[aria-pressed="true"] {
+        color: var(--blue);
+        border-color: var(--node);
+        background: var(--soft);
+      }
+      a {
+        color: var(--blue);
+        text-underline-offset: 3px;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 3px solid #5170ff;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 28px;
+        letter-spacing: -0.8px;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 17px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      small {
+        font-size: 12px;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: -60px;
+      }
+      .skip:focus {
+        top: 8px;
+        z-index: 99;
+      }
+      header,
+      main,
+      footer {
+        max-width: 1180px;
+        margin: auto;
+      }
+      .shell {
+        padding: 18px 24px 0;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        min-height: 62px;
+        padding: 10px 18px;
+        box-shadow: var(--shadow);
+      }
+      .brand {
+        font-size: 19px;
+        font-weight: 750;
+        letter-spacing: -0.8px;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .brand b {
+        color: var(--blue);
+      }
+      .brand img {
+        width: 26px;
+        height: 26px;
+      }
+      .nav {
+        display: flex;
+        gap: 22px;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .nav strong {
+        color: var(--blue);
+      }
+      .tools {
+        display: flex;
+        gap: 7px;
+      }
+      .tools button {
+        border-color: transparent;
+        padding: 6px 10px;
+      }
+      .design-note {
+        margin: 14px auto 0;
+        max-width: 1180px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .badge {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 2px 7px;
+        color: var(--muted);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .intro {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 24px 0 18px;
+      }
+      .intro p {
+        margin-top: 9px;
+        color: var(--muted);
+        max-width: 640px;
+      }
+      .intro .badge {
+        color: var(--blue);
+        border-color: var(--node);
+        background: var(--soft);
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 180px;
+      }
+      .search input {
+        width: 100%;
+        padding: 10px 13px;
+        min-height: 44px;
+      }
+      .toolbar select {
+        max-width: 230px;
+        padding: 9px 30px 9px 11px;
+      }
+      .switch {
+        display: flex;
+        gap: 4px;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+      }
+      .switch button {
+        min-height: 36px;
+        border-color: transparent;
+        font-size: 12px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 278px;
+        gap: 16px;
+      }
+      .canvas {
+        position: relative;
+        height: 660px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: radial-gradient(var(--line) 1px, transparent 1px) 0 0/24px
+          24px;
+        cursor: grab;
+        touch-action: none;
+      }
+      .canvas:active {
+        cursor: grabbing;
+      }
+      .canvas-name {
+        position: absolute;
+        left: 18px;
+        top: 15px;
+        z-index: 1;
+        font-size: 13px;
+        background: var(--bg);
+        padding: 3px 7px;
+        border-radius: 6px;
+        color: var(--muted);
+      }
+      .graph {
+        position: absolute;
+        width: 980px;
+        height: 850px;
+        transform-origin: 0 0;
+      }
+      .graph svg {
+        position: absolute;
+        inset: 0;
+        width: 980px;
+        height: 850px;
+        fill: none;
+        stroke: var(--muted);
+        stroke-width: 1.8;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .phase-label {
+        position: absolute;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.1px;
+      }
+      .node {
+        position: absolute;
+        width: 235px;
+        min-height: 81px;
+        padding: 11px 14px;
+        background: var(--soft);
+        border-color: var(--node);
+        color: var(--blue);
+        box-shadow: 0 3px 7px #111c3508;
+        text-align: left;
+        display: grid;
+        grid-template-columns: 25px 1fr;
+        gap: 5px 8px;
+        align-content: center;
+      }
+      .node .number {
+        grid-row: span 2;
+        font-size: 11px;
+        padding-top: 2px;
+        font-weight: 650;
+      }
+      .node strong {
+        font-size: 15px;
+        line-height: 1.4;
+        font-weight: 600;
+      }
+      .node small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .node.optional {
+        border-style: dashed;
+      }
+      .node.dim {
+        opacity: 0.2;
+      }
+      .controls {
+        position: absolute;
+        bottom: 13px;
+        left: 13px;
+        display: flex;
+        gap: 5px;
+      }
+      .controls button {
+        min-width: 43px;
+        background: var(--surface);
+      }
+      .help {
+        position: absolute;
+        bottom: 18px;
+        right: 14px;
+        color: var(--muted);
+        font-size: 11px;
+        background: var(--bg);
+        padding: 4px;
+        border-radius: 5px;
+      }
+      .panel {
+        padding: 19px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        margin-bottom: 14px;
+      }
+      .panel p {
+        margin-top: 9px;
+        font-size: 13px;
+      }
+      .panel h2 {
+        font-size: 15px;
+      }
+      .panel .primary {
+        width: 100%;
+        margin-top: 14px;
+        background: #163cff;
+        color: #fff;
+        border-color: #163cff;
+      }
+      .panel .primary:hover {
+        background: #0e2fd6;
+      }
+      .metric {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+      }
+      .metric strong {
+        font-size: 14px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 7px;
+      }
+      .mini-list {
+        padding-left: 18px;
+        margin: 10px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .mini-list li {
+        margin-bottom: 6px;
+      }
+      .legend {
+        margin-top: 13px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .catalog-note {
+        margin-top: 17px;
+        padding: 16px 19px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        font-size: 12px;
+      }
+      .catalog-note p {
+        margin-top: 3px;
+        color: var(--muted);
+      }
+      footer {
+        padding: 27px 0;
+        margin-top: 28px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .list-view {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        min-height: 280px;
+        padding: 8px 18px;
+      }
+      .list-row {
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+        display: grid;
+        grid-template-columns: 31px 1fr 20px;
+        align-items: center;
+        gap: 13px;
+        width: 100%;
+        text-align: left;
+        padding: 14px 0;
+        background: transparent;
+      }
+      .list-row:last-child {
+        border-bottom: 0;
+      }
+      .list-row strong {
+        display: block;
+        color: var(--ink);
+        font-size: 14px;
+      }
+      .list-row small {
+        display: block;
+        color: var(--muted);
+        margin-top: 4px;
+        font-weight: 400;
+      }
+      .list-row .number {
+        color: var(--blue);
+        font-size: 12px;
+      }
+      .no-results {
+        padding: 32px 16px;
+        color: var(--muted);
+      }
+      dialog {
+        inset: 0 0 0 auto;
+        margin: 0;
+        width: min(570px, 100vw);
+        height: 100dvh;
+        max-height: 100dvh;
+        max-width: 100vw;
+        padding: 0;
+        border: 0;
+        border-left: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: -12px 0 60px #111c3522;
+        overflow: auto;
+      }
+      dialog::backdrop {
+        background: #111c3550;
+      }
+      .dialog-head {
+        padding: 24px 25px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .dialog-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 13px;
+      }
+      .dialog-top .close {
+        min-width: 42px;
+        font-size: 20px;
+      }
+      .dialog-head h2 {
+        font-size: 23px;
+        letter-spacing: -0.4px;
+      }
+      .dialog-head p {
+        margin-top: 9px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .prereq {
+        margin-top: 14px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .prereq button {
+        font-size: 12px;
+        padding: 5px 10px;
+        min-height: 34px;
+      }
+      .tabs {
+        display: flex;
+        gap: 5px;
+        border-bottom: 1px solid var(--line);
+        padding: 10px 20px;
+        flex-wrap: wrap;
+      }
+      .tabs button {
+        font-size: 12px;
+        min-height: 36px;
+        border-color: transparent;
+      }
+      .content {
+        padding: 23px 25px;
+      }
+      .content h3 {
+        margin-bottom: 10px;
+      }
+      .content p {
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .content ul,
+      .content ol {
+        padding-left: 21px;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .content li {
+        margin-bottom: 13px;
+      }
+      .inset {
+        padding: 15px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-top: 18px;
+      }
+      .inset h3 {
+        margin: 0 0 7px;
+      }
+      .inset code {
+        overflow-wrap: anywhere;
+        font-size: 13px;
+      }
+      .availability {
+        display: block;
+        margin-top: 20px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .prompt {
+        width: 100%;
+        resize: vertical;
+        min-height: 220px;
+        padding: 14px;
+        line-height: 1.6;
+        font-size: 13px;
+        background: var(--bg);
+      }
+      .copy-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-top: 10px;
+      }
+      .copy-row span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .check {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin: 17px 0;
+        font-size: 14px;
+      }
+      .check input {
+        width: 18px;
+        height: 18px;
+        margin-top: 3px;
+        accent-color: #163cff;
+      }
+      .source {
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .source small {
+        display: block;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      .hint {
+        margin-top: 15px !important;
+        color: var(--muted);
+        font-size: 12px !important;
+      }
+      .dialog-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 25px;
+        border-top: 1px solid var(--line);
+      }
+      .dialog-foot button {
+        font-size: 12px;
+      }
+      .curriculum-note {
+        margin-top: 13px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      @media (min-width: 1500px) {
+        .canvas {
+          height: 730px;
+        }
+      }
+      @media (max-width: 1000px) {
+        .nav {
+          gap: 13px;
+          font-size: 12px;
+        }
+        .layout {
+          grid-template-columns: minmax(0, 1fr) 240px;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .toolbar select {
+          max-width: 205px;
+        }
+        .help {
+          display: none;
+        }
+      }
+      @media (max-width: 780px) {
+        .shell {
+          padding: 10px 14px 0;
+        }
+        .nav {
+          display: none;
+        }
+        .brand {
+          font-size: 17px;
+        }
+        header {
+          min-height: 58px;
+          padding: 9px 13px;
+        }
+        .intro {
+          padding: 22px 0 15px;
+          display: block;
+        }
+        h1 {
+          font-size: 27px;
+        }
+        .intro .badge {
+          margin-top: 12px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .canvas {
+          height: 590px;
+        }
+        aside {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        .panel {
+          margin: 0;
+        }
+        .panel:last-child {
+          grid-column: 1/-1;
+        }
+        .toolbar {
+          gap: 7px;
+        }
+        .search {
+          flex-basis: 100%;
+        }
+        .toolbar select {
+          flex: 1;
+          max-width: none;
+          min-width: 0;
+          width: 130px;
+          font-size: 12px;
+        }
+        .switch {
+          width: 100%;
+        }
+        .switch button {
+          flex: 1;
+        }
+        .catalog-note {
+          align-items: start;
+          flex-direction: column;
+        }
+        footer {
+          gap: 16px;
+          flex-direction: column;
+        }
+        .design-note {
+          font-size: 11px;
+        }
+        .intro p {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 430px) {
+        aside {
+          grid-template-columns: 1fr;
+        }
+        .panel:last-child {
+          grid-column: auto;
+        }
+        .dialog-head,
+        .content {
+          padding-left: 19px;
+          padding-right: 19px;
+        }
+        .tabs {
+          gap: 2px;
+          padding: 9px 12px;
+        }
+        .tabs button {
+          padding: 8px;
+          font-size: 11px;
+        }
+        .dialog-foot {
+          padding-left: 19px;
+          padding-right: 19px;
+        }
+        .help {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      class="skip"
+      href="#main"
+      data-vi="Đến nội dung chính"
+      data-en="Skip to content"
+    ></a>
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <img src="../../apps/web/public/satsunic-mark.svg" alt="" /><span
+            >Satsunic<b>Code</b></span
+          >
+        </div>
+        <nav class="nav" aria-label="Product navigation">
+          <span data-vi="Lộ trình" data-en="Roadmaps"></span
+          ><span data-vi="Luyện tập" data-en="Practice"></span
+          ><strong aria-current="page">AI Builder</strong
+          ><span data-vi="Phỏng vấn" data-en="Interviews"></span
+          ><span data-vi="Cộng đồng" data-en="Community"></span>
+        </nav>
+        <div class="tools">
+          <button id="language" aria-label="Đổi ngôn ngữ / Change language">
+            EN</button
+          ><button id="theme" aria-label="Đổi sáng tối / Toggle theme">
+            ◐
+          </button>
+        </div>
+      </header>
+      <p class="design-note">
+        <span
+          class="badge"
+          data-vi="Bản thiết kế"
+          data-en="Design preview"
+        ></span
+        ><span
+          data-vi="Nội dung đề xuất · Tương tác thử, chưa lưu vào tài khoản"
+          data-en="Proposed curriculum · Try interactions; nothing is saved to an account"
+        ></span>
+      </p>
+      <main id="main">
+        <div class="intro">
+          <div>
+            <h1
+              data-vi="Từ ý tưởng đến sản phẩm"
+              data-en="From idea to product"
+            ></h1>
+            <p
+              data-vi="Học cách làm việc cùng AI agent. Xây từng phần, kiểm tra kết quả, phát hành và vận hành."
+              data-en="Learn to work with coding agents. Build in small steps, verify results, release and operate."
+            ></p>
+          </div>
+          <span
+            class="badge"
+            data-vi="12 chặng chính · 2 nhánh nâng cao"
+            data-en="12 core stages · 2 advanced branches"
+          ></span>
+        </div>
+        <div class="toolbar">
+          <label class="search"
+            ><span
+              class="sr-only"
+              data-vi="Tìm chặng học"
+              data-en="Search stages"
+            ></span
+            ><input
+              id="search"
+              type="search"
+              autocomplete="off"
+              placeholder="Tìm chặng học…"
+          /></label>
+          <label
+            class="sr-only"
+            for="audience"
+            data-vi="Kiến thức hiện có"
+            data-en="Starting knowledge"
+          ></label
+          ><select id="audience">
+            <option
+              value="beginner"
+              data-vi="Mình mới bắt đầu"
+              data-en="I'm starting from zero"
+            ></option>
+            <option
+              value="developer"
+              data-vi="Mình đã biết lập trình"
+              data-en="I already write code"
+            ></option>
+          </select>
+          <label
+            class="sr-only"
+            for="client"
+            data-vi="Coding agent"
+            data-en="Coding agent"
+          ></label
+          ><select id="client">
+            <option>Claude Code</option>
+            <option>Codex</option>
+          </select>
+          <div class="switch" role="group" aria-label="Roadmap view">
+            <button
+              id="graph-mode"
+              aria-pressed="true"
+              data-vi="Sơ đồ"
+              data-en="Graph"
+            ></button
+            ><button
+              id="list-mode"
+              aria-pressed="false"
+              data-vi="Danh sách"
+              data-en="List"
+            ></button>
+          </div>
+        </div>
+        <div class="layout">
+          <div>
+            <div
+              class="canvas"
+              id="canvas"
+              tabindex="0"
+              role="region"
+              aria-label="Sơ đồ AI Builder"
+              aria-describedby="graph-help"
+            >
+              <div
+                class="canvas-name"
+                data-vi="Lộ trình AI Builder"
+                data-en="AI Builder roadmap"
+              ></div>
+              <div class="graph" id="graph"></div>
+              <div class="controls">
+                <button id="zoom-in" aria-label="Phóng to / Zoom in">+</button
+                ><button id="zoom-out" aria-label="Thu nhỏ / Zoom out">−</button
+                ><button
+                  id="reset"
+                  data-vi="Vừa khung"
+                  data-en="Fit view"
+                ></button>
+              </div>
+              <span
+                class="help"
+                id="graph-help"
+                data-vi="Kéo để di chuyển · + / − thu phóng · 0 vừa khung"
+                data-en="Drag to pan · + / − zoom · 0 fit view"
+              ></span>
+            </div>
+            <div class="list-view" id="list" hidden></div>
+            <p id="search-status" class="curriculum-note" role="status"></p>
+            <p
+              class="legend"
+              data-vi="Nét liền: hành trình chính · Nét đứt: nhánh tùy chọn · Bấm chặng để xem nội dung"
+              data-en="Solid: core journey · Dashed: optional branches · Select a stage for details"
+            ></p>
+          </div>
+          <aside>
+            <section class="panel">
+              <p
+                class="eyebrow"
+                data-vi="Bước tiếp theo"
+                data-en="Your next step"
+              ></p>
+              <h2 id="next-title"></h2>
+              <p class="muted" id="next-description"></p>
+              <button
+                class="primary"
+                id="next-open"
+                data-vi="Xem chặng học"
+                data-en="Explore this stage"
+              ></button
+              ><small
+                class="availability"
+                data-vi="Gợi ý theo lựa chọn đầu vào; chưa đánh giá kỹ năng."
+                data-en="Suggested from your starting knowledge; skills have not been assessed."
+              ></small>
+            </section>
+            <section class="panel">
+              <h2
+                data-vi="Một dự án xuyên suốt"
+                data-en="One project throughout"
+              ></h2>
+              <p><strong>Mini Helpdesk</strong></p>
+              <p
+                class="muted"
+                data-vi="Từ brief đến một công cụ quản lý ticket cho nhóm nhỏ. Mỗi chặng thêm một phần có thể kiểm tra."
+                data-en="Take a small team's ticket tool from brief to operation. Each stage adds something you can verify."
+              ></p>
+              <ul class="mini-list">
+                <li
+                  data-vi="Ý tưởng và thiết kế"
+                  data-en="Brief and design"
+                ></li>
+                <li
+                  data-vi="UI, dữ liệu và phân quyền"
+                  data-en="UI, data and access"
+                ></li>
+                <li
+                  data-vi="Tests, release và runbook"
+                  data-en="Tests, release and runbook"
+                ></li>
+              </ul>
+            </section>
+            <section class="panel">
+              <h2
+                data-vi="Tiến bộ bằng minh chứng"
+                data-en="Progress through evidence"
+              ></h2>
+              <div class="metric">
+                <span
+                  data-vi="Tự kiểm tra trong bản thử"
+                  data-en="Self-checks in this preview"
+                ></span
+                ><strong id="self-count">0</strong>
+              </div>
+              <div class="metric">
+                <span
+                  data-vi="Kết quả đã được chấm"
+                  data-en="Reviewed outcomes"
+                ></span
+                ><strong>—</strong>
+              </div>
+              <p
+                class="muted"
+                data-vi="Chưa có kết quả chấm. Xem bài hoặc tick checklist không xác minh năng lực và không chứng nhận production."
+                data-en="No reviewed outcomes. Viewing lessons or ticking checklists does not verify skills or certify production readiness."
+              ></p>
+            </section>
+          </aside>
+        </div>
+        <div class="catalog-note">
+          <div>
+            <strong
+              data-vi="Dự án & bài thực hành hiện có"
+              data-en="Existing projects & labs"
+            ></strong>
+            <p
+              data-vi="Thiết kế đề xuất giữ catalog và bài làm cũ ở đây khi tích hợp vào ứng dụng."
+              data-en="The integration plan preserves the existing catalog and learner work here."
+            ></p>
+          </div>
+          <span
+            class="badge"
+            data-vi="Chưa kết nối trong mockup"
+            data-en="Not connected in this mockup"
+          ></span>
+        </div>
+      </main>
+      <footer>
+        <span>© 2026 HunpeoLabs · SatsunicCode</span
+        ><span
+          data-vi="Học bằng thực hành. Tiến bộ bằng bằng chứng."
+          data-en="Learn through practice. Progress through evidence."
+        ></span>
+      </footer>
+    </div>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="dialog-head">
+        <div class="dialog-top">
+          <span class="badge" id="stage-label"></span
+          ><button
+            class="close"
+            id="close"
+            aria-label="Đóng chi tiết / Close details"
+          >
+            ×
+          </button>
+        </div>
+        <h2 id="detail-title"></h2>
+        <p id="detail-outcome"></p>
+        <div class="prereq" id="prereq"></div>
+      </div>
+      <div
+        class="tabs"
+        id="tabs"
+        role="group"
+        aria-label="Stage sections"
+      ></div>
+      <div class="content" id="detail-content"></div>
+      <div class="dialog-foot">
+        <span
+          class="muted"
+          data-vi="Outline đề xuất · Chưa xuất bản bài học"
+          data-en="Proposed outline · Lessons not published"
+        ></span
+        ><button
+          id="next-stage"
+          data-vi="Chặng tiếp →"
+          data-en="Next stage →"
+        ></button>
+      </div>
+    </dialog>
+    <script src="ai-builder-v1.data.js"></script>
+    <script>
+      "use strict";
+      const D = window.AI_BUILDER,
+        $ = (s) => document.querySelector(s),
+        el = (tag, cls, content) => {
+          const e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (content !== undefined) e.textContent = content;
+          return e;
+        };
+      let lang = "vi",
+        mode = matchMedia("(max-width:780px)").matches ? "list" : "graph",
+        active = null,
+        section = "learn",
+        opener = null,
+        view = { x: 0, y: 0, s: 1 },
+        drag = null;
+      const checks = new Set(),
+        nodeButtons = new Map(),
+        pos = new Map(),
+        names = {
+          learn: ["Học", "Learn"],
+          practice: ["Thực hành", "Practice"],
+          prompt: ["Prompt", "Prompt"],
+          check: ["Tự kiểm tra", "Self-check"],
+          sources: ["Nguồn", "Sources"],
+        };
+      const T = (vi, en) => (lang === "vi" ? vi : en),
+        word = (o) => o[lang];
+      D.nodes.forEach((n, i) => {
+        const row = Math.floor(i / 2),
+          x = row % 2 === 0 ? (i % 2 === 0 ? 76 : 366) : i % 2 === 0 ? 366 : 76;
+        pos.set(
+          n.id,
+          n.optional
+            ? { x: 666, y: n.id === "tools" ? 326 : 710 }
+            : { x, y: 70 + row * 128 },
+        );
+      });
+      function count() {
+        $("#self-count").textContent = String(checks.size);
+      }
+      function transform() {
+        $("#graph").style.transform =
+          `translate(${view.x}px,${view.y}px) scale(${view.s})`;
+      }
+      function fit() {
+        const c = $("#canvas");
+        if (!c.clientWidth) return;
+        view.s = Math.max(
+          0.25,
+          Math.min(1, (c.clientWidth - 30) / 980, (c.clientHeight - 70) / 850),
+        );
+        view.x = (c.clientWidth - 980 * view.s) / 2;
+        view.y = 35;
+        transform();
+      }
+      function zoom(f) {
+        const c = $("#canvas"),
+          s = Math.max(0.25, Math.min(1.8, view.s * f)),
+          r = s / view.s;
+        view.x = c.clientWidth / 2 - (c.clientWidth / 2 - view.x) * r;
+        view.y = c.clientHeight / 2 - (c.clientHeight / 2 - view.y) * r;
+        view.s = s;
+        transform();
+      }
+      function matches(n) {
+        return (word(n.title) + " " + word(n.outcome) + " " + n.n)
+          .toLocaleLowerCase(lang)
+          .includes($("#search").value.trim().toLocaleLowerCase(lang));
+      }
+      function search() {
+        let found = 0;
+        D.nodes.forEach((n) => {
+          const match = matches(n);
+          if (match) found++;
+          nodeButtons.get(n.id)?.classList.toggle("dim", !match);
+          $("#list").querySelector(`[data-stage="${n.id}"]`).hidden = !match;
+        });
+        $("#search-status").textContent = $("#search").value
+          ? T(`${found} chặng phù hợp.`, ` ${found} matching stages.`)
+          : "";
+        $("#empty")?.remove();
+        if (!found)
+          $("#list").append(
+            el(
+              "p",
+              "no-results",
+              T(
+                "Chưa tìm thấy chặng phù hợp. Thử từ khác.",
+                "No matching stage. Try another search.",
+              ),
+            ),
+          );
+        if (!found) $("#list").lastChild.id = "empty";
+      }
+      function renderGraph() {
+        const g = $("#graph");
+        g.replaceChildren();
+        const svg = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "svg",
+        );
+        svg.setAttribute("aria-hidden", "true");
+        g.append(svg);
+        D.nodes.forEach((n) => {
+          const p = pos.get(n.id);
+          n.parents.forEach((id) => {
+            const a = pos.get(id),
+              path = document.createElementNS(svg.namespaceURI, "path");
+            const horizontal = a.y === p.y,
+              right = p.x > a.x,
+              sx = right ? a.x + 235 : a.x,
+              ex = right ? p.x : p.x + 235,
+              bend = right ? 25 : -25;
+            path.setAttribute(
+              "d",
+              horizontal
+                ? `M${sx} ${a.y + 41} C${sx + bend} ${a.y + 41},${ex - bend} ${p.y + 41},${ex} ${p.y + 41}`
+                : `M${a.x + 117} ${a.y + 81} C${a.x + 117} ${a.y + 110},${p.x + 117} ${p.y - 30},${p.x + 117} ${p.y}`,
+            );
+            if (n.optional) path.setAttribute("stroke-dasharray", "5 5");
+            svg.append(path);
+          });
+          const b = el("button", "node" + (n.optional ? " optional" : ""));
+          b.style.left = p.x + "px";
+          b.style.top = p.y + "px";
+          b.setAttribute("data-stage", n.id);
+          b.append(
+            el("span", "number", n.n),
+            el("strong", "", word(n.title)),
+            el(
+              "small",
+              "",
+              n.optional
+                ? T(
+                    "Nhánh tùy chọn · 3 bài đề xuất",
+                    "Optional branch · 3 proposed lessons",
+                  )
+                : T("3 bài đề xuất · 1 lab", "3 proposed lessons · 1 lab"),
+            ),
+          );
+          b.onclick = () => open(n.id, b);
+          g.append(b);
+          nodeButtons.set(n.id, b);
+        });
+        const labels =
+          lang === "vi"
+            ? [
+                "LÀM RÕ VẤN ĐỀ",
+                "CHUẨN BỊ",
+                "THIẾT KẾ",
+                "XÂY DỰNG",
+                "KIỂM CHỨNG",
+                "PHÁT HÀNH & VẬN HÀNH",
+              ]
+            : [
+                "DEFINE THE PROBLEM",
+                "PREPARE",
+                "DESIGN",
+                "BUILD",
+                "VERIFY",
+                "RELEASE & OPERATE",
+              ];
+        labels.forEach((label, i) => {
+          const l = el("span", "phase-label", label);
+          l.style.left = "76px";
+          l.style.top = 42 + i * 128 + "px";
+          g.append(l);
+        });
+      }
+      function renderList() {
+        const list = $("#list");
+        list.replaceChildren();
+        D.nodes.forEach((n) => {
+          const b = el("button", "list-row");
+          b.dataset.stage = n.id;
+          const text = el("span");
+          text.append(
+            el("strong", "", word(n.title)),
+            el("small", "", word(n.outcome)),
+          );
+          b.append(el("span", "number", n.n), text, el("span", "", "→"));
+          b.onclick = () => open(n.id, b);
+          list.append(b);
+        });
+      }
+      function applyMode() {
+        $("#canvas").hidden = mode !== "graph";
+        $("#list").hidden = mode !== "list";
+        $("#graph-mode").setAttribute("aria-pressed", String(mode === "graph"));
+        $("#list-mode").setAttribute("aria-pressed", String(mode === "list"));
+        if (mode === "graph") fit();
+      }
+      function nextSuggestion() {
+        const dev = $("#audience").value === "developer";
+        const n = D.nodes.find((n) => n.id === (dev ? "idea" : "foundations"));
+        $("#next-title").textContent = word(n.title);
+        $("#next-description").textContent = dev
+          ? T(
+              "Bắt đầu từ brief. Bạn có thể xem lại phần nền tảng bất cứ lúc nào.",
+              "Start with the brief. Revisit foundations whenever you need.",
+            )
+          : T(
+              "Bắt đầu với agent, Git và cách kiểm tra kết quả. Không cần biết các tool nâng cao.",
+              "Start with agents, Git and verification. Advanced tools can wait.",
+            );
+        $("#next-open").onclick = () => open(n.id, $("#next-open"));
+      }
+      function localize() {
+        document.documentElement.lang = lang;
+        document
+          .querySelectorAll("[data-vi]")
+          .forEach((e) => (e.textContent = e.dataset[lang]));
+        $("#language").textContent = lang === "vi" ? "EN" : "VI";
+        $("#search").placeholder = T("Tìm chặng học…", "Search stages…");
+        $("#canvas").setAttribute(
+          "aria-label",
+          T("Sơ đồ AI Builder", "AI Builder graph"),
+        );
+        renderGraph();
+        renderList();
+        search();
+        nextSuggestion();
+        if (active) renderDetail();
+        applyMode();
+        count();
+      }
+      function open(id, from, push = true) {
+        const n = D.nodes.find((n) => n.id === id);
+        if (!n) return;
+        opener = from || opener;
+        active = n;
+        section = "learn";
+        if (push) {
+          const u = new URL(location.href);
+          u.searchParams.set("node", id);
+          history.pushState({}, "", u);
+        }
+        renderDetail();
+        if (!$("#detail").open) $("#detail").showModal();
+        $("#close").focus();
+      }
+      function close(push = true) {
+        $("#detail").close();
+        active = null;
+        if (push) {
+          const u = new URL(location.href);
+          u.searchParams.delete("node");
+          history.pushState({}, "", u);
+        }
+        if (opener?.isConnected) opener.focus();
+        else $("#next-open").focus();
+      }
+      function renderDetail() {
+        const n = active;
+        $("#stage-label").textContent =
+          T("Chặng ", "Stage ") +
+          n.n +
+          (n.optional ? T(" · Tùy chọn", " · Optional") : "");
+        $("#detail-title").textContent = word(n.title);
+        $("#detail-outcome").textContent = word(n.outcome);
+        const pre = $("#prereq");
+        pre.replaceChildren(
+          el("span", "", T("Nên học trước:", "Recommended first:")),
+        );
+        if (!n.parents.length)
+          pre.append(el("span", "", T("Không có", "None")));
+        n.parents.forEach((id) => {
+          const p = D.nodes.find((x) => x.id === id),
+            b = el("button", "", word(p.title));
+          b.onclick = () => open(id, b);
+          pre.append(b);
+        });
+        const tabs = $("#tabs");
+        tabs.replaceChildren();
+        Object.entries(names).forEach(([key, label]) => {
+          const b = el("button", "", label[lang === "vi" ? 0 : 1]);
+          b.setAttribute("aria-pressed", String(key === section));
+          b.onclick = () => {
+            section = key;
+            renderDetail();
+            $("#tabs")
+              .querySelectorAll("button")
+              [[...Object.keys(names)].indexOf(key)].focus();
+          };
+          tabs.append(b);
+        });
+        const content = $("#detail-content");
+        content.replaceChildren();
+        if (section === "learn") {
+          content.append(
+            el("h3", "", T("Nội dung của chặng", "Stage outline")),
+          );
+          const ol = el("ol");
+          word(n.lessons).forEach((t) => ol.append(el("li", "", t)));
+          content.append(ol);
+          if (n.id === "foundations" && $("#audience").value === "beginner")
+            content.append(
+              el(
+                "p",
+                "inset",
+                T(
+                  "Bước bổ sung cho người mới: file/thư mục, Git branch/commit, terminal, HTTP, đọc một function và lỗi cơ bản.",
+                  "Beginner bridge: files/folders, Git branches/commits, terminal, HTTP, reading a function and basic errors.",
+                ),
+              ),
+            );
+          const box = el("div", "inset");
+          box.append(
+            el("h3", "", T("Gắn với dự án của bạn", "Apply to your project")),
+            el("p", "", word(n.lab)),
+          );
+          content.append(
+            box,
+            el(
+              "small",
+              "availability",
+              T(
+                "Đây là outline đề xuất. Bài giảng đầy đủ và thời lượng cần được biên soạn, thử với người học rồi duyệt.",
+                "This is a proposed outline. Full lessons and effort estimates need authoring, learner trials and review.",
+              ),
+            ),
+          );
+        }
+        if (section === "practice") {
+          content.append(
+            el(
+              "h3",
+              "",
+              T("Bài thực hành · Mini Helpdesk", "Practice · Mini Helpdesk"),
+            ),
+            el("p", "", word(n.lab)),
+          );
+          const box = el("div", "inset");
+          box.append(
+            el("h3", "", T("Đầu ra cần có", "Expected artifact")),
+            el("code", "", n.artifact),
+          );
+          content.append(
+            box,
+            el(
+              "p",
+              "hint",
+              T(
+                "Khi tích hợp, bài làm được nộp qua luồng Project hiện có và được chấm theo rubric. Mockup này chưa nhận bài nộp.",
+                "After integration, submit through the existing Project flow for rubric review. This mockup does not accept submissions.",
+              ),
+            ),
+          );
+        }
+        if (section === "prompt") {
+          const client = $("#client").value;
+          content.append(
+            el("h3", "", T("Mẫu để bạn điều chỉnh", "A template to adapt")),
+            el(
+              "p",
+              "hint",
+              T(
+                `Đang chọn ${client}. Điền phần trong [ngoặc] trước khi dùng.`,
+                `${client} selected. Fill in [brackets] before use.`,
+              ),
+            ),
+          );
+          const ta = el("textarea", "prompt");
+          ta.readOnly = true;
+          ta.setAttribute("aria-label", T("Prompt mẫu", "Prompt template"));
+          ta.value =
+            word(n.prompt) +
+            (n.id === "rules"
+              ? T(
+                  `\nClient: ${client}. File hướng dẫn: ${client === "Codex" ? "AGENTS.md" : "CLAUDE.md"}.`,
+                  `\nClient: ${client}. Instruction file: ${client === "Codex" ? "AGENTS.md" : "CLAUDE.md"}.`,
+                )
+              : "");
+          const row = el("div", "copy-row"),
+            b = el("button", "", T("Sao chép mẫu", "Copy template")),
+            status = el("span");
+          status.setAttribute("role", "status");
+          b.onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(ta.value);
+              status.textContent = T("Đã sao chép mẫu.", "Template copied.");
+            } catch {
+              ta.focus();
+              ta.select();
+              status.textContent = T(
+                "Mẫu đã được chọn. Dùng Ctrl/Cmd+C để sao chép.",
+                "Template selected. Press Ctrl/Cmd+C to copy.",
+              );
+            }
+          };
+          row.append(b, status);
+          content.append(
+            ta,
+            row,
+            el(
+              "p",
+              "hint",
+              T(
+                "Chỉ sao chép văn bản. Không gửi cho agent, chạy lệnh hoặc gọi API.",
+                "Copies text only. Nothing is sent to an agent and no commands or APIs run.",
+              ),
+            ),
+          );
+        }
+        if (section === "check") {
+          content.append(
+            el(
+              "h3",
+              "",
+              T("Tự đánh giá trước khi nộp", "Self-check before submission"),
+            ),
+            el(
+              "p",
+              "hint",
+              T(
+                "Chỉ lưu trong phiên mockup, mất khi reload. Tự đánh dấu không phải kết quả được chấm.",
+                "Stored only for this mockup session; reload clears checks. Self-checks are not reviewed outcomes.",
+              ),
+            ),
+          );
+          word(n.checks).forEach((t, i) => {
+            const label = el("label", "check"),
+              input = el("input");
+            input.type = "checkbox";
+            const key = n.id + ":" + i;
+            input.checked = checks.has(key);
+            input.onchange = () => {
+              input.checked ? checks.add(key) : checks.delete(key);
+              count();
+            };
+            label.append(input, el("span", "", t));
+            content.append(label);
+          });
+          content.append(
+            el(
+              "p",
+              "inset",
+              T(
+                "Chưa có kết quả review cho artifact này. Hoàn thành checklist không xác nhận sản phẩm đủ điều kiện production.",
+                "There is no artifact review here. Completing this checklist does not establish production readiness.",
+              ),
+            ),
+          );
+        }
+        if (section === "sources") {
+          content.append(
+            el(
+              "h3",
+              "",
+              T("Nguồn tham khảo chính thức", "Official references"),
+            ),
+          );
+          n.sources.forEach((id) => {
+            const s = D.sources[id],
+              a = el("a", "source", s.title);
+            a.href = s.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.append(
+              el(
+                "small",
+                "",
+                s.publisher + " · " + T("Đối chiếu ", "Checked ") + D.checkedAt,
+              ),
+            );
+            content.append(a);
+          });
+          content.append(
+            el(
+              "p",
+              "hint",
+              T(
+                "Khóa học của nguồn có thể có badge riêng. SatsunicCode không cấp thay. Workshop agenda đã đối chiếu tên phiên; recording chưa được xem toàn bộ.",
+                "Source courses may offer their own badges. SatsunicCode does not issue them. Workshop session names were checked against the agenda; full recordings were not reviewed.",
+              ),
+            ),
+          );
+          if (n.id === "team")
+            content.append(
+              el(
+                "p",
+                "inset",
+                T(
+                  "Workshop take-home là event demo không maintained; dùng để đọc và thảo luận, không mặc định chạy trong production.",
+                  "The workshop take-home is an unmaintained event demo; use it for reading and discussion, not as a production default.",
+                ),
+              ),
+            );
+        }
+        const idx = D.nodes.indexOf(n);
+        $("#next-stage").hidden = idx === D.nodes.length - 1;
+        $("#next-stage").onclick = () =>
+          open(D.nodes[idx + 1].id, $("#next-stage"));
+      }
+      $("#language").onclick = () => {
+        lang = lang === "vi" ? "en" : "vi";
+        localize();
+      };
+      $("#theme").onclick = () =>
+        document.documentElement.classList.toggle("dark");
+      $("#search").oninput = search;
+      $("#audience").onchange = nextSuggestion;
+      $("#client").onchange = () => {
+        if (active) renderDetail();
+      };
+      $("#graph-mode").onclick = () => {
+        mode = "graph";
+        applyMode();
+      };
+      $("#list-mode").onclick = () => {
+        mode = "list";
+        applyMode();
+      };
+      $("#close").onclick = () => close();
+      $("#detail").addEventListener("cancel", (e) => {
+        e.preventDefault();
+        close();
+      });
+      $("#detail").addEventListener("click", (e) => {
+        if (e.target !== $("#detail")) return;
+        const r = e.target.getBoundingClientRect();
+        if (
+          e.clientX < r.left ||
+          e.clientX > r.right ||
+          e.clientY < r.top ||
+          e.clientY > r.bottom
+        )
+          close();
+      });
+      $("#zoom-in").onclick = () => zoom(1.2);
+      $("#zoom-out").onclick = () => zoom(1 / 1.2);
+      $("#reset").onclick = fit;
+      $("#canvas").addEventListener("keydown", (e) => {
+        if (e.target !== $("#canvas")) return;
+        if (
+          [
+            "+",
+            "=",
+            "-",
+            "0",
+            "ArrowLeft",
+            "ArrowRight",
+            "ArrowUp",
+            "ArrowDown",
+          ].includes(e.key)
+        ) {
+          e.preventDefault();
+          if (e.key === "+" || e.key === "=") zoom(1.2);
+          else if (e.key === "-") zoom(1 / 1.2);
+          else if (e.key === "0") fit();
+          else {
+            view.x +=
+              e.key === "ArrowLeft" ? 30 : e.key === "ArrowRight" ? -30 : 0;
+            view.y +=
+              e.key === "ArrowUp" ? 30 : e.key === "ArrowDown" ? -30 : 0;
+            transform();
+          }
+        }
+      });
+      $("#canvas").addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || e.target.closest("button")) return;
+        drag = { x: e.clientX, y: e.clientY, ox: view.x, oy: view.y };
+        $("#canvas").setPointerCapture(e.pointerId);
+      });
+      $("#canvas").addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        view.x = drag.ox + e.clientX - drag.x;
+        view.y = drag.oy + e.clientY - drag.y;
+        transform();
+      });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach((type) =>
+        $("#canvas").addEventListener(type, () => (drag = null)),
+      );
+      addEventListener("resize", fit);
+      addEventListener("popstate", () => {
+        const id = new URL(location.href).searchParams.get("node");
+        id ? open(id, null, false) : close(false);
+      });
+      localize();
+      const initial = new URL(location.href).searchParams.get("node");
+      if (initial) open(initial, $("#next-open"), false);
+    </script>
+  </body>
+</html>

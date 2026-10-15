@@ -1,0 +1,143 @@
+import test from "node:test";
+import strict from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { parse } from "yaml";
+import { keys } from "../../scripts/production-config.mjs";
+
+const file = await readFile(
+  new URL("../../.github/workflows/release.yml", import.meta.url),
+  "utf8",
+);
+const workflow = parse(file);
+test("authoritative production guard is absorbed with every Environment input", () => {
+  const candidate = workflow.jobs.candidate;
+  strict.equal(candidate.environment, "production");
+  for (const key of [
+    ...keys,
+    "PRODUCTION_CONFIG_SHA256",
+    "PRODUCTION_SOURCE_CONTRACT_JSON",
+  ])
+    strict.equal(candidate.env[key], "${{ vars." + key + " }}");
+  const commands = candidate.steps
+    .filter((step) => step.run)
+    .map((step) => step.run);
+  strict.ok(commands.includes("node scripts/production-config.mjs check"));
+  strict.ok(
+    commands.includes("node scripts/production-config.mjs prepare hosting"),
+  );
+  strict.ok(commands.includes("npm run build -w functions"));
+  strict.ok(!commands.includes("npm run build"));
+});
+test("single flow checks pull requests and pushes; deploy requires protected main push", () => {
+  strict.ok("push" in workflow.on && "pull_request" in workflow.on);
+  strict.deepEqual(workflow.jobs.production.needs, [
+    "verify",
+    "candidate",
+    "policy",
+  ]);
+  for (const job of [
+    "candidate",
+    "production",
+    "publish",
+    "bootstrap-qualification",
+  ])
+    strict.match(workflow.jobs[job].if, /github.ref == 'refs\/heads\/main'/);
+  strict.equal(workflow.jobs.production.environment, "production");
+  strict.equal(
+    workflow.jobs.production.concurrency["cancel-in-progress"],
+    false,
+  );
+});
+test("actions use immutable SHA pins and checkout cannot leave write credentials", () => {
+  for (const job of Object.values(workflow.jobs))
+    for (const step of job.steps) {
+      if (step.uses) strict.match(step.uses, /^[\w/-]+@[a-f0-9]{40}$/);
+      if (step.uses?.startsWith("actions/checkout@"))
+        strict.equal(step.with["persist-credentials"], false);
+    }
+});
+test("only production has cloud federation; only publisher has contents write", () => {
+  strict.deepEqual(workflow.permissions, { contents: "read" });
+  strict.equal(workflow.jobs.production.permissions["id-token"], "write");
+  strict.equal(workflow.jobs.production.permissions.contents, "read");
+  strict.equal(workflow.jobs.publish.permissions.contents, "write");
+  strict.ok(
+    !workflow.jobs.verify.permissions && !workflow.jobs.candidate.permissions,
+  );
+  strict.equal(workflow.jobs.production.env.RELEASE_READINESS_JSON, undefined);
+});
+test("production consumes exact artifact ID; no build or tests bypass in deploy job", () => {
+  const job = workflow.jobs.production;
+  const download = job.steps.find((step) =>
+    step.uses?.startsWith("actions/download-artifact@"),
+  );
+  strict.match(
+    download.with["artifact-ids"],
+    /needs.candidate.outputs.artifact-id/,
+  );
+  const runs = job.steps
+    .filter((step) => step.run)
+    .map((step) => step.run)
+    .join("\n");
+  strict.doesNotMatch(
+    runs,
+    /npm run build|--force|continue-on-error|\|\| true/,
+  );
+  strict.ok(
+    job.steps.find((step) => step.run === "node scripts/release-gate.mjs"),
+  );
+  strict.ok(
+    job.steps.find(
+      (step) =>
+        step.run === "node scripts/release/recover.mjs" &&
+        step.if.includes("steps.smoke.outcome"),
+    ),
+  );
+});
+test("publication depends on successful verified deployment, evidence survives failure", () => {
+  strict.deepEqual(workflow.jobs.publish.needs, [
+    "candidate",
+    "production",
+    "policy",
+  ]);
+  const upload = workflow.jobs.production.steps.find(
+    (step) => step.name === "Preserve sanitized release journal",
+  );
+  strict.equal(upload.if, "always()");
+  strict.equal(upload.with.path, "${{ env.RELEASE_EVIDENCE_DIR }}");
+});
+
+test("prepare lifecycle skips all cloud and publication jobs", () => {
+  strict.match(
+    workflow.jobs.production.if,
+    /needs.policy.outputs.mode == 'automatic'/,
+  );
+  strict.match(
+    workflow.jobs.publish.if,
+    /needs.policy.outputs.mode == 'automatic'/,
+  );
+  strict.ok(workflow.jobs.candidate.needs.includes("policy"));
+  strict.doesNotMatch(file, /RELEASE_READINESS_JSON/);
+});
+
+test("registry reconciliation stays explicit, serialized and separate from deployment", () => {
+  strict.ok(workflow.on.workflow_dispatch.inputs.stage.options.includes("reconcile-registry"));
+  const job = workflow.jobs.reconcile;
+  for (const condition of [
+    "github.event_name == 'workflow_dispatch'",
+    "inputs.stage == 'reconcile-registry'",
+    "github.repository == 'phamhungptithcm/SatsunicCode'",
+    "github.ref == 'refs/heads/main'",
+  ]) strict.ok(job.if.includes(condition));
+  strict.deepEqual(job.permissions, { contents: "read", "id-token": "write" });
+  strict.equal(job.environment, "production");
+  strict.equal(job.concurrency.group, "feedcode-registry-reconciliation");
+  strict.equal(job.concurrency["cancel-in-progress"], false);
+  strict.deepEqual(job.steps.filter((step) => step.run).map((step) => step.run), [
+    "node scripts/release/vcr-reconcile.mjs",
+  ]);
+  for (const name of ["policy", "verify"])
+    strict.equal(workflow.jobs[name].if,
+      "github.event_name != 'workflow_dispatch' || inputs.stage != 'reconcile-registry'");
+  strict.deepEqual(workflow.jobs.candidate.needs, ["verify", "policy"]);
+});

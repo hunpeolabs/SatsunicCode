@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-PROFILE-PROGRESS-GOLIVE-v2",
+  "reviewer": "independent assurance_plan",
+  "cycle": 2,
+  "status": "BLOCKED",
+  "merge_readiness": "CHANGES REQUESTED",
+  "reviewed_at_utc": "2026-10-13T13:57:10Z",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "candidate_sha256": "680d2218f41a278ed8b6f726b30f4cba4f49d52df474013abc94f9da17b8c178",
+  "approval_plan_sha256": "76db2a021bf11a3d99119e2fcbb8e250f81b94ab7c4d9c6bee982304eb5be514",
+  "decision_scope": "Human-approved local batch A only. No batch B, deployment, configuration, provider or live-learner-write authority. Production remains NOT_READY.",
+  "findings": [
+    {
+      "id": "PPV2-F02",
+      "severity": "MEDIUM",
+      "location": "apps/web/src/features/learner/api.ts:45–47 and learnerError resource-exhausted mapping at lines 140–142; StateNotice.tsx retry presentation",
+      "problem": "The 50-entry pending-command capacity guard throws functions/resource-exhausted, which is displayed as a temporary minute quota with 'Wait a minute and retry'. Pending entries have no time-based reset and are deliberately retained. Once capacity is reached, waiting cannot admit a new distinct command; existing callers can repeatedly offer the same ineffective Retry.",
+      "production_impact": "A learner with 50 distinct uncertain updates can remain unable to submit another update after the advertised wait, without being told that reconciliation/reload is required. Automatically evicting these entries would risk losing the exact IDs needed to reconcile earlier commits.",
+      "evidence": "Source deterministically inserts distinct UID/name/payload keys, retains uncertain entries, rejects the 51st key before the callable, and deletes only after ACK or a definitive rejection. There is no elapsed-time cleanup. learnerError maps every functions/resource-exhausted to the minute-limit sentence. The bound predates batch A, but batch A changes this shared message/classification path and the current product inventory treats it only as a temporary read/mutation quota. The inspected 24 focused units and 54 E2E results do not exercise pending-map capacity.",
+      "reproduction": "Retain 50 different logical commands with unavailable/unknown acknowledgements. Submit a 51st distinct input; it fails locally before network I/O. Advance beyond one UTC minute and retry that input: the map is still full and the same local rejection occurs. This is source-derived evidence; the reviewer did not execute a new runtime reproduction.",
+      "recommended_correction": "Keep the bound and all original uncertain IDs. Distinguish local pending capacity from the server minute quota using a typed reason/error, truthful VI/EN copy and a supported reconciliation/reload path. Do not imply waiting clears it or offer futile repeated submission. Add focused capacity/time-passage/no-eviction checks and rendered recovery evidence, then re-review the fresh candidate.",
+      "status_at_cycle": "OPEN"
+    }
+  ],
+  "intelligence": {
+    "status": "READY",
+    "codegraph": "Current; health Passed; version 1.5.0",
+    "cocoindex": "Current; health Passed",
+    "query_order": [
+      "CodeGraph changed-symbol/caller impact",
+      "CocoIndex approved plan, candidate, content and related evidence",
+      "Targeted current source, baseline diff, tests, artifacts and images"
+    ],
+    "verification": "Reviewer independently ran the read-only gate before review and immediately before recording; both results READY. No reviewer index refresh.",
+    "indexed_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+    "limitations": "Graph coverage is incomplete for explicit UI/E2E tests; source and actual test reports take precedence."
+  },
+  "dimensions": {
+    "requirement_match": {
+      "status": "BLOCKED",
+      "summary": "Guard, pilot admission, three-endpoint quota and scoped changes match approval. PPV2-F02 leaves an applicable recovery state misleading.",
+      "evidence_refs": [
+        "docs/plans/profile-progress-go-live-v2-approval.md",
+        "docs/evidence/profile-progress-go-live-v2-approved-batch-a.patch"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Server-derived non-anonymous UID, production App Check, default-closed exact activation flag and strict 1–5 unique UID pilot JSON are preserved. Community flag remains independent; read counter and receipts are client-denied. No secret/PII/provider/session inspection or new dependency was required.",
+      "evidence_refs": [
+        "functions/src/learner-access.ts",
+        "firestore.rules",
+        "tests/unit/learner-access.test.ts",
+        "docs/evidence/profile-progress-go-live-v2-rules.log"
+      ]
+    },
+    "code_quality": {
+      "status": "BLOCKED",
+      "summary": "Compile, units and builds pass; scoped baseline changes are bounded and compatible. The local-capacity versus server-quota classification in PPV2-F02 still needs correction.",
+      "evidence_refs": [
+        "apps/web/src/features/learner/api.ts",
+        "docs/evidence/profile-progress-go-live-v2-typecheck.log",
+        "docs/evidence/profile-progress-go-live-v2-unit-results.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "BLOCKED",
+      "summary": "Unknown ACK/admission denial, CAS, stale/partial/held reads, account switching, history and draft continuity are meaningfully tested. Pending-map exhaustion and elapsed-time recovery are not covered and expose PPV2-F02.",
+      "evidence_refs": [
+        "tests/e2e/profile.spec.ts",
+        "tests/unit/learner-access.test.ts",
+        "docs/evidence/profile-progress-go-live-v2-browser-results.json"
+      ]
+    },
+    "error_handling": {
+      "status": "BLOCKED",
+      "summary": "PPV2-F01 correctly retains the original ID/uncertain bit through a later pre-receipt denial, and fresh definite rejection releases its ID. PPV2-F02 still gives a false time-based recovery path at local capacity.",
+      "evidence_refs": [
+        "apps/web/src/features/learner/api.ts",
+        "apps/web/src/features/learner/StateNotice.tsx",
+        "docs/evidence/profile-progress-go-live-v2-browser-results.json"
+      ]
+    },
+    "product_language": {
+      "status": "BLOCKED",
+      "summary": "Terminal VI/EN copy and injected rendered states are concise and accurate; inventory hashes match. The current claimed product pass misses the distinct non-expiring local-capacity state. Responsibility/Agency/Craft must be rechecked after PPV2-F02; a string-only correction is insufficient.",
+      "evidence_refs": [
+        "docs/design/profile-progress-go-live-v2-content-inventory.json",
+        "docs/design/profile-progress-go-live-v2-content-review.md",
+        "docs/evidence/profile-progress-go-live-v2-terminal-vi-light.png",
+        "docs/evidence/profile-progress-go-live-v2-terminal-en-dark.png"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "For local batch A, release boundaries and remaining gates are truthful: no activation/deploy/config/live writes, production NOT_READY, exact batch B cost/artifact/App Check/QA authority remains held. No go-live pass is granted.",
+      "evidence_refs": [
+        "docs/plans/profile-progress-go-live-v2.md",
+        "docs/community-progress-operations.md",
+        "docs/evidence/profile-progress-go-live-v2-candidate.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Atomic admission adds one counter read/write before transaction retries; 60 requests/minute/UID is a rate bound, not a cost hard cap. Owner direct reads remain outside it. Fixed pending capacity and immutable receipts are reasonable bounds, but their user recovery is blocked separately by PPV2-F02.",
+      "evidence_refs": [
+        "functions/src/learner-access.ts",
+        "docs/community-progress-operations.md"
+      ]
+    }
+  },
+  "fixed_findings": [
+    {
+      "id": "PPV2-F01",
+      "status": "FIXED_AND_VERIFIED",
+      "location": "apps/web/src/features/learner/api.ts — command catch/uncertain state",
+      "correction": "An earlier uncertain command remains uncertain with its original ID when a later activation, permission or authentication denial occurs before receipt access. Normalize to functions/unknown so existing Profile/Practice locks/retry remain valid; fresh definitive rejection releases its ID.",
+      "evidence": "Focused units cover activation/permission/auth denial. Three-engine E2E actually commits profile/practice requests in the emulator, loses the first ACK, injects a later admission denial, then replays the actual receipt with the same ID on all three attempts and revision 1. Injected denial is UI qualification, not live policy proof."
+    }
+  ],
+  "verification": {
+    "candidate": {
+      "approved_batch_a_files": 11,
+      "regression_sources": 24,
+      "shared_dependencies": 25,
+      "evidence_files": 62,
+      "mismatches_before": 0,
+      "mismatches_at_close": 0
+    },
+    "inventory": {
+      "files": 2,
+      "items": 4,
+      "source_hashes": "Both match current api.ts/StateNotice.tsx"
+    },
+    "compile_unit_snapshot": {
+      "files": 244,
+      "mismatches": 0
+    },
+    "web_artifact": {
+      "files": 80,
+      "mismatches": 0,
+      "build": "PASS 1.58s; existing chunk-size warnings retained"
+    },
+    "output_provenance": {
+      "v2_outputs": 20,
+      "restored_historical_v1_outputs": 20,
+      "mismatches": 0
+    },
+    "typecheck": "Web and Functions noEmit PASS; current final source snapshot bound",
+    "units": "668/668 PASS across 29 files; no failed/pending/todo cases. Includes 24 focused learner-access cases; global count is not all batch-A coverage.",
+    "integration": "8/8 PASS in 28.89s, INCLUDING the loaded-app Rules semantic probe, plus atomic cross-endpoint admission and existing callable lifecycle. Not 8 plus a ninth probe.",
+    "isolated_rules": "1/1 PASS in 996ms against current exact Rules in a unique demo namespace; existing shared app Rules not reloaded",
+    "functions_build": "Earlier PASS remains supported by unchanged learner backend/import graph and current real-emulator quota/receipt behavior; final noEmit passes. Reviewer did not emit or reload.",
+    "browser": "54/54 PASS; 18 scenarios per Chromium/Firefox/WebKit, 503.34s; workers 1, retries 0; zero unexpected/skipped/flaky and no global errors",
+    "visual": "Reviewer directly inspected current synthetic-emulator terminal VI/light and EN/dark images; readable message, no terminal Retry. Human Google chooser/session/private images were not inspected.",
+    "missing_focused_proof": "PPV2-F02 local pending capacity/time-passage/no-eviction and rendered recovery",
+    "history": "Cycle1 independent intake was BLOCKED/eight NOT_RUN. Earlier 51 PASS predates uncertainty correction; interrupted attempt, 53/54 synchronization failure, standalone diagnostic and fresh 54 PASS are preserved separately. None is relabeled."
+  },
+  "scope_and_traceability": {
+    "approved_plan": "Exact plan hash and direct human batch-A approval verified; batch B remains unauthorized.",
+    "baseline": "Existing scoped source compared to pre-implementation copies and bound patch. Non-shared patch reconstructs exactly from those copies/new empty baselines. shared-layout baseline is disclosed reconstruction, not an original saved preimage.",
+    "shared_layout_delta": "Test timeout 75s plus two 30s waits for the existing rendered-success link; Practiced assertions remain. This changes test synchronization, not application behavior.",
+    "peer_boundary": "Whole-file hashes bind integration snapshots, not peer ownership/release approval. Projects/studio-projects changed after E2E; current source trace confirms OwnProjectLinks still calls listOwnProjectWork, identity resolution is in other project views. Final compile/668 units/build qualify current compilation, not a combined peer release or an unapplied future identity fix.",
+    "docs_specs_diagrams": "Current operations/activation/read bounds/rollback and data semantics reviewed. No new topology requiring a separate diagram. Product review must be updated for PPV2-F02.",
+    "pr_mr": "NOT_APPLICABLE; no PR/MR created or claimed",
+    "jira": "NOT_APPLICABLE; no verified issue key or authorized Jira update/package claimed",
+    "demo": "Local browser JSON, current terminal images, navigation metrics/traces, build artifact manifest and preserved output provenance verified. Historical real Google proof remains separate and was not re-run by this reviewer.",
+    "completion_record": "Excluded from candidate to allow final decision rendering; no circular source/evidence binding."
+  },
+  "detected_context": "React 19.3 / Router 7.18 / TypeScript 7.0 / Vite 8.3; Firebase web 12.19, Functions 7.4/Admin 14.5, Node 22, npm 11.12; Vitest/Playwright; private web learner UI plus callable Firestore backend.",
+  "skills": [
+    "repository-intelligence",
+    "final-implementation-review",
+    "code-review",
+    "code-quality-review",
+    "security-review",
+    "write-product-content"
+  ],
+  "quality_profiles": [
+    "universal",
+    "typescript-javascript",
+    "web-app",
+    "frontend-html-css",
+    "api",
+    "database",
+    "concurrency",
+    "memory",
+    "product-content",
+    "visual-design",
+    "animation-motion"
+  ],
+  "positive_findings": [
+    "Closed independent learner admission preserves Community and enrollment guards.",
+    "Read quota is atomic, per-UID and shared across three bounded endpoints; invalid selectors are rejected first and mutations use their separate quota.",
+    "Receipts remain before CAS/mutation quota; timezone/count/day/history semantics unchanged.",
+    "PPV2-F01 adverse recovery has real persistence plus exact same-ID receipt replay evidence."
+  ],
+  "product_principles": {
+    "Purpose": "PASSED for inspected terminal/transient states; the outstanding capacity issue is recorded separately.",
+    "Agency": "FAILED — PPV2-F02 offers waiting/retry without the reconciliation/reload choice needed at local capacity.",
+    "Responsibility": "FAILED — a minute-based recovery promise does not match the non-expiring pending map.",
+    "Familiarity": "PASSED — existing web controls, Profile/Progress and Retry terminology remain consistent.",
+    "Flexibility": "PASSED within current VI/EN/theme/width/keyboard/axe and documented text200 evidence; physical AT remains unverified.",
+    "Simplicity": "PASSED for concise complete localized messages; no unnecessary implementation terminology is shown.",
+    "Craft": "FAILED — the shared error mapping/inventory misses the distinct local-capacity recovery state.",
+    "Delight": "FAILED — repeated ineffective retry at capacity obstructs continued work despite preserving uncertain IDs."
+  },
+  "production_status": "NOT_READY",
+  "residual_risks": [
+    "Batch B remains held for exact combined artifact, App Check/provider/configuration, cost/retention/alerts, pilot QA accounts, live durable/isolation journeys and rollback readback.",
+    "Synthetic production-branch units, injected SDK errors, emulator Rules and local builds do not prove deployed activation/App Check or cloud cost.",
+    "Physical devices/native assistive technology and actual OS text settings remain NOT_RUN; existing text200 proxy is not certification.",
+    "Existing build-size warnings and complete peer product readiness remain outside this scoped batch-A decision."
+  ],
+  "limitations": [
+    "Reviewer performed source/evidence/hash/image inspection only; tests were executed by root. No index refresh, app/test/runtime/provider/browser mutation.",
+    "Cycle2 is BLOCKED for the concrete source-derived recovery finding despite all executed checks passing. Root should fix within approved scope, verify impacted paths, freeze a new candidate and obtain fresh independent review.",
+    "Cached runtime adapter has seven dimensions; this canonical review explicitly includes all eight, including product_language. No product gate waiver.",
+    "No application, source, test, runtime or candidate write by reviewer; only this permitted review artifact."
+  ],
+  "token_usage": "Unavailable",
+  "cost_status": "Unavailable",
+  "memory_candidates": "None"
+}

@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "task_id": "PROFILE-PROGRESS-PUBLIC-RELEASE-DELTA-v1",
+  "recorded_at": "2026-10-14T19:19:25.104984+00:00",
+  "head": "6af34c133f01e566d25f0cd0142cc2e4c3eea3df",
+  "status": "BLOCKED",
+  "scoped_local_decision": "PASSED",
+  "production_readiness": "NOT_READY",
+  "approval": "Direct human reply verified call_4e8557cdf43b4bac98f5e1b720cc5a18",
+  "approved_plan_sha256": "a3dc43dcea414f94ee0cb89419c40a3990e96b95419eacfa63d5d295fc2d8932",
+  "sourceHashes": {
+    "functions/src/learner-access.ts": "605da517fef542d510d8339f7c863a55cd738da5604420a759f6bdc352b1e0a8",
+    "functions/src/learner-profile.ts": "87e592ff1f7aeaa88dd2183b3edb869fbfb6f77bb267d784c07b4e2279ec3ac0",
+    "functions/src/progress.ts": "9c0526fbe932360585f672d6a7a43b50114914b815d025f51fea7a66c6bfd9c8",
+    "tests/unit/learner-access.test.ts": "0a6d2aac929dd8a184d13ad1b81bf81670a3a18347fe203b59c6fa9c4f035798",
+    "tests/rules/learner-profile.test.ts": "e63050aed693d63a4b739cfa8066fe7c83a94dbe1e75948d1c8b6851e996720a",
+    "tests/e2e/profile.spec.ts": "a1ef02b726644b22a5b99370e16c54afd0a40bc1ea8f5a33cec0093dcac4b117",
+    "tests/e2e/progress.spec.ts": "dbd50741a33721cb012b1aafeace248c111886b228b33d77fa8fdb1c8e0aff6b",
+    "docs/community-progress-operations.md": "a7691bd91c9dfc60fb406a9a8574981445d86f9fe3643f637747733ee8d5f4b3"
+  },
+  "checks": {
+    "browser": {
+      "startTime": "2026-10-14T18:35:26.264Z",
+      "duration": 199213.625,
+      "expected": 51,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "navigation": {
+      "startTime": "2026-10-14T18:40:30.212Z",
+      "duration": 17925.304,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "rules": {
+      "success": true,
+      "numTotalTests": 5,
+      "numPassedTests": 5,
+      "numFailedTests": 0
+    },
+    "integration": {
+      "success": true,
+      "numTotalTests": 9,
+      "numPassedTests": 9,
+      "numFailedTests": 0
+    },
+    "unit": {
+      "success": true,
+      "numTotalTests": 97,
+      "numPassedTests": 97,
+      "numFailedTests": 0
+    },
+    "rootTypecheck": "PASSED pinned Node22 tsc --noEmit; last observed exit0",
+    "scopedFunctionsCompile": "PASSED exact current source to private temp; no shared emit",
+    "diffWhitespace": "PASSED"
+  },
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Approved scoped implementation: exact modes, master gate, exactly five trusted literals and preserved four legacy callers; focused local acceptance completed."
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Source + production-branch unit guards + Rules regression preserve Google/AppCheck/owner/schema/quotas and no client scope override; scope does not assert live cloud validation."
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Pinned Node22 strict typecheck/compile, exact owned diff and unchanged CAS tail/transaction algorithms checked; no dependencies, contracts, Rules or unrelated source edits."
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Mode invalid/missing/disabled, pilot/public/legacy, auth/provider/UID/app/scope rejection, quotas/receipts/CAS/uncertain/offline/partial/account-switch/capacity cases verified at their disclosed layers."
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Terminal vs uncertain denial and same-ID recovery preserved; scoped transient errors retain data; only owned runtime stopped and all ports verified free."
+    },
+    "product_language": {
+      "status": "PASSED",
+      "summary": "Current product-content-review.md inventories unchanged affected strings/states and all eight principles with local rendered/keyboard/Axe/locale/theme/text/motion evidence."
+    },
+    "production_readiness": {
+      "status": "FAILED",
+      "summary": "Authorized public rollout remains blocked by missing current cloud acceptance/config/cost and full-product gates; no deploy/activation in this lane."
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Server opt-in minimizes blast radius, compatibility pilot fallback remains explicit; direct Rules/cost/enrollment limits and framework/device/proxy constraints retained."
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "status": "CHANGES_REQUIRED",
+      "findings": [
+        "Rules literal provider types caused TS2322; fixed using as const, root typecheck rerun PASS.",
+        "Browser first fixture omitted three unchanged read-only APIs; supplied actual compiled handlers.",
+        "Two test imports assumed Vite cache path; changed to installed public SDK browser entry.",
+        "Existing Practice suppression makes titles spans; data/title assertions adapted and explicit no-link assertions added."
+      ],
+      "browserEvidence": "browser-cycle1-results.json"
+    },
+    {
+      "cycle": 2,
+      "status": "CHANGES_REQUIRED",
+      "findings": [
+        "Firefox reopening after lost ACK timed out; added observable acknowledged reload + native focus-restoration barrier.",
+        "Firefox Axe driver internal newPage error; unchanged isolated diagnostic2/2 passed, retained as tooling limitation without weakening Axe."
+      ],
+      "browserEvidence": "browser-cycle2-results.json"
+    },
+    {
+      "cycle": 3,
+      "status": "BLOCKED",
+      "local_checks": "PASSED",
+      "findings": [
+        "No known in-scope defects found in the fresh complete local executed checks; public production requirements still unverified."
+      ],
+      "browserEvidence": "browser-results.json",
+      "navigationEvidence": "navigation-results.json"
+    },
+    {
+      "cycle": 4,
+      "status": "BLOCKED",
+      "local_checks": "PASSED",
+      "scope": "Requested owner-only historical evidence archival/document handoff",
+      "findings": [
+        "Three available obsolete raw reports copied to persistent private archive; byte hashes/readback verified before source removal; failures/results preserved.",
+        "No active app/script/test/config/workflow consumer or open writer found; historical docs and two inactive task-local finalizers retain an archive lookup mapping.",
+        "Current eight source hashes, test results and existing cloud blockers unchanged."
+      ],
+      "evidence": "retired-evidence-archive.json"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PROFILE-PUBLIC-PROD-01",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "location": "Five deployed learner callable revisions/config and cloud acceptance",
+      "problem": "Current real Google + valid production App Check outsider A/B, durable cloud persistence/isolation and SDK token negatives NOT_RUN. CI-owned exact candidate/config/runtime revisions/readback, rollout/rollback and learner cost/storage/incident controls not qualified by this lane.",
+      "owner": "CI/coordinator + Profile qualified cloud lane",
+      "correction": "Freeze/deploy through CI closed-first; verify real Google/AppCheck public outsider A/B and per-function effective mode/readback/rollback under authorized cost envelope."
+    },
+    {
+      "id": "PROFILE-PUBLIC-CROSS-02",
+      "severity": "MEDIUM",
+      "status": "OPEN_OUTSIDE_SCOPE",
+      "location": "Studio error UI and full-product rollout",
+      "problem": "Full product: ordinary enrollment remains legacy pilot-gated; unrelated Studio dark error Retry contrast needs UI owner verification/fix; grading copy must agree with real future DSA capability.",
+      "owner": "UI/DSA/coordinator",
+      "correction": "Preserve separate domain boundaries; address actual error contrast and qualification-dependent grading language/enrollment with owning approved scopes."
+    }
+  ],
+  "residual_risks": [
+    "Current real Google + valid production App Check outsider A/B, durable cloud persistence/isolation and SDK token negatives NOT_RUN.",
+    "CI-owned exact candidate/config/runtime revisions/readback, rollout/rollback and learner cost/storage/incident controls not qualified by this lane.",
+    "Full product: ordinary enrollment remains legacy pilot-gated; unrelated Studio dark error Retry contrast needs UI owner verification/fix; grading copy must agree with real future DSA capability.",
+    "Per-UID quotas/maxInstances are not a global monetary cap; direct owner Firestore paths are not governed by mode.",
+    "Prior Firefox transient driver failure retained; headless dev traces are not physical-device frame-rate certification."
+  ],
+  "limitations": [
+    "Repository Intelligence DEGRADED; critical current source directly checked.",
+    "Approval validator hardcodes READY contrary to explicit bounded-DEGRADED AGENTS policy; no false READY record/validator edit.",
+    "ai-agent-kit unavailable in PATH; local manual receipts do not fabricate runtime ledger or provider approval.",
+    "Concurrent dirty worktree; only eight handed/owned source files are bound, not all product WIP."
+  ],
+  "runtimeRelease": "runtime-release.json",
+  "usage": {
+    "tokens": "Unavailable",
+    "actual_cost": "Unavailable",
+    "api_equivalent_cost": "Unavailable"
+  },
+  "memory_candidates": "None",
+  "archiveCleanup": "Three owner reports archived exact bytes; current public qualification results unchanged"
+}

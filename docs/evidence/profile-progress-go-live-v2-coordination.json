@@ -1,0 +1,243 @@
+{
+  "at": "2026-10-13T16:08:09.164734+00:00",
+  "coordinator": "01a132f1-b394-78e1-8250-61799dcecb5a",
+  "authority": "Previously verified direct human sync instruction01a132f2-2c52-7663-a8cd-143dec89cc06",
+  "explicit_settled": [
+    "DSA finite32-path window +minimal fix",
+    "identity UUID/locale selector",
+    "AI Builder evidence-only window",
+    "reCAPTCHA tmp-only/shared wiring held"
+  ],
+  "source_hold": "All owners held for final recheck/READY/independent review. Root sole approved batch-A source writer; no S1 Community wiring merged.",
+  "private_browser": {
+    "session": 80396,
+    "exit": 0,
+    "passed": 57,
+    "duration_ms": 224182.228,
+    "skipped": 0,
+    "flaky": 0,
+    "retries": 0,
+    "released": "Explicit coordinator handoff after exact exit"
+  },
+  "validation_pending": "Completed current1013/1013 units +web/test/Functions noEmit +tmp builds, all exit0; source320 unchanged. Final independent review pending.",
+  "peer_context_hashes": {
+    "apps/web/src/features/Projects.tsx": "3db5f0948cfbe53f2634fb032f5d2a9fbf78f057de8a72bc54a19b45f79cbd7b",
+    "packages/domain/src/studio-projects.ts": "455a3064e157c5cded32082646c6e4f67a8a4f3c33ce2269d508c71918a31fcd",
+    "tests/unit/studio-phase2.test.ts": "906b664a14d1cb9533248f6ef459c4ea0ceed70ff26ece72ea3a5593a969c6de",
+    "tests/e2e/studio-hardening.spec.ts": "521b68964679ea03fd9846cd4551ee307a634036b4ce6d6d1115795223a9794c",
+    "apps/web/public/downloads/ai-builder-lab.zip": "b00d7ac9eded466af216ae29e3903b85641aa049a180aa6bc6ba6ba8354465dd"
+  },
+  "dsa_manifest_sha256": "90dd40b63e51c5f6302c87da6074a635b961f72937720c05698b3282e69eb6e6",
+  "dsa_minimal_fix_sha256": "837565f0235b2eabf97b7f28d30c5c6a5c18736475be5efccd7a6bf402091d3f",
+  "dsa_source_window": {
+    "status": "SETTLED_NO_REPOSITORY_WRITERS",
+    "scope": "DSA_SOURCE_ONLY_WAVE_369",
+    "checks": "NOT_RUN; separate CPU lane requested",
+    "changedCount": 30,
+    "files": [
+      {
+        "path": "packages/domain/src/execution-comparison.ts",
+        "sha256": "ca939e229d93c74d5b0353b5a773c4a5a67425cc22fa74d717d2a8b63f47eaba",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "packages/domain/src/execution-alternatives.ts",
+        "sha256": "19976c8ffd9e804a9a3e009207c8eeabc3e241ef1969e24d7c54093b26a56f08",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "functions/src/execution/json-grader.ts",
+        "sha256": "880668eb8c35662d2eeaa925f4f003585f98e4e68bccf14b523491b5f3acc0ed",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "functions/src/execution/json-result-set.ts",
+        "sha256": "00bcd45fcc8d63783cb34d052fc98603a4103d244fb729abd849233136de0452",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/original/dsa/authored.ts",
+        "sha256": "5b8060741baa677f282eaddc2fd4a2886e894b795330e71e1525112e9cd4957c",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/authored.ts",
+        "sha256": "cfc4667c235b86dd78352d75ccb40763ee399c23bd8edfce6c1ca0f91890c206",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "tests/unit/dsa-authored.test.ts",
+        "sha256": "c74187d96f4690e9be58a525d5ff9d8fae74b718f2ca0dcf84571ca073577c5d",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "tests/unit/dsa-json-alternatives-v3.test.ts",
+        "sha256": "e7cf02993bd87871fc2f4de36aeba23abce9f27120440b9004f80ecfd39d2f96",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "docs/plans/dsa-hardening-v1.md",
+        "sha256": "6518e06f9a3de6a9da00473920fbc8c3314685c8a16a3c7eeb84b00149e04020",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "docs/operations/dsa-hardening-v1.md",
+        "sha256": "5f1c852fda49f5887eeb5c4da8af31f6c34b19e18ed74458f1326b6e1ecb5013",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "docs/evidence/dsa-hardening-v1-final-review.json",
+        "sha256": "00f221a0e47594782dd571a28c879519cf6eb67320340441007b5fdb789c3755",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "docs/qa/dsa-hardening-v1-product-strings.json",
+        "sha256": "89b47154197f5c53b9047387a00a6fda67ffb158edfbeaf30d7fbecbd77aabe6",
+        "changedFromBaseline": false
+      },
+      {
+        "path": "docs/qa/dsa-hardening-v1-content-inventory.csv",
+        "sha256": "75a4eee5102513984bc7bef110f528bee17fa299f415a81fc97c2a3d89a23f54",
+        "changedFromBaseline": false
+      },
+      {
+        "path": "docs/qa/dsa-hardening-v1-product-content-review.md",
+        "sha256": "72aa9494223176ab63af573d20c1bbde663231fde34bf47457e2535ff76e438c",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/original/dsa/tries-heap.ts",
+        "sha256": "18d541a33b09a5c9907779513791e3e9f6f0934112b85a944827b65e976bdcae",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/tries-heap.ts",
+        "sha256": "2cf4d8e757f230229edb31da60df253824b1799aa1e593bad63f1049756f0882",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/tries-heap-negative-cases.json",
+        "sha256": "681a2c0c27d63245ae2ad8999ec20e89ba74aaccf85a194325b786166ecdfa54",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/original/dsa/backtracking-intervals.ts",
+        "sha256": "53cd0979cd76e69f188764b8b72ccd0c5934fd7c8690dc9bc599ff0be28006bb",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/backtracking-intervals.ts",
+        "sha256": "813d528b9e711b7894d7c12bb6899ddd38d552380933aec62392ad0dc8a39cb1",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/backtracking-intervals-negative-cases.json",
+        "sha256": "17d106d67ff5dcd7ac3f6485882c15217899988204f4d9c567fe4fa5d795313d",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/original/dsa/graphs-a.ts",
+        "sha256": "daeb9961682dc61cd895b78d300b4980a7c9d909ae6c763db7a8243a8a3b5850",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/graphs-a.ts",
+        "sha256": "a0bcf29324c8cd975e85946be43508aa90f711a7ff2020918acc25bcbd71aedb",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/graphs-a-negative-cases.json",
+        "sha256": "47a0b680afb74fe77fbed9ee347613d7d288f8c6617a3e0d7f9c83d0cb5a192a",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/original/dsa/graphs-b.ts",
+        "sha256": "664c320792487ad231cc434398477b01a9f977cd33766d9687d8d99dd62a475e",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/graphs-b.ts",
+        "sha256": "29efc5e3799f6607eb10128d32eeb86dc1dfe4d49a4a54a32420359aaf74a1af",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/graphs-b-negative-cases.json",
+        "sha256": "2cc137fea748c80cd217344626b7cc615f6dce60643c0ec18cc53a7b5359c612",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/original/dsa/dp-1d.ts",
+        "sha256": "3d2e07f2c317ab1af0468ee0b7dfbd72c50a98fad9b511806122c0339780d3b3",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/dp-1d.ts",
+        "sha256": "191a53f01b06c55985644cb09a3962faa8902347804df53bbf544850f962463d",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/dp-1d-negative-cases.json",
+        "sha256": "b129d1989c6bede167fc68bd7cf10e4078069c2089a8faa813df031107f07a8e",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/original/dsa/dp-2d.ts",
+        "sha256": "63b88a9334f56d4f21294b6be248eff64c8c2be175aca2f87a1ea20647e886e5",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/dp-2d.ts",
+        "sha256": "0ecfc45cd019fbd9c1e7f40651fc6e8eeba7e38a79d91571e7d2eecbb25f994e",
+        "changedFromBaseline": true
+      },
+      {
+        "path": "content/private/dsa/dp-2d-negative-cases.json",
+        "sha256": "5d117db7592d68e31026e99b5d53e9460bc920f0e1b7bfa1fe20081127285788",
+        "changedFromBaseline": true
+      }
+    ]
+  },
+  "dsa_minimal_fix": {
+    "status": "SETTLED_NO_WRITERS",
+    "changes": [
+      {
+        "path": "tests/unit/dsa-json-alternatives-v3.test.ts",
+        "sha256": "240d2b9c74c01950e766d4e5f1c2305efc707f4d430eb554b60c09d1655eeed9"
+      },
+      {
+        "path": "content/original/dsa/dp-1d.ts",
+        "sha256": "a2ca22c41a6666d54e2f390e1313bdcc58e1fe19045f7ad3e4aab8ba1634be40"
+      }
+    ],
+    "validation": "NOT_RUN; Profile coordinated recheck pending",
+    "scope": "Synthetic internal grader fixture +3 strict-schema constraint clarifications only"
+  },
+  "limitations": [
+    "DSA369 integration and stale210 inventory are not qualified by learner E2E; current global checks are code/type regression only.",
+    "Identity earlier UI18/21 PASS with3 locale selectors unverified; no Profile certification of identity UI.",
+    "AI Builder owner37PASS18FAIL2SKIP/BLOCKED, no inherited PASS.",
+    "reCAPTCHA S1 wiring/provider/live qualification held; local tests separate.",
+    "Shared8080 transport failed/untouched; private equivalent-source proof does not recover shared runtime or qualify production."
+  ],
+  "runtime_ownership": {
+    "preserved_shared": {
+      "firestore": 8080,
+      "java_pid": 62970,
+      "dsa_vite": 5197
+    },
+    "root_original_sessions": [
+      2338,
+      23838
+    ],
+    "root_private_sessions": [
+      4665,
+      17851
+    ],
+    "private_aux_ports": [
+      19180,
+      9300,
+      9500
+    ],
+    "end_state": "Own private cleanup/handoff pending final review; no broad reset/reseed/restart"
+  }
+}

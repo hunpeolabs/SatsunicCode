@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-10-13T14:51:38.749772+00:00",
+  "project": "satsuniccode",
+  "mode": "read-only metadata; no customer data or activation",
+  "enabledServices": {
+    "cloudfunctions.googleapis.com": false,
+    "run.googleapis.com": false,
+    "firestore.googleapis.com": true
+  },
+  "database": {
+    "status": "OBSERVED",
+    "value": {
+      "concurrencyMode": "PESSIMISTIC",
+      "deleteProtectionState": "DELETE_PROTECTION_DISABLED",
+      "locationId": "asia-southeast1",
+      "pointInTimeRecoveryEnablement": "POINT_IN_TIME_RECOVERY_DISABLED",
+      "type": "FIRESTORE_NATIVE",
+      "versionRetentionPeriod": "3600s"
+    }
+  },
+  "backupSchedules": {
+    "status": "OBSERVED",
+    "value": []
+  }
+}

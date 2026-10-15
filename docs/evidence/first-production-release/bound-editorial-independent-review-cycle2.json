@@ -1,0 +1,68 @@
+{
+  "observedAt": "2026-10-14T21:26:19.360401+00:00",
+  "scope": "Independent closure of the two cycle1 P2 findings only; not full implementation/product or production certification",
+  "decision": "PASSED_SCOPED_FINDING_REVIEW",
+  "productionReadiness": "NOT_VERIFIED",
+  "previousReview": "bound-editorial-independent-review-cycle1.json",
+  "sourceHashes": {
+    "apps/web/src/studio/Studio.tsx": "5471c70e14b90b43b8789d597469f02062cd5029b7875b8cf08a0d6286f43aff",
+    "apps/web/src/studio/StudioEditorialEntry.tsx": "1fb06fcdd9d7e935e45ef203aeddec69dabbc7918145e7a78e630af1c5ad194f",
+    "apps/web/src/studio/StudioDsaPublishing.tsx": "8f77f08561d150c44edd03b39eca95a882fafc7c121d526c11a3c714e60ef94e",
+    "apps/web/src/studio/dsa-publishing-client.ts": "abc6b34ad012ec2cd322d3e1824221385d9e7dbf85755d8740b1c4dc1c53d367",
+    "apps/web/src/studio/dsa-publishing-journal.ts": "c6447f71ff7e22293f040c38bf1137719880bd1d8df335013d5bc83d34ca217b",
+    "apps/web/src/studio/dsa-publishing-manifest.ts": "114c7ff53fbfb0bfc8dc35f1fd810bed14131e15f8d6bba5d5d41b4d009e16ea",
+    "apps/web/src/studio/dsa-publishing-preflight-pins.ts": "cc45e0d71e5dbd1131a8e53ada69d227b22d6b2a9ef6c718097526c2e9b70bba",
+    "apps/web/src/studio/dsa-publishing-preflight.ts": "b7c7bb452e72ed1fb37a9e67d8c9b337d005fc288ad069dc5b3fa402079a4a50",
+    "apps/web/src/studio/dsa-publishing-readback.ts": "c518c5de0a0921e04cbebf5cc153f07d169f3e24ea7080c91b3472553e8c72cc",
+    "apps/web/src/studio/dsa-publishing-session.ts": "0976a3674a5c514c0556878241bd8d2a68fb1aeb78a5971d945f5fb7a1821fde"
+  },
+  "sourceAndRuntimeDrift": [],
+  "findings": [
+    {
+      "id": "EDITORIAL-READBACK-PAIR-BINDING",
+      "status": "VERIFIED_FIXED",
+      "evidence": "Full pair/pointer binding equality now precedes locale reads. Negative tests reject changed artifact hash/interface with exactly two reads. Added expected promotion revision +1 guard rejects external counter2 before pair read."
+    },
+    {
+      "id": "EDITORIAL-RETRY-PROMOTED-READBACK",
+      "status": "VERIFIED_FIXED",
+      "evidence": "Explicit dispatch preserves ACK journal before full public-pair verification. UI passes manifest. Actual SDK test drops publish response, reloads, retries identical UUID, denies immutable read with403, asserts ACK-pending warning and absence of retry button, then verifies current public pair revision1. Screenshot independently inspected."
+    }
+  ],
+  "executedEvidence": {
+    "executionOwner": "UI thread 01a1386c-0d32-7761-9a1b-290a9690d0bb; this review did not rerun browser/runtime",
+    "unitCommandMarker": "exec-cc1b276e-b010-4647-905b-be084c4ae6d0",
+    "unitResult": "Inspected completed tool output: exit0, 5 files,19 tests passed; includes5 readback tests. No separate unit JSON artifact was located at review time.",
+    "negativeOnlyCommandMarker": "exec-cd76c8ab-2433-4b2a-990c-ae9999e14af3",
+    "negativeOnlyResult": "Inspected completed output: exit0,5 readback tests passed.",
+    "chromiumStats": {
+      "startTime": "2026-10-14T21:19:01.425Z",
+      "duration": 53367.106,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "runtime": "/private/tmp/feedcode-editorial-sdk-uhuWXl",
+    "composition": "Demo actors and test-only manifest/preflight pins; all10 precomposition source hashes match current workspace, runtime differences confined to recorded2 synthetic pin files."
+  },
+  "evidenceHashes": {
+    "docs/evidence/dsa-execution-ui-v1/studio-publishing/current-frontend-source-hashes.json": "cb2fd010b2fc9ef4600715c8100ce4758026b915d96810a00ae1f27f338c3686",
+    "docs/evidence/dsa-execution-ui-v1/studio-publishing-results-chromium.json": "1cc5829d3da7f004972b86806043715ed4064b63c4d72177f7b1a13e78d55fc1",
+    "docs/evidence/dsa-execution-ui-v1/studio-publishing/chromium/sdk-twoactor-result.json": "6ad400efa84e9dcb03f028008f1b0de7bdf931b71eb3e050e5652d8fbde4e577",
+    "docs/evidence/dsa-execution-ui-v1/studio-publishing/chromium/publish-ack-readback-pending.png": "3527647d2695606ec709a9df9f1772bae4491f36c32b58dc791ef0f17cd2e32b",
+    "tests/unit/dsa-publishing-readback.test.ts": "cc27bdc72c86628f1557995d95d271c5ab26ea4fef74dd76a11fb97f054372b7",
+    "tests/e2e/dsa-studio-publishing.spec.ts": "6348a43471347a6bb2a9581afde6e24d3c2b1db3c9eb66155e38b2fc7455df35"
+  },
+  "limitations": [
+    "Scope is exact two findings and added current-promotion negative check, not complete frontend QA.",
+    "No production Auth/AppCheck, live editorial publication, runner qualification or budget verification performed.",
+    "Production preflight pin allowlist remains empty.",
+    "Full browser/product report and broader release gates remain owned by UI/coordinator/CI.",
+    "Repository indexes stale; bounded source and executed-output inspection used."
+  ],
+  "usage": {
+    "tokens": "Unavailable",
+    "cost": "Unavailable"
+  }
+}

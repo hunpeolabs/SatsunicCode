@@ -1,7 +1,8 @@
 import { defineConfig, type ViteDevServer } from 'vite';
 import react from '@vitejs/plugin-react';
+import { discoveryBuild } from '../../scripts/discovery-build.mjs';
 export default defineConfig(({command, mode}) => ({
-  plugins: [react(), ...(command === 'serve' && mode === 'production' ? [{
+  plugins: [react(), discoveryBuild(), ...(command === 'serve' && mode === 'production' ? [{
     name: 'local-google-canonical-origin',
     configureServer(server: ViteDevServer) {
       server.middlewares.use((req, res, next) => {

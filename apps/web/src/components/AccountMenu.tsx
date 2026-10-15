@@ -1,3 +1,4 @@
+import { studioApi } from "../studio/api";
 import { useToastNotice } from "../hooks/useToastNotice";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -38,6 +39,21 @@ export default function AccountMenu() {
     { logout } = useAccountControls(),
     { t } = useLanguage(),
     location = useLocation();
+  const [hasStudio, setHasStudio] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    setHasStudio(false);
+    if (user && !user.isAnonymous)
+      void studioApi
+        .session()
+        .then(() => {
+          if (alive) setHasStudio(true);
+        })
+        .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [user?.uid]);
   const [open, setOpen] = useState(false),
     [busy, setBusy] = useState(false);
   const { notify, dismiss } = useToastNotice();
@@ -61,6 +77,7 @@ export default function AccountMenu() {
     ["/account/saved", text("Bài đã lưu", "Saved problems")],
     ["/account/submissions", text("Bài đã nộp", "My submissions")],
     ["/settings", text("Cài đặt", "Settings")],
+    ...(hasStudio ? ([["/studio", text("Studio", "Studio")]] as const) : []),
   ] as const;
   const close = () => {
     setOpen(false);
@@ -119,8 +136,22 @@ export default function AccountMenu() {
         <span className="account-name">
           {user.displayName || t(text("Tài khoản Google", "Google account"))}
         </span>
-        <svg className="account-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-          <path d="M4 6 L8 10 L12 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <svg
+          className="account-chevron"
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M4 6 L8 10 L12 6"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </button>
       {open && (
@@ -145,16 +176,34 @@ export default function AccountMenu() {
             disabled={busy}
             onClick={() => {
               setBusy(true);
-              const noticeId = notify(t(text("Đang đăng xuất…", "Signing out…")), "info", { pending: true });
+              const noticeId = notify(
+                t(text("Đang đăng xuất…", "Signing out…")),
+                "info",
+                { pending: true },
+              );
               void logout()
-                .then(() => notify(t(text("Đã đăng xuất.", "Signed out.")), "success"))
-                .catch(() => notify(t(text("Chưa đăng xuất được. Thử lại.", "Sign-out did not complete. Try again.")), "error"))
-                .finally(() => { dismiss(noticeId); setBusy(false); });
+                .then(() =>
+                  notify(t(text("Đã đăng xuất.", "Signed out.")), "success"),
+                )
+                .catch(() =>
+                  notify(
+                    t(
+                      text(
+                        "Chưa đăng xuất được. Thử lại.",
+                        "Sign-out did not complete. Try again.",
+                      ),
+                    ),
+                    "error",
+                  ),
+                )
+                .finally(() => {
+                  dismiss(noticeId);
+                  setBusy(false);
+                });
             }}
           >
             {t(text("Đăng xuất", "Sign out"))}
           </button>
-
         </div>
       )}
     </div>

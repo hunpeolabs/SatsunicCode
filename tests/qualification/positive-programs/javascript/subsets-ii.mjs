@@ -1,0 +1,23 @@
+// Generated owned algorithm fixture; regenerate with javascript/prepare-programs.cjs.
+// Adapted algorithm family: backtracking-intervals; no author/oracle/bank imports at learner runtime.
+const sorted = (a)=>[
+        ...a
+    ].sort((x, y)=>x - y);
+
+const implementation = ({ values })=>{
+        const ordered = sorted(values), path = [], result = [];
+        function visit(start) {
+            result.push([
+                ...path
+            ]);
+            for(let i = start; i < ordered.length; i++){
+                if (i > start && ordered[i] === ordered[i - 1]) continue;
+                path.push(ordered[i]);
+                visit(i + 1);
+                path.pop();
+            }
+        }
+        visit(0);
+        return result;
+    };
+export function solve(data) { return implementation(data); }

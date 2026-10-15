@@ -1,0 +1,38 @@
+{
+  "status": "EXACT_REVIEWABLE_POLICY_DRAFT_NOT_CREATED",
+  "name": "feedcode-dsa-main-release-vcr",
+  "provider": "GitHub Actions",
+  "githubAccount": "phamhungptithcm",
+  "repository": "SatsunicCode",
+  "repositoryId": "1403508327",
+  "workflow": ".github/workflows/release.yml",
+  "workflowRef": "phamhungptithcm/SatsunicCode/.github/workflows/release.yml@refs/heads/main",
+  "branch": "main",
+  "ref": "refs/heads/main",
+  "audience": "https://vercel.com/hunpeolabs/feedcode-dsa/release-registry",
+  "permission": "VCR_READ_WRITE_ONLY",
+  "projectScope": "SpecificProjects",
+  "projects": [
+    {
+      "teamId": "team_dtLGNjdUdVHnPLE22vOJlugW",
+      "projectId": "prj_4AsB83CJcDdimYUe6aqieEoOWoIt",
+      "name": "feedcode-dsa"
+    }
+  ],
+  "teamWideAccess": false,
+  "adapterExpiryRequirement": {
+    "minSeconds": 60,
+    "maxSeconds": 3600,
+    "operationSafetyMarginSeconds": 30
+  },
+  "jobEnvironment": "production",
+  "longLivedSecrets": false,
+  "registryRepos": [
+    "feedcode-json",
+    "feedcode-native"
+  ],
+  "privateRepoRequirement": true,
+  "workloadsOrUploadsAuthorizedByPolicyAlone": false,
+  "liveDeviceRefreshStateDirectory": "/private/tmp/first-release-vercel-auth-refresh",
+  "doNotRestartLiveDeviceRequest": true
+}

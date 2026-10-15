@@ -1,0 +1,9 @@
+id,phase,node_ids,topic,acceptance,status,plan_ref
+C01.1,R3_SEPARATE_SCOPE,"design,build",UI/Auth/API/DB write/readback,"Happy, invalid and unauthenticated cases; durable success follows confirmed write.",PROPOSED_NOT_IMPLEMENTED_NOT_RUN,integration-plan.md#capstone-r3
+C01.2,R3_SEPARATE_SCOPE,security,Ownership and Rules/API enforcement,Denied cross-owner direct API and Rules paths; no private-content leakage.,PROPOSED_NOT_IMPLEMENTED_NOT_RUN,integration-plan.md#capstone-r3
+C01.3,R3_SEPARATE_SCOPE,quality,Transaction and concurrent idempotency,Same key/same payload deduplicates; different payload conflicts; concurrent creates stay unique.,PROPOSED_NOT_IMPLEMENTED_NOT_RUN,integration-plan.md#capstone-r3
+C01.4,R3_SEPARATE_SCOPE,"quality,operate",Unknown outcome and reconciliation,Timeout after write does not cause a blind retry; correlate and read back.,PROPOSED_NOT_IMPLEMENTED_NOT_RUN,integration-plan.md#capstone-r3
+C01.5,R3_SEPARATE_SCOPE,release,Schema/backfill migration,"Dry-run, bounded batch, old fixtures, partial/resume and recovery evidence.",PROPOSED_NOT_IMPLEMENTED_NOT_RUN,integration-plan.md#capstone-r3
+C01.6,R3_SEPARATE_SCOPE,"release,operate",Backup/restore drill,Restore synthetic fixture and compare counts/checksums/access; script existence is insufficient.,PROPOSED_NOT_IMPLEMENTED_NOT_RUN,integration-plan.md#capstone-r3
+C01.7,R3_SEPARATE_SCOPE,operate,Observability/rate/budget/failure,"Sanitized logs, meaningful sample sizes, unknown state, bounded retry and actionable alert.",PROPOSED_NOT_IMPLEMENTED_NOT_RUN,integration-plan.md#capstone-r3
+C01.8,R3_SEPARATE_SCOPE,release,Candidate/CI/release decision,"Artifact/source identity, smoke E2E and rollback limits; production deployment separately authorized.",PROPOSED_NOT_IMPLEMENTED_NOT_RUN,integration-plan.md#capstone-r3

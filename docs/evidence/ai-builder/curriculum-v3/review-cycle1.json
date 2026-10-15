@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-CURRICULUM-v3",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "security": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "code_quality": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "error_handling": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "V3-01",
+      "severity": "HIGH",
+      "category": "code_quality",
+      "location": "content/original/ai-builder/lab/capstone/store.mjs",
+      "summary": "Owner-filtered list omitted the bound owner, hiding committed rows.",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical cycle, not yet verified: Bind owner; verify commit/list/readback/restart and concurrent connections.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/local-labs-initial.log",
+        "docs/evidence/ai-builder/curriculum-v3/archive-verification.json"
+      ]
+    },
+    {
+      "id": "V3-02",
+      "severity": "HIGH",
+      "category": "code_quality",
+      "location": "content/original/ai-builder/lab/workshops/bundle/hooks/hooks.json",
+      "summary": "Hook command referred outside its packaged root.",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical cycle, not yet verified: Make the bundle self-contained; validate registration and missing script.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/archive-verification.json",
+        "docs/evidence/ai-builder/curriculum-v3/code-quality-review.md"
+      ]
+    },
+    {
+      "id": "V3-03",
+      "severity": "MEDIUM",
+      "category": "failure_paths",
+      "location": "content/original/ai-builder/lab/capstone/server.mjs",
+      "summary": "Root ticket payload and malformed encoded IDs needed explicit validation.",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical cycle, not yet verified: Reject malformed input with 400 before writes; keep safe errors.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/zip-extended.log"
+      ]
+    },
+    {
+      "id": "V3-11",
+      "severity": "MEDIUM",
+      "category": "failure_paths",
+      "location": "content/original/ai-builder/lab/capstone/store.mjs",
+      "summary": "Failure cleanup attempted a second close on an already closed DB.",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical cycle, not yet verified: Make close idempotent and exercise DB dependency failure/cleanup.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/local-labs-fix2.log",
+        "docs/evidence/ai-builder/curriculum-v3/zip-extended.log"
+      ]
+    },
+    {
+      "id": "V3-12",
+      "severity": "LOW",
+      "category": "code_quality",
+      "location": "tests/e2e/ai-builder-v3.spec.ts",
+      "summary": "Playwright native ESM runner could not import the JSON fixture through pilot without attributes.",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical cycle, not yet verified: Read the canonical fixture as data in the test, then run current compiler and browser tests.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/browser-summary.json",
+        "docs/evidence/ai-builder/curriculum-v3/typecheck.log"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Native client/model behavior and whole-product production readiness are outside local contract proof."
+  ],
+  "limitations": [
+    "Serial author review. Historical cycles are recorded after their tool/log observations; this record is not a claim that an immutable complete original candidate was retained for every early cycle."
+  ]
+}

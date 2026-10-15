@@ -53,7 +53,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     const images = await withVcrLogin({ teamId: 'team_dtLGNjdUdVHnPLE22vOJlugW', policyId: VCR_POLICY_ID }, reconcile);
     report = { ...report, images, status: Object.values(images).every(x => x.status === 'EXACT_DIGEST_READ_VERIFIED') ? 'BOTH_EXACT_DIGESTS_VERIFIED' : 'UNKNOWN' };
-  } catch { report.status = 'AUTH_OPERATION_OR_CLEANUP_UNKNOWN'; }
+  } catch (error) {
+    report.status = 'AUTH_OPERATION_OR_CLEANUP_UNKNOWN';
+    const stages = ['OIDC_REQUEST','TOKEN_EXCHANGE','TOKEN_VALIDATION','DOCKER_LOGIN','MANIFEST_OPERATION'];
+    if (stages.includes(error?.diagnosticStage)) report.failureStage = error.diagnosticStage;
+    if (Number.isInteger(error?.diagnosticHttpStatus) && error.diagnosticHttpStatus >= 100 && error.diagnosticHttpStatus <= 599) report.httpStatus = error.diagnosticHttpStatus;
+    const owned = ['VCR_CONTEXT_DENIED','VCR_POLICY_REQUIRED','VCR_OPERATION_REQUIRED','VCR_GITHUB_OIDC_DESTINATION_DENIED','VCR_GITHUB_OIDC_CREDENTIAL_REQUIRED','VCR_CREDENTIAL_CLEANUP_FAILED'];
+    if (owned.includes(error?.message)) report.failureCode = error.message;
+  }
   await writeFile('vcr-reconciliation.json', JSON.stringify(report, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
   if (report.status !== 'BOTH_EXACT_DIGESTS_VERIFIED') process.exitCode = 1;
 }

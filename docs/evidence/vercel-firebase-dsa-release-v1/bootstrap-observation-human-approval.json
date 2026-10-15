@@ -1,0 +1,33 @@
+{
+  "recordedAt": "2026-10-15T01:41:48.134303+00:00",
+  "status": "APPROVED_IMPLEMENTATION_AND_ONE_DIAGNOSTIC_CASE",
+  "questionId": "call_ae9676caf9c94ed0b08c46c622dcbdfb",
+  "userAnswer": "thu toi da 5$",
+  "plan": "docs/plans/vercel-bootstrap-observation-window-delta-v1.md",
+  "planSha256": "6a425bc551b31f7b28f173ab637cb4aab42628500f61bb99838617fe08c88549",
+  "interpretation": "Proceed with the prepared single diagnostic case; user sets USD5 testing ceiling. Conservatively include existing holds and shared testing liabilities; original USD100 monthly ceiling remains. No need to spend the larger ceiling on this case.",
+  "scope": {
+    "maxFreshVMs": 1,
+    "maxNewHoldMicroUsd": 100000,
+    "priorHoldsRetainedMicroUsd": 500000,
+    "qualificationAllInLimitMicroUsd": 5000000,
+    "monthlyLimitMicroUsd": 100000000,
+    "fixedSudoFalseProbe": true,
+    "rootGuardRequired": true,
+    "emptyOwnedCgroupCreateConfigureReadbackRemove": true,
+    "learnerExecution": false,
+    "productionRunnerChange": false,
+    "pollScheduleMs": [
+      0,
+      3000,
+      6000,
+      10000
+    ],
+    "sharedReadBudgetMs": 15000,
+    "maxActualCommandGets": 4,
+    "fixedPythonAndImageUnchanged": true
+  },
+  "previousApprovalConsumed": true,
+  "previousCaseId": "607e8e8d-b4bd-4e06-8dbd-565bee9d95b4",
+  "noReceiptFabricated": true
+}

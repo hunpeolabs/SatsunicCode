@@ -1,0 +1,78 @@
+{
+  "executionBudgetAuthority/runner-main": {
+    "workspace": "hunpeo97",
+    "environment": "main",
+    "enabled": false,
+    "revision": "dd274e83f08500fdb2e615be3a8921e24e79fe5946558c48a1197530732fe584",
+    "billingMonth": "2026-10",
+    "verifiedAtMs": 1792010014759,
+    "expiresAtMs": 1792017214759,
+    "totalUsageLimitMicroUsd": 100000000,
+    "netSpendLimitMicroUsd": 100000000,
+    "ledgerLimitMicroUsd": 100000000,
+    "untrackedUsageMicroUsd": 63320000,
+    "combined": {
+      "format": "combined-runner-budget-v1",
+      "target": {
+        "provider": "vercel-sandbox",
+        "firebaseProject": "satsuniccode",
+        "teamId": "team_dtLGNjdUdVHnPLE22vOJlugW",
+        "projectId": "prj_4AsB83CJcDdimYUe6aqieEoOWoIt"
+      },
+      "providerScopeHash": "658c1db1f4d0215cfdd826df7ed40f54e74dbf2c985ec5b36eabef218d854c28",
+      "limitMicroUsd": 100000000,
+      "qualificationLimitMicroUsd": 10000000,
+      "planExpenseMicroUsd": 21320000,
+      "planExpenseEvidenceHash": "abbef48c4f623498d25d0413f54aad641e3d65d231f53f3be355fe580a2f254a",
+      "legacyCarryMicroUsd": 42000000,
+      "legacyCarryEvidenceHash": "2570a73146f6bfe247ffcc525fcf3c6495046354c96ce161260bc63a6cb29d94",
+      "legacyCarryState": "RESERVED_UNRECONCILED",
+      "legacyCoverage": "BOUNDED_COMPLETE",
+      "otherExternalExposureMicroUsd": 0,
+      "externalExposureEvidenceHash": "c3d2d8d96386601e33d3cf293840990212473d18f4f4e472072080855c9ca22d"
+    }
+  },
+  "executionBudgetMonths/2026-10": {
+    "month": "2026-10",
+    "heldMicroUsd": 0,
+    "spentMicroUsd": 0,
+    "revision": 0,
+    "initializationEvidenceHash": "c3d2d8d96386601e33d3cf293840990212473d18f4f4e472072080855c9ca22d"
+  },
+  "executionAdmissionControl/runner-main": {
+    "format": "v1",
+    "revision": 0,
+    "enabled": false,
+    "overrunLatched": false
+  },
+  "executionLiabilities/runner-main": {
+    "format": "v1",
+    "generationHash": "5f2d23c2efd6955047e1daffc83986d38f2e6bbe2ad58b86f50a7860479b7ab8",
+    "revision": 0,
+    "openByOriginMonth": {},
+    "allocationReviewRevision": 0
+  },
+  "executionLiabilityAuthority/runner-main": {
+    "format": "v1",
+    "generationHash": "5f2d23c2efd6955047e1daffc83986d38f2e6bbe2ad58b86f50a7860479b7ab8",
+    "coveredBillingMonth": "2026-10",
+    "coverage": "COMPLETE",
+    "externalUnknownResolved": false,
+    "externalReservationEvidenceHash": "16ff9853368f4c265eee33943c23a0b7518234e43fe6f5e2e8ea9f452d2140d8",
+    "externalEvidenceHash": "c3d2d8d96386601e33d3cf293840990212473d18f4f4e472072080855c9ca22d",
+    "clearedAllocationReviewRevision": 0,
+    "budgetAuthorityRevision": "dd274e83f08500fdb2e615be3a8921e24e79fe5946558c48a1197530732fe584",
+    "periodExpenseEvidenceHash": "abbef48c4f623498d25d0413f54aad641e3d65d231f53f3be355fe580a2f254a",
+    "verifiedAtMs": 1792010014759,
+    "expiresAtMs": 1792017214759
+  },
+  "executionQualificationBudgetMonths/2026-10": {
+    "format": "vercel-qualification-budget-v1",
+    "month": "2026-10",
+    "providerScopeHash": "658c1db1f4d0215cfdd826df7ed40f54e74dbf2c985ec5b36eabef218d854c28",
+    "heldMicroUsd": 0,
+    "spentMicroUsd": 0,
+    "revision": 0,
+    "initializationEvidenceHash": "c3d2d8d96386601e33d3cf293840990212473d18f4f4e472072080855c9ca22d"
+  }
+}

@@ -1,0 +1,24 @@
+import {it,expect} from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/vitest/dist/index.js';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {getServerDsaPublicRegistry} from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/functions/src/execution/public-registry';
+import {artifactHashInput} from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/packages/contracts/src/dsa-public';
+it('preserves11 immutable old bindings, changes only16approved fields, keeps439other bindings exact',async()=>{
+ const old=JSON.parse(readFileSync('/private/tmp/feedcode-publication-handler-check/editorial-before-artifacts.json','utf8'));
+ const previous=JSON.parse(readFileSync('/private/tmp/feedcode-publication-handler-check/manifest-cycle1.json','utf8'));
+ const entries=JSON.parse(readFileSync('content/original/dsa/public-index.generated.json','utf8')).entries;
+ const fix=JSON.parse(readFileSync('docs/evidence/first-production-release/dsa-editorial-manifest/ai-review/applied-content-fixes.json','utf8'));
+ const reg=getServerDsaPublicRegistry();let untouched=0,fields=0;
+ for(const entry of entries){const prior=previous.records.find((r:any)=>r.input.slug===entry.slug).input.binding;
+  if(!old.slugs.includes(entry.slug)){expect(entry.revision).toBe(prior.revision);expect(entry.publicArtifactHash).toBe(prior.publicArtifactHash);untouched++;continue;}
+  const binding=old.bindings.find((b:any)=>b.slug===entry.slug);const archived=await reg.artifacts.get(binding);expect(archived).toEqual(old.artifacts.find((a:any)=>a.slug===entry.slug));expect(reg.registration.get(binding).binding).toEqual(binding);
+  const currentBinding=Object.fromEntries(['slug','revision','interface','hashFormat','publicArtifactHash'].map(k=>[k,entry[k]]));const current=await reg.artifacts.get(currentBinding as any);
+  expect(current.revision).toBe(binding.revision.replace('-v1','-v2'));const expected=structuredClone(archived) as any;expected.revision=current.revision;
+  for(const change of fix.filter((f:any)=>f.slug===entry.slug)){
+   const actualOld=expected[change.field][change.locale];expect(actualOld).toBe(change.before);
+   expected[change.field][change.locale]=actualOld.replace(change.appliedSourceBefore,change.appliedSourceAfter);fields++;
+  }
+  expect(current).toEqual(expected);expect(createHash('sha256').update(artifactHashInput(archived)).digest('hex')).toBe(binding.publicArtifactHash);
+ }
+ expect(untouched).toBe(439);expect(fields).toBe(16);
+});

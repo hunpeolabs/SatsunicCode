@@ -1,0 +1,114 @@
+{
+  "unique-paths": {
+    "helpers": "static java.math.BigInteger bi(long x){return java.math.BigInteger.valueOf(x);}",
+    "body": "int R=(int)num(d.get(\"rows\")),C=(int)num(d.get(\"columns\"));java.math.BigInteger[] dp=new java.math.BigInteger[C];Arrays.fill(dp,bi(1));for(int r=1;r<R;r++)for(int c=1;c<C;c++)dp[c]=dp[c].add(dp[c-1]);return dp[C-1].toString();"
+  },
+  "unique-paths-ii": {
+    "helpers": "static java.math.BigInteger bi(long x){return java.math.BigInteger.valueOf(x);}static long[][] grid(Object raw){List<Object> rows=list(raw);long[][] a=new long[rows.size()][];for(int i=0;i<a.length;i++){Object r=rows.get(i);if(r instanceof String){a[i]=new long[str(r).length()];for(int j=0;j<a[i].length;j++)a[i][j]=str(r).charAt(j)-'0';}else a[i]=arr(r);}return a;}\nstatic List<Object> matrix(long[][] a){List<Object> out=new ArrayList<>();for(long[] r:a)out.add(boxed(r));return out;}\nstatic List<Integer> near(int at,int R,int C,boolean eight){List<Integer> out=new ArrayList<>();int r=at/C,c=at%C;for(int dr=-1;dr<=1;dr++)for(int dc=-1;dc<=1;dc++){if(dr==0&&dc==0||!eight&&Math.abs(dr)+Math.abs(dc)!=1)continue;int nr=r+dr,nc=c+dc;if(nr>=0&&nc>=0&&nr<R&&nc<C)out.add(nr*C+nc);}return out;}\nstatic List<List<Integer>> components(long[][] a){List<List<Integer>> out=new ArrayList<>();int R=a.length,C=R==0?0:a[0].length;boolean[] seen=new boolean[R*C];for(int at=0;at<R*C;at++)if(a[at/C][at%C]==1&&!seen[at]){List<Integer> q=new ArrayList<>();q.add(at);seen[at]=true;for(int i=0;i<q.size();i++)for(int v:near(q.get(i),R,C,false))if(!seen[v]&&a[v/C][v%C]==1){seen[v]=true;q.add(v);}out.add(q);}return out;}\n",
+    "body": "long[][] a=grid(d.get(\"obstacles\"));int C=a[0].length;java.math.BigInteger[] dp=new java.math.BigInteger[C];Arrays.fill(dp,bi(0));dp[0]=bi(1);for(long[] row:a)for(int c=0;c<C;c++)if(row[c]==1)dp[c]=bi(0);else if(c>0)dp[c]=dp[c].add(dp[c-1]);return dp[C-1].toString();"
+  },
+  "longest-common-subsequence": {
+    "helpers": "",
+    "body": "String a=str(d.get(\"a\")),b=str(d.get(\"b\"));int[] prev=new int[b.length()+1];for(int i=0;i<a.length();i++){int[] next=new int[b.length()+1];for(int j=1;j<=b.length();j++)next[j]=a.charAt(i)==b.charAt(j-1)?prev[j-1]+1:Math.max(prev[j],next[j-1]);prev=next;}return prev[b.length()];"
+  },
+  "longest-palindromic-subsequence": {
+    "helpers": "",
+    "body": "String s=str(d.get(\"text\"));int n=s.length();if(n==0)return 0;int[][] dp=new int[n][n];for(int i=n-1;i>=0;i--){dp[i][i]=1;for(int j=i+1;j<n;j++)dp[i][j]=s.charAt(i)==s.charAt(j)?2+(i+1<j?dp[i+1][j-1]:0):Math.max(dp[i+1][j],dp[i][j-1]);}return dp[0][n-1];"
+  },
+  "last-stone-weight-ii": {
+    "helpers": "",
+    "body": "long[] a=arr(d.get(\"stones\"));int total=0;for(long x:a)total+=x;int half=total/2;boolean[] dp=new boolean[half+1];dp[0]=true;for(long x:a)for(int s=half;s>=x;s--)dp[s]|=dp[s-(int)x];for(int s=half;s>=0;s--)if(dp[s])return total-2*s;return total;"
+  },
+  "best-time-to-buy-and-sell-stock-with-cooldown": {
+    "helpers": "",
+    "body": "long hold=Long.MIN_VALUE/4,sold=Long.MIN_VALUE/4,rest=0;for(long x:arr(d.get(\"prices\"))){long h=hold,s=sold,r=rest;hold=Math.max(h,r-x);sold=h+x;rest=Math.max(r,s);}return Math.max(rest,sold);"
+  },
+  "coin-change-ii": {
+    "helpers": "static java.math.BigInteger bi(long x){return java.math.BigInteger.valueOf(x);}",
+    "body": "int amount=(int)num(d.get(\"amount\"));java.math.BigInteger[] dp=new java.math.BigInteger[amount+1];Arrays.fill(dp,bi(0));dp[0]=bi(1);for(long coin:arr(d.get(\"coins\")))for(int s=(int)coin;s<=amount;s++)dp[s]=dp[s].add(dp[s-(int)coin]);return dp[amount].toString();"
+  },
+  "target-sum": {
+    "helpers": "static java.math.BigInteger bi(long x){return java.math.BigInteger.valueOf(x);}",
+    "body": "Map<Long,java.math.BigInteger> counts=new HashMap<>();counts.put(0L,bi(1));for(long x:arr(d.get(\"values\"))){Map<Long,java.math.BigInteger> next=new HashMap<>();for(var e:counts.entrySet()){next.merge(e.getKey()+x,e.getValue(),java.math.BigInteger::add);next.merge(e.getKey()-x,e.getValue(),java.math.BigInteger::add);}counts=next;}return counts.getOrDefault(num(d.get(\"target\")),bi(0)).toString();"
+  },
+  "interleaving-string": {
+    "helpers": "",
+    "body": "String a=str(d.get(\"a\")),b=str(d.get(\"b\")),s=str(d.get(\"text\"));if(a.length()+b.length()!=s.length())return false;boolean[] dp=new boolean[b.length()+1];dp[0]=true;for(int i=0;i<=a.length();i++)for(int j=0;j<=b.length();j++)if(i>0||j>0)dp[j]=i>0&&dp[j]&&a.charAt(i-1)==s.charAt(i+j-1)||j>0&&dp[j-1]&&b.charAt(j-1)==s.charAt(i+j-1);return dp[b.length()];"
+  },
+  "stone-game": {
+    "helpers": "",
+    "body": "long[] a=arr(d.get(\"piles\"));int n=a.length;if(n==0)return false;long[][] dp=new long[n][n];for(int i=n-1;i>=0;i--){dp[i][i]=a[i];for(int j=i+1;j<n;j++)dp[i][j]=Math.max(a[i]-dp[i+1][j],a[j]-dp[i][j-1]);}return dp[0][n-1]>0;"
+  },
+  "minimum-path-sum": {
+    "helpers": "static long[][] grid(Object raw){List<Object> rows=list(raw);long[][] a=new long[rows.size()][];for(int i=0;i<a.length;i++){Object r=rows.get(i);if(r instanceof String){a[i]=new long[str(r).length()];for(int j=0;j<a[i].length;j++)a[i][j]=str(r).charAt(j)-'0';}else a[i]=arr(r);}return a;}\nstatic List<Object> matrix(long[][] a){List<Object> out=new ArrayList<>();for(long[] r:a)out.add(boxed(r));return out;}\nstatic List<Integer> near(int at,int R,int C,boolean eight){List<Integer> out=new ArrayList<>();int r=at/C,c=at%C;for(int dr=-1;dr<=1;dr++)for(int dc=-1;dc<=1;dc++){if(dr==0&&dc==0||!eight&&Math.abs(dr)+Math.abs(dc)!=1)continue;int nr=r+dr,nc=c+dc;if(nr>=0&&nc>=0&&nr<R&&nc<C)out.add(nr*C+nc);}return out;}\nstatic List<List<Integer>> components(long[][] a){List<List<Integer>> out=new ArrayList<>();int R=a.length,C=R==0?0:a[0].length;boolean[] seen=new boolean[R*C];for(int at=0;at<R*C;at++)if(a[at/C][at%C]==1&&!seen[at]){List<Integer> q=new ArrayList<>();q.add(at);seen[at]=true;for(int i=0;i<q.size();i++)for(int v:near(q.get(i),R,C,false))if(!seen[v]&&a[v/C][v%C]==1){seen[v]=true;q.add(v);}out.add(q);}return out;}\n",
+    "body": "long[][] a=grid(d.get(\"grid\"));long[] dp=new long[a[0].length];Arrays.fill(dp,Long.MAX_VALUE/4);dp[0]=0;for(long[] row:a)for(int c=0;c<row.length;c++)dp[c]=row[c]+Math.min(dp[c],c>0?dp[c-1]:Long.MAX_VALUE/4);return dp[dp.length-1];"
+  },
+  "longest-increasing-path-in-a-matrix": {
+    "helpers": "static long[][] grid(Object raw){List<Object> rows=list(raw);long[][] a=new long[rows.size()][];for(int i=0;i<a.length;i++){Object r=rows.get(i);if(r instanceof String){a[i]=new long[str(r).length()];for(int j=0;j<a[i].length;j++)a[i][j]=str(r).charAt(j)-'0';}else a[i]=arr(r);}return a;}\nstatic List<Object> matrix(long[][] a){List<Object> out=new ArrayList<>();for(long[] r:a)out.add(boxed(r));return out;}\nstatic List<Integer> near(int at,int R,int C,boolean eight){List<Integer> out=new ArrayList<>();int r=at/C,c=at%C;for(int dr=-1;dr<=1;dr++)for(int dc=-1;dc<=1;dc++){if(dr==0&&dc==0||!eight&&Math.abs(dr)+Math.abs(dc)!=1)continue;int nr=r+dr,nc=c+dc;if(nr>=0&&nc>=0&&nr<R&&nc<C)out.add(nr*C+nc);}return out;}\nstatic List<List<Integer>> components(long[][] a){List<List<Integer>> out=new ArrayList<>();int R=a.length,C=R==0?0:a[0].length;boolean[] seen=new boolean[R*C];for(int at=0;at<R*C;at++)if(a[at/C][at%C]==1&&!seen[at]){List<Integer> q=new ArrayList<>();q.add(at);seen[at]=true;for(int i=0;i<q.size();i++)for(int v:near(q.get(i),R,C,false))if(!seen[v]&&a[v/C][v%C]==1){seen[v]=true;q.add(v);}out.add(q);}return out;}\n",
+    "body": "long[][] a=grid(d.get(\"matrix\"));int R=a.length,C=R==0?0:a[0].length;Integer[] order=new Integer[R*C];for(int i=0;i<order.length;i++)order[i]=i;Arrays.sort(order,(u,v)->Long.compare(a[v/C][v%C],a[u/C][u%C]));int[] dp=new int[R*C];int best=0;for(int u:order){dp[u]=1;for(int v:near(u,R,C,false))if(a[v/C][v%C]>a[u/C][u%C])dp[u]=Math.max(dp[u],dp[v]+1);best=Math.max(best,dp[u]);}return best;"
+  },
+  "maximal-square": {
+    "helpers": "static long[][] grid(Object raw){List<Object> rows=list(raw);long[][] a=new long[rows.size()][];for(int i=0;i<a.length;i++){Object r=rows.get(i);if(r instanceof String){a[i]=new long[str(r).length()];for(int j=0;j<a[i].length;j++)a[i][j]=str(r).charAt(j)-'0';}else a[i]=arr(r);}return a;}\nstatic List<Object> matrix(long[][] a){List<Object> out=new ArrayList<>();for(long[] r:a)out.add(boxed(r));return out;}\nstatic List<Integer> near(int at,int R,int C,boolean eight){List<Integer> out=new ArrayList<>();int r=at/C,c=at%C;for(int dr=-1;dr<=1;dr++)for(int dc=-1;dc<=1;dc++){if(dr==0&&dc==0||!eight&&Math.abs(dr)+Math.abs(dc)!=1)continue;int nr=r+dr,nc=c+dc;if(nr>=0&&nc>=0&&nr<R&&nc<C)out.add(nr*C+nc);}return out;}\nstatic List<List<Integer>> components(long[][] a){List<List<Integer>> out=new ArrayList<>();int R=a.length,C=R==0?0:a[0].length;boolean[] seen=new boolean[R*C];for(int at=0;at<R*C;at++)if(a[at/C][at%C]==1&&!seen[at]){List<Integer> q=new ArrayList<>();q.add(at);seen[at]=true;for(int i=0;i<q.size();i++)for(int v:near(q.get(i),R,C,false))if(!seen[v]&&a[v/C][v%C]==1){seen[v]=true;q.add(v);}out.add(q);}return out;}\n",
+    "body": "long[][] a=grid(d.get(\"matrix\"));int C=a.length==0?0:a[0].length;int[] dp=new int[C+1];int best=0;for(long[] row:a){int diagonal=0;for(int c=1;c<=C;c++){int above=dp[c];dp[c]=row[c-1]!=0?1+Math.min(above,Math.min(dp[c-1],diagonal)):0;best=Math.max(best,dp[c]);diagonal=above;}}return best*best;"
+  },
+  "ones-and-zeroes": {
+    "helpers": "",
+    "body": "int zeros=(int)num(d.get(\"zeros\")),ones=(int)num(d.get(\"ones\"));int[][] dp=new int[zeros+1][ones+1];for(Object raw:list(d.get(\"words\"))){String s=str(raw);int cz=0,co=0;for(char c:s.toCharArray())if(c=='0')cz++;else co++;for(int z=zeros;z>=cz;z--)for(int o=ones;o>=co;o--)dp[z][o]=Math.max(dp[z][o],1+dp[z-cz][o-co]);}return dp[zeros][ones];"
+  },
+  "maximum-alternating-subsequence-sum": {
+    "helpers": "",
+    "body": "long odd=Long.MIN_VALUE/4,even=0;for(long x:arr(d.get(\"values\"))){long o=odd,e=even;odd=Math.max(o,e+x);even=Math.max(e,o-x);}return Math.max(0,Math.max(odd,even));"
+  },
+  "distinct-subsequences": {
+    "helpers": "static java.math.BigInteger bi(long x){return java.math.BigInteger.valueOf(x);}",
+    "body": "String s=str(d.get(\"source\")),t=str(d.get(\"target\"));java.math.BigInteger[] dp=new java.math.BigInteger[t.length()+1];Arrays.fill(dp,bi(0));dp[0]=bi(1);for(char c:s.toCharArray())for(int j=t.length();j>=1;j--)if(c==t.charAt(j-1))dp[j]=dp[j].add(dp[j-1]);return dp[t.length()].toString();"
+  },
+  "edit-distance": {
+    "helpers": "",
+    "body": "String a=str(d.get(\"a\")),b=str(d.get(\"b\"));int[] prev=new int[b.length()+1];for(int j=0;j<prev.length;j++)prev[j]=j;for(int i=1;i<=a.length();i++){int[] next=new int[b.length()+1];next[0]=i;for(int j=1;j<=b.length();j++)next[j]=Math.min(prev[j]+1,Math.min(next[j-1]+1,prev[j-1]+(a.charAt(i-1)==b.charAt(j-1)?0:1)));prev=next;}return prev[b.length()];"
+  },
+  "count-vowels-permutation": {
+    "helpers": "",
+    "body": "int n=(int)num(d.get(\"length\"));if(n==0)return 1;long a=1,e=1,i=1,o=1,u=1,mod=1000000007L;for(int step=1;step<n;step++){long aa=(e+i+u)%mod,ee=(a+i)%mod,ii=(e+o)%mod,oo=i,uu=(i+o)%mod;a=aa;e=ee;i=ii;o=oo;u=uu;}return (a+e+i+o+u)%mod;"
+  },
+  "burst-balloons": {
+    "helpers": "",
+    "body": "long[] values=arr(d.get(\"values\"));int n=values.length+2;long[] a=new long[n];a[0]=a[n-1]=1;System.arraycopy(values,0,a,1,values.length);long[][] dp=new long[n][n];for(int width=2;width<n;width++)for(int l=0;l+width<n;l++){int r=l+width;for(int last=l+1;last<r;last++)dp[l][r]=Math.max(dp[l][r],dp[l][last]+dp[last][r]+a[l]*a[last]*a[r]);}return dp[0][n-1];"
+  },
+  "number-of-ways-to-rearrange-sticks-with-k-sticks-visible": {
+    "helpers": "",
+    "body": "int n=(int)num(d.get(\"n\")),k=(int)num(d.get(\"k\"));long[] prev=new long[k+1];prev[0]=1;long mod=1000000007L;for(int size=1;size<=n;size++){long[] next=new long[k+1];for(int visible=1;visible<=Math.min(size,k);visible++)next[visible]=(prev[visible-1]+(size-1L)*prev[visible])%mod;prev=next;}return prev[k];"
+  },
+  "regular-expression-matching": {
+    "helpers": "",
+    "body": "String s=str(d.get(\"text\")),p=str(d.get(\"pattern\"));boolean[][] dp=new boolean[s.length()+1][p.length()+1];dp[0][0]=true;for(int j=2;j<=p.length();j++)if(p.charAt(j-1)=='*')dp[0][j]=dp[0][j-2];for(int i=1;i<=s.length();i++)for(int j=1;j<=p.length();j++){char token=p.charAt(j-1);if(token=='*')dp[i][j]=dp[i][j-2]||((p.charAt(j-2)=='.'||p.charAt(j-2)==s.charAt(i-1))&&dp[i-1][j]);else dp[i][j]=(token=='.'||token==s.charAt(i-1))&&dp[i-1][j-1];}return dp[s.length()][p.length()];"
+  },
+  "stone-game-ii": {
+    "helpers": "",
+    "body": "long[] a=arr(d.get(\"piles\")),suffix=new long[a.length+1];for(int i=a.length-1;i>=0;i--)suffix[i]=suffix[i+1]+a[i];Map<String,Long> memo=new HashMap<>();class DP{long gain(int i,int m){if(i>=a.length)return 0;if(a.length-i<=2*m)return suffix[i];String key=i+\",\"+m;if(memo.containsKey(key))return memo.get(key);long best=0;for(int x=1;x<=2*m;x++)best=Math.max(best,suffix[i]-gain(i+x,Math.max(m,x)));memo.put(key,best);return best;}}return new DP().gain(0,1);"
+  },
+  "flip-string-to-monotone-increasing": {
+    "helpers": "",
+    "body": "int ones=0,flips=0;for(char c:str(d.get(\"bits\")).toCharArray())if(c=='1')ones++;else flips=Math.min(flips+1,ones);return flips;"
+  },
+  "maximum-value-of-k-coins-from-piles": {
+    "helpers": "",
+    "body": "int k=(int)num(d.get(\"k\"));long neg=Long.MIN_VALUE/4;long[] dp=new long[k+1];Arrays.fill(dp,neg);dp[0]=0;for(Object raw:list(d.get(\"piles\"))){long[] pile=arr(raw),prefix=new long[pile.length+1];for(int i=0;i<pile.length;i++)prefix[i+1]=prefix[i]+pile[i];long[] next=new long[k+1];Arrays.fill(next,neg);for(int used=0;used<=k;used++)if(dp[used]!=neg)for(int take=0;take<prefix.length&&used+take<=k;take++)next[used+take]=Math.max(next[used+take],dp[used]+prefix[take]);dp=next;}return dp[k];"
+  },
+  "number-of-music-playlists": {
+    "helpers": "",
+    "body": "int songs=(int)num(d.get(\"songs\")),length=(int)num(d.get(\"length\")),cool=(int)num(d.get(\"cooldown\"));long[] prev=new long[songs+1];prev[0]=1;long mod=1000000007L;for(int step=0;step<length;step++){long[] next=new long[songs+1];for(int used=0;used<=songs;used++){if(used<songs)next[used+1]=(next[used+1]+prev[used]*(songs-used))%mod;if(used>cool)next[used]=(next[used]+prev[used]*(used-cool))%mod;}prev=next;}return prev[songs];"
+  },
+  "number-of-ways-to-form-a-target-string-given-a-dictionary": {
+    "helpers": "",
+    "body": "List<Object> words=list(d.get(\"words\"));String target=str(d.get(\"target\"));int width=words.isEmpty()?0:str(words.get(0)).length();long[][] count=new long[width][26];for(Object raw:words){String w=str(raw);for(int c=0;c<width;c++)count[c][w.charAt(c)-'a']++;}long[] dp=new long[target.length()+1];dp[0]=1;for(int col=0;col<width;col++)for(int t=target.length();t>=1;t--)dp[t]=(dp[t]+dp[t-1]*count[col][target.charAt(t-1)-'a'])%1000000007L;return dp[target.length()];"
+  },
+  "profitable-schemes": {
+    "helpers": "",
+    "body": "int workers=(int)num(d.get(\"workers\")),min=(int)num(d.get(\"minProfit\"));long[] groups=arr(d.get(\"groups\")),profits=arr(d.get(\"profits\"));long[][] dp=new long[workers+1][min+1];dp[0][0]=1;long mod=1000000007L;for(int i=0;i<groups.length;i++){long[][] next=new long[workers+1][];for(int u=0;u<=workers;u++)next[u]=dp[u].clone();for(int u=0;u+groups[i]<=workers;u++)for(int profit=0;profit<=min;profit++){int cap=(int)Math.min(min,profit+profits[i]),nu=u+(int)groups[i];next[nu][cap]=(next[nu][cap]+dp[u][profit])%mod;}dp=next;}long answer=0;for(long[] row:dp)answer=(answer+row[min])%mod;return answer;"
+  },
+  "minimum-cost-to-cut-a-stick": {
+    "helpers": "",
+    "body": "long[] cuts=arr(d.get(\"cuts\"));int n=cuts.length+2;long[] points=new long[n];System.arraycopy(cuts,0,points,1,cuts.length);points[n-1]=num(d.get(\"length\"));Arrays.sort(points);long[][] dp=new long[n][n];for(int width=2;width<n;width++)for(int l=0;l+width<n;l++){int r=l+width;long best=Long.MAX_VALUE;for(int first=l+1;first<r;first++)best=Math.min(best,dp[l][first]+dp[first][r]);dp[l][r]=points[r]-points[l]+best;}return dp[0][n-1];"
+  }
+}

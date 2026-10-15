@@ -1,0 +1,367 @@
+{
+  "scope": "EXACT_CURRENT_APP_SOURCE_REAL_ONCALL_LOCAL_DEMO_ONLY",
+  "engines": {
+    "chromium": {
+      "runtime": "/private/tmp/feedcode-editorial-sdk-sv9LoS",
+      "appFiles": 334,
+      "sharedSourceDrift": [
+        "packages/domain/src/discovery/head.ts"
+      ],
+      "snapshotDrift": [],
+      "backendFiles": 49,
+      "backendSnapshotDrift": [],
+      "initializerSha256": "2568fd4f2333715c9ac57316b69d905f021c5c2dd88c18c7b6ed0f0c4e6affda",
+      "compiledSha256": "fa2f3ca328f2b3afb018450cc62c4d60f981aac3fadf0947141f1c069f0c0b7f",
+      "testComposition": {
+        "scope": "DEMO_ACTORS_AND_TEST_PINS_ONLY_NOT_PRODUCTION_PROOF",
+        "users": [
+          {
+            "name": "author",
+            "email": "editorial-author@example.test",
+            "uidSha256": "fd91320ede2397cc2655506ee1b10fc08bdd90b8459501327a3577caecfa1d21"
+          },
+          {
+            "name": "reviewer",
+            "email": "editorial-reviewer@example.test",
+            "uidSha256": "8b1dd3061fffe4d36e8e4c095b8a3bfddcaf2dd8eaf1b1c513503ab055f36f62"
+          },
+          {
+            "name": "foreign",
+            "email": "editorial-foreign@example.test",
+            "uidSha256": "6214050ce001b8be611d9e62d3bc5af4611934e04b5f1765004be83803f72a4a"
+          }
+        ],
+        "manifestHash": "0d67f57712dc5991ae96d87cb3bca742240e0516f1c922dee8eab713658c97f5",
+        "packetHash": "e6d06878cce1be3899df9c27d5841959c37f24a36f10f72de7c5647a965ca10e",
+        "modifiedSourceHashes": {
+          "dsa-publishing-manifest.ts": "aadd26a5f1a491d7ee6e50ecbce6ef930596b4834c78cdd9da2691ee799f8308",
+          "dsa-publishing-preflight-pins.ts": "fdae8e8ea8d0ea02aaf1f1659bd31ed8c871b2b79d41861433c84da4677f12cf"
+        }
+      },
+      "tests": {
+        "startTime": "2026-10-14T21:56:26.782Z",
+        "duration": 56921.602,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "httpTiming": {
+        "boundary": "route.fetch request start to HTTP response; excludes deliberate loss/readback injection, not provider/RunSubmit",
+        "n": 10,
+        "minMs": 18.535499999998137,
+        "p50Ms": 27.405354500000612,
+        "maxMs": 1069.5192499999994,
+        "p50Seconds": 0.027405354500000614,
+        "samples": [
+          {
+            "requestId": "89a380cb-3f9f-5356-a62a-cb8a1321baa5",
+            "action": "save",
+            "ms": 1069.5192499999994,
+            "seconds": 1.0695192499999995
+          },
+          {
+            "requestId": "89a380cb-3f9f-5356-a62a-cb8a1321baa5",
+            "action": "save",
+            "ms": 32.078708000000915,
+            "seconds": 0.03207870800000091
+          },
+          {
+            "requestId": "e2dce613-66a2-5e22-a470-57b101e8fdac",
+            "action": "submit",
+            "ms": 26.56933300000128,
+            "seconds": 0.02656933300000128
+          },
+          {
+            "requestId": "97a02982-a43a-5a7e-9f0d-34b176e12f34",
+            "action": "save",
+            "ms": 27.095750000000407,
+            "seconds": 0.027095750000000408
+          },
+          {
+            "requestId": "d49a9d97-da03-5748-b02b-2938ead6843e",
+            "action": "submit",
+            "ms": 25.93804199999977,
+            "seconds": 0.02593804199999977
+          },
+          {
+            "requestId": "24dca5d5-b693-5fed-bb22-6791a81037a0",
+            "action": "approve",
+            "ms": 27.714959000000817,
+            "seconds": 0.027714959000000816
+          },
+          {
+            "requestId": "93335ff5-2bee-556c-afc8-dbd6586c31a0",
+            "action": "publish",
+            "ms": 40.196374999999534,
+            "seconds": 0.040196374999999535,
+            "phase": "STAGED",
+            "publicStateAtStage": "ABSENT"
+          },
+          {
+            "requestId": "ab2f21c2-6858-5a05-b3c6-86317a293a42",
+            "action": "approve",
+            "ms": 18.535499999998137,
+            "seconds": 0.018535499999998137
+          },
+          {
+            "requestId": "34ca6cad-4825-5718-9c6c-954d1f42d4f1",
+            "action": "publish",
+            "ms": 72.65424999999959,
+            "seconds": 0.07265424999999959,
+            "phase": "PROMOTED"
+          },
+          {
+            "requestId": "34ca6cad-4825-5718-9c6c-954d1f42d4f1",
+            "action": "publish",
+            "ms": 22.65583400000469,
+            "seconds": 0.022655834000004687,
+            "phase": "PROMOTED"
+          }
+        ]
+      }
+    },
+    "firefox": {
+      "runtime": "/private/tmp/feedcode-editorial-sdk-56U78u",
+      "appFiles": 334,
+      "sharedSourceDrift": [
+        "packages/domain/src/discovery/head.ts"
+      ],
+      "snapshotDrift": [],
+      "backendFiles": 49,
+      "backendSnapshotDrift": [],
+      "initializerSha256": "2568fd4f2333715c9ac57316b69d905f021c5c2dd88c18c7b6ed0f0c4e6affda",
+      "compiledSha256": "fa2f3ca328f2b3afb018450cc62c4d60f981aac3fadf0947141f1c069f0c0b7f",
+      "testComposition": {
+        "scope": "DEMO_ACTORS_AND_TEST_PINS_ONLY_NOT_PRODUCTION_PROOF",
+        "users": [
+          {
+            "name": "author",
+            "email": "editorial-author@example.test",
+            "uidSha256": "115eb5cbc05b3855e0b3da9914f071356fe1275eb0594b7ee58b830a22f4e274"
+          },
+          {
+            "name": "reviewer",
+            "email": "editorial-reviewer@example.test",
+            "uidSha256": "cd64ec3090cdadd440ee8a7ae1a4224f0b58211e9e2d92907f0faddf28eac1c1"
+          },
+          {
+            "name": "foreign",
+            "email": "editorial-foreign@example.test",
+            "uidSha256": "d6ac28f5ce029012e8724b88013b336808ed36bdae3b2d1948e235f708590e14"
+          }
+        ],
+        "manifestHash": "c2d4211835a0715c98e36e579f36bdc8a5687e1c70ebf7dce0a2711d1ea8aeb1",
+        "packetHash": "c3e6804dc4321bdd2345adb6b30f6284d237a27b050b87ab9ff03f0479bf7ef2",
+        "modifiedSourceHashes": {
+          "dsa-publishing-manifest.ts": "9a9b4dc81a6fe5ea6922f4fdb85c95081b6df2b85a4f1e74a2acaf8b0338c475",
+          "dsa-publishing-preflight-pins.ts": "c8e43a37c618e6fbbb474b594c59569ca75171278a0337aa47dd56a0538bf4d4"
+        }
+      },
+      "tests": {
+        "startTime": "2026-10-14T21:57:39.715Z",
+        "duration": 67750.807,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "httpTiming": {
+        "boundary": "route.fetch request start to HTTP response; excludes deliberate loss/readback injection, not provider/RunSubmit",
+        "n": 10,
+        "minMs": 23.909625000000233,
+        "p50Ms": 34.890958500000124,
+        "maxMs": 1090.3153750000001,
+        "p50Seconds": 0.034890958500000124,
+        "samples": [
+          {
+            "requestId": "89a380cb-3f9f-5356-a62a-cb8a1321baa5",
+            "action": "save",
+            "ms": 1090.3153750000001,
+            "seconds": 1.090315375
+          },
+          {
+            "requestId": "89a380cb-3f9f-5356-a62a-cb8a1321baa5",
+            "action": "save",
+            "ms": 78.12679200000093,
+            "seconds": 0.07812679200000093
+          },
+          {
+            "requestId": "e2dce613-66a2-5e22-a470-57b101e8fdac",
+            "action": "submit",
+            "ms": 27.209458000001177,
+            "seconds": 0.02720945800000118
+          },
+          {
+            "requestId": "97a02982-a43a-5a7e-9f0d-34b176e12f34",
+            "action": "save",
+            "ms": 28.20349999999962,
+            "seconds": 0.02820349999999962
+          },
+          {
+            "requestId": "d49a9d97-da03-5748-b02b-2938ead6843e",
+            "action": "submit",
+            "ms": 25.630958000001556,
+            "seconds": 0.025630958000001557
+          },
+          {
+            "requestId": "24dca5d5-b693-5fed-bb22-6791a81037a0",
+            "action": "approve",
+            "ms": 41.57841700000063,
+            "seconds": 0.041578417000000624
+          },
+          {
+            "requestId": "93335ff5-2bee-556c-afc8-dbd6586c31a0",
+            "action": "publish",
+            "ms": 54.478165999997145,
+            "seconds": 0.05447816599999714,
+            "phase": "STAGED",
+            "publicStateAtStage": "ABSENT"
+          },
+          {
+            "requestId": "ab2f21c2-6858-5a05-b3c6-86317a293a42",
+            "action": "approve",
+            "ms": 23.909625000000233,
+            "seconds": 0.023909625000000233
+          },
+          {
+            "requestId": "34ca6cad-4825-5718-9c6c-954d1f42d4f1",
+            "action": "publish",
+            "ms": 76.99245800000062,
+            "seconds": 0.07699245800000062,
+            "phase": "PROMOTED"
+          },
+          {
+            "requestId": "34ca6cad-4825-5718-9c6c-954d1f42d4f1",
+            "action": "publish",
+            "ms": 26.97295899999881,
+            "seconds": 0.026972958999998808,
+            "phase": "PROMOTED"
+          }
+        ]
+      }
+    },
+    "webkit": {
+      "runtime": "/private/tmp/feedcode-editorial-sdk-hm4V5f",
+      "appFiles": 334,
+      "sharedSourceDrift": [],
+      "snapshotDrift": [],
+      "backendFiles": 49,
+      "backendSnapshotDrift": [],
+      "initializerSha256": "2568fd4f2333715c9ac57316b69d905f021c5c2dd88c18c7b6ed0f0c4e6affda",
+      "compiledSha256": "fa2f3ca328f2b3afb018450cc62c4d60f981aac3fadf0947141f1c069f0c0b7f",
+      "testComposition": {
+        "scope": "DEMO_ACTORS_AND_TEST_PINS_ONLY_NOT_PRODUCTION_PROOF",
+        "users": [
+          {
+            "name": "author",
+            "email": "editorial-author@example.test",
+            "uidSha256": "5c7f2d0d8562bbaf4f37a50250c02ba993cd802e73d9a4647d45ebf866024c0b"
+          },
+          {
+            "name": "reviewer",
+            "email": "editorial-reviewer@example.test",
+            "uidSha256": "7696300f935f8e9d974763199a5dfdb2d6c3ea235c73f5699e18ca9307cb34c3"
+          },
+          {
+            "name": "foreign",
+            "email": "editorial-foreign@example.test",
+            "uidSha256": "862b268fbec73fb9230d3d23a59859ac354b1e11d3ce7908cb340f63350c5593"
+          }
+        ],
+        "manifestHash": "1e6130244d5960e425fec3ed2c45958841e8b00dd5a7e3e88167fc219b9e732a",
+        "packetHash": "64561c6780d36297b083a63e6192f7565db263c01829a805b78415a973780ec7",
+        "modifiedSourceHashes": {
+          "dsa-publishing-manifest.ts": "71ff1067b84ab27ed0728a87e27f905ec0b04d86150e330f61b415e229449617",
+          "dsa-publishing-preflight-pins.ts": "35454833bda32dbdba728cec7117e7c7f7cfe534156a183bd12f8e3ac1fea7c5"
+        }
+      },
+      "tests": {
+        "startTime": "2026-10-14T21:59:03.385Z",
+        "duration": 76746.629,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "httpTiming": {
+        "boundary": "route.fetch request start to HTTP response; excludes deliberate loss/readback injection, not provider/RunSubmit",
+        "n": 10,
+        "minMs": 24.151042000001326,
+        "p50Ms": 36.17106199999944,
+        "maxMs": 1063.0559160000012,
+        "p50Seconds": 0.036171061999999435,
+        "samples": [
+          {
+            "requestId": "89a380cb-3f9f-5356-a62a-cb8a1321baa5",
+            "action": "save",
+            "ms": 1063.0559160000012,
+            "seconds": 1.0630559160000013
+          },
+          {
+            "requestId": "89a380cb-3f9f-5356-a62a-cb8a1321baa5",
+            "action": "save",
+            "ms": 30.05975000000035,
+            "seconds": 0.03005975000000035
+          },
+          {
+            "requestId": "e2dce613-66a2-5e22-a470-57b101e8fdac",
+            "action": "submit",
+            "ms": 31.797834000000876,
+            "seconds": 0.03179783400000088
+          },
+          {
+            "requestId": "97a02982-a43a-5a7e-9f0d-34b176e12f34",
+            "action": "save",
+            "ms": 28.21783300000243,
+            "seconds": 0.02821783300000243
+          },
+          {
+            "requestId": "d49a9d97-da03-5748-b02b-2938ead6843e",
+            "action": "submit",
+            "ms": 36.28058299999975,
+            "seconds": 0.03628058299999975
+          },
+          {
+            "requestId": "24dca5d5-b693-5fed-bb22-6791a81037a0",
+            "action": "approve",
+            "ms": 36.061540999999124,
+            "seconds": 0.03606154099999912
+          },
+          {
+            "requestId": "93335ff5-2bee-556c-afc8-dbd6586c31a0",
+            "action": "publish",
+            "ms": 39.598666000001685,
+            "seconds": 0.039598666000001684,
+            "phase": "STAGED",
+            "publicStateAtStage": "ABSENT"
+          },
+          {
+            "requestId": "ab2f21c2-6858-5a05-b3c6-86317a293a42",
+            "action": "approve",
+            "ms": 24.151042000001326,
+            "seconds": 0.024151042000001326
+          },
+          {
+            "requestId": "34ca6cad-4825-5718-9c6c-954d1f42d4f1",
+            "action": "publish",
+            "ms": 75.55945899999642,
+            "seconds": 0.07555945899999643,
+            "phase": "PROMOTED"
+          },
+          {
+            "requestId": "34ca6cad-4825-5718-9c6c-954d1f42d4f1",
+            "action": "publish",
+            "ms": 82.27116699999897,
+            "seconds": 0.08227116699999897,
+            "phase": "PROMOTED"
+          }
+        ]
+      }
+    }
+  },
+  "sharedDependencies": "node_modules symlink; not an immutable complete toolchain",
+  "production": "NOT_VERIFIED",
+  "ownedListenersAtClose": "",
+  "allOwnedPortsReleased": true
+}

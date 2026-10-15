@@ -1,3 +1,4 @@
+import { LoadingState } from "../components/LoadingRegion";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useLanguage, text } from "../i18n";
@@ -234,9 +235,7 @@ export default function Salaries() {
           )}
           <ErrorNotice error={error} retry={() => setReload((x) => x + 1)} />
           {loading ? (
-            <p role="status">
-              {t(text("Đang đọc thống kê…", "Loading statistics…"))}
-            </p>
+            <LoadingState label={t(text("Đang đọc thống kê…", "Loading statistics…"))} />
           ) : (
             !error &&
             (!stats?.available ? (

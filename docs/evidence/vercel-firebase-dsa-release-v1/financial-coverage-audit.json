@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-14T19:59:19.922803+00:00",
+  "status": "INSUFFICIENT_BOUNDED_CURRENT_EXPOSURE",
+  "scope": "Read-only combined runner financial coverage; no final month-end settlement required",
+  "authority": "Existing100USDcombined and10USDqualification approval retained; this artifact creates no spending authority",
+  "repositoryIntelligence": "DEGRADED bounded evidence-file and historical journal audit; no exhaustive account inventory claim",
+  "sourceHashes": {
+    "docs/evidence/vercel-firebase-dsa-release-v1/legacy-billing-confirmation.json": "4a056f29898a0fbf7858f1f7e080262ef9bfef5b0fbc7ae824ea01c2e3aac018",
+    "docs/evidence/vercel-firebase-dsa-release-v1/legacy-billing-ui-readback.json": "569ef85a5c08b5786deff506e9b9177e0235293fa95cabf3f62f19f107c6f0c3",
+    "docs/evidence/vercel-firebase-dsa-release-v1/vercel-invoice-breakdown.json": "abbef48c4f623498d25d0413f54aad641e3d65d231f53f3be355fe580a2f254a",
+    "docs/evidence/vercel-firebase-dsa-release-v1/vercel-team-usage.json": "3fb2c76b6e27f670a0bb0ffee49783e3fb685fab2f167e2d80c1b4363294ccd7"
+  },
+  "supportingHashes": {
+    ".ai-agent-kit/runtime/cloud-setup-v1/modal-smoke.json": "bbda4811570fdffeb30a657ed7605c25a2fe477878ebf455f82aadc903aea4f5",
+    ".ai-agent-kit/runtime/cloud-setup-v1/modal-smoke-claim.json": "2dbc9873e26cf412d42fc4da10f4cb13708ee5c0a4f6e6fff3a41864a552794e",
+    ".ai-agent-kit/runtime/cloud-setup-v1/modal-smoke.cjs": "3e9884470c6a9a696fb38ed047f580dd18bd15da510da2cd0961700338dd2e2a"
+  },
+  "proofIntegrity": [
+    {
+      "source": "legacy-billing-confirmation.json",
+      "referencedFiles": 1,
+      "hashVerification": "PASSED",
+      "contentAttestation": "Original authenticated UI/email observation supplied by owning lane; this audit independently verifies bytes and accounting, not provider authentication replay."
+    },
+    {
+      "source": "legacy-billing-ui-readback.json",
+      "referencedFiles": 3,
+      "hashVerification": "PASSED",
+      "contentAttestation": "Original authenticated UI/email observation supplied by owning lane; this audit independently verifies bytes and accounting, not provider authentication replay."
+    },
+    {
+      "source": "vercel-invoice-breakdown.json",
+      "referencedFiles": 1,
+      "hashVerification": "PASSED",
+      "contentAttestation": "Original authenticated UI/email observation supplied by owning lane; this audit independently verifies bytes and accounting, not provider authentication replay."
+    },
+    {
+      "source": "vercel-team-usage.json",
+      "referencedFiles": 2,
+      "hashVerification": "PASSED",
+      "contentAttestation": "Original authenticated UI/email observation supplied by owning lane; this audit independently verifies bytes and accounting, not provider authentication replay."
+    }
+  ],
+  "accounting": {
+    "currency": "USD",
+    "unit": "microUSD",
+    "combinedApprovedCeiling": 100000000,
+    "qualificationApprovedCeiling": 10000000,
+    "paidPlanGrossIncludingTax": 21320000,
+    "confirmedHistoricalGrossThroughCutoff": 34,
+    "knownNonOverlappingSubtotal": 21320034,
+    "nominalDifferenceNotSpendable": 78679966,
+    "spendableHeadroom": null,
+    "creditsDeducted": 0,
+    "planCsvAddedAgain": false,
+    "historicalSmokeOrBuildAddedAgain": false,
+    "qualificationCeilingIsWithinCombined": true
+  },
+  "historicalCoverage": {
+    "providerConfirmedThrough": "2026-10-14T13:00:00Z",
+    "journalCreateAttempts": 1,
+    "journalStartedAt": "2026-10-14T03:36:55.959Z",
+    "journalFinishedAt": "2026-10-14T03:37:00.288Z",
+    "journalCleanup": "ACKNOWLEDGED",
+    "journalCostStatus": "Historical NOT_RECONCILED marker retained; later provider34microUSD includes22smoke+12build once, but no ledger settlement performed",
+    "smokeSourceLimits": {
+      "cpu": 1,
+      "memoryMiB": 512,
+      "timeoutMs": 15000,
+      "idleTimeoutMs": 5000,
+      "blockNetwork": true
+    },
+    "implication": "Known smoke predates provider cutoff; reserve it again only as an intentionally retained hold with explicit overlap, never as additional confirmed spend. One local smoke journal is not complete whole-workspace activity evidence.",
+    "uiCorroboration": "All-environments UI shows one known app,0live containers/sandboxes,1sandbox last24h and empty main storage view. It does not prove absence of delayed image/storage/other charges.",
+    "limitInterpretation": "5USDusage/3USDspend are estimated controls with credit condition and volume-storage exception, not certified gross upper bounds. Earlier local42/12settings are stale and are not substituted."
+  },
+  "vercelCoverage": {
+    "csvRows": 33,
+    "metricSumsDecimalStrings": {
+      "Pro": "19.9999999999999986",
+      "Flat Rate CDN 1M": "0",
+      "Observability Plus": "0"
+    },
+    "projectChargeRows": 0,
+    "usageObservedAt": "2026-10-14T19:48:05.025280+00:00",
+    "freshnessLagSeconds": 3600,
+    "interpretation": "Reported infrastructure0 does not bound the unreported interval. CSV Pro is already counted in21.32gross invoice, including tax. CI image builds started after this observation require separate bounded commitments."
+  },
+  "conservativeAcceptanceRule": {
+    "formula": "knownSubtotal + supportedRemainingExposureReserve + reservedNewQualificationGross <=100000000; reservedNewQualificationGross <=10000000",
+    "maximumRemainingExposureReserveIfFullQualificationReserved": 68679966,
+    "thresholdIsNotEvidenceOrPermission": true,
+    "reserveMustCover": [
+      "Unreported/delayed historical liabilities and ongoing storage, if any",
+      "Unreported whole-team Vercel exposure including other actors and CI image builds",
+      "Existing outstanding holds and non-overlapping future commitments",
+      "Applicable taxes/fees not already included"
+    ],
+    "unresolvedHolds": "Retain; do not release, settle or decrement from this audit. If overlap cannot be proved, conservatively keep it in reserve.",
+    "finalInvoiceRequired": false
+  },
+  "smallestMissingEvidence": [
+    {
+      "id": "historical-tail-bound",
+      "need": "A supported gross upper bound for liabilities outside the34microUSD confirmed cutoff, including delayed charges and storage. Either provider coverage to a known observation or complete account-wide workload/resource activity plus configured maximum duration/resources and verified tariff/tax bound is sufficient.",
+      "notSufficient": "Rounded0.00,estimated5/3limits,one app snapshot,or a single local smoke journal."
+    },
+    {
+      "id": "vercel-lag-and-build-bound",
+      "need": "CI inventory/journal of all starts, build/image jobs, resources,maxduration and gross reservations from the usage lag interval through the current freeze, plus scope completeness for the team. Bound unacknowledged starts conservatively; current images must be included.",
+      "notSufficient": "Zero reported infrastructure or paid Pro invoice alone."
+    },
+    {
+      "id": "coverage-union",
+      "need": "Read-only accounting union of those bounds with existing holds/commitments, explicit overlap and current period, demonstrating the acceptance inequality before a paid start.",
+      "notSufficient": "Nominal78.679966USDdifference or arbitrary reserve chosen below68.679966USD."
+    }
+  ],
+  "review": {
+    "decision": "BLOCKED_FOR_SPEND_AUTHORIZATION",
+    "findings": [
+      "No duplicate confirmed plan/smoke/build counting",
+      "Confirmed sourcebytes match all7referencedproofs",
+      "Current tail liability upper bounds remain missing; month-end final settlement is unnecessary if those bounds are supplied"
+    ],
+    "usage": "Unavailable",
+    "actualBilledAgentCost": "Unavailable"
+  },
+  "mutations": {
+    "artifactOnly": true,
+    "ledger": false,
+    "budget": false,
+    "configuration": false,
+    "cloud": false,
+    "secretAccess": false,
+    "paidProviderCalls": 0
+  },
+  "contentLane": "Frozen; no content or closed evidence changed"
+}

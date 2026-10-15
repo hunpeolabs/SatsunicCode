@@ -1,0 +1,7370 @@
+{
+  "format": "feedcode-native-public-registry-v1",
+  "programs": [
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "create-hello-world-function",
+        "revision": "dsa-421-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "059bfd02a79d50168eb7ba272c67eed058be7af140eadc6e6fcda9a41e71b3e8"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "createHelloWorld",
+        "signature": "createHelloWorld() -> (...args) => string"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-421-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "g"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "g",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "create-hello-world-function",
+        "revision": "dsa-421-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "059bfd02a79d50168eb7ba272c67eed058be7af140eadc6e6fcda9a41e71b3e8"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "createHelloWorld",
+        "signature": "createHelloWorld() -> (...args) => string"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-421-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "g"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "g",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 4
+            },
+            {
+              "kind": "scalar",
+              "value": null
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "create-hello-world-function",
+        "revision": "dsa-421-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "059bfd02a79d50168eb7ba272c67eed058be7af140eadc6e6fcda9a41e71b3e8"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "createHelloWorld",
+        "signature": "createHelloWorld() -> (...args) => string"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-421-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-box",
+          "phase": "setup",
+          "save": "box",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "a",
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ]
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "g"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "g",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "box"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "g",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": false
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "counter",
+        "revision": "dsa-422-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3481238d332e4a98f13c523f44bfeadd4a0d581df97ecee9631ee19d638aa95e"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "createCounter",
+        "signature": "createCounter(initial) -> () => number"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-422-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": -3
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "a"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "a",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r2",
+          "phase": "call",
+          "target": "a",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "counter",
+        "revision": "dsa-422-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3481238d332e4a98f13c523f44bfeadd4a0d581df97ecee9631ee19d638aa95e"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "createCounter",
+        "signature": "createCounter(initial) -> () => number"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-422-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make-a",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 8
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "a"
+        },
+        {
+          "op": "call",
+          "label": "make-b",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 8
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "b"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "a",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r2",
+          "phase": "call",
+          "target": "b",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "counter",
+        "revision": "dsa-422-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3481238d332e4a98f13c523f44bfeadd4a0d581df97ecee9631ee19d638aa95e"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "createCounter",
+        "signature": "createCounter(initial) -> () => number"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-422-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 0
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "a"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "counter-ii",
+        "revision": "dsa-423-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "80dd11e07cdea7b7a6ccf47d5ece3b06e2eb3cef86389ba6a386747c8f9fcde1"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "createCounter",
+        "signature": "createCounter(initial) -> {increment,decrement,reset}"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-423-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 5
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "object",
+          "save": "c"
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "c",
+          "method": "increment",
+          "args": [],
+          "capture": "value"
+        },
+        {
+          "op": "method",
+          "label": "r1",
+          "phase": "call",
+          "target": "c",
+          "method": "reset",
+          "args": [],
+          "capture": "value"
+        },
+        {
+          "op": "method",
+          "label": "r2",
+          "phase": "call",
+          "target": "c",
+          "method": "decrement",
+          "args": [],
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "counter-ii",
+        "revision": "dsa-423-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "80dd11e07cdea7b7a6ccf47d5ece3b06e2eb3cef86389ba6a386747c8f9fcde1"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "createCounter",
+        "signature": "createCounter(initial) -> {increment,decrement,reset}"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-423-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": -2
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "object",
+          "save": "c"
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "c",
+          "method": "decrement",
+          "args": [],
+          "capture": "value"
+        },
+        {
+          "op": "method",
+          "label": "r1",
+          "phase": "call",
+          "target": "c",
+          "method": "increment",
+          "args": [],
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "counter-ii",
+        "revision": "dsa-423-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "80dd11e07cdea7b7a6ccf47d5ece3b06e2eb3cef86389ba6a386747c8f9fcde1"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "createCounter",
+        "signature": "createCounter(initial) -> {increment,decrement,reset}"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-423-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 7
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "object",
+          "save": "c"
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "c",
+          "method": "reset",
+          "args": [],
+          "capture": "value"
+        },
+        {
+          "op": "method",
+          "label": "r1",
+          "phase": "call",
+          "target": "c",
+          "method": "reset",
+          "args": [],
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "apply-transform-over-each-element-in-array",
+        "revision": "dsa-424-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "f67f9b63a6d541ea750b6171c5f0ac341f24ed9397588723b1038ea34706027a"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "mapValues",
+        "signature": "mapValues(array, callback) -> newArray"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-424-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 3
+              },
+              {
+                "kind": "scalar",
+                "value": 5
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "subtract-index",
+            "arity": 2,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-array",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "apply-transform-over-each-element-in-array",
+        "revision": "dsa-424-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "f67f9b63a6d541ea750b6171c5f0ac341f24ed9397588723b1038ea34706027a"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "mapValues",
+        "signature": "mapValues(array, callback) -> newArray"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-424-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": []
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "fail-if-called",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-array",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "apply-transform-over-each-element-in-array",
+        "revision": "dsa-424-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "f67f9b63a6d541ea750b6171c5f0ac341f24ed9397588723b1038ea34706027a"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "mapValues",
+        "signature": "mapValues(array, callback) -> newArray"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-424-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-box",
+          "phase": "setup",
+          "save": "box",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "x",
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ]
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 7
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "return-handle",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "ref",
+              "handle": "box"
+            }
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-array",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "filter-elements-from-array",
+        "revision": "dsa-425-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0c34ad856365d9eeb6036f40f0c66d3bb1a2ca7d0e73fbb50d79a0625ea8a0a4"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "filterValues",
+        "signature": "filterValues(array, callback) -> newArray"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-425-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 4
+              },
+              {
+                "kind": "scalar",
+                "value": 7
+              },
+              {
+                "kind": "scalar",
+                "value": 9
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "index-parity",
+            "arity": 2,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-array",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "filter-elements-from-array",
+        "revision": "dsa-425-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0c34ad856365d9eeb6036f40f0c66d3bb1a2ca7d0e73fbb50d79a0625ea8a0a4"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "filterValues",
+        "signature": "filterValues(array, callback) -> newArray"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-425-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 1
+              },
+              {
+                "kind": "scalar",
+                "value": 2
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "fresh-empty-array",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-array",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "filter-elements-from-array",
+        "revision": "dsa-425-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0c34ad856365d9eeb6036f40f0c66d3bb1a2ca7d0e73fbb50d79a0625ea8a0a4"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "filterValues",
+        "signature": "filterValues(array, callback) -> newArray"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-425-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 1
+              },
+              {
+                "kind": "scalar",
+                "value": 2
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "return-undefined",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-array",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-reduce-transformation",
+        "revision": "dsa-426-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "738f5df5f9c2af19566151fa9e871e5e8ad069a54af536a2f74790e497059ee7"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "reduceValues",
+        "signature": "reduceValues(array, callback, initial) -> value"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-426-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 2
+              },
+              {
+                "kind": "scalar",
+                "value": 4
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "sum-value-index",
+            "arity": 3,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "scalar",
+              "value": 10
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-reduce-transformation",
+        "revision": "dsa-426-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "738f5df5f9c2af19566151fa9e871e5e8ad069a54af536a2f74790e497059ee7"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "reduceValues",
+        "signature": "reduceValues(array, callback, initial) -> value"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-426-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": []
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-seed",
+          "phase": "setup",
+          "save": "seed",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "n",
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ]
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "fail-if-called",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "ref",
+              "handle": "seed"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-reduce-transformation",
+        "revision": "dsa-426-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "738f5df5f9c2af19566151fa9e871e5e8ad069a54af536a2f74790e497059ee7"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "reduceValues",
+        "signature": "reduceValues(array, callback, initial) -> value"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-426-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 3
+              },
+              {
+                "kind": "scalar",
+                "value": 5
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "product",
+            "arity": 2,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "scalar",
+              "value": 1
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "function-composition",
+        "revision": "dsa-427-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "aec35aa3ddbaa264eff729a7f65c659927f93f279e4039c3d3b4f9cafa8b7007"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "compose",
+        "signature": "compose(functions) -> unaryFunction"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-427-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-add",
+          "phase": "setup",
+          "save": "add",
+          "spec": {
+            "id": "add3",
+            "arity": 1,
+            "observeReceiver": false
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-double",
+          "phase": "setup",
+          "save": "double",
+          "spec": {
+            "id": "double",
+            "arity": 1,
+            "observeReceiver": false
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "array",
+              "items": [
+                {
+                  "kind": "ref",
+                  "handle": "add"
+                },
+                {
+                  "kind": "ref",
+                  "handle": "double"
+                }
+              ]
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 4
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "function-composition",
+        "revision": "dsa-427-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "aec35aa3ddbaa264eff729a7f65c659927f93f279e4039c3d3b4f9cafa8b7007"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "compose",
+        "signature": "compose(functions) -> unaryFunction"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-427-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-box",
+          "phase": "setup",
+          "save": "box",
+          "value": {
+            "kind": "object",
+            "entries": []
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "array",
+              "items": []
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "box"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "function-composition",
+        "revision": "dsa-427-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "aec35aa3ddbaa264eff729a7f65c659927f93f279e4039c3d3b4f9cafa8b7007"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "compose",
+        "signature": "compose(functions) -> unaryFunction"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-427-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "negate",
+            "arity": 1,
+            "observeReceiver": false
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "array",
+              "items": [
+                {
+                  "kind": "ref",
+                  "handle": "fn"
+                }
+              ]
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": -6
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "allow-one-function-call",
+        "revision": "dsa-428-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8d29c6a0c275577e4b4ba3039f6142fa153a949cba01d51c1ed65920fedd4173"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "once",
+        "signature": "once(fn) -> callable"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-428-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "sum2",
+            "arity": 2,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 2
+            },
+            {
+              "kind": "scalar",
+              "value": 6
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 8
+            },
+            {
+              "kind": "scalar",
+              "value": 9
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "allow-one-function-call",
+        "revision": "dsa-428-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8d29c6a0c275577e4b4ba3039f6142fa153a949cba01d51c1ed65920fedd4173"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "once",
+        "signature": "once(fn) -> callable"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-428-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-e",
+          "phase": "setup",
+          "save": "e",
+          "value": {
+            "kind": "object",
+            "entries": []
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "throw-known",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "ref",
+              "handle": "e"
+            }
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "allow-one-function-call",
+        "revision": "dsa-428-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8d29c6a0c275577e4b4ba3039f6142fa153a949cba01d51c1ed65920fedd4173"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "once",
+        "signature": "once(fn) -> callable"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-428-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "return-undefined",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "memoize",
+        "revision": "dsa-429-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3689114b94a0880c68972af79bcdea58228c3aecd46a7f97b67f5d04d9fd8d02"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "memoize",
+        "signature": "memoize(fn) -> callable"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-429-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "typeof-argument",
+            "arity": 1,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 1
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": "1"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r2",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 1
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "memoize",
+        "revision": "dsa-429-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3689114b94a0880c68972af79bcdea58228c3aecd46a7f97b67f5d04d9fd8d02"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "memoize",
+        "signature": "memoize(fn) -> callable"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-429-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "fresh-n-object",
+            "arity": 1,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 3
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "a"
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 3
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "b"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "memoize",
+        "revision": "dsa-429-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3689114b94a0880c68972af79bcdea58228c3aecd46a7f97b67f5d04d9fd8d02"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "memoize",
+        "signature": "memoize(fn) -> callable"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-429-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-e",
+          "phase": "setup",
+          "save": "e",
+          "value": {
+            "kind": "object",
+            "entries": []
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "throw-known",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "ref",
+              "handle": "e"
+            }
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": null
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": null
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "curry",
+        "revision": "dsa-430-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "58d4fac1c6a10d48dfd1f61b35d96edd9da775bdbb1068f349a7d0896abe7442"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "curry",
+        "signature": "curry(fn) -> callable"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-430-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "sum2",
+            "arity": 2,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "c"
+        },
+        {
+          "op": "call",
+          "label": "prefix",
+          "phase": "setup",
+          "target": "c",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 2
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "p"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "p",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 4
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "p",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 7
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "curry",
+        "revision": "dsa-430-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "58d4fac1c6a10d48dfd1f61b35d96edd9da775bdbb1068f349a7d0896abe7442"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "curry",
+        "signature": "curry(fn) -> callable"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-430-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "arguments-length",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "c"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "c",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "curry",
+        "revision": "dsa-430-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "58d4fac1c6a10d48dfd1f61b35d96edd9da775bdbb1068f349a7d0896abe7442"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "curry",
+        "signature": "curry(fn) -> callable"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-430-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "sum2",
+            "arity": 2,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "c"
+        },
+        {
+          "op": "call",
+          "label": "empty-a",
+          "phase": "call",
+          "target": "c",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "p1"
+        },
+        {
+          "op": "call",
+          "label": "prefix",
+          "phase": "call",
+          "target": "p1",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 3
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "p2"
+        },
+        {
+          "op": "call",
+          "label": "empty-b",
+          "phase": "call",
+          "target": "p2",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "p3"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "p3",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 5
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "sleep",
+        "revision": "dsa-431-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "73bcef2c0e3ad8556e526a58c90f6455aa7bfbb82d4d6bfe2aa1d72feb49223e"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "sleep",
+        "signature": "sleep(ms) -> Promise<void>"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-431-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "p",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 4
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "promise",
+          "save": "p"
+        },
+        {
+          "op": "advance",
+          "label": "time-3",
+          "phase": "observe",
+          "time": 3
+        },
+        {
+          "op": "check",
+          "label": "pending-at3",
+          "phase": "observe",
+          "check": "pending",
+          "target": "p"
+        },
+        {
+          "op": "advance",
+          "label": "time-4",
+          "phase": "observe",
+          "time": 4
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "sleep",
+        "revision": "dsa-431-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "73bcef2c0e3ad8556e526a58c90f6455aa7bfbb82d4d6bfe2aa1d72feb49223e"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "sleep",
+        "signature": "sleep(ms) -> Promise<void>"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-431-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "p",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 0
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "promise",
+          "save": "p"
+        },
+        {
+          "op": "check",
+          "label": "initial-pending",
+          "phase": "observe",
+          "check": "pending",
+          "target": "p"
+        },
+        {
+          "op": "checkpoint",
+          "label": "checkpoint",
+          "phase": "observe"
+        },
+        {
+          "op": "check",
+          "label": "microtask-pending",
+          "phase": "observe",
+          "check": "pending",
+          "target": "p"
+        },
+        {
+          "op": "advance",
+          "label": "time-0",
+          "phase": "observe",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "sleep",
+        "revision": "dsa-431-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "73bcef2c0e3ad8556e526a58c90f6455aa7bfbb82d4d6bfe2aa1d72feb49223e"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "sleep",
+        "signature": "sleep(ms) -> Promise<void>"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-431-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "p",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 8
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "promise",
+          "save": "p"
+        },
+        {
+          "op": "advance",
+          "label": "time-12",
+          "phase": "observe",
+          "time": 12
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "promise-time-limit",
+        "revision": "dsa-432-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "5b9707075b1f9726a6704b9e164ec69fc38b4abbf4666b40725e1667af88e6e0"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "timeLimit",
+        "signature": "timeLimit(fn,ms) -> Promise-returning wrapper"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-432-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "delayed-resolve",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "scalar",
+              "value": 7
+            },
+            "delay": 4
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "scalar",
+              "value": 5
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "p",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "promise",
+          "save": "p"
+        },
+        {
+          "op": "advance",
+          "label": "time-4",
+          "phase": "observe",
+          "time": 4
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "promise-time-limit",
+        "revision": "dsa-432-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "5b9707075b1f9726a6704b9e164ec69fc38b4abbf4666b40725e1667af88e6e0"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "timeLimit",
+        "signature": "timeLimit(fn,ms) -> Promise-returning wrapper"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-432-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "delayed-resolve",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "scalar",
+              "value": 7
+            },
+            "delay": 5
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "scalar",
+              "value": 5
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "p",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "promise",
+          "save": "p"
+        },
+        {
+          "op": "advance",
+          "label": "time-5",
+          "phase": "observe",
+          "time": 5
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "promise-time-limit",
+        "revision": "dsa-432-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "5b9707075b1f9726a6704b9e164ec69fc38b4abbf4666b40725e1667af88e6e0"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "timeLimit",
+        "signature": "timeLimit(fn,ms) -> Promise-returning wrapper"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-432-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "already-resolved",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "scalar",
+              "value": 9
+            }
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "scalar",
+              "value": 0
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "p",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "promise",
+          "save": "p"
+        },
+        {
+          "op": "checkpoint",
+          "label": "checkpoint",
+          "phase": "observe"
+        },
+        {
+          "op": "advance",
+          "label": "time-0",
+          "phase": "observe",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "promise-pool",
+        "revision": "dsa-433-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "e24aee9da6ac05e6592fa919876ff19305e00fd0d4b7749eb6c0e2e0588cc53c"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "promisePool",
+        "signature": "promisePool(tasks,limit) -> Promise<orderedResults>"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-433-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-t0",
+          "phase": "setup",
+          "save": "t0",
+          "spec": {
+            "id": "delayed-resolve",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "scalar",
+              "value": 10
+            },
+            "delay": 9
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-t1",
+          "phase": "setup",
+          "save": "t1",
+          "spec": {
+            "id": "delayed-resolve",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "scalar",
+              "value": 11
+            },
+            "delay": 3
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-t2",
+          "phase": "setup",
+          "save": "t2",
+          "spec": {
+            "id": "delayed-resolve",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "scalar",
+              "value": 12
+            },
+            "delay": 6
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "p",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "array",
+              "items": [
+                {
+                  "kind": "ref",
+                  "handle": "t0"
+                },
+                {
+                  "kind": "ref",
+                  "handle": "t1"
+                },
+                {
+                  "kind": "ref",
+                  "handle": "t2"
+                }
+              ]
+            },
+            {
+              "kind": "scalar",
+              "value": 2
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "promise",
+          "save": "p"
+        },
+        {
+          "op": "advance",
+          "label": "time-3",
+          "phase": "observe",
+          "time": 3
+        },
+        {
+          "op": "advance",
+          "label": "time-9",
+          "phase": "observe",
+          "time": 9
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "promise-pool",
+        "revision": "dsa-433-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "e24aee9da6ac05e6592fa919876ff19305e00fd0d4b7749eb6c0e2e0588cc53c"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "promisePool",
+        "signature": "promisePool(tasks,limit) -> Promise<orderedResults>"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-433-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-e",
+          "phase": "setup",
+          "save": "e",
+          "value": {
+            "kind": "object",
+            "entries": []
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-t0",
+          "phase": "setup",
+          "save": "t0",
+          "spec": {
+            "id": "delayed-resolve",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "scalar",
+              "value": 10
+            },
+            "delay": 5
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-t1",
+          "phase": "setup",
+          "save": "t1",
+          "spec": {
+            "id": "delayed-reject",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "ref",
+              "handle": "e"
+            },
+            "delay": 2
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-t2",
+          "phase": "setup",
+          "save": "t2",
+          "spec": {
+            "id": "delayed-resolve",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "scalar",
+              "value": 12
+            },
+            "delay": 1
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "p",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "array",
+              "items": [
+                {
+                  "kind": "ref",
+                  "handle": "t0"
+                },
+                {
+                  "kind": "ref",
+                  "handle": "t1"
+                },
+                {
+                  "kind": "ref",
+                  "handle": "t2"
+                }
+              ]
+            },
+            {
+              "kind": "scalar",
+              "value": 2
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "promise",
+          "save": "p"
+        },
+        {
+          "op": "advance",
+          "label": "time-2",
+          "phase": "observe",
+          "time": 2
+        },
+        {
+          "op": "advance",
+          "label": "time-5",
+          "phase": "observe",
+          "time": 5
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "promise-pool",
+        "revision": "dsa-433-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "e24aee9da6ac05e6592fa919876ff19305e00fd0d4b7749eb6c0e2e0588cc53c"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "promisePool",
+        "signature": "promisePool(tasks,limit) -> Promise<orderedResults>"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-433-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "p",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "array",
+              "items": []
+            },
+            {
+              "kind": "scalar",
+              "value": 1
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "promise",
+          "save": "p"
+        },
+        {
+          "op": "checkpoint",
+          "label": "checkpoint",
+          "phase": "observe"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "cache-with-time-limit",
+        "revision": "dsa-434-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a69d2776dc712753f5e3284f12a762e93cc6a695e92905af2cede063a5087e31"
+      },
+      "entrypoint": {
+        "kind": "class",
+        "name": "TimeLimitedCache",
+        "signature": "new TimeLimitedCache(); set(key,value,duration); get(key); count()"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-434-v2/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "construct",
+          "label": "new-c",
+          "phase": "setup",
+          "save": "c",
+          "args": []
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "c",
+          "method": "set",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 2
+            },
+            {
+              "kind": "scalar",
+              "value": 8
+            },
+            {
+              "kind": "scalar",
+              "value": 4
+            }
+          ],
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-3",
+          "phase": "observe",
+          "time": 3
+        },
+        {
+          "op": "method",
+          "label": "r1",
+          "phase": "call",
+          "target": "c",
+          "method": "get",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 2
+            }
+          ],
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-4",
+          "phase": "observe",
+          "time": 4
+        },
+        {
+          "op": "method",
+          "label": "r2",
+          "phase": "call",
+          "target": "c",
+          "method": "get",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 2
+            }
+          ],
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "cache-with-time-limit",
+        "revision": "dsa-434-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a69d2776dc712753f5e3284f12a762e93cc6a695e92905af2cede063a5087e31"
+      },
+      "entrypoint": {
+        "kind": "class",
+        "name": "TimeLimitedCache",
+        "signature": "new TimeLimitedCache(); set(key,value,duration); get(key); count()"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-434-v2/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "construct",
+          "label": "new-c",
+          "phase": "setup",
+          "save": "c",
+          "args": []
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "c",
+          "method": "set",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 1
+            },
+            {
+              "kind": "scalar",
+              "value": 7
+            },
+            {
+              "kind": "scalar",
+              "value": 0
+            }
+          ],
+          "capture": "value"
+        },
+        {
+          "op": "method",
+          "label": "r1",
+          "phase": "call",
+          "target": "c",
+          "method": "count",
+          "args": [],
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "cache-with-time-limit",
+        "revision": "dsa-434-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a69d2776dc712753f5e3284f12a762e93cc6a695e92905af2cede063a5087e31"
+      },
+      "entrypoint": {
+        "kind": "class",
+        "name": "TimeLimitedCache",
+        "signature": "new TimeLimitedCache(); set(key,value,duration); get(key); count()"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-434-v2/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "construct",
+          "label": "new-c",
+          "phase": "setup",
+          "save": "c",
+          "args": []
+        },
+        {
+          "op": "method",
+          "label": "initial-set",
+          "phase": "setup",
+          "target": "c",
+          "method": "set",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 1
+            },
+            {
+              "kind": "scalar",
+              "value": -1
+            },
+            {
+              "kind": "scalar",
+              "value": 8
+            }
+          ],
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-2",
+          "phase": "observe",
+          "time": 2
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "c",
+          "method": "set",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 1
+            },
+            {
+              "kind": "scalar",
+              "value": 9
+            },
+            {
+              "kind": "scalar",
+              "value": 5
+            }
+          ],
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "debounce",
+        "revision": "dsa-435-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "d30e12ae1b906babae1288a8296788d4ef802b1be734ee23170747a8e185a257"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "debounce",
+        "signature": "debounce(fn,delay) -> callable"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-435-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "record-only",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "scalar",
+              "value": 5
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 1
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-2",
+          "phase": "observe",
+          "time": 2
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 2
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-7",
+          "phase": "observe",
+          "time": 7
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "debounce",
+        "revision": "dsa-435-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "d30e12ae1b906babae1288a8296788d4ef802b1be734ee23170747a8e185a257"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "debounce",
+        "signature": "debounce(fn,delay) -> callable"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-435-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "record-only",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "scalar",
+              "value": 3
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-3",
+          "phase": "observe",
+          "time": 3
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-6",
+          "phase": "observe",
+          "time": 6
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "debounce",
+        "revision": "dsa-435-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "d30e12ae1b906babae1288a8296788d4ef802b1be734ee23170747a8e185a257"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "debounce",
+        "signature": "debounce(fn,delay) -> callable"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-435-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "record-only",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "scalar",
+              "value": 0
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "initial-zero",
+          "phase": "observe",
+          "check": "callbacks-zero",
+          "target": "fn"
+        },
+        {
+          "op": "checkpoint",
+          "label": "checkpoint",
+          "phase": "observe"
+        },
+        {
+          "op": "check",
+          "label": "microtask-zero",
+          "phase": "observe",
+          "check": "callbacks-zero",
+          "target": "fn"
+        },
+        {
+          "op": "advance",
+          "label": "time-0",
+          "phase": "observe",
+          "time": 0
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "throttle",
+        "revision": "dsa-436-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "852f45d618d02c53739e2ccc968e031c4599d9738d48d288147977e27cba94c1"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "throttle",
+        "signature": "throttle(fn,delay) -> callable"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-436-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "record-only",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "scalar",
+              "value": 5
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 1
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-1",
+          "phase": "observe",
+          "time": 1
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 2
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-2",
+          "phase": "observe",
+          "time": 2
+        },
+        {
+          "op": "call",
+          "label": "r2",
+          "phase": "call",
+          "target": "f",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 3
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-10",
+          "phase": "observe",
+          "time": 10
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "throttle",
+        "revision": "dsa-436-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "852f45d618d02c53739e2ccc968e031c4599d9738d48d288147977e27cba94c1"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "throttle",
+        "signature": "throttle(fn,delay) -> callable"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-436-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "record-only",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "scalar",
+              "value": 4
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-2",
+          "phase": "observe",
+          "time": 2
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-4",
+          "phase": "observe",
+          "time": 4
+        },
+        {
+          "op": "call",
+          "label": "r2",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-8",
+          "phase": "observe",
+          "time": 8
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "throttle",
+        "revision": "dsa-436-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "852f45d618d02c53739e2ccc968e031c4599d9738d48d288147977e27cba94c1"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "throttle",
+        "signature": "throttle(fn,delay) -> callable"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-436-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "clockRevision": "native-microtask-virtual-timer-v1",
+      "actions": [
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "record-only",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            },
+            {
+              "kind": "scalar",
+              "value": 3
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "callable",
+          "save": "f"
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "advance",
+          "label": "time-7",
+          "phase": "observe",
+          "time": 7
+        },
+        {
+          "op": "call",
+          "label": "r1",
+          "phase": "call",
+          "target": "f",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "json-deep-equal",
+        "revision": "dsa-437-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "6b479c786ca5d1d663aeedc10c0379329502634bac7b8c75aaa4a0c354deb4d2"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "areDeeplyEqual",
+        "signature": "areDeeplyEqual(left,right) -> boolean"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-437-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-left",
+          "phase": "setup",
+          "save": "left",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "x",
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ],
+              [
+                "y",
+                {
+                  "kind": "array",
+                  "items": [
+                    {
+                      "kind": "scalar",
+                      "value": 2
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-right",
+          "phase": "setup",
+          "save": "right",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "y",
+                {
+                  "kind": "array",
+                  "items": [
+                    {
+                      "kind": "scalar",
+                      "value": 2
+                    }
+                  ]
+                }
+              ],
+              [
+                "x",
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ]
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "left"
+            },
+            {
+              "kind": "ref",
+              "handle": "right"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "left-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "left"
+        },
+        {
+          "op": "check",
+          "label": "right-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "right"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "json-deep-equal",
+        "revision": "dsa-437-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "6b479c786ca5d1d663aeedc10c0379329502634bac7b8c75aaa4a0c354deb4d2"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "areDeeplyEqual",
+        "signature": "areDeeplyEqual(left,right) -> boolean"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-437-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-left",
+          "phase": "setup",
+          "save": "left",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 1
+              },
+              {
+                "kind": "scalar",
+                "value": 3
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-right",
+          "phase": "setup",
+          "save": "right",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 3
+              },
+              {
+                "kind": "scalar",
+                "value": 1
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "left"
+            },
+            {
+              "kind": "ref",
+              "handle": "right"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "left-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "left"
+        },
+        {
+          "op": "check",
+          "label": "right-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "right"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "json-deep-equal",
+        "revision": "dsa-437-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "6b479c786ca5d1d663aeedc10c0379329502634bac7b8c75aaa4a0c354deb4d2"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "areDeeplyEqual",
+        "signature": "areDeeplyEqual(left,right) -> boolean"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-437-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-left",
+          "phase": "setup",
+          "save": "left",
+          "value": {
+            "kind": "scalar",
+            "value": null
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-right",
+          "phase": "setup",
+          "save": "right",
+          "value": {
+            "kind": "object",
+            "entries": []
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "left"
+            },
+            {
+              "kind": "ref",
+              "handle": "right"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "left-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "left"
+        },
+        {
+          "op": "check",
+          "label": "right-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "right"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "convert-object-to-json-string",
+        "revision": "dsa-438-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "4ae0ce4df53fdf84be32f98cc2fba3043f723c24350cd12f90c0eb7a36fc34ae"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "jsonStringify",
+        "signature": "jsonStringify(value) -> string"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-438-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-input",
+          "phase": "setup",
+          "save": "input",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "z",
+                {
+                  "kind": "scalar",
+                  "value": 2
+                }
+              ],
+              [
+                "a",
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ]
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "input"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "input"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "convert-object-to-json-string",
+        "revision": "dsa-438-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "4ae0ce4df53fdf84be32f98cc2fba3043f723c24350cd12f90c0eb7a36fc34ae"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "jsonStringify",
+        "signature": "jsonStringify(value) -> string"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-438-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-input",
+          "phase": "setup",
+          "save": "input",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": false
+              },
+              {
+                "kind": "scalar",
+                "value": null
+              },
+              {
+                "kind": "scalar",
+                "value": 3
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "input"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "input"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "convert-object-to-json-string",
+        "revision": "dsa-438-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "4ae0ce4df53fdf84be32f98cc2fba3043f723c24350cd12f90c0eb7a36fc34ae"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "jsonStringify",
+        "signature": "jsonStringify(value) -> string"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-438-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-input",
+          "phase": "setup",
+          "save": "input",
+          "value": {
+            "kind": "scalar",
+            "value": "\n"
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "input"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "input"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-of-objects-to-matrix",
+        "revision": "dsa-439-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9fe0fad491c87854e78387ec89eb978c0b70f0ab4dc33968a18b562407f5f5e0"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "objectsToMatrix",
+        "signature": "objectsToMatrix(objects) -> matrix"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-439-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-input",
+          "phase": "setup",
+          "save": "input",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "object",
+                "entries": [
+                  [
+                    "a",
+                    {
+                      "kind": "scalar",
+                      "value": 1
+                    }
+                  ],
+                  [
+                    "Z",
+                    {
+                      "kind": "object",
+                      "entries": [
+                        [
+                          "x",
+                          {
+                            "kind": "scalar",
+                            "value": 4
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "_",
+                    {
+                      "kind": "scalar",
+                      "value": 2
+                    }
+                  ]
+                ]
+              },
+              {
+                "kind": "object",
+                "entries": [
+                  [
+                    "a",
+                    {
+                      "kind": "scalar",
+                      "value": 3
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "input"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "input"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-of-objects-to-matrix",
+        "revision": "dsa-439-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9fe0fad491c87854e78387ec89eb978c0b70f0ab4dc33968a18b562407f5f5e0"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "objectsToMatrix",
+        "signature": "objectsToMatrix(objects) -> matrix"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-439-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-input",
+          "phase": "setup",
+          "save": "input",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "object",
+                "entries": []
+              },
+              {
+                "kind": "object",
+                "entries": []
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "input"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "input"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-of-objects-to-matrix",
+        "revision": "dsa-439-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9fe0fad491c87854e78387ec89eb978c0b70f0ab4dc33968a18b562407f5f5e0"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "objectsToMatrix",
+        "signature": "objectsToMatrix(objects) -> matrix"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-439-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-input",
+          "phase": "setup",
+          "save": "input",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "object",
+                "entries": [
+                  [
+                    "a",
+                    {
+                      "kind": "scalar",
+                      "value": ""
+                    }
+                  ]
+                ]
+              },
+              {
+                "kind": "object",
+                "entries": [
+                  [
+                    "b",
+                    {
+                      "kind": "scalar",
+                      "value": 2
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "input"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "input"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "differences-between-two-objects",
+        "revision": "dsa-440-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "245b3b0ab9f821eca11750125b0045b32a6a6b008be5969e92e8e54bb5e5d62f"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "objectDiff",
+        "signature": "objectDiff(left,right) -> diff"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-440-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-left",
+          "phase": "setup",
+          "save": "left",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "a",
+                {
+                  "kind": "scalar",
+                  "value": 2
+                }
+              ],
+              [
+                "b",
+                {
+                  "kind": "scalar",
+                  "value": 3
+                }
+              ]
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-right",
+          "phase": "setup",
+          "save": "right",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "a",
+                {
+                  "kind": "scalar",
+                  "value": 7
+                }
+              ],
+              [
+                "c",
+                {
+                  "kind": "scalar",
+                  "value": 4
+                }
+              ]
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "left"
+            },
+            {
+              "kind": "ref",
+              "handle": "right"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "left-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "left"
+        },
+        {
+          "op": "check",
+          "label": "right-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "right"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "differences-between-two-objects",
+        "revision": "dsa-440-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "245b3b0ab9f821eca11750125b0045b32a6a6b008be5969e92e8e54bb5e5d62f"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "objectDiff",
+        "signature": "objectDiff(left,right) -> diff"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-440-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-left",
+          "phase": "setup",
+          "save": "left",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 1
+              },
+              {
+                "kind": "scalar",
+                "value": 2
+              },
+              {
+                "kind": "scalar",
+                "value": 9
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-right",
+          "phase": "setup",
+          "save": "right",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 1
+              },
+              {
+                "kind": "scalar",
+                "value": 4
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "left"
+            },
+            {
+              "kind": "ref",
+              "handle": "right"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "left-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "left"
+        },
+        {
+          "op": "check",
+          "label": "right-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "right"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "differences-between-two-objects",
+        "revision": "dsa-440-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "245b3b0ab9f821eca11750125b0045b32a6a6b008be5969e92e8e54bb5e5d62f"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "objectDiff",
+        "signature": "objectDiff(left,right) -> diff"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-440-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-left",
+          "phase": "setup",
+          "save": "left",
+          "value": {
+            "kind": "scalar",
+            "value": null
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-right",
+          "phase": "setup",
+          "save": "right",
+          "value": {
+            "kind": "array",
+            "items": []
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "left"
+            },
+            {
+              "kind": "ref",
+              "handle": "right"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "left-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "left"
+        },
+        {
+          "op": "check",
+          "label": "right-unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "right"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "chunk-array",
+        "revision": "dsa-441-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "ac659dcba51ee00bb84e8cce1a0fb101ebd5af9b996bd0c301f51315ac54823f"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "chunk",
+        "signature": "chunk(array,size) -> newChunks"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-441-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 2
+              },
+              {
+                "kind": "scalar",
+                "value": 4
+              },
+              {
+                "kind": "scalar",
+                "value": 6
+              },
+              {
+                "kind": "scalar",
+                "value": 8
+              },
+              {
+                "kind": "scalar",
+                "value": 10
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "scalar",
+              "value": 2
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-chunks",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "chunk-array",
+        "revision": "dsa-441-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "ac659dcba51ee00bb84e8cce1a0fb101ebd5af9b996bd0c301f51315ac54823f"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "chunk",
+        "signature": "chunk(array,size) -> newChunks"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-441-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": []
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "scalar",
+              "value": 3
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-chunks",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "chunk-array",
+        "revision": "dsa-441-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "ac659dcba51ee00bb84e8cce1a0fb101ebd5af9b996bd0c301f51315ac54823f"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "chunk",
+        "signature": "chunk(array,size) -> newChunks"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-441-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-box",
+          "phase": "setup",
+          "save": "box",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "x",
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ]
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "ref",
+                "handle": "box"
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "scalar",
+              "value": 8
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-chunks",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "flatten-deeply-nested-array",
+        "revision": "dsa-442-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9eb6f7738a97f6706925682e2563757a7e5426af76d715911f5375419f2dc1a8"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "flatten",
+        "signature": "flatten(array,depth) -> newArray"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-442-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-inner",
+          "phase": "setup",
+          "save": "inner",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 3
+              }
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 1
+              },
+              {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "scalar",
+                    "value": 2
+                  },
+                  {
+                    "kind": "ref",
+                    "handle": "inner"
+                  }
+                ]
+              },
+              {
+                "kind": "scalar",
+                "value": 4
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "scalar",
+              "value": 1
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-array",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "flatten-deeply-nested-array",
+        "revision": "dsa-442-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9eb6f7738a97f6706925682e2563757a7e5426af76d715911f5375419f2dc1a8"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "flatten",
+        "signature": "flatten(array,depth) -> newArray"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-442-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-i0",
+          "phase": "setup",
+          "save": "i0",
+          "value": {
+            "kind": "array",
+            "items": []
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-i1",
+          "phase": "setup",
+          "save": "i1",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 1
+              }
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "ref",
+                "handle": "i0"
+              },
+              {
+                "kind": "ref",
+                "handle": "i1"
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "scalar",
+              "value": 0
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-array",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "flatten-deeply-nested-array",
+        "revision": "dsa-442-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9eb6f7738a97f6706925682e2563757a7e5426af76d715911f5375419f2dc1a8"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "flatten",
+        "signature": "flatten(array,depth) -> newArray"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-442-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-box",
+          "phase": "setup",
+          "save": "box",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "x",
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ]
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "ref",
+                "handle": "box"
+              },
+              {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "scalar",
+                    "value": 2
+                  }
+                ]
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            },
+            {
+              "kind": "scalar",
+              "value": 8
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "fresh",
+          "phase": "observe",
+          "check": "fresh-array",
+          "target": "result",
+          "against": "a"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-prototype-last",
+        "revision": "dsa-443-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8072c1d7e424479cc2b76bd769ed7263d05d740ba621489675abe33fbe81329e"
+      },
+      "entrypoint": {
+        "kind": "prototype",
+        "name": "installLast",
+        "signature": "installLast(); Array.prototype.last()"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-443-v2/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "install",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "discard"
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 5
+              },
+              {
+                "kind": "scalar",
+                "value": 0
+              }
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "method": "last",
+          "args": [],
+          "capture": "value"
+        },
+        {
+          "op": "prototype-check",
+          "label": "prototype",
+          "phase": "observe"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-prototype-last",
+        "revision": "dsa-443-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8072c1d7e424479cc2b76bd769ed7263d05d740ba621489675abe33fbe81329e"
+      },
+      "entrypoint": {
+        "kind": "prototype",
+        "name": "installLast",
+        "signature": "installLast(); Array.prototype.last()"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-443-v2/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "install",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "discard"
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": []
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "method": "last",
+          "args": [],
+          "capture": "value"
+        },
+        {
+          "op": "prototype-check",
+          "label": "prototype",
+          "phase": "observe"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-prototype-last",
+        "revision": "dsa-443-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8072c1d7e424479cc2b76bd769ed7263d05d740ba621489675abe33fbe81329e"
+      },
+      "entrypoint": {
+        "kind": "prototype",
+        "name": "installLast",
+        "signature": "installLast(); Array.prototype.last()"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-443-v2/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "install",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "discard"
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "undefined"
+              }
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "method": "last",
+          "args": [],
+          "capture": "value"
+        },
+        {
+          "op": "prototype-check",
+          "label": "prototype",
+          "phase": "observe"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "group-by",
+        "revision": "dsa-444-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "97cb4137010a3a4ca5c53558cb04fc133d8ec1d0a64c8e67a9198fb792a9d27d"
+      },
+      "entrypoint": {
+        "kind": "prototype",
+        "name": "installGroupBy",
+        "signature": "installGroupBy(); Array.prototype.groupBy(callback)"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-444-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "install",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "discard"
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 2
+              },
+              {
+                "kind": "scalar",
+                "value": 3
+              },
+              {
+                "kind": "scalar",
+                "value": 4
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "string-parity",
+            "arity": 1,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "method": "groupBy",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "null-proto",
+          "phase": "observe",
+          "check": "null-prototype",
+          "target": "result"
+        },
+        {
+          "op": "prototype-check",
+          "label": "prototype",
+          "phase": "observe"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "group-by",
+        "revision": "dsa-444-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "97cb4137010a3a4ca5c53558cb04fc133d8ec1d0a64c8e67a9198fb792a9d27d"
+      },
+      "entrypoint": {
+        "kind": "prototype",
+        "name": "installGroupBy",
+        "signature": "installGroupBy(); Array.prototype.groupBy(callback)"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-444-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "install",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "discard"
+        },
+        {
+          "op": "value",
+          "label": "v-box",
+          "phase": "setup",
+          "save": "box",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "x",
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ]
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "ref",
+                "handle": "box"
+              }
+            ]
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "constant-proto-key",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "method": "groupBy",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "null-proto",
+          "phase": "observe",
+          "check": "null-prototype",
+          "target": "result"
+        },
+        {
+          "op": "prototype-check",
+          "label": "prototype",
+          "phase": "observe"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "group-by",
+        "revision": "dsa-444-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "97cb4137010a3a4ca5c53558cb04fc133d8ec1d0a64c8e67a9198fb792a9d27d"
+      },
+      "entrypoint": {
+        "kind": "prototype",
+        "name": "installGroupBy",
+        "signature": "installGroupBy(); Array.prototype.groupBy(callback)"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-444-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "install",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "discard"
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": []
+          },
+          "protect": true,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "fail-if-called",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": false
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "method": "groupBy",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "fn"
+            }
+          ],
+          "capture": "value",
+          "save": "result"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "a"
+        },
+        {
+          "op": "check",
+          "label": "null-proto",
+          "phase": "observe",
+          "check": "null-prototype",
+          "target": "result"
+        },
+        {
+          "op": "prototype-check",
+          "label": "prototype",
+          "phase": "observe"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "check-if-object-instance-of-class",
+        "revision": "dsa-445-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "897f3ab561b2a9cc641a0251057401c06d66ed3c0418cc1be3056601b234b09f"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "checkIfInstanceOf",
+        "signature": "checkIfInstanceOf(value,constructor) -> boolean"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-445-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-ctor",
+          "phase": "setup",
+          "save": "ctor",
+          "value": {
+            "kind": "fixture",
+            "id": "home-number"
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 3
+            },
+            {
+              "kind": "ref",
+              "handle": "ctor"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "check-if-object-instance-of-class",
+        "revision": "dsa-445-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "897f3ab561b2a9cc641a0251057401c06d66ed3c0418cc1be3056601b234b09f"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "checkIfInstanceOf",
+        "signature": "checkIfInstanceOf(value,constructor) -> boolean"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-445-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-instance",
+          "phase": "setup",
+          "save": "instance",
+          "value": {
+            "kind": "fixture",
+            "id": "subclass-value"
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-ctor",
+          "phase": "setup",
+          "save": "ctor",
+          "value": {
+            "kind": "fixture",
+            "id": "subclass-base"
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "instance"
+            },
+            {
+              "kind": "ref",
+              "handle": "ctor"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "check-if-object-instance-of-class",
+        "revision": "dsa-445-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "897f3ab561b2a9cc641a0251057401c06d66ed3c0418cc1be3056601b234b09f"
+      },
+      "entrypoint": {
+        "kind": "function",
+        "name": "checkIfInstanceOf",
+        "signature": "checkIfInstanceOf(value,constructor) -> boolean"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-445-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-instance",
+          "phase": "setup",
+          "save": "instance",
+          "value": {
+            "kind": "fixture",
+            "id": "same-value"
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-ctor",
+          "phase": "setup",
+          "save": "ctor",
+          "value": {
+            "kind": "fixture",
+            "id": "same-other"
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "r0",
+          "phase": "call",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "instance"
+            },
+            {
+              "kind": "ref",
+              "handle": "ctor"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "call-function-with-custom-context",
+        "revision": "dsa-446-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "966828734ba2ceb5ded7df54fcb214d0d066b71955e4bed21411ee88d8114865"
+      },
+      "entrypoint": {
+        "kind": "prototype",
+        "name": "installCallWithContext",
+        "signature": "installCallWithContext(); Function.prototype.callWithContext(context,...args)"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-446-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "install",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "discard"
+        },
+        {
+          "op": "value",
+          "label": "v-box",
+          "phase": "setup",
+          "save": "box",
+          "value": {
+            "kind": "object",
+            "entries": [
+              [
+                "x",
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ]
+            ]
+          },
+          "protect": true,
+          "frozen": true
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "strict-return-this",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": true
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "fn",
+          "method": "callWithContext",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "box"
+            }
+          ],
+          "capture": "value"
+        },
+        {
+          "op": "check",
+          "label": "unchanged",
+          "phase": "observe",
+          "check": "unchanged",
+          "target": "box"
+        },
+        {
+          "op": "prototype-check",
+          "label": "prototype",
+          "phase": "observe"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "call-function-with-custom-context",
+        "revision": "dsa-446-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "966828734ba2ceb5ded7df54fcb214d0d066b71955e4bed21411ee88d8114865"
+      },
+      "entrypoint": {
+        "kind": "prototype",
+        "name": "installCallWithContext",
+        "signature": "installCallWithContext(); Function.prototype.callWithContext(context,...args)"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-446-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "install",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "discard"
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "strict-return-this",
+            "arity": 0,
+            "observeReceiver": true
+          },
+          "linkFunctionPrototype": true
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "fn",
+          "method": "callWithContext",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": null
+            }
+          ],
+          "capture": "value"
+        },
+        {
+          "op": "prototype-check",
+          "label": "prototype",
+          "phase": "observe"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "call-function-with-custom-context",
+        "revision": "dsa-446-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "966828734ba2ceb5ded7df54fcb214d0d066b71955e4bed21411ee88d8114865"
+      },
+      "entrypoint": {
+        "kind": "prototype",
+        "name": "installCallWithContext",
+        "signature": "installCallWithContext(); Function.prototype.callWithContext(context,...args)"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-446-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "install",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "discard"
+        },
+        {
+          "op": "value",
+          "label": "v-e",
+          "phase": "setup",
+          "save": "e",
+          "value": {
+            "kind": "object",
+            "entries": []
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "callback",
+          "label": "cb-fn",
+          "phase": "setup",
+          "save": "fn",
+          "spec": {
+            "id": "throw-known",
+            "arity": 0,
+            "observeReceiver": true,
+            "value": {
+              "kind": "ref",
+              "handle": "e"
+            }
+          },
+          "linkFunctionPrototype": true
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "fn",
+          "method": "callWithContext",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": 7
+            },
+            {
+              "kind": "scalar",
+              "value": 1
+            },
+            {
+              "kind": "scalar",
+              "value": 2
+            }
+          ],
+          "capture": "value"
+        },
+        {
+          "op": "prototype-check",
+          "label": "prototype",
+          "phase": "observe"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "event-emitter",
+        "revision": "dsa-447-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "fd7da391af81949c62e5e2a02c68dbfa7d7f69b405596932e42301f5671bc049"
+      },
+      "entrypoint": {
+        "kind": "class",
+        "name": "EventEmitter",
+        "signature": "new EventEmitter(); subscribe(name,callback)->{unsubscribe}; emit(name,args)->results"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-447-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "construct",
+          "label": "new-em",
+          "phase": "setup",
+          "save": "em",
+          "args": []
+        },
+        {
+          "op": "value",
+          "label": "v-e",
+          "phase": "setup",
+          "save": "e",
+          "value": {
+            "kind": "object",
+            "entries": []
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "emitter-setup",
+          "label": "listeners",
+          "phase": "setup",
+          "target": "em",
+          "mode": "duplicates"
+        },
+        {
+          "op": "method",
+          "label": "remove",
+          "phase": "call",
+          "target": "subscription-a",
+          "method": "unsubscribe",
+          "args": [],
+          "capture": "discard"
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "em",
+          "method": "emit",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": "evt"
+            },
+            {
+              "kind": "array",
+              "items": []
+            }
+          ],
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "event-emitter",
+        "revision": "dsa-447-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "fd7da391af81949c62e5e2a02c68dbfa7d7f69b405596932e42301f5671bc049"
+      },
+      "entrypoint": {
+        "kind": "class",
+        "name": "EventEmitter",
+        "signature": "new EventEmitter(); subscribe(name,callback)->{unsubscribe}; emit(name,args)->results"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-447-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "construct",
+          "label": "new-em",
+          "phase": "setup",
+          "save": "em",
+          "args": []
+        },
+        {
+          "op": "value",
+          "label": "v-e",
+          "phase": "setup",
+          "save": "e",
+          "value": {
+            "kind": "object",
+            "entries": []
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "emitter-setup",
+          "label": "listeners",
+          "phase": "setup",
+          "target": "em",
+          "mode": "snapshot"
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "em",
+          "method": "emit",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": "evt"
+            },
+            {
+              "kind": "array",
+              "items": []
+            }
+          ],
+          "capture": "value"
+        },
+        {
+          "op": "method",
+          "label": "r1",
+          "phase": "call",
+          "target": "em",
+          "method": "emit",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": "evt"
+            },
+            {
+              "kind": "array",
+              "items": []
+            }
+          ],
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "event-emitter",
+        "revision": "dsa-447-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "fd7da391af81949c62e5e2a02c68dbfa7d7f69b405596932e42301f5671bc049"
+      },
+      "entrypoint": {
+        "kind": "class",
+        "name": "EventEmitter",
+        "signature": "new EventEmitter(); subscribe(name,callback)->{unsubscribe}; emit(name,args)->results"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-447-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "construct",
+          "label": "new-em",
+          "phase": "setup",
+          "save": "em",
+          "args": []
+        },
+        {
+          "op": "value",
+          "label": "v-e",
+          "phase": "setup",
+          "save": "e",
+          "value": {
+            "kind": "object",
+            "entries": []
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "emitter-setup",
+          "label": "listeners",
+          "phase": "setup",
+          "target": "em",
+          "mode": "throws"
+        },
+        {
+          "op": "method",
+          "label": "r0",
+          "phase": "call",
+          "target": "em",
+          "method": "emit",
+          "args": [
+            {
+              "kind": "scalar",
+              "value": "evt"
+            },
+            {
+              "kind": "array",
+              "items": []
+            }
+          ],
+          "capture": "value"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-wrapper",
+        "revision": "dsa-448-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a5910796864935d6e68caad40ad4360b40ec6aa705591887ba939d3f0a4a2406"
+      },
+      "entrypoint": {
+        "kind": "class",
+        "name": "ArrayWrapper",
+        "signature": "new ArrayWrapper(values); numeric/string coercion"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-448-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "construct",
+          "label": "new-a",
+          "phase": "setup",
+          "save": "a",
+          "args": [
+            {
+              "kind": "array",
+              "items": [
+                {
+                  "kind": "scalar",
+                  "value": 2
+                },
+                {
+                  "kind": "scalar",
+                  "value": -1
+                },
+                {
+                  "kind": "scalar",
+                  "value": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "coerce",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "mode": "number"
+        },
+        {
+          "op": "coerce",
+          "label": "r1",
+          "phase": "call",
+          "target": "a",
+          "mode": "string"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-wrapper",
+        "revision": "dsa-448-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a5910796864935d6e68caad40ad4360b40ec6aa705591887ba939d3f0a4a2406"
+      },
+      "entrypoint": {
+        "kind": "class",
+        "name": "ArrayWrapper",
+        "signature": "new ArrayWrapper(values); numeric/string coercion"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-448-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "construct",
+          "label": "new-a",
+          "phase": "setup",
+          "save": "a",
+          "args": [
+            {
+              "kind": "array",
+              "items": []
+            }
+          ]
+        },
+        {
+          "op": "coerce",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "mode": "number"
+        },
+        {
+          "op": "coerce",
+          "label": "r1",
+          "phase": "call",
+          "target": "a",
+          "mode": "string"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "array-wrapper",
+        "revision": "dsa-448-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a5910796864935d6e68caad40ad4360b40ec6aa705591887ba939d3f0a4a2406"
+      },
+      "entrypoint": {
+        "kind": "class",
+        "name": "ArrayWrapper",
+        "signature": "new ArrayWrapper(values); numeric/string coercion"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-448-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-source",
+          "phase": "setup",
+          "save": "source",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 3
+              }
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "construct",
+          "label": "new-a",
+          "phase": "setup",
+          "save": "a",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "source"
+            }
+          ]
+        },
+        {
+          "op": "mutate",
+          "label": "mutation",
+          "phase": "call",
+          "target": "source",
+          "index": 0,
+          "value": {
+            "kind": "scalar",
+            "value": 9
+          }
+        },
+        {
+          "op": "coerce",
+          "label": "r0",
+          "phase": "call",
+          "target": "a",
+          "mode": "number"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "generate-fibonacci-sequence",
+        "revision": "dsa-449-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0df009afcf926028a61a948528ce85169a51a496ae86fb4ce0112a2020c55fb9"
+      },
+      "entrypoint": {
+        "kind": "generator",
+        "name": "fibonacci",
+        "signature": "fibonacci() -> native generator"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-449-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "iterator",
+          "save": "g"
+        },
+        {
+          "op": "next",
+          "label": "r0",
+          "phase": "call",
+          "target": "g"
+        },
+        {
+          "op": "next",
+          "label": "r1",
+          "phase": "call",
+          "target": "g"
+        },
+        {
+          "op": "next",
+          "label": "r2",
+          "phase": "call",
+          "target": "g"
+        },
+        {
+          "op": "next",
+          "label": "r3",
+          "phase": "call",
+          "target": "g"
+        },
+        {
+          "op": "next",
+          "label": "r4",
+          "phase": "call",
+          "target": "g"
+        },
+        {
+          "op": "next",
+          "label": "r5",
+          "phase": "call",
+          "target": "g"
+        },
+        {
+          "op": "next",
+          "label": "r6",
+          "phase": "call",
+          "target": "g"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "generate-fibonacci-sequence",
+        "revision": "dsa-449-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0df009afcf926028a61a948528ce85169a51a496ae86fb4ce0112a2020c55fb9"
+      },
+      "entrypoint": {
+        "kind": "generator",
+        "name": "fibonacci",
+        "signature": "fibonacci() -> native generator"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-449-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make-a",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "iterator",
+          "save": "a"
+        },
+        {
+          "op": "call",
+          "label": "make-b",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "iterator",
+          "save": "b"
+        },
+        {
+          "op": "next",
+          "label": "r0",
+          "phase": "call",
+          "target": "a"
+        },
+        {
+          "op": "next",
+          "label": "r1",
+          "phase": "call",
+          "target": "a"
+        },
+        {
+          "op": "next",
+          "label": "r2",
+          "phase": "call",
+          "target": "b"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "generate-fibonacci-sequence",
+        "revision": "dsa-449-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0df009afcf926028a61a948528ce85169a51a496ae86fb4ce0112a2020c55fb9"
+      },
+      "entrypoint": {
+        "kind": "generator",
+        "name": "fibonacci",
+        "signature": "fibonacci() -> native generator"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-449-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "iterator",
+          "save": "g"
+        },
+        {
+          "op": "return",
+          "label": "r0",
+          "phase": "call",
+          "target": "g",
+          "value": {
+            "kind": "scalar",
+            "value": "stop"
+          }
+        },
+        {
+          "op": "next",
+          "label": "r1",
+          "phase": "call",
+          "target": "g"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "nested-array-generator",
+        "revision": "dsa-450-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "953ea4dc237e7316d80fbf4cbf53a19f3a1a0736518c81e9d75ce74434a5c7f6"
+      },
+      "entrypoint": {
+        "kind": "generator",
+        "name": "inorderTraversal",
+        "signature": "inorderTraversal(nested) -> native generator"
+      },
+      "ordinal": 0,
+      "caseId": "dsa-450-v1/public/0",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "array",
+              "items": [
+                {
+                  "kind": "scalar",
+                  "value": 1
+                },
+                {
+                  "kind": "array",
+                  "items": [
+                    {
+                      "kind": "scalar",
+                      "value": 2
+                    },
+                    {
+                      "kind": "array",
+                      "items": [
+                        {
+                          "kind": "scalar",
+                          "value": 3
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "scalar",
+                  "value": 4
+                }
+              ]
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "iterator",
+          "save": "g"
+        },
+        {
+          "op": "next",
+          "label": "r0",
+          "phase": "call",
+          "target": "g"
+        },
+        {
+          "op": "next",
+          "label": "r1",
+          "phase": "call",
+          "target": "g"
+        },
+        {
+          "op": "next",
+          "label": "r2",
+          "phase": "call",
+          "target": "g"
+        },
+        {
+          "op": "next",
+          "label": "r3",
+          "phase": "call",
+          "target": "g"
+        },
+        {
+          "op": "next",
+          "label": "r4",
+          "phase": "call",
+          "target": "g"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "nested-array-generator",
+        "revision": "dsa-450-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "953ea4dc237e7316d80fbf4cbf53a19f3a1a0736518c81e9d75ce74434a5c7f6"
+      },
+      "entrypoint": {
+        "kind": "generator",
+        "name": "inorderTraversal",
+        "signature": "inorderTraversal(nested) -> native generator"
+      },
+      "ordinal": 1,
+      "caseId": "dsa-450-v1/public/1",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "value",
+          "label": "v-nested",
+          "phase": "setup",
+          "save": "nested",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 2
+              },
+              {
+                "kind": "scalar",
+                "value": 3
+              }
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "value",
+          "label": "v-a",
+          "phase": "setup",
+          "save": "a",
+          "value": {
+            "kind": "array",
+            "items": [
+              {
+                "kind": "scalar",
+                "value": 1
+              },
+              {
+                "kind": "ref",
+                "handle": "nested"
+              }
+            ]
+          },
+          "protect": false,
+          "frozen": false
+        },
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "ref",
+              "handle": "a"
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "iterator",
+          "save": "g"
+        },
+        {
+          "op": "next",
+          "label": "r0",
+          "phase": "call",
+          "target": "g"
+        },
+        {
+          "op": "mutate",
+          "label": "mutation",
+          "phase": "call",
+          "target": "nested",
+          "index": 0,
+          "value": {
+            "kind": "scalar",
+            "value": 9
+          }
+        },
+        {
+          "op": "next",
+          "label": "r1",
+          "phase": "call",
+          "target": "g"
+        }
+      ]
+    },
+    {
+      "format": "js-public-invocation-v1",
+      "binding": {
+        "slug": "nested-array-generator",
+        "revision": "dsa-450-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "953ea4dc237e7316d80fbf4cbf53a19f3a1a0736518c81e9d75ce74434a5c7f6"
+      },
+      "entrypoint": {
+        "kind": "generator",
+        "name": "inorderTraversal",
+        "signature": "inorderTraversal(nested) -> native generator"
+      },
+      "ordinal": 2,
+      "caseId": "dsa-450-v1/public/2",
+      "scriptRevision": "native-public-scripts-v1",
+      "callbackRevision": "native-public-callbacks-v1",
+      "observerRevision": "native-public-observer-v1",
+      "actions": [
+        {
+          "op": "call",
+          "label": "make",
+          "phase": "setup",
+          "target": "export",
+          "args": [
+            {
+              "kind": "array",
+              "items": []
+            }
+          ],
+          "receiver": {
+            "kind": "undefined"
+          },
+          "capture": "iterator",
+          "save": "g"
+        },
+        {
+          "op": "next",
+          "label": "r0",
+          "phase": "call",
+          "target": "g"
+        }
+      ]
+    }
+  ]
+}

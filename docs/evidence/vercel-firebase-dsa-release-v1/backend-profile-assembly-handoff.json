@@ -1,0 +1,45 @@
+{
+  "format": "feedcode-vercel-profile-assembly-v1",
+  "recordedAt": "2026-10-14T23:25:58.325270+00:00",
+  "status": "PURE_BUILDER_VERIFIED_NOT_PROVIDER_QUALIFIED",
+  "builder": "scripts/feedcode-vercel-profile.cjs",
+  "command": "node_modules/node/bin/node scripts/feedcode-vercel-profile.cjs json|native <actual-vcr-repository@sha256:actual-remote-manifest-digest>",
+  "entrySealStatus": "STABLE_RELEASED_R3_CRITICAL_FIX",
+  "entrySealSha256": "e42aae2054d689fc4b3043f200ddd57bb76a15013ca5c96153825026343df44d",
+  "files": {
+    "scripts/feedcode-vercel-profile.cjs": "4d45c86162f2c9fcb71cab4241f289680dfc962a17afc276cff78714cf519e0b",
+    ".ai-agent-kit/runtime/feedcode-vercel-image-v1/recipe.json": "131fabf03d84d99be5816e42d3fff4512ed0028cff68c9a54814497287a852bd",
+    ".ai-agent-kit/runtime/feedcode-vercel-native-image-v1/recipe.json": "3548d21f5fff5072a700bb24f2a0577817084161e90225869b57bdc93ac84154",
+    "functions/src/execution/runner-protocol.ts": "452ac995ba8dfae32d2b428427e7f800d07c6fe715f3b145c77c5156be0f6b1e",
+    "functions/src/execution/json-grader.ts": "c68a50171ff876f25ef5ab156fbed479b41afb3317e8f1387bf1c784d09b0b15",
+    "functions/src/execution/native-grader.ts": "0711bc2ade7623ba0f7cd0adbd149397b3a22f55ff786f31216535e668564392",
+    "functions/src/execution/vercel-start.ts": "a465b58d04edbb61f9c08d9d6816f92d14111e3d20b6d1cc97a85201a437aa14",
+    "functions/src/execution/vercel-transport.ts": "e1e4ec10c359496a65297a27e63194be247a9c5f033a036b65e470020f084859"
+  },
+  "derivedSourceHashes": {
+    "json": {
+      "entrypointHash": "183846f70e102a64468e2b50ee7b995639add3eea0a9cb4b90ed81e07c834f33",
+      "harnessHash": "9aa221a5b58ddd068053e2a4fa542798ef2de998ca7bca101f534a6690a38964",
+      "protocolHash": "1f5f528655518b97b80248b1760ddd9b20bdab7eb2cd8a3a647e46b68b70525e",
+      "resourceProfileHash": "6102d45936a684bc8024019ea7ef027e4ac953b11a0def93782c871255235489",
+      "startProtocolHash": "52b70c1427ea8d27e29fadd17303d29099e305607ea14c94d2a443b3871d6463",
+      "memoryEnforcementRevision": "9e3d17b9e3d32465032c58c4074139d2778131980763ebaea2cf9d47bd6ae802"
+    },
+    "native": {
+      "entrypointHash": "6e6764ee86532c06a1aee01d3e2d8a292d01d1a49b0ca7840aa7c3051120dde3",
+      "harnessHash": "40198b368528f87763e59c45d6f89a60ff11abdc6d857dc98fcb91b26fd5ae50",
+      "protocolHash": "eb1f029f496a42951d220cbed32a8baa8a09b84dcf8a4b4518d49dfae6c3600d",
+      "resourceProfileHash": "6102d45936a684bc8024019ea7ef027e4ac953b11a0def93782c871255235489",
+      "startProtocolHash": "56a5315f16362eb86799375a0aba416bdba1598a28cc31444027846e3a04ec0d",
+      "memoryEnforcementRevision": "9e3d17b9e3d32465032c58c4074139d2778131980763ebaea2cf9d47bd6ae802"
+    }
+  },
+  "notes": [
+    "Sample checks used syntactic digest values only; never run a sample image reference. CI must supply verified actual remote immutable digest.",
+    "entrypointHash is literal /opt/satscode/entrypoint shell bytes incl final LF. startProtocolHash separately binds direct Python START command body and source-owned fence/transport hashes.",
+    "harnessHash binds sorted full source asset table; imageDigest separately binds runtime executable bytes. protocolHash binds actual runner-protocol and kind-specific grader source bytes.",
+    "resourceProfileHash binds sin1, 1vCPU, observed required provider2048MiB, learner512MiB, 60s, nonpersistent/denyall/noports/nomounts and exact cgroup recipe.",
+    "No credential/network/SDK/provider call, qualification or billing finality is established by this builder."
+  ],
+  "previousEntrySealSha256": "661498adae1226889214fbbdfb30bc185c2117c5b1f6dc80691d8e0a11ad94fb"
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Feedcode · reCAPTCHA risk v1 · Design preview</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#f2f7f5;color:#0c1517;font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .tools{padding:16px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;border-bottom:1px solid #d4e0da;background:white}
+    .tools{flex-shrink:0}.tools strong{font-size:15px}.tools p{font-size:12px;color:#52685f;margin:4px 0 0;max-width:620px}.selectors{display:flex;gap:12px;flex-wrap:wrap}.selectors label{font-size:11px;color:#52685f;display:grid;gap:3px}
+    select{font:inherit;min-height:36px;border:1px solid #d4e0da;border-radius:6px;background:white;color:#0c1517;padding:5px 9px;max-width:230px}
+    iframe{display:block;flex:1 1 0;width:100%;height:0;min-height:0;border:0}select:focus-visible{outline:3px solid #08765d;outline-offset:2px}
+    @media(max-width:760px){.tools{padding:12px 16px;display:block}.selectors{margin-top:10px;gap:8px}.tools p{font-size:11px}.selectors label:first-child{flex:1}.selectors label:first-child select{width:100%}select{max-width:190px}.tools strong{font-size:14px}}
+  </style>
+</head>
+<body>
+  <header class="tools">
+    <div><strong id="previewTitle"></strong><p id="previewNote"></p></div>
+    <div class="selectors">
+      <label><span id="stateLabel"></span><select id="state">
+        <option value="normal"></option><option value="challenge" selected></option><option value="checking"></option><option value="verifying"></option><option value="expired"></option><option value="error"></option><option value="offline"></option><option value="limited"></option><option value="unknown"></option><option value="recovering"></option><option value="success"></option>
+      </select></label>
+      <label><span id="languageLabel"></span><select id="locale"><option value="vi">Tiếng Việt</option><option value="en">English</option></select></label>
+      <label><span id="themeLabel"></span><select id="theme"><option value="light"></option><option value="dark"></option></select></label>
+    </div>
+  </header>
+  <iframe id="preview" title="Bản minh họa xác minh khi gửi nội dung"></iframe>
+  <script>
+    const COPY = {
+      vi:{previewTitle:'Xác minh theo rủi ro · Bản thiết kế v1',previewNote:'Prototype độc lập. Không gửi dữ liệu, không tải Google. Khung challenge chỉ minh họa; vị trí và focus với Google thật chưa được xác minh.',stateLabel:'Trạng thái minh họa',languageLabel:'Ngôn ngữ',themeLabel:'Giao diện',light:'Sáng',dark:'Tối',iframeTitle:'Bản minh họa xác minh khi gửi nội dung',states:{normal:'Ít rủi ro · Không popup',challenge:'Cần xác minh',verifying:'Đang gửi sau xác minh',expired:'Xác minh hết hạn',error:'Không tải được xác minh',offline:'Mất kết nối',limited:'Tạm giới hạn gửi',unknown:'Chưa rõ kết quả gửi',success:'Đã gửi · Chờ duyệt'},brand:'Feedcode',nav:'Lộ trình',nav2:'Công ty',crumb:'Đóng góp cộng đồng',formTitle:'Chia sẻ trải nghiệm',formNote:'Xem lại nội dung trước khi gửi.',step:'3 / 3 · Xem lại',company:'Công ty',companyValue:'Công ty minh họa',headline:'Tiêu đề đánh giá',headlineValue:'Một môi trường giúp mình phát triển',bodyLabel:'Điểm bạn đánh giá cao',bodyValue:'Đồng đội hỗ trợ nhau và có thời gian trao đổi về giải pháp kỹ thuật.',ack:'Tôi đã đọc chính sách đóng góp.',send:'Gửi đánh giá',draft:'Nội dung đang nhập chỉ ở trang này.',title:'Xác minh để gửi',description:'Hoàn thành bước xác minh để gửi nội dung. Phần đang nhập vẫn được giữ.',provider:'Khu vực xác minh Google',providerNote:'Minh họa — không phải challenge thật',primary:'Xác minh và gửi',back:'Quay lại',close:'Đóng xác minh',pending:'Đang gửi…',pendingDescription:'Đã hoàn thành bước xác minh. Đang gửi nội dung của bạn.',expired:'Bước xác minh đã hết hạn. Xác minh lại để gửi.',verifyAgain:'Xác minh lại',error:'Chưa kết nối được bước xác minh. Phần đang nhập vẫn ở đây.',retry:'Thử lại',offline:'Bạn đang mất kết nối. Kết nối lại để gửi.',limited:'Chưa thể gửi lúc này. Phần đang nhập vẫn ở đây. Thử lại sau.',unknown:'Chưa xác nhận được kết quả gửi. Kiểm tra lại trước khi gửi tiếp.',checkResult:'Kiểm tra kết quả',success:'Đã gửi đánh giá, đang chờ duyệt.',privacyPrefix:'Được bảo vệ bằng reCAPTCHA.',privacy:'Quyền riêng tư',terms:'Điều khoản',googleSuffix:'của Google.',returnInfo:'Phần đang nhập vẫn ở đây.'},
+      en:{previewTitle:'Risk-based verification · Design v1',previewNote:'Standalone prototype. No data is sent and Google is not loaded. The challenge area is illustrative; real Google placement and focus are unverified.',stateLabel:'Preview state',languageLabel:'Language',themeLabel:'Appearance',light:'Light',dark:'Dark',iframeTitle:'Content submission verification preview',states:{normal:'Low risk · No popup',challenge:'Verification needed',verifying:'Sending after verification',expired:'Verification expired',error:'Verification unavailable',offline:'Offline',limited:'Sending temporarily limited',unknown:'Submission result unknown',success:'Sent · Awaiting moderation'},brand:'Feedcode',nav:'Roadmaps',nav2:'Companies',crumb:'Community contributions',formTitle:'Share your experience',formNote:'Review your content before sending.',step:'3 / 3 · Review',company:'Company',companyValue:'Example company',headline:'Review headline',headlineValue:'A place that helps me grow',bodyLabel:'What you appreciate',bodyValue:'Teammates support each other and make time to discuss technical solutions.',ack:'I have read the contribution policy.',send:'Send review',draft:'Your edits are only on this page.',title:'Verify before sending',description:'Complete verification to send your content. Your edits are still here.',provider:'Google verification area',providerNote:'Illustration — not a real challenge',primary:'Verify and send',back:'Back',close:'Close verification',pending:'Sending…',pendingDescription:'Verification is complete. Your content is being sent.',expired:'Verification expired. Verify again to send.',verifyAgain:'Verify again',error:'Verification could not connect. Your edits are still here.',retry:'Try again',offline:'You are offline. Reconnect to send.',limited:'Content cannot be sent right now. Your edits are still here. Try again later.',unknown:'The submission result could not be confirmed. Check before sending again.',checkResult:'Check result',success:'Review sent and awaiting moderation.',privacyPrefix:'Protected by reCAPTCHA.',privacy:'Privacy Policy',terms:'Terms of Service',googleSuffix:'apply.',returnInfo:'Your edits are still here.'}
+    };
+    COPY.vi.states.checking='Đang xác minh';COPY.en.states.checking='Verifying';
+    COPY.vi.checking='Đang xác minh…';COPY.en.checking='Verifying…';
+    COPY.vi.checkingDescription='Đang kiểm tra bước xác minh của bạn.';COPY.en.checkingDescription='Your verification is being checked.';
+    COPY.vi.states.recovering='Đang kiểm tra kết quả gửi';COPY.en.states.recovering='Checking submission result';
+    COPY.vi.recovering='Đang kiểm tra kết quả…';COPY.en.recovering='Checking result…';
+    COPY.vi.recoveringDescription='Đang kiểm tra nội dung đã được gửi hay chưa.';COPY.en.recoveringDescription='Checking whether your content was sent.';
+    const frame = document.getElementById('preview');
+    frame.srcdoc = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+      *{box-sizing:border-box}body{--ink:#0c1517;--muted:#52685f;--line:#d4e0da;--surface:#fff;--bg:#f2f7f5;--blue:#08765d;--accent-ink:#fff;--soft:#e3f3ec;margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+      body.dark{--ink:#f2f7f5;--muted:#a8bdb5;--line:#2b403b;--surface:#111e20;--bg:#0c1517;--blue:#65e7c2;--accent-ink:#0c1517;--soft:#142e28}
+      button,input,textarea{font:inherit}button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:10px 16px;font-weight:600;cursor:pointer}button.primary{background:var(--blue);color:var(--accent-ink);border-color:var(--blue)}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+      nav{height:70px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1100px)/2));gap:20px}nav strong{font-size:18px;letter-spacing:-.4px}nav div{display:flex;gap:24px;color:var(--muted);font-size:13px}
+      main{max-width:760px;padding:40px 24px;margin:auto}.crumb{color:var(--muted);font-size:12px;margin:0 0 16px}.form{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}.step{font-size:12px;color:var(--blue);margin:0 0 4px}h1{font-size:25px;line-height:1.3;letter-spacing:-.6px;margin:0 0 6px}.note{color:var(--muted);margin:0 0 24px}.fields label{display:grid;gap:7px;margin:18px 0;font-size:13px;font-weight:600}input,textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:var(--surface);color:var(--ink)}textarea{min-height:105px;resize:vertical}.ack{display:flex;gap:9px;align-items:center;font-size:13px;margin:20px 0}.ack input{width:17px;height:17px;accent-color:var(--blue)}.footer{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}.footer small{color:var(--muted);max-width:320px}#outcome{margin:14px 0 0;color:var(--blue);font-size:13px}
+      dialog{border:1px solid var(--line);border-radius:14px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px;color:var(--ink);background:var(--surface);box-shadow:0 24px 90px #0c151730}dialog::backdrop{background:#0c15174d;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}h2{margin:0;font-size:22px;line-height:1.35;letter-spacing:-.5px}#dialog-title:focus{outline:2px solid var(--blue);outline-offset:3px}.close{border:0;font-weight:400;font-size:24px;line-height:1;padding:0;min-width:44px;margin:-10px -12px -10px 0}.description{margin:12px 0 20px;color:var(--muted);font-size:14px}.provider{min-height:150px;border:1px dashed var(--line);border-radius:9px;background:var(--bg);display:grid;place-content:center;gap:8px;text-align:center;padding:20px;margin-bottom:22px}.provider strong{font-size:13px;font-weight:600}.provider small{font-size:12px;color:var(--muted)}.provider-symbol{font-size:30px;color:var(--blue);font-weight:500}.actions{display:flex;flex-direction:column;gap:8px}.actions button{width:100%}.actions .secondary{border:0;background:transparent;color:var(--muted)}.privacy{font-size:11px;line-height:1.7;color:var(--muted);text-align:center;margin:17px 0 0}.privacy a{text-decoration:underline;color:inherit}.status{display:flex;align-items:center;gap:10px;min-height:86px;color:var(--muted);font-size:13px}.spinner{width:18px;height:18px;flex-shrink:0;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}.provider[hidden],button[hidden],.status[hidden]{display:none}#privacy-prefix{display:block}
+      @keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+      @media(max-width:600px){nav{padding:0 18px;height:60px}nav div{gap:12px;font-size:11px}nav strong{font-size:16px}main{padding:24px 16px}.form{padding:20px}h1{font-size:22px}.footer{display:block}.footer small{display:block;margin-bottom:12px}.footer button{width:100%}dialog{padding:22px 20px}h2{font-size:21px}.provider{min-height:130px}}
+    </style></head><body><nav><strong data-copy="brand"></strong><div><span data-copy="nav"></span><span data-copy="nav2"></span></div></nav>
+      <main><p class="crumb" data-copy="crumb"></p><section class="form"><p class="step" data-copy="step"></p><h1 data-copy="formTitle"></h1><p class="note" data-copy="formNote"></p><div class="fields"><label><span data-copy="company"></span><input id="company" readonly></label><label><span data-copy="headline"></span><input id="headline"></label><label><span data-copy="bodyLabel"></span><textarea id="body"></textarea></label></div><label class="ack"><input id="ack" type="checkbox" checked><span data-copy="ack"></span></label><div class="footer"><small data-copy="draft"></small><button id="send" class="primary" data-copy="send"></button></div><p id="outcome" role="status" aria-live="polite"></p></section></main>
+      <dialog aria-labelledby="dialog-title" aria-describedby="dialog-description"><div class="dialog-head"><h2 id="dialog-title" tabindex="-1" autofocus></h2><button class="close" type="button">×</button></div><p id="dialog-description" class="description"></p><div id="provider" class="provider"><span class="provider-symbol" aria-hidden="true">↻</span><strong data-copy="provider"></strong><small data-copy="providerNote"></small></div><div id="pending" class="status" role="status" hidden><span class="spinner" aria-hidden="true"></span><span id="pending-text"></span></div><div class="actions"><button id="verify" class="primary"></button><button id="back" class="secondary" data-copy="back"></button></div><p class="privacy"><span id="privacy-prefix" data-copy="privacyPrefix"></span><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" data-copy="privacy"></a> · <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" data-copy="terms"></a> <span data-copy="googleSuffix"></span></p></dialog></body></html>`;
+    const stateControl = document.getElementById('state');
+    const localeControl = document.getElementById('locale');
+    const themeControl = document.getElementById('theme');
+    let initialized=false,nextSubmitState='challenge';
+    function render(){
+      if(!initialized)return;
+      const locale=localeControl.value,c=COPY[locale],state=stateControl.value,d=frame.contentDocument;
+      document.documentElement.lang=locale;d.documentElement.lang=locale;
+      for(const id of ['previewTitle','previewNote','stateLabel','languageLabel','themeLabel'])document.getElementById(id).textContent=c[id];
+      for(const option of stateControl.options)option.textContent=c.states[option.value];
+      for(const option of themeControl.options)option.textContent=c[option.value];
+      frame.title=c.iframeTitle;d.body.classList.toggle('dark',themeControl.value==='dark');
+      for(const el of d.querySelectorAll('[data-copy]'))el.textContent=c[el.dataset.copy];
+      d.getElementById('company').value=c.companyValue;
+      if(!d.getElementById('headline').dataset.edited)d.getElementById('headline').value=c.headlineValue;
+      if(!d.getElementById('body').dataset.edited)d.getElementById('body').value=c.bodyValue;
+      const dialog=d.querySelector('dialog'),verify=d.getElementById('verify'),description=d.getElementById('dialog-description'),activeControl=d.activeElement;
+      d.getElementById('send').disabled=nextSubmitState!=='unknown'&&!d.getElementById('ack').checked;
+      d.getElementById('send').textContent=nextSubmitState==='unknown'?c.checkResult:c.send;
+      d.querySelector('.close').setAttribute('aria-label',c.close);
+      d.getElementById('dialog-title').textContent=state==='verifying'?c.pending:state==='checking'?c.checking:state==='recovering'?c.recovering:['offline','limited','error','expired','unknown'].includes(state)?c.states[state]:c.title;
+      description.textContent=({expired:c.expired,error:c.error,offline:c.offline,limited:c.limited,unknown:c.unknown,verifying:c.pendingDescription,checking:c.checkingDescription,recovering:c.recoveringDescription})[state]||c.description;
+      d.getElementById('provider').hidden=state!=='challenge';
+      d.getElementById('pending').hidden=!['checking','verifying','recovering'].includes(state);
+      d.getElementById('pending-text').textContent=state==='checking'?c.checking:state==='recovering'?c.recovering:c.pending;
+      verify.hidden=['checking','verifying','recovering','offline','limited'].includes(state);
+      verify.textContent=({expired:c.verifyAgain,error:c.retry,unknown:c.checkResult})[state]||c.primary;
+      d.getElementById('back').textContent=c.back;
+      d.getElementById('outcome').textContent=state==='success'?c.success:'';
+      if(['normal','success'].includes(state)){if(dialog.open)dialog.close();}
+      else if(!dialog.open){frame.focus();dialog.showModal();}
+      if(dialog.open&&activeControl===verify&&verify.hidden)d.getElementById('dialog-title').focus();
+    }
+    function setState(value){stateControl.value=value;render();}
+    frame.addEventListener('load',()=>{
+      initialized=true;stateControl.value='challenge';nextSubmitState='challenge';const d=frame.contentDocument;
+      const back=()=>{if(['verifying','unknown','recovering'].includes(stateControl.value))nextSubmitState='unknown';setState('normal');d.getElementById('outcome').textContent=COPY[localeControl.value].returnInfo;(d.getElementById('send').disabled?d.getElementById('ack'):d.getElementById('send')).focus();};
+      d.querySelector('.close').addEventListener('click',back);d.getElementById('back').addEventListener('click',back);
+      d.querySelector('dialog').addEventListener('cancel',event=>{event.preventDefault();back();});
+      d.getElementById('send').addEventListener('click',()=>{if(nextSubmitState==='unknown')setState('recovering');else if(d.getElementById('ack').checked)setState(nextSubmitState);});
+      d.getElementById('verify').addEventListener('click',()=>{const state=stateControl.value;if(state==='unknown'){nextSubmitState='unknown';setState('recovering');}else if(state==='challenge')setState('checking');else if(['expired','error'].includes(state))setState('challenge');if(['checking','recovering'].includes(stateControl.value))d.getElementById('dialog-title').focus();});
+      d.getElementById('ack').addEventListener('change',render);
+      for(const id of ['headline','body'])d.getElementById(id).addEventListener('input',event=>{event.currentTarget.dataset.edited='true';});
+      render();
+    });
+    stateControl.addEventListener('change',()=>{const state=stateControl.value;nextSubmitState=['normal','success'].includes(state)?'success':['unknown','recovering','verifying'].includes(state)?'unknown':['offline','limited'].includes(state)?state:'challenge';render();});
+    for(const control of [localeControl,themeControl])control.addEventListener('change',render);
+  </script>
+</body>
+</html>

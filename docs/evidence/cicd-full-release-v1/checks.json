@@ -1,0 +1,76 @@
+[
+  {
+    "check": "release-tests",
+    "status": "PASSED",
+    "exitCode": 0,
+    "command": [
+      "node",
+      "--test",
+      "tests/release/core.test.mjs",
+      "tests/release/package.test.mjs",
+      "tests/release/preflight.test.mjs",
+      "tests/release/recovery.test.mjs",
+      "tests/release/source-readback.test.mjs",
+      "tests/release/workflow.test.mjs",
+      "scripts/production-config.test.mjs"
+    ]
+  },
+  {
+    "check": "workflow-lint",
+    "status": "PASSED",
+    "exitCode": 0,
+    "command": [
+      "actionlint",
+      ".github/workflows/release.yml"
+    ]
+  },
+  {
+    "check": "source-safety",
+    "status": "PASSED",
+    "exitCode": 0,
+    "command": [
+      "node",
+      "scripts/release/check.mjs"
+    ]
+  },
+  {
+    "check": "whitespace",
+    "status": "PASSED",
+    "exitCode": 0,
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ]
+  },
+  {
+    "check": "format",
+    "status": "PASSED",
+    "exitCode": 0,
+    "command": [
+      "node_modules/.bin/prettier",
+      "--check",
+      ".github/workflows/release.yml",
+      "scripts/release-gate.mjs",
+      "scripts/release/check.mjs",
+      "scripts/release/core.mjs",
+      "scripts/release/package.mjs",
+      "scripts/release/provider.mjs",
+      "scripts/release/publish.mjs",
+      "scripts/release/recover.mjs",
+      "scripts/release/run.mjs",
+      "scripts/release/smoke.mjs",
+      "tests/release/core.test.mjs",
+      "tests/release/fixtures.mjs",
+      "tests/release/mock-hosting.mjs",
+      "tests/release/package.test.mjs",
+      "tests/release/preflight.test.mjs",
+      "tests/release/recovery.test.mjs",
+      "tests/release/source-readback.test.mjs",
+      "tests/release/vitest.config.mjs",
+      "tests/release/workflow.test.mjs",
+      "docs/production-environment.md",
+      "docs/operations/cicd-full-release-v1.md"
+    ]
+  }
+]

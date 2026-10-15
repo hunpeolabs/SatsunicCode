@@ -1,0 +1,42 @@
+--- ai-builder.spec.ts cycle5
++++ ai-builder.spec.ts cycle6
+@@ -102,9 +102,11 @@
+   await page.setViewportSize({ width: 320, height: 900 });
+   const moduleUrl =
+     /\/(?:src\/features\/AiBuilderRoadmap\.tsx|assets\/AiBuilderRoadmap-[^/]+\.js)(?:\?.*)?$/;
+-  let requests = 0;
++  const manualRequests: string[] = [];
+   page.on("request", (request) => {
+-    if (moduleUrl.test(request.url())) requests++;
++    if (!moduleUrl.test(request.url())) return;
++    const nonce = new URL(request.url()).searchParams.get("ab-retry");
++    if (nonce) manualRequests.push(nonce);
+   });
+   const fail = (route: import("@playwright/test").Route) =>
+     route.abort("failed");
+@@ -116,11 +118,15 @@
+       exact: true,
+     }),
+   ).toBeVisible();
++  expect(manualRequests).toHaveLength(0);
+   for (let attempt = 1; attempt <= 3; attempt++) {
+     await page
+       .getByRole("button", { name: "Retry AI Builder", exact: true })
+       .click();
+-    await expect.poll(() => requests).toBe(attempt + 1);
++    // Firefox can request the original preload and import separately.
++    // Count actual manual retries, one fresh nonce and request per click.
++    await expect.poll(() => manualRequests.length).toBe(attempt);
++    expect(new Set(manualRequests).size).toBe(attempt);
+     await expect(page.locator("#existing-projects-title")).toBeVisible();
+     await expect(
+       page.getByRole("button", {
+@@ -130,7 +136,7 @@
+     ).toBeVisible();
+     await expect(page).toHaveURL(/keep=bounded/);
+   }
+-  expect(requests).toBe(4);
++  expect(manualRequests).toHaveLength(3);
+   await page.unroute(moduleUrl, fail);
+   await page.getByRole("button", { name: "Reload page", exact: true }).click();
+   const map = page.locator(".ab-map");

@@ -1,0 +1,5 @@
+# Human approval — offline-read delta v3
+
+Latest direct user reply: **“Apporved”** after the minimal two-line Account offline-read delta and63-case E2E/review proposal. This explicitly approves the plan `profile-progress-offline-read-delta-v3.md`, SHA256 `7a29ff71183466b90607724f08167a9f4bbd3ac6591127e15934282424befeee`. Scope: Account.tsx getDocsFromServer import/call, two Saved/Submissions real-SDK offline/native-reload E2E cases in progress.spec.ts, task-specific content/evidence/review. No Auth/Rules/backend/provider/deployment/production activation.
+
+Before Account SHA3312c47c1c0a03f25bda157e9732669259ee2fa8fad9386738632127e2824072 and progress SHA8b596320d59be83967fc5738893c58f1be5cd3cf0f1208c1667bfc2506b22a19 independently re-read. Intelligence is DEGRADED (healthy stale indexes); bounded current-source and installed SDK evidence applies. Coordinator explicitly granted these two source paths after AI Builder SETTLED; no runtime/CPU/browser started. Final review requires actual READY/current immutable proof.

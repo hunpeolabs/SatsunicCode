@@ -1,0 +1,36 @@
+# AI Builder curriculum v3 — integration plan and human authorization
+
+Plan: AI-BUILDER-CURRICULUM-v3. Date: 2026-10-13. Risk: medium, local educational execution only.
+
+Approval status: APPROVED by the human user in this task after the research package and integration plan were delivered. Exact request: “Hardness loop review thêm tất cả vào ai builder / Thêm review đánh giá kiểm chứng chất lượng tính dsasfy đủ cho đên khi nâng cấp toàn bộ bộ này xong vào ai builder”. This authorizes the researched curriculum upgrade and its review loop. It does not authorize deployment, paid AI requests, changes to existing projects, or production data access.
+
+## Verified baseline and intelligence
+
+Both CodeGraph and CocoIndex are READY/Current/healthPassed at task start. Structural lookup followed by semantic lookup traced pilot → native-dialog lesson/practice/prompt/check/source tabs and catalog → graph. Root is TypeScript strict, React 19, Vite 8, Node 22.22.2, Vitest and Playwright. The current pilot contains 42 bilingual lessons, 14 exercises and an intentionally incomplete in-memory model. Starter ZIP is deterministic and excludes the reference solution. No account, backend or database is connected to roadmap self-checks. The previous AI Builder owner is idle and released its writers; preserve its fallback/style recovery work. Other repository work remains concurrent.
+
+## Concrete implementation and boundaries
+
+1. `content/original/ai-builder/curriculum.json`: original compact VI/EN material for all 28 researched concepts, integrated by replacing two of the existing three lessons per node. Retain 42 lessons and the useful existing basics. Each node receives a three-step extension, fixtures, negative cases, recovery, rubric and transfer task. Do not change node identity, topology, position, phases or optional status.
+2. `content/original/ai-builder/lab/workshops/**`: 19 original bilingual workshop guides and fixtures, including five advanced optional exercises. Skill examples are project-local, hooks never execute a payload command, MCP is a bounded read-only stdio server, the workflow package verifies actual registration/disable, and the headless consumer separates process result from parsed payload. No global installs or settings. Tests validate actual processes and negative contracts; provider/client observations remain separately labelled.
+3. `content/original/ai-builder/lab/capstone/**`: an isolated complete local UI → session → HTTP validation/authorization → SQLite transaction → readback flow. Use Node's bundled SQLite (verified in 22.22.2) to avoid new dependencies, shared Firebase emulator changes and production access. This is the minimal implementation of R3's eight learning objectives, with a documented Firebase mapping as an optional later exercise, not a claim that Firebase integration ran. Bind only loopback. Use synthetic accounts, opaque expiring sessions, exact origin/host validation, bounded bodies/rate limits and temporary local databases. Supply deterministic API/concurrency/unknown-outcome, migration/resume, backup/restore and release/rollback drills. This capstone is an educational reference implementation with learner tasks; it is not a deployable auth service or production certification.
+4. `content/original/ai-builder/pilot.ts`, `packages/domain/src/ai-builder-catalog.ts`: compose the upgraded content and precise references, bump content version; keep stage-specific prompt scope and existing catalog contracts.
+5. `apps/web/src/features/AiBuilderRoadmap.tsx/.css`: show extensions within the existing Practice tab using compact progressive disclosure; retain five tabs and map-only layout. New links download the same regenerated starter. No List, About, extra sidebar narrative, grades or persisted progress.
+6. `scripts/build-ai-builder-lab.mjs`: include reviewed workshop and capstone source from an explicit allowlist, reject symlinks and outputs/answers; regenerate the ZIP. Existing model reference remains excluded. Workshop assessment keys are behind details/instructor fixtures, and explicitly distinguish worked reference capstone from unfinished starter.
+7. `tests/unit/ai-builder.test.ts`, new scoped workshop/capstone tests, `tests/e2e/ai-builder-v3.spec.ts`: verify content completeness, ZIP extraction and execution, all node links, privacy/permission/failure contracts, local UI persistence and VI/EN desktop/mobile/theme/keyboard behavior. Do not rewrite peer E2E cases or change shared runtime configuration.
+8. `docs/evidence/ai-builder/curriculum-v3/**`: impact baseline, mapping to every research unit/lab/workpackage, executed check evidence, complete changed-string inventory, product-content review, review cycles and completion report. Research v1 is immutable historical input, not implementation evidence.
+
+## End-to-end risks and acceptance
+
+- Same map and legacy project code; no app backend/schema/auth/Firestore/CI/dependency changes. SQLite files exist only in separately launched local lab directories and tests' unique temporary folders.
+- Core starter remains deliberately red. Its reference must satisfy all original checks; workshops/capstone have separate passing harnesses. Do not conflate passing reference with learner mastery.
+- 14 upgraded nodes / 28 mapped concepts / 19 runnable or artifact-based workshops / 57 input→expected research contracts / eight implemented capstone objectives. Fully bilingual instructions and recovery. Keep main lessons short; deeper content belongs in guides.
+- A hook fixture pass is not proof of a real Claude/Codex hook or model behavior. Actual provider/client execution, learner study and production readiness are outside the local deterministic acceptance and must remain unverified when not run.
+- Review → fix → focused verification → fresh complete review until no actionable in-scope blocker. Preserve each cycle. Test rendered desktop/mobile VI/EN, dark/light, keyboard, wrapping, downloads, lab API/DB failures/concurrency/recovery, backup/migration drills and release identities. No deploy.
+
+Profiles: universal, TypeScript/JavaScript, frontend HTML/CSS, web-app, API, database, concurrency, product-content and visual-design. Commands selected from current source: root `npm run typecheck`, focused Vitest, scoped Node test harnesses, isolated Vite build and Playwright. Restore/rollback uses lab-owned synthetic copies only. Rollback for app integration restores only this task's captured hunks; never reset the shared tree.
+
+Memory candidates: None. Usage and actual billed cost: Unavailable unless provider metadata becomes available.
+
+## Necessary regression-test adaptation (same approved behavior)
+
+Final regression exposed two obsolete v2 expectations: a hardcoded download-version string and a descendant details count that includes the newly approved workshop disclosure. Adapt only those assertions in `tests/e2e/ai-builder.spec.ts`: use the current catalog version and count the original direct-child hint/answer details. Keep every existing test and recovery/return/gesture assertion. This is required verification of the approved version/disclosure changes, not additional product scope. Preserve the exact baseline and bounded diff in evidence.

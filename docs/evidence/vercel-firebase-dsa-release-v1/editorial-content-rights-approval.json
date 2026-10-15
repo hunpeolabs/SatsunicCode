@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-10-14T20:08:40.834550+00:00",
+  "status": "HUMAN_CONTENT_AND_RIGHTS_APPROVED_CONDITIONAL_ON_TECHNICAL_GATES",
+  "questionId": "call_43ceef7ed099454699264317978cca72",
+  "answer": "Duyệt nội dung và xác nhận quyền sử dụng để xuất bản",
+  "approvedManifestSha256": "a1768d0519cca4c5fdd2210a05535e8f02dfcbdfeff1578ad55bc5a5fc0f371b",
+  "approvedSourceSealSha256": "e9b43c3404e4d9e7fa99022ee83677ee726646e7d67cbdebada11e8cdc50776d",
+  "scope": {
+    "problems": 450,
+    "localeRecords": 900,
+    "locales": [
+      "en",
+      "vi"
+    ],
+    "changedPublicFields": 16,
+    "contentV2Bindings": 11,
+    "retainHistoricalBindings": 11
+  },
+  "actorMapping": "Existing approved author-editor and independent-reviewer-publisher mapping; no new roles or duration",
+  "conditions": [
+    "Technical qualification, exact-candidate validation, legitimate Google/Auth/App Check sessions, grants and production readback remain mandatory",
+    "Use normal editorial handlers with stable UUIDs, revision checks and distinct authorized actor roles",
+    "No direct public-collection seeding, impersonation, invented approval receipts or grant extension"
+  ],
+  "metadataFollowThrough": "Owner may replace pending rights/outcome approval markers with this truthful human approval evidence, reseal execution manifest and changed payload UUIDs; preserve reviewed manifest and immutable content artifacts",
+  "productionPublished": false
+}

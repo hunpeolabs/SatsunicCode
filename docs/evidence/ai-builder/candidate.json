@@ -1,0 +1,41 @@
+{
+  "task": "AI-BUILDER-v1",
+  "commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "recorded_at": "2026-10-13T04:31:44.018Z",
+  "source_hashes": {
+    "apps/web/src/features/AiBuilderRoadmap.tsx": "290cd00def77009bb69f1f808e2da9b61d87ea0e8a97effe637cd375dbc8b26a",
+    "apps/web/src/features/AiBuilderRoadmap.css": "1b3577bee8f289aa2fb4d3faa651c079bf2795ba0e9fe9e519b71c546af0bb6f",
+    "apps/web/src/features/AiBuilderViewport.ts": "71fa57273e8cb0f5e47255d179507a43ad32ab4a0073359f58daeb2a6720bf4b",
+    "apps/web/src/features/Projects.tsx": "c58ec2c8b0bd777a061ff999a4ee3e47c7d492b34189187c722f70f72865760e",
+    "apps/web/src/components/SiteChrome.tsx": "0cc0fac44db94872152b053751bea574e57534a2cdbba7187ea0542b5ece3bb5",
+    "packages/domain/src/studio-site.ts": "c2474d261819cf161a54a44d93e25562f7e267a679b428ca5ebd2d6ba7025864",
+    "packages/domain/src/ai-builder-catalog.ts": "67efaf1cf0e3b16f57124140cb7197c24af307ceee069ba4b2455e1d2142b8a0",
+    "content/original/ai-builder/pilot.ts": "fb5483b16f2ee19c193f78be287a01eb82d8352f1af7c6247f735ee9d48d99c8",
+    "tests/unit/ai-builder.test.ts": "409de67ad09d28b5c904bd9562f4e8597c6b0349498327868a5ccb1becf540ee",
+    "tests/e2e/ai-builder.spec.ts": "fc88a1bf0ab142d4bb71e06561aa2656aa09031adaf0536c5a24f2897d9a47aa"
+  },
+  "shared_context_hashes": {
+    "apps/web/src/App.tsx": "034cd6cbac313c9ee2b4fe5c562587f5e8494dd19f8119282059191283f76953",
+    "apps/web/src/styles.css": "e287ae59a1544734ecf99f7dd31cc6deeed5ff6994955f546d1336e42626ad36",
+    "apps/web/src/hooks/useGraphViewport.ts": "2707415af31ccf4569954bc6e41826941a36dd5ecc97a098fd3e506beef64c2b",
+    "apps/web/src/studio/PublicContent.tsx": "f972bd6f4bc7e1c7e65750acf840348ff1537cdca35322e03716dbdf5718fe62"
+  },
+  "evidence_hashes": {
+    "browser-results.json": "b05ef0994f82ac580ae6ce7d306915859e201dd944975a3be3fd851b2ddea85c",
+    "layout-results.json": "a0e794bf27ad2b4076652ba83655d9da536794b39683921500f85b72694605e5",
+    "content-inventory.json": "0b49546f47b7755212ae8d63600955986eb0ec8e8f3437b43f55042911b417b8",
+    "product-content-review.md": "3d3922baf2543863188016b3090f9c1747094ea33ee66ee99403e537000f5bcc",
+    "quality-review.md": "332115cf70521ab35ed0bdb252e1a086093133d170ca55543cc28d912e4a3949",
+    "preservation.json": "e05821ce1b62132f081bdd3aeb02b5e2c9fb4a2f43fdcab18a3639403b8eb1f1",
+    "checks.json": "88538a880a54e5b72a000033f22eccd426cff862030659ce033aeadcb428d9f5",
+    "typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unit.log": "6710f0e30e3b88b5feeb99069479cc02d89798a509065c64ca71fbaacc70f3d3",
+    "format.log": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+    "build.log": "30e9a35e8eb478e37559aff194419891569c650aae01260e7c4f7e547bf0913b"
+  },
+  "qualifications": [
+    "Whole-file hashes identify the actual working candidate; App/header/global styles contain peer changes and are not attributed wholesale to AI Builder.",
+    "No commit/push/deployment. Dirty concurrent WIP preserved.",
+    "Feature-local viewport retains DSA gesture/lifecycle body exactly and shares exported zoom math; only local focus-pan API is added."
+  ]
+}

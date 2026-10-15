@@ -1,0 +1,39 @@
+import { it, expect } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/vitest/dist/index.js';
+import { writeFileSync, readFileSync } from 'node:fs';
+import { authoredProblems } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/content/original/dsa/authored';
+import { authoredKits } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/content/private/dsa/authored';
+import { javascript } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/content/original/js/public';
+const rows:any[]=[];
+const unwrap=(s:any):any=>s?._def?.schema?unwrap(s._def.schema):s;
+it('inspects every authored input contract and every starter without executing learner text',()=>{
+ for(const [i,p] of authoredProblems.entries()){
+  const k=authoredKits[i]!;expect(k.slug).toBe(p.slug);
+  const schema=unwrap(k.schema);const shape=schema?._def?.shape?.();const keys=shape?Object.keys(shape).sort():[];
+  const anchors:any={};for(const locale of ['en','vi'] as const){const match=p.statement[locale].match(/\{([a-zA-Z][a-zA-Z0-9]*(?:\s*,\s*[a-zA-Z][a-zA-Z0-9]*)*)\}/);anchors[locale]=match?match[1]!.split(',').map(x=>x.trim()).sort():null;}
+  const flags:any[]=[];
+  if(keys.length&&anchors.en&&JSON.stringify(keys)!==JSON.stringify(anchors.en)) flags.push({code:'INPUT_KEY_REVIEW',schemaKeys:keys,statementKeys:anchors.en});
+  if(anchors.en&&anchors.vi&&JSON.stringify(anchors.en)!==JSON.stringify(anchors.vi))flags.push({code:'BILINGUAL_INPUT_KEYS_DIFFER'});
+  const starters:any[]=[];
+  for(const [language,source] of Object.entries(p.starters)){
+   let valid=false;if(language==='python')valid=/def solve\(data\):/.test(source);
+   else if(language==='java')valid=/static Object solve\(Object data\)/.test(source);
+   else valid=/export function solve\(data(?:\s*:\s*Json)?\)/.test(source);
+   starters.push({language,entrypoint:'solve',valid});if(!valid)flags.push({code:'STARTER_SIGNATURE_MISMATCH',language});
+  }
+  rows.push({slug:p.slug,revision:p.revision,schemaKeys:keys,statementInputKeys:anchors,starters,flags,comparison:p.comparison});
+ }
+ for(const p of javascript){const starters:any[]=[];const flags:any[]=[];for(const [language,source]of Object.entries(p.starters)){
+  const declaration=source.match(/export (class|function\*?)\s+([A-Za-z_$][\w$]*)/);
+  const valid=declaration?.[2]===p.entrypoint.name&&(p.entrypoint.kind==='class'?declaration[1]==='class':p.entrypoint.kind==='generator'?declaration[1]==='function*':declaration[1]==='function');
+  starters.push({language,entrypoint:p.entrypoint.name,kind:p.entrypoint.kind,valid});if(!valid)flags.push({code:'STARTER_SIGNATURE_MISMATCH',language});
+ }rows.push({slug:p.slug,revision:p.revision,starters,flags,nativeContract:p.entrypoint});}
+ expect(rows).toHaveLength(450);
+ writeFileSync('/private/tmp/feedcode-publication-handler-check/editorial-contract-audit.json',JSON.stringify(rows,null,2)+'\n');
+ expect(rows.flatMap(r=>r.flags.filter((f:any)=>f.code==='STARTER_SIGNATURE_MISMATCH'||f.code==='BILINGUAL_INPUT_KEYS_DIFFER'))).toEqual([]);
+});
+it('independently verifies subsequence no-deletion and empty-string cases behind the Vietnamese ambiguity',()=>{
+ const kit=authoredKits.find(k=>k.slug==='is-subsequence')!;
+ for(const [input,expected] of [[{small:'abc',large:'abc'},true],[{small:'',large:''},true],[{small:'',large:'abc'},true],[{small:'ac',large:'abc'},true],[{small:'ca',large:'abc'},false]] as const){
+  expect(kit.reference(input)).toBe(expected);expect(kit.oracle(input)).toBe(expected);
+ }
+});

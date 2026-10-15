@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "task_id": "CICD-FULL-RELEASE-V2-UNBLOCK",
+  "status": "BLOCKED",
+  "latest_cycle": 4,
+  "source_manifest": "SOURCE-MANIFEST.json",
+  "local_prepare_review": "PASSED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "BLOCKED",
+      "summary": "Prepare slice implemented; full P0 and evidence acquisition unfinished."
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Local prepare authority controls; provider IAM and live security not certified."
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "81 release/config and 74 backend tests; root/functions typecheck; Functions build; bounded source review."
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Forged/expired/mismatched receipts and zero-provider prepare CLI rejection verified locally."
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Sanitized fail-closed records and qualification NOT_RUN; no deployment claims."
+    },
+    "product_content": {
+      "status": "BLOCKED",
+      "summary": "Current rendered changed admission/data states not verified; product-content-review.md."
+    },
+    "production_readiness": {
+      "status": "BLOCKED",
+      "summary": "No provider qualification, signed producer/acquisition, full acceptance or first backend deployment."
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Existing contracts and closed defaults retained; documented remaining choices."
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "BLOCKED",
+      "findings": [
+        "P1 AST consumer discovery bypass",
+        "P1 bootstrap scope/freshness",
+        "P2 next-actions quota",
+        "P2 signed acquisition missing"
+      ],
+      "fixes": [
+        "AST discovery every scoped source",
+        "Receipt authority/freshness/scope and signed runtime digest",
+        "Existing read admission reused"
+      ],
+      "remaining": [
+        "signed acquisition"
+      ]
+    },
+    {
+      "cycle": 2,
+      "decision": "BLOCKED",
+      "findings": [
+        "P1 exported preflight plain-object admission",
+        "P2 mutable record/test seam"
+      ],
+      "fixes": [
+        "Private brand and frozen successful result",
+        "Stored receipt clones"
+      ]
+    },
+    {
+      "cycle": 3,
+      "decision": "PASSED_LOCAL_ONLY",
+      "findings": [
+        "Deferred preflight input binding"
+      ],
+      "fixes": [
+        "Frozen manifest clone and runtime/manifest equality"
+      ]
+    },
+    {
+      "cycle": 4,
+      "decision": "PASSED_LOCAL_ONLY",
+      "findings": [],
+      "full_goal": "BLOCKED"
+    }
+  ],
+  "limitations": [
+    "DEGRADED repository intelligence",
+    "ai-agent-kit runtime CLI unavailable; manual record, not conformance",
+    "Independent reviewer read source but did not rerun parent tests",
+    "Injected verifier unit seam is trusted test code, not cryptographic qualification",
+    "Shared dirty WIP retained"
+  ],
+  "remaining": [
+    "signed evidence producer/acquisition and entitlement",
+    "P0 provider/schema/model/budget choices and source implementation",
+    "provider qualification and authenticated product acceptance",
+    "restore/recovery proof",
+    "exact separate first-backend deployment authorization"
+  ],
+  "token_usage": "Unavailable",
+  "actual_cost": "Unavailable",
+  "memory_candidates": "None"
+}

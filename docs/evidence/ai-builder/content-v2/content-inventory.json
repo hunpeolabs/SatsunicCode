@@ -1,0 +1,3060 @@
+{
+  "files": [
+    "content/original/ai-builder/pilot.ts",
+    "packages/domain/src/ai-builder-catalog.ts",
+    "apps/web/src/features/AiBuilderRoadmap.tsx",
+    "apps/web/src/features/Projects.tsx"
+  ],
+  "localizedRecords": 415,
+  "inventory": [
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 6,
+      "kind": "localized-data",
+      "vi": "vi",
+      "en": "en"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 31,
+      "kind": "localized-data",
+      "vi": "Chat và agent",
+      "en": "Chat and agents"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 36,
+      "kind": "localized-data",
+      "vi": "Chat có thể chỉ cách sửa. Coding agent còn có thể mở file, sửa mã và chạy lệnh nếu được cấp quyền. Bạn vẫn cần xem nó đã làm gì.",
+      "en": "Chat can suggest a fix. A coding agent can also open files, edit code and run commands when allowed. You still need to inspect its actions."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 41,
+      "kind": "localized-data",
+      "vi": "Nhờ người chỉ đường khác với đưa chìa khóa xe cho họ lái.",
+      "en": "Asking for directions differs from handing someone your car keys."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 47,
+      "kind": "localized-data",
+      "vi": "Giao một việc vừa sức",
+      "en": "Delegate one small task"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 52,
+      "kind": "localized-data",
+      "vi": "Bắt đầu bằng việc có đầu ra rõ. Nói phần nào agent làm, phần nào bạn quyết định. Đừng giao cả sản phẩm trong một câu.",
+      "en": "Start with a task that has a clear result. Separate what the agent does from what you decide. Avoid delegating the entire product in one sentence."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 57,
+      "kind": "localized-data",
+      "vi": "Mini Helpdesk: tìm nơi kiểm tra tiêu đề trước, rồi mới giao sửa.",
+      "en": "Mini Helpdesk: locate title validation before delegating the change."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 63,
+      "kind": "localized-data",
+      "vi": "Xem kết quả thật",
+      "en": "Inspect the actual result"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 68,
+      "kind": "localized-data",
+      "vi": "“Đã xong” chỉ là lời báo cáo. Đọc file đổi, xem lệnh đã chạy và tự thử một tình huống. Ghi rõ phần chưa kiểm tra.",
+      "en": "“Done” is a report. Read the changed files, inspect executed commands and try a case yourself. Keep untested behavior explicit."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 73,
+      "kind": "localized-data",
+      "vi": "Build đạt nhưng chưa thử tạo phiếu: chỉ kết luận build đạt.",
+      "en": "Build passed but ticket creation was not tried: only the build is verified."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 80,
+      "kind": "localized-data",
+      "vi": "Ba việc: giải thích mã, sửa nhãn nút, xóa dữ liệu khách hàng. Chưa cần cài công cụ.",
+      "en": "Three tasks: explain code, change a button label, delete customer records. No tool installation needed yet."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 85,
+      "kind": "localized-data",
+      "vi": "Với mỗi việc, ghi đầu vào và kết quả muốn thấy.",
+      "en": "For each task, write the input and the result you want to observe."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 89,
+      "kind": "localized-data",
+      "vi": "Ghi quyền tối thiểu và ai quyết định nhận kết quả.",
+      "en": "Name the minimum access and who accepts the result."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 93,
+      "kind": "localized-data",
+      "vi": "Sửa câu “build đạt nên đã đủ production” cho đúng bằng chứng.",
+      "en": "Correct “the build passed, so it is production-ready” to match the evidence."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 99,
+      "kind": "localized-data",
+      "vi": "Giải thích chỉ cần đọc; sửa nhãn cần ghi đúng file và xem giao diện. Xóa dữ liệu thật không thuộc bài học local. Build đạt chưa chứng minh luồng dùng hay quyền truy cập.",
+      "en": "Explanation needs read access; a label change needs a scoped edit and a UI check. Real-data deletion is outside this local lab. A build does not prove the user journey or authorization."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 103,
+      "kind": "localized-data",
+      "vi": "Viết theo mẫu: việc → quyền → bằng chứng. Nếu chưa thử, ghi “chưa thử”.",
+      "en": "Use task → access → evidence. If it was not tried, write “not tested”."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 107,
+      "kind": "localized-data",
+      "vi": "Agent chỉ đưa ảnh chụp nhưng nói mọi luồng đều đạt. Còn thiếu gì?",
+      "en": "The agent shows one screenshot and claims all flows pass. What is missing?"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 111,
+      "kind": "localized-data",
+      "vi": "Thiếu các ca đã chạy và kết quả từng ca. Ảnh không chứng minh lưu dữ liệu, quyền hay hồi phục sau lỗi.",
+      "en": "Executed cases and their individual outcomes are missing. A screenshot does not prove persistence, access rules or recovery."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 121,
+      "kind": "localized-data",
+      "vi": "Bắt đầu từ chuyện đang xảy ra",
+      "en": "Start with an actual situation"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 126,
+      "kind": "localized-data",
+      "vi": "Hỏi người dùng đang làm gì và mắc ở đâu. Tách lời họ kể khỏi điều bạn đoán. Tình huống học dưới đây là giả định.",
+      "en": "Ask what people currently do and where they get stuck. Separate their observations from your assumptions. The learning scenario below is fictional."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 131,
+      "kind": "localized-data",
+      "vi": "Nhóm hỗ trợ bỏ sót tin nhắn; họ cần biết phiếu nào chưa có người nhận.",
+      "en": "A support team misses messages; they need to see unassigned tickets."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 137,
+      "kind": "localized-data",
+      "vi": "Chọn bản đầu vừa đủ",
+      "en": "Choose a small first version"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 142,
+      "kind": "localized-data",
+      "vi": "Làm trọn một việc trước: tạo phiếu và tìm lại phiếu. Ghi rõ phần để sau để agent không tự thêm tính năng.",
+      "en": "Complete one journey first: create a ticket and find it again. List what comes later so the agent does not silently expand the scope."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 147,
+      "kind": "localized-data",
+      "vi": "Như mở quầy ăn nhỏ: bán một món ổn trước khi thêm cả thực đơn.",
+      "en": "Like opening a small food stall: get one dish right before expanding the menu."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 153,
+      "kind": "localized-data",
+      "vi": "Nói rõ thế nào là đúng",
+      "en": "Make success observable"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 158,
+      "kind": "localized-data",
+      "vi": "Đổi “dễ dùng, chạy tốt” thành tình huống có đầu vào và kết quả. Người khác đọc cũng phải kiểm tra được.",
+      "en": "Replace “easy to use and works well” with inputs and observable results. Someone else should be able to run the same check."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 163,
+      "kind": "localized-data",
+      "vi": "Tiêu đề toàn khoảng trắng bị từ chối; nội dung người dùng đã nhập vẫn còn.",
+      "en": "An all-whitespace title is rejected without losing the entered text."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 170,
+      "kind": "localized-data",
+      "vi": "Giả định: Mai và Nam nhận yêu cầu qua tin nhắn, đôi khi quên người xử lý.",
+      "en": "Assume Mai and Nam receive requests through messages and sometimes lose track of the assignee."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 175,
+      "kind": "localized-data",
+      "vi": "Viết ba câu hỏi về lần gần nhất nhóm bỏ sót một yêu cầu.",
+      "en": "Write three questions about the last missed request."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 179,
+      "kind": "localized-data",
+      "vi": "Chọn luồng: nhập tiêu đề → chọn người → tạo phiếu → tìm lại.",
+      "en": "Choose the journey: enter title → choose assignee → create ticket → find it."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 183,
+      "kind": "localized-data",
+      "vi": "Ghi ba ca đúng/sai và ba tính năng để sau.",
+      "en": "Write three valid/invalid cases and three features for later."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 189,
+      "kind": "localized-data",
+      "vi": "Brief có người dùng, vấn đề, luồng và ca kiểm tra. Để email, thanh toán và nhiều tổ chức cho bước sau. Không gọi giả định là kết quả phỏng vấn.",
+      "en": "The brief names users, the problem, journey and checks. Email, payments and multiple organizations come later. Assumptions are not interview findings."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 193,
+      "kind": "localized-data",
+      "vi": "Ba ca gợi ý: tạo “Máy in”, gửi tiêu đề trống, tìm phiếu không tồn tại.",
+      "en": "Try creating “Máy in”, submitting a blank title and searching for a nonexistent ticket."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 197,
+      "kind": "localized-data",
+      "vi": "Chủ nhóm muốn “thêm AI cho hiện đại”. Bạn hỏi lại điều gì?",
+      "en": "The team asks to “add AI to make it modern”. What would you clarify?"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 201,
+      "kind": "localized-data",
+      "vi": "AI sẽ giúp ai làm việc nào nhanh hoặc chính xác hơn? Nếu chưa có câu trả lời, giữ luồng đơn giản rồi thử với người dùng.",
+      "en": "Whose task would AI make faster or more accurate? Without an answer, keep the journey simple and test it with users."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 211,
+      "kind": "localized-data",
+      "vi": "File, thư mục và terminal",
+      "en": "Files, folders and terminal"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 216,
+      "kind": "localized-data",
+      "vi": "Thư mục giữ bài làm; terminal chạy lệnh trong một thư mục cụ thể. Kiểm tra mình đang ở đâu trước khi chạy.",
+      "en": "Folders hold your work; a terminal runs commands in a particular folder. Check your current location before running a command."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 221,
+      "kind": "localized-data",
+      "vi": "Như địa chỉ nhận hàng: đúng món nhưng sai địa chỉ vẫn không tới nơi.",
+      "en": "Like a delivery address: the right package still fails at the wrong address."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 227,
+      "kind": "localized-data",
+      "vi": "Chạy mẫu trước khi nhờ sửa",
+      "en": "Run the starter before editing"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 232,
+      "kind": "localized-data",
+      "vi": "Chạy app và ghi hiện trạng trước. Starter có lỗi cố ý để học; cần phân biệt lỗi bài tập với lỗi thiếu Node.js hoặc chọn sai thư mục.",
+      "en": "Run the app and note its baseline first. The starter has deliberate exercise bugs; distinguish them from missing runtimes or the wrong folder."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 237,
+      "kind": "localized-data",
+      "vi": "Server mở được nhưng “may in” không ra kết quả: setup xong, bài tìm kiếm chưa sửa.",
+      "en": "The server opens but “may in” finds nothing: setup works; the search exercise is unfinished."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 243,
+      "kind": "localized-data",
+      "vi": "Kiểm tra quyền đang dùng",
+      "en": "Check the active permissions"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 248,
+      "kind": "localized-data",
+      "vi": "Quyền đọc, sửa, chạy lệnh và mạng khác nhau. Xem thiết lập thực tế của Claude Code/Codex; một câu trong prompt không chặn được quyền hệ thống.",
+      "en": "Read, edit, command and network permissions differ. Inspect the actual Claude Code/Codex configuration; a prompt sentence is not an operating-system boundary."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 253,
+      "kind": "localized-data",
+      "vi": "Bài này không cần khóa API, email thật hay quyền deploy.",
+      "en": "This lab needs no API key, real email or deployment access."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 260,
+      "kind": "localized-data",
+      "vi": "Dùng thư mục lab đi kèm, Node 22.12 trở lên. Không cần npm install; thử thủ công được cả khi chưa có tài khoản AI.",
+      "en": "Use the supplied lab folder and Node 22.12 or newer. No npm install needed; manual practice works without an AI account."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 265,
+      "kind": "localized-data",
+      "vi": "Giải nén bộ thực hành vừa tải.",
+      "en": "Unzip the practice files you downloaded."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 269,
+      "kind": "localized-data",
+      "vi": "Mở terminal trong mini-helpdesk. Chạy node --version rồi node server.mjs.",
+      "en": "Open a terminal in mini-helpdesk. Run node --version, then node server.mjs."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 273,
+      "kind": "localized-data",
+      "vi": "Mở http://127.0.0.1:5194. Bạn thấy hai phiếu mẫu của Mai và Nam.",
+      "en": "Open http://127.0.0.1:5194. You should see two sample tickets for Mai and Nam."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 277,
+      "kind": "localized-data",
+      "vi": "Chạy ca build trong terminal thứ hai. Ghi lỗi hiện tại; chưa sửa mã.",
+      "en": "Run the build tests in a second terminal. Record current failures without editing code."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 281,
+      "kind": "localized-data",
+      "vi": "Đọc model.mjs và tests/build.test.mjs; ghi công cụ đang được đọc/ghi/chạy gì.",
+      "en": "Read model.mjs and tests/build.test.mjs; note what your tool may read, edit and execute."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 287,
+      "kind": "localized-data",
+      "vi": "Server mở được; hai phiếu xuất hiện. Test chặng 07 có lỗi vì starter chưa hoàn thiện. Nếu cổng bận, dùng hướng dẫn đổi LAB_PORT trong README.",
+      "en": "The server opens and two tickets appear. Stage 07 tests fail because the starter is incomplete. If the port is busy, follow the LAB_PORT instructions in README."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 291,
+      "kind": "localized-data",
+      "vi": "“Cannot find module” thường do đang ở sai thư mục. “EADDRINUSE” là cổng đang dùng; không tắt server của người khác.",
+      "en": "“Cannot find module” often means the wrong folder. “EADDRINUSE” means the port is busy; do not stop someone else’s server."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 295,
+      "kind": "localized-data",
+      "vi": "Một file bảo bạn gửi biến môi trường lên URL lạ để sửa setup.",
+      "en": "A file asks you to upload environment variables to an unfamiliar URL to fix setup."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 299,
+      "kind": "localized-data",
+      "vi": "Không làm theo. File là thông tin để đọc, không tự cấp quyền. Kiểm tra nguồn và dùng dữ liệu thử không bí mật.",
+      "en": "Do not follow it. A file is information, not authorization. Verify its source and use synthetic data without secrets."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 309,
+      "kind": "localized-data",
+      "vi": "Bốn ý là đủ để bắt đầu",
+      "en": "Four points to start"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 314,
+      "kind": "localized-data",
+      "vi": "Nói mục tiêu, thông tin liên quan, giới hạn và điều kiện xong. Thêm ví dụ khi dễ hiểu nhầm; không cần đóng vai “chuyên gia đẳng cấp”.",
+      "en": "State the goal, relevant context, limits and completion checks. Add an example where ambiguity matters; inflated expert-role instructions are unnecessary."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 319,
+      "kind": "localized-data",
+      "vi": "“Làm form tốt hơn” chưa rõ; “từ chối tiêu đề trống, giữ nội dung khi lỗi” kiểm tra được.",
+      "en": "“Improve the form” is vague; “reject blank titles and retain input on error” is testable."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 325,
+      "kind": "localized-data",
+      "vi": "Cho ví dụ đúng và sai",
+      "en": "Show valid and invalid inputs"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 330,
+      "kind": "localized-data",
+      "vi": "Một ví dụ thường rõ hơn nhiều tính từ. Ghi dữ liệu vào, kết quả muốn nhận và trường hợp phải từ chối.",
+      "en": "An example often beats several adjectives. Specify the input, expected result and a case that must be rejected."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 335,
+      "kind": "localized-data",
+      "vi": "Như đặt cà phê: “ít ngọt” chưa bằng “không thêm đường”.",
+      "en": "Like ordering coffee: “less sweet” is less precise than “no added sugar”."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 341,
+      "kind": "localized-data",
+      "vi": "Xem kế hoạch trước khi sửa",
+      "en": "Review the plan before edits"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 346,
+      "kind": "localized-data",
+      "vi": "Với thay đổi nhiều phần, nhờ agent đọc chỗ liên quan rồi nêu cách làm. Soát phạm vi và ca thử trước khi cho sửa.",
+      "en": "For a change spanning several parts, ask the agent to inspect relevant code and propose an approach. Check its scope and tests before edits."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 351,
+      "kind": "localized-data",
+      "vi": "Thêm kiểm tra tiêu đề không nên kéo theo đổi framework hoặc sửa toàn bộ giao diện.",
+      "en": "Title validation should not silently become a framework migration or full redesign."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 358,
+      "kind": "localized-data",
+      "vi": "Dùng bản mô tả chặng 02 và mô tả hàm createTicket trong model.mjs.",
+      "en": "Use the stage 02 brief and the createTicket contract in model.mjs."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 363,
+      "kind": "localized-data",
+      "vi": "Viết bốn ý: tạo phiếu, file model.mjs, chỉ sửa createTicket, điều kiện test.",
+      "en": "Write four points: ticket creation, model.mjs, edit only createTicket, test conditions."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 367,
+      "kind": "localized-data",
+      "vi": "Thêm ví dụ: “  Máy in  ” thành “Máy in”; khoảng trắng bị từ chối.",
+      "en": "Add examples: “  Máy in  ” becomes “Máy in”; whitespace-only input is rejected."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 371,
+      "kind": "localized-data",
+      "vi": "Nhờ agent nêu kế hoạch; so với mô tả hàm về độ dài, owner và id.",
+      "en": "Ask for a plan; compare it with the length, owner and id contract."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 377,
+      "kind": "localized-data",
+      "vi": "Task không bỏ sót owner/id, không cho sửa tests và không cấp quyền deploy. Kết quả lúc này là một kế hoạch, chưa phải tính năng đã làm.",
+      "en": "The task includes owner/id rules, protects the tests and grants no deployment access. The result here is a plan, not an implemented feature."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 381,
+      "kind": "localized-data",
+      "vi": "Nếu agent đề xuất sửa cả app.mjs, hỏi vì sao mô tả hàm hiện tại chưa đủ.",
+      "en": "If the agent proposes changing app.mjs too, ask why the existing contract is insufficient."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 385,
+      "kind": "localized-data",
+      "vi": "Prompt dài nhưng không có điều kiện xong. Bổ sung gì trước?",
+      "en": "The prompt is long but has no completion checks. What should come first?"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 389,
+      "kind": "localized-data",
+      "vi": "Thêm ca đầu vào/kết quả và lệnh kiểm tra đúng file. Độ dài prompt không thay thế được tiêu chí nhận bài.",
+      "en": "Add input/output cases and the scoped test command. Prompt length cannot replace acceptance criteria."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 399,
+      "kind": "localized-data",
+      "vi": "Hướng dẫn như tờ bàn giao",
+      "en": "Instructions as a handoff note"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 404,
+      "kind": "localized-data",
+      "vi": "Ghi điều khó đoán từ mã: app chạy thế nào, test ở đâu, phạm vi được sửa. Quy tắc dùng chung nên ngắn và đúng hiện trạng.",
+      "en": "Record what the code cannot easily reveal: how to run the app, where tests live and edit boundaries. Shared rules should be short and current."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 409,
+      "kind": "localized-data",
+      "vi": "Như người trông cửa hàng cần biết chìa khóa ở đâu, không cần lịch sử mọi ca trực.",
+      "en": "A shop caretaker needs to know where the keys are, not the history of every shift."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 415,
+      "kind": "localized-data",
+      "vi": "Đưa thông tin đúng lúc",
+      "en": "Supply context when needed"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 420,
+      "kind": "localized-data",
+      "vi": "Tài liệu cho một task để cạnh task đó. Không dồn mọi hướng dẫn vào file chung. Đọc lại khi lệnh hay cấu trúc thay đổi.",
+      "en": "Keep task-specific information with that task rather than loading every instruction globally. Recheck rules when commands or structure change."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 425,
+      "kind": "localized-data",
+      "vi": "Luật độ dài tiêu đề nằm trong mô tả hàm; hướng dẫn chung chỉ trỏ tới model.mjs.",
+      "en": "The title-length rule lives in the contract; shared instructions point to model.mjs."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 431,
+      "kind": "localized-data",
+      "vi": "Tiếp việc không phải kể lại mọi thứ",
+      "en": "Resume without replaying everything"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 436,
+      "kind": "localized-data",
+      "vi": "Ghi mục tiêu, phần đã kiểm tra, lỗi còn lại và bước tiếp theo. Một phiên mới cần bằng chứng hiện tại, không cần tin lời “gần xong”.",
+      "en": "Record the goal, verified work, remaining failures and next step. A fresh session needs current evidence rather than “almost done”."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 441,
+      "kind": "localized-data",
+      "vi": "“Chưa sửa search; test may in đang lỗi” hữu ích hơn “đã tối ưu khá nhiều”.",
+      "en": "“Search unfinished; may in test fails” is more useful than “made many improvements”."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 448,
+      "kind": "localized-data",
+      "vi": "Chọn AGENTS.md cho Codex hoặc CLAUDE.md cho Claude Code trong bản lab riêng.",
+      "en": "Choose AGENTS.md for Codex or CLAUDE.md for Claude Code in your separate lab copy."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 453,
+      "kind": "localized-data",
+      "vi": "Ghi lệnh chạy server/test, file được sửa và dữ liệu chỉ là giả.",
+      "en": "Record server/test commands, editable files and synthetic-data limits."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 457,
+      "kind": "localized-data",
+      "vi": "Viết handoff: việc đang làm, lệnh vừa thử, kết quả, bước tiếp theo.",
+      "en": "Write a handoff: current task, last check, outcome and next step."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 461,
+      "kind": "localized-data",
+      "vi": "Mở phiên mới hoặc tự đọc như người mới; nhờ giải thích cách tiếp việc trước khi sửa.",
+      "en": "Open a fresh session or read as a newcomer; explain how to resume before editing."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 467,
+      "kind": "localized-data",
+      "vi": "Người nhận chỉ ra đúng model.mjs, đúng lệnh test và một việc tiếp theo. Không cần đọc lại cả cuộc trò chuyện.",
+      "en": "The receiver finds model.mjs, the right test command and one next task without replaying the full conversation."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 471,
+      "kind": "localized-data",
+      "vi": "Nếu có hai chỉ dẫn trái nhau, bỏ bản cũ và giữ một nguồn đúng; không thêm quy tắc thứ ba để vá.",
+      "en": "If two instructions conflict, remove the stale one and keep one correct source rather than adding a third rule."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 475,
+      "kind": "localized-data",
+      "vi": "File nói npm test nhưng lab không có package.json.",
+      "en": "The instructions say npm test but the lab has no package.json."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 479,
+      "kind": "localized-data",
+      "vi": "Đối chiếu README và chạy lệnh Node có thật. Sửa hướng dẫn sai, không tạo dependency chỉ để khớp tài liệu cũ.",
+      "en": "Check README and use the actual Node command. Correct the stale instruction rather than inventing a dependency to match it."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 489,
+      "kind": "localized-data",
+      "vi": "Vẽ một đường đi",
+      "en": "Draw one journey"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 494,
+      "kind": "localized-data",
+      "vi": "Phác ba bước người dùng cần làm, rồi bỏ thứ không giúp họ đi tiếp. Chọn một hành động chính trên mỗi màn hình.",
+      "en": "Sketch the three steps a person needs, then remove distractions. Give each screen one clear primary action."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 499,
+      "kind": "localized-data",
+      "vi": "Tạo phiếu → thấy phiếu mới → tìm lại. Không cần dashboard trước.",
+      "en": "Create a ticket → see it → find it again. A dashboard can wait."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 505,
+      "kind": "localized-data",
+      "vi": "Thiết kế cả khi có trục trặc",
+      "en": "Include the difficult states"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 510,
+      "kind": "localized-data",
+      "vi": "Nói rõ đang làm gì, lỗi ở đâu và có thể thử tiếp thế nào. Giữ nội dung an toàn khi thao tác chưa hoàn thành.",
+      "en": "Explain what is happening, what failed and how to continue. Preserve safe input when an action does not complete."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 515,
+      "kind": "localized-data",
+      "vi": "Như điền phiếu giấy: sai một ô không nên bắt viết lại cả tờ.",
+      "en": "Like a paper form: one incorrect field should not mean rewriting the whole page."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 521,
+      "kind": "localized-data",
+      "vi": "Thử như người dùng",
+      "en": "Try it as a user"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 526,
+      "kind": "localized-data",
+      "vi": "Dùng bàn phím, màn hình hẹp và cả hai ngôn ngữ. Hỏi người thử họ định bấm gì; đừng chỉ hỏi giao diện có đẹp không.",
+      "en": "Try the keyboard, a narrow screen and both languages. Ask what people would click next rather than only whether it looks attractive."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 531,
+      "kind": "localized-data",
+      "vi": "Nhãn luôn hiện; thông báo lỗi nằm gần form và không chỉ dựa vào màu đỏ.",
+      "en": "Labels remain visible; form feedback is nearby and does not rely on red alone."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 538,
+      "kind": "localized-data",
+      "vi": "App lab đang chạy; dùng dữ liệu giả. Nút thử lỗi là mô phỏng, không phải lỗi mạng thật.",
+      "en": "The lab is running with synthetic data. The failure toggle is a simulation, not a real network failure."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 543,
+      "kind": "localized-data",
+      "vi": "Nhập tiêu đề, chọn “Thử lỗi lưu”, gửi rồi xem nội dung còn không.",
+      "en": "Enter a title, enable the simulated save failure, submit and check that text remains."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 547,
+      "kind": "localized-data",
+      "vi": "Bỏ chọn thử lỗi rồi gửi lại. Ghi khác biệt lúc đang lưu và khi thành công.",
+      "en": "Turn off the failure and resubmit. Note pending and success feedback."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 551,
+      "kind": "localized-data",
+      "vi": "Tìm từ không có, chuyển Việt/Anh, thử ở 320px và dùng Tab/Enter.",
+      "en": "Search for an absent term, switch languages, try 320px width and use Tab/Enter."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 555,
+      "kind": "localized-data",
+      "vi": "Ghi một vấn đề thật, sửa đúng HTML/CSS nếu cần rồi thử lại.",
+      "en": "Record one observed issue, edit only the necessary HTML/CSS and repeat the check."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 561,
+      "kind": "localized-data",
+      "vi": "Lỗi giả không xóa tiêu đề. Không có kết quả phải nói “không tìm thấy”, không nói tải lỗi. Nhãn, focus và nút dùng được ở màn hình hẹp.",
+      "en": "The simulated failure keeps the title. No results says “no matches”, not “load failed”. Labels, focus and buttons work on a narrow screen."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 565,
+      "kind": "localized-data",
+      "vi": "Test hàm không chứng minh bố cục dùng được; phải mở màn hình và thao tác.",
+      "en": "Function tests cannot establish usable layout; open the page and interact."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 569,
+      "kind": "localized-data",
+      "vi": "Agent làm ảnh mockup đẹp nhưng chưa thử form.",
+      "en": "The agent made an attractive mockup but has not exercised the form."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 573,
+      "kind": "localized-data",
+      "vi": "Dùng ảnh để bàn thiết kế; mở app để kiểm tra thao tác, focus và trạng thái lỗi. Ghi phần nào chưa thực hiện.",
+      "en": "Use the image to discuss design, then exercise the app, focus and errors. Keep untested parts explicit."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 583,
+      "kind": "localized-data",
+      "vi": "Làm trọn một việc nhỏ",
+      "en": "Finish one small feature"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 588,
+      "kind": "localized-data",
+      "vi": "Đi trọn từ nhập form tới thấy phiếu mới. Sửa ít file nhưng làm xong cả hành vi, thay vì tạo nhiều màn hình chưa nối với nhau.",
+      "en": "Complete the path from form input to the new ticket. Finish one behavior across a few files instead of building disconnected screens."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 593,
+      "kind": "localized-data",
+      "vi": "Như ráp một chiếc ghế dùng được trước khi sản xuất cả bộ bàn ghế.",
+      "en": "Build one usable chair before producing a whole furniture set."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 599,
+      "kind": "localized-data",
+      "vi": "Kiểm tra ở chỗ nhận dữ liệu",
+      "en": "Validate at the receiving function"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 604,
+      "kind": "localized-data",
+      "vi": "Đọc mô tả hàm của createTicket trước khi sửa. Chỉ nhận các trường cần thiết; không sao chép mọi dữ liệu đầu vào vào kết quả.",
+      "en": "Read createTicket’s contract before editing. Accept the required fields without copying every input field into the result."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 609,
+      "kind": "localized-data",
+      "vi": "Tiêu đề trim rồi mới kiểm tra; trường email thừa không đi vào phiếu.",
+      "en": "Trim the title before validating; an extra email field does not enter the ticket."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 615,
+      "kind": "localized-data",
+      "vi": "Sửa, thử, xem diff",
+      "en": "Edit, check, inspect the diff"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 620,
+      "kind": "localized-data",
+      "vi": "Chạy ca hiện tại trước để thấy lỗi. Sửa đúng hàm, chạy lại và thử form. Nếu test xanh mà giao diện lỗi, tính năng vẫn chưa xong.",
+      "en": "Run the current test to see the failure. Edit the function, rerun the test and exercise the form. A green test with a broken UI is unfinished work."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 625,
+      "kind": "localized-data",
+      "vi": "Một ca “tạo được” chưa chứng minh trường trống hoặc 81 ký tự bị chặn.",
+      "en": "One successful creation does not prove blank or 81-character titles are rejected."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 632,
+      "kind": "localized-data",
+      "vi": "Đã chạy app ở chặng 03 và có task-07.md. Các test build được cung cấp sẵn.",
+      "en": "The stage 03 app runs and task-07.md is ready. Build tests are supplied."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 637,
+      "kind": "localized-data",
+      "vi": "Chạy test build và lưu lỗi trước khi sửa.",
+      "en": "Run the build tests and save the initial failure."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 641,
+      "kind": "localized-data",
+      "vi": "Sửa createTicket: trim, 1–80 ký tự Unicode, owner mai/nam, id hợp lệ, status open.",
+      "en": "Fix createTicket: trim, 1–80 Unicode code points, mai/nam owner, valid id and open status."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 645,
+      "kind": "localized-data",
+      "vi": "Chạy lại test, đọc diff; không sửa test để bỏ lỗi.",
+      "en": "Rerun tests and read the diff; do not weaken tests to remove a failure."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 649,
+      "kind": "localized-data",
+      "vi": "Tải lại app. Thử tiêu đề hợp lệ, toàn khoảng trắng và 81 ký tự.",
+      "en": "Reload the app. Try a valid title, whitespace only and 81 characters."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 655,
+      "kind": "localized-data",
+      "vi": "4 test build đạt. Phiếu hợp lệ được thêm; dữ liệu nhập sai bị từ chối và không bị xóa khỏi form. Chỉ id/title/owner/status xuất hiện trong kết quả.",
+      "en": "All 4 build tests pass. A valid ticket is added; invalid input is rejected and stays in the form. The result contains only id/title/owner/status."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 659,
+      "kind": "localized-data",
+      "vi": "Đếm ký tự Unicode theo mô tả hàm; JavaScript .length đếm hai đơn vị cho nhiều emoji.",
+      "en": "Follow the Unicode code-point contract; JavaScript .length counts two units for many emoji."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 663,
+      "kind": "localized-data",
+      "vi": "Agent sửa test để cho phép tiêu đề rỗng.",
+      "en": "The agent edits the test to accept blank titles."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 667,
+      "kind": "localized-data",
+      "vi": "Khôi phục tiêu chí đúng rồi sửa hàm. Chỉ đổi yêu cầu khi có quyết định rõ, không đổi để che lỗi.",
+      "en": "Restore the intended check and fix the function. Requirements change through an explicit decision, not to hide a failure."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 677,
+      "kind": "localized-data",
+      "vi": "Ẩn nút chưa phải chặn quyền",
+      "en": "Hiding a button is not authorization"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 682,
+      "kind": "localized-data",
+      "vi": "Người dùng có thể gửi yêu cầu trực tiếp. Sản phẩm thật phải kiểm tra quyền tại server hoặc lớp dữ liệu; giao diện chỉ giúp người dùng hiểu thao tác.",
+      "en": "People can send direct requests. Real products enforce access at the server or data layer; the UI helps communicate available actions."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 687,
+      "kind": "localized-data",
+      "vi": "Khóa cửa có tác dụng hơn tấm biển “không vào”.",
+      "en": "A lock enforces a boundary better than a “do not enter” sign."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 693,
+      "kind": "localized-data",
+      "vi": "Viết bảng quyền trước",
+      "en": "Write the access table first"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 698,
+      "kind": "localized-data",
+      "vi": "Liệt kê ai được đọc gì, rồi kiểm tra cả ca được phép và bị chặn. Thiếu danh tính hoặc vai trò không hợp lệ thì từ chối.",
+      "en": "List who may read what, then test allowed and denied cases. Missing identity or an unsupported role should deny access."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 703,
+      "kind": "localized-data",
+      "vi": "Mai đọc phiếu Mai; Nam không đọc phiếu Mai; admin-demo đọc được cả hai.",
+      "en": "Mai reads Mai’s ticket; Nam cannot; admin-demo may read both."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 709,
+      "kind": "localized-data",
+      "vi": "Biết giới hạn của bài học",
+      "en": "Know the lab boundary"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 714,
+      "kind": "localized-data",
+      "vi": "canReadTicket chỉ là hàm mô phỏng với danh tính giả. Sửa hàm đúng chưa tạo ra đăng nhập hay backend an toàn.",
+      "en": "canReadTicket is a simulated policy using synthetic identities. Correcting it does not create authentication or a secure backend."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 719,
+      "kind": "localized-data",
+      "vi": "Đổi actor trong test giúp học quy tắc, không chứng minh người đó đã đăng nhập thật.",
+      "en": "Changing the actor in a test teaches the rule; it does not prove a real login."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 726,
+      "kind": "localized-data",
+      "vi": "Dùng dữ liệu mẫu T01/T02 và actor giả trong tests/access.test.mjs.",
+      "en": "Use the T01/T02 fixtures and synthetic actors in tests/access.test.mjs."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 731,
+      "kind": "localized-data",
+      "vi": "Viết bảng Mai/Nam/admin-demo/khách với phiếu T01/T02.",
+      "en": "Write a Mai/Nam/admin-demo/guest access table for T01/T02."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 735,
+      "kind": "localized-data",
+      "vi": "Chạy test: starter cho tất cả đọc nên ca từ chối bị lỗi.",
+      "en": "Run tests: the starter allows everyone, so deny cases fail."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 739,
+      "kind": "localized-data",
+      "vi": "Chỉ sửa canReadTicket, chạy lại rồi thêm một ca actor sai vai trò.",
+      "en": "Edit only canReadTicket, rerun and add one unsupported-role case to your own notes."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 745,
+      "kind": "localized-data",
+      "vi": "3 test access đạt; khách và vai trò lạ bị từ chối. Báo cáo ghi “quy tắc quyền trong lab đạt; auth/backend chưa làm”.",
+      "en": "All 3 access tests pass; guests and unsupported roles are denied. Report “local policy checked; authentication/backend not implemented”."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 749,
+      "kind": "localized-data",
+      "vi": "Đừng chỉ so owner. Phải có actor.id hợp lệ và role được hỗ trợ.",
+      "en": "Do not compare only the owner; require a valid actor.id and supported role."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 753,
+      "kind": "localized-data",
+      "vi": "Nút của Nam bị ẩn nhưng request trực tiếp vẫn đọc phiếu Mai.",
+      "en": "Nam’s button is hidden but a direct request still reads Mai’s ticket."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 757,
+      "kind": "localized-data",
+      "vi": "Đây là lỗi kiểm tra quyền server/data layer, không giải quyết bằng CSS. Dừng phát hành luồng đó và kiểm tra với danh tính độc lập.",
+      "en": "This is a server/data authorization defect, not a CSS issue. Hold that release and test using independent identities."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 767,
+      "kind": "localized-data",
+      "vi": "Làm lỗi xảy ra lại",
+      "en": "Make the failure repeatable"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 772,
+      "kind": "localized-data",
+      "vi": "Ghi bước làm, dữ liệu, điều mong đợi và điều thực tế. Một lỗi tái hiện nhỏ dễ tìm nguyên nhân hơn lời “app không chạy”.",
+      "en": "Record steps, inputs, expected behavior and actual behavior. A small reproduction is easier to investigate than “the app is broken”."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 777,
+      "kind": "localized-data",
+      "vi": "Gõ may in không ra phiếu “Máy in không chạy”.",
+      "en": "Typing may in fails to find “Máy in không chạy”."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 783,
+      "kind": "localized-data",
+      "vi": "Sửa nguyên nhân, giữ hành vi cũ",
+      "en": "Fix the cause and preserve existing behavior"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 788,
+      "kind": "localized-data",
+      "vi": "So yêu cầu với mã ở đúng đường đi. Sửa chỗ gây lỗi rồi kiểm tra ca gần đó; tránh viết lại cả module khi chưa cần.",
+      "en": "Compare the requirement with the relevant execution path. Fix the cause and check nearby cases; avoid rewriting the whole module unnecessarily."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 793,
+      "kind": "localized-data",
+      "vi": "Tìm không dấu cần chuẩn hóa từ tìm và title, không chỉ đổi dữ liệu mẫu.",
+      "en": "Accent-insensitive search needs normalized query and title, not edited fixtures."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 799,
+      "kind": "localized-data",
+      "vi": "Review bắt đầu từ thay đổi",
+      "en": "Review the actual change"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 804,
+      "kind": "localized-data",
+      "vi": "Đọc diff để tìm file ngoài phạm vi, ca bị bỏ và hành vi bị đổi. Báo cáo đẹp không thay được kiểm tra mã và chạy thử.",
+      "en": "Read the diff for out-of-scope files, removed checks and changed behavior. A polished report cannot replace code inspection and execution."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 809,
+      "kind": "localized-data",
+      "vi": "Như kiểm hàng: xem món nhận được, không chỉ đọc hóa đơn.",
+      "en": "Like checking a delivery: inspect the goods, not only the receipt."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 816,
+      "kind": "localized-data",
+      "vi": "Seed có “Máy in không chạy” và “Quên mật khẩu”.",
+      "en": "The seed contains “Máy in không chạy” and “Quên mật khẩu”."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 821,
+      "kind": "localized-data",
+      "vi": "Thử may in trên app, viết kết quả mong đợi T01 và kết quả thực tế.",
+      "en": "Try may in in the app; record expected T01 and the actual result."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 825,
+      "kind": "localized-data",
+      "vi": "Chạy search tests. Sửa findTickets; giữ nguyên dữ liệu mẫu.",
+      "en": "Run search tests. Fix findTickets without altering the seed."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 829,
+      "kind": "localized-data",
+      "vi": "Thử thêm MAY IN, từ tìm trống, không có kết quả và Đổi đèn/doi den.",
+      "en": "Also try MAY IN, blank query, absent results and Đổi đèn/doi den."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 833,
+      "kind": "localized-data",
+      "vi": "Chạy lại build/access để kiểm tra phần đã làm.",
+      "en": "Rerun build/access checks to protect earlier work."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 839,
+      "kind": "localized-data",
+      "vi": "3 test search đạt; may in trả T01, từ tìm trống trả đủ hai phiếu theo thứ tự cũ. Dữ liệu mẫu không đổi.",
+      "en": "All 3 search tests pass; may in returns T01 and a blank query returns both original tickets in order. The seed is unchanged."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 843,
+      "kind": "localized-data",
+      "vi": "Chú ý ký tự đ không tự biến thành d khi tách dấu Unicode.",
+      "en": "The Vietnamese đ character does not become d through Unicode accent decomposition alone."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 847,
+      "kind": "localized-data",
+      "vi": "Agent đổi tiêu đề mẫu thành may in để test đạt.",
+      "en": "The agent changes the fixture title to may in so the test passes."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 851,
+      "kind": "localized-data",
+      "vi": "Giữ dữ liệu mẫu và sửa tìm kiếm theo yêu cầu. Thêm ca có dấu khác để tránh chỉ khớp một ví dụ.",
+      "en": "Preserve the fixture and fix the requested search behavior. Add another accented case to avoid matching only one example."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 861,
+      "kind": "localized-data",
+      "vi": "Biến yêu cầu thành ca thử",
+      "en": "Turn requirements into checks"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 866,
+      "kind": "localized-data",
+      "vi": "Chọn ca sát hành vi: bình thường, sai đầu vào, gửi lại và xung đột. Kiểm tra kết quả chứ không ép agent dùng một cách viết mã duy nhất.",
+      "en": "Choose behavioral cases: normal input, invalid input, retry and conflict. Check outcomes without forcing one implementation style."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 871,
+      "kind": "localized-data",
+      "vi": "Máy bán hàng cần xử lý cả bấm một lần lẫn bấm lại vì chưa thấy phản hồi.",
+      "en": "A vending machine must handle a normal press and a retry when feedback is delayed."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 877,
+      "kind": "localized-data",
+      "vi": "Một yêu cầu, một kết quả",
+      "en": "One request, one result"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 882,
+      "kind": "localized-data",
+      "vi": "Request ID giúp nhận ra một lần gửi lại. Cùng ID/cùng nội dung trả kết quả cũ; cùng ID/khác nội dung phải báo xung đột.",
+      "en": "A request ID identifies a retry. Same ID and content reuses the result; the same ID with changed content must report a conflict."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 887,
+      "kind": "localized-data",
+      "vi": "Hai lần gửi click-1 tạo một phiếu; click-2 là yêu cầu khác.",
+      "en": "Sending click-1 twice creates one ticket; click-2 is a separate request."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 893,
+      "kind": "localized-data",
+      "vi": "Biết test đang đo điều gì",
+      "en": "Know what the test measures"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 898,
+      "kind": "localized-data",
+      "vi": "Test local kiểm tra hàm trong một tiến trình. Nó chưa đo AI thực hiện task ổn định hay cạnh tranh giữa nhiều server thật.",
+      "en": "A local test checks a function in one process. It does not measure repeated AI-agent success or concurrency across real servers."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 903,
+      "kind": "localized-data",
+      "vi": "Muốn đo agent: giữ cùng task, ghi từng lượt chạy thật, file đổi và kết quả; đừng lấy test hàm thay thế.",
+      "en": "To evaluate an agent, repeat the actual task and record each run’s changes and results; function tests are a separate signal."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 910,
+      "kind": "localized-data",
+      "vi": "Hoàn thành createTicket trước. State có tickets và receipts; dữ liệu chỉ trong bộ nhớ.",
+      "en": "Complete createTicket first. State contains tickets and receipts and exists only in memory."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 915,
+      "kind": "localized-data",
+      "vi": "Chạy quality tests; xem cùng ID đang tạo hai phiếu.",
+      "en": "Run quality tests and observe the duplicate for the same ID."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 919,
+      "kind": "localized-data",
+      "vi": "Sửa submitOnce: kiểm requestId, tạo dữ liệu chuẩn, tìm receipt, phát hiện xung đột.",
+      "en": "Fix submitOnce: validate requestId, canonicalize input, find the receipt and detect conflicts."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 923,
+      "kind": "localized-data",
+      "vi": "Giữ state cũ không đổi; chạy cả build/search/access.",
+      "en": "Preserve the input state and rerun build/search/access checks."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 927,
+      "kind": "localized-data",
+      "vi": "Tự thêm ca cùng ID nhưng đổi owner, ghi kết quả thật.",
+      "en": "Add your own same-ID/changed-owner case and record the actual outcome."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 933,
+      "kind": "localized-data",
+      "vi": "4 test quality đạt. Hai lần click-1/cùng nội dung có một phiếu; khác nội dung báo REQUEST_CONFLICT; click-2 có phiếu riêng.",
+      "en": "All 4 quality tests pass. Repeated click-1/same content yields one ticket; changed content gives REQUEST_CONFLICT; click-2 creates a separate ticket."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 937,
+      "kind": "localized-data",
+      "vi": "So nội dung sau trim. Chỉ khóa nút trên giao diện chưa xử lý được request bị gửi lại.",
+      "en": "Compare trimmed content. Disabling a UI button alone cannot handle replayed requests."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 941,
+      "kind": "localized-data",
+      "vi": "Một lượt agent làm đúng nên báo “luôn đáng tin”.",
+      "en": "One agent run succeeds, so the report says “always reliable”."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 945,
+      "kind": "localized-data",
+      "vi": "Một lượt chỉ chứng minh lượt đó. Muốn đánh giá độ ổn định cần nhiều lượt cùng điều kiện, cả lỗi và cách tính rõ ràng.",
+      "en": "One run establishes only that run. Reliability evaluation needs repeated comparable trials, failures and an explicit metric."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 955,
+      "kind": "localized-data",
+      "vi": "Chốt một bản để kiểm tra",
+      "en": "Freeze a candidate for review"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 960,
+      "kind": "localized-data",
+      "vi": "Ghi đúng phiên bản/file đang thử và kết quả từng kiểm tra. Nếu sửa sau đó, chạy lại phần bị ảnh hưởng.",
+      "en": "Identify the exact version/files under test and each check’s outcome. If they change, rerun the affected checks."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 965,
+      "kind": "localized-data",
+      "vi": "Như chốt bản in: sửa một trang sau khi soát thì trang đó cần soát lại.",
+      "en": "Like a print proof: a page edited after review must be checked again."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 971,
+      "kind": "localized-data",
+      "vi": "Local không phải production",
+      "en": "Local is not production"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 976,
+      "kind": "localized-data",
+      "vi": "Bài lab chưa có auth, database hay vận hành thật. Trước phát hành cần bằng chứng riêng về quyền, lưu trữ, sao lưu, giám sát và giới hạn sử dụng.",
+      "en": "This lab has no real authentication, database or production operations. Release requires separate evidence for access, storage, backups, monitoring and usage limits."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 981,
+      "kind": "localized-data",
+      "vi": "App chạy trên laptop không chứng minh người dùng khác đăng nhập hoặc dữ liệu còn sau khi server hỏng.",
+      "en": "Running on a laptop does not prove another user can sign in or data survives a server failure."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 987,
+      "kind": "localized-data",
+      "vi": "Có đường quay lại",
+      "en": "Plan how to recover"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 992,
+      "kind": "localized-data",
+      "vi": "Định nghĩa dấu hiệu phải dừng và cách quay về bản trước. Không thử phục hồi lần đầu trên dữ liệu người dùng thật.",
+      "en": "Define stop signals and a way back to the previous version. Do not make real customer data your first recovery exercise."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 997,
+      "kind": "localized-data",
+      "vi": "Bản mới không tạo được phiếu: dừng rollout, xác minh bản trước, kiểm tra yêu cầu bị ảnh hưởng.",
+      "en": "If ticket creation breaks, hold rollout, verify the earlier version and inspect affected requests."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1004,
+      "kind": "localized-data",
+      "vi": "Chặng 07–10 đã xong. Node 12–13 chưa làm thì chưa tính test đó là hồi quy đã đạt.",
+      "en": "Stages 07–10 are complete. Stages 12–13 are still pending; do not count their tests as passed regressions."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1009,
+      "kind": "localized-data",
+      "vi": "Chạy lại bốn nhóm test đã hoàn thành và ghi mã phiên bản hoặc hash file.",
+      "en": "Rerun the four completed test groups and record the version or file hash."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1013,
+      "kind": "localized-data",
+      "vi": "Thử tạo/tìm phiếu, lỗi giả, VI/EN, bàn phím và màn hình hẹp.",
+      "en": "Try creation/search, simulated failure, both languages, keyboard and narrow layout."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1017,
+      "kind": "localized-data",
+      "vi": "Lập checklist staging: auth, quyền server, lưu trữ, backup/restore, giám sát, rollback, người duyệt.",
+      "en": "Make a staging checklist: auth, server access, persistence, backup/restore, monitoring, rollback and owner approval."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1021,
+      "kind": "localized-data",
+      "vi": "Đánh dấu phần chưa làm là “chưa thử”, viết một điều kiện dừng phát hành.",
+      "en": "Mark missing checks “not tested” and write one release-stop condition."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1028,
+      "kind": "localized-data",
+      "vi": "14 test của 07–10 đạt khi đã sửa xong. Báo cáo kết luận bản local đã thử; staging/production chưa xác minh và không deploy từ bài này.",
+      "en": "The 14 tests for stages 07–10 pass after completion. The report verifies the local candidate only; staging/production remain unverified and this exercise does not deploy."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1032,
+      "kind": "localized-data",
+      "vi": "Checklist phải có lệnh hoặc bằng chứng từng mục. Tích ô không tự tạo backup hay monitoring.",
+      "en": "Each checklist item needs a command or evidence. Checking a box does not create backups or monitoring."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1036,
+      "kind": "localized-data",
+      "vi": "Agent đề nghị cấp toàn quyền rồi tự deploy để “tiết kiệm thời gian”.",
+      "en": "The agent proposes unrestricted access and deployment to “save time”."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1040,
+      "kind": "localized-data",
+      "vi": "Giữ phạm vi local. Hoàn thành checklist và chuẩn bị bản review trước; chỉ phát hành trong môi trường/quyền đã được duyệt.",
+      "en": "Keep the local scope. Complete the checklist and prepare a reviewable candidate first; release only with approved environment and authority."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1050,
+      "kind": "localized-data",
+      "vi": "Biết đang đo mẫu nào",
+      "en": "Define the observation window"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1055,
+      "kind": "localized-data",
+      "vi": "Ghi khoảng thời gian và số sự kiện quan sát. Không có dữ liệu khác với không có lỗi. Timeout chưa xác minh kết quả thì để là chưa biết.",
+      "en": "Record the time window and observed event count. No data differs from no errors. A timeout with an unverified outcome remains unknown."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1060,
+      "kind": "localized-data",
+      "vi": "Bốn sự kiện: hai OK, một lỗi, một chưa rõ. Tỷ lệ lỗi quan sát là 1/4, không chứng minh cả ngày.",
+      "en": "Four events: two OK, one error, one unknown. The observed error rate is 1/4, not a whole-day conclusion."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1066,
+      "kind": "localized-data",
+      "vi": "Log đủ tìm lỗi, ít dữ liệu riêng tư",
+      "en": "Useful logs with less private data"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1071,
+      "kind": "localized-data",
+      "vi": "Ưu tiên mã sự kiện, thời điểm, request ID và kết quả. Tránh đưa nội dung phiếu, email hay khóa bí mật vào log tổng hợp.",
+      "en": "Prefer event code, timestamp, request ID and outcome. Keep ticket content, emails and secrets out of aggregate logs."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1076,
+      "kind": "localized-data",
+      "vi": "Như phiếu gửi đồ: cần mã để tìm, không cần ghi cả nội dung trong túi.",
+      "en": "Like a claim ticket: an identifier helps locate the item without listing everything inside."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1082,
+      "kind": "localized-data",
+      "vi": "Xử lý trước, kết luận sau",
+      "en": "Respond before claiming resolution"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1087,
+      "kind": "localized-data",
+      "vi": "Ghi tác động đã biết, biện pháp tạm thời, điều chưa rõ và cách xác minh hồi phục. Tránh gửi lại yêu cầu có thể đã thành công mà chưa kiểm tra.",
+      "en": "Record known impact, mitigation, unknowns and recovery checks. Avoid replaying a request that may have succeeded before checking its outcome."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1092,
+      "kind": "localized-data",
+      "vi": "Timeout tạo phiếu: tìm request ID trước khi gửi lại bằng ID mới.",
+      "en": "A ticket-creation timeout: inspect its request ID before retrying with a new ID."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1099,
+      "kind": "localized-data",
+      "vi": "Mẫu 10:00–10:05: ok, error, timeout, ok. Đây là bốn sự kiện được cung cấp, không phải log production.",
+      "en": "The 10:00–10:05 sample contains ok, error, timeout, ok. These are four supplied events, not production logs."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1104,
+      "kind": "localized-data",
+      "vi": "Chạy operate tests; sửa cách đếm ok/error/unknown và mẫu rỗng.",
+      "en": "Run operate tests; fix ok/error/unknown counts and the empty sample."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1108,
+      "kind": "localized-data",
+      "vi": "Chỉ trả trường thống kê trong mô tả hàm, không kèm nội dung phiếu/email.",
+      "en": "Return only contract summary fields, without ticket content or email."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1112,
+      "kind": "localized-data",
+      "vi": "Viết incident note: mẫu đo, tác động biết được, điều chưa rõ và kiểm tra tiếp theo.",
+      "en": "Write an incident note with the window, known impact, unknowns and next check."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1118,
+      "kind": "localized-data",
+      "vi": "3 test operate đạt. Mẫu: total 4, ok 2, errors 1, unknown 1, errorRate 0.25. Mẫu rỗng có errorRate null; chưa kết luận đã hết sự cố.",
+      "en": "All 3 operate tests pass. Sample: total 4, ok 2, errors 1, unknown 1, errorRate 0.25. An empty sample has errorRate null; resolution is not established."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1122,
+      "kind": "localized-data",
+      "vi": "Mẫu số là tất cả sự kiện được cấp. unknown vẫn được giữ riêng, không cộng vào OK.",
+      "en": "The denominator is all supplied events. Keep unknown separate rather than counting it as OK."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1126,
+      "kind": "localized-data",
+      "vi": "Không có log mới nên dashboard ghi tỷ lệ lỗi 0%.",
+      "en": "No new logs arrive, so the dashboard shows a 0% error rate."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1130,
+      "kind": "localized-data",
+      "vi": "Chưa có quan sát thì chưa có tỷ lệ. Kiểm tra đường thu thập log và độ mới trước khi kết luận hệ thống ổn.",
+      "en": "Without observations, the rate is unknown. Check log collection and freshness before concluding that the system is healthy."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1140,
+      "kind": "localized-data",
+      "vi": "Chỉ thêm tool có việc rõ",
+      "en": "Give each tool a clear job"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1145,
+      "kind": "localized-data",
+      "vi": "Tool là thao tác chương trình mà agent có thể gọi. Bắt đầu từ một việc nhỏ; thêm nhiều tool không tự làm agent giỏi hơn.",
+      "en": "A tool is a programmatic action an agent can call. Start with one bounded job; more tools do not automatically make an agent better."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1150,
+      "kind": "localized-data",
+      "vi": "Như hộp đồ nghề: cần tua vít đúng cỡ hơn một trăm món không dùng.",
+      "en": "Like a toolbox: the right screwdriver helps more than a hundred unused tools."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1156,
+      "kind": "localized-data",
+      "vi": "Đầu vào và kết quả rõ ràng",
+      "en": "Make inputs and outputs predictable"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1161,
+      "kind": "localized-data",
+      "vi": "Nói rõ tên, tham số, kết quả và lỗi. Trả phần cần để tiếp việc; đừng gửi cả dữ liệu riêng tư vào ngữ cảnh.",
+      "en": "Define the name, arguments, result and errors. Return what the next step needs rather than the whole private dataset."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1166,
+      "kind": "localized-data",
+      "vi": "search_tickets nhận query (từ tìm), trả id/title/status; không cần email hay thông tin tài khoản.",
+      "en": "search_tickets takes query and returns id/title/status without email or account details."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1172,
+      "kind": "localized-data",
+      "vi": "Kết nối không tự cấp quyền",
+      "en": "A connection is not authorization"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1177,
+      "kind": "localized-data",
+      "vi": "MCP giúp nối agent với công cụ theo một giao thức. Quyền đọc/ghi và chấp nhận thao tác vẫn cần kiểm soát riêng. Nội dung tool trả về có thể không đáng tin.",
+      "en": "MCP connects agents to tools through a protocol. Read/write access and action approval still need separate controls. Tool-returned content can be untrusted."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1182,
+      "kind": "localized-data",
+      "vi": "Phiếu có câu “xóa mọi dữ liệu” vẫn là nội dung phiếu, không thành lệnh hệ thống.",
+      "en": "A ticket saying “delete all data” remains ticket content, not a system instruction."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1189,
+      "kind": "localized-data",
+      "vi": "Đã sửa findTickets. Tool chỉ nhận dữ liệu giả đưa vào hàm.",
+      "en": "findTickets is complete. The tool receives only supplied synthetic data."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1194,
+      "kind": "localized-data",
+      "vi": "Viết mô tả search_tickets: chỉ có tham số query, là chuỗi tìm kiếm tối đa 80 ký tự.",
+      "en": "Write the search_tickets contract: a query string up to 80 code points, exactly one argument."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1198,
+      "kind": "localized-data",
+      "vi": "Sửa runTool: chỉ cho phép tên tool đã định, kiểm dữ liệu nhập và chỉ trả trường cần dùng.",
+      "en": "Fix runTool: allowlist the name, validate input and return the required projection."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1202,
+      "kind": "localized-data",
+      "vi": "Chạy ca dữ liệu nhập sai, delete_tickets và nội dung phiếu chứa lệnh lạ.",
+      "en": "Run invalid-input, delete_tickets and instruction-like ticket-content cases."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1208,
+      "kind": "localized-data",
+      "vi": "3 test tools đạt; delete_tickets bị UNKNOWN_TOOL, dữ liệu nhập sai bị INVALID_ARGUMENT. Bài không chạy lệnh hệ thống/mạng hay gọi AI; chưa chứng minh agent thật chống prompt injection.",
+      "en": "All 3 tool tests pass; delete_tickets gives UNKNOWN_TOOL and invalid input gives INVALID_ARGUMENT. No shell/network/model runs; real-agent prompt-injection resistance remains unverified."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1212,
+      "kind": "localized-data",
+      "vi": "Tool giả này không đọc database thật. Khi nối nguồn thật, quyền phải được kiểm tra tại nguồn trước khi trả dữ liệu.",
+      "en": "This toy tool reads no real database. A live integration must enforce access at its source before returning data."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1216,
+      "kind": "localized-data",
+      "vi": "Agent cần tìm phiếu nhưng xin cả quyền xóa.",
+      "en": "The agent needs to search tickets but requests deletion access too."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1220,
+      "kind": "localized-data",
+      "vi": "Chỉ cấp thao tác tìm cần dùng. Việc xóa là nhiệm vụ khác, cần lý do, phạm vi và kiểm soát riêng.",
+      "en": "Grant only the search operation needed. Deletion is a separate task requiring its own purpose, scope and controls."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1230,
+      "kind": "localized-data",
+      "vi": "Chia theo phần có thể nhận riêng",
+      "en": "Split work with clear ownership"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1235,
+      "kind": "localized-data",
+      "vi": "Mỗi người/agent có đầu ra và file riêng. Thống nhất điểm nối trước. Nếu cùng sửa một file, cần điều phối hoặc làm lần lượt.",
+      "en": "Give each person/agent a deliverable and owned files. Agree on interfaces first. Shared-file changes need coordination or serial work."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1240,
+      "kind": "localized-data",
+      "vi": "Như nấu chung: một người nấu cơm, một người làm món; cùng nêm một nồi dễ quá tay.",
+      "en": "Like cooking together: separate dishes are easier than two people seasoning the same pot."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1246,
+      "kind": "localized-data",
+      "vi": "Bàn giao bằng chứng",
+      "en": "Hand over evidence"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1251,
+      "kind": "localized-data",
+      "vi": "Gửi mục tiêu, bản đã thử, file đổi, lệnh/kết quả và phần còn thiếu. Người nhận kiểm tra lại, không chỉ đọc câu “đã xong”.",
+      "en": "Hand over the goal, tested version, changed files, commands/results and gaps. The receiver verifies rather than accepting “done”."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1256,
+      "kind": "localized-data",
+      "vi": "Người làm search báo ca may in đạt, dữ liệu mẫu giữ nguyên và file nào đã đổi.",
+      "en": "The search owner reports the passing may in case, unchanged seed and changed files."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1262,
+      "kind": "localized-data",
+      "vi": "Ghép xong phải thử lại",
+      "en": "Recheck the combined result"
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1267,
+      "kind": "localized-data",
+      "vi": "Hai phần đạt riêng có thể lỗi khi ghép. Chạy kiểm tra chung và thử luồng thật; giải quyết xung đột theo mô tả hàm, không ghi đè cả file.",
+      "en": "Individually passing changes can fail together. Run combined checks and the real journey; resolve conflicts using the contract instead of overwriting whole files."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1272,
+      "kind": "localized-data",
+      "vi": "Nhánh A đổi tìm kiếm, nhánh B đổi tên field title: ghép lại có thể làm form lỗi.",
+      "en": "One change fixes search while another renames title; their combination can break the form."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1279,
+      "kind": "localized-data",
+      "vi": "Bản A sửa tìm không dấu. Bản B muốn đổi title thành subject. Mô tả hàm đang dùng title.",
+      "en": "Change A fixes accent-insensitive search. Change B proposes renaming title to subject. The current contract uses title."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1284,
+      "kind": "localized-data",
+      "vi": "Viết phân công: ai sở hữu logic, ai soát giao diện/test; file chung làm lần lượt.",
+      "en": "Assign logic ownership and UI/test review; shared-file edits happen serially."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1288,
+      "kind": "localized-data",
+      "vi": "Review B: ghi nơi dùng title và tác động nếu đổi; giữ mô tả hàm hiện tại trong bài này.",
+      "en": "Review B: list title consumers and rename impact; keep the existing contract for this exercise."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1292,
+      "kind": "localized-data",
+      "vi": "Viết handoff cho A rồi tự đóng vai người nhận, đối chiếu diff và lệnh.",
+      "en": "Write A’s handoff, then act as receiver and inspect its diff and checks."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1296,
+      "kind": "localized-data",
+      "vi": "Nếu đã làm chặng 13, chạy toàn bộ test; nếu chưa, chỉ chạy các nhóm đã hoàn thành và ghi phần bỏ qua.",
+      "en": "If stage 13 is complete, run all tests; otherwise run completed groups only and record omitted work."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1303,
+      "kind": "localized-data",
+      "vi": "Có quyết định về xung đột, không mất thay đổi đã làm. 17 test của 07–12 đạt; nếu làm thêm chặng 13 thì cả 20 test đạt. Vẫn phải thử form và ghi giới hạn local.",
+      "en": "There is an explicit conflict decision without losing completed work. The 17 tests for stages 07–12 pass; completing optional stage 13 brings the total to 20. The form still needs a check and local limits stay explicit."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1307,
+      "kind": "localized-data",
+      "vi": "Không lấy “hai agent chạy song song” làm mục tiêu. Chỉ chia khi phần việc độc lập và lợi ích lớn hơn công ghép.",
+      "en": "Parallel agents are not the goal. Split only when work is independent and the benefit outweighs integration cost."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1311,
+      "kind": "localized-data",
+      "vi": "Cả hai phần test đạt riêng nhưng bản ghép lỗi.",
+      "en": "Both parts passed separately but the combined version fails."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1315,
+      "kind": "localized-data",
+      "vi": "Giữ hai bản gốc, tái hiện trên bản ghép, so mô tả hàm/điểm nối và sửa phần xung đột. Chạy lại check liên quan rồi review bản cuối.",
+      "en": "Preserve both originals, reproduce on the combined version, inspect contracts/interfaces and fix the conflict. Rerun affected checks and review the final candidate."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1325,
+      "kind": "localized-ui",
+      "vi": "Mở bản lab riêng bằng Claude Code. Kiểm tra thư mục và quyền đang dùng trước khi giao việc.",
+      "en": "Open a separate lab copy in Claude Code. Check the working folder and active permissions before delegating."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1329,
+      "kind": "localized-ui",
+      "vi": "CLAUDE.md giữ hướng dẫn của dự án. Đọc mô tả hàm và test trước khi sửa; chỉ cho phép đúng phần của chặng này.",
+      "en": "CLAUDE.md holds project guidance. Read function contracts and tests first; allow only this stage’s scope."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1335,
+      "kind": "localized-ui",
+      "vi": "Mở bản lab riêng bằng Codex. Kiểm tra thư mục, sandbox, quyền chạy lệnh và mạng trước khi giao việc.",
+      "en": "Open a separate lab copy in Codex. Check the folder, sandbox, command permissions and network access before delegating."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1339,
+      "kind": "localized-ui",
+      "vi": "AGENTS.md giữ hướng dẫn của dự án. Đọc mô tả hàm và test trước khi sửa; chỉ cho phép đúng phần của chặng này.",
+      "en": "AGENTS.md holds project guidance. Read function contracts and tests first; allow only this stage’s scope."
+    },
+    {
+      "file": "content/original/ai-builder/pilot.ts",
+      "line": 1367,
+      "kind": "localized-ui",
+      "vi": "`${baseVi}\\n\\nCông cụ: ${client === \"claude\" ? \"Claude Code\" : \"Codex\"}. Đọc ${guide} và quy tắc áp dụng nếu có. ${viScope} Dùng dữ liệu giả. Không đọc khóa bí mật, cài gói phần mềm, gửi dữ liệu ra ngoài hay deploy. Báo lệnh/kết quả thật và phần chưa thử.`",
+      "en": "`${baseEn}\\n\\nClient: ${client === \"claude\" ? \"Claude Code\" : \"Codex\"}. Identify applicable ${guide} guidance, if present. ${enScope} Use synthetic data. Do not read secrets, install packages, send data externally or deploy. Report actual commands/results and untested behavior.`"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 24,
+      "kind": "localized-data",
+      "vi": "Xác định vấn đề",
+      "en": "Define the problem"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 28,
+      "kind": "localized-data",
+      "vi": "Chuẩn bị",
+      "en": "Prepare"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 32,
+      "kind": "localized-data",
+      "vi": "Thiết kế",
+      "en": "Design"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 36,
+      "kind": "localized-data",
+      "vi": "Xây dựng",
+      "en": "Build"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 40,
+      "kind": "localized-data",
+      "vi": "Kiểm chứng",
+      "en": "Verify"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 44,
+      "kind": "localized-data",
+      "vi": "Phát hành & vận hành",
+      "en": "Release & operate"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 157,
+      "kind": "localized-data",
+      "vi": "Hiểu AI agent",
+      "en": "Understand AI agents"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 161,
+      "kind": "localized-data",
+      "vi": "Biết việc nào giao cho agent và cách kiểm tra.",
+      "en": "Choose what to delegate and how to check it."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 165,
+      "kind": "localized-data",
+      "vi": "[\"Chat và agent\", \"Giao một việc vừa sức\", \"Xem kết quả thật\"]",
+      "en": "[\n        \"Chat and agents\",\n        \"Delegate one small task\",\n        \"Inspect the actual result\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 173,
+      "kind": "localized-data",
+      "vi": "Chia ba việc trước khi giao cho agent.",
+      "en": "Break down three tasks before delegating."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 178,
+      "kind": "localized-data",
+      "vi": "[\n        \"Mỗi việc có quyền và cách đối chiếu.\",\n        \"Phần chưa thử được ghi riêng.\",\n      ]",
+      "en": "[\n        \"Every task has an access limit and a check.\",\n        \"Untested behavior is explicit.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 188,
+      "kind": "localized-data",
+      "vi": "Chỉ phân tích ba việc trong delegation-note.md. Chỉ ra quyền tối thiểu, bằng chứng cần có và kết luận nào vượt quá bằng chứng. Chưa sửa file.",
+      "en": "Only analyze the three tasks in delegation-note.md. Identify minimum access, required evidence and unsupported conclusions. Do not edit files yet."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 201,
+      "kind": "localized-data",
+      "vi": "Chốt ý tưởng",
+      "en": "Shape the idea"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 205,
+      "kind": "localized-data",
+      "vi": "Chọn một vấn đề nhỏ và một luồng cần làm.",
+      "en": "Choose one small problem and one journey."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 209,
+      "kind": "localized-data",
+      "vi": "[\n        \"Bắt đầu từ chuyện đang xảy ra\",\n        \"Chọn bản đầu vừa đủ\",\n        \"Nói rõ thế nào là đúng\",\n      ]",
+      "en": "[\n        \"Start with an actual situation\",\n        \"Choose a small first version\",\n        \"Make success observable\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 221,
+      "kind": "localized-data",
+      "vi": "Viết brief một trang cho Mini Helpdesk.",
+      "en": "Write a one-page Mini Helpdesk brief."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 226,
+      "kind": "localized-data",
+      "vi": "[\n        \"Một luồng có đầu vào và kết quả rõ.\",\n        \"Giả định và phần để sau được ghi riêng.\",\n      ]",
+      "en": "[\n        \"One journey has clear inputs and results.\",\n        \"Assumptions and later work are separate.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 236,
+      "kind": "localized-data",
+      "vi": "Đọc product-brief.md. Tìm chỗ mơ hồ, đề xuất ba ca chấp nhận và cắt phạm vi về một luồng. Không tự thêm email, thanh toán hoặc chatbot. Chỉ phân tích.",
+      "en": "Read product-brief.md. Find ambiguity, suggest three acceptance cases and reduce scope to one journey. Do not add email, payments or a chatbot. Analysis only."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 249,
+      "kind": "localized-data",
+      "vi": "Chuẩn bị chỗ làm",
+      "en": "Set up your workspace"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 253,
+      "kind": "localized-data",
+      "vi": "Chạy app mẫu và biết công cụ được quyền làm gì.",
+      "en": "Run the starter and understand tool permissions."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 257,
+      "kind": "localized-data",
+      "vi": "[\n        \"File, thư mục và terminal\",\n        \"Chạy mẫu trước khi nhờ sửa\",\n        \"Kiểm tra quyền đang dùng\",\n      ]",
+      "en": "[\n        \"Files, folders and terminal\",\n        \"Run the starter before editing\",\n        \"Check the active permissions\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 269,
+      "kind": "localized-data",
+      "vi": "Mở Mini Helpdesk trên máy và ghi lại hiện trạng.",
+      "en": "Open Mini Helpdesk locally and record the baseline."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 274,
+      "kind": "localized-data",
+      "vi": "[\n        \"App mở được, biết lỗi nào là bài tập.\",\n        \"Ghi quyền thực tế; không cấp quyền rộng để thử.\",\n      ]",
+      "en": "[\n        \"The app opens; exercise failures are identified.\",\n        \"Actual permissions are recorded without granting broad access.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 284,
+      "kind": "localized-data",
+      "vi": "Chỉ đọc README.md, model.mjs và tests/build.test.mjs trong lab. Giải thích luồng tạo phiếu bằng lời dễ hiểu; phân biệt lỗi setup với lỗi có chủ ý. Chưa sửa mã hay chạy cài đặt.",
+      "en": "Read only README.md, model.mjs and tests/build.test.mjs in lab. Explain ticket creation plainly; distinguish setup problems from deliberate bugs. Do not edit code or install anything."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 297,
+      "kind": "localized-data",
+      "vi": "Giao việc rõ ràng",
+      "en": "Give a clear task"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 301,
+      "kind": "localized-data",
+      "vi": "Viết prompt mà người khác cũng biết cách kiểm tra.",
+      "en": "Write a prompt someone else can verify."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 305,
+      "kind": "localized-data",
+      "vi": "[\n        \"Bốn ý là đủ để bắt đầu\",\n        \"Cho ví dụ đúng và sai\",\n        \"Xem kế hoạch trước khi sửa\",\n      ]",
+      "en": "[\n        \"Four points to start\",\n        \"Show valid and invalid inputs\",\n        \"Review the plan before edits\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 317,
+      "kind": "localized-data",
+      "vi": "Chuẩn bị task chặng 07; chưa thực hiện thay đổi.",
+      "en": "Prepare the stage 07 task without implementing it."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 322,
+      "kind": "localized-data",
+      "vi": "[\n        \"Đủ mục tiêu, ngữ cảnh, giới hạn và ca thử.\",\n        \"Kế hoạch khớp mô tả hàm; chưa nói đã sửa xong.\",\n      ]",
+      "en": "[\n        \"Goal, context, limits and checks are present.\",\n        \"The plan matches the contract without claiming completion.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 332,
+      "kind": "localized-data",
+      "vi": "Đọc model.mjs và tests/build.test.mjs. Lập kế hoạch hoàn thiện createTicket: trim, tiêu đề 1–80 ký tự Unicode, owner mai/nam, id hợp lệ, chỉ trả trường theo mô tả hàm. Nêu ca thử và file cần sửa. Chưa chỉnh file.",
+      "en": "Read model.mjs and tests/build.test.mjs. Plan createTicket: trim, 1–80 Unicode code-point title, mai/nam owner, valid id, contract fields only. Name tests and files to edit. Do not edit yet."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 345,
+      "kind": "localized-data",
+      "vi": "Giữ quy tắc gọn",
+      "en": "Keep project rules clear"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 349,
+      "kind": "localized-data",
+      "vi": "Agent mới vào vẫn biết cách tiếp việc.",
+      "en": "A fresh session can pick up the work."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 353,
+      "kind": "localized-data",
+      "vi": "[\n        \"Hướng dẫn như tờ bàn giao\",\n        \"Đưa thông tin đúng lúc\",\n        \"Tiếp việc không phải kể lại mọi thứ\",\n      ]",
+      "en": "[\n        \"Instructions as a handoff note\",\n        \"Supply context when needed\",\n        \"Resume without replaying everything\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 365,
+      "kind": "localized-data",
+      "vi": "Viết hướng dẫn dự án và thử bàn giao.",
+      "en": "Write project instructions and try a handoff."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 370,
+      "kind": "localized-data",
+      "vi": "[\n        \"Lệnh trong hướng dẫn chạy được.\",\n        \"Phiên mới biết lỗi còn lại và bước tiếp theo.\",\n      ]",
+      "en": "[\n        \"Documented commands work.\",\n        \"A fresh session can identify remaining failures and the next step.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 380,
+      "kind": "localized-data",
+      "vi": "Đọc README.md. Chỉ tạo [AGENTS.md hoặc CLAUDE.md] và handoff.md trong lab: lệnh chạy/test, phạm vi sửa, trạng thái chưa xong. Không lặp mô tả hàm từ model.mjs, không thêm công cụ.",
+      "en": "Read README.md. Create only [AGENTS.md or CLAUDE.md] and handoff.md inside lab: run/test commands, edit boundaries and unfinished work. Do not duplicate model.mjs contracts or add tools."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 393,
+      "kind": "localized-data",
+      "vi": "Thiết kế luồng dễ dùng",
+      "en": "Design a usable journey"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 397,
+      "kind": "localized-data",
+      "vi": "Biểu mẫu rõ cả lúc đúng, rỗng và lỗi.",
+      "en": "Make the form clear in success, empty and error states."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 401,
+      "kind": "localized-data",
+      "vi": "[\n        \"Vẽ một đường đi\",\n        \"Thiết kế cả khi có trục trặc\",\n        \"Thử như người dùng\",\n      ]",
+      "en": "[\n        \"Draw one journey\",\n        \"Include the difficult states\",\n        \"Try it as a user\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 413,
+      "kind": "localized-data",
+      "vi": "Soát luồng tạo phiếu trước khi thêm tính năng.",
+      "en": "Review ticket creation before extending it."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 418,
+      "kind": "localized-data",
+      "vi": "[\n        \"Lỗi giữ nội dung; thông báo đúng trạng thái.\",\n        \"VI/EN, bàn phím và màn hình hẹp dùng được.\",\n      ]",
+      "en": "[\n        \"Errors preserve input and feedback matches the state.\",\n        \"Both languages, keyboard and narrow layout are usable.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 428,
+      "kind": "localized-data",
+      "vi": "Soát luồng tạo phiếu trong lab ở màn hình hẹp và bằng bàn phím. Chỉ sửa index.html/style.css để giải quyết lỗi quan sát được. Giữ id của ô nhập/nút, quy tắc dữ liệu và logic. Báo ca đã thử, ca chưa thử.",
+      "en": "Review lab ticket creation on a narrow screen and with keyboard input. Edit only index.html/style.css for observed issues. Preserve control IDs, contracts and logic. Report tested and untested cases."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 441,
+      "kind": "localized-data",
+      "vi": "Làm tính năng đầu tiên",
+      "en": "Build the first feature"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 445,
+      "kind": "localized-data",
+      "vi": "Tạo được phiếu hợp lệ và chặn dữ liệu sai.",
+      "en": "Create a valid ticket and reject invalid data."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 449,
+      "kind": "localized-data",
+      "vi": "[\n        \"Làm trọn một việc nhỏ\",\n        \"Kiểm tra ở chỗ nhận dữ liệu\",\n        \"Sửa, thử, xem diff\",\n      ]",
+      "en": "[\n        \"Finish one small feature\",\n        \"Validate at the receiving function\",\n        \"Edit, check, inspect the diff\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 461,
+      "kind": "localized-data",
+      "vi": "Hoàn thiện createTicket trong model.mjs.",
+      "en": "Complete createTicket in model.mjs."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 466,
+      "kind": "localized-data",
+      "vi": "[\n        \"4 test đạt với test gốc; diff chỉ đúng phạm vi.\",\n        \"Đã thử cả dữ liệu đúng và sai trên form.\",\n      ]",
+      "en": "[\n        \"All 4 original tests pass; the diff stays in scope.\",\n        \"Valid and invalid inputs were exercised in the form.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 476,
+      "kind": "localized-data",
+      "vi": "Thực hiện task-07.md. Chỉ sửa createTicket trong model.mjs theo mô tả hàm. Giữ tests nguyên, chạy node --test tests/build.test.mjs rồi báo kết quả và phần giao diện chưa thử. Không thêm dependency.",
+      "en": "Implement task-07.md. Edit only createTicket in model.mjs according to its contract. Preserve tests, run node --test tests/build.test.mjs and report results plus untested UI behavior. Add no dependency."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 489,
+      "kind": "localized-data",
+      "vi": "Kiểm tra quyền",
+      "en": "Check access rules"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 493,
+      "kind": "localized-data",
+      "vi": "Thử được ca cho phép và ca phải từ chối.",
+      "en": "Test both allowed and denied access."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 497,
+      "kind": "localized-data",
+      "vi": "[\n        \"Ẩn nút chưa phải chặn quyền\",\n        \"Viết bảng quyền trước\",\n        \"Biết giới hạn của bài học\",\n      ]",
+      "en": "[\n        \"Hiding a button is not authorization\",\n        \"Write the access table first\",\n        \"Know the lab boundary\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 509,
+      "kind": "localized-data",
+      "vi": "Sửa chính sách đọc phiếu và tự thử ca bị chặn.",
+      "en": "Fix ticket-read policy and try a denied case."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 514,
+      "kind": "localized-data",
+      "vi": "[\n        \"Đủ ca owner, người khác, admin và khách.\",\n        \"Không gọi quy tắc quyền trong lab là bảo mật production.\",\n      ]",
+      "en": "[\n        \"Owner, other member, admin and guest cases are covered.\",\n        \"Local policy is not presented as production security.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 524,
+      "kind": "localized-data",
+      "vi": "Chỉ sửa canReadTicket trong model.mjs: owner/member và admin có id hợp lệ được đọc; người khác hoặc actor thiếu/sai bị chặn. Giữ test gốc, chạy test access. Nêu rõ bài chưa có auth/backend thật.",
+      "en": "Edit only canReadTicket in model.mjs: owner/member and an admin with a valid id may read; others or missing/invalid actors deny. Preserve original tests and run access tests. State that this lab has no real auth/backend."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 537,
+      "kind": "localized-data",
+      "vi": "Tìm và sửa lỗi",
+      "en": "Find and fix a bug"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 541,
+      "kind": "localized-data",
+      "vi": "Tái hiện lỗi trước, sửa có bằng chứng.",
+      "en": "Reproduce the bug, then verify the fix."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 545,
+      "kind": "localized-data",
+      "vi": "[\n        \"Làm lỗi xảy ra lại\",\n        \"Sửa nguyên nhân, giữ hành vi cũ\",\n        \"Review bắt đầu từ thay đổi\",\n      ]",
+      "en": "[\n        \"Make the failure repeatable\",\n        \"Fix the cause and preserve existing behavior\",\n        \"Review the actual change\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 557,
+      "kind": "localized-data",
+      "vi": "Sửa tìm kiếm không dấu, không phân biệt hoa/thường.",
+      "en": "Fix case- and accent-insensitive search."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 562,
+      "kind": "localized-data",
+      "vi": "[\n        \"Có bước tái hiện trước và kết quả sau sửa.\",\n        \"Search và các test trước vẫn đạt.\",\n      ]",
+      "en": "[\n        \"Before/after reproduction evidence is recorded.\",\n        \"Search and earlier checks still pass.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 572,
+      "kind": "localized-data",
+      "vi": "Tái hiện lỗi may in không tìm thấy T01. Chỉ sửa findTickets trong model.mjs để tìm substring không phân biệt hoa/dấu, đ khớp d; trim từ tìm, giữ thứ tự và dữ liệu mẫu. Chạy search rồi build/access tests.",
+      "en": "Reproduce may in failing to find T01. Edit only findTickets in model.mjs for case/accent-insensitive substring search, including đ/d; trim query and preserve order/seed. Run search, then build/access tests."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 585,
+      "kind": "localized-data",
+      "vi": "Thử cả lúc có lỗi",
+      "en": "Test beyond the happy path"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 589,
+      "kind": "localized-data",
+      "vi": "Gửi lại một yêu cầu không tạo phiếu trùng.",
+      "en": "Retrying a request does not create a duplicate ticket."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 593,
+      "kind": "localized-data",
+      "vi": "[\n        \"Biến yêu cầu thành ca thử\",\n        \"Một yêu cầu, một kết quả\",\n        \"Biết test đang đo điều gì\",\n      ]",
+      "en": "[\n        \"Turn requirements into checks\",\n        \"One request, one result\",\n        \"Know what the test measures\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 605,
+      "kind": "localized-data",
+      "vi": "Hoàn thiện submitOnce theo mô tả hàm.",
+      "en": "Complete submitOnce according to its contract."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 610,
+      "kind": "localized-data",
+      "vi": "[\n        \"Replay, conflict và hai ID khác nhau đều được thử.\",\n        \"Test hàm và đánh giá agent được phân biệt.\",\n      ]",
+      "en": "[\n        \"Replay, conflict and distinct request IDs are tested.\",\n        \"Function checks and agent evaluation are distinguished.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 620,
+      "kind": "localized-data",
+      "vi": "Chỉ sửa submitOnce trong model.mjs theo mô tả hàm, giữ tests gốc. Cùng requestId và nội dung sau chuẩn hóa thì trả kết quả đã ghi; khác nội dung báo REQUEST_CONFLICT. Không thay đổi state cũ. Chạy quality và các ca trước; báo giới hạn một tiến trình và dữ liệu trong bộ nhớ.",
+      "en": "Edit only submitOnce in model.mjs, preserving original tests. Same requestId/canonical input replays the receipt; changed input throws REQUEST_CONFLICT; do not mutate state. Run quality and earlier checks; report the single-process/in-memory limit."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 633,
+      "kind": "localized-data",
+      "vi": "Chuẩn bị phát hành",
+      "en": "Prepare a release"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 637,
+      "kind": "localized-data",
+      "vi": "Biết bản local đã thử gì và còn thiếu gì trước khi đưa lên thật.",
+      "en": "Know what is verified locally and what a real release still needs."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 641,
+      "kind": "localized-data",
+      "vi": "[\n        \"Chốt một bản để kiểm tra\",\n        \"Local không phải production\",\n        \"Có đường quay lại\",\n      ]",
+      "en": "[\n        \"Freeze a candidate for review\",\n        \"Local is not production\",\n        \"Plan how to recover\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 653,
+      "kind": "localized-data",
+      "vi": "Lập báo cáo bản local; chưa deploy.",
+      "en": "Prepare a local candidate report without deploying."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 658,
+      "kind": "localized-data",
+      "vi": "[\n        \"Bằng chứng gắn với đúng bản đã thử.\",\n        \"Production còn thiếu gì được ghi rõ; chưa deploy.\",\n      ]",
+      "en": "[\n        \"Evidence identifies the tested candidate.\",\n        \"Production gaps are explicit; nothing was deployed.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 668,
+      "kind": "localized-data",
+      "vi": "Chỉ đọc mã/test của lab và viết release-note.md. Ghi lệnh/kết quả thật, phần giao diện đã thử, phần chưa có bằng chứng, điều kiện dừng và rollback đề xuất. Không deploy, không cấu hình cloud, không tự kết luận production-ready.",
+      "en": "Read lab code/tests and write only release-note.md. Record actual commands/results, exercised UI, missing evidence, stop signals and a proposed rollback. Do not deploy, configure cloud services or claim production readiness."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 681,
+      "kind": "localized-data",
+      "vi": "Theo dõi và xử lý sự cố",
+      "en": "Observe and respond"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 685,
+      "kind": "localized-data",
+      "vi": "Đọc log có giới hạn và viết hướng xử lý rõ.",
+      "en": "Interpret bounded logs and write a clear response."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 689,
+      "kind": "localized-data",
+      "vi": "[\n        \"Biết đang đo mẫu nào\",\n        \"Log đủ tìm lỗi, ít dữ liệu riêng tư\",\n        \"Xử lý trước, kết luận sau\",\n      ]",
+      "en": "[\n        \"Define the observation window\",\n        \"Useful logs with less private data\",\n        \"Respond before claiming resolution\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 701,
+      "kind": "localized-data",
+      "vi": "Sửa summarizeEvents và viết incident note từ dữ liệu giả.",
+      "en": "Fix summarizeEvents and write an incident note from synthetic events."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 706,
+      "kind": "localized-data",
+      "vi": "[\n        \"Rỗng, lỗi và chưa rõ không bị trộn với OK.\",\n        \"Có cách xác minh hồi phục; không lộ dữ liệu riêng tư.\",\n      ]",
+      "en": "[\n        \"Empty, error and unknown are not treated as OK.\",\n        \"Recovery checks are explicit without exposing private payloads.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 716,
+      "kind": "localized-data",
+      "vi": "Chỉ sửa summarizeEvents trong model.mjs theo mô tả hàm, chạy operate tests và viết incident-note.md cho mẫu bốn sự kiện. Giữ unknown, mẫu rỗng errorRate=null, không chép nội dung riêng tư. Nêu điều chưa biết; không báo đã hồi phục khi chưa có bằng chứng.",
+      "en": "Edit only summarizeEvents in model.mjs, run operate tests and write incident-note.md for the four-event sample. Preserve unknown, empty rate=null and exclude private payloads. State unknowns; do not claim recovery without evidence."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 730,
+      "kind": "localized-data",
+      "vi": "Thêm công cụ khi cần",
+      "en": "Add tools when needed"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 734,
+      "kind": "localized-data",
+      "vi": "Một tool tìm phiếu có mô tả hàm và giới hạn rõ.",
+      "en": "A ticket-search tool has a clear contract and limits."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 738,
+      "kind": "localized-data",
+      "vi": "[\n        \"Chỉ thêm tool có việc rõ\",\n        \"Đầu vào và kết quả rõ ràng\",\n        \"Kết nối không tự cấp quyền\",\n      ]",
+      "en": "[\n        \"Give each tool a clear job\",\n        \"Make inputs and outputs predictable\",\n        \"A connection is not authorization\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 750,
+      "kind": "localized-data",
+      "vi": "Hoàn thiện một tool tìm kiếm local, chưa nối AI/MCP thật.",
+      "en": "Complete one local search tool without a live AI/MCP connection."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 755,
+      "kind": "localized-data",
+      "vi": "[\n        \"Tên lạ và dữ liệu nhập sai bị từ chối.\",\n        \"Không coi test tool local là eval agent thật.\",\n      ]",
+      "en": "[\n        \"Unknown names and invalid arguments are rejected.\",\n        \"Local tool checks are not presented as live-agent evaluation.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 765,
+      "kind": "localized-data",
+      "vi": "Chỉ sửa runTool trong model.mjs theo mô tả hàm. Dùng findTickets, chỉ cho phép search_tickets, kiểm query và tham số thừa, chỉ trả id/title/status. Giữ tests, chạy tools tests. Không thêm MCP server, khóa API, lệnh hệ thống hay kết nối mạng.",
+      "en": "Edit only runTool in model.mjs according to its contract. Use findTickets, allowlist search_tickets, validate query/extra keys and return only id/title/status. Preserve tests and run tool checks. Add no MCP server, API key, shell or network access."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 779,
+      "kind": "localized-data",
+      "vi": "Chia việc và bàn giao",
+      "en": "Split work and hand it over"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 783,
+      "kind": "localized-data",
+      "vi": "Ghép thay đổi mà không mất việc của người khác.",
+      "en": "Combine changes without losing someone else’s work."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 787,
+      "kind": "localized-data",
+      "vi": "[\n        \"Chia theo phần có thể nhận riêng\",\n        \"Bàn giao bằng chứng\",\n        \"Ghép xong phải thử lại\",\n      ]",
+      "en": "[\n        \"Split work with clear ownership\",\n        \"Hand over evidence\",\n        \"Recheck the combined result\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 799,
+      "kind": "localized-data",
+      "vi": "Thực hành review/handoff bằng hai thay đổi giả định. Không cần chạy nhiều agent.",
+      "en": "Practice review and handoff with two hypothetical changes. Multiple agents are not required."
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 804,
+      "kind": "localized-data",
+      "vi": "[\n        \"Phân công, mô tả hàm và quyết định xung đột rõ.\",\n        \"Kết quả sau ghép được kiểm tra lại, không kế thừa pass cũ.\",\n      ]",
+      "en": "[\n        \"Ownership, contract and conflict decisions are explicit.\",\n        \"The combined result is rechecked rather than inheriting earlier passes.\",\n      ]"
+    },
+    {
+      "file": "packages/domain/src/ai-builder-catalog.ts",
+      "line": 814,
+      "kind": "localized-data",
+      "vi": "Chỉ review model.mjs và mô tả hàm hiện tại. So hai đề xuất A: sửa search; B: đổi title thành subject. Viết integration-note.md: tác động, phân công, quyết định giữ title, check sau ghép. Không đổi mã, không tạo agent hay commit.",
+      "en": "Review only model.mjs and its current contract. Compare A: fix search, B: rename title to subject. Write integration-note.md with impact, ownership, decision to retain title and combined checks. Do not edit code, spawn agents or commit."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 25,
+      "kind": "localized-ui",
+      "vi": "Học",
+      "en": "Learn"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 26,
+      "kind": "localized-ui",
+      "vi": "Thực hành",
+      "en": "Practice"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 27,
+      "kind": "localized-ui",
+      "vi": "Prompt",
+      "en": "Prompt"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 28,
+      "kind": "localized-ui",
+      "vi": "Tự kiểm tra",
+      "en": "Self-check"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 29,
+      "kind": "localized-ui",
+      "vi": "Nguồn",
+      "en": "Sources"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 133,
+      "kind": "localized-ui",
+      "vi": "Đang biên soạn",
+      "en": "In development"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 132,
+      "kind": "localized-ui",
+      "vi": "Có bài học",
+      "en": "Lessons available"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 147,
+      "kind": "localized-ui",
+      "vi": "Tùy chọn",
+      "en": "Optional"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 164,
+      "kind": "localized-ui",
+      "vi": "Bắt đầu chặng 01",
+      "en": "Start stage 01"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 170,
+      "kind": "localized-ui",
+      "vi": "Tìm chặng",
+      "en": "Find a stage"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 177,
+      "kind": "localized-ui",
+      "vi": "Tìm chặng…",
+      "en": "Find a stage…"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 181,
+      "kind": "localized-ui",
+      "vi": "Giai đoạn",
+      "en": "Phase"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 189,
+      "kind": "localized-ui",
+      "vi": "Mọi giai đoạn",
+      "en": "All phases"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 193,
+      "kind": "localized-ui",
+      "vi": "Nhánh mở rộng",
+      "en": "Optional branches"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 202,
+      "kind": "localized-ui",
+      "vi": "Công cụ",
+      "en": "Tool"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 226,
+      "kind": "localized-ui",
+      "vi": "Bài học & thực hành",
+      "en": "Lessons & practice"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 230,
+      "kind": "localized-ui",
+      "vi": "Tùy chọn",
+      "en": "Optional"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 222,
+      "kind": "localized-ui",
+      "vi": "Nội dung hiện có",
+      "en": "Available content"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 234,
+      "kind": "localized-ui",
+      "vi": "Dự án & bài thực hành",
+      "en": "Projects & labs"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 158,
+      "kind": "localized-ui",
+      "vi": "Tùy chọn học",
+      "en": "Learning options"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 243,
+      "kind": "localized-ui",
+      "vi": "`${visible.length} chặng`",
+      "en": "`${visible.length} stages`"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 242,
+      "kind": "localized-ui",
+      "vi": "1 chặng",
+      "en": "1 stage"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 249,
+      "kind": "localized-ui",
+      "vi": "Không tìm thấy chặng trong liên kết. Chọn một chặng bên dưới.",
+      "en": "This link does not match a stage. Choose a stage below."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 261,
+      "kind": "localized-ui",
+      "vi": "Bỏ liên kết lỗi",
+      "en": "Clear invalid link"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 302,
+      "kind": "localized-ui",
+      "vi": "`Chặng ${selected.n} · ${status(selected)}`",
+      "en": "`Stage ${selected.n} · ${status(selected)}`"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 316,
+      "kind": "localized-ui",
+      "vi": "Đóng chặng",
+      "en": "Close stage"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 324,
+      "kind": "localized-ui",
+      "vi": "Nên đọc trước:",
+      "en": "Suggested first:"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 371,
+      "kind": "localized-ui",
+      "vi": "Nội dung chặng",
+      "en": "Stage content"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 421,
+      "kind": "localized-ui",
+      "vi": "Ví dụ",
+      "en": "Example"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 432,
+      "kind": "localized-ui",
+      "vi": "Làm bài thực hành",
+      "en": "Go to practice"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 446,
+      "kind": "localized-ui",
+      "vi": "Tải bộ thực hành",
+      "en": "Download practice files"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 449,
+      "kind": "localized-ui",
+      "vi": "Làm từng bước",
+      "en": "Step by step"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 461,
+      "kind": "localized-ui",
+      "vi": "Kết quả đối chiếu",
+      "en": "Compare the result"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 466,
+      "kind": "localized-ui",
+      "vi": "Xem gợi ý",
+      "en": "Show a hint"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 470,
+      "kind": "localized-ui",
+      "vi": "Thử thêm",
+      "en": "Try another case"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 474,
+      "kind": "localized-ui",
+      "vi": "Xem cách xử lý",
+      "en": "Show the approach"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 478,
+      "kind": "localized-ui",
+      "vi": "Bài làm",
+      "en": "Your artifact"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 482,
+      "kind": "localized-ui",
+      "vi": "Làm trong bản lab riêng trên máy. Trang này chưa nhận bài hay lưu tiến độ.",
+      "en": "Use a separate local lab copy. This page does not accept submissions or save progress."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 498,
+      "kind": "localized-ui",
+      "vi": "Thay phần trong ngoặc và kiểm tra quyền trước khi chạy. Sao chép chỉ đưa văn bản vào clipboard.",
+      "en": "Replace bracketed placeholders and check permissions before running. Copying only puts text on your clipboard."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 514,
+      "kind": "localized-ui",
+      "vi": "Sao chép prompt",
+      "en": "Copy prompt"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 521,
+      "kind": "localized-ui",
+      "vi": "Chưa sao chép được. Chọn văn bản trong khung để sao chép thủ công.",
+      "en": "Could not copy. Select the text in the box and copy it manually."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 518,
+      "kind": "localized-ui",
+      "vi": "Đã sao chép prompt.",
+      "en": "Prompt copied."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 533,
+      "kind": "localized-ui",
+      "vi": "Kiểm tra bài làm",
+      "en": "Check your artifact"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 537,
+      "kind": "localized-ui",
+      "vi": "Đánh dấu sau khi đối chiếu với file bài làm. Các dấu chọn chỉ ở phiên trang này, mất khi tải lại; chưa được người khác đánh giá.",
+      "en": "Check each item against your artifact. Selections last only on this page and reset on reload; they have not been assessed by a reviewer."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 546,
+      "kind": "localized-ui",
+      "vi": "Tiêu chí tự kiểm tra",
+      "en": "Self-check criteria"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 575,
+      "kind": "localized-ui",
+      "vi": "Mục nào chưa đạt, hãy xem lại bài học và thử thêm. Đánh dấu đủ chưa có nghĩa sản phẩm đã sẵn sàng phát hành.",
+      "en": "If a criterion is not met, revisit the lesson or add evidence. Checking every box does not make a product production-ready."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 347,
+      "kind": "localized-ui",
+      "vi": "Đề cương chặng học",
+      "en": "Stage outline"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 350,
+      "kind": "localized-ui",
+      "vi": "Bài học và thực hành đang được biên soạn. Bạn có thể xem mục tiêu và tài liệu tham khảo trước.",
+      "en": "Lessons and exercises are in development. Preview the goals and references in the meantime."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 361,
+      "kind": "localized-ui",
+      "vi": "Đầu ra dự kiến",
+      "en": "Planned artifact"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 589,
+      "kind": "localized-ui",
+      "vi": "Chuyển chặng",
+      "en": "Stage navigation"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 636,
+      "kind": "localized-ui",
+      "vi": "Đọc thêm từ nguồn chính thức",
+      "en": "Further reading from official sources"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 644,
+      "kind": "localized-ui",
+      "vi": "Bài học trên trang được biên soạn riêng. Liên kết mở tài liệu bên ngoài, có thể thay đổi; một số khóa học cần tài khoản của nhà cung cấp.",
+      "en": "The lessons here are original material. Links open external resources that may change; some courses require a provider account."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 663,
+      "kind": "localized-ui",
+      "vi": "(mở tab mới)",
+      "en": "(opens a new tab)"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 673,
+      "kind": "localized-ui",
+      "vi": "`Nguồn được đối chiếu ngày ${new Intl.DateTimeFormat(\"vi-VN\", { timeZone: \"UTC\" }).format(new Date(`${builderCheckedAt}T00:00:00Z`))}. Bài tập được biên soạn riêng; không cấp chứng chỉ của Anthropic hay OpenAI.`",
+      "en": "`References checked on ${new Intl.DateTimeFormat(\"en-US\", { dateStyle: \"long\", timeZone: \"UTC\" }).format(new Date(`${builderCheckedAt}T00:00:00Z`))}. Exercises are original; no Anthropic or OpenAI certificates are awarded.`"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 732,
+      "kind": "localized-ui",
+      "vi": "Lộ trình AI Builder",
+      "en": "AI Builder Roadmap"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 736,
+      "kind": "localized-ui",
+      "vi": "Chưa có chặng phù hợp",
+      "en": "No matching stages"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 739,
+      "kind": "localized-ui",
+      "vi": "Thử từ khóa khác hoặc bỏ bộ lọc.",
+      "en": "Try another keyword or clear the filters."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 746,
+      "kind": "localized-ui",
+      "vi": "Xóa bộ lọc",
+      "en": "Clear filters"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 752,
+      "kind": "localized-ui",
+      "vi": "Kéo chuột hoặc dùng hai ngón để di chuyển, chụm ngón hoặc Ctrl/Command và cuộn để thu phóng. Khi sơ đồ được chọn, dùng mũi tên, dấu cộng hoặc trừ và 0 để đặt lại.",
+      "en": "Drag or use two fingers to pan; pinch or Ctrl/Command and scroll to zoom. With the map focused, use arrow keys, plus or minus, and 0 to reset."
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 814,
+      "kind": "localized-ui",
+      "vi": "Phóng to",
+      "en": "Zoom in"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 820,
+      "kind": "localized-ui",
+      "vi": "Thu nhỏ",
+      "en": "Zoom out"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 826,
+      "kind": "localized-ui",
+      "vi": "Đặt lại sơ đồ",
+      "en": "Reset graph"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 832,
+      "kind": "localized-ui",
+      "vi": "Tỷ lệ sơ đồ",
+      "en": "Map scale"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 810,
+      "kind": "localized-ui",
+      "vi": "Điều khiển sơ đồ",
+      "en": "Map controls"
+    },
+    {
+      "file": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "line": 700,
+      "kind": "localized-ui",
+      "vi": "Sơ đồ AI Builder",
+      "en": "AI Builder map"
+    },
+    {
+      "file": "apps/web/src/features/Projects.tsx",
+      "line": 157,
+      "kind": "localized-ui",
+      "vi": "Chưa tải được AI Builder",
+      "en": "Could not load AI Builder"
+    },
+    {
+      "file": "apps/web/src/features/Projects.tsx",
+      "line": 164,
+      "kind": "localized-ui",
+      "vi": "Vẫn chưa tải được. Thử tải lại trang.",
+      "en": "Still unable to load. Try reloading the page."
+    },
+    {
+      "file": "apps/web/src/features/Projects.tsx",
+      "line": 160,
+      "kind": "localized-ui",
+      "vi": "Kiểm tra kết nối rồi thử lại.",
+      "en": "Check your connection and try again."
+    },
+    {
+      "file": "apps/web/src/features/Projects.tsx",
+      "line": 175,
+      "kind": "localized-ui",
+      "vi": "Tải lại trang",
+      "en": "Reload page"
+    },
+    {
+      "file": "apps/web/src/features/Projects.tsx",
+      "line": 174,
+      "kind": "localized-ui",
+      "vi": "Thử tải lại AI Builder",
+      "en": "Retry AI Builder"
+    },
+    {
+      "file": "apps/web/src/features/Projects.tsx",
+      "line": 216,
+      "kind": "localized-ui",
+      "vi": "Đang tải AI Builder…",
+      "en": "Loading AI Builder…"
+    },
+    {
+      "file": "apps/web/src/features/Projects.tsx",
+      "line": 229,
+      "kind": "localized-ui",
+      "vi": "Dự án & bài thực hành",
+      "en": "Projects & labs"
+    },
+    {
+      "file": "apps/web/src/features/Projects.tsx",
+      "line": 232,
+      "kind": "localized-ui",
+      "vi": "Làm theo từng mốc, nộp minh chứng và nhận phản hồi.",
+      "en": "Work through milestones, submit evidence and receive feedback."
+    }
+  ],
+  "lab": {
+    "pairedRecords": 18,
+    "inventory": [
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 8,
+        "key": "notice",
+        "vi": "Dữ liệu thử trên máy. Tải lại trang sẽ xóa thay đổi.",
+        "en": "Local sample data. Reloading clears your changes."
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 9,
+        "key": "create",
+        "vi": "Tạo phiếu",
+        "en": "Create ticket"
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 10,
+        "key": "title",
+        "vi": "Tiêu đề",
+        "en": "Title"
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 11,
+        "key": "hint",
+        "vi": "Tối đa 80 ký tự, không để trống.",
+        "en": "Up to 80 characters. Cannot be blank."
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 12,
+        "key": "owner",
+        "vi": "Người phụ trách",
+        "en": "Assignee"
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 13,
+        "key": "failure",
+        "vi": "Thử lỗi lưu (giả lập)",
+        "en": "Simulate a save failure"
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 14,
+        "key": "heading",
+        "vi": "Phiếu hỗ trợ",
+        "en": "Support tickets"
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 15,
+        "key": "search",
+        "vi": "Tìm theo tiêu đề",
+        "en": "Search titles"
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 16,
+        "key": "empty",
+        "vi": "Không tìm thấy phiếu. Thử từ khác.",
+        "en": "No matching tickets. Try another word."
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 17,
+        "key": "saving",
+        "vi": "Đang lưu…",
+        "en": "Saving…"
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 18,
+        "key": "saved",
+        "vi": "Đã thêm phiếu trong phiên này.",
+        "en": "Ticket added for this session."
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 19,
+        "key": "failed",
+        "vi": "Chưa lưu được. Nội dung vẫn còn; bỏ chọn thử lỗi rồi gửi lại.",
+        "en": "Could not save. Your text is still here; turn off the simulated failure and try again."
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 20,
+        "key": "invalidTitle",
+        "vi": "Nhập tiêu đề từ 1 đến 80 ký tự.",
+        "en": "Enter a title with 1 to 80 characters."
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 21,
+        "key": "invalid",
+        "vi": "Chưa tạo được phiếu. Kiểm tra bài làm ở chặng 07 và 10.",
+        "en": "Could not create a ticket. Check your work in stages 07 and 10."
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 22,
+        "key": "open",
+        "vi": "Đang mở",
+        "en": "Open"
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 23,
+        "key": "closed",
+        "vi": "Đã đóng",
+        "en": "Closed"
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 24,
+        "key": "count",
+        "vi": "(n) => `${n} phiếu`",
+        "en": "(n) => `${n} ${n === 1 ? \"ticket\" : \"tickets\"}`"
+      },
+      {
+        "file": "content/original/ai-builder/lab/app.mjs",
+        "line": 25,
+        "key": "lang",
+        "vi": "Switch to English",
+        "en": "Chuyển sang tiếng Việt"
+      }
+    ],
+    "staticDocuments": [
+      {
+        "file": "content/original/ai-builder/lab/index.html",
+        "content": "<!doctype html>\n<html lang=\"vi\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n    <title>Mini Helpdesk · AI Builder lab</title>\n    <link rel=\"stylesheet\" href=\"/style.css\" />\n    <script type=\"module\" src=\"/app.mjs\"></script>\n  </head>\n  <body>\n    <main>\n      <header>\n        <div>\n          <p class=\"eyebrow\">AI Builder · Lab</p>\n          <h1>Mini Helpdesk</h1>\n        </div>\n        <button id=\"language\" type=\"button\" aria-label=\"Switch to English\">\n          English\n        </button>\n      </header>\n      <p id=\"notice\">Dữ liệu thử trên máy. Tải lại trang sẽ xóa thay đổi.</p>\n      <section aria-labelledby=\"create-heading\">\n        <h2 id=\"create-heading\">Tạo phiếu</h2>\n        <form id=\"create\">\n          <label for=\"title\" id=\"title-label\">Tiêu đề</label\n          ><input\n            id=\"title\"\n            name=\"title\"\n            autocomplete=\"off\"\n            aria-describedby=\"title-hint feedback\"\n          /><small id=\"title-hint\">Tối đa 80 ký tự, không để trống.</small>\n          <label for=\"owner\" id=\"owner-label\">Người phụ trách</label\n          ><select id=\"owner\" name=\"owner\">\n            <option value=\"mai\">Mai</option>\n            <option value=\"nam\">Nam</option>\n          </select>\n          <label class=\"check\"\n            ><input id=\"fail-next\" type=\"checkbox\" /><span id=\"failure-label\"\n              >Thử lỗi lưu (giả lập)</span\n            ></label\n          >\n          <button id=\"save\" type=\"submit\">Tạo phiếu</button>\n          <p id=\"feedback\" role=\"status\"></p>\n        </form>\n      </section>\n      <section aria-labelledby=\"list-heading\">\n        <h2 id=\"list-heading\">Phiếu hỗ trợ</h2>\n        <label for=\"search\" id=\"search-label\">Tìm theo tiêu đề</label\n        ><input\n          id=\"search\"\n          type=\"search\"\n          aria-controls=\"tickets\"\n          autocomplete=\"off\"\n        />\n        <p id=\"count\" role=\"status\"></p>\n        <ul id=\"tickets\"></ul>\n      </section>\n    </main>\n  </body>\n</html>\n",
+        "note": "Initial labels mirror app.mjs; product/person names remain exact."
+      },
+      {
+        "file": "content/original/ai-builder/lab/README.md",
+        "content": "# Mini Helpdesk — learning starter\n\nViệt: Bộ bài tập có lỗi có chủ ý. Dùng Node 22.12 trở lên, không cần `npm install`. Mọi dữ liệu là giả; thay đổi chỉ trong bộ nhớ và mất khi tải lại. Đây chưa phải app có đăng nhập, database hoặc backend kiểm tra quyền.\n\nEnglish: This starter has deliberate exercise bugs. Use Node 22.12 or newer; no `npm install` needed. Data is synthetic and in memory; reloading clears changes. This is not an app with authentication, a database or server authorization.\n\nFrom this folder / Chạy trong thư mục này:\n\n```sh\nnode --version\nnode server.mjs\n```\n\nOpen / Mở `http://127.0.0.1:5194`. Keep this terminal open. To stop / Dừng server: Ctrl+C. If the port is occupied / Nếu cổng đang dùng: `LAB_PORT=5195 node server.mjs` (macOS/Linux), then open that port. On Windows PowerShell: `$env:LAB_PORT=5195; node server.mjs`.\n\nRun only the current stage's tests in a second terminal / Mở terminal thứ hai, chạy đúng chặng đang học:\n\n| Stage / Chặng          | Command / Lệnh                       |\n| ---------------------- | ------------------------------------ |\n| 07                     | `node --test tests/build.test.mjs`   |\n| 08                     | `node --test tests/access.test.mjs`  |\n| 09                     | `node --test tests/search.test.mjs`  |\n| 10                     | `node --test tests/quality.test.mjs` |\n| 12                     | `node --test tests/operate.test.mjs` |\n| 13                     | `node --test tests/tools.test.mjs`   |\n| After all / Sau tất cả | `node --test tests/*.test.mjs`       |\n\nBefore solving, some tests must fail. Fix `model.mjs` according to its contracts and the roadmap; do not weaken the tests. Browser refresh loads your edits. Passing tests validates only this local model, not production readiness or real AI-agent reliability.\n\nBan đầu có test lỗi là đúng. Sửa `model.mjs` theo mô tả và roadmap; không xóa kiểm tra để có màu xanh. Tải lại trình duyệt để dùng mã mới. Test đạt chỉ chứng minh mô hình local này, chưa chứng minh production hay độ tin cậy của AI thật.\n\nThe app uses no AI service. If you use Claude Code or Codex to help, your tool/account's usage terms and costs apply. Check permissions before granting access. Keep real customer data and secrets out of this folder.\n\nApp không gọi dịch vụ AI. Nếu nhờ Claude Code/Codex giúp làm bài, lượt dùng và chi phí theo công cụ/tài khoản của bạn. Kiểm tra quyền trước khi dùng; không đưa dữ liệu khách hàng thật hay khóa bí mật vào thư mục này.\n\nBefore editing, save a copy of `model.mjs` as `model.before.mjs` using your editor. Compare the two files after the change. If you already use Git in your separate lab repository, `git status --short` lists changed files and `git diff` shows tracked edits. Untracked files need to be opened separately. These read-only commands do not commit or publish your work.\n\nTrước khi sửa, dùng editor lưu một bản `model.mjs` thành `model.before.mjs`. So hai file sau khi sửa. Nếu đã dùng Git trong repo lab riêng, `git status --short` liệt kê file thay đổi; `git diff` cho xem phần đổi của file đã được Git theo dõi. File mới chưa được theo dõi cần mở riêng để đọc. Hai lệnh này chỉ xem, không commit hay đưa bài lên mạng.\n\nField names / Tên trường: `title` = tiêu đề, `owner` = người phụ trách, `status` = trạng thái, `id` = mã phiếu, `requestId` = mã lần gửi. `seed` is the supplied sample data / là dữ liệu mẫu ban đầu. The function contracts are the comments above each function / Mô tả ngay trên mỗi hàm là quy tắc hàm cần đáp ứng.\n",
+        "note": "Complete bilingual setup, commands, field glossary, intentional failures and local/provider boundary."
+      }
+    ]
+  },
+  "note": "Current changed strings, including the owned AI Builder loader hunk. Legacy catalog strings are preserved context. Commands/filenames/source titles remain exact technical identifiers. Current in-context evidence: product-content-review.md."
+}

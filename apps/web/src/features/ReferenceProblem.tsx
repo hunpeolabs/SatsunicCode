@@ -1,25 +1,31 @@
+import { LoadingState } from "../components/LoadingRegion";
+import ComingSoon from "../components/ComingSoon";
+import { trackAction } from "../analytics";
+import PracticeStatusControl from "./learner/PracticeStatusControl";
 import { useLearningActivity } from "../hooks/useLearningActivity";
 import { useActionNotice } from "../hooks/useToastNotice";
 import WorkspaceIcon from "./workspace/WorkspaceIcon";
 import GoogleAction from "../components/GoogleAction";
 import AccountMenu from "../components/AccountMenu";
 import BookmarkButton from "../components/BookmarkButton";
-import { useState, lazy, Suspense, useEffect } from "react";
-import { Link } from "react-router-dom";
-import {
-  dsaProblems,
-  type DsaProblem,
-} from "../../../../packages/domain/src/dsa-catalog";
+import { useState, Suspense, useEffect } from "react";
+import { NavigationLink as Link } from "../components/NavigationLink";
+import { type DsaProblem } from "../../../../packages/domain/src/dsa-catalog";
 import { duplicateCheck } from "../../../../content/original/duplicate-check";
 import { useLanguage, text } from "../i18n";
 import { useSession, useAccountControls } from "../session";
-import { draftKey } from "./workspace/drafts";
+import {
+  draftKey,
+  prefersTextarea,
+  storeEditorPreference,
+} from "./workspace/drafts";
 import { useLocalDraft } from "./workspace/useLocalDraft";
 import { httpsCallable } from "firebase/functions";
 import { functions } from "../firebase";
 import SubmissionHistory from "./workspace/SubmissionHistory";
+import GuestDraftRecovery from "./workspace/GuestDraftRecovery";
 import CloudDraftControls from "./workspace/CloudDraftControls";
-const Editor = lazy(() => import("./CodeEditor"));
+import Editor from "./workspace/RecoverableCodeEditor";
 export default function ReferenceProblem({ problem }: { problem: DsaProblem }) {
   useLearningActivity(`/practice/${problem.slug}`);
   const user = useSession();
@@ -66,15 +72,13 @@ function ReferenceWorkspace({
     [custom, setCustom] = useState("[]"),
     [busy, setBusy] = useState(false),
     [split, setSplit] = useState(45);
-  const [plain, setPlain] = useState(
-    localStorage.getItem("satsuniccode.editor") === "textarea",
-  );
+  const [plain, setPlain] = useState(prefersTextarea);
   useEffect(() => {
     setStatus("");
   }, [locale]);
-  const index = dsaProblems.findIndex((p) => p.slug === problem.slug);
   async function execute(mode: "run" | "submit") {
     if (busy) return;
+    trackAction(mode === "run" ? "run_intent" : "submit_intent");
     setConsole(true);
     setMobileView("code");
     if (!authored) {
@@ -85,7 +89,8 @@ function ReferenceWorkspace({
             "This reference has no approved content and tests.",
           ),
         ),
-       "warning");
+        "warning",
+      );
       return;
     }
     if (mode === "run" && caseIndex === -1) {
@@ -107,7 +112,8 @@ function ReferenceWorkspace({
               "Enter a valid array of 32-bit integers, up to 100,000 items.",
             ),
           ),
-         "error");
+          "error",
+        );
         return;
       }
     }
@@ -129,7 +135,8 @@ function ReferenceWorkspace({
               : "Runner is not connected. Code was not run or graded.",
           ),
         ),
-       "warning");
+        "warning",
+      );
     } catch {
       setStatus(
         t(
@@ -138,7 +145,8 @@ function ReferenceWorkspace({
             "Execution service could not be reached. Code was not run or graded; your draft is preserved.",
           ),
         ),
-       "error");
+        "error",
+      );
     } finally {
       setBusy(false);
     }
@@ -158,6 +166,11 @@ function ReferenceWorkspace({
       className={`reference-workspace ${wide ? "expanded" : ""}`}
       data-mobile-view={mobileView}
     >
+      <GuestDraftRecovery
+        revision={`${problem.slug}-v1`}
+        language={language}
+        restore={draft.replace}
+      />
       <header className="workspace-topbar">
         <Link to="/roadmaps/dsa">
           <WorkspaceIcon name="back" />
@@ -165,20 +178,8 @@ function ReferenceWorkspace({
         </Link>
         <strong>{problem.title}</strong>
         <BookmarkButton slug={problem.slug} workspace />
-        <Link
-          to={`/practice/${dsaProblems[(index - 1 + dsaProblems.length) % dsaProblems.length]!.slug}`}
-          aria-label={t(text("Bài trước", "Previous problem"))}
-          title={t(text("Bài trước", "Previous problem"))}
-        >
-          <WorkspaceIcon name="previous" />
-        </Link>
-        <Link
-          to={`/practice/${dsaProblems[(index + 1) % dsaProblems.length]!.slug}`}
-          aria-label={t(text("Bài sau", "Next problem"))}
-          title={t(text("Bài sau", "Next problem"))}
-        >
-          <WorkspaceIcon name="next" />
-        </Link>
+
+
         {ready &&
           (userAuthenticated ? (
             <AccountMenu />
@@ -212,6 +213,7 @@ function ReferenceWorkspace({
         style={{ gridTemplateColumns: `${split}% minmax(0, 1fr)` }}
       >
         <article className="reference-question" id="workspace-question">
+          <PracticeStatusControl slug={problem.slug} title={problem.title} />
           <div
             className="workspace-tabs"
             role="tablist"
@@ -285,8 +287,8 @@ function ReferenceWorkspace({
               <p>
                 {t(
                   text(
-                    "Danh mục tham chiếu NeetCode, chưa phải bài Satsunic đã xuất bản.",
-                    "NeetCode reference entry, not a published Satsunic assignment.",
+                    "Danh mục tham chiếu NeetCode, chưa phải bài Feedcode đã xuất bản.",
+                    "NeetCode reference entry, not a published Feedcode assignment.",
                   ),
                 )}
               </p>
@@ -296,8 +298,8 @@ function ReferenceWorkspace({
                 <p className="notice">
                   {t(
                     text(
-                      "Đề Satsunic tự biên soạn · Đang phát triển",
-                      "Authored by Satsunic · Work in progress",
+                      "Đề Feedcode tự biên soạn · Đang phát triển",
+                      "Authored by Feedcode · Work in progress",
                     ),
                   )}
                 </p>
@@ -321,8 +323,8 @@ function ReferenceWorkspace({
                 <p>
                   {t(
                     text(
-                      "Tên bài được đối chiếu từ metadata MIT. Đề, ví dụ, giới hạn và bộ kiểm thử cần được biên soạn hoặc cấp phép trước khi luyện và chấm trên SatsunicCode.",
-                      "Title is referenced from MIT metadata. Statements, examples, constraints and test suites must be authored or licensed before SatsunicCode practice and grading.",
+                      "Tên bài được đối chiếu từ metadata MIT. Đề, ví dụ, giới hạn và bộ kiểm thử cần được biên soạn hoặc cấp phép trước khi luyện và chấm trên Feedcode.",
+                      "Title is referenced from MIT metadata. Statements, examples, constraints and test suites must be authored or licensed before Feedcode practice and grading.",
                     ),
                   )}
                 </p>
@@ -334,17 +336,6 @@ function ReferenceWorkspace({
                 >
                   {t(text("Đọc đề tại nguồn", "Read the source problem"))} ↗
                 </a>
-                <p>
-                  <Link to="/practice/peak-requests">
-                    {t(
-                      text(
-                        "Thử bài Satsunic đã biên soạn",
-                        "Open the Satsunic exercise",
-                      ),
-                    )}{" "}
-                    →
-                  </Link>
-                </p>
               </>
             ) : tab === "submissions" && authored ? (
               <SubmissionHistory problemRevision="duplicate-check-v1" />
@@ -376,7 +367,7 @@ function ReferenceWorkspace({
                 </p>
               </>
             ) : (
-              <p>{t(text("Sắp ra mắt", "Coming soon"))}</p>
+              <ComingSoon variant="panel" />
             )}
           </div>
         </article>
@@ -452,14 +443,14 @@ function ReferenceWorkspace({
                     ? "Lưu trên thiết bị này"
                     : draft.state === "conflict"
                       ? "Xung đột bản nháp"
-                      : draft.state === "error"
+                      : draft.state === "error" || draft.state === "limit"
                         ? "Chưa lưu được bản nháp"
                         : "Đang chờ lưu…",
                   draft.state === "saved"
                     ? "Stored on this device"
                     : draft.state === "conflict"
                       ? "Draft conflict"
-                      : draft.state === "error"
+                      : draft.state === "error" || draft.state === "limit"
                         ? "Draft could not be saved"
                         : "Waiting to save…",
                 ),
@@ -529,10 +520,7 @@ function ReferenceWorkspace({
                   ),
                 )}
                 onClick={() => {
-                  localStorage.setItem(
-                    "satsuniccode.editor",
-                    plain ? "monaco" : "textarea",
-                  );
+                  storeEditorPreference(!plain);
                   setPlain(!plain);
                 }}
               >
@@ -553,7 +541,7 @@ function ReferenceWorkspace({
                   revision="duplicate-check-v1"
                   language={language}
                   source={source}
-                  restore={setSource}
+                  restore={draft.replace}
                 />
               )}
               <button
@@ -589,15 +577,14 @@ function ReferenceWorkspace({
                 className="code-input"
                 aria-label={t(text("Mã của bạn", "Your source code"))}
                 spellCheck={false}
+                maxLength={100000}
                 value={source}
                 onChange={(e) => setSource(e.target.value)}
               />
             ) : (
               <Suspense
                 fallback={
-                  <p>
-                    {t(text("Đang tải trình soạn thảo…", "Loading editor…"))}
-                  </p>
+                  <LoadingState label={t(text("Đang tải trình soạn thảo…", "Loading editor…"))} />
                 }
               >
                 <Editor
@@ -605,26 +592,25 @@ function ReferenceWorkspace({
                   path={`${owner}/${problem.slug}/${language}`}
                   value={source}
                   language={language}
-                  onChange={(v) => {
-                    if ((v ?? "").length <= 100000) setSource(v ?? "");
-                    else {
-                      setConsole(true);
-                      setStatus(
-                        t(
-                          text(
-                            "Mã vượt giới hạn 100.000 ký tự; thay đổi chưa được lưu.",
-                            "Code exceeds 100,000 characters; the change was not saved.",
-                          ),
-                        ),
-                       "error");
-                    }
-                  }}
+                  onChange={(v) => setSource(v ?? "")}
                   readOnly={false}
                 />
               </Suspense>
             )}
           </div>
-          {(draft.state === "error" || draft.state === "conflict") && (
+          {draft.state === "limit" && (
+            <p role="alert">
+              {t(
+                text(
+                  "Đã đầy bộ nhớ khôi phục của trang. Mã mới chưa được nhận. Sao chép các bản nháp trước khi tải lại trang.",
+                  "Page recovery memory is full. The new edit was not applied. Copy your drafts before reloading.",
+                ),
+              )}
+            </p>
+          )}
+          {(draft.state === "error" ||
+            draft.state === "limit" ||
+            draft.state === "conflict") && (
             <div className="workspace-draft-alert" role="status">
               <p>
                 {t(

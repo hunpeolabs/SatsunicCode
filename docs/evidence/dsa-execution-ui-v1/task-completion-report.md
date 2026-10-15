@@ -1,0 +1,9 @@
+# Scoped UI task completion —2026-10-14
+
+Scoped local UI PASS; full production NOT_READY. Fresh review real-app-final-review.json (eight review cycles/fixes), checkpoint ui-final-checkpoint.json, exact copiedsource/compiledfixture receipt real-app-source-readback.json. 50current unit tests, root noEmit,12actualApp three-engine cases and2editorial render cases PASS. Prior33panel and9generatedSDK cases remain historical scoped evidence, not latest backendcertification. No numericalwhole-projectprogress estimate because provider/CI acceptance ledgers ownedelsewhere.
+
+Completed: exactpublication/wire/hash/owner routing, SDKadapter/journal/manualrecovery/no duplicate POST, device draft/editor including realMonaco validURI, nativepublicdata rendering, boundedpublished discovery/keyboard/locale/invalid semantics preserving Practice suppression, single-shotLite reads, singletonfresh/missing/malformed/faultinjecteddenial fallback, exact16editedpublicfields ENVI desktop/mobile. Productcontent inventory60pairs+dynamicfields, eightprinciples/incontextreview complete. Injected RESTdenial/staffalwaysdeniedfixture explicitlysynthetic; noRules/staffgrant/Googleproductionproof inferred.
+
+Snapshot:47backendinputs/309copiedappfiles verified; sharedsource differences retained; node_modules symlink notimmutableentiretoolchain. Shared dirty worktree; no commit/PR/deploy byUI. Allownports28611–18closed andlane released. Knownissues limitedexecutedchecks: StudioerrorcontrastoutsidepublishedsliceNOT_VERIFIED; physicaldevices/screen-reader speechNOT_RUN. Finalcombinedcandidate after backend/CI freeze andrealVercel/budget/containment/performance/GoogleAppCheck/productionreadback remainrequired. No successfulfullreleaseclaim.
+
+Tokenusage UNAVAILABLE, actualbilledcost UNAVAILABLE, paidprovidercalls0. Runtime ledgerCLI unavailable; file reportrendering used. Memory candidates None.

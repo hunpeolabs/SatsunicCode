@@ -1,0 +1,33 @@
+{
+  "observedAt": "2026-10-15T01:47:54.452232+00:00",
+  "sourceSealSha256": "201856005390921d940d1b9f48fbad11dd1a14a0ca45a9db9f6502c1a9cb9bdc",
+  "planSha256": "6a425bc551b31f7b28f173ab637cb4aab42628500f61bb99838617fe08c88549",
+  "decision": "SCOPED_PASS_ONE_APPROVED_DIAGNOSTIC",
+  "additionalPaidCase": "HUMAN_APPROVED_EXACTLY_ONE_CASE",
+  "paidReady": true,
+  "independentTests": {
+    "passed": 30,
+    "failed": 0,
+    "pending": 0
+  },
+  "sourceDrift": [],
+  "reviewed": [
+    "Absolute0/3/6/10s offsets and unchanged15s read/45s work/60s lifetime",
+    "Check scheduled target before sleep preserves STOPreserve under slow prior phases",
+    "Actual HTTP globalmax4 and no hidden retry/no newGET afterfailure",
+    "Typed bounded poll observations and trusted owned failure categories",
+    "First captured HTTP error remainsdistinct from SDK retry-fence error",
+    "Prior500000holds retained, oldconsumedapprovalcannotrun newcase",
+    "FixedPython/image/command/runtimeunchanged; newprofile binds observation schedule",
+    "Exact human receipt/question/plan bound and original consumed key remains unchanged",
+    "Atomic pre-consumption compute cap <=4500000 leaves 500000 shared reserve within5000000 all-in"
+  ],
+  "findingsFixed": [
+    "Late scheduledsleep couldcross workcutoff",
+    "HTTP500 evidence could be obscured by retry-fence error"
+  ],
+  "productionReadiness": "NOT_READY",
+  "scope": "One diagnostic case40a690f5-309b-49ce-bccd-eb68ad52c57e; no learner or production qualification",
+  "memoryCandidates": "None",
+  "humanApprovalSha256": "b6875f0a4fa9cb2572e9a3c3cacb75948c871e1a4801d7ee8b2a50b8238da722"
+}

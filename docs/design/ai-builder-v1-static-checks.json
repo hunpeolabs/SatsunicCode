@@ -1,0 +1,34 @@
+{
+  "kind": "STATIC_DESIGN_VALIDATION",
+  "applicationChanged": false,
+  "counts": {
+    "nodes": 14,
+    "core": 12,
+    "optional": 2,
+    "lessonOutlines": 42,
+    "labBriefs": 14,
+    "selfCheckItems": 42,
+    "sources": 14,
+    "inventoryEntries": 198
+  },
+  "checks": {
+    "javascriptSyntax": "PASSED",
+    "graphIntegrity": "PASSED",
+    "bilingualOutlineCoverage": "PASSED",
+    "domAnchors": "PASSED",
+    "localAssetsOnly": "PASSED",
+    "browserRender": "NOT_RUN",
+    "keyboard": "NOT_RUN",
+    "mobile": "NOT_RUN",
+    "axe": "NOT_RUN"
+  },
+  "hashes": {
+    "docs/plans/ai-builder-v1.md": "dbf824b520b9fa6b876628a759e01d81f8f01c854bb23d9fd4af187610d0abe4",
+    "docs/design/ai-builder-v1.html": "13e0f46c4a533e5a7cc7112e8a7bc990c0350784ce88ca003e33f091845abaa0",
+    "docs/design/ai-builder-v1.data.js": "8a1bc2d97ac0fd6b26b770968fdb7a7a4fe1dcfe0767d73970279cfba35f7ded"
+  },
+  "limitations": [
+    "Browser policy rejects file protocol; no browser workaround attempted.",
+    "Static checks do not prove rendered layout, accessibility, interactions or production readiness."
+  ]
+}

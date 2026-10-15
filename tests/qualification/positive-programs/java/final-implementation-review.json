@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "task_id": "DSA-JAVA-POSITIVE-FIXTURES-V1",
+  "status": "BLOCKED",
+  "scope": "Java positive fixture source preparation; no production implementation or release certification",
+  "observedAt": "2026-10-14T22:42:41.600985+00:00",
+  "manifestSha256": "b391cc72c1e5361674505a212bfff3b81cbd0ae314279951242181be52b32800",
+  "auditReportSha256": "1469ae23622548bac6efc4d6e1b19116606db77b9eaeda15d2df197bd2218c33",
+  "repositoryIntelligence": "DEGRADED: CodeGraph and CocoIndex healthy but stale; current runner and algorithm sources inspected directly",
+  "profiles": [
+    "universal",
+    "java",
+    "python"
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "status": "CHANGES_REQUESTED",
+      "findings": [
+        {
+          "id": "JAVA-01",
+          "severity": "Medium",
+          "location": "bodies-trees-a.json: construct-quad-tree",
+          "issue": "Nested numeric conditional with null could unbox null for internal quadrants.",
+          "fix": "Use explicit nullable Object and conditional assignments; regenerate source.",
+          "verification": "Updated source SHA has successful javac receipt; behavioral sealed-image verification remains pending."
+        },
+        {
+          "id": "JAVA-02",
+          "severity": "Medium",
+          "location": "compile-local.py",
+          "issue": "Process-limit failure interrupted the batch before persisting completed evidence.",
+          "fix": "Save each immutable-source receipt, bounded process-spawn retry, same-version/source cache and subprocess timeout.",
+          "verification": "Subsequent full420 compile passed; current-source audit matched every receipt."
+        },
+        {
+          "id": "JAVA-03",
+          "severity": "Low",
+          "location": "build-programs.py",
+          "issue": "Merging body maps silently accepted duplicate keys or noncatalog bodies.",
+          "fix": "Reject duplicate keys and unknown catalog slugs before generation.",
+          "verification": "Audit isolated negative generator checks passed."
+        },
+        {
+          "id": "JAVA-04",
+          "severity": "Low",
+          "location": "compile-local.py",
+          "issue": "Compile-only temporary directories were retained.",
+          "fix": "Use TemporaryDirectory ownership and cleanup in current script.",
+          "verification": "Current invocation completed with cleanup; historical scratch directories are not release artifacts."
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "status": "BLOCKED",
+      "findings": [
+        {
+          "id": "JAVA-05",
+          "severity": "High",
+          "location": "backend sealed-image campaign",
+          "issue": "No exact-image semantic correctness receipts yet for420programs.",
+          "resolution": "Backend owns safe execution and has received current manifest; no host learner execution or control bypass allowed.",
+          "status": "OPEN_DEPENDENCY"
+        }
+      ]
+    }
+  ],
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "420/420 current Java JSON tuples, exact binding and source inventory passed; implementation scope preserved.",
+      "evidence_refs": [
+        "manifest.json",
+        "compile-report.json",
+        "audit-report.json",
+        "README.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Preparation-scope review only: JDK algorithms, no IO/network/process APIs found by bounded source scan, no hidden answers embedded; supervisor preserved.",
+      "evidence_refs": [
+        "manifest.json",
+        "compile-report.json",
+        "audit-report.json",
+        "README.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Current420javac receipts, generator guards, deterministic regeneration and Python syntax passed.",
+      "evidence_refs": [
+        "manifest.json",
+        "compile-report.json",
+        "audit-report.json",
+        "README.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "NOT_RUN",
+      "summary": "Algorithm edge/failure behavior awaits backend sealed-image execution; generator duplicate/unknown failures verified separately.",
+      "evidence_refs": [
+        "manifest.json",
+        "compile-report.json",
+        "audit-report.json",
+        "README.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Compile-only errors retain bounded diagnostics and per-source hashes; generator fails on inventory drift. No protocol control changed.",
+      "evidence_refs": [
+        "manifest.json",
+        "compile-report.json",
+        "audit-report.json",
+        "README.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_RUN",
+      "summary": "Provider, exact-image correctness, containment and production acceptance are pending elsewhere.",
+      "evidence_refs": [
+        "manifest.json",
+        "compile-report.json",
+        "audit-report.json",
+        "README.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Local compilation explicitly separated from production runtime; Java17version mismatch and semantic coverage limits recorded.",
+      "evidence_refs": [
+        "manifest.json",
+        "compile-report.json",
+        "audit-report.json",
+        "README.md"
+      ]
+    },
+    "product_language": {
+      "status": "NOT_APPLICABLE",
+      "summary": "No product UI, strings or displayed business semantics changed.",
+      "evidence_refs": [
+        "manifest.json",
+        "compile-report.json",
+        "audit-report.json",
+        "README.md"
+      ]
+    }
+  },
+  "findings": [],
+  "residual_risks": [
+    "420 algorithms were source-reviewed and compiled, but hidden, boundary, performance and codec execution behavior still needs the sealed-image campaign.",
+    "The bounded prohibited-API scan is not a formal proof of isolation or absence of every possible defect.",
+    "Dense algorithm body JSON favors deterministic standalone packaging; future maintenance must regenerate and requalify."
+  ],
+  "limitations": [
+    "No production, provider, paid, UI, database or release validation is claimed.",
+    "Runtime CLI ai-agent-kit is absent from PATH and node_modules/.bin; ledger recording unavailable. Evidence is retained in this owned directory."
+  ]
+}

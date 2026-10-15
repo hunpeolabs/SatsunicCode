@@ -1,3 +1,4 @@
+import { LoadingState } from "../../components/LoadingRegion";
 import { useEffect, useLayoutEffect, useState, type FormEvent } from "react";
 import Autocomplete from "./Autocomplete";
 import FormStepper, { useFormSteps } from "./FormStepper";
@@ -137,24 +138,28 @@ export function ReviewForm({
     }
     if (
       await a.run(
-        () =>
-          changeCommunity({
-            action: "saveReview",
-            input: p.data,
-            draft: false,
-            ...((existing ?? owned)
-              ? {
-                  id: (existing ?? owned)!.id,
-                  revision: (existing ?? owned)!.revision,
-                }
-              : {}),
-          }),
+        (lookupOnly, signal, requestId) =>
+          changeCommunity(
+            {
+              action: "saveReview",
+              input: p.data,
+              draft: false,
+              ...((existing ?? owned)
+                ? {
+                    id: (existing ?? owned)!.id,
+                    revision: (existing ?? owned)!.revision,
+                  }
+                : {}),
+            },
+            { lookupOnly, signal, requestId },
+          ),
         t(
           text(
             "Đã gửi đánh giá, đang chờ duyệt.",
             "Review sent and awaiting moderation.",
           ),
         ),
+        { recoverable: true },
       )
     ) {
       onSaved();
@@ -174,8 +179,15 @@ export function ReviewForm({
       setStep(2);
     }
   }
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
+    if (a.uncertain) {
+      if (await a.retry()) {
+        onSaved();
+        onClose();
+      }
+      return;
+    }
     if (step < 2) next();
     else if (ack) void save();
   }
@@ -195,7 +207,7 @@ export function ReviewForm({
           <FormStepper
             step={step}
             onStep={setStep}
-            disabled={reading || a.busy || readError}
+            disabled={reading || a.busy || a.uncertain || readError}
             labels={[
               t(text("Bối cảnh", "Context")),
               t(text("Nội dung", "Experience")),
@@ -209,7 +221,7 @@ export function ReviewForm({
           <fieldset
             data-step="0"
             hidden={step !== 0}
-            disabled={reading || a.busy || readError}
+            disabled={reading || a.busy || a.uncertain || readError}
           >
             <legend tabIndex={-1} data-step-title>
               <span>01</span>
@@ -278,7 +290,7 @@ export function ReviewForm({
                 value={input.role}
                 maxLength={80}
                 allowCustom
-                disabled={reading || a.busy || readError}
+                disabled={reading || a.busy || a.uncertain || readError}
                 options={Object.values(roleLabels).map((role) => ({
                   value: role.en,
                   label: t(role),
@@ -300,7 +312,7 @@ export function ReviewForm({
           <fieldset
             data-step="1"
             hidden={step !== 1}
-            disabled={reading || a.busy || readError}
+            disabled={reading || a.busy || a.uncertain || readError}
           >
             <legend tabIndex={-1} data-step-title>
               <span>02</span>
@@ -463,11 +475,10 @@ export function ReviewForm({
               )}
             </p>
           )}
+          {a.busy && !a.error && <LoadingState className="loading-state--compact" />}
           <ErrorNotice error={a.error} />
-          {reading && (
-            <p role="status">
-              {t(text("Đang đọc đánh giá của bạn…", "Loading your review…"))}
-            </p>
+          {reading && !readError && !a.busy && (
+            <LoadingState label={t(text("Đang đọc đánh giá của bạn…", "Loading your review…"))} />
           )}
           {readError && (
             <p role="alert">
@@ -484,7 +495,7 @@ export function ReviewForm({
               <button
                 type="button"
                 className="community-back-button"
-                disabled={reading || a.busy || readError}
+                disabled={reading || a.busy || a.uncertain || readError}
                 onClick={() => setStep(step - 1)}
                 aria-label={t(text("Quay lại bước trước", "Previous step"))}
                 title={t(text("Quay lại bước trước", "Previous step"))}
@@ -494,15 +505,22 @@ export function ReviewForm({
             )}
             <button
               className="primary"
-              disabled={reading || a.busy || readError || (step === 2 && !ack)}
+              disabled={
+                reading ||
+                a.busy ||
+                readError ||
+                (!a.uncertain && step === 2 && !ack)
+              }
             >
               {a.busy
                 ? t(text("Đang gửi…", "Sending…"))
-                : step === 2
-                  ? t(text("Gửi đánh giá", "Send review"))
-                  : step === 1
-                    ? t(text("Xem trước", "Preview"))
-                    : t(text("Tiếp tục", "Continue"))}
+                : a.uncertain
+                  ? t(text("Kiểm tra kết quả", "Check result"))
+                  : step === 2
+                    ? t(text("Gửi đánh giá", "Send review"))
+                    : step === 1
+                      ? t(text("Xem trước", "Preview"))
+                      : t(text("Tiếp tục", "Continue"))}
               <Icon name="arrow" />
             </button>
           </div>
@@ -571,6 +589,13 @@ export function SalaryForm({
   };
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (a.uncertain) {
+      if (await a.retry()) {
+        onSaved();
+        onClose();
+      }
+      return;
+    }
     if (step === 0) {
       if (validStep()) setStep(1);
       return;
@@ -599,23 +624,27 @@ export function SalaryForm({
     if (!ack) return;
     if (
       await a.run(
-        () =>
-          changeCommunity({
-            action: "saveSalary",
-            input: parsed.data,
-            ...((existing ?? salaryOwned)
-              ? {
-                  id: (existing ?? salaryOwned)!.id,
-                  revision: (existing ?? salaryOwned)!.revision,
-                }
-              : {}),
-          }),
+        (lookupOnly, signal, requestId) =>
+          changeCommunity(
+            {
+              action: "saveSalary",
+              input: parsed.data,
+              ...((existing ?? salaryOwned)
+                ? {
+                    id: (existing ?? salaryOwned)!.id,
+                    revision: (existing ?? salaryOwned)!.revision,
+                  }
+                : {}),
+            },
+            { lookupOnly, signal, requestId },
+          ),
         t(
           text(
             "Đã gửi thông tin thu nhập, đang chờ duyệt.",
             "Compensation sent and awaiting moderation.",
           ),
         ),
+        { recoverable: true },
       )
     ) {
       onSaved();
@@ -647,7 +676,7 @@ export function SalaryForm({
           <FormStepper
             step={step}
             onStep={setStep}
-            disabled={a.busy}
+            disabled={a.busy || a.uncertain}
             labels={[
               t(text("Bối cảnh", "Context")),
               t(text("Thu nhập", "Amounts")),
@@ -658,7 +687,11 @@ export function SalaryForm({
             <Icon name="building" />
             {company.name}
           </p>
-          <fieldset disabled={a.busy} data-step="0" hidden={step !== 0}>
+          <fieldset
+            disabled={a.busy || a.uncertain}
+            data-step="0"
+            hidden={step !== 0}
+          >
             <legend tabIndex={-1} data-step-title>
               <span>01</span>
               {t(text("Nhóm công việc", "Job context"))}
@@ -721,7 +754,7 @@ export function SalaryForm({
             </div>
           </fieldset>
           <section data-step="1" hidden={step !== 1}>
-            <fieldset disabled={a.busy}>
+            <fieldset disabled={a.busy || a.uncertain}>
               <legend tabIndex={-1} data-step-title>
                 <span>02</span>
                 {t(text("Lương cơ bản", "Base salary"))}
@@ -808,7 +841,7 @@ export function SalaryForm({
                 </Field>
               </div>
             </fieldset>
-            <fieldset disabled={a.busy}>
+            <fieldset disabled={a.busy || a.uncertain}>
               <legend tabIndex={-1} data-step-title>
                 <span>03</span>
                 {t(text("Các khoản bổ sung", "Additional components"))}
@@ -953,11 +986,12 @@ export function SalaryForm({
               )}
             </p>
           )}
+          {a.busy && !a.error && <LoadingState className="loading-state--compact" />}
           <ErrorNotice error={a.error} />
           <div className="community-form-footer">
             <button
               type="button"
-              disabled={a.busy}
+              disabled={a.busy || (a.uncertain && step > 0)}
               onClick={() => (step > 0 ? setStep(step - 1) : onClose())}
             >
               {step > 0
@@ -966,15 +1000,17 @@ export function SalaryForm({
             </button>
             <button
               className="primary"
-              disabled={a.busy || (step === 2 && !ack)}
+              disabled={a.busy || (!a.uncertain && step === 2 && !ack)}
             >
               {a.busy
                 ? t(text("Đang gửi…", "Sending…"))
-                : step === 2
-                  ? t(text("Gửi thông tin", "Send compensation"))
-                  : step === 1
-                    ? t(text("Xem trước", "Preview"))
-                    : t(text("Tiếp tục", "Continue"))}
+                : a.uncertain
+                  ? t(text("Kiểm tra kết quả", "Check result"))
+                  : step === 2
+                    ? t(text("Gửi thông tin", "Send compensation"))
+                    : step === 1
+                      ? t(text("Xem trước", "Preview"))
+                      : t(text("Tiếp tục", "Continue"))}
               <Icon name="arrow" />
             </button>
           </div>

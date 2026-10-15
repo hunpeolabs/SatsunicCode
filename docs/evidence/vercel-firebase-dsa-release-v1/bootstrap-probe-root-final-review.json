@@ -1,0 +1,135 @@
+{
+  "observedAt": "2026-10-15T01:24:44.299371+00:00",
+  "scope": "Independent final review of exactly one approved bootstrap diagnostic; not production release",
+  "sourceSealSha256": "da76ac8253bd7c3ea1ce934aee4fa67bab152d7c2b93b72a27930da4958560f5",
+  "sourceInputs": 30,
+  "sourceDrift": [],
+  "decision": "HISTORICAL_APPROVED_CASE_COMPLETED_SOURCE_SUPERSEDED_BY_LOCAL_OBSERVATION_FIX",
+  "productionReadiness": "NOT_READY",
+  "profiles": [
+    "universal",
+    "typescript-javascript",
+    "python",
+    "database",
+    "concurrency",
+    "devops"
+  ],
+  "repositoryIntelligence": "DEGRADED stale indexes; bounded exact source/compiler/test verification",
+  "cycles": [
+    {
+      "cycle": 1,
+      "status": "CHANGES_REQUESTED",
+      "findings": [
+        "Explicit membership/controller metadata and fixed failure categories missing",
+        "Canonical profile identity mismatch identified by CI",
+        "Partial cleanup needed creation fd/inode witness; CI finding",
+        "Root compiler rejected raw import suppression",
+        "Missing real hanging network timeout coverage"
+      ]
+    },
+    {
+      "cycle": 2,
+      "status": "PASSED_SCOPED",
+      "fixed": [
+        "Fixed boolean/category metadata only",
+        "Canonical helper used by CLI and session identity",
+        "Existing/foreign/nonempty cgroup never removed; descriptor ownership and inode required",
+        "Narrow type-only raw declaration; both compilers pass",
+        "Real AbortSignal timer and SDK retry denial test passes"
+      ]
+    },
+    {
+      "cycle": 3,
+      "status": "CHANGES_REQUESTED",
+      "finding": "Persist actual verified command receipt hash alongside expected profile/purpose/body hashes"
+    },
+    {
+      "cycle": 4,
+      "status": "PASSED_SCOPED",
+      "fix": "Result now persists hashes; actual command hash assigned only after exact ID/session/name/cwd/args validation, no extra HTTP or raw fields",
+      "independentAffectedTests": {
+        "passed": 22,
+        "failed": 0,
+        "pending": 0
+      }
+    },
+    {
+      "cycle": 5,
+      "status": "CHANGES_REQUESTED",
+      "finding": "Normalize omitted/lowercase HTTP GET for generic transport counter consistency; actual pinned SDK uppercase already bounded"
+    },
+    {
+      "cycle": 6,
+      "status": "PASSED_SCOPED",
+      "fix": "Actual entry uses normalized pre-IO counter; same real transport tests verify4calls/fifth denial/failedIOconsumption",
+      "independentAffectedTests": 24
+    }
+  ],
+  "checks": {
+    "bootstrap-sealed.json": {
+      "passed": 76,
+      "failed": 0,
+      "pending": 0,
+      "sha256": "004749dce8731c3a383396a2246c8eb22d2fe62ea101cc746a74d8ef340e1cee"
+    },
+    "history-fixed.json": {
+      "passed": 12,
+      "failed": 0,
+      "pending": 0,
+      "sha256": "06658f64a51bd774e56693888599bddff0edaabdae6e5341604d9980fb7cc159"
+    },
+    "sdk-pin.json": {
+      "passed": 3,
+      "failed": 0,
+      "pending": 0,
+      "sha256": "25b1ebcc3d2ff073e89bd1ac7bb31e69ed53491c8e3e7e63ec370e7d7e782244"
+    },
+    "bootstrap-binding-final.json": {
+      "passed": 22,
+      "failed": 0,
+      "pending": 0,
+      "sha256": "ebb5a619389dc189cc86241e1b66cee7d09076d7cf5481aae75dd4855b4f3206"
+    },
+    "bootstrap-counter-final.json": {
+      "passed": 24,
+      "failed": 0,
+      "pending": 0,
+      "sha256": "5b843f8a2d4f941430417fdb7965356a516b409aa1d8ced4a07294bbaa7d0287"
+    }
+  },
+  "pythonProbe": "13/13 passed on sealed Python source; mocks only, no host cgroup mutation",
+  "rootTypecheck": "PASSED",
+  "functionsTypecheck": "PASSED",
+  "cliDefault": "PREPARED_NOT_RUN paidCalls0",
+  "reviewed": [
+    "Exact original human approval receipt and approved one VM/.10 full hold scope",
+    "One-use approval fixed literal hash plus atomic create prevents second invocation",
+    "Existing financial reservations and START/STOP fences retained; no INPUT",
+    "Fixed command/source/nonce and immutable image/SDK/target bound to diagnostic purpose",
+    "Strict root guard and private root-file permissions",
+    "Bounded metadata; no raw source/args/errors/credential in output",
+    "Actual HTTP count and absolute deadline checks; no hidden network retry",
+    "Verified STOP required before capacity release; no money refund",
+    "New backend-only approval collection falls under firestore.rules default deny",
+    "No production caller imports new entry; extra .d.ts is type-only scope-compatible"
+  ],
+  "broadSnapshot": {
+    "passed": 2021,
+    "failed": 0,
+    "skipped": 0,
+    "caveat": "Python source changed during broad run; affected76 TS and13 Python tests independently rerun on final30-file seal. Other548 observed inputs unchanged."
+  },
+  "executionOwner": "CI existing thread only; fresh cost/purpose/credential authority checks still required",
+  "noSecondCaseAuthorized": true,
+  "memoryCandidates": "None",
+  "tokenUsage": "Unavailable for scoped review",
+  "actualBilledCost": "Unavailable",
+  "supersededAt": "2026-10-15T01:24:18.562511+00:00",
+  "previousSourceSealSha256": "25527de9a5b789ac1acf659e585801c05a9c0286c8c89f2e20196b4cd9c08586",
+  "previousSourceSeals": [
+    "f810bdb35d6332897637a1be0ebe9f00e905ef60934382d53fb6d11e54596c3d"
+  ],
+  "actualCase": "607e8e8d-b4bd-4e06-8dbd-565bee9d95b4",
+  "currentLocalReview": "bootstrap-observation-root-review.json",
+  "newPaidCaseAuthorized": false
+}

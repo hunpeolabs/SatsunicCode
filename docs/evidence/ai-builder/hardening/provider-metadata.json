@@ -1,0 +1,78 @@
+{
+  "readOnly": true,
+  "project": "satsuniccode",
+  "checks": [
+    {
+      "check": [
+        "services",
+        "list",
+        "--enabled"
+      ],
+      "exit": 0,
+      "data": [
+        {
+          "config": {
+            "name": "bigquerystorage.googleapis.com"
+          }
+        },
+        {
+          "config": {
+            "name": "firebaseappcheck.googleapis.com"
+          }
+        },
+        {
+          "config": {
+            "name": "firestore.googleapis.com"
+          }
+        },
+        {
+          "config": {
+            "name": "identitytoolkit.googleapis.com"
+          }
+        },
+        {
+          "config": {
+            "name": "recaptchaenterprise.googleapis.com"
+          }
+        },
+        {
+          "config": {
+            "name": "storage.googleapis.com"
+          }
+        }
+      ]
+    },
+    {
+      "check": [
+        "firestore",
+        "databases",
+        "describe"
+      ],
+      "exit": 0,
+      "data": {
+        "concurrencyMode": "PESSIMISTIC",
+        "deleteProtectionState": "DELETE_PROTECTION_DISABLED",
+        "locationId": "asia-southeast1",
+        "pointInTimeRecoveryEnablement": "POINT_IN_TIME_RECOVERY_DISABLED",
+        "type": "FIRESTORE_NATIVE"
+      }
+    },
+    {
+      "check": [
+        "billing",
+        "projects",
+        "describe"
+      ],
+      "exit": 0,
+      "data": {
+        "billingEnabled": true
+      }
+    }
+  ],
+  "functionsDescribe": {
+    "status": "NOT_VERIFIED",
+    "reason": "SERVICE_DISABLED",
+    "service": "cloudfunctions.googleapis.com",
+    "noActivationPerformed": true
+  }
+}

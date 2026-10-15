@@ -1,0 +1,227 @@
+{
+  "status": "PASSED",
+  "latestUniqueCases": 33,
+  "passed": 33,
+  "skipped": 0,
+  "retryFlakes": 0,
+  "method": "Latest execution per exact test title+browser; initial failed receipts retained, only affected cases rerun",
+  "cycles": [
+    {
+      "file": "identity-cycle1-results.json",
+      "stats": {
+        "startTime": "2026-10-13T15:10:24.170Z",
+        "duration": 96771.889,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 21,
+        "flaky": 0
+      }
+    },
+    {
+      "file": "identity-cycle2-results.json",
+      "stats": {
+        "startTime": "2026-10-13T15:39:59.430Z",
+        "duration": 427082.565,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      }
+    },
+    {
+      "file": "identity-cycle3-results.json",
+      "stats": {
+        "startTime": "2026-10-13T16:15:10.760Z",
+        "duration": 28467.865999999998,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "file": "legacy-cycle1-results.json",
+      "stats": {
+        "startTime": "2026-10-13T15:12:30.561Z",
+        "duration": 10532.507,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  ],
+  "sourceSHA256": {
+    "packages/domain/src/studio-projects.ts": "455a3064e157c5cded32082646c6e4f67a8a4f3c33ce2269d508c71918a31fcd",
+    "apps/web/src/features/Projects.tsx": "3db5f0948cfbe53f2634fb032f5d2a9fbf78f057de8a72bc54a19b45f79cbd7b",
+    "tests/unit/studio-phase2.test.ts": "906b664a14d1cb9533248f6ef459c4ea0ceed70ff26ece72ea3a5593a969c6de",
+    "tests/e2e/studio-hardening.spec.ts": "521b68964679ea03fd9846cd4551ee307a634036b4ce6d6d1115795223a9794c"
+  },
+  "cases": [
+    {
+      "title": "identity account change ignores the old owner's delayed work and reads only current own work",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "identity account change ignores the old owner's delayed work and reads only current own work",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "title": "identity account change ignores the old owner's delayed work and reads only current own work",
+      "browser": "webkit",
+      "status": "passed"
+    },
+    {
+      "title": "identity canceled language change keeps the draft without another lookup",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "identity canceled language change keeps the draft without another lookup",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "title": "identity canceled language change keeps the draft without another lookup",
+      "browser": "webkit",
+      "status": "passed"
+    },
+    {
+      "title": "identity canonical lookup failure offers keyboard retry without creating work",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "identity canonical lookup failure offers keyboard retry without creating work",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "title": "identity canonical lookup failure offers keyboard retry without creating work",
+      "browser": "webkit",
+      "status": "passed"
+    },
+    {
+      "title": "identity late publication lookup cannot replace the selected project",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "identity late publication lookup cannot replace the selected project",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "title": "identity late publication lookup cannot replace the selected project",
+      "browser": "webkit",
+      "status": "passed"
+    },
+    {
+      "title": "identity legacy lookup failure offers keyboard retry without creating work",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "identity legacy lookup failure offers keyboard retry without creating work",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "title": "identity legacy lookup failure offers keyboard retry without creating work",
+      "browser": "webkit",
+      "status": "passed"
+    },
+    {
+      "title": "identity long publication keys keep both projects separate through begin save and reload",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "identity long publication keys keep both projects separate through begin save and reload",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "title": "identity long publication keys keep both projects separate through begin save and reload",
+      "browser": "webkit",
+      "status": "passed"
+    },
+    {
+      "title": "identity matching legacy work retains progress submissions and key at320px in English",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "identity matching legacy work retains progress submissions and key at320px in English",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "title": "identity matching legacy work retains progress submissions and key at320px in English",
+      "browser": "webkit",
+      "status": "passed"
+    },
+    {
+      "title": "identity mismatched legacy work remains untouched while selected project starts separately",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "identity mismatched legacy work remains untouched while selected project starts separately",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "title": "identity mismatched legacy work remains untouched while selected project starts separately",
+      "browser": "webkit",
+      "status": "passed"
+    },
+    {
+      "title": "identity mismatched refreshed work removes actions and retry restores verified data",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "identity mismatched refreshed work removes actions and retry restores verified data",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "title": "identity mismatched refreshed work removes actions and retry restores verified data",
+      "browser": "webkit",
+      "status": "passed"
+    },
+    {
+      "title": "identity wrong canonical version fails closed without a legacy fallback or editable work",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "identity wrong canonical version fails closed without a legacy fallback or editable work",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "title": "identity wrong canonical version fails closed without a legacy fallback or editable work",
+      "browser": "webkit",
+      "status": "passed"
+    },
+    {
+      "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "project history pagination retains unsaved milestone selection",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "title": "project offline before write then retry keeps exact intent and one durable revision",
+      "browser": "chromium",
+      "status": "passed"
+    }
+  ]
+}

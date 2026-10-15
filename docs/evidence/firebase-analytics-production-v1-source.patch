@@ -1,0 +1,848 @@
+--- a/apps/web/src/App.tsx
++++ b/apps/web/src/App.tsx
+@@ -1,3 +1,5 @@
++import AnalyticsController from "./components/AnalyticsController";
++import AnalyticsConsent from "./components/AnalyticsConsent";
+ import { ToastProvider } from "./hooks/useToastNotice";
+ import OneTapController from "./components/OneTapController";
+ import { lazy, Suspense, useEffect, useState } from "react";
+@@ -73,6 +75,7 @@
+       <a className="skip" href="#main">
+         {t(text("Đến nội dung chính", "Skip to content"))}
+       </a>
++      <AnalyticsController />
+       <OneTapController />
+       {!isCodeWorkspace && <SiteHeader dark={dark} onTheme={() => setDark((x) => !x)} />}
+       <main id="main" key={location.pathname}>
+@@ -120,6 +123,7 @@
+         </Suspense>
+       </main>
+       {!isCodeWorkspace && <SiteFooter />}
++      <AnalyticsConsent />
+       {!isCodeWorkspace && <Assistant collapsed={location.pathname !== "/"} routeKey={location.pathname} />}
+     </div>
+   );
+--- a/apps/web/src/analytics.ts
++++ b/apps/web/src/analytics.ts
+@@ -0,0 +1,305 @@
++/** Content-free telemetry. No event backlog: consent never replays earlier actions. */
++export type Consent = "granted" | "denied" | null;
++export const consentKey = "feedcode.analytics-consent.v1";
++const actions = [
++  "navigation",
++  "track_select",
++  "topic_select",
++  "practice_open",
++  "login_intent",
++  "bookmark_intent",
++  "progress_intent",
++  "run_intent",
++  "submit_intent",
++] as const;
++export type AnalyticsAction = (typeof actions)[number];
++const outcomes = ["login", "bookmark_saved", "progress_saved"] as const;
++export type AnalyticsOutcome = (typeof outcomes)[number];
++const statuses = [
++  "NOT_STARTED",
++  "LEARNING",
++  "PRACTICED",
++  "NEEDS_REVIEW",
++  "REVIEWED",
++  "added",
++  "removed",
++  "google",
++];
++const tracks = [
++  "dsa",
++  "ai-engineer",
++  "cybersecurity",
++  "web-developer",
++  "mobile-developer",
++  "game-developer",
++];
++export function analyticsRoute(path: string): string | null {
++  const pathname = path.split(/[?#]/)[0] ?? "";
++  if (
++    [
++      "/",
++      "/roadmaps",
++      "/practice",
++      "/projects",
++      "/companies",
++      "/salaries",
++      "/interview-board",
++    ].includes(pathname)
++  )
++    return pathname;
++  if (/^\/roadmaps\/[^/]+$/.test(pathname)) return "/roadmaps/:track";
++  if (/^\/practice\/[^/]+$/.test(pathname)) return "/practice/:problem";
++  if (/^\/learn\/[^/]+$/.test(pathname)) return "/learn/:lesson";
++  if (/^\/projects\/[^/]+$/.test(pathname)) return "/projects/:project";
++  if (/^\/companies\/[^/]+$/.test(pathname)) return "/companies/:company";
++  if (/^\/published\/[^/]+(?:\/[^/]+)?$/.test(pathname))
++    return "/published/:content";
++  return null; // Accounts, access codes, Studio, moderation and unknown routes.
++}
++const sources = [
++  "google",
++  "facebook",
++  "linkedin",
++  "youtube",
++  "reddit",
++  "bing",
++  "duckduckgo",
++  "newsletter",
++  "feedcode",
++];
++const media = ["organic", "social", "email", "referral", "cpc", "paid_social"];
++// Explicit campaign catalog; extend with reviewed, content-free campaign identifiers.
++const campaigns = ["launch", "dsa", "ai-builder", "roadmap", "newsletter"];
++const contents = ["header", "footer", "hero", "post", "banner"];
++export function acquisition(
++  href: string,
++  referrer: string,
++): Record<string, string> {
++  const result: Record<string, string> = {};
++  try {
++    const url = new URL(href);
++    for (const [key, allowed] of [
++      ["source", sources],
++      ["medium", media],
++      ["campaign", campaigns],
++      ["content", contents],
++      ["term", ["dsa", "coding", "ai-builder"]],
++    ] as const) {
++      const value = url.searchParams.get(`utm_${key}`)?.toLowerCase();
++      if (value && (allowed as readonly string[]).includes(value))
++        result[`campaign_${key === "campaign" ? "name" : key}`] = value;
++    }
++    if (referrer) {
++      const ref = new URL(referrer);
++      if (
++        ref.origin !== url.origin &&
++        ["https:", "http:"].includes(ref.protocol)
++      ) {
++        const host = ref.hostname.toLowerCase();
++        const domain = [
++          "google.com",
++          "facebook.com",
++          "linkedin.com",
++          "youtube.com",
++          "reddit.com",
++          "bing.com",
++          "duckduckgo.com",
++          "t.co",
++        ].find((d) => host === d || host.endsWith(`.${d}`));
++        result.page_referrer = domain ? `https://${domain}/` : "";
++        result.referral_source = domain ?? "other_referral";
++      }
++    }
++  } catch {
++    /* Invalid input stays unknown. */
++  }
++  return result;
++}
++export interface AnalyticsSink {
++  collection(enabled: boolean): void;
++  consent(granted: boolean): void;
++  defaults(params: Record<string, string>): void;
++  event(name: string, params: Record<string, string>): void;
++}
++export function createAnalytics(
++  load: () => Promise<AnalyticsSink | null>,
++  enabled: boolean,
++  origin: string,
++) {
++  let consent: Consent = null,
++    route: string | null = null,
++    sink: AnalyticsSink | null = null;
++  let pending: Promise<void> | null = null,
++    epoch = 0,
++    navigationKey = "",
++    sentKey = "";
++  let attribution: Record<string, string> = {};
++  const listeners = new Set<() => void>();
++  const active = () => enabled && consent === "granted" && route !== null;
++  function sync() {
++    if (!sink) return;
++    const allowed = active();
++    if (!allowed) sink.collection(false);
++    sink.defaults({
++      ...attribution,
++      page_location: `${origin}${route ?? "/"}`,
++      page_title: route ?? "private",
++      page_referrer: attribution.page_referrer ?? "",
++    });
++    sink.consent(allowed);
++    if (allowed) sink.collection(true);
++  }
++  async function ready() {
++    if (!active()) return;
++    if (sink) {
++      sync();
++      return;
++    }
++    if (!pending)
++      pending = (async () => {
++        try {
++          sink = await load();
++          sync();
++        } catch {
++          /* SDK unavailable: app stays usable. */
++        } finally {
++          pending = null;
++        }
++      })();
++    await pending;
++  }
++  function page() {
++    const version = epoch,
++      key = navigationKey;
++    void ready()
++      .then(() => {
++        if (
++          !sink ||
++          !active() ||
++          version !== epoch ||
++          key !== navigationKey ||
++          sentKey === key
++        )
++          return;
++        sentKey = key;
++        sink.event("page_view", {
++          page_location: `${origin}${route}`,
++          page_title: route!,
++          ...attribution,
++        });
++      })
++      .catch(() => {});
++  }
++  return {
++    getConsent: () => consent,
++    isActive: active,
++    subscribe(listener: () => void) {
++      listeners.add(listener);
++      return () => {
++        listeners.delete(listener);
++      };
++    },
++    setConsent(value: Consent) {
++      if (consent === value) return;
++      consent = value;
++      epoch++;
++      sentKey = "";
++      try {
++        sync();
++      } catch {
++        /* No dependency errors escape UI handlers. */
++      }
++      listeners.forEach((l) => l());
++      if (active()) page();
++    },
++    navigate(path: string, key: string, landing?: Record<string, string>) {
++      const next = analyticsRoute(path);
++      if (landing && !navigationKey) attribution = landing;
++      if (key === navigationKey && next === route) return;
++      route = next;
++      navigationKey = key;
++      epoch++;
++      try {
++        sync();
++      } catch {
++        /* Fail closed for app events. */
++      }
++      if (active()) page();
++    },
++    track(name: AnalyticsAction | AnalyticsOutcome, value?: string) {
++      if (!active() || ![...actions, ...outcomes].includes(name)) return;
++      const version = epoch,
++        eventRoute = route!;
++      const params: Record<string, string> = {
++        page_title: eventRoute,
++        page_location: `${origin}${eventRoute}`,
++      };
++      if (value && (statuses.includes(value) || tracks.includes(value)))
++        params.value = value;
++      const destination = value ? analyticsRoute(value) : null;
++      if (destination) params.destination_route = destination;
++      if (sink) {
++        try {
++          sink.event(name, params);
++        } catch {
++          /* Tracking cannot break the action. */
++        }
++        return;
++      }
++      void ready()
++        .then(() => {
++          if (sink && active() && version === epoch) sink.event(name, params);
++        })
++        .catch(() => {});
++    },
++  };
++}
++const origin =
++  typeof window === "undefined" ? "https://localhost" : window.location.origin;
++export const analyticsConfigured =
++  import.meta.env.VITE_FIREBASE_ENV === "production" &&
++  /^G-[A-Z0-9]+$/.test(import.meta.env.VITE_FIREBASE_MEASUREMENT_ID ?? "") &&
++  import.meta.env.VITE_FIREBASE_ANALYTICS_REVIEWED === "true";
++export const analytics = createAnalytics(
++  async () => {
++    const sdk = await import("firebase/analytics");
++    if (!(await sdk.isSupported())) return null;
++    const { app } = await import("./firebase");
++    if (!analytics.isActive()) return null;
++    sdk.setConsent({
++      analytics_storage: "denied",
++      ad_storage: "denied",
++      ad_user_data: "denied",
++      ad_personalization: "denied",
++    });
++    const instance = sdk.initializeAnalytics(app, {
++      config: {
++        send_page_view: false,
++        allow_google_signals: false,
++        allow_ad_personalization_signals: false,
++        page_location: `${origin}/`,
++        page_title: "Feedcode",
++        page_referrer: "",
++      },
++    });
++    sdk.setAnalyticsCollectionEnabled(instance, false);
++    return {
++      collection: (value) => sdk.setAnalyticsCollectionEnabled(instance, value),
++      consent: (value) =>
++        sdk.setConsent({
++          analytics_storage: value ? "granted" : "denied",
++          ad_storage: "denied",
++          ad_user_data: "denied",
++          ad_personalization: "denied",
++        }),
++      defaults: (params) => sdk.setDefaultEventParameters(params),
++      event: (name, params) => sdk.logEvent(instance, name, params),
++    };
++  },
++  analyticsConfigured,
++  origin,
++);
++export const trackAction = (action: AnalyticsAction, value?: string) =>
++  analytics.track(action, value);
++export const trackOutcome = (outcome: AnalyticsOutcome, value?: string) =>
++  analytics.track(outcome, value);
+--- a/apps/web/src/components/AnalyticsConsent.tsx
++++ b/apps/web/src/components/AnalyticsConsent.tsx
+@@ -0,0 +1,107 @@
++import { useRef, useState, useSyncExternalStore } from "react";
++import {
++  analytics,
++  analyticsConfigured,
++  consentKey,
++  type Consent,
++} from "../analytics";
++import { text, useLanguage } from "../i18n";
++export default function AnalyticsConsent() {
++  const { t } = useLanguage();
++  const consent = useSyncExternalStore(
++    analytics.subscribe,
++    analytics.getConsent,
++    () => null,
++  );
++  const [open, setOpen] = useState(false),
++    [temporary, setTemporary] = useState(false);
++  const preferences = useRef<HTMLButtonElement>(null);
++  if (!analyticsConfigured) return null;
++  const choose = (value: Consent) => {
++    analytics.setConsent(value);
++    try {
++      localStorage.setItem(consentKey, value!);
++      setTemporary(false);
++    } catch {
++      setTemporary(true);
++    }
++    setOpen(false);
++    preferences.current?.focus();
++  };
++  return (
++    <aside
++      className="analytics-preferences"
++      aria-label={t(text("Quyền riêng tư", "Privacy"))}
++    >
++      <button
++        ref={preferences}
++        type="button"
++        aria-expanded={open || consent === null}
++        aria-controls="analytics-choice"
++        onClick={() => setOpen((v) => !v)}
++      >
++        {t(text("Tùy chọn phân tích", "Analytics preferences"))}
++      </button>
++      {(open || consent === null) && (
++        <section
++          id="analytics-choice"
++          className="analytics-choice"
++          aria-labelledby="analytics-title"
++        >
++          <h2 id="analytics-title">
++            {t(text("Cho phép phân tích sử dụng?", "Allow usage analytics?"))}
++          </h2>
++          <p>
++            {t(
++              text(
++                "SatsunicCode dùng cookie Google Analytics để hiểu lượt truy cập, thao tác và nguồn truy cập, gồm vị trí gần đúng. Không gửi mã bạn viết, nội dung chat hay thông tin hồ sơ. Bạn có thể đổi lựa chọn tại đây bất cứ lúc nào.",
++                "SatsunicCode uses Google Analytics cookies to understand visits, actions and traffic sources, including approximate location. Your code, chat and profile contents are excluded. You can change your choice here anytime.",
++              ),
++            )}
++          </p>
++          <p>
++            {t(
++              consent === "granted"
++                ? text("Hiện đang cho phép.", "Currently allowed.")
++                : consent === "denied"
++                  ? text("Hiện đang tắt.", "Currently off.")
++                  : text(
++                      "Phân tích đang tắt cho đến khi bạn đồng ý.",
++                      "Analytics stays off until you allow it.",
++                    ),
++            )}
++          </p>
++          <div className="analytics-actions">
++            <button type="button" onClick={() => choose("denied")}>
++              {t(text("Tắt phân tích", "Turn off analytics"))}
++            </button>
++            <button type="button" onClick={() => choose("granted")}>
++              {t(text("Cho phép phân tích", "Allow analytics"))}
++            </button>
++            {consent !== null && (
++              <button
++                type="button"
++                onClick={() => {
++                  setOpen(false);
++                  preferences.current?.focus();
++                }}
++              >
++                {t(text("Đóng", "Close"))}
++              </button>
++            )}
++          </div>
++        </section>
++      )}
++      {temporary && (
++        <p role="status">
++          {t(
++            text(
++              "Lựa chọn chỉ áp dụng đến khi tải lại trang vì trình duyệt không lưu được.",
++              "Your choice applies until you reload because browser storage is unavailable.",
++            ),
++          )}
++        </p>
++      )}
++    </aside>
++  );
++}
+--- a/apps/web/src/components/AnalyticsController.tsx
++++ b/apps/web/src/components/AnalyticsController.tsx
+@@ -0,0 +1,38 @@
++import { useEffect } from "react";
++import { useLocation } from "react-router-dom";
++import { acquisition, analytics, consentKey } from "../analytics";
++// Capture only sanitized attribution, once, before SPA navigation replaces the URL.
++const landing =
++  typeof window === "undefined"
++    ? {}
++    : acquisition(window.location.href, document.referrer);
++let hydrated = false;
++export default function AnalyticsController() {
++  const location = useLocation();
++  useEffect(() => {
++    analytics.navigate(location.pathname, location.key, landing);
++  }, [location.pathname, location.key]);
++  useEffect(() => {
++    const read = () => {
++      let value: string | null = null;
++      try {
++        value = localStorage.getItem(consentKey);
++      } catch {
++        /* Default denied. */
++      }
++      analytics.setConsent(
++        value === "granted" || value === "denied" ? value : null,
++      );
++    };
++    if (!hydrated) {
++      read();
++      hydrated = true;
++    }
++    const changed = (e: StorageEvent) => {
++      if (e.key === consentKey || e.key === null) read();
++    };
++    window.addEventListener("storage", changed);
++    return () => window.removeEventListener("storage", changed);
++  }, []);
++  return null;
++}
+--- a/apps/web/src/components/BookmarkButton.tsx
++++ b/apps/web/src/components/BookmarkButton.tsx
+@@ -1,3 +1,4 @@
++import { trackAction, trackOutcome } from "../analytics";
+ import { useToastNotice } from "../hooks/useToastNotice";
+ import WorkspaceIcon from "../features/workspace/WorkspaceIcon";
+ import { useEffect, useState } from "react";
+@@ -32,20 +33,24 @@
+     );
+   }, [user?.uid, slug]);
+   async function toggle() {
++    if (busy) return;
++    trackAction("bookmark_intent");
+     if (!user || user.isAnonymous) {
+       requestGoogle();
+       return;
+     }
++    const nextStarred = !starred;
+     setBusy(true);
+     const noticeId = notify(t(text("Đang lưu dấu…", "Saving bookmark…")), "info", { pending: true });
+     try {
+       await setDoc(doc(db, `users/${user.uid}/bookmarks/${slug}`), {
+         problemSlug: slug,
+-        starred: !starred,
++        starred: nextStarred,
+         changedBy: user.uid,
+         changedDate: serverTimestamp(),
+         schemaVersion: 1,
+       });
++      trackOutcome("bookmark_saved", nextStarred ? "added" : "removed");
+       notify(t(starred ? text("Đã bỏ dấu bài tập.", "Bookmark removed.") : text("Đã lưu dấu bài tập.", "Problem bookmarked.")), "success");
+     } catch {
+       notify(t(text("Chưa lưu được dấu", "Bookmark not saved")), "error");
+--- a/apps/web/src/components/GoogleAction.tsx
++++ b/apps/web/src/components/GoogleAction.tsx
+@@ -1,3 +1,4 @@
++import { trackAction } from "../analytics";
+ import type { ReactNode } from "react";
+ import { useAccountControls } from "../session";
+ import { googleOneTapReady } from "../firebase";
+@@ -18,6 +19,7 @@
+       <button
+         className={className}
+         onClick={() => {
++          if (!googleOneTapReady) trackAction("login_intent");
+           if (googleOneTapReady) requestGoogle();
+           else notify(t(text("Đăng nhập Google chưa khả dụng ở môi trường này.", "Google sign-in is unavailable in this environment.")), "warning");
+         }}
+--- a/apps/web/src/components/SiteChrome.tsx
++++ b/apps/web/src/components/SiteChrome.tsx
+@@ -1,3 +1,4 @@
++import { trackAction } from "../analytics";
+ import AccountMenu from "./AccountMenu";
+ import { useEffect, useState } from "react";
+ import { Link, NavLink, useLocation } from "react-router-dom";
+@@ -32,7 +33,7 @@
+     <header
+       className={`site-header clean-header${compact ? " is-compact" : ""}`}
+     >
+-      <Link
++      <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)}
+         className="brand"
+         to="/"
+         aria-label={t(
+@@ -51,7 +52,7 @@
+         aria-label={t(text("Điều hướng sản phẩm", "Product navigation"))}
+       >
+         {links.map(([to, label]) => (
+-          <NavLink key={to} to={to}>
++          <NavLink onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} key={to} to={to}>
+             <span className="nav-symbol" aria-hidden="true">
+               {to === "/roadmaps"
+                 ? "⌘"
+@@ -86,13 +87,13 @@
+             </svg>
+           </summary>
+           <div>
+-            <Link to="/companies">
++            <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/companies">
+               {t(text("Đánh giá công ty", "Company Reviews"))}
+             </Link>
+-            <Link to="/salaries">
++            <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/salaries">
+               {t(text("Chia sẻ thu nhập", "Salary Sharing"))}
+             </Link>
+-            <Link to="/progress">
++            <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/progress">
+               {t(text("Tiến độ của tôi", "My Progress"))}
+             </Link>
+           </div>
+@@ -139,7 +140,7 @@
+           <NavLink
+             key={to as string}
+             to={to as string}
+-            onClick={() => setOpen(false)}
++            onClick={(e) => { trackAction("navigation", e.currentTarget.pathname); setOpen(false); }}
+           >
+             {t(label as ReturnType<typeof text>)}
+           </NavLink>
+@@ -154,7 +155,7 @@
+     <footer className="site-footer">
+       <div className="footer-top">
+         <div className="footer-brand">
+-          <Link className="brand" to="/">
++          <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} className="brand" to="/">
+             <span className="brand-icon" aria-hidden="true">
+               <img src="/satsunic-mark.svg" width="26" height="26" alt="" />
+             </span>
+@@ -168,12 +169,12 @@
+           className="footer-links"
+           aria-label={t(text("Điều hướng cuối trang", "Footer navigation"))}
+         >
+-          <Link to="/roadmaps">{t(text("Lộ trình", "Roadmaps"))}</Link>
+-          <Link to="/practice">{t(text("Luyện tập", "Practice"))}</Link>
+-          <Link to="/projects">
++          <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/roadmaps">{t(text("Lộ trình", "Roadmaps"))}</Link>
++          <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/practice">{t(text("Luyện tập", "Practice"))}</Link>
++          <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/projects">
+             {t(text("Dự án & bài thực hành", "Projects & Labs"))}
+           </Link>
+-          <Link to="/interview-board">
++          <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/interview-board">
+             {t(text("Phỏng vấn", "Interviews"))}
+           </Link>
+         </nav>
+--- a/apps/web/src/components/TrackSwitcher.tsx
++++ b/apps/web/src/components/TrackSwitcher.tsx
+@@ -1,3 +1,4 @@
++import { trackAction } from "../analytics";
+ import { Link } from "react-router-dom";
+ import { tracks } from "../../../../packages/domain/src/catalog";
+ import { useLanguage, text } from "../i18n";
+@@ -32,7 +33,7 @@
+                 name="hero-track"
+                 value={x.slug}
+                 checked={slug === x.slug}
+-                onChange={() => onChange(x.slug)}
++                onChange={() => { trackAction("track_select", x.slug); onChange(x.slug); }}
+                 aria-label={t(x.title)}
+               />
+               <span className="track-tile">
+@@ -68,11 +69,11 @@
+         </div>
+       </fieldset>
+       <div className="actions">
+-        <Link className="button primary" to={`/roadmaps/${slug}`}>
++        <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} className="button primary" to={`/roadmaps/${slug}`}>
+           {t(text("Khám phá lộ trình", "Explore roadmap"))}
+           <span aria-hidden="true">↗</span>
+         </Link>
+-        <Link className="practice-text-link" to="/practice">
++        <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} className="practice-text-link" to="/practice">
+           {t(text("Vào luyện tập", "Open Practice"))}
+           <span aria-hidden="true"> →</span>
+         </Link>
+--- a/apps/web/src/features/DsaRoadmap.tsx
++++ b/apps/web/src/features/DsaRoadmap.tsx
+@@ -1,3 +1,4 @@
++import { trackAction } from "../analytics";
+ import { useActionNotice } from "../hooks/useToastNotice";
+ import { useGraphViewport } from "../hooks/useGraphViewport";
+ import BookmarkButton from "../components/BookmarkButton";
+@@ -119,7 +120,7 @@
+                 key={n.topic}
+                 className="dsa-topic"
+                 style={{ left: n.x, top: n.y }}
+-                onClick={() => setParams({ topic: n.topic })}
++                onClick={() => { trackAction("topic_select"); setParams({ topic: n.topic }); }}
+               >
+                 <strong>{t(topicLabels[n.topic]!)}</strong>
+                 <span className="dsa-topic-line" aria-hidden="true" />
+@@ -294,13 +295,13 @@
+         <div className="prerequisite-cards">
+           {topic?.parents.length ? (
+             topic.parents.map((p) => (
+-              <button key={p} onClick={() => setParams({ topic: p })}>
++              <button key={p} onClick={() => { trackAction("topic_select"); setParams({ topic: p }); }}>
+                 {t(topicLabels[p]!)}
+                 <small>{t(text("Chủ đề trước", "Previous topic"))} →</small>
+               </button>
+             ))
+           ) : (
+-            <Link to="/learn/request-window">
++            <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/learn/request-window">
+               {t(
+                 text(
+                   "Duyệt mảng & ranh giới cửa sổ",
+@@ -348,7 +349,7 @@
+                     <BookmarkButton slug={p.slug} />
+                   </td>
+                   <td>
+-                    <Link to={`/practice/${p.slug}`}>{p.title}</Link>
++                    <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to={`/practice/${p.slug}`}>{p.title}</Link>
+                   </td>
+                   <td>
+                     <span className="difficulty">
+--- a/apps/web/src/features/Homepage.tsx
++++ b/apps/web/src/features/Homepage.tsx
+@@ -1,3 +1,4 @@
++import { trackAction } from "../analytics";
+ import { useState } from "react";
+ import { Link } from "react-router-dom";
+ import { tracks } from "../../../../packages/domain/src/catalog";
+@@ -52,7 +53,7 @@
+           </h2>
+         </div>
+         <div className="paths-composition">
+-          <Link className="paths-featured" to="/roadmaps/dsa">
++          <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} className="paths-featured" to="/roadmaps/dsa">
+             <span className="paths-status">
+               {t(text("Đang phát triển", "Work in progress"))}
+             </span>
+@@ -85,7 +86,7 @@
+             {tracks
+               .filter((track) => track.slug !== "dsa")
+               .map((track) => (
+-                <Link
++                <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)}
+                   className="paths-row"
+                   key={track.slug}
+                   to={`/roadmaps/${track.slug}`}
+--- a/apps/web/src/features/Practice.tsx
++++ b/apps/web/src/features/Practice.tsx
+@@ -1,3 +1,4 @@
++import { trackAction } from "../analytics";
+ import { useLearningActivity } from "../hooks/useLearningActivity";
+ import { useActionNotice } from "../hooks/useToastNotice";
+ import GoogleAction from "../components/GoogleAction";
+@@ -351,20 +352,20 @@
+               </GoogleAction>
+             )}
+             <button
+-              onClick={() => void submit()}
++              onClick={() => { trackAction("submit_intent"); void submit(); }}
+               disabled={!user || user.isAnonymous || !ready || saving}
+             >
+               {t(text("Kiểm tra khả năng chấm", "Check grading availability"))}
+             </button>
+           </div>
+           <button
+-            onClick={() => void submit()}
++            onClick={() => { trackAction("run_intent"); void submit(); }}
+             disabled={!user || user.isAnonymous || !ready || saving}
+           >
+             {t(text("Chạy", "Run"))}
+           </button>
+           <button
+-            onClick={() => void submit()}
++            onClick={() => { trackAction("submit_intent"); void submit(); }}
+             disabled={!user || user.isAnonymous || !ready || saving}
+           >
+             {t(text("Nộp bài", "Submit"))}
+--- a/apps/web/src/features/PracticeCatalog.tsx
++++ b/apps/web/src/features/PracticeCatalog.tsx
+@@ -1,3 +1,4 @@
++import { trackAction } from "../analytics";
+ import { useState } from "react";
+ import { Link } from "react-router-dom";
+ import {
+@@ -34,7 +35,7 @@
+           <button
+             key={x.slug}
+             className={track === x.slug ? "active" : ""}
+-            onClick={() => setTrack(x.slug)}
++            onClick={() => { trackAction("track_select", x.slug); setTrack(x.slug); }}
+             aria-pressed={track === x.slug}
+           >
+             {t(x.title)}
+@@ -98,7 +99,7 @@
+                     </span>
+                   </td>
+                   <td>
+-                    <Link to="/practice/peak-requests">
++                    <Link onClick={(e) => trackAction("practice_open", e.currentTarget.pathname)} to="/practice/peak-requests">
+                       {t(challenge.title)}
+                     </Link>
+                   </td>
+@@ -163,7 +164,7 @@
+                       {rows.map((p) => (
+                         <tr key={p.slug}>
+                           <td>
+-                            <Link to={`/practice/${p.slug}`}>{p.title}</Link>
++                            <Link onClick={(e) => trackAction("practice_open", e.currentTarget.pathname)} to={`/practice/${p.slug}`}>{p.title}</Link>
+                           </td>
+                           <td><span className="difficulty" data-difficulty={p.difficulty}>{difficultyLabel(p.difficulty)}</span></td>
+                           <td>{t(text("Tham chiếu", "Reference"))}</td>
+--- a/apps/web/src/features/ReferenceProblem.tsx
++++ b/apps/web/src/features/ReferenceProblem.tsx
+@@ -1,3 +1,4 @@
++import { trackAction } from "../analytics";
+ import { useLearningActivity } from "../hooks/useLearningActivity";
+ import { useActionNotice } from "../hooks/useToastNotice";
+ import WorkspaceIcon from "./workspace/WorkspaceIcon";
+@@ -75,6 +76,7 @@
+   const index = dsaProblems.findIndex((p) => p.slug === problem.slug);
+   async function execute(mode: "run" | "submit") {
+     if (busy) return;
++    trackAction(mode === "run" ? "run_intent" : "submit_intent");
+     setConsole(true);
+     setMobileView("code");
+     if (!authored) {
+--- a/apps/web/src/firebase.ts
++++ b/apps/web/src/firebase.ts
+@@ -11,6 +11,7 @@
+ export const isEmulator = import.meta.env.VITE_FIREBASE_ENV !== "production";
+ const productionConfig = {
+   projectId: "satsuniccode",
++  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
+   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+   appId: import.meta.env.VITE_FIREBASE_APP_ID,
+   authDomain: "satsuniccode.firebaseapp.com",
+@@ -19,7 +20,7 @@
+ };
+ if (!isEmulator && (!productionConfig.apiKey || !productionConfig.appId))
+   throw new Error("Firebase production web configuration missing");
+-const app = initializeApp(
++export const app = initializeApp(
+   isEmulator
+     ? {
+         projectId: "demo-satsuniccode",
+--- a/apps/web/src/session.tsx
++++ b/apps/web/src/session.tsx
+@@ -1,3 +1,4 @@
++import { trackAction, trackOutcome } from "./analytics";
+ import {
+   createContext,
+   useContext,
+@@ -34,10 +35,14 @@
+   useEffect(() => {
+     let live = true;
+     let stop: (() => void) | undefined;
++    let observed = false, signedIn = false;
+     void authReady
+       .then(() => {
+         if (live)
+           stop = onAuthStateChanged(auth, (u) => {
++            const next = !!u && !u.isAnonymous;
++            if (observed && !signedIn && next && u?.providerData.some(p => p.providerId === "google.com")) trackOutcome("login", "google");
++            observed = true; signedIn = next;
+             setUser(u);
+             setReady(true);
+           });
+@@ -58,6 +63,7 @@
+         promptVersion,
+         suppressed,
+         requestGoogle: () => {
++          trackAction("login_intent");
+           setSuppressed(false);
+           try {
+             sessionStorage.removeItem("satsuniccode.one-tap-suppressed");
+--- a/apps/web/src/styles.css
++++ b/apps/web/src/styles.css
+@@ -3548,3 +3548,12 @@
+ 
+ .page-transition[data-workspace] {animation-name:page-fade;}
+ @keyframes page-fade {from {opacity:.65;}to {opacity:1;}}
++
++/* Optional analytics choice: native controls, equal choices, no blocking overlay. */
++.analytics-preferences { position: relative; padding: .5rem 1rem; font-size: .85rem; }
++.analytics-preferences > button { font-size: inherit; }
++.analytics-choice { position: fixed; z-index: 100; bottom: 1rem; left: 1rem; width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1rem; border: 1px solid var(--line, #a7b4c7); border-radius: .75rem; background: var(--surface, #fff); color: var(--ink, #152139); box-shadow: 0 8px 30px #0002; }
++.analytics-choice h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
++.analytics-choice p { line-height: 1.5; margin: .5rem 0; }
++.analytics-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
++.analytics-actions button { min-height: 44px; flex: 1 1 auto; }

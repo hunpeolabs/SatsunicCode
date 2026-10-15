@@ -1,0 +1,29 @@
+Owner: DSA. Full 45-case matrix used SHA256: 42d5baf7bc5a05dbfb46b526ffe6f6c9dc095fb0e7f1302776a
+Released dependency SHA256: 759a5e6b9b0b28ed346c992c59efcdf5ab5f67a8701c22434479833ecff5606d
+Affected reload() hunk, current source:
+  function reload() {
+    try {
+      const latest = parseDraft(localStorage.getItem(key));
+      sessionStorage.removeItem(`${key}:recovery`);
+      backup.current = current.current;
+      current.current = latest?.source ?? starter;
+      revision.current = latest?.revision ?? -1;
+      savedSource.current = latest?.source ?? null;
+      dirty.current = !latest;
+      conflict.current = false;
+      rememberDeviceDraft(
+        key,
+        {
+          source: current.current,
+          revision: Math.max(0, revision.current),
+          updatedAt: Date.now(),
+        },
+        !!latest,
+      );
+      setSource(current.current);
+      setState(latest ? "saved" : "changed");
+      if (!latest) persist();
+    } catch {
+      setState("error");
+    }
+  }

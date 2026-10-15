@@ -1,0 +1,454 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=/private/tmp/feedcode-editorial-sdk.config.cjs"
+    ],
+    "configFile": "/private/tmp/feedcode-editorial-sdk.config.cjs",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/feedcode-editorial-sdk-results-webkit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "dsa-studio-publishing.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/dsa-execution-ui-v1/studio-publishing-results-webkit.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "dsa-studio-publishing.spec.ts",
+      "file": "dsa-studio-publishing.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "genuine twoactor StudioSDK lostACK/reload/exactretry then STAGED/PROMOTED and bound entrylinks",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 67857,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28712/demo-editorial-ui/us-central1/getStudioSession due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28712/demo-editorial-ui/us-central1/getStudioSession due to access control checks.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28712/demo-editorial-ui/us-central1/getStudioSession due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28712/demo-editorial-ui/us-central1/getStudioSession due to access control checks.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts:336:18",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                      "column": 18,
+                      "line": 336
+                    },
+                    "snippet": "  334 |     fullPage: true,\n  335 |   });\n> 336 |   expect(errors).toEqual([]);\n      |                  ^\n  337 |   await writeFile(\n  338 |     join(evidence, \"sdk-twoactor-result.json\"),\n  339 |     JSON.stringify("
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                        "column": 18,
+                        "line": 336
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28712/demo-editorial-ui/us-central1/getStudioSession due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28714/_discovery?path=%2F&lang=en due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret due to access control checks.\",\u001b[39m\n\u001b[31m+   \"/127.0.0.1:28712/demo-editorial-ui/us-central1/getStudioSession due to access control checks.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  334 |     fullPage: true,\n  335 |   });\n> 336 |   expect(errors).toEqual([]);\n      |                  ^\n  337 |   await writeFile(\n  338 |     join(evidence, \"sdk-twoactor-result.json\"),\n  339 |     JSON.stringify(\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts:336:18"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "4:15:22 PM [vite] (client) [optimizer] bundling dependencies...\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.019Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.020Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d78 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.020Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.020Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d7a failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.020Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.020Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d7b failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.020Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.020Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d79 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.020Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.020Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d7c failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.020Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.020Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d7d failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.021Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.021Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d7e failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.021Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.021Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d7f failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.021Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.021Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d80 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.021Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.021Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d81 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.021Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.021Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d82 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.error] [2026-10-14T21:15:26.021Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:15:26 PM [vite] (client) [console.warn] [2026-10-14T21:15:26.022Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7fbc8d83 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.446Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.446Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b227 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.446Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.446Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b22a failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.446Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.446Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b228 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.446Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.446Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b229 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.446Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.447Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b22b failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.447Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.447Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b226 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.447Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.448Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b22c failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.448Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.448Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b22d failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.448Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.448Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b22e failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.448Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.448Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b22f failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.448Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.448Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b230 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.error] [2026-10-14T21:16:17.448Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "4:16:17 PM [vite] (client) [console.warn] [2026-10-14T21:16:17.448Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x6e84b231 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "4:16:29 PM [vite] (client) [console.warn] [2026-10-14T21:16:29.150Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x1605705c failed with error:  {\"code\":\"permission-denied\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicStudioVersions/release-dsa-001-v1-en--4\"]}\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-14T21:15:21.481Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-editorial-sdk-results-webkit/dsa-studio-publishing-genu-d469e-OMOTED-and-bound-entrylinks-webkit/error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-editorial-sdk-results-webkit/dsa-studio-publishing-genu-d469e-OMOTED-and-bound-entrylinks-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                    "column": 18,
+                    "line": 336
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "005000d2302654266883-e507ff27a7a1e912e882",
+          "file": "dsa-studio-publishing.spec.ts",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "mobileVI keyboard/zoom/Axe and invalid localmanifest failclosed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T21:16:31.700Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "005000d2302654266883-9f8a1e552b0dfb9a2eeb",
+          "file": "dsa-studio-publishing.spec.ts",
+          "line": 354,
+          "column": 1
+        },
+        {
+          "title": "actorproject cross-tab lease and storagefailure block writes; SDK role enforcement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T21:16:31.700Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "005000d2302654266883-ba245803126789f1dc4b",
+          "file": "dsa-studio-publishing.spec.ts",
+          "line": 420,
+          "column": 1
+        },
+        {
+          "title": "overview activity and content ID entry reopen bound records without legacy editor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T21:16:31.700Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "005000d2302654266883-d31467e0f6bfdb22498d",
+          "file": "dsa-studio-publishing.spec.ts",
+          "line": 542,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-14T21:15:20.136Z",
+    "duration": 71639.984,
+    "expected": 0,
+    "skipped": 3,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

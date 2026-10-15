@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-10-14T22:54:25.980249+00:00",
+  "status": "APPROVED_BINDINGS_VERIFIED",
+  "policies": [
+    {
+      "resource": "projects/295420145391/secrets/feedcode-vercel-sandbox-runtime",
+      "status": "EXACT_BINDINGS_READBACK_VERIFIED",
+      "policyHash": "6a4104e7c5e5071df6da6aa31329e917460ab46f76ac94e4ac8ce4add1d00a77"
+    },
+    {
+      "resource": "projects/satsuniccode/serviceAccounts/release-runner-qualifier@satsuniccode.iam.gserviceaccount.com",
+      "status": "EXACT_BINDINGS_READBACK_VERIFIED",
+      "policyHash": "17fa81501540ea449fc4db484fd71d39db47ab8adf3fc8cb6bb00203eec02adf"
+    },
+    {
+      "resource": "projects/satsuniccode/serviceAccounts/release-runner-runtime@satsuniccode.iam.gserviceaccount.com",
+      "status": "EXACT_BINDINGS_READBACK_VERIFIED",
+      "policyHash": "cb43190d1ee0b6511a82ecd0ef7547a1eb6e1a5eb08735da124a9cf14152c76c"
+    },
+    {
+      "resource": "projects/satsuniccode",
+      "status": "EXACT_BINDINGS_READBACK_VERIFIED",
+      "policyHash": "8bb72fda55d7115915d4ce306077c9f9565bebef62264c4845c59c89454f1a8d"
+    }
+  ],
+  "scope": "Exact4approvedpolicytargets; preexistingmembersconditionsauditpreserved; etagCAS",
+  "serviceAccountsCreated": 2,
+  "customRolesCreated": 3,
+  "bindingReviewCycles": 2,
+  "independentBindingTestsPassed": 6,
+  "cloudRunInvoker": "DEFERRED_UNTIL_EXACT_DEPLOYED_SERVICE_METADATA",
+  "accountKeysCreated": 0,
+  "applicationDeploys": 0,
+  "publicRunSubmit": "CLOSED"
+}

@@ -1,0 +1,34 @@
+{
+  "observedAt": "2026-10-14T22:37:31.635936+00:00",
+  "mutations": 0,
+  "checks": {
+    "wif": {
+      "http": 200,
+      "exactMatch": true
+    },
+    "newSecret": {
+      "http": 404,
+      "explicitlyAbsent": true
+    },
+    "release-runner-runtime": {
+      "http": 404,
+      "explicitlyAbsent": true
+    },
+    "release-runner-qualifier": {
+      "http": 404,
+      "explicitlyAbsent": true
+    },
+    "releaseRunnerExecution": {
+      "http": 404,
+      "explicitlyAbsent": true
+    },
+    "releaseRunnerCredentialReader": {
+      "http": 404,
+      "explicitlyAbsent": true
+    },
+    "releaseRunnerEventReceiver": {
+      "http": 404,
+      "explicitlyAbsent": true
+    }
+  }
+}

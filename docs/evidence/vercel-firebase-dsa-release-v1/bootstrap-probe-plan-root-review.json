@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-10-15T01:05:15.334729+00:00",
+  "status": "PLAN_REVIEWED_HUMAN_APPROVAL_PENDING",
+  "plan": "docs/plans/vercel-bootstrap-identity-probe-delta-v1.md",
+  "planSha256": "79bb90d3ac5cbb31ba7f849433279fa97522b145123fb9b2f6cc74d29e4c8b5b",
+  "questionScope": "One diagnostic VM, root guard, fixed sudo=false/no-input command, required owned empty cgroup validation, existing image/SDK, full0.10hold, unchanged production",
+  "priorConsumedHoldMicroUsd": 400000,
+  "maximumNewHoldMicroUsd": 100000,
+  "findingsFixed": [
+    "Avoid circular profile/command hash embedding",
+    "Separate4KiB result from128KiB command envelope that echoes bounded source",
+    "Default explicitly includes empty owned cgroup validation"
+  ],
+  "implementationAcceptance": [
+    "Cap actual underlying status requests including SDK internal retries; tests must show max4",
+    "Verify exact source/body/nonce/session and output association",
+    "No learner/input/progress/publicqualification writes",
+    "No ancestor cgroup mutations; partial constructor cleanup bounded",
+    "Existing financial holds preserved; stop and capacity proof required"
+  ],
+  "currentProductionSealSha256": "27d7ece2ddfa62fe22a3a0bbb14635a016f1adb7e811f270e0dfaf3cb5294990",
+  "currentProductionDrift": [],
+  "implementation": "NOT_STARTED",
+  "paidCalls": 0,
+  "reviewScope": "PLAN_ONLY",
+  "aggregateRelease": "BLOCKED_NOT_READY"
+}

@@ -1,0 +1,68 @@
+{
+  "recordedAt": "2026-10-15T00:17:00.320818+00:00",
+  "entryImplemented": true,
+  "providerQualification": "ACTUAL_CREATE_PASS_START_HTTP400_NO_INPUT_NO_QUALIFICATION",
+  "actualPaidCallsFromBackendLane": 0,
+  "credentialMode": "EXPLICIT_NON_JWT_PAT_OR_OAUTH_ACCESS_TOKEN_NO_AMBIENT_OIDC",
+  "sdkSourcePinHash": "3aa1a0444f3ede9f052b88a807795ca2f8571974308b79c103e382ea5e5cdaa0",
+  "entryCommand": "FEEDCODE_OPERATOR_QUALIFICATION_APPROVED=true node_modules/node/bin/node scripts/feedcode-vercel-qualification.cjs --execute-paid --packet /private/tmp/<reviewed-run-packet>.json --credential-evidence /private/tmp/<reviewed-scope-evidence>.json --source-seal docs/evidence/vercel-firebase-dsa-release-v1/backend-operator-source-seal.json",
+  "target": {
+    "firebaseProject": "satsuniccode",
+    "teamId": "team_dtLGNjdUdVHnPLE22vOJlugW",
+    "projectId": "prj_4AsB83CJcDdimYUe6aqieEoOWoIt",
+    "region": "sin1"
+  },
+  "sourceHashes": {
+    "scripts/feedcode-vercel-qualification.cjs": "41a342745c72ce9b84ce9c10e51928b63945a8b13ab8dd6d5fd51afbf0e49c71",
+    "scripts/feedcode-vercel-qualification-preflight.cjs": "3fc84fb806cd519f1675268499fd15712b586c07cdb78cceaff7fea339ecad6b",
+    "functions/src/execution/vercel-qualification-entry.ts": "b94dddf2bb194f791381f05d39d736bdf5a6aee968d4dfc92d696fc33bbc356d",
+    "functions/src/execution/vercel-qualification-budget.ts": "b692add46c75721b2dda2d9a651372c4c3230dd327ef75e5262e45014b16fec3",
+    "functions/src/execution/vercel-sdk-session.ts": "2e895989ed821def735de822f7d9b64b371a3a0fde7f9a25ca96f81680821544",
+    "functions/src/execution/vercel-provider.ts": "25704879d9ac5aef8f560043c0e6daa6987ef99834e6289639bc754edc72c188",
+    "functions/src/execution/vercel-composition.ts": "5408fc7792d005cdd6a55b5287d26aadf1da3836fb25f7a83109ba9d77692057",
+    "functions/src/execution/vercel-cleanup-store.ts": "72a1c3616b73957a58f0db0f293fd7fd331c0a58d5ce0ddd8b0299253128ff53",
+    "functions/src/execution/vercel-recovery-store.ts": "aad0d1f6f00f6e32d1dc9ab4e98c145cec9e3a7c529701acde3f03bf1b6e2425",
+    "functions/src/execution/coordinator.ts": "762c7a251a6f354a6aecce556de85ddc0cc15592cbd380384f046c3dc9c80867",
+    "functions/src/execution/controller.ts": "e835cadc6408ce33623e07deaad5c2d1bb3ad9e5202a5dcb260c180fdf69d31e",
+    "functions/src/execution/run-submit-worker.ts": "38fdd7420bd474c0507b19e2850c8fc55994a088f7db41460b2ccece6b850422",
+    "functions/runner/memory-group.py": "9e3d17b9e3d32465032c58c4074139d2778131980763ebaea2cf9d47bd6ae802",
+    "functions/runner/supervisor.py": "65419c46f8c11ec77cce783f685619751455c9ba683de4656cf3c95a4824a164",
+    "functions/runner/native/main.py": "f2cb07d506cc5305913c673dfaa8cad64710c142d5b0e911fcfbfb2e2c9fc9a7",
+    "functions/src/execution/vercel-sdk-pin.generated.json": "cc785b2df0917473465897ce344dbbbc2511c755013d2e16bb8b1465b22f8cd4",
+    "functions/src/execution/vercel-identity.ts": "13b490d994a62f9187ed0c339264ec32d67a1c0c44c1bc72a8f49a57fcac5ad4",
+    "functions/src/execution/vercel-qualification-diagnostics.ts": "48fcbe62e21bc344d95fb0dce5b636a85d8edbb60a6d2752a38b890b38e95304"
+  },
+  "notes": [
+    "CI sole provider writer/activation/paidentry owner; this file is the reply interface, no unauthorized inter-thread send",
+    "Cost finality unavailable does not block first fully reserved capped owned smoke with verified headroom; it blocks refunds/settlement",
+    "Budget authority/admission initialized disabled: CI must enable reviewed operator route; public DSA registrations remain closed",
+    "Genuine operator hold/consume+global2 slots, durable START/input/STOP, fixed owned six-case allowlist, no fake DSA QUALIFIED records",
+    "105scenarios/1740tuples and all actual containment/native/performance/authenticated acceptance remain NOT_RUN unless separately evidenced"
+  ],
+  "handoffDocument": "backend-operator-qualification-handoff.md",
+  "sourceSealPath": "docs/evidence/vercel-firebase-dsa-release-v1/backend-operator-source-seal.json",
+  "sourceSealHash": "27d7ece2ddfa62fe22a3a0bbb14635a016f1adb7e811f270e0dfaf3cb5294990",
+  "costBound": "Mandatory private reviewed per-purpose all-fees upper bound; reserve+consume reject lower amount; sharedstorage reservedonce",
+  "credentialEvidence": "Referenced private evidence SHA/target/mode/expiry/tokenSha256 AND live bounded project read by this runtime token",
+  "coverageCostPlan": "backend-qualification-coverage-cost-plan.md",
+  "currentVerification": {
+    "entrySourceReleasedStable": true,
+    "sourceFiles": 54,
+    "sourceDrift": 0,
+    "previousActualCaseSealSha256": "2bcb6a9b098c485ec1da03fdafe69625e53d86ccbbf37bb58f86227560b7077a",
+    "r3OldFullHoldMicroUsdRetained": 100000,
+    "r3OldCapacity": "CAPACITY_ONLY_RECOVERY_COMPLETE_MONEY_UNCHANGED",
+    "paidRetry": "NEW_UUID_AND_FRESH_AUTHORITY_SOURCE_REVIEW_ONLY",
+    "r3AndR4GrossHoldMicroUsdRetained": 200000,
+    "r3R4R5GrossHoldMicroUsdRetained": 300000
+  },
+  "actualProviderEvidence": "docs/evidence/first-production-release/first-json-smoke-r5-provider-detail-readback.json",
+  "criticalFixReview": {
+    "status": "PASSED_SCOPED_UNTRUSTED_HINT_METADATA_ONLY",
+    "testsPassed": 119,
+    "testsFailed": 0,
+    "testReportSha256": "a6fdbc6f3d23d88a214407ee326130dd8e22b374282a000f68d3789f13b10ec6",
+    "rootAndFunctionsNoEmit": "PASSED",
+    "firstRelease": "NOT_READY"
+  }
+}

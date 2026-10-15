@@ -1,0 +1,149 @@
+{
+  "task_id": "FEEDCODE-NAV-001",
+  "commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "source_sha256": {
+    "apps/web/src/components/SiteChrome.tsx": "005a8fae99747a2250e8c47577142ddb260344bbb89e81101ff84f96e6383349",
+    "apps/web/src/styles.css": "7d60938f094c41d97fb00befedcd569661808260202ac3cf0da94242a909278b",
+    "tests/e2e/mobile-navigation.spec.ts": "dd191c0e5c8f3754aa5f810c8b255d182b89b9e9a8da8a830786ebca1820718b"
+  },
+  "runtime": {
+    "node": "25.9.0",
+    "repository_engine": ">=22.12.0"
+  },
+  "repository_intelligence": {
+    "mode": "DEGRADED",
+    "CodeGraph_health": "PASSED",
+    "CocoIndex_health": "PASSED",
+    "refresh": "completed; metadata stale with concurrent changes",
+    "legacy_approval_helper": "FAILED literalREADY requirement; explicit human approval and workflow fallback retained"
+  },
+  "initial_full_run": {
+    "stats": {
+      "startTime": "2026-10-13T02:59:05.035Z",
+      "duration": 615254.777,
+      "expected": 58,
+      "skipped": 0,
+      "unexpected": 8,
+      "flaky": 0
+    },
+    "failures": [
+      {
+        "project": "chromium",
+        "title": "navigation 320 en light",
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      {
+        "project": "webkit",
+        "title": "navigation 390 vi dark",
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      {
+        "project": "webkit",
+        "title": "navigation 390 vi light",
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      {
+        "project": "webkit",
+        "title": "navigation 390 en dark",
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      {
+        "project": "webkit",
+        "title": "keyboard, Escape, outside pointer/focus and rapid reversal",
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#mobile-nav').locator('nav a').first()\nExpected: focused\nReceived: inactive\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#mobile-nav').locator('nav a').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#mobile-nav').locator('nav a').first()\u001b[22m\n\u001b[2m    33 \u00d7 locator resolved to <a class=\"\" href=\"/roadmaps\" data-discover=\"true\">Roadmaps</a>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n"
+      },
+      {
+        "project": "webkit",
+        "title": "isolated emulator account control fits320 and mutually dismisses navigation",
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.site-header .account-trigger')\nExpected: focused\nReceived: inactive\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('.site-header .account-trigger') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-header .account-trigger')\u001b[22m\n\u001b[2m    34 \u00d7 locator resolved to <button aria-haspopup=\"menu\" aria-expanded=\"false\" class=\"account-trigger\" aria-controls=\"account-menu-items\">\u2026</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n"
+      },
+      {
+        "project": "chromium",
+        "title": "account routes preserve workspace drafts, shared counts and separate Studio progress",
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.learner-overview').first()\nExpected substring: \u001b[32m\"1 / 150\"\u001b[39m\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.learner-overview').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.learner-overview').first()\u001b[22m\n"
+      },
+      {
+        "project": "firefox",
+        "title": "account routes preserve workspace drafts, shared counts and separate Studio progress",
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/practice\\/contains-duplicate$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 15000ms\u001b[22m\n\u001b[2m    33 \u00d7 locator resolved to <html lang=\"en\">\u2026</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[22m\n"
+      }
+    ]
+  },
+  "scoped_browser_result": {
+    "status": "PASSED",
+    "scenarios": 60,
+    "per_engine": {
+      "chromium": 20,
+      "firefox": 20,
+      "webkit": 20
+    },
+    "combined_run": true,
+    "automatic_retries": 0,
+    "affected_reruns": {
+      "chromium": {
+        "startTime": "2026-10-13T03:19:06.482Z",
+        "duration": 2119.8880000000004,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "webkit": {
+        "startTime": "2026-10-13T03:19:25.479Z",
+        "duration": 9827.016,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "platform_limitation": "Option-Tab links; explicit-focus account activation on WebKit/macOS; native button Tab traversal not certified"
+  },
+  "checks": [
+    {
+      "command": "./node_modules/.bin/tsc --noEmit",
+      "status": "PASSED",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test",
+      "status": "PASSED",
+      "exit_code": 0,
+      "files": 22,
+      "tests": 115
+    },
+    {
+      "command": "npm run build -w apps/web -- --outDir /private/tmp/feedcode-nav-v1-dist",
+      "status": "PASSED",
+      "exit_code": 0,
+      "warnings": [
+        "Existing large editor/Firebase/vendor chunks",
+        "Temporary outDir outside app root"
+      ]
+    },
+    {
+      "command": "prettier --check scoped TSX/test; git diff --check scoped source/test",
+      "status": "PASSED",
+      "exit_code": 0
+    },
+    {
+      "command": "Sandboxed affected browser reruns",
+      "status": "NOT_RUN",
+      "reason": "macOS browser launch blocked;0UI checks. Approved outside-sandbox retries supplied passing evidence."
+    }
+  ],
+  "peer_owned_result": {
+    "owner": "Profile/Progress",
+    "status": "OWNER_REPORTED_AND_LOG_READBACK_PASSED",
+    "tests": 45,
+    "evidence": "docs/evidence/profile-progress-v1-browser.log",
+    "note": "Includes final shared-profile/draft scenarios; not counted as this task tests."
+  },
+  "final_review": "PASSED cycle2, local navigation scope",
+  "production_readiness": "NOT_READY",
+  "deployment": "NOT_RUN",
+  "token_usage": "Unavailable",
+  "api_equivalent_cost": "Unavailable",
+  "actual_billed_cost": "Unavailable",
+  "memory_candidates": []
+}

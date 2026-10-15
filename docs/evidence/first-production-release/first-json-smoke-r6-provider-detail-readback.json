@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-10-15T00:21:32.157047+00:00",
+  "status": "R6_STOPPED_PROVIDER_READBACK_VERIFIED",
+  "caseId": "1dc0acce-3dd5-46c0-8ce2-4f89aff1eb53",
+  "sandboxName": "dsa-3f2cb2ef19f54134d137605e26848ea2af313854d1ba7a2cd7fa788ff0d",
+  "sessionId": "sbx_m8vpWpccEtEts47LDhzPYTQsLGFX",
+  "resumed": false,
+  "sandbox": {
+    "name": "dsa-3f2cb2ef19f54134d137605e26848ea2af313854d1ba7a2cd7fa788ff0d",
+    "image": "hunpeolabs/feedcode-dsa/feedcode-json@sha256:7e98e6cae604d043340c83bf13fa3a5f400e458a44952b7341fe110e03a0e402",
+    "persistent": false,
+    "status": "stopped",
+    "currentSessionId": "sbx_m8vpWpccEtEts47LDhzPYTQsLGFX"
+  },
+  "session": {
+    "id": "sbx_m8vpWpccEtEts47LDhzPYTQsLGFX",
+    "status": "stopped",
+    "vcpus": 1,
+    "memory": 2048,
+    "timeout": 60000,
+    "region": "sin1",
+    "createdAt": 1792023626963,
+    "startedAt": 1792023627230,
+    "stoppedAt": 1792023636947,
+    "networkPolicy": {
+      "mode": "deny-all"
+    }
+  },
+  "commandCount": 0,
+  "qualification": "SEE_SOURCE_OPERATOR_RESULT",
+  "credentialsWritten": false
+}

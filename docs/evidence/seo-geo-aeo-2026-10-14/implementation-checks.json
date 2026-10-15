@@ -1,0 +1,82 @@
+{
+  "recordedAt": "2026-10-14T22:16:58.524646+00:00",
+  "scope": "Latest local working tree; no deployment",
+  "focused": {
+    "status": "PASSED",
+    "count": 102,
+    "files": [
+      "seo-discovery",
+      "seo-store",
+      "seo-locale",
+      "navigation-links",
+      "analytics",
+      "loading-region"
+    ]
+  },
+  "scopedRelease": {
+    "status": "PASSED",
+    "count": 65,
+    "command": "node --test tests/release/discovery.test.mjs tests/release/package.test.mjs tests/release/core.test.mjs scripts/production-config.test.mjs"
+  },
+  "frontendBuild": {
+    "status": "PASSED",
+    "directory": "/private/tmp/feedcode-discovery-handoff-build"
+  },
+  "rootTypecheck": {
+    "status": "PASSED",
+    "command": "tsc --noEmit",
+    "limitation": "Snapshot at final focused102 run; shared source can continue changing."
+  },
+  "wholeFunctionsBuild": {
+    "status": "PASSED",
+    "command": "Node22 tsc -p functions/tsconfig.json --noEmit",
+    "observedAt": "2026-10-14T22:11:32.144288+00:00",
+    "history": "Earlier concurrent dsa-runtime.ts TS2740 resolved by backend owner; this lane independently reran successfully. Shared backend still WIP."
+  },
+  "broadUnit": {
+    "status": "FAILED",
+    "passed": 1889,
+    "failed": 1,
+    "skipped": 17,
+    "failure": "tests/unit/dsa-public-history.test.ts:56 historical current450 SHA256 assertion",
+    "expected": "26690755adcd482d98d935c97ef106c5fad5f4e3cdbb7d5317d68564fdbf8180",
+    "observed": "b456091793a10f8bee09677ab465d4620dd439d74baeaf653faedc4061e98812",
+    "limitation": "Not rerun against later concurrent changes; no assertion changed or bypassed."
+  },
+  "broadRelease": {
+    "status": "FAILED",
+    "passed": 194,
+    "failed": 3,
+    "failures": [
+      "tests/release/build-identity.test.mjs:49 UNREVIEWED_FIREBASE_CLI_VERSION",
+      "tests/release/dependency-compat.test.mjs:10 missing Unsupported watcher exception",
+      "tests/release/dependency-compat.test.mjs:75 WATCHER_CHANGE_TIMEOUT"
+    ],
+    "installedFirebaseCli": "14.27.0",
+    "declaredFirebaseCli": "15.33.0",
+    "node22Recheck": "Same three failures under Node22.22.2"
+  },
+  "provider": {
+    "deployed": false,
+    "searchConsole": "VERIFIED",
+    "sitemapSubmitted": false,
+    "fieldCoreWebVitals": "NOT_MEASURED",
+    "indexingRankingAiCitations": "NOT_MEASURED",
+    "dnsVerification": "PASSED; exact approved TXT publicly visible"
+  },
+  "intelligence": "DEGRADED; CodeGraph stale, CocoIndex stale and latest health probe failed; bounded source/compiler/test fallback used",
+  "usage": {
+    "tokens": "Unavailable",
+    "cost": "Unavailable"
+  },
+  "memoryCandidates": "None",
+  "rendererCompile": {
+    "status": "PASSED",
+    "command": "tsc -p /private/tmp/feedcode-seo-renderer-tsconfig.json",
+    "scope": "Only discovery HTTP modules and their transitive public domain dependencies; noEmitOnError=true",
+    "output": "/private/tmp/feedcode-seo-renderer-compiled"
+  },
+  "sourceAggregateSha256": "b488bb764803f951158deb2c6cb603ae51ed5f5630605d6dd6825aa1e09acf1f",
+  "emulator": "Cleanly stopped after23checks; isolated ports released",
+  "runtimeReport": "Adapter wrapper exit0 with no report output; runtime ledger unavailable; manual evidence report provided"
+}

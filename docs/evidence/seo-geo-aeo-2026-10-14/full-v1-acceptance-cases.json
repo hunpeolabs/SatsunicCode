@@ -1,0 +1,75 @@
+{
+  "status": "PLANNED_NOT_RUN",
+  "scope": "Complete V1 acceptance; all required, no implied pass",
+  "groups": {
+    "route_coverage": [
+      "Every App route pattern maps to one policy",
+      "Unknown path versus known private route",
+      "Malformed percent encoding and encoded slash",
+      "Trailing slash and legacy alias handling"
+    ],
+    "locale": [
+      "English primary URL without preference",
+      "Vietnamese explicit URL overrides saved English",
+      "English explicit URL overrides saved Vietnamese",
+      "Invalid/duplicate lang parameter",
+      "Reciprocal alternates only for actual translated records",
+      "Unsaved-work language cancellation preserved"
+    ],
+    "html_parity": [
+      "Raw and rendered title/description/canonical/content match",
+      "One canonical after client navigation",
+      "Private-to-public noindex cleanup",
+      "Public-to-private noindex admission",
+      "No agent-specific content or crawler-only text"
+    ],
+    "publication": [
+      "Published current revision",
+      "Authoritative absence",
+      "Unpublished company blocked",
+      "Malformed publication envelope",
+      "Withdrawn record",
+      "Concurrent revision change",
+      "Dependency timeout returns 503",
+      "Paginated sitemap has no omissions or duplicate URLs",
+      "Lastmod uses authoritative dates",
+      "Historic versions not guessed as current"
+    ],
+    "security": [
+      "No user/private/draft/moderation/test-bank collection reads",
+      "Company public-state rechecked in Admin adapter",
+      "Only allowlisted output fields",
+      "HTML and JSON-LD script injection",
+      "URL scheme and origin validation",
+      "Query bounds and response-size bounds",
+      "No personalized data or session state in CDN response",
+      "GET/HEAD only; writes rejected"
+    ],
+    "content": [
+      "Original AI Builder lessons discoverable without dialog interaction",
+      "Source references and qualifications visible",
+      "No invented rating/author/certification claims",
+      "Practice navigation suppression preserved",
+      "Loading/empty/error/unavailable meanings preserved"
+    ],
+    "release": [
+      "Matching renderer/shell/asset candidate hashes",
+      "Asset integrity and MIME types",
+      "Robots is actual plain text",
+      "Sitemap is actual XML",
+      "Real 404 under Hosting",
+      "Rollback-compatible function and assets",
+      "Private and error responses no-store",
+      "Desktop/mobile EN/VI keyboard and accessibility",
+      "Existing admission and provider checks remain required"
+    ],
+    "external": [
+      "DNS TXT ownership verified",
+      "Sitemap Google readback",
+      "Representative public and private URL Inspection",
+      "Google-selected canonical reported separately",
+      "Indexing/field-CWV observation window disclosed"
+    ]
+  },
+  "count": 52
+}

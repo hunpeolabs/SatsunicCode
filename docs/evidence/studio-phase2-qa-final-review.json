@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-STUDIO-P2-QA-v1",
+  "review_cycle": 5,
+  "status": "PASSED",
+  "recommendation": "APPROVED",
+  "reviewer": "studio_review",
+  "source_digest": "e76ef4af6afdb5be146d2fb72cafb8ba85862c96d2397ba71f086012308fcf9d",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "id": "QA-03",
+      "status": "VERIFIED",
+      "location": "apps/web/src/studio/StudioAssets.tsx:48-53",
+      "summary": "Uploader reports selected file, rights, reading and pending/uncertain state. OwnProject includes uploader dirty/busy state in its existing guard. Dedicated file-only slug cancellation E2E preserves locale, file and rights."
+    },
+    {
+      "id": "QA-04",
+      "status": "VERIFIED",
+      "location": "apps/web/src/studio/StudioEditor.tsx:65-69",
+      "summary": "Acknowledged saves establish a canonical input baseline. Failed detail refresh shows Saved; subsequent edits restore Unsaved. Compare choices reconcile the baseline. Current screenshot and dedicated browser assertions agree."
+    },
+    {
+      "id": "QA-05",
+      "status": "VERIFIED",
+      "location": "apps/web/src/studio/StudioEditor.tsx",
+      "summary": "Editor fields lock during uncertain outcomes. Real committed-write/lost-response E2E verifies the original payload is retried, the field unlocks after confirmation, and only one durable revision exists."
+    }
+  ],
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Approved phase2 flows remain intact. Follow-up mobile, accessibility, network-loss recovery and input-protection requirements have executed coverage. No material scope drift identified.",
+      "evidence_refs": ["docs/plans/studio-phase2-qa-followup.md", "docs/evidence/studio-phase2-qa-completion.md", "tests/e2e/studio-hardening.spec.ts"]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Backend, rules and domain source hashes remain unchanged from the reviewed phase2 baseline. Current owner, grant, membership, private-data, receipt and immutable-evidence boundaries remain intact. Denial and authorization regressions passed locally.",
+      "evidence_refs": ["docs/evidence/studio-phase2-qa-candidate.json", "/private/tmp/studio-qa-integration.log", "/private/tmp/studio-qa-rules.log"]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Optional uploader callbacks reuse existing components without changing callable contracts. Listener cleanup, per-work initialization, canonical save state and disabled conflicting controls were inspected. All 174 manifest hashes match.",
+      "evidence_refs": ["apps/web/src/studio/StudioAssets.tsx", "apps/web/src/features/Projects.tsx", "apps/web/src/studio/components/useUnsaved.ts", "apps/web/src/studio/StudioEditor.tsx", "docs/evidence/studio-phase2-qa-candidate.json"]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Reviewed and verified language cancellation, history paging, file-only drafts, pending upload/submission interlocking, failure before write, lost responses after real commits, uncertain editor locking and failed reads after acknowledged saves.",
+      "evidence_refs": ["tests/e2e/studio-hardening.spec.ts", "docs/evidence/studio-phase2-qa-checks.json", "/private/tmp/studio-qa-browser-final.log"]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Unknown mutations retain original intent; confirmed mutations do not become uncertain because a refresh failed. Editor reconciliation preserves newer edits and blocks further writes until comparison. Displayed Saved/Unsaved state now matches persistence evidence.",
+      "evidence_refs": ["apps/web/src/studio/StudioEditor.tsx", "apps/web/src/studio/components/Management.tsx", "/private/tmp/studio-qa-editor-recovery.png"]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Readiness assessment is accurate: local corrective QA passed, while production remains NOT_READY/NOT_VERIFIED. No deployment, production grants, provider smoke, rules/index rollout or operational verification is claimed.",
+      "evidence_refs": ["docs/evidence/studio-phase2-qa-completion.md", "docs/operations/studio-phase2.md"]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Native confirmation permits explicit discard while cancellation preserves input. Chromium network interception exercises real emulator mutations without fabricating business responses. Longer harness timeouts preserve assertions under documented host contention.",
+      "evidence_refs": ["apps/web/src/i18n.tsx", "tests/studio-browser.config.ts", "tests/e2e/studio-hardening.spec.ts", "docs/evidence/studio-phase2-qa-completion.md"]
+    }
+  },
+  "product_content_gate": {
+    "status": "PASSED",
+    "platform": "Responsive Vietnamese/English web",
+    "principles": {
+      "Purpose": "PASSED",
+      "Agency": "PASSED",
+      "Responsibility": "PASSED",
+      "Familiarity": "PASSED",
+      "Flexibility": "PASSED",
+      "Simplicity": "PASSED",
+      "Craft": "PASSED",
+      "Delight": "PASSED"
+    },
+    "summary": "The two added VI/EN messages are inventoried and match actual consequences. Confirmed persistence, uncertain outcomes and subsequent unsaved edits remain distinct. Current source, recovery screenshot and executed browser cases support the principle mapping.",
+    "evidence_refs": ["docs/evidence/studio-phase2-qa-product-content-review.md", "docs/evidence/studio-phase2-content-inventory.csv", "/private/tmp/studio-qa-editor-recovery.png", "docs/evidence/studio-phase2-qa-checks.json"]
+  },
+  "verification": {
+    "repository_intelligence": "Independent gate returned READY; both indexes Current/Passed. CodeGraph queried first, CocoIndex second.",
+    "manifest": "174 files independently rehashed; zero mismatches",
+    "studio_browser_e2e": "13/13 passed; final log and test assertions inspected",
+    "regression_browser_e2e": "2/2 passed; retained log inspected",
+    "accessibility": "43 automated axe scans with WCAG 2.0/2.1 A/AA tags and no rule exclusions; included responsive modules, readers, editor and opened project submission form",
+    "unit": "70 tests in 17 files passed; current final log inspected",
+    "integration": "18 phase1 plus 32 phase2/community passed; logs inspected",
+    "rules": "17 tests in four files passed; log inspected",
+    "typecheck_and_build": "Final verify:local successful; log inspected",
+    "database_readback": "Serialized post-E2E readback confirms artifact readiness, ownership, immutable attempt hash and asset receipt/audit. Browser tests additionally assert revision and original-request receipt behavior.",
+    "reviewer_mutations": "None"
+  },
+  "residual_risks": ["Existing Monaco bundle-size warning remains.", "Production activation and rollback require the separately documented gates."],
+  "limitations": [
+    "Reviewer inspected executed test logs and serialized DB readback; did not rerun shared suites or mutate the runtime.",
+    "Automated axe and Chromium keyboard checks do not establish complete accessibility compliance.",
+    "VoiceOver/NVDA, non-Chromium browsers, OS text scaling and every data-dependent form combination remain NOT_RUN.",
+    "CUA dialog interaction stalled; explicitly authorized isolated Playwright supplied dialog and network evidence.",
+    "No production deployment, activation, grant changes or provider verification occurred.",
+    "Root serialized the independent decision and finalized administrative evidence without changing reviewed source."
+  ],
+  "traceability": {
+    "approval": "Approved phase2 plan and authorized corrective QA follow-up",
+    "pr_mr": "Not requested or created",
+    "jira": "No authenticated update requested or verified",
+    "runtime_receipt": "Unavailable; native evidence fallback only"
+  },
+  "production_status": "NOT_READY / NOT_VERIFIED",
+  "memory_candidates": "None"
+}

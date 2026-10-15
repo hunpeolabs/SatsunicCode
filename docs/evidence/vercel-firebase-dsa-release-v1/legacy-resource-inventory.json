@@ -1,0 +1,50 @@
+{
+  "observedAt": "2026-10-14T20:02:27.890209+00:00",
+  "scope": "Authenticated read-only inventory in sole visible main environment, following earlier all-environments billing",
+  "apps": {
+    "liveDeployedApps": 1,
+    "stoppedApps": 0,
+    "knownQualificationAppOnly": true,
+    "warning": "Deployed app is not a running container"
+  },
+  "managedEndpoints": "Empty onboarding/model catalog, no deployed endpoint rows",
+  "allContainers": {
+    "total": 0,
+    "functions": 0,
+    "sandboxes": 0
+  },
+  "sandboxHistory": {
+    "displayedWindow": "Oct13 15:01 CDT to Oct14 now CDT, live24h",
+    "count": 1,
+    "status": "Done",
+    "createdLocal": "2026-10-13 22:36:58 America/Chicago",
+    "createdUtc": "2026-10-14T03:36:58Z",
+    "timeToStartedMs": 1310,
+    "displayedLifetimeMs": 790,
+    "matchesKnownSmoketestBeforeBillingCutoff": true,
+    "additionalRowsAfterCutoff": 0
+  },
+  "proofs": [
+    {
+      "privatePath": "/private/tmp/feedcode-retired-runner-20261014/inventory-apps.jpg",
+      "sha256": "4a6ac613dacc4c8969ac089552a11b5a322d00fe1f602e7125d7eae5d931f272"
+    },
+    {
+      "privatePath": "/private/tmp/feedcode-retired-runner-20261014/inventory-endpoints.jpg",
+      "sha256": "30cc403ae558c68d6ad9163735adb955d3f285e01fd07a8409995fcb603f56c9"
+    },
+    {
+      "privatePath": "/private/tmp/feedcode-retired-runner-20261014/inventory-containers.jpg",
+      "sha256": "490d6b556b2725e86050a18dd64f66e46130ce786e00bd79d1ed3291008186c2"
+    },
+    {
+      "privatePath": "/private/tmp/feedcode-retired-runner-20261014/inventory-sandbox-history.jpg",
+      "sha256": "31b97d1c9227fb11a8daa8252f08405da5ffb5050d39cab7bb6ad139903c890e"
+    }
+  ],
+  "limitations": [
+    "Observed resource inventory and current24h sandbox history; not exact financial settlement or future activity guarantee.",
+    "Earlier storage empty-state evidence remains separate; no provider API inventory claim.",
+    "No workload, plan, stop, deletion, credential, or financial mutation."
+  ]
+}

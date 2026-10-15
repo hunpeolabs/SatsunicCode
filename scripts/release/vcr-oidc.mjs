@@ -35,6 +35,7 @@ function requestHttps(url, options) {
       },
       (response) =>
         resolve({
+          status: response.statusCode,
           ok: response.statusCode >= 200 && response.statusCode < 300,
           headers: { get: (name) => response.headers[name.toLowerCase()] },
           body: response,
@@ -130,10 +131,13 @@ export async function withVcrLogin(options, operation, dependencies = {}) {
   let failure;
   let result;
   let cleanupFailed = false;
+  let diagnosticStage = "OIDC_REQUEST";
+  let diagnosticHttpStatus;
+  const observedRequest = async (...args) => { const response = await request(...args); diagnosticHttpStatus = Number.isInteger(response.status) ? response.status : undefined; return response; };
   try {
     await chmod(directory, 0o700);
     const oidc = await boundedJson(
-      await request(requestUrl.href, {
+      await observedRequest(requestUrl.href, {
         headers: {
           Authorization: `Bearer ${env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`,
         },
@@ -145,8 +149,9 @@ export async function withVcrLogin(options, operation, dependencies = {}) {
       typeof oidc.value === "string" && oidc.value.length > 0,
       "VCR_GITHUB_OIDC_INVALID",
     );
+    diagnosticStage = "TOKEN_EXCHANGE"; diagnosticHttpStatus = undefined;
     const response = await boundedJson(
-      await request(API, {
+      await observedRequest(API, {
         method: "POST",
         redirect: "error",
         signal: AbortSignal.timeout(15000),
@@ -161,6 +166,7 @@ export async function withVcrLogin(options, operation, dependencies = {}) {
         }),
       }),
     );
+    diagnosticStage = "TOKEN_VALIDATION";
     if (
       typeof response.access_token === "string" &&
       response.access_token.length > 0
@@ -175,17 +181,19 @@ export async function withVcrLogin(options, operation, dependencies = {}) {
       "VCR_SHORT_LIVED_TOKEN_REQUIRED",
     );
     const expiresAt = Date.now() + response.expires_in * 1000 - 30000;
+    diagnosticStage = "DOCKER_LOGIN"; diagnosticHttpStatus = undefined;
     await runDocker(
       ["login", "--username", TEAM, "--password-stdin", REGISTRY],
       token,
       directory,
     );
     assert(Date.now() < expiresAt, "VCR_TOKEN_EXPIRED_BEFORE_OPERATION");
+    diagnosticStage = "MANIFEST_OPERATION"; diagnosticHttpStatus = undefined;
     result = await operation(
       Object.freeze({ dockerConfig: directory, registry: REGISTRY, expiresAt }),
     );
   } catch {
-    failure = Error("VCR_AUTH_OR_OPERATION_FAILED");
+    failure = Object.assign(Error("VCR_AUTH_OR_OPERATION_FAILED"), { diagnosticStage, ...(diagnosticHttpStatus === undefined ? {} : { diagnosticHttpStatus }) });
   } finally {
     if (token) {
       try {

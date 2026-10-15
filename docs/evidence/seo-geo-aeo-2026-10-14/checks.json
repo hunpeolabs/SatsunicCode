@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-14T19:52:06.617332+00:00",
+  "repositoryIntelligence": "DEGRADED: both indexes stale after refresh",
+  "frontendBuild": {
+    "status": "PASSED",
+    "command": "npm run build -w apps/web -- --outDir /private/tmp/feedcode-seo-audit-20261014-build",
+    "warnings": "Chunks over 500 kB; no field performance conclusion"
+  },
+  "focusedUnit": {
+    "status": "PASSED",
+    "command": "./node_modules/.bin/vitest run tests/unit/navigation-links.test.ts tests/unit/analytics.test.ts",
+    "files": 2,
+    "tests": 20
+  },
+  "typecheck": {
+    "status": "FAILED",
+    "command": "./node_modules/.bin/tsc --noEmit",
+    "errors": [
+      "functions/src/execution/vercel-sdk-session.ts(166,27): TS18048 observed possibly undefined",
+      "functions/src/execution/vercel-sdk-session.ts(166,27): TS18048 observed.session possibly undefined",
+      "functions/src/execution/vercel-sdk-session.ts(166,81): TS18048 observed possibly undefined"
+    ]
+  },
+  "proposedContract": {
+    "status": "PASSED",
+    "limitation": "Target core contract consistency only; not current implementation or comprehensive dynamic routes"
+  },
+  "manifestReadback": {
+    "changedFiles": [],
+    "status": "PASSED"
+  },
+  "fullTests": "NOT_RUN: SEO audit; concurrent backend WIP and production gate not owned here",
+  "mobileAccessibilityCWV": "NOT_RUN",
+  "googleIndexing": "UNAVAILABLE: DNS ownership pending",
+  "productionRelease": "NOT_READY"
+}

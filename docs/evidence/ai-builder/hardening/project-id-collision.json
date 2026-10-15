@@ -1,0 +1,11 @@
+{
+  "result": "REPRODUCED",
+  "environment": "isolated synthetic emulators only",
+  "validPublicationIdLength": 61,
+  "uiIdsCollide": true,
+  "secondProjectReadsFirstWork": true,
+  "serverCrossOwnerLeak": false,
+  "impact": "Distinct valid publications sharing the first60 characters address one learner work record in current UI.",
+  "source": "apps/web/src/features/Projects.tsx: OwnProject id computation",
+  "fixScope": "Legacy work identity/version compatibility contract; no source or stored data changed by this audit."
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mini Helpdesk · AI Builder lab</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">AI Builder · Lab</p>
+          <h1>Mini Helpdesk</h1>
+        </div>
+        <button id="language" type="button" aria-label="Switch to English">
+          English
+        </button>
+      </header>
+      <p id="notice">Dữ liệu thử trên máy. Tải lại trang sẽ xóa thay đổi.</p>
+      <section aria-labelledby="create-heading">
+        <h2 id="create-heading">Tạo phiếu</h2>
+        <form id="create">
+          <label for="title" id="title-label">Tiêu đề</label
+          ><input
+            id="title"
+            name="title"
+            autocomplete="off"
+            aria-describedby="title-hint feedback"
+          /><small id="title-hint">Tối đa 80 ký tự, không để trống.</small>
+          <label for="owner" id="owner-label">Người phụ trách</label
+          ><select id="owner" name="owner">
+            <option value="mai">Mai</option>
+            <option value="nam">Nam</option>
+          </select>
+          <label class="check"
+            ><input id="fail-next" type="checkbox" /><span id="failure-label"
+              >Thử lỗi lưu (giả lập)</span
+            ></label
+          >
+          <button id="save" type="submit">Tạo phiếu</button>
+          <p id="feedback" role="status"></p>
+        </form>
+      </section>
+      <section aria-labelledby="list-heading">
+        <h2 id="list-heading">Phiếu hỗ trợ</h2>
+        <label for="search" id="search-label">Tìm theo tiêu đề</label
+        ><input
+          id="search"
+          type="search"
+          aria-controls="tickets"
+          autocomplete="off"
+        />
+        <p id="count" role="status"></p>
+        <ul id="tickets"></ul>
+      </section>
+    </main>
+  </body>
+</html>

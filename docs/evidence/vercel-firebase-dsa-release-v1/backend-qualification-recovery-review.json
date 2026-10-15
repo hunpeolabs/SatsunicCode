@@ -1,0 +1,72 @@
+{
+  "format": "feedcode-backend-recovery-review-v1",
+  "reviewScope": [
+    "functions/src/execution/vercel-qualification-recovery.ts",
+    "tests/unit/dsa-qualification-recovery.test.ts"
+  ],
+  "productionReadiness": "NOT_READY",
+  "reviewDecision": "BLOCKED_LIVE_ACCEPTANCE_NOT_RUN",
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "FIX_REQUIRED",
+      "findings": [
+        "Synthetic SDK fixture lacked required requestedAt/cwd; corrected and rerun.",
+        "Recovery replay now validates exact generation, sandbox, proof identity and observed timestamps.",
+        "Provider optional project/source name may be null; absence never replaces mandatory name/session identity."
+      ]
+    },
+    {
+      "cycle": 2,
+      "decision": "LOCAL_SCOPE_PASSED",
+      "findings": [],
+      "tests": {
+        "passed": 17,
+        "failed": 0,
+        "kind": "REAL_PINNED_SDK_SYNTHETIC_HTTP_NOT_PROVIDER"
+      },
+      "compilation": {
+        "root": "PASSED",
+        "functions": "PASSED"
+      },
+      "reviewed": [
+        "requirements",
+        "security and no-secret evidence",
+        "exact object association",
+        "atomic capacity-only database writes",
+        "replay and changed generation",
+        "read-only bounded provider transport",
+        "financial invariance",
+        "API compatibility: no production imports",
+        "audit and operator failure visibility"
+      ]
+    }
+  ],
+  "gates": {
+    "unit": "PASSED_17_OF_17",
+    "staticAnalysis": "PASSED_TYPESCRIPT",
+    "architecture": "PASSED_BOUNDED_SOURCE_REVIEW",
+    "productContent": "NOT_APPLICABLE_NO_UI_CHANGE",
+    "databaseMigration": "NOT_APPLICABLE_ADDITIVE_OPERATOR_AUDIT_ONLY",
+    "liveIntegration": "NOT_RUN_CI_SOLE_WRITER",
+    "productionAcceptance": "NOT_RUN",
+    "repositoryIntelligence": "DEGRADED_STALE_INDEXES_BOUNDED_SOURCE_CHECKS"
+  },
+  "remaining": [
+    "CI source-sealed operator composition and explicit reviewed invocation",
+    "Actual provider read and Firestore readback if recovery is executed",
+    "Full correctness security performance qualification and production acceptance"
+  ],
+  "agentTokenUsage": "Unavailable",
+  "actualBilledCost": "Unavailable",
+  "backendPaidCalls": 0,
+  "memoryCandidates": "None",
+  "currentVerification": {
+    "combinedFocusedTestsPassed": 93,
+    "combinedFocusedTestsFailed": 0,
+    "rootNoEmit": "PASSED",
+    "functionsNoEmit": "PASSED",
+    "sourceSealSha256": "de00078cade9cf4bacca215cdbf58f5d8acc889f9d370b8c7bec84a44eb62de4",
+    "liveCalls": 0
+  }
+}

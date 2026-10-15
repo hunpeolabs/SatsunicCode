@@ -1,0 +1,1047 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/private/tmp/ai-builder-content-v2-cycle7-playwright.cjs",
+      "--grep",
+      "roadmap load failure|failed retries|stylesheet failure|map zoom, pan, keyboard and filter",
+      "--output",
+      "/private/tmp/ai-builder-content-v2-cycle7-targeted-e2e"
+    ],
+    "configFile": "/private/tmp/ai-builder-content-v2-cycle7-playwright.cjs",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-cycle7-targeted-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-cycle7-targeted-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-cycle7-targeted-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/private/tmp/ai-builder-content-v2-cycle7-targeted-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ai-builder.spec.ts",
+      "file": "ai-builder.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1531,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:06:48.393Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0427401f0787b9ccaca9",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1057,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:06:50.476Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-222a2a6b35eba271f245",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2037,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:06:51.553Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cb5ab4d764000ddb4a27",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1223,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:06:53.616Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-39401c8b6aff857cd04c",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "failed retries stay bounded and preserve legacy projects",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2879,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:06:54.858Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a167cdf452219e54cef4",
+          "file": "ai-builder.spec.ts",
+          "line": 104,
+          "column": 1
+        },
+        {
+          "title": "stylesheet failure reloads before rendering the roadmap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1219,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:06:57.781Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-7fdf3d93faf23a26877a",
+          "file": "ai-builder.spec.ts",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1238,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:06:59.018Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0f02f710efe8e95ffadf",
+          "file": "ai-builder.spec.ts",
+          "line": 537,
+          "column": 1
+        },
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4480,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:01.132Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-627303f204b091acc406",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1322,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:07.792Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cf840eaef286f90f65fa",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1295,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:09.121Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-4fb49eadf5e21aa3547e",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1189,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:10.422Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e4c926f12837acd7ad2c",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "failed retries stay bounded and preserve legacy projects",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3016,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:11.617Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-c805465f3bb553c35609",
+          "file": "ai-builder.spec.ts",
+          "line": 104,
+          "column": 1
+        },
+        {
+          "title": "stylesheet failure reloads before rendering the roadmap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 769,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:14.641Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-53ab81731cebda0cebe4",
+          "file": "ai-builder.spec.ts",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1194,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:15.416Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e79affd004ef04de2959",
+          "file": "ai-builder.spec.ts",
+          "line": 537,
+          "column": 1
+        },
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3011,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:17.235Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-6fa9ff0e4ef161551bd6",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1389,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:21.033Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-6e8932a78d61fbeb20ee",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1403,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:22.429Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-05b5a20a23e8268fa04d",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1377,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:23.839Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-68ab03aca002b8a0258e",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "failed retries stay bounded and preserve legacy projects",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4201,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:25.223Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-9fedb89f16e84454b7ce",
+          "file": "ai-builder.spec.ts",
+          "line": 104,
+          "column": 1
+        },
+        {
+          "title": "stylesheet failure reloads before rendering the roadmap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1335,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:29.430Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-9400d26c8652a013fe35",
+          "file": "ai-builder.spec.ts",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1010,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:07:30.771Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-aea2098019a855439ab3",
+          "file": "ai-builder.spec.ts",
+          "line": 537,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T20:06:47.792Z",
+    "duration": 44031.600000000006,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

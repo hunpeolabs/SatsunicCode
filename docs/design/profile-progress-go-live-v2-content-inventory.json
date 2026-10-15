@@ -1,0 +1,44 @@
+{
+  "scope": "batchA delta only; existing v1 copy remains separately reviewed",
+  "source_hashes": {
+    "apps/web/src/features/learner/api.ts": "6b4121a00c0d26a38a23e2f034b7620517b02a8c54ea3dafd375bf88828a4d75",
+    "apps/web/src/features/learner/StateNotice.tsx": "efc531fdd64022b6754f7d922c12c53c661d3680868e2fbc2b7ec2ad66716bce"
+  },
+  "items": [
+    {
+      "id": "activation-message",
+      "state": "terminal server-disabled/malformed pilot configuration or non-pilot account",
+      "vi": "Hồ sơ và tiến độ chưa khả dụng cho tài khoản này.",
+      "en": "Profile and progress are not available for this account.",
+      "evidence": "Only failed-precondition/permission-denied with LEARNER_NOT_ENABLED; no Retry in StateNotice; request payload/input retained; no success or false zero"
+    },
+    {
+      "id": "request-limit-message",
+      "state": "temporary read/mutation request limit",
+      "vi": "Có quá nhiều yêu cầu. Chờ một phút rồi thử lại.",
+      "en": "There are too many requests. Wait a minute and retry.",
+      "evidence": "60 reads per UTC minute/UID across three reads, separate mutation limit; one fixed counter; no fictional pending queue"
+    },
+    {
+      "id": "retry-visibility",
+      "state": "terminal versus transient/unknown",
+      "vi": "Thử lại",
+      "en": "Retry",
+      "change": "Hide existing Retry for confirmed typed activation rejection or local pending-capacity exhaustion. Keep transient/unknown and actual server-minute quota recovery. ProfileForm stays unchanged; native browser reload/copy guidance is shared through learnerError."
+    },
+    {
+      "id": "earlier-unknown-admission-denial",
+      "state": "unknown acknowledgement followed by later activation/auth denial",
+      "vi": "Chưa xác nhận được kết quả. Thử lại để kiểm tra cùng yêu cầu; nội dung bạn nhập vẫn được giữ.",
+      "en": "The result could not be confirmed. Retry the same update to reconcile it; your input is kept.",
+      "change": "Existing uncertainty wording retained instead of falsely treating prior command as rejected; preserve original ID/Close/reconciliation and no success until receipt ACK."
+    },
+    {
+      "id": "pending-command-capacity",
+      "state": "Local50 retained uncertain IDs;51st distinct command not sent; no time reset",
+      "vi": "Quá nhiều thay đổi chưa xác nhận. Sao chép nội dung đang sửa rồi tải lại trang để kiểm tra dữ liệu đã lưu.",
+      "en": "Too many unconfirmed changes. Copy your edits, then reload this page to check saved data.",
+      "evidence": "functions/resource-exhausted with local LEARNER_PENDING_CAPACITY reason only. No eviction/timer reset/payload persistence. Existing same-ID replay can free a slot; deliberate native browser reload loads durable state. Existing dirty beforeunload preserved, copy warning makes reload consequence explicit."
+    }
+  ]
+}

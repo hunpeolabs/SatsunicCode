@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-10-14T23:38:10.727081+00:00",
+  "mutations": 0,
+  "checks": {
+    "sandbox": {
+      "http": 200,
+      "sandbox": {
+        "name": "dsa-644edb262bfdfdd12a6216156f096ac1d4e44f40a44247058f869b8c5b8",
+        "currentSessionId": "sbx_PHRiIoru0Kt6aui6VMjb9qKP9eyz",
+        "status": "stopped",
+        "persistent": false,
+        "image": "hunpeolabs/feedcode-dsa/feedcode-json@sha256:7e98e6cae604d043340c83bf13fa3a5f400e458a44952b7341fe110e03a0e402"
+      },
+      "session": {
+        "id": "sbx_PHRiIoru0Kt6aui6VMjb9qKP9eyz",
+        "startedAt": 1792020843704,
+        "stoppedAt": 1792020853564,
+        "status": "stopped",
+        "vcpus": 1,
+        "memory": 2048,
+        "timeout": 60000,
+        "region": "sin1",
+        "createdAt": 1792020843000,
+        "networkPolicy": {
+          "mode": "deny-all"
+        }
+      },
+      "resumed": false
+    },
+    "commands": {
+      "http": 200,
+      "keys": [
+        "commands"
+      ],
+      "commands": []
+    }
+  }
+}

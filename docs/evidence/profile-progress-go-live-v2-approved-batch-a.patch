@@ -1,0 +1,1642 @@
+--- a/functions/src/learner-access.ts
++++ b/functions/src/learner-access.ts
+@@ -0,0 +1,111 @@
++import { getFirestore } from "firebase-admin/firestore";
++import { HttpsError, type CallableRequest } from "firebase-functions/https";
++
++const local = process.env.FUNCTIONS_EMULATOR === "true";
++export const learnerOptions = {
++  region: "us-central1",
++  enforceAppCheck: !local,
++  maxInstances: 2,
++};
++
++const unavailable = () =>
++  new HttpsError("failed-precondition", "Learning features are not enabled.", {
++    reason: "LEARNER_NOT_ENABLED",
++  });
++const validUid = (value: unknown): value is string =>
++  typeof value === "string" &&
++  value.length > 0 &&
++  value.length <= 128 &&
++  value.trim() === value &&
++  !/[\/\u0000-\u001f\u007f]/.test(value);
++
++/** Configuration is server-only. An absent or malformed pilot list stays closed. */
++function pilotUids(): string[] | null {
++  const raw = process.env.LEARNER_PROGRESS_PILOT_UIDS;
++  if (!raw || raw.length > 1024) return null;
++  try {
++    const values: unknown = JSON.parse(raw);
++    return Array.isArray(values) &&
++      values.length >= 1 &&
++      values.length <= 5 &&
++      values.every(validUid) &&
++      new Set(values).size === values.length
++      ? values
++      : null;
++  } catch {
++    return null;
++  }
++}
++
++export function learnerActor(request: Pick<CallableRequest, "auth" | "app">) {
++  if (!request.auth || !validUid(request.auth.uid))
++    throw new HttpsError("unauthenticated", "Sign in first.");
++  if (
++    (request.auth.token.firebase as { sign_in_provider?: string } | undefined)
++      ?.sign_in_provider === "anonymous"
++  )
++    throw new HttpsError("permission-denied", "A learner account is required.");
++  if (!local) {
++    // onCall verifies the token; this also keeps direct handler use fail-closed.
++    if (!request.app)
++      throw new HttpsError("unauthenticated", "App verification required.");
++    const pilots = pilotUids();
++    if (process.env.LEARNER_PROGRESS_ENABLED !== "true" || !pilots)
++      throw unavailable();
++    if (!pilots.includes(request.auth.uid))
++      throw new HttpsError(
++        "permission-denied",
++        "Learning access unavailable.",
++        {
++          reason: "LEARNER_NOT_ENABLED",
++        },
++      );
++  }
++  return request.auth.uid;
++}
++
++/** Atomic version-checked admission avoids locking readers on the same counter. */
++export async function admitLearnerRead(uid: string) {
++  const ref = getFirestore().doc(`users/${uid}/learnerReadRate/current`);
++  for (let attempt = 0; attempt < 16; attempt++) {
++    const snapshot = await ref.get().catch(() => {
++        throw new HttpsError("unavailable", "Learning access unavailable.");
++      }),
++      stored = snapshot.data(),
++      minute = Math.floor(Date.now() / 60000);
++    if (
++      stored &&
++      (!Number.isSafeInteger(stored.minute) ||
++        stored.minute < 0 ||
++        !Number.isSafeInteger(stored.count) ||
++        stored.count < 0)
++    )
++      throw new HttpsError("internal", "Learning access unavailable.");
++    const count = stored?.minute === minute ? stored.count : 0;
++    if (count >= 60)
++      throw new HttpsError("resource-exhausted", "Too many learning requests.");
++    try {
++      const value = { minute, count: count + 1 };
++      if (snapshot.exists) {
++        if (!snapshot.updateTime)
++          throw new HttpsError("internal", "Learning access unavailable.");
++        await ref.update(value, { lastUpdateTime: snapshot.updateTime });
++      } else await ref.create(value);
++      return;
++    } catch (error) {
++      // A competing create/update/delete changes the version: re-read rather
++      // than overwrite it. Transport ambiguity stays fail-closed.
++      if (
++        ![5, 6, 9, 10].includes((error as { code?: number } | null)?.code ?? -1)
++      )
++        throw error instanceof HttpsError
++          ? error
++          : new HttpsError("unavailable", "Learning access unavailable.");
++      if (attempt < 15)
++        await new Promise((resolve) =>
++          setTimeout(resolve, Math.min(attempt * 10, 100) + Math.random() * 30),
++        );
++    }
++  }
++  throw new HttpsError("unavailable", "Learning access unavailable.");
++}
+--- a/functions/src/learner-profile.ts
++++ b/functions/src/learner-profile.ts
+@@ -5,7 +5,11 @@
+ } from "firebase-admin/firestore";
+ import { onCall, HttpsError } from "firebase-functions/https";
+ import { logger } from "firebase-functions";
+-import { actor, communityOptions } from "./community";
++import {
++  learnerActor,
++  learnerOptions,
++  admitLearnerRead,
++} from "./learner-access";
+ import {
+   changeLearnerProfileRequest,
+   type LearnerProfile,
+@@ -36,76 +40,74 @@
+     throw new HttpsError("resource-exhausted", "Too many learning updates.");
+   return { ref, value: { minute, count: count + 1 }, now };
+ }
+-export const getLearnerProfile = onCall(communityOptions, async (request) => {
+-  const uid = actor(request);
++export const getLearnerProfile = onCall(learnerOptions, async (request) => {
++  const uid = learnerActor(request);
+   if (request.data && Object.keys(request.data).length)
+     throw new HttpsError(
+       "invalid-argument",
+       "No profile selector is accepted.",
+     );
++  await admitLearnerRead(uid);
+   return profileValue(
+     (
+       await getFirestore().doc(`users/${uid}/learnerProfile/current`).get()
+     ).data(),
+   );
+ });
+-export const changeLearnerProfile = onCall(
+-  communityOptions,
+-  async (request) => {
+-    const uid = actor(request),
+-      parsed = changeLearnerProfileRequest.safeParse(request.data);
+-    if (!parsed.success)
+-      throw new HttpsError("invalid-argument", "Invalid learning profile.");
+-    const data = parsed.data,
+-      db = getFirestore();
+-    const result = await db.runTransaction(async (tx) => {
+-      const receipt = db.doc(`users/${uid}/learnerRequests/${data.requestId}`),
+-        seen = await tx.get(receipt),
+-        payload = JSON.stringify(data);
+-      if (seen.exists) {
+-        if (seen.data()!.payload !== payload)
+-          throw new HttpsError("already-exists", "Request ID already used.");
+-        return seen.data()!.result as LearnerProfile;
+-      }
+-      const ref = db.doc(`users/${uid}/learnerProfile/current`),
+-        old = profileValue((await tx.get(ref)).data());
+-      if (old.revision !== data.expectedRevision)
+-        throw new HttpsError(
+-          "aborted",
+-          "Profile changed in another session. Reload before saving.",
+-        );
+-      const quota = await learnerQuota(tx, uid),
+-        now = quota.now;
+-      const timezone = new Intl.DateTimeFormat("en", {
+-        timeZone: data.input.timezone,
+-      }).resolvedOptions().timeZone;
+-      const value: LearnerProfile = {
+-        ...data.input,
+-        timezone,
+-        revision: old.revision + 1,
+-        changedAtMs: now,
+-        timezoneSinceMs:
+-          old.timezone !== timezone
+-            ? Math.max(now, (old.timezoneSinceMs ?? 0) + 1)
+-            : old.timezoneSinceMs,
+-      };
+-      tx.set(ref, {
+-        ...value,
+-        schemaVersion: 1,
+-        changedDate: FieldValue.serverTimestamp(),
+-      });
+-      tx.set(quota.ref, quota.value);
+-      tx.create(receipt, {
+-        payload,
+-        result: value,
+-        createdDate: FieldValue.serverTimestamp(),
+-      });
+-      return value;
++export const changeLearnerProfile = onCall(learnerOptions, async (request) => {
++  const uid = learnerActor(request),
++    parsed = changeLearnerProfileRequest.safeParse(request.data);
++  if (!parsed.success)
++    throw new HttpsError("invalid-argument", "Invalid learning profile.");
++  const data = parsed.data,
++    db = getFirestore();
++  const result = await db.runTransaction(async (tx) => {
++    const receipt = db.doc(`users/${uid}/learnerRequests/${data.requestId}`),
++      seen = await tx.get(receipt),
++      payload = JSON.stringify(data);
++    if (seen.exists) {
++      if (seen.data()!.payload !== payload)
++        throw new HttpsError("already-exists", "Request ID already used.");
++      return seen.data()!.result as LearnerProfile;
++    }
++    const ref = db.doc(`users/${uid}/learnerProfile/current`),
++      old = profileValue((await tx.get(ref)).data());
++    if (old.revision !== data.expectedRevision)
++      throw new HttpsError(
++        "aborted",
++        "Profile changed in another session. Reload before saving.",
++      );
++    const quota = await learnerQuota(tx, uid),
++      now = quota.now;
++    const timezone = new Intl.DateTimeFormat("en", {
++      timeZone: data.input.timezone,
++    }).resolvedOptions().timeZone;
++    const value: LearnerProfile = {
++      ...data.input,
++      timezone,
++      revision: old.revision + 1,
++      changedAtMs: now,
++      timezoneSinceMs:
++        old.timezone !== timezone
++          ? Math.max(now, (old.timezoneSinceMs ?? 0) + 1)
++          : old.timezoneSinceMs,
++    };
++    tx.set(ref, {
++      ...value,
++      schemaVersion: 1,
++      changedDate: FieldValue.serverTimestamp(),
+     });
+-    logger.info("learner.command", {
+-      action: "profile",
+-      outcome: "acknowledged",
++    tx.set(quota.ref, quota.value);
++    tx.create(receipt, {
++      payload,
++      result: value,
++      createdDate: FieldValue.serverTimestamp(),
+     });
+-    return result;
+-  },
+-);
++    return value;
++  });
++  logger.info("learner.command", {
++    action: "profile",
++    outcome: "acknowledged",
++  });
++  return result;
++});
+--- a/functions/src/progress.ts
++++ b/functions/src/progress.ts
+@@ -2,7 +2,11 @@
+ import { getFirestore, FieldValue } from "firebase-admin/firestore";
+ import { onCall, HttpsError } from "firebase-functions/https";
+ import { logger } from "firebase-functions";
+-import { actor, communityOptions } from "./community";
++import {
++  learnerActor,
++  learnerOptions,
++  admitLearnerRead,
++} from "./learner-access";
+ import {
+   learningRequest,
+   learnerDashboardRequest,
+@@ -28,9 +32,9 @@
+   createHash("sha256").update(`${zone}:${since}`).digest("hex").slice(0, 16);
+ 
+ export const changeLearningProgress = onCall(
+-  communityOptions,
++  learnerOptions,
+   async (request) => {
+-    const uid = actor(request),
++    const uid = learnerActor(request),
+       parsed = learningRequest.safeParse(request.data);
+     if (!parsed.success)
+       throw new HttpsError("invalid-argument", "Invalid learning update.");
+@@ -206,9 +210,15 @@
+   },
+ );
+ 
+-export const getLearningProgress = onCall(communityOptions, async (request) => {
+-  const uid = actor(request),
++export const getLearningProgress = onCall(learnerOptions, async (request) => {
++  const uid = learnerActor(request),
+     root = getFirestore().doc(`users/${uid}`);
++  if (request.data && Object.keys(request.data).length)
++    throw new HttpsError(
++      "invalid-argument",
++      "No progress selector is accepted.",
++    );
++  await admitLearnerRead(uid);
+   const [user, statuses, resume, drafts, saved] = await Promise.all([
+     root.get(),
+     root.collection("topicStatuses").limit(30).get(),
+@@ -235,11 +245,12 @@
+   return result;
+ });
+ 
+-export const getLearnerDashboard = onCall(communityOptions, async (request) => {
+-  const uid = actor(request),
++export const getLearnerDashboard = onCall(learnerOptions, async (request) => {
++  const uid = learnerActor(request),
+     parsed = learnerDashboardRequest.safeParse(request.data ?? {});
+   if (!parsed.success)
+     throw new HttpsError("invalid-argument", "Invalid dashboard request.");
++  await admitLearnerRead(uid);
+   const root = getFirestore().doc(`users/${uid}`),
+     now = Date.now();
+   const [profileDoc, summaryDoc] = await Promise.all([
+--- a/apps/web/src/features/learner/api.ts
++++ b/apps/web/src/features/learner/api.ts
+@@ -13,7 +13,11 @@
+ 
+ // Keep uncertain logical commands alive for retry, without storing private payloads.
+ // Pending entries are never evicted: exceeding the bound requires retry/reload.
+-const retryIds = new Map<string, string>();
++const retryIds = new Map<string, { requestId: string; uncertain: boolean }>();
++const uncertainMessage = [
++  "Chưa xác nhận được kết quả. Thử lại để kiểm tra cùng yêu cầu; nội dung bạn nhập vẫn được giữ.",
++  "The result could not be confirmed. Retry the same update to reconcile it; your input is kept.",
++] as const;
+ async function call<I, O>(name: string, input: I) {
+   const uid = auth.currentUser?.uid;
+   if (!uid || auth.currentUser?.isAnonymous)
+@@ -41,19 +45,38 @@
+   if (!retryIds.has(key) && retryIds.size >= 50)
+     throw Object.assign(new Error("Retry outstanding updates first"), {
+       code: "functions/resource-exhausted",
++      details: { reason: "LEARNER_PENDING_CAPACITY" },
+     });
+-  const requestId = retryIds.get(key) ?? crypto.randomUUID();
+-  retryIds.set(key, requestId);
++  const pending = retryIds.get(key) ?? {
++    requestId: crypto.randomUUID(),
++    uncertain: false,
++  };
++  retryIds.set(key, pending);
+   try {
+     const result = await call<Record<string, unknown>, O>(name, {
+       ...input,
+-      requestId,
++      requestId: pending.requestId,
+     });
+     retryIds.delete(key);
+     window.dispatchEvent(new CustomEvent("learner:changed", { detail: uid }));
+     return result;
+   } catch (error) {
+     const code = (error as { code?: string }).code?.replace("functions/", "");
++    // Admission runs before receipts. A denial now cannot disprove an earlier
++    // commit whose acknowledgement was lost; keep that exact logical command.
++    if (
++      pending.uncertain &&
++      (learnerActivationBlocked(error) ||
++        code === "permission-denied" ||
++        code === "unauthenticated")
++    ) {
++      throw Object.assign(
++        new Error("Unconfirmed learning update", { cause: error }),
++        {
++          code: "functions/unknown",
++        },
++      );
++    }
+     if (
+       [
+         "invalid-argument",
+@@ -62,9 +85,11 @@
+         "aborted",
+         "already-exists",
+         "resource-exhausted",
+-      ].includes(code ?? "")
++      ].includes(code ?? "") ||
++      learnerActivationBlocked(error)
+     )
+       retryIds.delete(key);
++    else pending.uncertain = true;
+     throw error;
+   }
+ }
+@@ -91,6 +116,14 @@
+   );
+ 
+ export function learnerError(error: unknown, vi: boolean) {
++  if (learnerActivationBlocked(error))
++    return vi
++      ? "Hồ sơ và tiến độ chưa khả dụng cho tài khoản này."
++      : "Profile and progress are not available for this account.";
++  if (learnerPendingCapacity(error))
++    return vi
++      ? "Quá nhiều thay đổi chưa xác nhận. Sao chép nội dung đang sửa rồi tải lại trang để kiểm tra dữ liệu đã lưu."
++      : "Too many unconfirmed changes. Copy your edits, then reload this page to check saved data.";
+   const code = (error as { code?: string })?.code?.replace("functions/", "");
+   const messages: Record<string, [string, string]> = {
+     aborted: [
+@@ -110,21 +143,42 @@
+       "Your session ended. Sign in again to continue.",
+     ],
+     "resource-exhausted": [
+-      "Có nhiều yêu cầu đang chờ. Chờ một phút rồi thử lại.",
+-      "There are too many updates. Wait a minute and retry.",
++      "Có quá nhiều yêu cầu. Chờ một phút rồi thử lại.",
++      "There are too many requests. Wait a minute and retry.",
+     ],
+     "invalid-argument": [
+       "Thông tin chưa hợp lệ. Kiểm tra các trường và thử lại.",
+       "Some information is invalid. Check the fields and retry.",
+     ],
+   };
+-  return (messages[code ?? ""] ?? [
+-    "Chưa xác nhận được kết quả. Thử lại để kiểm tra cùng yêu cầu; nội dung bạn nhập vẫn được giữ.",
+-    "The result could not be confirmed. Retry the same update to reconcile it; your input is kept.",
+-  ])[vi ? 0 : 1];
++  return (messages[code ?? ""] ?? uncertainMessage)[vi ? 0 : 1];
++}
++
++export function learnerActivationBlocked(error: unknown) {
++  const value = error as {
++    code?: string;
++    details?: { reason?: string };
++  } | null;
++  return (
++    ["functions/failed-precondition", "functions/permission-denied"].includes(
++      value?.code ?? "",
++    ) && value?.details?.reason === "LEARNER_NOT_ENABLED"
++  );
++}
++
++export function learnerPendingCapacity(error: unknown) {
++  const value = error as {
++    code?: string;
++    details?: { reason?: string };
++  } | null;
++  return (
++    value?.code === "functions/resource-exhausted" &&
++    value.details?.reason === "LEARNER_PENDING_CAPACITY"
++  );
+ }
+ 
+ export function learnerUncertain(error: unknown) {
++  if (learnerActivationBlocked(error)) return false;
+   const code = (error as { code?: string })?.code?.replace("functions/", "");
+   return ![
+     "invalid-argument",
+--- a/apps/web/src/features/learner/StateNotice.tsx
++++ b/apps/web/src/features/learner/StateNotice.tsx
+@@ -1,5 +1,9 @@
+ import { text, useLanguage } from "../../i18n";
+-import { learnerError } from "./api";
++import {
++  learnerError,
++  learnerActivationBlocked,
++  learnerPendingCapacity,
++} from "./api";
+ export function StateNotice({
+   loading,
+   error,
+@@ -16,9 +20,11 @@
+       {!!error && (
+         <div className="learner-notice" role="alert">
+           <p>{learnerError(error, locale === "vi")}</p>
+-          {retry && (
+-            <button onClick={retry}>{t(text("Thử lại", "Retry"))}</button>
+-          )}
++          {retry &&
++            !learnerActivationBlocked(error) &&
++            !learnerPendingCapacity(error) && (
++              <button onClick={retry}>{t(text("Thử lại", "Retry"))}</button>
++            )}
+         </div>
+       )}
+     </>
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -34,6 +34,7 @@
+    match /learningDays/{id} { allow read: if owner(uid); allow write: if false; }
+    match /learningEvents/{id} { allow read: if owner(uid); allow write: if false; }
+    match /learnerRequests/{id} { allow read, write: if false; }
++   match /learnerReadRate/{id} { allow read, write: if false; }
+    match /progress/{id} { allow read: if owner(uid); allow write: if false; }
+    match /submissions/{id} { allow read: if owner(uid); allow write: if false; }
+    match /drafts/{id} {
+--- a/tests/unit/learner-access.test.ts
++++ b/tests/unit/learner-access.test.ts
+@@ -0,0 +1,385 @@
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++
++const fixtures = vi.hoisted(() => ({
++  callable: vi.fn(),
++  read: vi.fn(),
++  write: vi.fn(),
++}));
++vi.mock("firebase-admin/firestore", async (original) => ({
++  ...(await original<typeof import("firebase-admin/firestore")>()),
++  getFirestore: () => ({
++    doc: (path: string) => ({
++      path,
++      get: fixtures.read,
++      create: (data: unknown) =>
++        fixtures.write({ path }, data, { exists: false }),
++      update: (data: unknown, precondition: unknown) =>
++        fixtures.write({ path }, data, precondition),
++    }),
++    runTransaction: (work: (tx: unknown) => unknown) =>
++      work({ get: fixtures.read, set: fixtures.write }),
++  }),
++}));
++vi.mock("../../apps/web/src/firebase", () => ({
++  auth: { currentUser: { uid: "unit-owner", isAnonymous: false } },
++  functions: {},
++}));
++vi.mock("firebase/functions", () => ({
++  httpsCallable: () => fixtures.callable,
++}));
++
++beforeEach(() => {
++  vi.resetModules();
++  vi.stubEnv("FUNCTIONS_EMULATOR", "false");
++  vi.stubEnv("COMMUNITY_PROGRESS_ENABLED", "false");
++  vi.stubEnv("LEARNER_PROGRESS_ENABLED", "false");
++  vi.stubEnv("LEARNER_PROGRESS_PILOT_UIDS", "");
++  vi.stubGlobal("window", { dispatchEvent: vi.fn() });
++  fixtures.callable.mockReset();
++  fixtures.read.mockReset();
++  fixtures.write.mockReset();
++});
++afterEach(() => {
++  vi.useRealTimers();
++  vi.unstubAllEnvs();
++  vi.unstubAllGlobals();
++  vi.restoreAllMocks();
++});
++const request = (uid = "unit-owner", provider = "google.com", app = true) =>
++  ({
++    auth: { uid, token: { firebase: { sign_in_provider: provider } } },
++    app: app ? { appId: "synthetic-unit-app", token: {} } : undefined,
++  }) as unknown as Parameters<
++    typeof import("../../functions/src/learner-access").learnerActor
++  >[0];
++function enable() {
++  vi.stubEnv("LEARNER_PROGRESS_ENABLED", "true");
++  vi.stubEnv("LEARNER_PROGRESS_PILOT_UIDS", '["unit-owner"]');
++}
++
++describe("separate fail-closed learner admission", () => {
++  it("keeps production closed by default and App Check enforced", async () => {
++    const { learnerActor, learnerOptions } =
++      await import("../../functions/src/learner-access");
++    expect(learnerOptions).toMatchObject({
++      enforceAppCheck: true,
++      region: "us-central1",
++      maxInstances: 2,
++    });
++    expect(() => learnerActor(request())).toThrow(
++      expect.objectContaining({
++        code: "failed-precondition",
++        details: { reason: "LEARNER_NOT_ENABLED" },
++      }),
++    );
++    expect(fixtures.read).not.toHaveBeenCalled();
++  });
++  it.each([
++    "",
++    "not-json",
++    "{}",
++    "[]",
++    '[""]',
++    '["a","a"]',
++    '[" a"]',
++    '["a/b"]',
++    "[1]",
++    JSON.stringify(["a", "b", "c", "d", "e", "f"]),
++    JSON.stringify(["a".repeat(129)]),
++    " ".repeat(1025),
++  ])("rejects malformed pilot configuration %s", async (pilots) => {
++    enable();
++    vi.stubEnv("LEARNER_PROGRESS_PILOT_UIDS", pilots);
++    const { learnerActor } = await import("../../functions/src/learner-access");
++    expect(() => learnerActor(request())).toThrow(
++      expect.objectContaining({ code: "failed-precondition" }),
++    );
++  });
++  it("rejects guest, anonymous and missing attestation before configuration or reads", async () => {
++    enable();
++    const { learnerActor } = await import("../../functions/src/learner-access");
++    expect(() => learnerActor({})).toThrow(
++      expect.objectContaining({ code: "unauthenticated" }),
++    );
++    expect(() => learnerActor(request("unit-owner", "anonymous"))).toThrow(
++      expect.objectContaining({ code: "permission-denied" }),
++    );
++    expect(() =>
++      learnerActor(request("unit-owner", "google.com", false)),
++    ).toThrow(expect.objectContaining({ code: "unauthenticated" }));
++    expect(fixtures.read).not.toHaveBeenCalled();
++  });
++  it("uses verified actor only, rejects outsiders and never activates Community", async () => {
++    enable();
++    const { learnerActor } = await import("../../functions/src/learner-access");
++    expect(
++      learnerActor({
++        ...request(),
++        data: { uid: "other", role: "owner" },
++      } as ReturnType<typeof request>),
++    ).toBe("unit-owner");
++    expect(() =>
++      learnerActor({
++        ...request("other"),
++        data: { uid: "unit-owner" },
++      } as ReturnType<typeof request>),
++    ).toThrow(
++      expect.objectContaining({
++        code: "permission-denied",
++        details: { reason: "LEARNER_NOT_ENABLED" },
++      }),
++    );
++    const { actor } = await import("../../functions/src/community");
++    expect(() => actor(request() as Parameters<typeof actor>[0])).toThrow(
++      expect.objectContaining({ code: "unavailable" }),
++    );
++    vi.stubEnv("LEARNER_PROGRESS_ENABLED", "false");
++    vi.stubEnv("COMMUNITY_PROGRESS_ENABLED", "true");
++    expect(() => learnerActor(request())).toThrow(
++      expect.objectContaining({ code: "failed-precondition" }),
++    );
++  });
++  it("preserves emulator auth without applying production pilot configuration", async () => {
++    vi.stubEnv("FUNCTIONS_EMULATOR", "true");
++    const { learnerActor, learnerOptions } =
++      await import("../../functions/src/learner-access");
++    expect(learnerOptions.enforceAppCheck).toBe(false);
++    expect(learnerActor(request("unit-owner", "google.com", false))).toBe(
++      "unit-owner",
++    );
++    expect(() =>
++      learnerActor(request("unit-owner", "anonymous", false)),
++    ).toThrow();
++  });
++});
++
++describe("bounded read admission", () => {
++  const snapshot = (
++    data: Record<string, unknown> | undefined,
++    version = "v1",
++  ) => ({
++    exists: !!data,
++    updateTime: data ? { syntheticVersion: version } : undefined,
++    data: () => data,
++  });
++  it("admits the final slot, rejects the next and resets only at a new minute", async () => {
++    const { admitLearnerRead } =
++      await import("../../functions/src/learner-access");
++    vi.spyOn(Date, "now").mockReturnValue(1700000000123);
++    const minute = Math.floor(Date.now() / 60000);
++    fixtures.read.mockResolvedValueOnce(snapshot({ minute, count: 59 }));
++    await admitLearnerRead("unit-owner");
++    expect(fixtures.write).toHaveBeenLastCalledWith(
++      { path: "users/unit-owner/learnerReadRate/current" },
++      { minute, count: 60 },
++      { lastUpdateTime: { syntheticVersion: "v1" } },
++    );
++    fixtures.write.mockClear();
++    fixtures.read.mockResolvedValueOnce(snapshot({ minute, count: 60 }));
++    await expect(admitLearnerRead("unit-owner")).rejects.toMatchObject({
++      code: "resource-exhausted",
++    });
++    expect(fixtures.write).not.toHaveBeenCalled();
++    fixtures.read.mockResolvedValueOnce(
++      snapshot({ minute: minute - 1, count: 60 }),
++    );
++    await admitLearnerRead("unit-owner");
++    expect(fixtures.write).toHaveBeenLastCalledWith(
++      expect.anything(),
++      {
++        minute,
++        count: 1,
++      },
++      { lastUpdateTime: { syntheticVersion: "v1" } },
++    );
++  });
++  it("fails closed on corrupt counters without overwriting them", async () => {
++    const { admitLearnerRead } =
++      await import("../../functions/src/learner-access");
++    for (const count of [-1, 1.5, NaN, "59"]) {
++      fixtures.read.mockResolvedValueOnce(snapshot({ minute: 1, count }));
++      await expect(admitLearnerRead("unit-owner")).rejects.toMatchObject({
++        code: "internal",
++      });
++    }
++    expect(fixtures.write).not.toHaveBeenCalled();
++  });
++  it.each([9, 10])(
++    "creates only an absent counter and retries conflicting versions without losing increments (%s)",
++    async (code) => {
++      const { admitLearnerRead } =
++        await import("../../functions/src/learner-access");
++      fixtures.read.mockResolvedValueOnce(snapshot(undefined));
++      await admitLearnerRead("unit-owner");
++      expect(fixtures.write).toHaveBeenLastCalledWith(
++        expect.anything(),
++        expect.objectContaining({ count: 1 }),
++        { exists: false },
++      );
++      fixtures.write.mockClear();
++      const minute = Math.floor(Date.now() / 60000);
++      fixtures.read
++        .mockResolvedValueOnce(snapshot({ minute, count: 58 }))
++        .mockResolvedValueOnce(snapshot({ minute, count: 59 }, "v2"));
++      fixtures.write
++        .mockRejectedValueOnce({ code })
++        .mockResolvedValueOnce(undefined);
++      await admitLearnerRead("unit-owner");
++      expect(fixtures.write.mock.calls.map((call) => call[1].count)).toEqual([
++        59, 60,
++      ]);
++      expect(fixtures.write).toHaveBeenLastCalledWith(
++        expect.anything(),
++        { minute, count: 60 },
++        { lastUpdateTime: { syntheticVersion: "v2" } },
++      );
++    },
++  );
++  it("bounds contention attempts and keeps storage failures closed", async () => {
++    const { admitLearnerRead } =
++      await import("../../functions/src/learner-access");
++    fixtures.read.mockRejectedValueOnce({ code: 14 });
++    await expect(admitLearnerRead("unit-owner")).rejects.toMatchObject({
++      code: "unavailable",
++    });
++    expect(fixtures.write).not.toHaveBeenCalled();
++    vi.useFakeTimers();
++    const minute = Math.floor(Date.now() / 60000);
++    fixtures.read.mockResolvedValue(snapshot({ minute, count: 1 }));
++    fixtures.write.mockRejectedValue({ code: 6 });
++    const result = admitLearnerRead("unit-owner").catch((error) => error);
++    await vi.runAllTimersAsync();
++    expect(await result).toMatchObject({ code: "unavailable" });
++    expect(fixtures.write).toHaveBeenCalledTimes(16);
++  });
++});
++
++describe("client terminal versus uncertain commands", () => {
++  const input = {
++    displayName: "Unit learner",
++    bio: "",
++    targetRole: "",
++    weeklyDayGoal: null,
++    timezone: "UTC",
++  };
++  it("keeps all uncertain IDs at capacity, never expires with time and frees only reconciled slots", async () => {
++    const api = await import("../../apps/web/src/features/learner/api");
++    fixtures.callable.mockRejectedValue({ code: "functions/unavailable" });
++    const inputs = Array.from({ length: 50 }, (_, i) => ({
++      ...input,
++      displayName: `Pending ${i}`,
++    }));
++    for (const value of inputs)
++      await expect(api.saveLearnerProfile(value, 0)).rejects.toMatchObject({
++        code: "functions/unavailable",
++      });
++    const ids = fixtures.callable.mock.calls.map((call) => call[0].requestId);
++    const next = { ...input, displayName: "New intent" };
++    const exhausted = await api
++      .saveLearnerProfile(next, 0)
++      .catch((error) => error);
++    expect(api.learnerPendingCapacity(exhausted)).toBe(true);
++    expect(api.learnerUncertain(exhausted)).toBe(false);
++    expect(api.learnerError(exhausted, false)).toContain(
++      "Copy your edits, then reload",
++    );
++    expect(api.learnerError(exhausted, true)).toContain(
++      "Sao chép nội dung đang sửa",
++    );
++    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 120000);
++    await expect(api.saveLearnerProfile(next, 0)).rejects.toMatchObject({
++      details: { reason: "LEARNER_PENDING_CAPACITY" },
++    });
++    expect(fixtures.callable).toHaveBeenCalledTimes(50);
++    fixtures.callable.mockResolvedValue({ data: {} });
++    await api.saveLearnerProfile(inputs[0]!, 0);
++    expect(fixtures.callable.mock.calls[50]![0].requestId).toBe(ids[0]);
++    await api.saveLearnerProfile(next, 0);
++    expect(ids).not.toContain(fixtures.callable.mock.calls[51]![0].requestId);
++    for (let i = 1; i < inputs.length; i++) {
++      await api.saveLearnerProfile(inputs[i]!, 0);
++      expect(fixtures.callable.mock.calls[i + 51]![0].requestId).toBe(ids[i]);
++    }
++    const quota = { code: "functions/resource-exhausted" };
++    expect(api.learnerPendingCapacity(quota)).toBe(false);
++    expect(api.learnerError(quota, false)).toBe(
++      "There are too many requests. Wait a minute and retry.",
++    );
++  });
++  it.each([
++    {
++      code: "functions/failed-precondition",
++      details: { reason: "LEARNER_NOT_ENABLED" },
++    },
++    { code: "functions/permission-denied" },
++    { code: "functions/unauthenticated" },
++  ])(
++    "keeps an earlier unknown command uncertain through a later admission denial %s",
++    async (denial) => {
++      const api = await import("../../apps/web/src/features/learner/api");
++      fixtures.callable
++        .mockRejectedValueOnce({ code: "functions/unavailable" })
++        .mockRejectedValueOnce(denial)
++        .mockResolvedValueOnce({ data: {} });
++      await expect(api.saveLearnerProfile(input, 0)).rejects.toMatchObject({
++        code: "functions/unavailable",
++      });
++      const error = await api
++        .saveLearnerProfile(input, 0)
++        .catch((error) => error);
++      expect(error.code).toBe("functions/unknown");
++      expect(api.learnerUncertain(error)).toBe(true);
++      expect(api.learnerActivationBlocked(error)).toBe(false);
++      expect(api.learnerError(error, false)).toContain(
++        "could not be confirmed",
++      );
++      await api.saveLearnerProfile(input, 0);
++      expect(fixtures.callable).toHaveBeenCalledTimes(3);
++      expect(
++        new Set(fixtures.callable.mock.calls.map((call) => call[0].requestId))
++          .size,
++      ).toBe(1);
++    },
++  );
++  it("drops the rejected command ID, permits a fresh intent and uses truthful terminal copy", async () => {
++    const api = await import("../../apps/web/src/features/learner/api");
++    const error = {
++      code: "functions/failed-precondition",
++      details: { reason: "LEARNER_NOT_ENABLED" },
++    };
++    fixtures.callable
++      .mockRejectedValueOnce(error)
++      .mockResolvedValueOnce({ data: {} });
++    await expect(api.saveLearnerProfile(input, 0)).rejects.toEqual(error);
++    await api.saveLearnerProfile(input, 0);
++    expect(fixtures.callable.mock.calls[0]![0].requestId).not.toBe(
++      fixtures.callable.mock.calls[1]![0].requestId,
++    );
++    expect(api.learnerUncertain(error)).toBe(false);
++    expect(api.learnerError(error, false)).toBe(
++      "Profile and progress are not available for this account.",
++    );
++    expect(api.learnerError(error, true)).toBe(
++      "Hồ sơ và tiến độ chưa khả dụng cho tài khoản này.",
++    );
++  });
++  it.each([
++    {
++      code: "functions/unavailable",
++      details: { reason: "LEARNER_NOT_ENABLED" },
++    },
++    { code: "functions/failed-precondition", details: { reason: "UNKNOWN" } },
++  ])("preserves the exact ID for unconfirmed outcomes %s", async (error) => {
++    const api = await import("../../apps/web/src/features/learner/api");
++    fixtures.callable
++      .mockRejectedValueOnce(error)
++      .mockResolvedValueOnce({ data: {} });
++    await expect(api.saveLearnerProfile(input, 0)).rejects.toEqual(error);
++    await api.saveLearnerProfile(input, 0);
++    expect(fixtures.callable.mock.calls[0]![0].requestId).toBe(
++      fixtures.callable.mock.calls[1]![0].requestId,
++    );
++    expect(api.learnerActivationBlocked(error)).toBe(false);
++    expect(api.learnerUncertain(error)).toBe(true);
++  });
++});
+--- a/tests/integration/learner-profile.test.ts
++++ b/tests/integration/learner-profile.test.ts
+@@ -13,6 +13,13 @@
+   connectFunctionsEmulator,
+   httpsCallable,
+ } from "firebase/functions";
++import {
++  getFirestore as getClientFirestore,
++  connectFirestoreEmulator,
++  doc,
++  getDoc,
++  setDoc,
++} from "firebase/firestore";
+ 
+ if (
+   process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080" ||
+@@ -44,8 +51,11 @@
+   if (kind === "anonymous") await signInAnonymously(auth);
+   const f = getFunctions(app, "us-central1");
+   connectFunctionsEmulator(f, "127.0.0.1", 5001);
++  const firestore = getClientFirestore(app);
++  connectFirestoreEmulator(firestore, "127.0.0.1", 8080);
+   return {
+     uid: auth.currentUser?.uid,
++    firestore,
+     call: async <T = Record<string, any>>(
+       name: string,
+       data: Record<string, unknown> = {},
+@@ -64,6 +74,38 @@
+ const change = (input: Record<string, unknown>) => ({
+   requestId: crypto.randomUUID(),
+   ...input,
++});
++
++it("checks loaded shared-app Rules on only its own synthetic fixtures without reloading them", async () => {
++  const c = await client("loaded-rules"),
++    other = await client("loaded-rules-other"),
++    guest = await client("loaded-rules-guest", "guest");
++  await c.call(
++    "changeLearnerProfile",
++    change({ input: profile, expectedRevision: 0 }),
++  );
++  const path = `users/${c.uid}/learnerProfile/current`;
++  expect((await getDoc(doc(c.firestore, path))).data()!.displayName).toBe(
++    profile.displayName,
++  );
++  await expect(getDoc(doc(other.firestore, path))).rejects.toThrow();
++  await expect(getDoc(doc(guest.firestore, path))).rejects.toThrow();
++  await expect(
++    setDoc(doc(c.firestore, path), { displayName: "forged" }),
++  ).rejects.toThrow();
++  await c.call("getLearnerProfile");
++  await expect(
++    getDoc(doc(c.firestore, `users/${c.uid}/learnerReadRate/current`)),
++  ).rejects.toThrow();
++  await expect(
++    setDoc(doc(c.firestore, `users/${c.uid}/learnerReadRate/current`), {
++      count: 0,
++      minute: 0,
++    }),
++  ).rejects.toThrow();
++  expect((await db.doc(path).get()).data()!.displayName).toBe(
++    profile.displayName,
++  );
+ });
+ beforeAll(async () => {
+   a = await client("owner");
+@@ -396,3 +438,80 @@
+   await c.call("changeLearningProgress", command);
+   expect(writes(progressVersions, await versions())).toBe(0);
+ });
++
++it("admits a burst of twelve concurrent reads without lock timeouts or lost increments", async () => {
++  const c = await client("read-burst"),
++    startedMinute = Math.floor(Date.now() / 60000),
++    names = ["getLearnerProfile", "getLearnerDashboard", "getLearningProgress"];
++  const results = await Promise.allSettled(
++    Array.from({ length: 12 }, (_, i) => c.call(names[i % names.length]!)),
++  );
++  expect(results.every((result) => result.status === "fulfilled")).toBe(true);
++  const counter = (
++    await db.doc(`users/${c.uid}/learnerReadRate/current`).get()
++  ).data()!;
++  if (counter.minute === startedMinute) expect(counter.count).toBe(12);
++  else {
++    expect(counter.minute).toBe(Math.floor(Date.now() / 60000));
++    expect(counter.count).toBeGreaterThan(0);
++    expect(counter.count).toBeLessThanOrEqual(12);
++  }
++  expect(
++    (await db.collection(`users/${c.uid}/learningEvents`).get()).empty,
++  ).toBe(true);
++});
++
++it("shares an atomic 60-read budget across endpoints without charging invalid selectors or mutations", async () => {
++  const c = await client("read-budget"),
++    other = await client("read-budget-other");
++  const ref = db.doc(`users/${c.uid}/learnerReadRate/current`);
++  for (const name of [
++    "getLearnerProfile",
++    "getLearnerDashboard",
++    "getLearningProgress",
++  ])
++    await c.call(name);
++  expect((await ref.get()).data()!.count).toBe(3);
++  for (const name of [
++    "getLearnerProfile",
++    "getLearnerDashboard",
++    "getLearningProgress",
++  ])
++    await expect(c.call(name, { uid: other.uid })).rejects.toThrow();
++  expect((await ref.get()).data()!.count).toBe(3);
++  // Keep the real-server concurrency assertion away from the minute boundary.
++  const remaining = 60000 - (Date.now() % 60000);
++  if (remaining < 8000)
++    await new Promise((resolve) => setTimeout(resolve, remaining + 50));
++  await ref.set({ minute: Math.floor(Date.now() / 60000), count: 58 });
++  const raced = await Promise.allSettled(
++    ["getLearnerProfile", "getLearnerDashboard", "getLearningProgress"].map(
++      (name) => c.call(name),
++    ),
++  );
++  expect(raced.filter((r) => r.status === "fulfilled")).toHaveLength(2);
++  const denied = raced.filter(
++    (r) => r.status === "rejected",
++  ) as PromiseRejectedResult[];
++  expect(denied).toHaveLength(1);
++  expect(denied[0]!.reason.code).toBe("functions/resource-exhausted");
++  expect((await ref.get()).data()!.count).toBe(60);
++  await expect(c.call("getLearnerDashboard")).rejects.toMatchObject({
++    code: "functions/resource-exhausted",
++  });
++  expect((await other.call("getLearningProgress")).activePlan).toBe(null);
++  await c.call(
++    "changeLearnerProfile",
++    change({ input: profile, expectedRevision: 0 }),
++  );
++  expect(
++    (await db.doc(`users/${c.uid}/learningRate/current`).get()).data()!.count,
++  ).toBe(1);
++  expect((await ref.get()).data()!.count).toBe(60);
++  expect(
++    (await db.collection(`users/${c.uid}/learningEvents`).get()).empty,
++  ).toBe(true);
++  await ref.set({ minute: Math.floor(Date.now() / 60000) - 1, count: 60 });
++  expect((await c.call("getLearnerProfile")).revision).toBe(1);
++  expect((await ref.get()).data()!.count).toBe(1);
++});
+--- a/tests/rules/learner-profile.test.ts
++++ b/tests/rules/learner-profile.test.ts
+@@ -42,6 +42,7 @@
+     "learningEvents",
+     "learnerRequests",
+     "learningRequests",
++    "learnerReadRate",
+   ];
+   await env.withSecurityRulesDisabled(async (c) => {
+     for (const group of groups)
+@@ -51,8 +52,10 @@
+   });
+   for (const group of groups) {
+     const path = `users/${uid}/${group}/current`;
+-    if (group.endsWith("Requests")) await assertFails(getDoc(doc(a, path)));
+-    else {
++    if (group.endsWith("Requests") || group === "learnerReadRate") {
++      await assertFails(getDoc(doc(a, path)));
++      await assertFails(getDocs(collection(a, `users/${uid}/${group}`)));
++    } else {
+       await assertSucceeds(getDoc(doc(a, path)));
+       await assertSucceeds(getDocs(collection(a, `users/${uid}/${group}`)));
+     }
+@@ -63,5 +66,5 @@
+     await assertFails(updateDoc(doc(a, path), { revision: 999 }));
+     await assertFails(deleteDoc(doc(a, path)));
+   }
+-  expect(groups.length).toBe(7);
++  expect(groups.length).toBe(8);
+ });
+--- a/tests/e2e/profile.spec.ts
++++ b/tests/e2e/profile.spec.ts
+@@ -23,6 +23,402 @@
+     page.getByRole("button", { name: "Edit profile", exact: true }),
+   ).toBeVisible();
+ }
++
++test("pending command capacity preserves IDs and edits with deliberate browser reload recovery", async ({
++  page,
++}) => {
++  test.setTimeout(120000);
++  await identity(page, `pp-capacity-${Date.now()}@example.test`);
++  await page.route("**/us-central1/changeLearningProgress", (route) =>
++    route.request().postDataJSON().data.action === "activity"
++      ? route.continue()
++      : route.fulfill({
++          status: 503,
++          json: {
++            error: {
++              status: "UNAVAILABLE",
++              message: "Synthetic unknown acknowledgement",
++            },
++          },
++        }),
++  );
++  for (const vi of [false, true]) {
++    await page.addInitScript((vi) => {
++      localStorage.setItem("satsuniccode.locale", vi ? "vi" : "en");
++      localStorage.setItem("satsuniccode.theme", vi ? "dark" : "light");
++    }, vi);
++    await page.goto("/practice/contains-duplicate");
++    const select = page.locator(".learner-inline select");
++    await expect(select).toBeVisible();
++    const failed = await page.evaluate(async () => {
++      const api = await import(
++        // Use the existing re-export so Vite resolves the same HMR-versioned
++        // learner module used by rendered controls, rather than a second map.
++        /* @vite-ignore */ String("/src/features/community/api.ts")
++      );
++      const catalog = await import(
++        /* @vite-ignore */ String(
++          "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/packages/domain/src/dsa-catalog.ts",
++        )
++      );
++      // Settle navigation's logical command before filling all 50 slots.
++      await api.changeProgress({
++        action: "activity",
++        path: "/practice/contains-duplicate",
++      });
++      const results = await Promise.allSettled(
++        catalog.dsaProblems.slice(0, 50).map((p: { slug: string }) =>
++          api.changeProgress({
++            action: "practice",
++            catalogVersion: "dsa-v1",
++            slug: p.slug,
++            status: "LEARNING",
++            expectedRevision: 0,
++          }),
++        ),
++      );
++      return results.filter(
++        (result) =>
++          result.status === "rejected" &&
++          result.reason.code === "functions/unavailable",
++      ).length;
++    });
++    expect(failed).toBe(50);
++    await select.selectOption("PRACTICED");
++    const message = vi
++      ? "Quá nhiều thay đổi chưa xác nhận. Sao chép nội dung đang sửa rồi tải lại trang để kiểm tra dữ liệu đã lưu."
++      : "Too many unconfirmed changes. Copy your edits, then reload this page to check saved data.";
++    await expect(
++      page.locator(".learner-inline").getByRole("alert"),
++    ).toContainText(message);
++    await expect(
++      page
++        .locator(".learner-inline")
++        .getByRole("button", { name: vi ? "Thử lại" : "Retry", exact: true }),
++    ).toHaveCount(0);
++    await page.locator(".account-trigger").click();
++    await page
++      .getByRole("menuitem", { name: /My profile|Hồ sơ của tôi/, exact: true })
++      .click();
++    await page
++      .getByRole("button", {
++        name: vi ? "Chỉnh sửa hồ sơ" : "Edit profile",
++        exact: true,
++      })
++      .click();
++    const field = page.getByLabel(vi ? "Tên hiển thị" : "Display name", {
++      exact: true,
++    });
++    const copied = vi ? "Nội dung được giữ" : "Edits kept before reload";
++    await field.fill(copied);
++    await page
++      .getByRole("button", {
++        name: vi ? "Lưu hồ sơ" : "Save profile",
++        exact: true,
++      })
++      .click();
++    await expect(page.getByRole("dialog").getByRole("alert")).toHaveText(
++      message,
++    );
++    await expect(field).toHaveValue(copied);
++    await expect(field).toBeEnabled();
++    await page.setViewportSize({ width: 390, height: 844 });
++    expect(
++      await page.evaluate(
++        () => document.documentElement.scrollWidth <= innerWidth,
++      ),
++    ).toBe(true);
++    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
++    await page.screenshot({
++      path: `docs/evidence/profile-progress-go-live-v2-capacity-${vi ? "vi-dark" : "en-light"}.png`,
++    });
++    // Exercise the browser's existing unsaved-input confirmation, not an
++    // automatic product reload or private browser-storage backup.
++    // A canceled native reload has no new document to wait for (Firefox
++    // does not resolve page.reload's navigation wait after dismissal).
++    const dismissed = page.waitForEvent("dialog");
++    await page.evaluate(() => {
++      setTimeout(() => window.location.reload(), 0);
++    });
++    const warning = await dismissed;
++    expect(warning.type()).toBe("beforeunload");
++    await warning.dismiss();
++    await expect(field).toHaveValue(copied);
++    await field.click();
++    await Promise.all([
++      page.waitForEvent("dialog").then(async (warning) => {
++        expect(warning.type()).toBe("beforeunload");
++        await warning.accept();
++      }),
++      page.reload({ waitUntil: "domcontentloaded" }),
++    ]);
++    await expect(page.getByRole("dialog")).toHaveCount(0);
++    await expect(
++      page.getByRole("button", {
++        name: vi ? "Chỉnh sửa hồ sơ" : "Edit profile",
++        exact: true,
++      }),
++    ).toBeVisible();
++    await page
++      .getByRole("button", {
++        name: vi ? "Chỉnh sửa hồ sơ" : "Edit profile",
++        exact: true,
++      })
++      .click();
++    await field.fill(copied);
++    await page
++      .getByRole("button", {
++        name: vi ? "Lưu hồ sơ" : "Save profile",
++        exact: true,
++      })
++      .click();
++    await expect(
++      page
++        .getByRole("status")
++        .filter({ hasText: vi ? "Đã lưu hồ sơ." : "Profile saved." }),
++    ).toBeVisible();
++    await expect(
++      page.getByRole("heading", { name: copied, exact: true }),
++    ).toBeVisible();
++  }
++});
++
++test("terminal learner activation is clear in both locales and hides futile retry; transient reads still recover", async ({
++  page,
++}) => {
++  await identity(page, `pp-activation-${Date.now()}@example.test`);
++  const terminal = async (route: import("@playwright/test").Route) =>
++    route.fulfill({
++      status: 400,
++      json: {
++        error: {
++          status: "FAILED_PRECONDITION",
++          message: "Learning not enabled",
++          details: { reason: "LEARNER_NOT_ENABLED" },
++        },
++      },
++    });
++  await page.route("**/us-central1/getLearnerDashboard", terminal);
++  await page.route("**/us-central1/getLearningProgress", terminal);
++  for (const locale of ["en", "vi"])
++    for (const dark of [false, true]) {
++      await page.addInitScript(
++        ({ locale, dark }) => {
++          localStorage.setItem("satsuniccode.locale", locale);
++          localStorage.setItem("satsuniccode.theme", dark ? "dark" : "light");
++        },
++        { locale, dark },
++      );
++      for (const path of ["/account", "/progress"]) {
++        await page.goto(path);
++        const message =
++          locale === "vi"
++            ? "Hồ sơ và tiến độ chưa khả dụng cho tài khoản này."
++            : "Profile and progress are not available for this account.";
++        await expect(
++          page.getByRole("alert").filter({ hasText: message }).first(),
++        ).toBeVisible();
++        await expect(
++          page.getByRole("button", {
++            name: locale === "vi" ? "Thử lại" : "Retry",
++            exact: true,
++          }),
++        ).toHaveCount(0);
++        await expect(
++          page.getByRole("button", { name: /Edit profile|Chỉnh sửa hồ sơ/ }),
++        ).toHaveCount(0);
++        for (const width of [390, 1280]) {
++          await page.setViewportSize({ width, height: 900 });
++          expect(
++            await page.evaluate(
++              () => document.documentElement.scrollWidth <= innerWidth,
++            ),
++          ).toBe(true);
++        }
++        await page.setViewportSize({ width: 390, height: 844 });
++        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual(
++          [],
++        );
++        if (path === "/progress")
++          await page.screenshot({
++            path: `docs/evidence/profile-progress-go-live-v2-terminal-${locale}-${dark ? "dark" : "light"}.png`,
++            fullPage: true,
++          });
++      }
++    }
++  await page.unroute("**/us-central1/getLearnerDashboard", terminal);
++  await page.unroute("**/us-central1/getLearningProgress", terminal);
++  await page.addInitScript(() =>
++    localStorage.setItem("satsuniccode.locale", "en"),
++  );
++  const transient = (route: import("@playwright/test").Route) =>
++    route.fulfill({
++      status: 503,
++      json: { error: { status: "UNAVAILABLE", message: "Transient failure" } },
++    });
++  await page.route("**/us-central1/getLearnerDashboard", transient);
++  await page.goto("/account");
++  await expect(page.getByRole("alert")).toContainText("service is unavailable");
++  await page.unroute("**/us-central1/getLearnerDashboard", transient);
++  await page.getByRole("button", { name: "Retry", exact: true }).click();
++  await expect(
++    page.getByRole("button", { name: "Edit profile", exact: true }),
++  ).toBeVisible();
++});
++
++test("terminal profile rejection retains edits and releases its command ID for a new save", async ({
++  page,
++}) => {
++  await identity(page, `pp-activation-command-${Date.now()}@example.test`);
++  await page.getByRole("button", { name: "Edit profile", exact: true }).click();
++  await page
++    .getByLabel("Display name", { exact: true })
++    .fill("Retained local input");
++  const ids: string[] = [];
++  await page.route("**/us-central1/changeLearnerProfile", async (route) => {
++    ids.push(route.request().postDataJSON().data.requestId);
++    if (ids.length === 1)
++      await route.fulfill({
++        status: 400,
++        json: {
++          error: {
++            status: "FAILED_PRECONDITION",
++            message: "Learning not enabled",
++            details: { reason: "LEARNER_NOT_ENABLED" },
++          },
++        },
++      });
++    else await route.continue();
++  });
++  await page.getByRole("button", { name: "Save profile", exact: true }).click();
++  await expect(page.getByRole("dialog").getByRole("alert")).toHaveText(
++    "Profile and progress are not available for this account.",
++  );
++  await expect(page.getByLabel("Display name", { exact: true })).toHaveValue(
++    "Retained local input",
++  );
++  await expect(
++    page.getByRole("button", { name: "Retry profile save", exact: true }),
++  ).toHaveCount(0);
++  await expect(
++    page.getByRole("status").filter({ hasText: "Profile saved." }),
++  ).toHaveCount(0);
++  await page.getByRole("button", { name: "Save profile", exact: true }).click();
++  await expect(
++    page.getByRole("status").filter({ hasText: "Profile saved." }),
++  ).toBeVisible();
++  expect(ids).toHaveLength(2);
++  expect(ids[0]).not.toBe(ids[1]);
++  await page.reload();
++  await expect(
++    page.getByRole("heading", { name: "Retained local input", exact: true }),
++  ).toBeVisible();
++});
++
++test("lost profile acknowledgement stays uncertain through admission denial and replays the original receipt", async ({
++  page,
++}) => {
++  await identity(page, `pp-uncertain-admission-${Date.now()}@example.test`);
++  await page.getByRole("button", { name: "Edit profile", exact: true }).click();
++  await page
++    .getByLabel("Display name", { exact: true })
++    .fill("Reconciled original save");
++  const ids: string[] = [];
++  let replayedRevision: number | undefined;
++  await page.route("**/us-central1/changeLearnerProfile", async (route) => {
++    ids.push(route.request().postDataJSON().data.requestId);
++    if (ids.length === 2) {
++      await route.fulfill({
++        status: 400,
++        json: {
++          error: {
++            status: "FAILED_PRECONDITION",
++            message: "Admission closed",
++            details: { reason: "LEARNER_NOT_ENABLED" },
++          },
++        },
++      });
++      return;
++    }
++    const response = await route.fetch();
++    if (ids.length === 1) await route.abort();
++    else {
++      replayedRevision = (await response.json()).result.revision;
++      await route.fulfill({ response });
++    }
++  });
++  await page.getByRole("button", { name: "Save profile", exact: true }).click();
++  const retry = page.getByRole("button", {
++    name: "Retry profile save",
++    exact: true,
++  });
++  await expect(retry).toBeVisible();
++  await retry.click();
++  await expect(page.getByRole("dialog").getByRole("alert")).toContainText(
++    "could not be confirmed",
++  );
++  await expect(
++    page.getByRole("button", { name: "Close", exact: true }),
++  ).toBeVisible();
++  await expect(page.getByLabel("Display name", { exact: true })).toHaveValue(
++    "Reconciled original save",
++  );
++  await expect(
++    page.getByRole("status").filter({ hasText: "Profile saved." }),
++  ).toHaveCount(0);
++  await retry.click();
++  await expect(
++    page.getByRole("status").filter({ hasText: "Profile saved." }),
++  ).toBeVisible();
++  expect(ids).toHaveLength(3);
++  expect(new Set(ids).size).toBe(1);
++  expect(replayedRevision).toBe(1);
++  await page.goto("/progress");
++  const status = page.getByLabel(
++    "Self-reported progress · Contains Duplicate",
++    { exact: true },
++  );
++  const control = page
++    .locator(".learner-status-control")
++    .filter({ has: status });
++  const practiceIds: string[] = [];
++  let practiceRevision: number | undefined;
++  await page.route("**/us-central1/changeLearningProgress", async (route) => {
++    practiceIds.push(route.request().postDataJSON().data.requestId);
++    if (practiceIds.length === 2) {
++      await route.fulfill({
++        status: 403,
++        json: {
++          error: { status: "PERMISSION_DENIED", message: "Admission denied" },
++        },
++      });
++      return;
++    }
++    const response = await route.fetch();
++    if (practiceIds.length === 1) await route.abort();
++    else {
++      practiceRevision = (await response.json()).result.revision;
++      await route.fulfill({ response });
++    }
++  });
++  await status.selectOption("PRACTICED");
++  const retryPractice = control.getByRole("button", {
++    name: "Retry",
++    exact: true,
++  });
++  await retryPractice.click();
++  await expect(control.getByRole("alert")).toContainText(
++    "could not be confirmed",
++  );
++  await expect(status).toBeDisabled();
++  await expect(retryPractice).toBeVisible();
++  await retryPractice.click();
++  await expect(status).toBeEnabled();
++  await expect(status).toHaveValue("PRACTICED");
++  expect(practiceIds).toHaveLength(3);
++  expect(new Set(practiceIds).size).toBe(1);
++  expect(practiceRevision).toBe(1);
++});
+ 
+ test("profile save, validation, cancel, safe text, focus and a second isolated session", async ({
+   page,
+--- a/tests/e2e/shared-layout.spec.ts
++++ b/tests/e2e/shared-layout.spec.ts
+@@ -0,0 +1,172 @@
++import { test, expect } from "@playwright/test";
++test("shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed", async ({
++  page,
++}) => {
++  for (const route of [
++    "/",
++    "/roadmaps",
++    "/roadmaps/dsa",
++    "/roadmaps/ai-engineer",
++    "/practice",
++    "/learn/arrays",
++    "/settings",
++    "/account",
++    "/account/saved",
++    "/account/submissions",
++    "/progress",
++    "/projects",
++    "/companies",
++    "/salaries",
++    "/interview-board",
++    "/org",
++    "/missing",
++  ]) {
++    await page.goto(route);
++    await expect(page.locator(".site-header")).toBeVisible();
++    await expect(page.locator(".site-footer")).toBeVisible();
++  }
++  await page.goto("/roadmaps/dsa");
++  await expect(
++    page.getByText("Learning activity is not connected yet.", { exact: true }),
++  ).toHaveCount(0);
++  await expect(
++    page.getByText(
++      "— means verified progress is unavailable; it does not claim zero solved.",
++      { exact: true },
++    ),
++  ).toHaveCount(0);
++  await expect(page.locator(".dsa-about")).toHaveCount(0);
++  for (const route of ["/studio", "/admin"]) {
++    await page.goto(route);
++    await expect(page.locator(".site-header")).toHaveCount(0);
++    await expect(page.locator(".site-footer")).toHaveCount(0);
++    await expect(
++      page.getByRole("heading", {
++        name: /Sign in to open Studio|Đăng nhập để mở Studio/,
++      }),
++    ).toBeVisible();
++  }
++  for (const route of [
++    "/practice/contains-duplicate",
++    "/practice/peak-requests",
++  ]) {
++    await page.goto(route);
++    await expect(page.locator(".site-header")).toHaveCount(0);
++    await expect(page.locator(".site-footer")).toHaveCount(0);
++  }
++  await page.goto("/practice");
++  await expect(page.locator(".site-header")).toBeVisible();
++  await expect(page.locator(".site-footer")).toBeVisible();
++});
++
++test("account routes preserve workspace drafts, shared counts and separate Studio progress", async ({
++  page,
++}) => {
++  test.setTimeout(75000);
++  await page.addInitScript(() => {
++    localStorage.setItem("satsuniccode.locale", "en");
++    localStorage.setItem("satsuniccode.theme", "light");
++    localStorage.setItem("satsuniccode.editor", "textarea");
++  });
++  await page.goto("/account");
++  await page.evaluate(async () => {
++    const fixture = await import(
++      /* @vite-ignore */ String(
++        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
++      )
++    );
++    await fixture.createSyntheticIdentity(
++      `pp-draft-${Date.now()}@example.test`,
++    );
++  });
++  await expect(
++    page.getByRole("button", { name: "Edit profile", exact: true }),
++  ).toBeVisible();
++  await page.goto("/practice/contains-duplicate");
++  const source = page.getByRole("textbox", {
++    name: "Your source code",
++    exact: true,
++  });
++  await source.fill("# private profile-progress journey");
++  await page
++    .getByLabel("Self-reported progress · Contains Duplicate", { exact: true })
++    .selectOption("PRACTICED");
++  await expect(
++    page.getByLabel("Self-reported progress · Contains Duplicate", {
++      exact: true,
++    }),
++  ).toHaveValue("PRACTICED");
++  await page.locator(".account-trigger").click();
++  await page.getByRole("menuitem", { name: "My profile", exact: true }).click();
++  await expect(page).toHaveURL(/\/account$/);
++  await expect(page.locator(".learner-stats")).toContainText("1 / 450");
++  await page
++    .locator(".account-page-tabs")
++    .getByRole("link", { name: "Progress", exact: true })
++    .click();
++  await expect(page.locator(".learner-overview").first()).toContainText(
++    "1 / 150",
++  );
++  await expect(
++    page.getByRole("heading", { name: "Versioned roadmaps", exact: true }),
++  ).toBeVisible();
++  await expect(
++    page.getByText("No attained outcomes have been recorded.", { exact: true }),
++  ).toBeVisible();
++  await expect(
++    page.getByRole("link", { name: "Continue learning", exact: true }),
++  ).toHaveAttribute("href", "/practice/contains-duplicate");
++  await page
++    .getByRole("link", { name: "Continue learning", exact: true })
++    .click();
++  await expect(page).toHaveURL(/\/practice\/contains-duplicate$/);
++  await expect(source).toHaveValue("# private profile-progress journey");
++  await page.getByLabel("Programming language").selectOption("javascript");
++  await source.fill("// independent javascript draft");
++  await page.goto("/account/saved");
++  await page.goto("/practice/contains-duplicate");
++  await page.getByLabel("Programming language").selectOption("python");
++  await expect(source).toHaveValue("# private profile-progress journey");
++  await page.getByLabel("Programming language").selectOption("javascript");
++  await expect(source).toHaveValue("// independent javascript draft");
++  await page.goto("/practice/peak-requests");
++  await expect(
++    page.getByRole("textbox", { name: "Your source code", exact: true }),
++  ).not.toHaveValue(/independent javascript draft/);
++  await page.goto("/practice");
++  // Cold emulator reads share the atomic admission counter. Wait for the
++  // dashboard's rendered success state before asserting its catalog values.
++  await expect(
++    page.getByRole("link", { name: "View my progress", exact: true }),
++  ).toBeVisible({ timeout: 30000 });
++  await page
++    .locator(".reference-catalog summary")
++    .filter({ hasText: "Arrays & Hashing" })
++    .first()
++    .click();
++  await expect(
++    page
++      .getByRole("link", { name: /Contains Duplicate/ })
++      .first()
++      .locator("xpath=ancestor::tr"),
++  ).toContainText("Practiced");
++  await page.goto("/roadmaps/dsa?topic=Arrays%20%26%20Hashing");
++  await expect(
++    page.getByRole("link", { name: "View my progress", exact: true }),
++  ).toBeVisible({ timeout: 30000 });
++  await expect(
++    page
++      .getByRole("link", { name: /Contains Duplicate/ })
++      .first()
++      .locator("xpath=ancestor::tr"),
++  ).toContainText("Practiced");
++  await page.goto("/progress");
++  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
++    "content",
++    "noindex, nofollow",
++  );
++  await page.goto("/practice");
++  await expect(
++    page.locator('meta[name="robots"][content="noindex, nofollow"]'),
++  ).toHaveCount(0);
++});

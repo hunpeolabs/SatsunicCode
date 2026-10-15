@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-10-14T20:40:47.472876+00:00",
+  "status": "SCOPED_DISABLED_INITIALIZATION_REVIEW_PASSED",
+  "readbackSha256": "49f73224e98b4a3963fda0aa05abaf3def2772734bcd2c562ae0281cafe165f3",
+  "payloadSha256": "740727a711c08ca6a2c518644bb2d55af29c7660d4b5c40e72f01c3b14439520",
+  "matchingCanonicalDocumentHashes": 6,
+  "atomicCommitTime": "2026-10-14T20:35:10.732475Z",
+  "consistentTransactionAggregateCollections": 10,
+  "reviewedInitializerSha256": "f8a14f88388a8c75521620393a1d4c5cd42c8a74c64acbeab77b0a1b9e27726e",
+  "verifiedControls": {
+    "authorityEnabled": false,
+    "admissionEnabled": false,
+    "combinedLimitMicroUsd": 100000000,
+    "qualificationLimitMicroUsd": 10000000,
+    "planGrossMicroUsd": 21320000,
+    "legacyConservativeReserveMicroUsd": 42000000,
+    "legacyKnown34Included": true
+  },
+  "semantics": "42USD was proposed until this atomic initialization; now recorded as conservative unresolved external reserve, not a billed amount or release of prior holds",
+  "limits": [
+    "Root reviewed canonicalreadbackhashes and actual initializertransaction/absence/readback/error code; no secondcloudread",
+    "Zero initialization supported by10sourceledgeraggregates in write transaction, notoneabsentdocument",
+    "No paidstart or qualification readiness inferred; credential/image/storagefee/currentauthority composition remains",
+    "CompiledCIpurevalidation is its timestamped source snapshot; latestbackendchanges need revalidation before enable"
+  ],
+  "memoryCandidates": "None"
+}

@@ -1,0 +1,82 @@
+{
+  "scope": "design proxy only",
+  "evidenceClasses": ["source-verified", "browser-observed"],
+  "observations": [
+    {
+      "name": "Fast simulation settled hidden",
+      "status": "PASSED",
+      "detail": "aria-hidden=true; suppression interval160ms and simulation70ms source-verified; no frame timing measurement"
+    },
+    {
+      "name": "Overlap simulation reaches idle",
+      "status": "PASSED",
+      "detail": "Visible pending then terminal aria-hidden=true. Unique token release source-verified; not a measured intermediate frame trace"
+    },
+    {
+      "name": "Reduced motion control",
+      "status": "PASSED",
+      "detail": "Computed pseudo animation-name=none, no aria-valuenow, bar never focused"
+    },
+    {
+      "name": "Collapse focus",
+      "status": "PASSED",
+      "detail": "Focus moves to restore button"
+    },
+    {
+      "name": "Keyboard reopen",
+      "status": "PASSED",
+      "detail": "Enter restores panel and focus to collapse button"
+    },
+    {
+      "name": "390px EN",
+      "status": "PASSED",
+      "detail": "left16,right374,viewport390, no horizontal overflow"
+    },
+    {
+      "name": "320px EN text200 proxy",
+      "status": "PASSED",
+      "detail": "left16,right304,viewport320,no horizontal overflow; vertically scrollable"
+    },
+    {
+      "name": "768px VI",
+      "status": "PASSED",
+      "detail": "left368,right744,viewport768,no horizontal overflow"
+    },
+    {
+      "name": "Leave and return",
+      "status": "PASSED",
+      "detail": "No stale bar; aria-hidden=true after history back"
+    },
+    {
+      "name": "Light-theme top bar",
+      "status": "PASSED",
+      "detail": "Computed accent#08765d,3px,pointer-events none; IAB saved light preference preserved"
+    },
+    {
+      "name": "Desktop dark + inline dark/light",
+      "status": "PASSED",
+      "detail": "Current1440x1000 Chromium screenshot visually inspected"
+    },
+    {
+      "name": "Error simulation",
+      "status": "PASSED",
+      "detail": "Global indicator removed from AX and visible proxy error explanation remains"
+    }
+  ],
+  "notRun": [
+    "application integration",
+    "application unit/typecheck/build/regression for new loader",
+    "Firefox/WebKit live loader integration",
+    "OS reduced-motion emulation (CSS rule source verified only)",
+    "physical device",
+    "real screen reader",
+    "startup entry-bundle failure",
+    "provider/production performance",
+    "frame-rate or CLS measurement"
+  ],
+  "tooling": [
+    "Wrapper CLI open worked but persistent session run-code unavailable; npm registry/cache restriction; full automated proxy snippet NOT_RUN, not counted as test pass.",
+    "Dedicated installed Playwright screenshot CLI succeeded after sandbox MachPort restriction was retried with authorized escalation.",
+    "Existing iframe favicon.ico404 is outside the design scope; no prototype JS error observed."
+  ]
+}

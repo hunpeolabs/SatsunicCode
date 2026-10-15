@@ -1,0 +1,1871 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/25.9.0_1/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "/private/tmp/ai-builder-hardening-e2e/config.cjs"
+    ],
+    "configFile": "/private/tmp/ai-builder-hardening-e2e/config.cjs",
+    "rootDir": "/private/tmp/ai-builder-hardening-e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/ai-builder-hardening-browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/private/tmp/ai-builder-hardening-e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-hardening-browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/private/tmp/ai-builder-hardening-e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-hardening-browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/private/tmp/ai-builder-hardening-e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/hardening/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ai-builder.spec.ts",
+      "file": "ai-builder.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "vi: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1572,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:51:53.894Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e7f303edf44839abfe01",
+          "file": "ai-builder.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "en: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1542,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:51:55.911Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-b8dcc9812778f55e20f1",
+          "file": "ai-builder.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4108,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:51:57.460Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-c9a0a2e1c0cc4bad18bf",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "vi 1440 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4314,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:01.579Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-adc9a15b53ef3ef16a04",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "vi 390 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3682,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:05.899Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0902208ea19f4ccf5f4f",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "vi 390 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3500,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:09.587Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-73e756086cf1ce32b9fd",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 1440 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3827,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:13.093Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-2846a3609551e4d4f75f",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 1440 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3909,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:16.927Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-aece618b7c6238ceae4b",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 390 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3472,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:20.843Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-951c6de7759f4b8712c0",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 390 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3946,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:24.320Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1d9a336ca5913b7171c5",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1636,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:28.272Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-78cfbc0bbf3285f44db9",
+          "file": "ai-builder.spec.ts",
+          "line": 262,
+          "column": 5
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1493,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:29.915Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0f02f710efe8e95ffadf",
+          "file": "ai-builder.spec.ts",
+          "line": 350,
+          "column": 5
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 859,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:31.415Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a5ad99b0c1778c4d8a46",
+          "file": "ai-builder.spec.ts",
+          "line": 412,
+          "column": 5
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:32.287Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1c455031be1c9dd5f2cf",
+          "file": "ai-builder.spec.ts",
+          "line": 430,
+          "column": 5
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 925,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:33.706Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-80ffdd169884bceb9b3e",
+          "file": "ai-builder.spec.ts",
+          "line": 522,
+          "column": 5
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2494,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:34.639Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-5cb90d79ff335c73a0c9",
+          "file": "ai-builder.spec.ts",
+          "line": 551,
+          "column": 5
+        },
+        {
+          "title": "vi: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3279,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:37.577Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-d79ea2f4643b120dc84d",
+          "file": "ai-builder.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "en: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1684,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:42.407Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e7ba9a7a0cd10fab85f4",
+          "file": "ai-builder.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5593,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:44.098Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-b516a25a6aa1a0ee9340",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "vi 1440 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4599,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:49.710Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1c8bd53837dbedeccd6d",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "vi 390 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4194,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:54.315Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0bfb54f6a937047c6e10",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "vi 390 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4204,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:52:58.515Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-108f0de679e4ef0ff0c6",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 1440 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4582,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:02.725Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a62246859456e440ea0a",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 1440 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5061,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:07.312Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-df5666e4125611e9b8a5",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 390 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4528,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:12.380Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e06a2f7ed89e868b86f1",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 390 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5573,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:16.916Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e78fb1c485300e0c7fef",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1935,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:22.495Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-44d15bf7da9fc2182656",
+          "file": "ai-builder.spec.ts",
+          "line": 262,
+          "column": 5
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1320,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:24.436Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e79affd004ef04de2959",
+          "file": "ai-builder.spec.ts",
+          "line": 350,
+          "column": 5
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Clipboard permissions differ by browser",
+                  "location": {
+                    "file": "/private/tmp/ai-builder-hardening-e2e/ai-builder.spec.ts",
+                    "line": 417,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 166,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:25.761Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Clipboard permissions differ by browser",
+                      "location": {
+                        "file": "/private/tmp/ai-builder-hardening-e2e/ai-builder.spec.ts",
+                        "line": 417,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-bcb09eeabe634873c4ca",
+          "file": "ai-builder.spec.ts",
+          "line": 412,
+          "column": 5
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1144,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:25.932Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e44f2eef0ca6a045d13d",
+          "file": "ai-builder.spec.ts",
+          "line": 430,
+          "column": 5
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1104,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:27.082Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-906e4c8e503219d4df5c",
+          "file": "ai-builder.spec.ts",
+          "line": 522,
+          "column": 5
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1630,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:28.191Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cb3329234acbcac728de",
+          "file": "ai-builder.spec.ts",
+          "line": 551,
+          "column": 5
+        },
+        {
+          "title": "vi: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1594,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:30.499Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ea728cda9e52729e1370",
+          "file": "ai-builder.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "en: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1131,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:32.864Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-7e09eac5ac6a720b93d1",
+          "file": "ai-builder.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3767,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:34.003Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-f9250f010ba9cb09b477",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "vi 1440 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3701,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:37.776Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-352e788a221429a79554",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "vi 390 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3654,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:41.484Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-465971cf9abbca34cf2b",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "vi 390 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3816,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:45.145Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-c73c7d6a7a4c6fe73112",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 1440 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3673,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:48.969Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ed2504a2c16dd8242169",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 1440 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4023,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:52.649Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-70e972af58790e922f26",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 390 light: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3800,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:53:56.681Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-182ab4c1870bb3c6f308",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "en 390 dark: pilot lessons and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3785,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:54:00.489Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-063b00e613aa415f9102",
+          "file": "ai-builder.spec.ts",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1630,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:54:04.281Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1f593854dc48c162f049",
+          "file": "ai-builder.spec.ts",
+          "line": 262,
+          "column": 5
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1464,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:54:05.919Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-aea2098019a855439ab3",
+          "file": "ai-builder.spec.ts",
+          "line": 350,
+          "column": 5
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Clipboard permissions differ by browser",
+                  "location": {
+                    "file": "/private/tmp/ai-builder-hardening-e2e/ai-builder.spec.ts",
+                    "line": 417,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 211,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:54:07.388Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Clipboard permissions differ by browser",
+                      "location": {
+                        "file": "/private/tmp/ai-builder-hardening-e2e/ai-builder.spec.ts",
+                        "line": 417,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-8f2a8ffe1085f84f4bbd",
+          "file": "ai-builder.spec.ts",
+          "line": 412,
+          "column": 5
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1277,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:54:07.605Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-fb3914ca2bfcdf387a5e",
+          "file": "ai-builder.spec.ts",
+          "line": 430,
+          "column": 5
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1527,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:54:08.889Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-8bd3a0b3ac4829d1fca7",
+          "file": "ai-builder.spec.ts",
+          "line": 522,
+          "column": 5
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2117,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:54:10.425Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-d2cce4ad629a28b8e467",
+          "file": "ai-builder.spec.ts",
+          "line": 551,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T05:51:53.472Z",
+    "duration": 139137.42799999999,
+    "expected": 46,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

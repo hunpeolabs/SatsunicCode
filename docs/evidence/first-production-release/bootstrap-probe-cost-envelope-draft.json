@@ -1,0 +1,44 @@
+{
+  "observedAt": "2026-10-15T01:09:28.098222+00:00",
+  "status": "SOURCE_INDEPENDENT_COST_DRAFT_NOT_ADMISSION",
+  "scope": "EXACTLY_ONE_APPROVED_BOOTSTRAP_IDENTITY_PROBE",
+  "humanPlanSha256": "79bb90d3ac5cbb31ba7f849433279fa97522b145123fb9b2f6cc74d29e4c8b5b",
+  "humanApprovalSha256": "b31dca93e9f624814fc4aac0d7fde3598fa20d4dd0d302b40d4645810f0c22f8",
+  "target": {
+    "firebaseProject": "satsuniccode",
+    "teamId": "team_dtLGNjdUdVHnPLE22vOJlugW",
+    "projectId": "prj_4AsB83CJcDdimYUe6aqieEoOWoIt",
+    "region": "sin1"
+  },
+  "prices": {
+    "cpuUsdPerVcpuHour": "0.16",
+    "memoryUsdPerGbHour": "0.0266",
+    "creationUsdPerMillion": "0.60",
+    "transferUsdPerGb": "0.16",
+    "source": "https://vercel.com/docs/sandbox/pricing",
+    "verification": "CURRENT_PUBLIC_UI_REGION_SELECTED_sin1_LABEL_Singapore",
+    "flatRateOrIncludedCreditsAssumed": false
+  },
+  "conservativeBounds": {
+    "vcpus": 1,
+    "memoryGb": 2,
+    "actualVmTimeoutMs": 60000,
+    "reservedComputeSeconds": 120,
+    "maximumTransferMiB": 372,
+    "taxPartsPerThousand": 66,
+    "derivedGrossUpperBoundMicroUsd": 74107
+  },
+  "grossHoldMicroUsd": 100000,
+  "priorConsumedHoldsRetainedMicroUsd": 400000,
+  "prospectiveHeldMicroUsd": 500000,
+  "monthlyLimitMicroUsd": 100000000,
+  "qualificationAllInLimitMicroUsd": 10000000,
+  "qualificationComputeSubcapMicroUsd": 9500000,
+  "existingSharedRegistryAndCredentialReserveMicroUsd": 500000,
+  "newImageOrStorageAllocation": false,
+  "purposeHash": "AWAIT_SEALED_DIAGNOSTIC_PROFILE_SOURCE_CASE_SDK_BINDING",
+  "sourceSealHash": "AWAIT_BACKEND_HANDOFF",
+  "packetAndNetworkBoundsReviewRequired": true,
+  "financialSettlementOrRefund": false,
+  "paidCalls": 0
+}

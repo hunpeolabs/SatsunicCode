@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-CONTENT-v2",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "FAILED",
+      "summary": "Research and validated 14-node draft complete; reviewed delta approval, application integration and integrated QA remain unfulfilled.",
+      "evidence_refs": [
+        "docs/plans/ai-builder-content-v2.md",
+        "docs/design/ai-builder-content-v2/evidence/completion.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Scoped synthetic/local draft: static allowlist, CSP, method/path rejection and no real data/provider execution reviewed; no production-security claim.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/http-results.json",
+        "docs/design/ai-builder-content-v2/evidence/quality-review.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Original source/generated archive separation, Node22 syntax, red-green solvability, immutable model contracts and proxy Product Language Gate reviewed.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/lab-results.json",
+        "docs/design/ai-builder-content-v2/evidence/static-results.json",
+        "docs/design/ai-builder-content-v2/evidence/product-content-review.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Validation, denial, replay/conflict, unknown/empty outcomes, tool-name/argument errors and reference-form recovery tested within the local proxy.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/lab-results.json",
+        "docs/design/ai-builder-content-v2/evidence/browser-results.json"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Preserved input, safe error messages, no auto-retry, clipboard context handling, focus and closed reference runtime reviewed.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/quality-review.md",
+        "docs/design/ai-builder-content-v2/evidence/browser-results.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_APPLICABLE",
+      "summary": "No deployment requested or performed. Local draft does not establish production readiness, real auth/database/MCP/provider or field performance.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/completion.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Short original lessons plus bounded local hands-on; optional stages remain optional; course-summary/video distinction and real-system gaps explicitly documented.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/product-content-review.md",
+        "docs/plans/ai-builder-content-v2.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "FOCUS-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "draft-preflight",
+      "location": "docs/design/ai-builder-content-v2/preview.mjs",
+      "summary": "Selected-tool focus pointed at a detached node after rerender.",
+      "resolution": "Focus current selected button; verified on three engines.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/browser-results.json",
+        "docs/design/ai-builder-content-v2/evidence/quality-review.md"
+      ]
+    },
+    {
+      "id": "OPTIONAL-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "draft-preflight",
+      "location": "docs/design/ai-builder-content-v2/curriculum.mjs",
+      "summary": "Node14 command implicitly required optional node13.",
+      "resolution": "Core17 tests now separate from optional3; all nodes verified.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/browser-results.json",
+        "docs/design/ai-builder-content-v2/evidence/quality-review.md"
+      ]
+    },
+    {
+      "id": "LANGUAGE-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "draft-preflight",
+      "location": "docs/design/ai-builder-content-v2/curriculum.mjs",
+      "summary": "Unnecessary VI jargon and incorrect shortened errorRate field in a prompt.",
+      "resolution": "Reworded plain VI, added field glossary and corrected exact field; latest102 browser checks passed.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/browser-results.json",
+        "docs/design/ai-builder-content-v2/evidence/quality-review.md"
+      ]
+    },
+    {
+      "id": "HARNESS-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "draft-preflight",
+      "location": "docs/design/ai-builder-content-v2/temporary browser validation script",
+      "summary": "Text-expansion check injected inline style and was blocked by CSP.",
+      "resolution": "Use existing stylesheet CSSOM; CSP unchanged; fresh cycle clean.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/browser-results.json",
+        "docs/design/ai-builder-content-v2/evidence/quality-review.md"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Application integration and integrated regression require reviewed human delta approval.",
+    "Node22.22.2 tested, exact minimum22.12 not executed.",
+    "Physical mobile, native zoom and real screen readers not run.",
+    "Function tests do not establish live-agent reliability or distributed authorization/idempotency."
+  ],
+  "limitations": [
+    "Serial author review only; no independent reviewer or subagent execution.",
+    "Repository intelligence DEGRADED; direct source and executed proxy checks used.",
+    "No production readiness or successful full implementation handoff."
+  ]
+}

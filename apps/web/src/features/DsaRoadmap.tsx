@@ -1,8 +1,14 @@
+import { trackAction } from "../analytics";
+import { getLearnerDashboard } from "./learner/api";
+import { useLearnerData } from "./learner/useLearnerData";
+import { practiceLabels } from "./learner/PracticeStatusControl";
+import { StateNotice } from "./learner/StateNotice";
 import { useActionNotice } from "../hooks/useToastNotice";
 import { useGraphViewport } from "../hooks/useGraphViewport";
 import BookmarkButton from "../components/BookmarkButton";
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import { NavigationLink as Link } from "../components/NavigationLink";
 import { httpsCallable } from "firebase/functions";
 import {
   dsaGraph,
@@ -13,7 +19,9 @@ import {
 import { useLanguage, text } from "../i18n";
 import { functions } from "../firebase";
 import { useSession } from "../session";
+import PublishedDsaCatalogLinks from "./workspace/PublishedDsaCatalogLinks";
 export default function DsaRoadmap() {
+  const progress = useLearnerData(getLearnerDashboard);
   const { t, locale } = useLanguage();
   const user = useSession();
   const { status, transient, setStatus } = useActionNotice();
@@ -37,9 +45,9 @@ export default function DsaRoadmap() {
         : 0,
     );
   useEffect(() => {
-    if (selected && !dialog.current?.open) dialog.current?.showModal();
-    if (!selected && dialog.current?.open) dialog.current.close();
-  }, [selected]);
+    if (topic && !dialog.current?.open) dialog.current?.showModal();
+    if (!topic && dialog.current?.open) dialog.current.close();
+  }, [topic]);
   async function enroll() {
     setStatus(t(text("Đang lưu lộ trình…", "Saving plan…")), "info", true);
     try {
@@ -70,6 +78,27 @@ export default function DsaRoadmap() {
   const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   return (
     <section className="dsa-roadmap">
+      {selected && !topic && (
+        <p role="status">
+          {t(
+            text(
+              "Không tìm thấy chủ đề này.",
+              "This topic could not be found.",
+            ),
+          )}{" "}
+          <button
+            onClick={() =>
+              setParams((current) => {
+                const next = new URLSearchParams(current);
+                next.delete("topic");
+                return next;
+              })
+            }
+          >
+            {t(text("Xem lộ trình", "View roadmap"))}
+          </button>
+        </p>
+      )}
       <p role={transient ? undefined : "status"}>{transient ? "" : status}</p>
       <p id="dsa-gesture-help" className="sr-only">
         {t(
@@ -79,6 +108,17 @@ export default function DsaRoadmap() {
           ),
         )}
       </p>
+      <StateNotice
+        error={progress.error}
+        retry={() => void progress.reload()}
+      />
+      {progress.data && (
+        <p>
+          <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/progress">
+            {t(text("Xem tiến độ của tôi", "View my progress"))}
+          </Link>
+        </p>
+      )}
       <div className="dsa-layout">
         <div
           className="dsa-canvas"
@@ -119,7 +159,7 @@ export default function DsaRoadmap() {
                 key={n.topic}
                 className="dsa-topic"
                 style={{ left: n.x, top: n.y }}
-                onClick={() => setParams({ topic: n.topic })}
+                onClick={() => { trackAction("topic_select"); setParams({ topic: n.topic }); }}
               >
                 <strong>{t(topicLabels[n.topic]!)}</strong>
                 <span className="dsa-topic-line" aria-hidden="true" />
@@ -177,17 +217,25 @@ export default function DsaRoadmap() {
               value={set}
               onChange={(e) => setSet(e.target.value as DsaSet)}
             >
-              <option value="neetcode150">{t(text("Nền tảng 150", "Core 150"))}</option>
-              <option value="blind75">{t(text("Cốt lõi 75", "Essentials 75"))}</option>
+              <option value="neetcode150">
+                {t(text("Nền tảng 150", "Core 150"))}
+              </option>
+              <option value="blind75">
+                {t(text("Cốt lõi 75", "Essentials 75"))}
+              </option>
               <option value="all">
                 {t(text("Tất cả bài tập", "All exercises"))} (
                 {problemsFor("all").length})
               </option>
             </select>
             {user && !user.isAnonymous && (
-              <button className="dsa-enroll-button" onClick={() => void enroll()}>{t(text("Bắt đầu lộ trình", "Start learning"))}</button>
+              <button
+                className="dsa-enroll-button"
+                onClick={() => void enroll()}
+              >
+                {t(text("Bắt đầu lộ trình", "Start learning"))}
+              </button>
             )}
-
           </section>
 
           <section className="dsa-calendar">
@@ -265,7 +313,13 @@ export default function DsaRoadmap() {
         onClick={(e) => {
           if (e.target !== e.currentTarget) return;
           const bounds = e.currentTarget.getBoundingClientRect();
-          if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) close();
+          if (
+            e.clientX < bounds.left ||
+            e.clientX > bounds.right ||
+            e.clientY < bounds.top ||
+            e.clientY > bounds.bottom
+          )
+            close();
         }}
         onCancel={(e) => {
           e.preventDefault();
@@ -287,38 +341,12 @@ export default function DsaRoadmap() {
         <p className="topic-count">
           {rows.length}{" "}
           {t(
-            text("bài tham chiếu · Tiến độ chưa xác minh", "reference problems · Progress unverified"),
+            text(
+              "bài tham chiếu · Tiến độ chưa xác minh",
+              "reference problems · Progress unverified",
+            ),
           )}
         </p>
-        <h3>{t(text("Kiến thức tiên quyết", "Prerequisites"))}</h3>
-        <div className="prerequisite-cards">
-          {topic?.parents.length ? (
-            topic.parents.map((p) => (
-              <button key={p} onClick={() => setParams({ topic: p })}>
-                {t(topicLabels[p]!)}
-                <small>{t(text("Chủ đề trước", "Previous topic"))} →</small>
-              </button>
-            ))
-          ) : (
-            <Link to="/learn/request-window">
-              {t(
-                text(
-                  "Duyệt mảng & ranh giới cửa sổ",
-                  "Array iteration & window boundaries",
-                ),
-              )}
-              <small>
-                {t(
-                  text(
-                    "Bài Satsunic · Đang phát triển",
-                    "Satsunic lesson · Work in progress",
-                  ),
-                )}{" "}
-                →
-              </small>
-            </Link>
-          )}
-        </div>
         <div className="dsa-table-wrap">
           <table>
             <thead>
@@ -342,13 +370,20 @@ export default function DsaRoadmap() {
                       text("Chưa có kết quả được chấm", "No graded result"),
                     )}
                   >
-                    ○
+                    {progress.data
+                      ? t(
+                          practiceLabels[
+                            progress.data.statuses[p.slug]?.status ??
+                              "NOT_STARTED"
+                          ],
+                        )
+                      : "○"}
                   </td>
                   <td>
                     <BookmarkButton slug={p.slug} />
                   </td>
                   <td>
-                    <Link to={`/practice/${p.slug}`}>{p.title}</Link>
+                    <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to={`/practice/${p.slug}`}>{p.title}</Link>
                   </td>
                   <td>
                     <span className="difficulty">
@@ -371,6 +406,7 @@ export default function DsaRoadmap() {
           </table>
         </div>
       </dialog>
+      <PublishedDsaCatalogLinks />
     </section>
   );
 }

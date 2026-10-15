@@ -1,0 +1,3949 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "tests/design/recaptcha-risk-v1.config.ts"
+    ],
+    "configFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/design/recaptcha-risk-v1.config.ts",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/design",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/recaptcha-risk-v1-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/design",
+        "testIgnore": [],
+        "testMatch": [
+          "recaptcha-risk-v1.spec.ts"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/private/tmp/recaptcha-risk-v1-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/design",
+        "testIgnore": [],
+        "testMatch": [
+          "recaptcha-risk-v1.spec.ts"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/private/tmp/recaptcha-risk-v1-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/design",
+        "testIgnore": [],
+        "testMatch": [
+          "recaptcha-risk-v1.spec.ts"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": {
+      "command": "python3 -m http.server 4399 --bind 127.0.0.1 --directory docs/design",
+      "cwd": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/",
+      "url": "http://127.0.0.1:4399/recaptcha-risk-v1.html",
+      "reuseExistingServer": false,
+      "timeout": 15000,
+      "stdout": "ignore",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "recaptcha-risk-v1.spec.ts",
+      "file": "recaptcha-risk-v1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RP01 low-risk illustrative acknowledgement needs no modal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 528,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:00.739Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-aca5a82bdd9a058206a3",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "RP02 cancel cannot turn a risky intent into low risk",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 275,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:01.762Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-1a4c9a430611d3357de1",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "RP03 cancel while checking still requires verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 218,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:02.045Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-03ff5f18ddabdbe1e9cb",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "RP04 cancel retains exact user-authored draft and acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 252,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:02.270Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-a19d1d815a348c9719cb",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "RP05 check-result waits for an explicit simulated receipt outcome",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 195,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:02.528Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-c424afc24d7cba79b99c",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "RP06 cancel an unknown result recovers it without a new submission",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 228,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:02.729Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-3a7545eb5bbec83e7a54",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "RP07 dismiss an in-flight write recovers its unknown outcome",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:02.964Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-48baf439b2772049e131",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "RP08 cancel preserves limited restriction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:03.197Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-8197fe49419365111532",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 76,
+          "column": 3
+        },
+        {
+          "title": "RP09 cancel preserves offline restriction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:03.435Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-877bb0959d1508a5795e",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 76,
+          "column": 3
+        },
+        {
+          "title": "RP10 error retries verification only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 187,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:03.675Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-3e6972d1a548a5b4fd5d",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 85,
+          "column": 3
+        },
+        {
+          "title": "RP11 expired retries verification only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 186,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:03.867Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-4e0242f0dd69d0666125",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 85,
+          "column": 3
+        },
+        {
+          "title": "RP12 verification click is pending, never a contribution acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 195,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:04.060Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-d3473d1db01809cde991",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "RP13 contribution acknowledgement is required before send",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:04.261Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-05d1af45d3e73a9d1419",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 100,
+          "column": 1
+        },
+        {
+          "title": "RP14 keyboard Escape restores send focus and preserves risky intent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 121,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:04.494Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-f51a6afa1f703d684bb6",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "RP15 typed markup stays literal across recovery and locale changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 203,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:04.621Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-6c7a9fc2cf0db6f2420e",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "RP16 locale and theme changes retain the mounted form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 212,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:04.830Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-e562160773e19edf640c",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "RP17 preview makes no external requests and policy links are safe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 238,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:05.048Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-7180ae333ec2fc173ab7",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "RP18 reduced motion stops the pending spinner",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 115,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:05.291Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-976ec3ce152015cbeced",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 163,
+          "column": 1
+        },
+        {
+          "title": "RP19 pending hides every submit/retry action",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 131,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:05.413Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-b8b6bdd3a0afab5a1e79",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 169,
+          "column": 1
+        },
+        {
+          "title": "RP20 short landscape viewport keeps the modal within the visible iframe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 161,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:05.549Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-6c3208bf43781d523f6b",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "RP21 axe checks every rendered modal state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2295,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:05.716Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe-scope-dialog",
+                      "contentType": "application/json",
+                      "body": "W3sic3RhdGUiOiJjaGFsbGVuZ2UiLCJwYXNzZXMiOjE1LCJpbmNvbXBsZXRlIjpbImNvbG9yLWNvbnRyYXN0Il19LHsic3RhdGUiOiJjaGVja2luZyIsInBhc3NlcyI6MTgsImluY29tcGxldGUiOltdfSx7InN0YXRlIjoidmVyaWZ5aW5nIiwicGFzc2VzIjoxOCwiaW5jb21wbGV0ZSI6W119LHsic3RhdGUiOiJleHBpcmVkIiwicGFzc2VzIjoxNSwiaW5jb21wbGV0ZSI6W119LHsic3RhdGUiOiJlcnJvciIsInBhc3NlcyI6MTUsImluY29tcGxldGUiOlsiY29sb3ItY29udHJhc3QiXX0seyJzdGF0ZSI6Im9mZmxpbmUiLCJwYXNzZXMiOjE1LCJpbmNvbXBsZXRlIjpbXX0seyJzdGF0ZSI6ImxpbWl0ZWQiLCJwYXNzZXMiOjE1LCJpbmNvbXBsZXRlIjpbImNvbG9yLWNvbnRyYXN0Il19LHsic3RhdGUiOiJ1bmtub3duIiwicGFzc2VzIjoxNSwiaW5jb21wbGV0ZSI6WyJjb2xvci1jb250cmFzdCJdfSx7InN0YXRlIjoicmVjb3ZlcmluZyIsInBhc3NlcyI6MTgsImluY29tcGxldGUiOltdfV0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-2a7b4d3427db6666bbf9",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 190,
+          "column": 1
+        },
+        {
+          "title": "RP22 a hidden verify button hands keyboard focus to the pending heading",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 190,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:08.016Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-a99a6be8d7b97bc09814",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 201,
+          "column": 1
+        },
+        {
+          "title": "RP23 repeated cancel/reopen does not erase draft or create duplicate modal nodes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 979,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:08.212Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-d42c8fdf071fa532138d",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "RP24 explicit simulated committed receipt is the only recovery success",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 191,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:09.197Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-d1a32f2e1a3f00399ff1",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 214,
+          "column": 1
+        },
+        {
+          "title": "RP25 responsive VI/EN light/dark states and viewport bounds",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "layout_combinations",
+                  "description": "176"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3142,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:09.394Z",
+                  "annotations": [
+                    {
+                      "type": "layout_combinations",
+                      "description": "176"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-2b4098004a6295b33db1",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 221,
+          "column": 1
+        },
+        {
+          "title": "RP26 hidden verification activation cannot clear terminal or pending restrictions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 172,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:12.541Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-63d2979c650a4c000aed",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 263,
+          "column": 1
+        },
+        {
+          "title": "RP27 cancellation restores acknowledgement focus when send is disabled",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:12.719Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-07c289892fc4f3893443",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 271,
+          "column": 1
+        },
+        {
+          "title": "RP28 theme and locale changes never manufacture an acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 190,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:12.952Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-c87e9e332b1ca4be3db3",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 277,
+          "column": 1
+        },
+        {
+          "title": "RP29 reload starts the illustrative risk state consistently across engines",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 136,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:13.148Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-6c0607ee6d4caf235d87",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "RP30 failure headings explain the actual state instead of demanding verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 160,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:13.291Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-2102d99bd990025a7608",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 289,
+          "column": 1
+        },
+        {
+          "title": "RP31 returning to an unresolved result takes one explicit recovery click",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 294,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:13.456Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-ab4555faf3ff228b04fb",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 305,
+          "column": 1
+        },
+        {
+          "title": "RP32 passive editing and appearance changes never reopen a canceled challenge",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:13.755Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-95e5f9956b78a692283f",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 316,
+          "column": 1
+        },
+        {
+          "title": "RP33 ordinary low-risk reading and input do not show verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 123,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:14.070Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-1ee7d92bb088d3debee3",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 331,
+          "column": 1
+        },
+        {
+          "title": "RP34 repeated verification activation cannot restart a pending cycle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:14.199Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-0e6c06f3a43dc9dac0c2",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 340,
+          "column": 1
+        },
+        {
+          "title": "RP35 recovery CTA survives locale changes without losing the edited draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 233,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:14.489Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-815d4791dd98cff523c4",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 353,
+          "column": 1
+        },
+        {
+          "title": "RP36 checking an old result does not require acknowledging a new contribution",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 293,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:14.728Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-fc85f4bb39a26b87c159",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 366,
+          "column": 1
+        },
+        {
+          "title": "RP37 latest Feedcode brand and theme colors preserve readable primary actions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 202,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:15.027Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-9f0a6543d96fbe7ca4fe",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 381,
+          "column": 1
+        },
+        {
+          "title": "RP01 low-risk illustrative acknowledgement needs no modal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1351,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:15.683Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-7cda52d81bba6fbbbef7",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "RP02 cancel cannot turn a risky intent into low risk",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 356,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:18.319Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-3f8133893a8809e6d3bd",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "RP03 cancel while checking still requires verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 363,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:18.682Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-65fff76455d6c3a62d5e",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "RP04 cancel retains exact user-authored draft and acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 370,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:19.051Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-01374fbbdfdb4193d24a",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "RP05 check-result waits for an explicit simulated receipt outcome",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 302,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:19.426Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-739e6cd71e617a8ee2f8",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "RP06 cancel an unknown result recovers it without a new submission",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 341,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:19.734Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-70008be184d83f33a366",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "RP07 dismiss an in-flight write recovers its unknown outcome",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 351,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:20.082Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-541d9f446c92b0c10c57",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "RP08 cancel preserves limited restriction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 348,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:20.440Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-a18aa554c247c4d8d2cc",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 76,
+          "column": 3
+        },
+        {
+          "title": "RP09 cancel preserves offline restriction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 385,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:20.794Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-9c105da66993e9e76d2c",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 76,
+          "column": 3
+        },
+        {
+          "title": "RP10 error retries verification only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 662,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:21.186Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-aede149707d1317be1db",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 85,
+          "column": 3
+        },
+        {
+          "title": "RP11 expired retries verification only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 307,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:21.854Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-1bad8b2475a0128267f0",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 85,
+          "column": 3
+        },
+        {
+          "title": "RP12 verification click is pending, never a contribution acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 303,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:22.167Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-b9de91bb9f34baef61be",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "RP13 contribution acknowledgement is required before send",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 338,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:22.475Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-40e978f445c467800172",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 100,
+          "column": 1
+        },
+        {
+          "title": "RP14 keyboard Escape restores send focus and preserves risky intent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 274,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:22.819Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-c61b97917ecdaf1bed77",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "RP15 typed markup stays literal across recovery and locale changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 333,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:23.099Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-0fb428ef8c023dba579c",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "RP16 locale and theme changes retain the mounted form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 337,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:23.438Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-bc3548828581b77eec35",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "RP17 preview makes no external requests and policy links are safe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 388,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:23.781Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-4dcd669312fe1af24503",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "RP18 reduced motion stops the pending spinner",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 271,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:24.174Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-ddfda05dcc627c7febb5",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 163,
+          "column": 1
+        },
+        {
+          "title": "RP19 pending hides every submit/retry action",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 288,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:24.452Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-556d03f5c0899af33e2e",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 169,
+          "column": 1
+        },
+        {
+          "title": "RP20 short landscape viewport keeps the modal within the visible iframe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 831,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:24.746Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-e7c26d1e29efbc41e096",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "RP21 axe checks every rendered modal state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4332,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:25.583Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe-scope-dialog",
+                      "contentType": "application/json",
+                      "body": "W3sic3RhdGUiOiJjaGFsbGVuZ2UiLCJwYXNzZXMiOjE1LCJpbmNvbXBsZXRlIjpbImNvbG9yLWNvbnRyYXN0Il19LHsic3RhdGUiOiJjaGVja2luZyIsInBhc3NlcyI6MTgsImluY29tcGxldGUiOltdfSx7InN0YXRlIjoidmVyaWZ5aW5nIiwicGFzc2VzIjoxOCwiaW5jb21wbGV0ZSI6W119LHsic3RhdGUiOiJleHBpcmVkIiwicGFzc2VzIjoxNSwiaW5jb21wbGV0ZSI6W119LHsic3RhdGUiOiJlcnJvciIsInBhc3NlcyI6MTUsImluY29tcGxldGUiOlsiY29sb3ItY29udHJhc3QiXX0seyJzdGF0ZSI6Im9mZmxpbmUiLCJwYXNzZXMiOjE1LCJpbmNvbXBsZXRlIjpbXX0seyJzdGF0ZSI6ImxpbWl0ZWQiLCJwYXNzZXMiOjE1LCJpbmNvbXBsZXRlIjpbImNvbG9yLWNvbnRyYXN0Il19LHsic3RhdGUiOiJ1bmtub3duIiwicGFzc2VzIjoxNSwiaW5jb21wbGV0ZSI6WyJjb2xvci1jb250cmFzdCJdfSx7InN0YXRlIjoicmVjb3ZlcmluZyIsInBhc3NlcyI6MTgsImluY29tcGxldGUiOltdfV0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-6ea3cb0c6a926dd0003d",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 190,
+          "column": 1
+        },
+        {
+          "title": "RP22 a hidden verify button hands keyboard focus to the pending heading",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 299,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:29.920Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-9a318378feb115a09c5a",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 201,
+          "column": 1
+        },
+        {
+          "title": "RP23 repeated cancel/reopen does not erase draft or create duplicate modal nodes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1098,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:30.224Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-8b09d80aebd778dc3bfd",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "RP24 explicit simulated committed receipt is the only recovery success",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 300,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:31.328Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-1ab4ebe50b0164a34881",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 214,
+          "column": 1
+        },
+        {
+          "title": "RP25 responsive VI/EN light/dark states and viewport bounds",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "layout_combinations",
+                  "description": "176"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4297,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:31.633Z",
+                  "annotations": [
+                    {
+                      "type": "layout_combinations",
+                      "description": "176"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-1bb4cb4b2c124598fc24",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 221,
+          "column": 1
+        },
+        {
+          "title": "RP26 hidden verification activation cannot clear terminal or pending restrictions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 379,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:35.938Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-a1c7b71969c056ee1a0b",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 263,
+          "column": 1
+        },
+        {
+          "title": "RP27 cancellation restores acknowledgement focus when send is disabled",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 534,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:36.328Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-8a5f677576017b7e007c",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 271,
+          "column": 1
+        },
+        {
+          "title": "RP28 theme and locale changes never manufacture an acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 330,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:36.868Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-0adfaed2f2290c686999",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 277,
+          "column": 1
+        },
+        {
+          "title": "RP29 reload starts the illustrative risk state consistently across engines",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:37.205Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-75b11c250d8dff49ac90",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "RP30 failure headings explain the actual state instead of demanding verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 762,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:37.520Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-8ae49aa71d58c07433ed",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 289,
+          "column": 1
+        },
+        {
+          "title": "RP31 returning to an unresolved result takes one explicit recovery click",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 481,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:38.289Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-3d24483c135d3a0f6a66",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 305,
+          "column": 1
+        },
+        {
+          "title": "RP32 passive editing and appearance changes never reopen a canceled challenge",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 424,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:38.775Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-67c692baec800e2e16fc",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 316,
+          "column": 1
+        },
+        {
+          "title": "RP33 ordinary low-risk reading and input do not show verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 289,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:39.204Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-7232caa975c857202457",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 331,
+          "column": 1
+        },
+        {
+          "title": "RP34 repeated verification activation cannot restart a pending cycle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 412,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:39.499Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-e966d864cb26256f6a00",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 340,
+          "column": 1
+        },
+        {
+          "title": "RP35 recovery CTA survives locale changes without losing the edited draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 368,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:39.917Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-c708a56f2f4849e9ee8c",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 353,
+          "column": 1
+        },
+        {
+          "title": "RP36 checking an old result does not require acknowledging a new contribution",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 393,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:40.291Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-8d551fa468fc9ba79870",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 366,
+          "column": 1
+        },
+        {
+          "title": "RP37 latest Feedcode brand and theme colors preserve readable primary actions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 387,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:40.689Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-c24c21e3ba62a9cd9eea",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 381,
+          "column": 1
+        },
+        {
+          "title": "RP01 low-risk illustrative acknowledgement needs no modal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2035,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:41.722Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-70ba5f74da376f73ade4",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "RP02 cancel cannot turn a risky intent into low risk",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 374,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:44.500Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-24850701ae2ac18b493c",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "RP03 cancel while checking still requires verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 387,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:44.883Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-0d0ac85fa2b325984696",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "RP04 cancel retains exact user-authored draft and acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 411,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:45.281Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-3588c8c1268bf87c16ee",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "RP05 check-result waits for an explicit simulated receipt outcome",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:45.698Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-3029c08df68efdf838b7",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "RP06 cancel an unknown result recovers it without a new submission",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 329,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:46.014Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-6c7fd0c690eaeaa9799e",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "RP07 dismiss an in-flight write recovers its unknown outcome",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 335,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:46.350Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-5859c4574e38be4173d9",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "RP08 cancel preserves limited restriction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 345,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:46.692Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-52b74a48b10258e21c30",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 76,
+          "column": 3
+        },
+        {
+          "title": "RP09 cancel preserves offline restriction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 341,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:47.043Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-54dc10c4eb43c23fa6d2",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 76,
+          "column": 3
+        },
+        {
+          "title": "RP10 error retries verification only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 292,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:47.394Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-8dced891063e0f2c0ad4",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 85,
+          "column": 3
+        },
+        {
+          "title": "RP11 expired retries verification only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 306,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:47.693Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-cf9a5982b2a1c035704d",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 85,
+          "column": 3
+        },
+        {
+          "title": "RP12 verification click is pending, never a contribution acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 301,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:48.007Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-90cfe4f31620265931fe",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "RP13 contribution acknowledgement is required before send",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 338,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:48.314Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-8591dfebb218d564a89f",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 100,
+          "column": 1
+        },
+        {
+          "title": "RP14 keyboard Escape restores send focus and preserves risky intent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 272,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:48.664Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-338aa7209c00a6f550ce",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "RP15 typed markup stays literal across recovery and locale changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 342,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:48.942Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-adcc57695e08c27392f9",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "RP16 locale and theme changes retain the mounted form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 333,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:49.291Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-f553738a495983f1bc6a",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "RP17 preview makes no external requests and policy links are safe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 362,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:49.631Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-49cc6137f0de391fb39c",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "RP18 reduced motion stops the pending spinner",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 262,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:49.999Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-21c6da1332d3e71750a9",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 163,
+          "column": 1
+        },
+        {
+          "title": "RP19 pending hides every submit/retry action",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 274,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:50.267Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-1a170003184b32485e7f",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 169,
+          "column": 1
+        },
+        {
+          "title": "RP20 short landscape viewport keeps the modal within the visible iframe",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 328,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:50.547Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-0cc4f12ae1b48378dc26",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "RP21 axe checks every rendered modal state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3486,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:50.881Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe-scope-dialog",
+                      "contentType": "application/json",
+                      "body": "W3sic3RhdGUiOiJjaGFsbGVuZ2UiLCJwYXNzZXMiOjE1LCJpbmNvbXBsZXRlIjpbImNvbG9yLWNvbnRyYXN0Il19LHsic3RhdGUiOiJjaGVja2luZyIsInBhc3NlcyI6MTgsImluY29tcGxldGUiOltdfSx7InN0YXRlIjoidmVyaWZ5aW5nIiwicGFzc2VzIjoxOCwiaW5jb21wbGV0ZSI6W119LHsic3RhdGUiOiJleHBpcmVkIiwicGFzc2VzIjoxNSwiaW5jb21wbGV0ZSI6W119LHsic3RhdGUiOiJlcnJvciIsInBhc3NlcyI6MTUsImluY29tcGxldGUiOlsiY29sb3ItY29udHJhc3QiXX0seyJzdGF0ZSI6Im9mZmxpbmUiLCJwYXNzZXMiOjE1LCJpbmNvbXBsZXRlIjpbXX0seyJzdGF0ZSI6ImxpbWl0ZWQiLCJwYXNzZXMiOjE1LCJpbmNvbXBsZXRlIjpbImNvbG9yLWNvbnRyYXN0Il19LHsic3RhdGUiOiJ1bmtub3duIiwicGFzc2VzIjoxNSwiaW5jb21wbGV0ZSI6WyJjb2xvci1jb250cmFzdCJdfSx7InN0YXRlIjoicmVjb3ZlcmluZyIsInBhc3NlcyI6MTgsImluY29tcGxldGUiOltdfV0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-fe95430bde172c3eca2a",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 190,
+          "column": 1
+        },
+        {
+          "title": "RP22 a hidden verify button hands keyboard focus to the pending heading",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 314,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:54.373Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-05eaf0605073226f90a3",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 201,
+          "column": 1
+        },
+        {
+          "title": "RP23 repeated cancel/reopen does not erase draft or create duplicate modal nodes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1096,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:54.693Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-81a7e0220c659a5c597b",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "RP24 explicit simulated committed receipt is the only recovery success",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 307,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:55.795Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-d80f8c6f8720070c046d",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 214,
+          "column": 1
+        },
+        {
+          "title": "RP25 responsive VI/EN light/dark states and viewport bounds",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "layout_combinations",
+                  "description": "176"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3243,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:56.108Z",
+                  "annotations": [
+                    {
+                      "type": "layout_combinations",
+                      "description": "176"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-f4a34b5c24b37686c033",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 221,
+          "column": 1
+        },
+        {
+          "title": "RP26 hidden verification activation cannot clear terminal or pending restrictions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 336,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:59.358Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-32c8afe3ec70c6f2dccc",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 263,
+          "column": 1
+        },
+        {
+          "title": "RP27 cancellation restores acknowledgement focus when send is disabled",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 323,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:07:59.700Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-f83483a9aa95aadf491d",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 271,
+          "column": 1
+        },
+        {
+          "title": "RP28 theme and locale changes never manufacture an acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 320,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:08:00.030Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-ba1494bc0771924299f6",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 277,
+          "column": 1
+        },
+        {
+          "title": "RP29 reload starts the illustrative risk state consistently across engines",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 287,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:08:00.357Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-7f5bdd26c5fd24c4189f",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "RP30 failure headings explain the actual state instead of demanding verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 325,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:08:00.651Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-9bf7cd96a7478f86b48d",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 289,
+          "column": 1
+        },
+        {
+          "title": "RP31 returning to an unresolved result takes one explicit recovery click",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 478,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:08:00.985Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-8adb2f3a70163ea03015",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 305,
+          "column": 1
+        },
+        {
+          "title": "RP32 passive editing and appearance changes never reopen a canceled challenge",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 442,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:08:01.469Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-49a364610caf261a593d",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 316,
+          "column": 1
+        },
+        {
+          "title": "RP33 ordinary low-risk reading and input do not show verification",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 269,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:08:01.918Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-8cd5092310caaa69ab5e",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 331,
+          "column": 1
+        },
+        {
+          "title": "RP34 repeated verification activation cannot restart a pending cycle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 389,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:08:02.194Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-41c1f20475475d5dd350",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 340,
+          "column": 1
+        },
+        {
+          "title": "RP35 recovery CTA survives locale changes without losing the edited draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 360,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:08:02.589Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-ff7ce02275d85da02358",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 353,
+          "column": 1
+        },
+        {
+          "title": "RP36 checking an old result does not require acknowledging a new contribution",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 416,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:08:02.955Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-416efbf579d27c2f17f6",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 366,
+          "column": 1
+        },
+        {
+          "title": "RP37 latest Feedcode brand and theme colors preserve readable primary actions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 344,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T05:08:03.377Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9968b87353116ae9756a-c020134cc278eab4f640",
+          "file": "recaptcha-risk-v1.spec.ts",
+          "line": 381,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T05:07:00.032Z",
+    "duration": 63722.566,
+    "expected": 111,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

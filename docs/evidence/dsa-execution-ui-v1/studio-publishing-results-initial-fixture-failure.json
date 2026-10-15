@@ -1,0 +1,289 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=/private/tmp/feedcode-editorial-sdk.config.cjs"
+    ],
+    "configFile": "/private/tmp/feedcode-editorial-sdk.config.cjs",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/feedcode-editorial-sdk-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "dsa-studio-publishing.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/dsa-execution-ui-v1/studio-publishing-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "dsa-studio-publishing.spec.ts",
+      "file": "dsa-studio-publishing.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "genuine twoactor StudioSDK lostACK/reload/exactretry then STAGED/PROMOTED and bound entrylinks",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 46562,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'DSA publishing', exact: true })\nExpected: visible\nTimeout: 45000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'DSA publishing', exact: true }) with timeout 45000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'DSA publishing', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'DSA publishing', exact: true })\nExpected: visible\nTimeout: 45000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'DSA publishing', exact: true }) with timeout 45000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'DSA publishing', exact: true })\u001b[22m\n\n    at login (/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts:41:84)\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts:53:3",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                      "column": 84,
+                      "line": 41
+                    },
+                    "snippet": "  39 |   await page.evaluate(async role => { const modulePath = \"/__owned-auth.ts\"; const m = await import(/* @vite-ignore */ modulePath); await m.signInRole(role); }, role);\n  40 |   await page.goto(origin + \"/studio?view=dsa-publishing\");\n> 41 |   await expect(page.getByRole(\"heading\", { name: \"DSA publishing\", exact: true })).toBeVisible();\n     |                                                                                    ^\n  42 | }\n  43 | async function admit(page: import(\"@playwright/test\").Page) {\n  44 |   await page.getByLabel(\"Approved manifest\", { exact: true }).setInputFiles(join(runtime!, \"synthetic-manifest.json\"));"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                        "column": 84,
+                        "line": 41
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'DSA publishing', exact: true })\nExpected: visible\nTimeout: 45000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'DSA publishing', exact: true }) with timeout 45000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'DSA publishing', exact: true })\u001b[22m\n\n\n  39 |   await page.evaluate(async role => { const modulePath = \"/__owned-auth.ts\"; const m = await import(/* @vite-ignore */ modulePath); await m.signInRole(role); }, role);\n  40 |   await page.goto(origin + \"/studio?view=dsa-publishing\");\n> 41 |   await expect(page.getByRole(\"heading\", { name: \"DSA publishing\", exact: true })).toBeVisible();\n     |                                                                                    ^\n  42 | }\n  43 | async function admit(page: import(\"@playwright/test\").Page) {\n  44 |   await page.getByLabel(\"Approved manifest\", { exact: true }).setInputFiles(join(runtime!, \"synthetic-manifest.json\"));\n    at login (/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts:41:84)\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts:53:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.197Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.error] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RPC_ERROR HTTP error has no status\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.198Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d70248f failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.199Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d702492 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.199Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d702490 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.199Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d702491 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.199Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d70248b failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.199Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d70248c failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.199Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d702489 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.199Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d702493 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.199Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d70248a failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.199Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d70248e failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.199Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d702488 failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    },
+                    {
+                      "text": "3:47:01 PM [vite] (client) [console.warn] [2026-10-14T20:47:01.199Z]  @firebase/firestore: Firestore (12.19.0_lite): RestConnection RPC 'BatchGetDocuments' 0x7d70248d failed with error:  {\"code\":\"unknown\",\"name\":\"FirebaseError\"} url:  http://127.0.0.1:28713/v1/projects/demo-editorial-ui/databases/(default)/documents:batchGet?key=demo-not-a-secret request: {\"documents\":[\"projects/demo-editorial-ui/databases/(default)/documents/publicSiteConfig/current\"]}\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-14T20:46:59.097Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-editorial-sdk-results/dsa-studio-publishing-genu-d469e-OMOTED-and-bound-entrylinks-chromium/error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-editorial-sdk-results/dsa-studio-publishing-genu-d469e-OMOTED-and-bound-entrylinks-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                    "column": 84,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "005000d2302654266883-af0a7425edf249434273",
+          "file": "dsa-studio-publishing.spec.ts",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "mobileVI keyboard/zoom/Axe and invalid localmanifest failclosed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/dsa-studio-publishing.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T20:47:46.437Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "005000d2302654266883-ab7e42e14dc7fcc1248a",
+          "file": "dsa-studio-publishing.spec.ts",
+          "line": 96,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-14T20:46:58.547Z",
+    "duration": 47957.93,
+    "expected": 0,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

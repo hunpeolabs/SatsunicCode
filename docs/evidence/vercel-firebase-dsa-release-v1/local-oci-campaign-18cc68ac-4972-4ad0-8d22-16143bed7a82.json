@@ -1,0 +1,25 @@
+{
+  "format": "feedcode-local-oci-correctness-evidence-v1",
+  "status": "BLOCKED_LOCAL_CGROUP_DELEGATION",
+  "scope": "LOCAL_FUNCTIONAL_EVIDENCE_NOT_PROVIDER_QUALIFICATION",
+  "startedAt": "2026-10-14T22:26:04.769Z",
+  "images": {
+    "json": "sha256:653cc23de43f8b504b487e8b169c5de878dcdb84ae95f5e77689a57e90490f21",
+    "native": "sha256:f09f9fbd891a8422046bdc53792b2375b6740ffbfd0be9a77de8623a16cc5da6"
+  },
+  "sourceEvidenceSha256": "182f2a19ed8a9b2d6ccaaee8bb6feff24349046a7a6dccbfb363073e05f7025c",
+  "tupleInventorySha256": "a6f83850b29734f39997483ad065681a7ad34b5992a0c543316ae301e74bb4ca",
+  "providerCalls": 0,
+  "rows": [],
+  "limits": [
+    "Docker/amd64 emulation wall time is not provider or full Run/Submit latency",
+    "No qualification records, progress or monetary settlement written"
+  ],
+  "preflight": {
+    "exitCode": 70,
+    "durationMs": 4090.624208,
+    "durationSeconds": 4.090624208,
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSha256": "b0b0412e339eb220263762bd41598503b298095278e2ad2dade8a935769f0e70"
+  }
+}

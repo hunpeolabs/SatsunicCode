@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-PROFILE-PROGRESS-v1",
+  "reviewer": "independent assurance_plan",
+  "cycle": 2,
+  "status": "BLOCKED",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "record_kind": "historical_reconstruction",
+  "record_note": "Reconstructed from this independent reviewer's prior held/finding handoffs. Recorded after the events; no immutable candidate or unexecuted test is fabricated for the historical cycle.",
+  "dimensions": {
+    "requirement_match": {
+      "status": "BLOCKED",
+      "summary": "One or more substantive source findings remained open in this cycle.",
+      "evidence_refs": [
+        "apps/web/src/features/Account.tsx — private saved/submission list state before the UID-keyed AccountContent boundary",
+        "apps/web/src/features/learner/ProgressDashboard.tsx — more() and accepted head reload",
+        "functions/src/progress.ts and functions/src/learner-profile.ts — transaction read ordering and command time",
+        "apps/web/src/features/learner/PracticeStatusControl.tsx and LegacyProgress.tsx — ABORTED recovery"
+      ]
+    },
+    "security": {
+      "status": "BLOCKED",
+      "summary": "One or more substantive source findings remained open in this cycle.",
+      "evidence_refs": [
+        "apps/web/src/features/Account.tsx — private saved/submission list state before the UID-keyed AccountContent boundary",
+        "apps/web/src/features/learner/ProgressDashboard.tsx — more() and accepted head reload",
+        "functions/src/progress.ts and functions/src/learner-profile.ts — transaction read ordering and command time",
+        "apps/web/src/features/learner/PracticeStatusControl.tsx and LegacyProgress.tsx — ABORTED recovery"
+      ]
+    },
+    "code_quality": {
+      "status": "BLOCKED",
+      "summary": "One or more substantive source findings remained open in this cycle.",
+      "evidence_refs": [
+        "apps/web/src/features/Account.tsx — private saved/submission list state before the UID-keyed AccountContent boundary",
+        "apps/web/src/features/learner/ProgressDashboard.tsx — more() and accepted head reload",
+        "functions/src/progress.ts and functions/src/learner-profile.ts — transaction read ordering and command time",
+        "apps/web/src/features/learner/PracticeStatusControl.tsx and LegacyProgress.tsx — ABORTED recovery"
+      ]
+    },
+    "failure_paths": {
+      "status": "BLOCKED",
+      "summary": "One or more substantive source findings remained open in this cycle.",
+      "evidence_refs": [
+        "apps/web/src/features/Account.tsx — private saved/submission list state before the UID-keyed AccountContent boundary",
+        "apps/web/src/features/learner/ProgressDashboard.tsx — more() and accepted head reload",
+        "functions/src/progress.ts and functions/src/learner-profile.ts — transaction read ordering and command time",
+        "apps/web/src/features/learner/PracticeStatusControl.tsx and LegacyProgress.tsx — ABORTED recovery"
+      ]
+    },
+    "error_handling": {
+      "status": "BLOCKED",
+      "summary": "One or more substantive source findings remained open in this cycle.",
+      "evidence_refs": [
+        "apps/web/src/features/Account.tsx — private saved/submission list state before the UID-keyed AccountContent boundary",
+        "apps/web/src/features/learner/ProgressDashboard.tsx — more() and accepted head reload",
+        "functions/src/progress.ts and functions/src/learner-profile.ts — transaction read ordering and command time",
+        "apps/web/src/features/learner/PracticeStatusControl.tsx and LegacyProgress.tsx — ABORTED recovery"
+      ]
+    },
+    "product_language": {
+      "status": "NOT_RUN",
+      "summary": "Complete final acceptance remained pending current browser/content evidence; substantive source findings below required correction.",
+      "evidence_refs": []
+    },
+    "production_readiness": {
+      "status": "NOT_RUN",
+      "summary": "Complete final acceptance remained pending current browser/content evidence; substantive source findings below required correction.",
+      "evidence_refs": []
+    },
+    "trade_offs": {
+      "status": "NOT_RUN",
+      "summary": "Complete final acceptance remained pending current browser/content evidence; substantive source findings below required correction.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "id": "PP-F01",
+      "severity": "HIGH",
+      "location": "apps/web/src/features/Account.tsx — private saved/submission list state before the UID-keyed AccountContent boundary",
+      "problem": "A direct A-to-B authentication replacement retained A's private list state for the first B render; effect-time clearing happened after that render.",
+      "production_impact": "A shared browser could briefly display another account's saved/submission rows under the newly active account.",
+      "evidence": "Source showed rows/cursor owned by a component reused across UIDs. The new direct replacement E2E asserts removal of A's row and replacement of the private list DOM.",
+      "recommended_correction": "Key the entire private AccountContent state boundary by authenticated UID and retain asynchronous ownership fences.",
+      "status_at_cycle": "OPEN"
+    },
+    {
+      "id": "PP-F02",
+      "severity": "MEDIUM",
+      "location": "apps/web/src/features/learner/ProgressDashboard.tsx — more() and accepted head reload",
+      "problem": "An old in-flight history page could append after a refreshed first page and advance the old cursor.",
+      "production_impact": "Newer events inserted during pagination could leave an unreachable gap in visible history.",
+      "evidence": "With 30 events, hold page two, insert five events, refresh the head, then release the old page; the prior cursor could skip five records.",
+      "recommended_correction": "Invalidate outstanding pages by a history generation and reset paging/cursor when an accepted head arrives; verify all 35 records remain reachable.",
+      "status_at_cycle": "OPEN"
+    },
+    {
+      "id": "PP-F03",
+      "severity": "MEDIUM",
+      "location": "functions/src/progress.ts and functions/src/learner-profile.ts — transaction read ordering and command time",
+      "problem": "Progress read quota before profile while profile saves read profile before quota; progress time was captured before the shared serializing read.",
+      "production_impact": "Concurrent profile/progress commands could incur avoidable lock contention; a command delayed across midnight could derive an earlier calendar day than a command serialized before it.",
+      "evidence": "Source-derived lock-order/time-order risk. No production deadlock was reproduced and production concurrency mode is unverified. The final real-callable concurrency test verifies both updates, quota two, one milestone and matching day/summary.",
+      "recommended_correction": "Use receipt → profile → item → quota → aggregates consistently, and derive command time after the quota read in each transaction attempt.",
+      "status_at_cycle": "OPEN",
+      "primary_reference": "https://firebase.google.com/docs/firestore/transaction-data-contention"
+    },
+    {
+      "id": "PP-F04",
+      "severity": "MEDIUM",
+      "location": "apps/web/src/features/learner/PracticeStatusControl.tsx and LegacyProgress.tsx — ABORTED recovery",
+      "problem": "Generic Retry resubmitted the frozen stale revision after a CAS conflict.",
+      "production_impact": "The visible recovery action guaranteed another conflict instead of allowing the learner to load current progress.",
+      "evidence": "The ABORTED branch retained original intent/revision and offered the generic command retry. Final browser recovery tests assert Retry is absent and Load latest is available.",
+      "recommended_correction": "Use Load latest for conflicts; suppress command Retry for terminal input/auth/access failures while preserving exact-command retry for uncertain outcomes.",
+      "status_at_cycle": "OPEN"
+    }
+  ],
+  "residual_risks": [],
+  "limitations": [
+    "Historical source finding locations identify the reviewed path/symbol rather than inventing a lost intermediate line number.",
+    "Production lock behavior was a source-derived risk, not a reproduced production incident."
+  ]
+}

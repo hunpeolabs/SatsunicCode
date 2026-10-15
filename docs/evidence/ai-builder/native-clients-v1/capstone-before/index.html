@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Mini Helpdesk · Capstone</title
+  ><link rel="stylesheet" href="/style.css" />
+  <main>
+    <header>
+      <h1>Mini Helpdesk</h1>
+      <select aria-label="Language" id="language">
+        <option value="vi">Tiếng Việt</option>
+        <option value="en">English</option>
+      </select>
+    </header>
+    <p id="notice"></p>
+    <section id="login">
+      <h2 id="login-heading"></h2>
+      <p id="account-note" role="status"></p>
+      <label for="owner" id="owner-label"></label
+      ><select id="owner" aria-describedby="account-note">
+        <option value="mai">Mai</option>
+        <option value="nam">Nam</option></select
+      ><label for="password" id="password-label"></label
+      ><input
+        id="password"
+        type="password"
+        value="lab-only"
+        autocomplete="current-password"
+      /><button id="signin"></button>
+    </section>
+    <section id="workspace" hidden>
+      <p id="identity"></p>
+      <button id="signout"></button>
+      <form id="create">
+        <label for="title" id="title-label"></label
+        ><input id="title" maxlength="160" autocomplete="off" /><button
+          id="submit"
+        ></button>
+      </form>
+      <button id="reconcile"></button><button id="fault"></button>
+      <h2 id="tickets-heading"></h2>
+      <ul id="tickets"></ul>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="/app.mjs"></script>
+</html>

@@ -1,0 +1,78 @@
+{
+  "observedAt": "2026-10-14T20:46:47.234689+00:00",
+  "status": "PREPARED_IN_AUTHENTICATED_UI_AWAITING_ACTION_TIME_APPROVAL",
+  "action": "Create named VCR OIDC policy allowing scoped GitHub workflow to exchange tokens for registry read/write",
+  "draft": {
+    "status": "EXACT_REVIEWABLE_POLICY_DRAFT_NOT_CREATED",
+    "name": "feedcode-dsa-main-release-vcr",
+    "provider": "GitHub Actions",
+    "githubAccount": "phamhungptithcm",
+    "repository": "SatsunicCode",
+    "repositoryId": "1403508327",
+    "workflow": ".github/workflows/release.yml",
+    "workflowRef": "phamhungptithcm/SatsunicCode/.github/workflows/release.yml@refs/heads/main",
+    "branch": "main",
+    "ref": "refs/heads/main",
+    "audience": "https://vercel.com/hunpeolabs/feedcode-dsa/release-registry",
+    "permission": "VCR_READ_WRITE_ONLY",
+    "projectScope": "SpecificProjects",
+    "projects": [
+      {
+        "teamId": "team_dtLGNjdUdVHnPLE22vOJlugW",
+        "projectId": "prj_4AsB83CJcDdimYUe6aqieEoOWoIt",
+        "name": "feedcode-dsa"
+      }
+    ],
+    "teamWideAccess": false,
+    "adapterExpiryRequirement": {
+      "minSeconds": 60,
+      "maxSeconds": 3600,
+      "operationSafetyMarginSeconds": 30
+    },
+    "jobEnvironment": "production",
+    "longLivedSecrets": false,
+    "registryRepos": [
+      "feedcode-json",
+      "feedcode-native"
+    ],
+    "privateRepoRequirement": true,
+    "workloadsOrUploadsAuthorizedByPolicyAlone": false,
+    "liveDeviceRefreshStateDirectory": "/private/tmp/first-release-vercel-auth-refresh",
+    "doNotRestartLiveDeviceRequest": true
+  },
+  "uiObserved": {
+    "team": "hunpeolabs",
+    "existingVcrPolicies": 0,
+    "policyName": "feedcode-dsa-main-release-vcr",
+    "provider": "GitHub Actions",
+    "issuer": "https://token.actions.githubusercontent.com",
+    "account": "phamhungptithcm",
+    "repository": "SatsunicCode",
+    "workflow": ".github/workflows/release.yml",
+    "branch": "main",
+    "audience": "https://vercel.com/hunpeolabs/feedcode-dsa/release-registry",
+    "access": "read-write:vcr",
+    "projectScope": "Specific Projects",
+    "project": "feedcode-dsa",
+    "finalAddClicked": false
+  },
+  "duration": "Policy persists until revoked; CI adapter accepts exchanged tokens60..3600seconds,30secondsafety margin, revokes/logout/cleansupatjobend. Actual provider issuedexpiry must be verified.",
+  "excludes": [
+    "Team-wide registry scope",
+    "Other repositories, workflows or branches",
+    "Public image access",
+    "Paidstart/upload permission without budget andtechnicalgates",
+    "Firebasehosting migration"
+  ],
+  "confirmationReason": "Computer-use policy requires action-time confirmation for new security-sensitive access; prior routine sign-in permission does not create this new OIDC policy",
+  "screenshots": {
+    "docs/evidence/first-production-release/vcr-policy-scope.jpg": "31e74b1e170f4d73fd79aea2b00599d82d5d397dbd8dbcc865ec08e55590809b",
+    "docs/evidence/first-production-release/vcr-policy-identity.jpg": "ee8e739fcc59f6e185a204c1b247990178262a528199867c2c7eb33a621ea35f"
+  },
+  "postApprovalChecks": [
+    "Read back createdpolicy exactconstraints andprojectscope",
+    "Reject unexpectedbroaderclaims beforeCIuse",
+    "BindpolicyID tofixedrepo/main/workflow/audienceadapter and verifyactualexchange separately"
+  ],
+  "cloudMutation": false
+}

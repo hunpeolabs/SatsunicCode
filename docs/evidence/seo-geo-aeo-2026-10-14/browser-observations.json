@@ -1,0 +1,37 @@
+{
+  "environment": "fresh isolated local production-mode build; not deployed acceptance",
+  "baseUrl": "http://127.0.0.1:5369",
+  "date": "2026-10-14",
+  "method": "Chrome via CUA read-only DOM inspection; six routes, plus settled projects and VI toggle",
+  "routes": [
+    "/",
+    "/roadmaps/dsa",
+    "/projects",
+    "/account",
+    "/studio",
+    "/seo-audit-missing-20261014"
+  ],
+  "common": {
+    "title": "Feedcode by HunpeoLabs",
+    "canonical": null,
+    "jsonLdCount": 0,
+    "ogImage": "https://satsuniccode.web.app/brand/feedcode/feedcode-social-1200x630.png"
+  },
+  "robots": {
+    "/account": "noindex, nofollow",
+    "/studio": null,
+    "/seo-audit-missing-20261014": null
+  },
+  "settledProjects": {
+    "enH1": "AI Builder Roadmap",
+    "viH1": "L\u1ed9 tr\u00ecnh AI Builder",
+    "viLang": "vi",
+    "viUrlUnchanged": true,
+    "descriptionStillEnglish": true,
+    "hreflangCount": 0
+  },
+  "limitations": [
+    "Initial projects/studio h1 counts were sampled before lazy settle; not treated as missing-heading defects.",
+    "No mobile, field CWV, complete publication inventory or authenticated workflow acceptance claimed."
+  ]
+}

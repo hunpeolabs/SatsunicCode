@@ -1,0 +1,11 @@
+# Exact operator preflight contract
+
+Root produced and independently checked `editorial-operator-preflight.json` against all three current manifest hashes and private approved actor mapping. Exact SHA256: `0a32c682346b871e3b9d9fcaa535c75dc521e45a6ecd4e261d09d82296569ae7`. Root owns only the allowed-hash slot in `apps/web/src/studio/dsa-publishing-preflight-pins.ts`; UI owns parser and publication behavior. Root has not changed UI publishing behavior.
+
+Packet format is `dsa-editorial-operator-preflight-v1`, project `satsuniccode`, status `INITIAL_BASELINE_ABSENT_VERIFIED`. One readTime `2026-10-14T20:35:13.499495Z`; no dispatch during read. `manifests` contains `{name, sha256, actionCount}` for original, execution-v1 and execution-v2, each3600actions. `actors` contains `{role, uidSha256}` for author-editor and independent-reviewer-publisher. `exactDocumentCount` is13050. `counts`: receipt10800, record900, pair450, pointer450, immutablePair450; every state ABSENT.
+
+`coverage` is the full exact-key inventory. Common fields: `kind`, `state`, `documentKeyHash`. Receipt entries additionally have `actorRole`, `requestId`, `manifest`, `commandHash`; baseline entries have `keySha256`. Neither document path nor raw UID is exported. `UNKNOWN` and `PRESENT_REQUIRES_RECONCILIATION` deny initial dispatch; absent-count/coverage errors also deny. Present receipt hashes are not reconciled by this initial-baseline packet.
+
+Hash the uploaded original UTF-8 bytes, not a reserialized object. A pinned exact hash approves only this observed baseline. Keep existing full source/real actor auth/current grants/provider qualification gates, durable client journal, exact replay/CAS and fresh details. Later publication activity invalidates an initial-absence assumption; never replay predecessor manifest commands to probe receipts. No checkbox or arbitrary uploaded JSON may replace the source pin.
+
+Current production allowlist is deliberately EMPTY until provider and exact-candidate technical gates pass. Preserve the reviewed baseline packet/hash, but do not treat its review as release authorization. UI fixtures may inject synthetic trust only in isolated tests; no production env/checkbox bypass. CI sets the exact source pin at the conditional release stage after those gates.

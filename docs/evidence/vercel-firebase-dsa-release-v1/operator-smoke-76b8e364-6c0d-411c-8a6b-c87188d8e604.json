@@ -1,0 +1,27 @@
+{
+  "recordedAt": "2026-10-14T23:34:19.294Z",
+  "packetSha256": "b9aa70864a3306d3e57b06cdef73ef00ffb556a7c023f5c1e68d00542cf2be7d",
+  "result": {
+    "scope": "REAL_SDK_SOURCE_PROFILE_SMOKE_NOT_FULL_DSA_QUALIFICATION",
+    "case": "json-python",
+    "measurementBoundary": "AFTER_OPERATOR_HOLD_CONSUME_THROUGH_CLEANUP",
+    "passed": false,
+    "cleanup": "ACKNOWLEDGED",
+    "failure": "QUALIFICATION_IO_UNCERTAIN",
+    "failedStage": "START",
+    "observabilityFailed": false,
+    "totalMs": 17026.651583,
+    "totalSeconds": 17.026651583,
+    "phasesMs": {
+      "create": 6334.7035,
+      "start": 828.5516669999997,
+      "stop": 5066.1639589999995
+    },
+    "grossHoldMicroUsd": 100000,
+    "money": "RESERVED_NOT_FINAL_COST",
+    "publicQualificationRecordsWritten": 0,
+    "learnerProgressWrites": 0
+  },
+  "providerMode": "ACTUAL_VERIFIED_SCOPE_SDK_CALLS",
+  "credentialValuesWritten": false
+}

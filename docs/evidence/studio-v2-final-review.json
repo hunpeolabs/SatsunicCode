@@ -1,0 +1,82 @@
+{
+  "task": "SATSCODE-STUDIO-V2-DESIGN",
+  "scope": "design prototype only; latest usable-release requirement is planned, implementation pending approval",
+  "decision": "PASSED_DESIGN_ONLY",
+  "applicationImplementation": "NOT_STARTED",
+  "usableReleaseRequest": "NOT_FULFILLED",
+  "production": "NOT_READY",
+  "intelligence": "DEGRADED",
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "CHANGES_REQUIRED",
+      "findings": [
+        "JS string newline escaping",
+        "default metadata caused revision change",
+        "validation button default submitted form",
+        "mobile chart labels scaled too small",
+        "new draft could inherit old editor fields"
+      ]
+    },
+    {
+      "cycle": 2,
+      "decision": "PASSED_DESIGN_ONLY",
+      "evidence": "studio-v2-browser.json; node --check; static isolation; rendered screenshots and 57-surface inventory",
+      "openDesignFindings": []
+    }
+  ],
+  "limitations": [
+    "actual backend/DB/security/concurrency tests not run",
+    "axe/screen reader/cross-browser/zoom not run",
+    "full CMS integration not implemented",
+    "no deployment or production readback"
+  ],
+  "latestUserAcceptance": "revised phase 1 usable content Studio requires explicit reviewed-plan approval",
+  "artifacts": [
+    {
+      "path": "docs/design/studio-v2.html",
+      "sha256": "b2dd54b1c6b4d2aba22567a199e377f047afc84ab8b9df46b1543778d81718e2",
+      "bytes": 50567
+    },
+    {
+      "path": "docs/design/studio-v2-content-inventory.json",
+      "sha256": "daa40e8c94006a2c322c848c949c8683a86e537576977f79d2764135e18e6825",
+      "bytes": 150789
+    },
+    {
+      "path": "docs/design/studio-v2-review.md",
+      "sha256": "be72d8d9543f603be6b4ec83f22843e557ea9974f1234b7d9ca3d1c9eb0c7db9",
+      "bytes": 7292
+    },
+    {
+      "path": "docs/plans/studio-v2-navbar.md",
+      "sha256": "83e18125ec60b0563910474491fa92ba07f15af7ce8ab2b5afe766007ca9c58f",
+      "bytes": 20896
+    },
+    {
+      "path": "docs/evidence/studio-v2-browser.json",
+      "sha256": "c51238c17c552f15bbf63a2c9ac8d37f2102636996bd8adb3e368efbeec0345f",
+      "bytes": 3259
+    },
+    {
+      "path": "docs/evidence/studio-v2-overview-desktop.jpg",
+      "sha256": "aa658b648c71fd78bd2202737ebaf1fd206465749b0b5ea3a0039bb9892a0375",
+      "bytes": 239628
+    },
+    {
+      "path": "docs/evidence/studio-v2-overview-mobile.jpg",
+      "sha256": "b06210d8cf434b1f7d8729817fc7e848f3864fb6cb6f73aa36aeefb5af84a4ed",
+      "bytes": 185325
+    },
+    {
+      "path": "docs/evidence/studio-v2-navbar-map.jpg",
+      "sha256": "301b79062f23ac8697e289da7c341a89d88eead91a817aebccb49b106fa5a16f",
+      "bytes": 135177
+    },
+    {
+      "path": "docs/evidence/studio-v2-dsa-editor.jpg",
+      "sha256": "059dd062c52fa364fe756109afd0fadcee58a607e81650a0ff27eeca3c2fe0e2",
+      "bytes": 116222
+    }
+  ]
+}

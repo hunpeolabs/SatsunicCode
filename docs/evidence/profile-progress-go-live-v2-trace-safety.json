@@ -1,0 +1,26 @@
+{
+  "scope": "Guest navigation traces only, no sign-in or authenticated fixture in traced scenario",
+  "sensitive_network_markers": {
+    "chromium": {
+      "authorization": 0,
+      "idtoken": 0,
+      "refreshtoken": 0,
+      "accounts:signup": 0,
+      "securetoken": 0
+    },
+    "firefox": {
+      "authorization": 0,
+      "idtoken": 0,
+      "refreshtoken": 0,
+      "accounts:signup": 0,
+      "securetoken": 0
+    },
+    "webkit": {
+      "authorization": 0,
+      "idtoken": 0,
+      "refreshtoken": 0,
+      "accounts:signup": 0,
+      "securetoken": 0
+    }
+  }
+}

@@ -1,0 +1,9 @@
+import {it,expect} from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/vitest/dist/index.js';
+import {readFileSync} from 'node:fs';
+import {studioInput} from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/packages/domain/src/studio';
+import {studioDsaInput} from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/packages/domain/src/studio-dsa';
+it('all900 approved bound inputs pass bound schema but fail current StudioEditor legacy schema',()=>{
+ const m=JSON.parse(readFileSync('docs/evidence/first-production-release/dsa-editorial-execution-v2/manifest.json','utf8'));
+ expect(m.records).toHaveLength(900);
+ for(const r of m.records){expect(studioDsaInput.safeParse(r.input).success).toBe(true);expect(studioInput.safeParse(r.input).success).toBe(false);}
+});

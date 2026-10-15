@@ -1,0 +1,32 @@
+{
+  "status": "FINAL_INTEGRATION_SCOPED_PASS_AWAIT_COORDINATOR_REVIEW",
+  "reviewer": "/root/bounded_review",
+  "wrappers": {
+    "/private/tmp/first-release-prepare-bootstrap-observation.py": "d26731df5742c58c0fd4252a2e7a5864d0b8148e2cf905f5e41e77ed1c33f350",
+    "/private/tmp/first-release-enable-bootstrap-observation.py": "5491793bf969ee72c850e762b74f9b6b5abb8a9447024341d17c309e62f2a26d",
+    "/private/tmp/first-release-run-bootstrap-observation.py": "24702b551d066688658e6ab86347601518356dc20d85734126ff9d35ddbf58da",
+    "/private/tmp/first-release-close-bootstrap-observation.py": "392f6c4dc48e4b7f21cef67403631ee89f20a74be35957191ace724f12f97568",
+    "/private/tmp/first-release-readback-bootstrap-observation.py": "a7412392d54162ce2ce9f4179582f4d426a2a339c34034f776160bf64b9e6337",
+    "/private/tmp/first-release-bootstrap-observation-preflight.py": "93c10cd7f15018c79ae0c70ec2fc1d80f2054ec22df69f2205bb8fbaa0dcffb7"
+  },
+  "humanApprovalSha256": "b6875f0a4fa9cb2572e9a3c3cacb75948c871e1a4801d7ee8b2a50b8238da722",
+  "humanUserMessageId": "01a13d38-44e2-7240-bd41-fdd30a805d3f",
+  "finalSourceSealSha256": "201856005390921d940d1b9f48fbad11dd1a14a0ca45a9db9f6502c1a9cb9bdc",
+  "sourceVerification": "ALL30_ROOT_AND_ISOLATED_HASHES_MATCH",
+  "caseId": "40a690f5-309b-49ce-bccd-eb68ad52c57e",
+  "newHoldMicroUsd": 100000,
+  "priorRetainedHoldMicroUsd": 500000,
+  "allInQualificationLimitMicroUsd": 5000000,
+  "computeSubcapMicroUsd": 4500000,
+  "monthlyLimitMicroUsd": 100000000,
+  "baseline": "READ_ONLY_VERIFIED_FREE_CLOSED_REV5",
+  "paidExecution": "NOT_RUN",
+  "ledgerWritesBeforePaidEntry": 0,
+  "finalIntegration": {
+    "reviewer": "/root/bounded_review",
+    "decision": "SCOPED_PASS",
+    "sourceDrift": [],
+    "all30RootAndIsolatedMatch": true,
+    "admissionAndPaidIntents": "ABSENT"
+  }
+}

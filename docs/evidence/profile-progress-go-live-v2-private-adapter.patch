@@ -1,0 +1,91 @@
+--- tests/e2e/progress.spec.ts
++++ .ai/local/profile-progress-go-live-v2/private-tests/progress.spec.ts
+@@ -2,7 +2,7 @@
+ import AxeBuilder from "@axe-core/playwright";
+ import { initializeApp, getApps } from "firebase-admin/app";
+ import { getFirestore, Timestamp } from "firebase-admin/firestore";
+-import { dsaProblems } from "../../packages/domain/src/dsa-catalog";
++import { dsaProblems } from "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/packages/domain/src/dsa-catalog";
+ 
+ test.beforeEach(async ({ page }) => {
+   await page.addInitScript(() => {
+@@ -153,7 +153,7 @@
+     );
+     return auth.currentUser.uid;
+   });
+-  if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080")
++  if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:18180")
+     throw new Error("Explicit demo emulator host required");
+   const app =
+       getApps().find((a) => a.name === "pp-browser") ??
+@@ -241,7 +241,7 @@
+     );
+     return auth.currentUser.uid;
+   });
+-  if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080")
++  if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:18180")
+     throw new Error("Demo emulator required");
+   const app =
+     getApps().find((a) => a.name === "pp-browser") ??
+@@ -291,7 +291,7 @@
+     );
+     return auth.currentUser.uid;
+   });
+-  if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080")
++  if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:18180")
+     throw new Error("Demo emulator required");
+   const app =
+     getApps().find((a) => a.name === "pp-browser") ??
+--- tests/integration/learner-profile.test.ts
++++ .ai/local/profile-progress-go-live-v2/private-tests/learner-profile.test.ts
+@@ -22,8 +22,8 @@
+ } from "firebase/firestore";
+ 
+ if (
+-  process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080" ||
+-  process.env.FIREBASE_AUTH_EMULATOR_HOST !== "127.0.0.1:9099"
++  process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:18180" ||
++  process.env.FIREBASE_AUTH_EMULATOR_HOST !== "127.0.0.1:19098"
+ )
+   throw new Error("Explicit demo emulator hosts required");
+ const projectId = "demo-satsuniccode",
+@@ -41,7 +41,7 @@
+       `${prefix}-${name}`,
+     ),
+     auth = getAuth(app);
+-  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
++  connectAuthEmulator(auth, "http://127.0.0.1:19098", { disableWarnings: true });
+   if (kind === "user")
+     await createUserWithEmailAndPassword(
+       auth,
+@@ -50,9 +50,9 @@
+     );
+   if (kind === "anonymous") await signInAnonymously(auth);
+   const f = getFunctions(app, "us-central1");
+-  connectFunctionsEmulator(f, "127.0.0.1", 5001);
++  connectFunctionsEmulator(f, "127.0.0.1", 15008);
+   const firestore = getClientFirestore(app);
+-  connectFirestoreEmulator(firestore, "127.0.0.1", 8080);
++  connectFirestoreEmulator(firestore, "127.0.0.1", 18180);
+   return {
+     uid: auth.currentUser?.uid,
+     firestore,
+--- apps/web/src/firebase.ts
++++ test-only transformed Firebase module
+@@ -46,12 +46,12 @@
+   db = getFirestore(app),
+   functions = getFunctions(app, "us-central1");
+ if (isEmulator) {
+-  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+-  connectFirestoreEmulator(db, "127.0.0.1", 8080);
+-  connectFunctionsEmulator(functions, "127.0.0.1", 5001);
++  connectAuthEmulator(auth, "http://127.0.0.1:19098", { disableWarnings: true });
++  connectFirestoreEmulator(db, "127.0.0.1", 18180);
++  connectFunctionsEmulator(functions, "127.0.0.1", 15008);
+ }
+ export const storage = getStorage(app);
+-if (isEmulator) connectStorageEmulator(storage, "127.0.0.1", 9199);
++if (isEmulator) connectStorageEmulator(storage, "127.0.0.1", 19198);
+ export const googleClientId: string =
+   import.meta.env.VITE_GOOGLE_CLIENT_ID ?? "";
+ export const googleOneTapReady =

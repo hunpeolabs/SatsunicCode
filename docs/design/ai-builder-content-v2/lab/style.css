@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light dark;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+  background: light-dark(#f6f8f7, #0d1816);
+  color: light-dark(#17342c, #edf5f1);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 720px;
+  padding: 24px;
+  margin: auto;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+h1 {
+  font-size: 30px;
+  margin: 0;
+}
+h2 {
+  font-size: 20px;
+  margin: 0 0 16px;
+}
+.eyebrow,
+small,
+#notice,
+#count {
+  color: light-dark(#476057, #a6beb5);
+}
+.eyebrow {
+  font-size: 13px;
+  margin: 0;
+}
+section {
+  margin-top: 28px;
+  padding: 24px;
+  background: light-dark(#fff, #13221d);
+  border: 1px solid light-dark(#d3dfd8, #344e43);
+  border-radius: 14px;
+}
+label {
+  display: block;
+  margin: 14px 0 5px;
+}
+input:not([type="checkbox"]),
+select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid light-dark(#7b9286, #688979);
+  border-radius: 7px;
+  font: inherit;
+  background: light-dark(#fff, #101d18);
+  color: inherit;
+}
+button {
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid light-dark(#4d7965, #92bfa9);
+  border-radius: 8px;
+  font: inherit;
+  background: light-dark(#e7f1eb, #254a3a);
+  color: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid light-dark(#176b4c, #75e2b3);
+  outline-offset: 3px;
+}
+small {
+  display: block;
+  margin-top: 5px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  min-height: 44px;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+}
+#feedback {
+  min-height: 1.6em;
+  overflow-wrap: anywhere;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid light-dark(#d3dfd8, #344e43);
+  overflow-wrap: anywhere;
+}
+li span {
+  font-size: 14px;
+  color: light-dark(#476057, #a6beb5);
+}
+@media (max-width: 400px) {
+  main {
+    padding: 16px;
+  }
+  section {
+    padding: 16px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+}

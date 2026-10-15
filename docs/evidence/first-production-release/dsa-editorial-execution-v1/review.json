@@ -1,0 +1,53 @@
+{
+  "observedAt": "2026-10-14T20:10:32.522649+00:00",
+  "scope": "Approved editorial metadata successor only",
+  "status": "METADATA_VALIDATION_PASSED_TECHNICAL_GATES_PENDING",
+  "reviewedManifestSha256": "a1768d0519cca4c5fdd2210a05535e8f02dfcbdfeff1578ad55bc5a5fc0f371b",
+  "executionManifestSha256": "383baab75a858f80e39b296b165cc4ae2a5eaf1e15f9e9571a502698cd6a235a",
+  "directHumanApprovalVerified": {
+    "threadId": "01a13ad5-10ac-7082-a3c8-64cbd977d627",
+    "userMessageId": "01a13c07-a7ef-7c41-b126-1c7a3320de95",
+    "questionId": "call_43ceef7ed099454699264317978cca72"
+  },
+  "validation": {
+    "testsPassed": 3,
+    "failed": 0,
+    "processExitCode": 0,
+    "localeInputs": 900,
+    "commands": 3600,
+    "exactReplays": 3600,
+    "canonicalInputHashesIndependentlyRecomputed": 900,
+    "uuidDerivationsIndependentlyVerified": 3600,
+    "originalSourceFilesUnchanged": 57,
+    "originalEvidenceFilesUnchanged": 507,
+    "originalManifestBytesUnchanged": true,
+    "bindingsUnchanged": 450,
+    "actorMappingAndExpiryUnchanged": true
+  },
+  "reviewCycles": [
+    {
+      "cycle": 1,
+      "decision": "SCOPED_METADATA_PASS",
+      "findings": [],
+      "checks": [
+        "Only rights field differs in900strict inputs; statements/outcomes/bindings identical",
+        "Idempotency protocol preserved; allfourUUIDs eachrecord bind changed canonicalinput",
+        "Original507file packet and57source closure unchanged",
+        "No user approval represented as a persisted Studio receipt",
+        "Separate actors/revision/preflight/reconciliation remain mandatory"
+      ]
+    }
+  ],
+  "remaining": [
+    "Final technical candidate and qualified provider",
+    "Exact live Auth/AppCheck and unexpired grants",
+    "Reconcile predecessor and successor receipts/currentrecords before dispatch",
+    "Genuine handler approval/publication and exactreadback"
+  ],
+  "productionReady": false,
+  "productionWrites": 0,
+  "productLanguage": "Rights metadata truthfully records direct human confirmation; exactENVIstrings in manifest. Rendered newmetadata state NOT_RUN; prior content rendering remains separate evidence.",
+  "tokenUsage": "Unavailable",
+  "actualBilledAgentCost": "Unavailable",
+  "memoryCandidates": "None"
+}

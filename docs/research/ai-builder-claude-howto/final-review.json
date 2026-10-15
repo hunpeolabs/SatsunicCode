@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-CLAUDE-HOWTO-RESEARCH-v1",
+  "status": "PASSED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Research-only goal satisfied by pinned source review, fourteen-node matrix, nineteen practical specifications and phased plan.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/README.md",
+        "docs/research/ai-builder-claude-howto/section-review.md",
+        "docs/research/ai-builder-claude-howto/matrix.json",
+        "docs/research/ai-builder-claude-howto/integration-plan.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Import risks are addressed in the research plan; upstream scripts/plugins were not executed and no credentials, production data or notifications were used.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/findings.json",
+        "docs/research/ai-builder-claude-howto/integration-plan.md",
+        "docs/research/ai-builder-claude-howto/review.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Document/data integrity checks passed: IDs, source bounds/hashes, case contracts, CSV parity and links. No application code was changed.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/validation.json",
+        "docs/research/ai-builder-claude-howto/matrix.json",
+        "docs/research/ai-builder-claude-howto/coverage.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Specifications include fifty-seven input/expected cases with denial, malformed payload, missing checks, timeout, unknown outcomes, stale revisions and recovery. This is specification review, not execution.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/lab-specs.md",
+        "docs/research/ai-builder-claude-howto/matrix.json",
+        "docs/research/ai-builder-claude-howto/integration-plan.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Each exercise names expected evidence, recovery and limits; offline work does not count as observed agent behavior. Broken initial references and missing document links were corrected and rechecked.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/validation.json",
+        "docs/research/ai-builder-claude-howto/lab-specs.md",
+        "docs/research/ai-builder-claude-howto/review.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_APPLICABLE",
+      "summary": "Research task is not a release target. Application/tool/backend/DB readiness is not verified or approved; full-stack capstone remains a separate proposal.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/integration-plan.md",
+        "docs/research/ai-builder-claude-howto/review.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Preserves the clean map and current projects, avoids duplicate curriculum, makes deep tool labs optional, and separates future capstone scope. Evidence and reading limits are explicit.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/learning-matrix.md",
+        "docs/research/ai-builder-claude-howto/integration-plan.md",
+        "docs/research/ai-builder-claude-howto/review.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "category": "research_document_integrity",
+      "location": "docs/research/ai-builder-claude-howto/review.md",
+      "summary": "Source line anchors exceeded actual file lengths.",
+      "resolution": "Corrected pinned file bounds and validated all referenced instances.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/review.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    },
+    {
+      "id": "D02",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "category": "research_document_integrity",
+      "location": "docs/research/ai-builder-claude-howto/review.md",
+      "summary": "Coverage labels could overstate full semantic reading.",
+      "resolution": "Separated full/targeted/structured/sample/inventory depth; no execution claimed.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/review.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    },
+    {
+      "id": "D03",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "category": "research_document_integrity",
+      "location": "docs/research/ai-builder-claude-howto/review.md",
+      "summary": "Recommended prerequisites could be confused with graph parents.",
+      "resolution": "Stored existing graph parents separately and made recommendation semantics explicit.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/review.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    },
+    {
+      "id": "D04",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "research_document_integrity",
+      "location": "docs/research/ai-builder-claude-howto/review.md",
+      "summary": "Generic rubric lacked falsifiable expected cases.",
+      "resolution": "Added fifty-seven input/expected contracts across nineteen lab specifications.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/review.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    },
+    {
+      "id": "D05",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "category": "research_document_integrity",
+      "location": "docs/research/ai-builder-claude-howto/review.md",
+      "summary": "Offline exercises could be mistaken for observed provider behavior.",
+      "resolution": "Added explicit NOT_RUN/offline observation limits.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/review.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    },
+    {
+      "id": "D06",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "research_document_integrity",
+      "location": "docs/research/ai-builder-claude-howto/review.md",
+      "summary": "CLI structured output lacked a dedicated advanced exercise.",
+      "resolution": "Added optional A05 with official envelope and client-specific contracts.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/review.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    },
+    {
+      "id": "D07",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "research_document_integrity",
+      "location": "docs/research/ai-builder-claude-howto/review.md",
+      "summary": "Bilingual scope could be overstated.",
+      "resolution": "Documented bilingual titles/concept drafts; full English exercise steps remain future work.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/review.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    },
+    {
+      "id": "D08",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "category": "research_document_integrity",
+      "location": "docs/research/ai-builder-claude-howto/review.md",
+      "summary": "Backend/DB production learning gap was not explicit.",
+      "resolution": "Added separate R3 capstone with eight work packages and no current system change.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/review.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    },
+    {
+      "id": "D09",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "research_document_integrity",
+      "location": "docs/research/ai-builder-claude-howto/review.md",
+      "summary": "Existing exercise was described as a completed starter fix.",
+      "resolution": "Corrected baseline wording after checking current model and test contracts.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/review.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    },
+    {
+      "id": "D10",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "research_document_integrity",
+      "location": "docs/research/ai-builder-claude-howto/review.md",
+      "summary": "Initial validation found missing README target documents.",
+      "resolution": "Created review and validation artifacts, then reran the complete link check.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/review.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    },
+    {
+      "id": "D11",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "research_document_integrity",
+      "location": "docs/research/ai-builder-claude-howto/review.md",
+      "summary": "Initial embedded PDF image extraction had corrupted colors.",
+      "resolution": "Used native rendering and visually read all fifteen SDK slides; no broken extraction reused.",
+      "evidence_refs": [
+        "docs/research/ai-builder-claude-howto/review.md",
+        "docs/research/ai-builder-claude-howto/validation.json"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Nineteen new lab specifications are not implemented or executed.",
+    "Official docs can change; client and dependency versions require compatibility checks before implementation.",
+    "No learner study or independent human review was performed.",
+    "Main modules were read structurally with targeted deep inspection; translation and support-file coverage is explicitly limited."
+  ],
+  "limitations": [
+    "Research-only documentation; no application code, tests, runtime, backend or DB behavior changed by this task.",
+    "The root agent performed serial review cycles, not a separate agent audit.",
+    "Product UI desktop/mobile, full English lab steps, provider execution and capstone system checks remain future work.",
+    "Token usage and actual billed/API-equivalent costs are unavailable."
+  ]
+}

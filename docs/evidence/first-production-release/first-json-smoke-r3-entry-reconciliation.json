@@ -1,0 +1,58 @@
+{
+  "observedAt": "2026-10-14T23:04:06.516433+00:00",
+  "caseId": "0113e83e-e811-4b18-acd4-ae12b2178c35",
+  "readOnly": true,
+  "documents": [
+    {
+      "document": "executionBudgetMonths/2026-10",
+      "state": "PRESENT",
+      "safeFields": {
+        "heldMicroUsd": {
+          "integerValue": "100000"
+        },
+        "spentMicroUsd": {
+          "integerValue": "0"
+        },
+        "revision": {
+          "integerValue": "1"
+        }
+      }
+    },
+    {
+      "document": "executionQualificationBudgetMonths/2026-10",
+      "state": "PRESENT",
+      "safeFields": {
+        "heldMicroUsd": {
+          "integerValue": "100000"
+        },
+        "spentMicroUsd": {
+          "integerValue": "0"
+        },
+        "revision": {
+          "integerValue": "1"
+        }
+      }
+    },
+    {
+      "document": "executionQualificationCapacity/0113e83e-e811-4b18-acd4-ae12b2178c35",
+      "state": "PRESENT",
+      "safeFields": {}
+    },
+    {
+      "document": "executionQualificationReservations/0113e83e-e811-4b18-acd4-ae12b2178c35",
+      "state": "PRESENT",
+      "safeFields": {
+        "amountMicroUsd": {
+          "integerValue": "100000"
+        },
+        "state": {
+          "stringValue": "CONSUMED"
+        }
+      }
+    },
+    {
+      "document": "executionQualificationSessions/0113e83e-e811-4b18-acd4-ae12b2178c35",
+      "state": "ABSENT"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "observedAt": "2026-10-14T18:55:35.320887+00:00",
+  "scope": "Exact two human-supplied emails only; no directory scan or mutation",
+  "candidates": [
+    {
+      "candidate": "candidate-1",
+      "matches": 1,
+      "accounts": [
+        {
+          "uidSha256": "49b2bd867e4f09c3ee8cf245cdc5d49f8fe12b1c1e1c977729d4008e3c89ab6b",
+          "emailVerified": true,
+          "disabled": false,
+          "providers": [
+            "google.com"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "candidate-2",
+      "matches": 0,
+      "accounts": []
+    }
+  ],
+  "selectedByLatestUser": "candidate-1",
+  "roleAssignment": "AUTHOR_EDITOR; independent reviewer identified in editorial-reviewer-lookup.json",
+  "grantsWritten": false,
+  "selectionHistory": [
+    {
+      "candidate": "candidate-2",
+      "status": "SUPERSEDED"
+    },
+    {
+      "candidate": "candidate-1",
+      "status": "CURRENT",
+      "humanMessageId": "01a13bc6-abe7-70a2-880e-460b573a7096"
+    }
+  ],
+  "selectionUpdatedAt": "2026-10-14T18:58:00.642146+00:00"
+}

@@ -1,0 +1,1865 @@
+{
+  "note": "Bounded literal/template doc/collection/file references, including multiline call starts. Dynamic expressions and nested templates may be absent. This is not a live or exhaustive database inventory.",
+  "references": [
+    {
+      "source": "functions/src/community.ts",
+      "line": 93,
+      "operation": "doc",
+      "path_template": "salaryAggregates/${key}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 94,
+      "operation": "doc",
+      "path_template": "salaryAggregateState/${key}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 98,
+      "operation": "collection",
+      "path_template": "salarySubmissions"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 150,
+      "operation": "doc",
+      "path_template": "companyReviewStats/${input.companyId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 218,
+      "operation": "doc",
+      "path_template": "users/${uid}/communityRequests/${input.requestId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 219,
+      "operation": "doc",
+      "path_template": "communityLimits/${uid}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 248,
+      "operation": "doc",
+      "path_template": "companySuggestions/${input.id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 288,
+      "operation": "doc",
+      "path_template": "${salary ? \"salarySubmissions\" : \"reviewSubmissions\"}/${id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 290,
+      "operation": "doc",
+      "path_template": "companies/${input.input.companyId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 321,
+      "operation": "doc",
+      "path_template": "publicReviews/${input.id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 322,
+      "operation": "doc",
+      "path_template": "reviewPublicMappings/${input.id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 332,
+      "operation": "doc",
+      "path_template": "companySuggestions/${id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 333,
+      "operation": "doc",
+      "path_template": "companies/${id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 391,
+      "operation": "doc",
+      "path_template": "companySuggestions/${id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 392,
+      "operation": "doc",
+      "path_template": "companies/${id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 403,
+      "operation": "doc",
+      "path_template": "companyLogoUploads/${uid}_${input.input.logoUploadId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 435,
+      "operation": "doc",
+      "path_template": "${collectionFor(kind)}/${id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 436,
+      "operation": "doc",
+      "path_template": "companies/${input.input.companyId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 491,
+      "operation": "doc",
+      "path_template": "publicReviews/${old.publicId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 498,
+      "operation": "doc",
+      "path_template": "${collectionFor(kind)}/${input.id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 516,
+      "operation": "doc",
+      "path_template": "publicReviews/${old.publicId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 534,
+      "operation": "doc",
+      "path_template": "publicReviews/${input.id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 535,
+      "operation": "doc",
+      "path_template": "reviewPublicMappings/${input.id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 540,
+      "operation": "doc",
+      "path_template": "reviewSubmissions/${map.data()!.submissionId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 545,
+      "operation": "doc",
+      "path_template": "${input.action === \"vote\" ? \"communityVotes\" : \"communityReports\"}/${id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 573,
+      "operation": "doc",
+      "path_template": "${collectionFor(input.kind)}/${input.id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 585,
+      "operation": "doc",
+      "path_template": "companies/${input.id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 614,
+      "operation": "doc",
+      "path_template": "publicReviews/${old.publicId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 617,
+      "operation": "collection",
+      "path_template": "communityVotes"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 630,
+      "operation": "doc",
+      "path_template": "reviewPublicMappings/${old.publicId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 645,
+      "operation": "doc",
+      "path_template": "reviewPublicMappings/${reviewId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 647,
+      "operation": "doc",
+      "path_template": "reviewSubmissions/${map.data()!.submissionId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 661,
+      "operation": "doc",
+      "path_template": "publicReviews/${reviewId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 684,
+      "operation": "doc",
+      "path_template": "studioManagementAudit/community-${uid}-${input.requestId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 685,
+      "operation": "collection",
+      "path_template": "communityAudit"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 754,
+      "operation": "doc",
+      "path_template": "publicReviews/${v.input.reviewId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 818,
+      "operation": "doc",
+      "path_template": "${collectionFor(v.kind)}/${id}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 859,
+      "operation": "doc",
+      "path_template": "companyLogoUploads/${uid}_${uploadId}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 860,
+      "operation": "doc",
+      "path_template": "companyLogoUploadRate/${uid}"
+    },
+    {
+      "source": "functions/src/community.ts",
+      "line": 947,
+      "operation": "doc",
+      "path_template": "companyLogoUploads/${uid}_${uploadId}"
+    },
+    {
+      "source": "functions/src/company-logo.ts",
+      "line": 108,
+      "operation": "file",
+      "path_template": "companyUploads/${uid}/${uploadId}/logo.png"
+    },
+    {
+      "source": "functions/src/company-logo.ts",
+      "line": 132,
+      "operation": "file",
+      "path_template": "companyUploads/${uid}/${uploadId}/logo.png"
+    },
+    {
+      "source": "functions/src/company-logo.ts",
+      "line": 149,
+      "operation": "file",
+      "path_template": "companyUploads/${uid}/${uploadId}/logo.png"
+    },
+    {
+      "source": "functions/src/execution/api.ts",
+      "line": 31,
+      "operation": "doc",
+      "path_template": "executionApiRates/${ownerUid}"
+    },
+    {
+      "source": "functions/src/execution/api.ts",
+      "line": 38,
+      "operation": "collection",
+      "path_template": "slots"
+    },
+    {
+      "source": "functions/src/execution/budget.ts",
+      "line": 252,
+      "operation": "doc",
+      "path_template": "executionBudgetDispatches/${dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/budget.ts",
+      "line": 256,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${month}"
+    },
+    {
+      "source": "functions/src/execution/budget.ts",
+      "line": 259,
+      "operation": "doc",
+      "path_template": "executionBudgetAuthority/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 199,
+      "operation": "doc",
+      "path_template": "executionOwners/${ownerUid}/jobs/${requestId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 200,
+      "operation": "doc",
+      "path_template": "executionOwners/${ownerUid}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 201,
+      "operation": "doc",
+      "path_template": "executionPayloads/${dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 202,
+      "operation": "doc",
+      "path_template": "executionBudgetDispatches/${dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 250,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 251,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${month}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 254,
+      "operation": "doc",
+      "path_template": "executionBudgetAuthority/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 257,
+      "operation": "doc",
+      "path_template": "executionAdmissionControl/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 258,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 259,
+      "operation": "doc",
+      "path_template": "executionLiabilityAuthority/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 298,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 317,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 318,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${reservation.month}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 319,
+      "operation": "doc",
+      "path_template": "executionBudgetAuthority/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 345,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${reservation.month}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 347,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 349,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 363,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 433,
+      "operation": "doc",
+      "path_template": "executionProofs/${record.certificateHash}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 446,
+      "operation": "doc",
+      "path_template": "executionLocalFences/${a.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 486,
+      "operation": "doc",
+      "path_template": "executionDispatchQueue/${r.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 491,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 492,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${month}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 493,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 524,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 535,
+      "operation": "doc",
+      "path_template": "executionGlobalSlots/${scope}--${i}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 549,
+      "operation": "doc",
+      "path_template": "executionVercelCapacityBindings/${s.r.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 562,
+      "operation": "doc",
+      "path_template": "executionDispatchQueue/${dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 595,
+      "operation": "doc",
+      "path_template": "executionDispatchQueue/${dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 607,
+      "operation": "doc",
+      "path_template": "executionDispatchQueue/${expiredDispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 619,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${s.money.month}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 619,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 620,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 663,
+      "operation": "doc",
+      "path_template": "executionAttempts/${r.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 664,
+      "operation": "doc",
+      "path_template": "executionResults/${r.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 665,
+      "operation": "doc",
+      "path_template": "executionCancelIntents/${r.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 732,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 787,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 830,
+      "operation": "doc",
+      "path_template": "executionResultIntegrity/current"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 831,
+      "operation": "doc",
+      "path_template": "executionQualifications/${s.attempt!.policy.qualificationId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 839,
+      "operation": "doc",
+      "path_template": "executionProofs/${digest}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 858,
+      "operation": "doc",
+      "path_template": "executionProofs/${retained}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 882,
+      "operation": "doc",
+      "path_template": "executionInputDeliveries/${a.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 883,
+      "operation": "doc",
+      "path_template": "executionProofs/${retained}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 920,
+      "operation": "doc",
+      "path_template": "executionInputDeliveries/${a.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 922,
+      "operation": "doc",
+      "path_template": "executionProofs/${record.receiptDigest}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 940,
+      "operation": "doc",
+      "path_template": "executionInputDeliveries/${a.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 952,
+      "operation": "doc",
+      "path_template": "executionInputDeliveries/${a.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 976,
+      "operation": "doc",
+      "path_template": "users/${ownerUid}/submissions/${requestId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 977,
+      "operation": "doc",
+      "path_template": "users/${ownerUid}/verifiedProgress/${s.job.binding.problemRevision}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 979,
+      "operation": "doc",
+      "path_template": "executionProofs/${retained}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 980,
+      "operation": "doc",
+      "path_template": "executionProofs/${certificate.outcomeHash}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 981,
+      "operation": "doc",
+      "path_template": "executionResultIntegrity/current"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 981,
+      "operation": "doc",
+      "path_template": "executionQualifications/${a.policy.qualificationId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 982,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 989,
+      "operation": "doc",
+      "path_template": "executionProofs/${storedOutcome.noncreationCostHash!}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1030,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${a.originMonth}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1030,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1031,
+      "operation": "doc",
+      "path_template": "executionAdmissionControl/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1033,
+      "operation": "doc",
+      "path_template": "executionProofs/${retained}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1065,
+      "operation": "doc",
+      "path_template": "executionLocalFences/${a.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1067,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1068,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${a.originMonth}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1068,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1104,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${a.originMonth}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1105,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1127,
+      "operation": "doc",
+      "path_template": "executionReadLeases/${s.r.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/ledger.ts",
+      "line": 141,
+      "operation": "doc",
+      "path_template": "executionOwners/${owner}/jobs/${requestId}"
+    },
+    {
+      "source": "functions/src/execution/ledger.ts",
+      "line": 158,
+      "operation": "doc",
+      "path_template": "executionOwners/${job.ownerUid}"
+    },
+    {
+      "source": "functions/src/execution/ledger.ts",
+      "line": 159,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/ledger.ts",
+      "line": 230,
+      "operation": "doc",
+      "path_template": "executionOwners/${owner}"
+    },
+    {
+      "source": "functions/src/execution/ledger.ts",
+      "line": 243,
+      "operation": "doc",
+      "path_template": "users/${owner}/verifiedProgress/${next.binding.problemRevision}"
+    },
+    {
+      "source": "functions/src/execution/ledger.ts",
+      "line": 259,
+      "operation": "doc",
+      "path_template": "users/${owner}/submissions/${requestId}"
+    },
+    {
+      "source": "functions/src/execution/run-submit-worker.ts",
+      "line": 33,
+      "operation": "doc",
+      "path_template": "executionDispatchQueue/${dispatchId}"
+    },
+    {
+      "source": "functions/src/index.ts",
+      "line": 41,
+      "operation": "doc",
+      "path_template": "users/${uid}"
+    },
+    {
+      "source": "functions/src/index.ts",
+      "line": 42,
+      "operation": "collection",
+      "path_template": "enrollments"
+    },
+    {
+      "source": "functions/src/index.ts",
+      "line": 46,
+      "operation": "doc",
+      "path_template": "catalog/dsa-v1"
+    },
+    {
+      "source": "functions/src/index.ts",
+      "line": 83,
+      "operation": "doc",
+      "path_template": "users/${uid}"
+    },
+    {
+      "source": "functions/src/learner-access.ts",
+      "line": 94,
+      "operation": "doc",
+      "path_template": "users/${uid}/learnerReadRate/current"
+    },
+    {
+      "source": "functions/src/learner-profile.ts",
+      "line": 34,
+      "operation": "doc",
+      "path_template": "users/${uid}/learningRate/current"
+    },
+    {
+      "source": "functions/src/learner-profile.ts",
+      "line": 53,
+      "operation": "doc",
+      "path_template": "users/${uid}/learnerProfile/current"
+    },
+    {
+      "source": "functions/src/learner-profile.ts",
+      "line": 65,
+      "operation": "doc",
+      "path_template": "users/${uid}/learnerRequests/${data.requestId}"
+    },
+    {
+      "source": "functions/src/learner-profile.ts",
+      "line": 73,
+      "operation": "doc",
+      "path_template": "users/${uid}/learnerProfile/current"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 57,
+      "operation": "doc",
+      "path_template": "users/${uid}/learningRequests/${data.requestId}"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 71,
+      "operation": "doc",
+      "path_template": "users/${uid}/learnerProfile/current"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 105,
+      "operation": "doc",
+      "path_template": "users/${uid}/learningSummary/current"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 118,
+      "operation": "doc",
+      "path_template": "users/${uid}/learningDays/${day}--${period}"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 183,
+      "operation": "doc",
+      "path_template": "users/${uid}/learningEvents/${now}_${data.requestId}"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 215,
+      "operation": "doc",
+      "path_template": "users/${uid}"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 224,
+      "operation": "collection",
+      "path_template": "topicStatuses"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 225,
+      "operation": "collection",
+      "path_template": "learningActivity"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 225,
+      "operation": "doc",
+      "path_template": "resume"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 226,
+      "operation": "collection",
+      "path_template": "drafts"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 227,
+      "operation": "collection",
+      "path_template": "bookmarks"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 254,
+      "operation": "doc",
+      "path_template": "users/${uid}"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 257,
+      "operation": "collection",
+      "path_template": "learnerProfile"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 257,
+      "operation": "doc",
+      "path_template": "current"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 258,
+      "operation": "collection",
+      "path_template": "learningSummary"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 258,
+      "operation": "doc",
+      "path_template": "current"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 266,
+      "operation": "collection",
+      "path_template": "learningEvents"
+    },
+    {
+      "source": "functions/src/progress.ts",
+      "line": 277,
+      "operation": "collection",
+      "path_template": "learningDays"
+    },
+    {
+      "source": "functions/src/protection.ts",
+      "line": 104,
+      "operation": "doc",
+      "path_template": "protectionAttempts/${hash(`${intent.uid}:${intent.namespace}:${intent.operationId}"
+    },
+    {
+      "source": "functions/src/protection.ts",
+      "line": 137,
+      "operation": "doc",
+      "path_template": "protectionRate/${hash(intent.uid)}"
+    },
+    {
+      "source": "functions/src/protection.ts",
+      "line": 138,
+      "operation": "doc",
+      "path_template": "protectionBudget/${month}"
+    },
+    {
+      "source": "functions/src/protection.ts",
+      "line": 139,
+      "operation": "doc",
+      "path_template": "protectionTokens/${hash(envelope.token)}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 55,
+      "operation": "doc",
+      "path_template": "studioAccessPolicy/current"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 76,
+      "operation": "doc",
+      "path_template": "organizations/${scope.slice(4)}/members/${row.uid}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 113,
+      "operation": "doc",
+      "path_template": "studioManagementAccess/${p.targetUid}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 138,
+      "operation": "collection",
+      "path_template": "studioManagementAccess"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 187,
+      "operation": "collection",
+      "path_template": "studioAccessRequests"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 195,
+      "operation": "doc",
+      "path_template": "studioManagementAccess/${p.targetUid}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 247,
+      "operation": "doc",
+      "path_template": "studioManagementAccess/${c.targetUid}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 302,
+      "operation": "doc",
+      "path_template": "studioAccessRequests/${p.id}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 325,
+      "operation": "doc",
+      "path_template": "studioManagementAccess/${p.targetUid}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 334,
+      "operation": "doc",
+      "path_template": "organizations/${org}/members/${p.targetUid}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 346,
+      "operation": "doc",
+      "path_template": "studioManagementAccess/${p.targetUid}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 379,
+      "operation": "doc",
+      "path_template": "studioAccessRequests/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 385,
+      "operation": "doc",
+      "path_template": "studioManagementAccess/${p.targetUid}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 447,
+      "operation": "doc",
+      "path_template": "studioAccessRequests/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 470,
+      "operation": "doc",
+      "path_template": "studioAccessLinks/${p.id}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 505,
+      "operation": "doc",
+      "path_template": "studioAccessRequests/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 509,
+      "operation": "doc",
+      "path_template": "studioAccessLinks/${p.id}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 549,
+      "operation": "doc",
+      "path_template": "studioAccessRequests/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 550,
+      "operation": "doc",
+      "path_template": "studioAccessLinks/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 568,
+      "operation": "doc",
+      "path_template": "studioManagementAccess/${uid}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 616,
+      "operation": "doc",
+      "path_template": "studioPageCursors/${token}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 631,
+      "operation": "doc",
+      "path_template": "studioPageCursors/${cursor}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 646,
+      "operation": "doc",
+      "path_template": "organizations/${org}/members/${uid}"
+    },
+    {
+      "source": "functions/src/studio-access.ts",
+      "line": 676,
+      "operation": "doc",
+      "path_template": "studioManagementAccess/${user.uid}"
+    },
+    {
+      "source": "functions/src/studio-assets.ts",
+      "line": 59,
+      "operation": "doc",
+      "path_template": "studioProjectAttempts/${attemptId}"
+    },
+    {
+      "source": "functions/src/studio-assets.ts",
+      "line": 90,
+      "operation": "doc",
+      "path_template": "studioAssets/${id}"
+    },
+    {
+      "source": "functions/src/studio-assets.ts",
+      "line": 132,
+      "operation": "doc",
+      "path_template": "studioAssets/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-assets.ts",
+      "line": 135,
+      "operation": "doc",
+      "path_template": "studioAssetRequests/${uid}-${c.requestId}"
+    },
+    {
+      "source": "functions/src/studio-assets.ts",
+      "line": 147,
+      "operation": "doc",
+      "path_template": "studioAssetRate/${uid}"
+    },
+    {
+      "source": "functions/src/studio-assets.ts",
+      "line": 165,
+      "operation": "doc",
+      "path_template": "studioAssetRequests/${uid}-${c.requestId}"
+    },
+    {
+      "source": "functions/src/studio-assets.ts",
+      "line": 184,
+      "operation": "doc",
+      "path_template": "studioAssets/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-assets.ts",
+      "line": 192,
+      "operation": "doc",
+      "path_template": "studioManagementAudit/asset-${uid}-${c.requestId}"
+    },
+    {
+      "source": "functions/src/studio-assets.ts",
+      "line": 213,
+      "operation": "doc",
+      "path_template": "studioAssets/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-assets.ts",
+      "line": 253,
+      "operation": "collection",
+      "path_template": "studioAssets"
+    },
+    {
+      "source": "functions/src/studio-assets.ts",
+      "line": 257,
+      "operation": "collection",
+      "path_template": "studioAssets"
+    },
+    {
+      "source": "functions/src/studio-capabilities.ts",
+      "line": 17,
+      "operation": "doc",
+      "path_template": "studioAccess/${uid}"
+    },
+    {
+      "source": "functions/src/studio-capabilities.ts",
+      "line": 32,
+      "operation": "doc",
+      "path_template": "organizations/${id}/members/${uid}"
+    },
+    {
+      "source": "functions/src/studio-capabilities.ts",
+      "line": 40,
+      "operation": "doc",
+      "path_template": "organizations/${id}"
+    },
+    {
+      "source": "functions/src/studio-capabilities.ts",
+      "line": 79,
+      "operation": "doc",
+      "path_template": "${c.kind === \"project\" ? \"studioProjectAttempts\" : \"studioSupportCases\"}/${c.resourceId}"
+    },
+    {
+      "source": "functions/src/studio-capabilities.ts",
+      "line": 93,
+      "operation": "collection",
+      "path_template": "studioManagementAccess"
+    },
+    {
+      "source": "functions/src/studio-community.ts",
+      "line": 85,
+      "operation": "doc",
+      "path_template": "${collectionFor(c.kind)}/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-community.ts",
+      "line": 89,
+      "operation": "collection",
+      "path_template": "communityAudit"
+    },
+    {
+      "source": "functions/src/studio-community.ts",
+      "line": 93,
+      "operation": "doc",
+      "path_template": "salaryAggregates/${r.cohort}"
+    },
+    {
+      "source": "functions/src/studio-community.ts",
+      "line": 95,
+      "operation": "doc",
+      "path_template": "publicReviews/${r.input.reviewId}"
+    },
+    {
+      "source": "functions/src/studio-community.ts",
+      "line": 98,
+      "operation": "doc",
+      "path_template": "companies/${r.input.companyId}"
+    },
+    {
+      "source": "functions/src/studio-core.ts",
+      "line": 57,
+      "operation": "doc",
+      "path_template": "studioManagementAccess/${uid}"
+    },
+    {
+      "source": "functions/src/studio-core.ts",
+      "line": 75,
+      "operation": "doc",
+      "path_template": "organizations/${org}/members/${uid}"
+    },
+    {
+      "source": "functions/src/studio-core.ts",
+      "line": 109,
+      "operation": "doc",
+      "path_template": "studioManagementReceipts/${uid}-${command.requestId}"
+    },
+    {
+      "source": "functions/src/studio-core.ts",
+      "line": 116,
+      "operation": "doc",
+      "path_template": "studioManagementRate/${uid}"
+    },
+    {
+      "source": "functions/src/studio-core.ts",
+      "line": 155,
+      "operation": "doc",
+      "path_template": "studioManagementAudit/${hash(r.ref.id)}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 69,
+      "operation": "doc",
+      "path_template": "studioAccess/${uid}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 93,
+      "operation": "doc",
+      "path_template": "studioContent/${row.id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 95,
+      "operation": "doc",
+      "path_template": "studioLive/${id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 128,
+      "operation": "doc",
+      "path_template": "studioImports/${job.id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 148,
+      "operation": "doc",
+      "path_template": "studioImports/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 165,
+      "operation": "collection",
+      "path_template": "studioImports"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 200,
+      "operation": "doc",
+      "path_template": "studioImports/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 210,
+      "operation": "doc",
+      "path_template": "studioLive/${id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 245,
+      "operation": "doc",
+      "path_template": "studioImports/${job.id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 257,
+      "operation": "doc",
+      "path_template": "studioLive/${id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 283,
+      "operation": "doc",
+      "path_template": "studioImports/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 313,
+      "operation": "doc",
+      "path_template": "studioImports/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 326,
+      "operation": "doc",
+      "path_template": "studioLive/${id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 329,
+      "operation": "doc",
+      "path_template": "studioContent/${row.id}"
+    },
+    {
+      "source": "functions/src/studio-import.ts",
+      "line": 333,
+      "operation": "doc",
+      "path_template": "studioReceipts/${uid}-${row.requestId}"
+    },
+    {
+      "source": "functions/src/studio-interviews.ts",
+      "line": 51,
+      "operation": "collection",
+      "path_template": "organizations/${c.orgId}/interviewMaterials"
+    },
+    {
+      "source": "functions/src/studio-interviews.ts",
+      "line": 61,
+      "operation": "collection",
+      "path_template": "versions"
+    },
+    {
+      "source": "functions/src/studio-interviews.ts",
+      "line": 101,
+      "operation": "doc",
+      "path_template": "organizations/${c.orgId}/interviewMaterials/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-interviews.ts",
+      "line": 107,
+      "operation": "collection",
+      "path_template": "versions"
+    },
+    {
+      "source": "functions/src/studio-interviews.ts",
+      "line": 115,
+      "operation": "collection",
+      "path_template": "versions"
+    },
+    {
+      "source": "functions/src/studio-interviews.ts",
+      "line": 116,
+      "operation": "collection",
+      "path_template": "versions"
+    },
+    {
+      "source": "functions/src/studio-interviews.ts",
+      "line": 129,
+      "operation": "doc",
+      "path_template": "organizations/${c.orgId}/interviewMaterials/${key.slice(0, index)}/versions/${key.slice(index + 2)}"
+    },
+    {
+      "source": "functions/src/studio-interviews.ts",
+      "line": 190,
+      "operation": "doc",
+      "path_template": "organizations/${c.orgId}/interviewMaterials/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-interviews.ts",
+      "line": 226,
+      "operation": "collection",
+      "path_template": "versions"
+    },
+    {
+      "source": "functions/src/studio-interviews.ts",
+      "line": 291,
+      "operation": "doc",
+      "path_template": "organizations/${c.orgId}/interviewMaterials/${match[1]}/versions/${match[2]}"
+    },
+    {
+      "source": "functions/src/studio-interviews.ts",
+      "line": 322,
+      "operation": "collection",
+      "path_template": "versions"
+    },
+    {
+      "source": "functions/src/studio-operations.ts",
+      "line": 85,
+      "operation": "collection",
+      "path_template": "studioManagementAudit"
+    },
+    {
+      "source": "functions/src/studio-operations.ts",
+      "line": 111,
+      "operation": "doc",
+      "path_template": "studioPageCursors/${c.cursor}"
+    },
+    {
+      "source": "functions/src/studio-operations.ts",
+      "line": 128,
+      "operation": "doc",
+      "path_template": "studioPageCursors/${cursor}"
+    },
+    {
+      "source": "functions/src/studio-operations.ts",
+      "line": 155,
+      "operation": "collection",
+      "path_template": "studioImports"
+    },
+    {
+      "source": "functions/src/studio-operations.ts",
+      "line": 193,
+      "operation": "collection",
+      "path_template": "studioProjectAttempts"
+    },
+    {
+      "source": "functions/src/studio-operations.ts",
+      "line": 205,
+      "operation": "collection",
+      "path_template": "studioSupportCases"
+    },
+    {
+      "source": "functions/src/studio-progress.ts",
+      "line": 42,
+      "operation": "doc",
+      "path_template": "users/${uid}/studioEnrollments/${c.versionKey}"
+    },
+    {
+      "source": "functions/src/studio-progress.ts",
+      "line": 45,
+      "operation": "doc",
+      "path_template": "publicStudioVersions/${c.versionKey}"
+    },
+    {
+      "source": "functions/src/studio-progress.ts",
+      "line": 117,
+      "operation": "collection",
+      "path_template": "users/${uid}/studioEnrollments"
+    },
+    {
+      "source": "functions/src/studio-progress.ts",
+      "line": 119,
+      "operation": "collection",
+      "path_template": "users/${uid}/studioEnrollments"
+    },
+    {
+      "source": "functions/src/studio-progress.ts",
+      "line": 124,
+      "operation": "collection",
+      "path_template": "users/${uid}/projectEvidenceCurrent"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 54,
+      "operation": "doc",
+      "path_template": "users/${uid}/projectWork/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 63,
+      "operation": "doc",
+      "path_template": "publicStudioVersions/${key}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 101,
+      "operation": "doc",
+      "path_template": "studioAssets/${id}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 141,
+      "operation": "doc",
+      "path_template": "studioProjectAttempts/${attempt.id}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 166,
+      "operation": "collection",
+      "path_template": "users/${uid}/projectWork"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 179,
+      "operation": "doc",
+      "path_template": "users/${uid}/projectWork/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 182,
+      "operation": "collection",
+      "path_template": "studioProjectAttempts"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 188,
+      "operation": "collection",
+      "path_template": "users/${uid}/projectEvidenceCurrent"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 200,
+      "operation": "doc",
+      "path_template": "studioProjectAttempts/${d.id}/reviews/${d.data().latestReviewId}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 237,
+      "operation": "collection",
+      "path_template": "studioProjectAttempts"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 263,
+      "operation": "doc",
+      "path_template": "studioProjectAttempts/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 306,
+      "operation": "doc",
+      "path_template": "studioProjectAttempts/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 313,
+      "operation": "doc",
+      "path_template": "publicStudioVersions/${a.versionKey}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 314,
+      "operation": "collection",
+      "path_template": "reviews"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 334,
+      "operation": "doc",
+      "path_template": "studioProjectAttempts/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 345,
+      "operation": "doc",
+      "path_template": "studioProjectAttempts/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 357,
+      "operation": "doc",
+      "path_template": "publicStudioVersions/${a.versionKey}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 360,
+      "operation": "collection",
+      "path_template": "users/${a.ownerUid}/projectEvidenceCurrent"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 365,
+      "operation": "doc",
+      "path_template": "studioAssets/${x.id}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 406,
+      "operation": "collection",
+      "path_template": "reviews"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 433,
+      "operation": "doc",
+      "path_template": "users/${a.ownerUid}/projectEvidence/${id}"
+    },
+    {
+      "source": "functions/src/studio-projects.ts",
+      "line": 435,
+      "operation": "doc",
+      "path_template": "users/${a.ownerUid}/projectEvidenceCurrent/${a.id}-${outcome.id}"
+    },
+    {
+      "source": "functions/src/studio-site.ts",
+      "line": 46,
+      "operation": "doc",
+      "path_template": "studioSiteConfig/current"
+    },
+    {
+      "source": "functions/src/studio-site.ts",
+      "line": 50,
+      "operation": "collection",
+      "path_template": "studioSiteConfig/current/versions"
+    },
+    {
+      "source": "functions/src/studio-site.ts",
+      "line": 52,
+      "operation": "collection",
+      "path_template": "studioSiteConfig/current/versions"
+    },
+    {
+      "source": "functions/src/studio-site.ts",
+      "line": 103,
+      "operation": "doc",
+      "path_template": "studioSiteConfig/current"
+    },
+    {
+      "source": "functions/src/studio-site.ts",
+      "line": 131,
+      "operation": "collection",
+      "path_template": "versions"
+    },
+    {
+      "source": "functions/src/studio-site.ts",
+      "line": 193,
+      "operation": "doc",
+      "path_template": "publicStudioVersions/${k}"
+    },
+    {
+      "source": "functions/src/studio-site.ts",
+      "line": 227,
+      "operation": "collection",
+      "path_template": "versions"
+    },
+    {
+      "source": "functions/src/studio-site.ts",
+      "line": 228,
+      "operation": "doc",
+      "path_template": "publicSiteConfig/current"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 37,
+      "operation": "doc",
+      "path_template": "publicStudioVersions/${c.input.versionKey}"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 53,
+      "operation": "doc",
+      "path_template": "studioSupportCases/${c.requestId}"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 78,
+      "operation": "collection",
+      "path_template": "studioSupportCases"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 111,
+      "operation": "collection",
+      "path_template": "studioSupportCases"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 140,
+      "operation": "collection",
+      "path_template": "studioSupportCases"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 173,
+      "operation": "doc",
+      "path_template": "studioSupportCases/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 181,
+      "operation": "doc",
+      "path_template": "studioSupportCases/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 213,
+      "operation": "collection",
+      "path_template": "assignments"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 265,
+      "operation": "doc",
+      "path_template": "studioSupportCases/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 270,
+      "operation": "collection",
+      "path_template": "notes"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 271,
+      "operation": "collection",
+      "path_template": "notes"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 276,
+      "operation": "collection",
+      "path_template": "users/${value.ownerUid}/studioEnrollments"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 282,
+      "operation": "collection",
+      "path_template": "users/${value.ownerUid}/projectWork"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 354,
+      "operation": "doc",
+      "path_template": "studioSupportCases/${c.id}"
+    },
+    {
+      "source": "functions/src/studio-support.ts",
+      "line": 372,
+      "operation": "collection",
+      "path_template": "notes"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 52,
+      "operation": "doc",
+      "path_template": "studioAccess/${uid}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 112,
+      "operation": "collection",
+      "path_template": "studioContent"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 163,
+      "operation": "doc",
+      "path_template": "studioContent/${parsed.data.id}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 171,
+      "operation": "collection",
+      "path_template": "publications"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 189,
+      "operation": "doc",
+      "path_template": "studioLive/${id}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 196,
+      "operation": "doc",
+      "path_template": "publicStudioVersions/${d.data()!.versionKey}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 252,
+      "operation": "doc",
+      "path_template": "studioContent/${requestCommand.id}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 253,
+      "operation": "doc",
+      "path_template": "studioReceipts/${uid}-${requestCommand.requestId}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 308,
+      "operation": "doc",
+      "path_template": "studioRate/${uid}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 380,
+      "operation": "collection",
+      "path_template": "publications"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 433,
+      "operation": "doc",
+      "path_template": "studioLive/${dep}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 451,
+      "operation": "doc",
+      "path_template": "publicStudioVersions/${d.data()!.versionKey}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 502,
+      "operation": "doc",
+      "path_template": "publicStudioContent/${publicKey}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 503,
+      "operation": "doc",
+      "path_template": "studioLive/${c.id}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 523,
+      "operation": "doc",
+      "path_template": "publicStudioVersions/${dep.key}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 563,
+      "operation": "doc",
+      "path_template": "publicStudioVersions/${versionKey}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 564,
+      "operation": "doc",
+      "path_template": "publicStudioContent/${publicKey}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 570,
+      "operation": "collection",
+      "path_template": "publications"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 575,
+      "operation": "doc",
+      "path_template": "studioDaily/${publication.input.track}--${day}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 579,
+      "operation": "doc",
+      "path_template": "studioLive/${c.id}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 595,
+      "operation": "doc",
+      "path_template": "studioAudit/${uid}-${c.requestId}"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 608,
+      "operation": "collection",
+      "path_template": "studioContent"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 609,
+      "operation": "collection",
+      "path_template": "studioAudit"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 610,
+      "operation": "collection",
+      "path_template": "studioDaily"
+    },
+    {
+      "source": "functions/src/studio.ts",
+      "line": 684,
+      "operation": "collection",
+      "path_template": "studioCatalog"
+    }
+  ]
+}

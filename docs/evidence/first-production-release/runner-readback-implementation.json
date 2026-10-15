@@ -1,0 +1,53 @@
+{
+  "observedAt": "2026-10-14T19:26:19.406970+00:00",
+  "status": "LOCAL_IMPLEMENTED_REVIEW_PASS_PROVIDER_NOT_VERIFIED",
+  "files": {
+    "scripts/release/runner-readback.mjs": "b4031592f92460ed36792aa531d10d5f0fb60028cd4182802dc5ba03140b8d7e",
+    "scripts/release/provider.mjs": "ef87a642d9b0462754fc59ff7a9a8b5bf5e4a8ab9d08931a295c3a4d1735e571",
+    "tests/release/runner-readback.test.mjs": "7ac57afec5e45580051ee93fe40a031a1256237b2273021b9f63acf320ecc3d4",
+    "tests/release/core.test.mjs": "b7432d579207217f0c89716473b7edbd32fbe76588a9d5c336a88831eee9ccc0"
+  },
+  "tests": {
+    "passed": 70,
+    "failed": 0,
+    "log": "runner-readback-tests.log",
+    "providerCalls": 0
+  },
+  "reviewCycles": [
+    {
+      "cycle": 1,
+      "decision": "FIX_REQUIRED",
+      "finding": "P2 qualification schema parity",
+      "fix": "Strict backend-compatible schema and malformed-record matching-digest tests"
+    },
+    {
+      "cycle": 2,
+      "decision": "SCOPED_PASS",
+      "reviewer": "bounded_review",
+      "limitations": "No independent test rerun or provider qualification"
+    }
+  ],
+  "liveRunnerQualification": "NOT_RUN",
+  "globalReleaseReadiness": "NOT_READY",
+  "credentialPrerequisites": [
+    "Explicit short-lived VERCEL_SANDBOX_READBACK_TOKEN issued for correct team/project",
+    "VERCEL_SANDBOX_READBACK_EXPIRES_AT within one hour; no automatic refresh or ambient fallback"
+  ],
+  "readinessPrerequisites": [
+    "Signed candidate runner.readback vercel-runner-readback-v1 with exact profile/profileHash/providerScopeHash and stopped qualification witness name/sessionId",
+    "Nonempty exact qualification document pointers with revision and canonical sha256",
+    "Live provider resource/image/target and each live executionQualifications document must match"
+  ],
+  "readbackEffects": "GET metadata only, resume=false; no create/start/input/stop/financial or secret-manager payload operation",
+  "memoryEnforcement": "Bound to real qualification evidence, not asserted from provider metadata",
+  "regressionTests": {
+    "release": 149,
+    "productionConfig": 14,
+    "failed": 0,
+    "logs": [
+      "release-readback-current.log",
+      "config-readback-current.log"
+    ],
+    "environment": "Isolated approved dependency tree with current root-owned source copied; Node22"
+  }
+}

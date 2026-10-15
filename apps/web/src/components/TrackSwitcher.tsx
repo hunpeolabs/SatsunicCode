@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+import { trackAction } from "../analytics";
+import { usePublicSiteConfig } from "../studio/PublicSiteConfig";
+import { NavigationLink as Link } from "./NavigationLink";
 import { tracks } from "../../../../packages/domain/src/catalog";
 import { useLanguage, text } from "../i18n";
 const names = ["DSA", "AI Engineer", "Cybersecurity", "Web", "Mobile", "Game"];
@@ -18,6 +20,40 @@ export default function TrackSwitcher({
   onChange: (slug: string) => void;
 }) {
   const { t, locale } = useLanguage();
+  const config = usePublicSiteConfig();
+  if (config)
+    return (
+      <div className="track-switcher">
+        <fieldset>
+          <legend>
+            {t(text("Chọn hướng đi của bạn", "Choose your direction"))}
+          </legend>
+          {config.tracks.map((track) => (
+            <label className="track-option" key={track.id}>
+              <input
+                type="radio"
+                name="hero-track"
+                checked={slug === track.id}
+                onChange={() => { trackAction("track_select", track.id); onChange(track.id); }}
+              />
+              <span className="track-tile">{track.label[locale]}</span>
+            </label>
+          ))}
+        </fieldset>
+        <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)}
+          className="button primary"
+          to={
+            (config.tracks.find((x) => x.id === slug)?.versionKey
+              ? `/published/${config.tracks.find((x) => x.id === slug)!.versionKey}`
+              : config.tracks.find((x) => x.id === slug)?.path) ??
+            config.tracks[0]?.path ??
+            "/roadmaps/dsa"
+          }
+        >
+          {t(text("Khám phá lộ trình", "Explore roadmap"))}
+        </Link>
+      </div>
+    );
   return (
     <div className="track-switcher">
       <fieldset>
@@ -32,7 +68,7 @@ export default function TrackSwitcher({
                 name="hero-track"
                 value={x.slug}
                 checked={slug === x.slug}
-                onChange={() => onChange(x.slug)}
+                onChange={() => { trackAction("track_select", x.slug); onChange(x.slug); }}
                 aria-label={t(x.title)}
               />
               <span className="track-tile">
@@ -68,14 +104,11 @@ export default function TrackSwitcher({
         </div>
       </fieldset>
       <div className="actions">
-        <Link className="button primary" to={`/roadmaps/${slug}`}>
+        <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} className="button primary" to={`/roadmaps/${slug}`}>
           {t(text("Khám phá lộ trình", "Explore roadmap"))}
           <span aria-hidden="true">↗</span>
         </Link>
-        <Link className="practice-text-link" to="/practice">
-          {t(text("Vào luyện tập", "Open Practice"))}
-          <span aria-hidden="true"> →</span>
-        </Link>
+
       </div>
     </div>
   );

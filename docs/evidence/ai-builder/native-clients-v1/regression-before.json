@@ -1,0 +1,167 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/private/tmp/feedcode-native-regression-before.cjs",
+      "--grep",
+      "vi 1280.*confirmed receipt"
+    ],
+    "configFile": "/private/tmp/feedcode-native-regression-before.cjs",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/feedcode-native-regression-before",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder-native.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/native-clients-v1/regression-before.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ai-builder-native.spec.ts",
+      "file": "ai-builder-native.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "vi 1280",
+          "file": "ai-builder-native.spec.ts",
+          "line": 12,
+          "column": 8,
+          "specs": [
+            {
+              "title": "confirmed receipt survives failed list refresh",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3655,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#status')\nExpected substring: \u001b[32m\"Đã lưu phiếu\"\u001b[39m\nReceived string:    \u001b[31m\"Chưa hoàn tất. Giữ nội dung và thử lại sau.\"\u001b[39m\nTimeout: 3000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#status') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#status')\u001b[22m\n\u001b[2m    - locator resolved to <p id=\"status\" role=\"status\" aria-live=\"polite\" data-key=\"unknown\">Chưa rõ đã lưu chưa. Giữ nội dung và kiểm tra lần…</p>\u001b[22m\n\u001b[2m    - unexpected value \"Chưa rõ đã lưu chưa. Giữ nội dung và kiểm tra lần gửi trước.\"\u001b[22m\n\u001b[2m    9 × locator resolved to <p id=\"status\" role=\"status\" data-key=\"failed\" aria-live=\"polite\">Chưa hoàn tất. Giữ nội dung và thử lại sau.</p>\u001b[22m\n\u001b[2m      - unexpected value \"Chưa hoàn tất. Giữ nội dung và thử lại sau.\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#status')\nExpected substring: \u001b[32m\"Đã lưu phiếu\"\u001b[39m\nReceived string:    \u001b[31m\"Chưa hoàn tất. Giữ nội dung và thử lại sau.\"\u001b[39m\nTimeout: 3000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#status') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#status')\u001b[22m\n\u001b[2m    - locator resolved to <p id=\"status\" role=\"status\" aria-live=\"polite\" data-key=\"unknown\">Chưa rõ đã lưu chưa. Giữ nội dung và kiểm tra lần…</p>\u001b[22m\n\u001b[2m    - unexpected value \"Chưa rõ đã lưu chưa. Giữ nội dung và kiểm tra lần gửi trước.\"\u001b[22m\n\u001b[2m    9 × locator resolved to <p id=\"status\" role=\"status\" data-key=\"failed\" aria-live=\"polite\">Chưa hoàn tất. Giữ nội dung và thử lại sau.</p>\u001b[22m\n\u001b[2m      - unexpected value \"Chưa hoàn tất. Giữ nội dung và thử lại sau.\"\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder-native.spec.ts:71:45",
+                        "location": {
+                          "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder-native.spec.ts",
+                          "column": 45,
+                          "line": 71
+                        },
+                        "snippet": "  69 |       });\n  70 |       await page.locator(\"#reconcile\").click();\n> 71 |       await expect(page.locator(\"#status\")).toContainText(locale === \"vi\" ? \"Đã lưu phiếu\" : \"Ticket saved\");\n     |                                             ^\n  72 |       await expect(page.locator(\"#submit\")).toBeEnabled();\n  73 |       await expect(page.locator(\"#title\")).toHaveValue(\"\");\n  74 |       await page.screenshot({ path: `${shots}/receipt-refresh-error-${locale}-${width}-${info.project.name}.png` });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder-native.spec.ts",
+                            "column": 45,
+                            "line": 71
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#status')\nExpected substring: \u001b[32m\"Đã lưu phiếu\"\u001b[39m\nReceived string:    \u001b[31m\"Chưa hoàn tất. Giữ nội dung và thử lại sau.\"\u001b[39m\nTimeout: 3000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#status') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for locator('#status')\u001b[22m\n\u001b[2m    - locator resolved to <p id=\"status\" role=\"status\" aria-live=\"polite\" data-key=\"unknown\">Chưa rõ đã lưu chưa. Giữ nội dung và kiểm tra lần…</p>\u001b[22m\n\u001b[2m    - unexpected value \"Chưa rõ đã lưu chưa. Giữ nội dung và kiểm tra lần gửi trước.\"\u001b[22m\n\u001b[2m    9 × locator resolved to <p id=\"status\" role=\"status\" data-key=\"failed\" aria-live=\"polite\">Chưa hoàn tất. Giữ nội dung và thử lại sau.</p>\u001b[22m\n\u001b[2m      - unexpected value \"Chưa hoàn tất. Giữ nội dung và thử lại sau.\"\u001b[22m\n\n\n  69 |       });\n  70 |       await page.locator(\"#reconcile\").click();\n> 71 |       await expect(page.locator(\"#status\")).toContainText(locale === \"vi\" ? \"Đã lưu phiếu\" : \"Ticket saved\");\n     |                                             ^\n  72 |       await expect(page.locator(\"#submit\")).toBeEnabled();\n  73 |       await expect(page.locator(\"#title\")).toHaveValue(\"\");\n  74 |       await page.screenshot({ path: `${shots}/receipt-refresh-error-${locale}-${width}-${info.project.name}.png` });\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder-native.spec.ts:71:45"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-14T00:29:04.788Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/private/tmp/feedcode-native-regression-before/ai-builder-native-vi-1280--b7d45-urvives-failed-list-refresh-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/private/tmp/feedcode-native-regression-before/ai-builder-native-vi-1280--b7d45-urvives-failed-list-refresh-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder-native.spec.ts",
+                        "column": 45,
+                        "line": 71
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "161bfe394b796bfca5b8-b7fe30791eb522456386",
+              "file": "ai-builder-native.spec.ts",
+              "line": 60,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-14T00:29:04.074Z",
+    "duration": 4828.026,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

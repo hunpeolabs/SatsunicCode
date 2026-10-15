@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-NATIVE-v1",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/matrix-final.md",
+        "docs/evidence/ai-builder/native-clients-v1/claude-auth-latest.json",
+        "docs/evidence/ai-builder/native-clients-v1/hook-probe.json",
+        "docs/evidence/ai-builder/native-clients-v1/approval-validator.log"
+      ]
+    },
+    "security": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "code_quality": {
+      "status": "FAILED",
+      "summary": "Actionable observed findings required correction before the next cycle.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/receipt-before.log",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/release-before.log",
+        "docs/evidence/ai-builder/native-clients-v1/zip-capstone.log"
+      ]
+    },
+    "failure_paths": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "error_handling": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "N07",
+      "severity": "MEDIUM",
+      "category": "correctness",
+      "location": "lab/capstone/app.mjs:reconcile",
+      "summary": "Confirmed receipt followed by failed refresh showed an incorrect failure",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical checkpoint; later fix/verification is retained in findings-final.json. Use refreshSaved on both POST and receipt-confirmed paths; failed refresh keeps the confirmed outcome.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/receipt-before.log",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json"
+      ]
+    },
+    {
+      "id": "N08",
+      "severity": "MEDIUM",
+      "category": "correctness",
+      "location": "lab/capstone/release.mjs",
+      "summary": "Malformed and duplicate release checks threw or escaped rejection",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical checkpoint; later fix/verification is retained in findings-final.json. Reject null, primitive, malformed and duplicate release check entries with NO_GO.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/release-before.log",
+        "docs/evidence/ai-builder/native-clients-v1/zip-capstone.log"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "This is historical pre-fix evidence, not a current passing review."
+  ],
+  "limitations": [
+    "Repository intelligence is DEGRADED; both indexes stale, semantic health unavailable. Bounded direct evidence only.",
+    "No real Claude execution, trusted native hook deny/crash/timeout observation, learner study or native assistive-technology study.",
+    "No whole-product/cloud provider, identity, Rules, restore/load/alert-delivery or production release verification.",
+    "Native CLI usage is partial; parent chat and actual billed cost unavailable.",
+    "Historical review cycles are recorded retrospectively from immutable pre-fix/native evidence and do not certify the current source until the final checkpoint."
+  ]
+}

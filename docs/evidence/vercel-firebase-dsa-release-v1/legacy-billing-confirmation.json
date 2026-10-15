@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-10-14T19:17:42.493022+00:00",
+  "source": "Authenticated billing reply to existing approved reconciliation request",
+  "sourceMessageId": "1a13bb94418b98b1",
+  "receivedAt": "2026-10-14T18:42:39Z",
+  "privateEvidencePath": "/private/tmp/feedcode-retired-runner-20261014/billing-reply-20261014.json",
+  "privateEvidenceSha256": "84ee3ea2bed95b8897521fddf394e7ab30ac9c4bd8e7897a2527b53b8b665ed3",
+  "emailAuthentication": "Provider-domain DKIM and DMARC pass in Gmail headers",
+  "workspaceGrossMicroUsd": 34,
+  "smokeGrossMicroUsd": 22,
+  "smokeCpuMicroUsd": 20,
+  "smokeMemoryMicroUsd": 2,
+  "smokeOtherMicroUsd": 0,
+  "earlierImageBuildGrossMicroUsd": 12,
+  "coverageFrom": "2026-10-01T00:00:00Z",
+  "coverageThrough": "2026-10-14T13:00:00Z",
+  "recordedOtherWorkloadCharges": 0,
+  "qualification": "CUTOFF_BASED_NOT_FINAL_MONTH_END",
+  "limitations": [
+    "Later usage and delayed collection outside confirmation",
+    "No budget authority or settlement mutation from this evidence",
+    "App-level report does not allocate individual sandbox cost"
+  ],
+  "billingExportAvailability": "Provider reports enabled without upgrade; official CLI semantics and current-day coverage must be verified before use",
+  "productionMutations": 0
+}

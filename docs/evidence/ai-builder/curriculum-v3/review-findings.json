@@ -1,0 +1,169 @@
+[
+  [
+    "V3-01",
+    "HIGH",
+    "code_quality",
+    "content/original/ai-builder/lab/capstone/store.mjs",
+    "Owner-filtered list omitted the bound owner, hiding committed rows.",
+    "Bind owner; verify commit/list/readback/restart and concurrent connections.",
+    [
+      "local-labs-initial.log",
+      "archive-verification.json"
+    ]
+  ],
+  [
+    "V3-02",
+    "HIGH",
+    "code_quality",
+    "content/original/ai-builder/lab/workshops/bundle/hooks/hooks.json",
+    "Hook command referred outside its packaged root.",
+    "Make the bundle self-contained; validate registration and missing script.",
+    [
+      "archive-verification.json",
+      "code-quality-review.md"
+    ]
+  ],
+  [
+    "V3-03",
+    "MEDIUM",
+    "failure_paths",
+    "content/original/ai-builder/lab/capstone/server.mjs",
+    "Root ticket payload and malformed encoded IDs needed explicit validation.",
+    "Reject malformed input with 400 before writes; keep safe errors.",
+    [
+      "zip-extended.log"
+    ]
+  ],
+  [
+    "V3-04",
+    "MEDIUM",
+    "error_handling",
+    "content/original/ai-builder/lab/capstone/app.mjs",
+    "Expired sessions needed an actionable sign-in path; quota needed a truthful recovery message.",
+    "Expose sign-in and preserve drafts; explain fresh-DB consequence at quota.",
+    [
+      "browser-summary.json",
+      "zip-extended.log"
+    ]
+  ],
+  [
+    "V3-05",
+    "MEDIUM",
+    "requirement_match",
+    "content/original/ai-builder/curriculum.json",
+    "Generic rubrics and loosely paired bilingual steps/expectations did not provide complete node-specific assessment.",
+    "Write aligned VI/EN steps, transfer cases, exact instruction-discovery conditions and specific rubrics for all nineteen workshops.",
+    [
+      "content-inventory.json",
+      "coverage.json"
+    ]
+  ],
+  [
+    "V3-06",
+    "LOW",
+    "code_quality",
+    "content/original/ai-builder/lab/capstone/app.mjs",
+    "Language selector accessible name was not localized.",
+    "Localize the accessible name in the current language and check rendered semantics.",
+    [
+      "browser-summary.json",
+      "product-content-review.md"
+    ]
+  ],
+  [
+    "V3-07",
+    "MEDIUM",
+    "security",
+    "content/original/ai-builder/lab/workshops/contracts.mjs",
+    "Output bounds and script-presence validation were missing from local contract checks.",
+    "Bound output to 64 KiB, require script registration/readback and retain no fabricated pass.",
+    [
+      "zip-extended.log"
+    ]
+  ],
+  [
+    "V3-08",
+    "MEDIUM",
+    "failure_paths",
+    "content/original/ai-builder/lab/workshops/mcp.mjs",
+    "UTF-8 transport fragments needed decoder handling.",
+    "Use a UTF-8 StringDecoder; bound stdin and keep malformed/disconnect errors explicit.",
+    [
+      "zip-extended.log"
+    ]
+  ],
+  [
+    "V3-09",
+    "LOW",
+    "code_quality",
+    "apps/web/src/features/AiBuilderRoadmap.tsx",
+    "Source aliases duplicated URLs; generic publisher labels obscured provenance.",
+    "Deduplicate by URL, name actual publishers and distinguish community attribution.",
+    [
+      "browser-summary.json",
+      "content-inventory.json"
+    ]
+  ],
+  [
+    "V3-10",
+    "MEDIUM",
+    "code_quality",
+    "tests/e2e/ai-builder.spec.ts",
+    "Old v2 version and descendant-details-count assertions rejected approved v3 behavior.",
+    "Adapt exactly the two obsolete expectations; retain every original case and other assertion.",
+    [
+      "browser-cycle3-interrupted.log",
+      "regression-adaptation.diff",
+      "preservation.json"
+    ]
+  ],
+  [
+    "V3-11",
+    "MEDIUM",
+    "failure_paths",
+    "content/original/ai-builder/lab/capstone/store.mjs",
+    "Failure cleanup attempted a second close on an already closed DB.",
+    "Make close idempotent and exercise DB dependency failure/cleanup.",
+    [
+      "local-labs-fix2.log",
+      "zip-extended.log"
+    ]
+  ],
+  [
+    "V3-12",
+    "LOW",
+    "code_quality",
+    "tests/e2e/ai-builder-v3.spec.ts",
+    "Playwright native ESM runner could not import the JSON fixture through pilot without attributes.",
+    "Read the canonical fixture as data in the test, then run current compiler and browser tests.",
+    [
+      "browser-summary.json",
+      "typecheck.log"
+    ]
+  ],
+  [
+    "V3-13",
+    "MEDIUM",
+    "code_quality",
+    "content/original/ai-builder/lab/workshops/mcp.mjs",
+    "Pinned MCP server rejected a well-formed alternate client protocol instead of responding with its supported version.",
+    "Negotiate the supported version, validate initialization metadata and add a real-stdio fallback/malformed test.",
+    [
+      "zip-extended.log",
+      "mcp-spec-review.md"
+    ]
+  ],
+  [
+    "V3-14",
+    "HIGH",
+    "security",
+    "content/original/ai-builder/lab/capstone/app.mjs",
+    "After session expiry, switching identities could retain the previous draft or old ticket cards if the new read failed.",
+    "Remember draft owner; warn before switching; clear old draft/key/list before the new read. Verify same-account preservation and VI/EN cross-account/read-failure cases.",
+    [
+      "account-browser.log",
+      "warning-browser.log",
+      "product-content-review.md"
+    ]
+  ]
+]

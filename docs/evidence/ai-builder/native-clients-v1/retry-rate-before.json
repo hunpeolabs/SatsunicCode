@@ -1,0 +1,201 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/private/tmp/feedcode-native-regression-final.cjs",
+      "--project",
+      "firefox",
+      "--grep",
+      "Firefox retry"
+    ],
+    "configFile": "/private/tmp/feedcode-native-regression-final.cjs",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/feedcode-native-regression-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder-native.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/private/tmp/feedcode-native-regression-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder-native.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/private/tmp/feedcode-native-regression-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder-native.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/native-clients-v1/regression-final.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ai-builder-native.spec.ts",
+      "file": "ai-builder-native.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Firefox retry hitting a rate limit keeps the committed request unknown",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14678,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#status')\nExpected substring: \u001b[32m\"Chưa \u001b[7mrõ\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Chưa \u001b[7mhoàn tất. Giữ nội dung và thử lại sau.\u001b[27m\"\u001b[39m\nTimeout: 12000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#status') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('#status')\u001b[22m\n\u001b[2m    28 × locator resolved to <p id=\"status\" role=\"status\" data-key=\"failed\" aria-live=\"polite\">Chưa hoàn tất. Giữ nội dung và thử lại sau.</p>\u001b[22m\n\u001b[2m       - unexpected value \"Chưa hoàn tất. Giữ nội dung và thử lại sau.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#status')\nExpected substring: \u001b[32m\"Chưa \u001b[7mrõ\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Chưa \u001b[7mhoàn tất. Giữ nội dung và thử lại sau.\u001b[27m\"\u001b[39m\nTimeout: 12000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#status') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('#status')\u001b[22m\n\u001b[2m    28 × locator resolved to <p id=\"status\" role=\"status\" data-key=\"failed\" aria-live=\"polite\">Chưa hoàn tất. Giữ nội dung và thử lại sau.</p>\u001b[22m\n\u001b[2m       - unexpected value \"Chưa hoàn tất. Giữ nội dung và thử lại sau.\"\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder-native.spec.ts:59:43",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder-native.spec.ts",
+                      "column": 43,
+                      "line": 59
+                    },
+                    "snippet": "  57 |   await page.locator(\"#fault\").click();\n  58 |   try {\n> 59 |     await expect(page.locator(\"#status\")).toContainText(\"Chưa rõ\", {\n     |                                           ^\n  60 |       timeout: 12000,\n  61 |     });\n  62 |   } finally {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder-native.spec.ts",
+                        "column": 43,
+                        "line": 59
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#status')\nExpected substring: \u001b[32m\"Chưa \u001b[7mrõ\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"Chưa \u001b[7mhoàn tất. Giữ nội dung và thử lại sau.\u001b[27m\"\u001b[39m\nTimeout: 12000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('#status') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('#status')\u001b[22m\n\u001b[2m    28 × locator resolved to <p id=\"status\" role=\"status\" data-key=\"failed\" aria-live=\"polite\">Chưa hoàn tất. Giữ nội dung và thử lại sau.</p>\u001b[22m\n\u001b[2m       - unexpected value \"Chưa hoàn tất. Giữ nội dung và thử lại sau.\"\u001b[22m\n\n\n  57 |   await page.locator(\"#fault\").click();\n  58 |   try {\n> 59 |     await expect(page.locator(\"#status\")).toContainText(\"Chưa rõ\", {\n     |                                           ^\n  60 |       timeout: 12000,\n  61 |     });\n  62 |   } finally {\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder-native.spec.ts:59:43"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "(node:35327) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-14T00:45:55.837Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "retry-rate-observation",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXNlcyI6WzQyOV0sImNvbW1pdHRlZCI6MX0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/feedcode-native-regression-final/ai-builder-native-Firefox--58207-e-committed-request-unknown-firefox/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-native-regression-final/ai-builder-native-Firefox--58207-e-committed-request-unknown-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder-native.spec.ts",
+                    "column": 43,
+                    "line": 59
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "161bfe394b796bfca5b8-e94f19640630749cf235",
+          "file": "ai-builder-native.spec.ts",
+          "line": 33,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-14T00:45:55.157Z",
+    "duration": 17415.946,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

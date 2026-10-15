@@ -1,0 +1,170 @@
+--- a/apps/web/src/features/Account.tsx
++++ b/apps/web/src/features/Account.tsx
+@@ -6,7 +6,7 @@
+   query,
+   limit,
+   orderBy,
+-  getDocs,
++  getDocsFromServer,
+   startAfter,
+   where,
+   type QueryDocumentSnapshot,
+@@ -79,7 +79,7 @@
+     if (append) setPaging(true);
+     else setState("loading");
+     try {
+-      const snapshot = await getDocs(
++      const snapshot = await getDocsFromServer(
+         query(
+           collection(
+             db,
+--- a/tests/e2e/progress.spec.ts
++++ b/tests/e2e/progress.spec.ts
+@@ -189,6 +189,147 @@
+     page.getByText("60 items loaded", { exact: true }),
+   ).toBeVisible();
+ });
++
++for (const section of ["saved", "submissions"] as const) {
++  test(`${section} offline reads never claim empty; native reload restores confirmed records`, async ({
++    page,
++  }) => {
++    test.setTimeout(75000);
++    await identity(page, `pp-offline-${section}-${Date.now()}@example.test`);
++    const uid = await page.evaluate(async () => {
++      const { auth } = await import(
++        /* @vite-ignore */ String("/src/firebase.ts")
++      );
++      return auth.currentUser.uid;
++    });
++    if (process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080")
++      throw new Error("Explicit demo emulator host required");
++    const app =
++      getApps().find((a) => a.name === "pp-browser") ??
++      initializeApp({ projectId: "demo-satsuniccode" }, "pp-browser");
++    await getFirestore(app)
++      .doc(
++        `users/${uid}/${section === "saved" ? "bookmarks/contains-duplicate" : "submissions/offline-fixture"}`,
++      )
++      .set(
++        section === "saved"
++          ? {
++              problemSlug: "contains-duplicate",
++              starred: true,
++              changedBy: uid,
++              changedDate: Timestamp.now(),
++              schemaVersion: 1,
++            }
++          : {
++              problemRevision: "duplicate-check-v1",
++              createdDate: Timestamp.now(),
++            },
++      );
++    const transport =
++      /^http:\/\/127\.0\.0\.1:\d+\/google\.firestore\.v1\.Firestore\//;
++    for (const vi of [false, true]) {
++      await page.addInitScript((vi) => {
++        localStorage.setItem("satsuniccode.locale", vi ? "vi" : "en");
++        localStorage.setItem("satsuniccode.theme", vi ? "dark" : "light");
++      }, vi);
++      let blocked = 0;
++      await page.route(transport, (route) => {
++        blocked++;
++        return route.abort();
++      });
++      await page.goto(`/account/${section}`);
++      const account = page.locator(".learner-account");
++      await expect(account.getByRole("alert")).toHaveText(
++        vi
++          ? "Chưa tải được dữ liệu. Kiểm tra kết nối và thử tải lại trang."
++          : "Your data could not be loaded. Check your connection and reload the page.",
++        { timeout: 20000 },
++      );
++      expect(blocked).toBeGreaterThan(0);
++      await expect(
++        account.getByText(
++          /^(You have no saved problems yet\.|You have no stored submissions yet\.|Bạn chưa lưu bài nào\.|Bạn chưa có bài nộp được lưu\.)$/,
++        ),
++      ).toHaveCount(0);
++      await expect(
++        account.getByText(/^(0 items loaded|0 mục đã tải)$/),
++      ).toHaveCount(0);
++      await page.setViewportSize({ width: 390, height: 844 });
++      expect(
++        await page.evaluate(
++          () => document.documentElement.scrollWidth <= innerWidth,
++        ),
++      ).toBe(true);
++      // Axe should inspect the settled surface after the native reload fade.
++      const content = page.locator(".learner-content");
++      await content.evaluate(async (element) => {
++        await Promise.all(
++          element.getAnimations().map((animation) => animation.finished),
++        );
++      });
++      await expect(content).toHaveCSS("opacity", "1");
++      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
++      await page.screenshot({
++        path: `docs/evidence/profile-progress-offline-read-v3-${section}-${vi ? "vi-dark" : "en-light"}-offline.png`,
++        fullPage: true,
++      });
++      await page.unroute(transport);
++      await page.reload();
++      await expect(account.getByRole("alert")).toHaveCount(0);
++      if (section === "saved")
++        await expect(
++          account.getByRole("link", {
++            name: "Contains Duplicate",
++            exact: true,
++          }),
++        ).toBeVisible();
++      else {
++        await expect(account.locator(".account-data-row")).toContainText(
++          "duplicate-check-v1",
++        );
++        await expect(account.locator(".account-data-row")).toContainText(
++          vi ? "Chưa có kết quả chấm" : "No graded result",
++        );
++      }
++      await expect(
++        account.getByText(vi ? "1 mục đã tải" : "1 items loaded", {
++          exact: true,
++        }),
++      ).toBeVisible();
++      // Axe should inspect the settled surface after the native reload fade.
++      await content.evaluate(async (element) => {
++        await Promise.all(
++          element.getAnimations().map((animation) => animation.finished),
++        );
++      });
++      await expect(content).toHaveCSS("opacity", "1");
++      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
++    }
++    await page.evaluate(async () => {
++      const fixture = await import(
++        /* @vite-ignore */ String(
++          "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
++        )
++      );
++      await fixture.createSyntheticIdentity(
++        `pp-offline-empty-${Date.now()}@example.test`,
++      );
++    });
++    const account = page.locator(".learner-account");
++    await expect(
++      account.getByText(
++        section === "saved"
++          ? "Bạn chưa lưu bài nào."
++          : "Bạn chưa có bài nộp được lưu.",
++        { exact: true },
++      ),
++    ).toBeVisible();
++    await expect(
++      account.getByText("0 mục đã tải", { exact: true }),
++    ).toBeVisible();
++    await expect(account.locator(".account-data-row")).toHaveCount(0);
++  });
++}
+ 
+ test("stale and partial sections keep available progress, then recover", async ({
+   page,

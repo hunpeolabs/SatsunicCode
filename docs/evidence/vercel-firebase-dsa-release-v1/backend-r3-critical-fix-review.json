@@ -1,0 +1,33 @@
+{
+  "format": "feedcode-r3-critical-fix-review-v1",
+  "recordedAt": "2026-10-14T23:25:21.284373+00:00",
+  "criticalSourceReview": "PASSED",
+  "firstReleaseReview": "BLOCKED",
+  "scope": "Exact VCR canonical image association and evidence persistence before paid IO; no new paid call or capacity/financial mutation",
+  "sourceSealSha256": "e42aae2054d689fc4b3043f200ddd57bb76a15013ca5c96153825026343df44d",
+  "changedSourceFiles": [
+    "functions/src/execution/vercel-identity.ts",
+    "functions/src/execution/vercel-qualification-entry.ts",
+    "functions/src/execution/vercel-sdk-session.ts",
+    "scripts/feedcode-vercel-qualification.cjs"
+  ],
+  "checks": {
+    "focusedTestsPassed": 65,
+    "focusedTestsFailed": 0,
+    "rootNoEmit": "PASSED",
+    "functionsNoEmit": "PASSED",
+    "cjsSyntax": "PASSED"
+  },
+  "findingsFixed": [
+    "Exact approved VCR hostname removal accepted for CREATE and cold GET, namespace/repository/digest still exact",
+    "Missing evidence directory created/writability proven before credential/budget/provider IO",
+    "Atomic sanitized stage/error/result journals persist handled failures; prior result filenames are not overwritten",
+    "Cleanup remains permitted after local observer failure; no paid IO replay"
+  ],
+  "limits": [
+    "Real next START/compiler/cgroup/root-file proof NOT_RUN",
+    "Old actual VM60073ms auto-stop is lifecycle only, no runner latency claim",
+    "Old100000microUSD gross hold and occupied slot unchanged; recovery work follows separately",
+    "No QUALIFIED or progress records written"
+  ]
+}

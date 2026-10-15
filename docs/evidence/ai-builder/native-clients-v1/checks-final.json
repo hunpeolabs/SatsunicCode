@@ -1,0 +1,88 @@
+{
+  "scope": "AI Builder synthetic lab and exercise changes only",
+  "node": "22.22.2",
+  "unit": {
+    "status": "PASSED",
+    "cases": 15,
+    "evidence": "units-node22-final.log"
+  },
+  "workshops": {
+    "status": "PASSED",
+    "cases": 35,
+    "evidence": "zip-workshops.log"
+  },
+  "capstone": {
+    "status": "PASSED",
+    "cases": 30,
+    "evidence": "zip-capstone.log"
+  },
+  "reference": {
+    "status": "PASSED",
+    "cases": 20,
+    "evidence": "zip-reference.log"
+  },
+  "starter": {
+    "status": "EXPECTED_RED",
+    "passed": 4,
+    "failed": 16,
+    "evidence": "zip-starter.log"
+  },
+  "browser": {
+    "status": "PASSED",
+    "passed": 61,
+    "skipped": 2,
+    "evidence": [
+      "regression-isolated-final.json",
+      "legacy-final.json"
+    ],
+    "skip_reason": "Firefox automatic retry observation is intentionally skipped on Chromium/WebKit"
+  },
+  "typecheck": {
+    "status": "PASSED",
+    "scope": "new E2E file with repository strict options",
+    "evidence": "typecheck.log"
+  },
+  "format": {
+    "status": "PASSED",
+    "evidence": [
+      "format-final.log",
+      "format-equivalence.log"
+    ]
+  },
+  "archive": {
+    "status": "PASSED",
+    "evidence": [
+      "archive-final.json",
+      "served-download.json"
+    ]
+  },
+  "native_codex": {
+    "status": "SCOPED_PASS",
+    "model": "gpt-6-astra",
+    "version": "0.155.0",
+    "evidence": [
+      "core-node22.json",
+      "capstone-static-review-r4.json",
+      "a03-node22.json",
+      "a05-final.json",
+      "l03-independent.json"
+    ]
+  },
+  "native_claude": {
+    "status": "BLOCKED_AUTH",
+    "evidence": "claude-auth-latest.json"
+  },
+  "native_hook": {
+    "status": "BLOCKED_USER_TRUST",
+    "evidence": "hook-probe.json"
+  },
+  "approval_validator": {
+    "status": "BLOCKED",
+    "reason": "Hard-requires READY; repository intelligence policy permits bounded DEGRADED work. Human scope approval is recorded; no fabricated READY or validator bypass.",
+    "evidence": "approval-validator.log"
+  },
+  "repository_intelligence": "DEGRADED",
+  "whole_product_production": "NOT_READY",
+  "whole_product_provider_and_release_verification": "NOT_VERIFIED",
+  "deployed": false
+}

@@ -1,3 +1,4 @@
+import { LoadingState } from "../components/LoadingRegion";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage, text } from "../i18n";
@@ -68,10 +69,8 @@ export default function CommunityContributions() {
       />
       <AccountRequired>
         <ErrorNotice error={error} retry={() => void load()} />
-        {loading && (
-          <p role="status">
-            {t(text("Đang tải đóng góp…", "Loading contributions…"))}
-          </p>
+        {loading && !error && (
+          <LoadingState label={t(text("Đang tải đóng góp…", "Loading contributions…"))} />
         )}
         {!loading && !error && !items.length && (
           <div className="community-empty">
@@ -169,6 +168,7 @@ export default function CommunityContributions() {
             {t(text("Tải thêm", "Load more"))}
           </button>
         )}
+        {a.busy && !a.error && !loading && !withdraw && !appeal && <LoadingState className="loading-state--compact" />}
         <ErrorNotice error={a.error} />
         {a.success && <p role="status">{a.success}</p>}
         {edit && edit.item.kind === "review" && (
@@ -203,6 +203,7 @@ export default function CommunityContributions() {
                 ),
               )}
             </p>
+            {a.busy && !a.error && <LoadingState className="loading-state--compact" />}
             <ErrorNotice error={a.error} />
             <div className="community-form-footer">
               <button onClick={() => setWithdraw(null)}>
@@ -260,6 +261,7 @@ export default function CommunityContributions() {
                 onChange={(e) => setReason(e.target.value)}
               />
             </label>
+            {a.busy && !a.error && <LoadingState className="loading-state--compact" />}
             <ErrorNotice error={a.error} />
             <div className="community-form-footer">
               <button className="primary" disabled={a.busy}>

@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-CONTENT-v2",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "FAILED",
+      "summary": "Source review and one-page Firefox observation reproduce a second failure: after successful manual recovery, Home\u2192Back reuses the original rejected lazy component and shows fallback. One-node English live status also reads1stages. Three-file correction is prepared but not applied during shared review freeze.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/return-diagnostic.json",
+        "docs/evidence/ai-builder/content-v2/product-content-review.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Synthetic starter only; exact source archive, no reference shipment, symlink rejection and no backend/auth/provider changes verified.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/lab-results.json",
+        "docs/evidence/ai-builder/content-v2/unit.log"
+      ]
+    },
+    "code_quality": {
+      "status": "FAILED",
+      "summary": "Source review and one-page Firefox observation reproduce a second failure: after successful manual recovery, Home\u2192Back reuses the original rejected lazy component and shows fallback. One-node English live status also reads1stages. Three-file correction is prepared but not applied during shared review freeze.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/return-diagnostic.json",
+        "docs/evidence/ai-builder/content-v2/product-content-review.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "FAILED",
+      "summary": "Source review and one-page Firefox observation reproduce a second failure: after successful manual recovery, Home\u2192Back reuses the original rejected lazy component and shows fallback. One-node English live status also reads1stages. Three-file correction is prepared but not applied during shared review freeze.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/return-diagnostic.json",
+        "docs/evidence/ai-builder/content-v2/product-content-review.md"
+      ]
+    },
+    "error_handling": {
+      "status": "FAILED",
+      "summary": "Source review and one-page Firefox observation reproduce a second failure: after successful manual recovery, Home\u2192Back reuses the original rejected lazy component and shows fallback. One-node English live status also reads1stages. Three-file correction is prepared but not applied during shared review freeze.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/return-diagnostic.json",
+        "docs/evidence/ai-builder/content-v2/product-content-review.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_APPLICABLE",
+      "summary": "No deployment requested. Teaching model/local checks do not establish real production auth/storage/operations.",
+      "evidence_refs": [
+        "docs/plans/ai-builder-content-v2-approval.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "25KB stored ZIP gives cross-Node reproducibility; lessons stay in the existing lazy feature; no dependency/schema changes.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/lab-results.json",
+        "scripts/build-ai-builder-lab.mjs"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "ZIP-NODE-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "implementation-review",
+      "location": "scripts/build-ai-builder-lab.mjs",
+      "summary": "Node25 --check falsely reported stale because zlib bytes differed from Node22; extracted contents matched source.",
+      "resolution": "Changed to deterministic stored ZIP; Node22 and Node25 checks/tests pass with identical hash.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/node25-unit.log",
+        "docs/evidence/ai-builder/content-v2/lab-results.json"
+      ]
+    },
+    {
+      "id": "PROMPT-CLIENT-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "implementation-review",
+      "location": "content/original/ai-builder/pilot.ts",
+      "summary": "Stage05 base prompt retained the two-client placeholder while its edit scope chose one client.",
+      "resolution": "Resolve both base prompt and scope to the selected guide; tested for both clients.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/unit.log"
+      ]
+    },
+    {
+      "id": "PROMPT-PATH-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "implementation-review",
+      "location": "content/original/ai-builder/pilot.ts",
+      "summary": "Function scope used filename:function notation that could look like a filename.",
+      "resolution": "Render filename (function name) in EN and filename (h\u00e0m name) in VI; tests verify.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/unit.log"
+      ]
+    },
+    {
+      "id": "WEBKIT-RECOVERY-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "compatibility",
+      "location": "apps/web/src/features/Projects.tsx AIBuilder load fallback",
+      "summary": "WebKit modulepreload failed chunk remains poisoned across reload, reproduced with interception and real HTTP503/no-store. Existing fallback is outside approved content-v2 path scope.",
+      "resolution": "Scoped correction verified in all5 applicable cycle4 targeted WebKit recovery checks; fresh full63 remains pending.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle4-targeted-results.json",
+        "tests/e2e/ai-builder.spec.ts"
+      ]
+    },
+    {
+      "id": "HARNESS-EXTERNAL-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "validation",
+      "location": "tests/e2e/ai-builder.spec.ts afterEach externalOrigins guard",
+      "summary": "Known proactive Safari FirebaseSDK helper attempts are aborted but counted as completed provider calls. Keep all external HTTP aborted; classify known helper attempts separately, fail unknown origins.",
+      "resolution": "Scoped correction verified in all5 applicable cycle4 targeted WebKit recovery checks; fresh full63 remains pending.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle4-targeted-results.json",
+        "tests/e2e/ai-builder.spec.ts"
+      ]
+    },
+    {
+      "id": "SEARCH-VI-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "localization",
+      "location": "packages/domain/src/ai-builder-catalog.ts normalize",
+      "summary": "Uppercase \u0110 was not normalized before lowercasing, producing inconsistent search results.",
+      "resolution": "Normalize both \u0110/\u0111 before lowercasing; unit and browser search assertions verify.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/unit.log",
+        "docs/evidence/ai-builder/content-v2/browser-results.json"
+      ]
+    },
+    {
+      "id": "WEBKIT-STYLES-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "compatibility",
+      "location": "apps/web/src/features/Projects.tsx builderRetryUrl stylesheet check",
+      "summary": "After CSS failure and recovery, WebKit can retain an empty failed stylesheet. Map is visible but unstyled: .ab-map position static, expected relative.",
+      "resolution": "Actual style probe and same-origin nonce CSS reload verified by targetedWebKit and full3engine CSS recovery;positionrelative assertion retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle5-targeted-results.json",
+        "docs/evidence/ai-builder/content-v2/cycle5-results.json"
+      ]
+    },
+    {
+      "id": "HARNESS-FIREFOX-01",
+      "severity": "LOW",
+      "status": "OPEN",
+      "category": "validation",
+      "location": "tests/e2e/ai-builder.spec.ts failed retries request counter",
+      "summary": "First Firefox manual retry sees3total JS requests while test assumes2. Whether duplicate initial preload or retry bug remains unverified; do not weaken assertion before nonce-pattern evidence.",
+      "resolution": "Single-page Firefox diagnostic prepared, not run; published test unchanged.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle5-results.json"
+      ]
+    },
+    {
+      "id": "SPA-RECOVERY-01",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "category": "compatibility",
+      "location": "apps/web/src/features/Projects.tsx Roadmap state initializer",
+      "summary": "Successful retry only changes the current mount. A new Projects mount selects the original rejected React.lazy object; map disappears on SPA return despite restored service.",
+      "resolution": "Cache only a successfully loaded component type for later mounts, preserving local learner state and existing protected suffix; pending coordinated source window and executable verification.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/return-diagnostic.json"
+      ]
+    },
+    {
+      "id": "COUNT-EN-01",
+      "severity": "LOW",
+      "status": "OPEN",
+      "category": "localization",
+      "location": "apps/web/src/features/AiBuilderRoadmap.tsx live stage count",
+      "summary": "A single filtered node is announced as1stages, confirmed in rendered DOM.",
+      "resolution": "Use complete singular/plural localized messages; prepared, not yet applied.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/return-diagnostic.json"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "SPA return recovery and singular English status require approved corrections and a new passing cycle.",
+    "Published nonce-counter correction has not yet completed fresh three-engine QA.",
+    "Broader repository/provider/physical-device readiness remains outside this local task."
+  ],
+  "limitations": [
+    "Serial author review; no full independent reviewer claim.",
+    "No deployment; all external browser HTTP blocked."
+  ]
+}

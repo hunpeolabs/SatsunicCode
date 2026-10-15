@@ -1,0 +1,23 @@
+{
+  "format": "feedcode-start-diagnostics-local-v1",
+  "observedAt": "2026-10-14T23:39:33.198526+00:00",
+  "status": "LOCAL_TESTED_NOT_WIRED",
+  "files": {
+    "functions/src/execution/vercel-qualification-diagnostics.ts": "4c4c5a982897d0045859431f746e149d38f1e2a7065ea0668768617770671bad",
+    "tests/unit/dsa-qualification-diagnostics.test.ts": "34334a2cd6cf3f6d57a836f3d3350e220615a96ce5120b85ee5e14a09ffa8864"
+  },
+  "tests": {
+    "passed": 28,
+    "failed": 0,
+    "boundary": "REAL_PINNED_SDK_SYNTHETIC_HTTP_AND_CAPACITY_UNIT_TESTS_NOT_PROVIDER"
+  },
+  "functionsNoEmit": "PASSED",
+  "frozenSmokeInputsChanged": false,
+  "originalR4Cause": "NOT_DETERMINED",
+  "r4ReadbackEvidence": "docs/evidence/first-production-release/first-json-smoke-r4-provider-detail-readback.json",
+  "r4CommandInventory": "HTTP_200_EMPTY",
+  "r4OriginalStartHttpStatus": "UNAVAILABLE",
+  "liveCalls": 0,
+  "productionReadiness": "NOT_READY",
+  "next": "Wire safe classifier only after frozen source lane release; fresh source seal and rerun required before any new paid case."
+}

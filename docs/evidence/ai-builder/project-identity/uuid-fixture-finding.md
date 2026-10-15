@@ -1,0 +1,3 @@
+# UI cycle1 harness failure
+
+Observed30UI:9PASS21FAIL0skip0retry. All21fail at seedIdentityWork before opening selected publication; identityCommand response.okfalse. Source revisionCommand requires z.string().uuid(), while new fixture passed human-readable request IDs. This is a test-fixture defect, not evidence of a productidentity defect. No productvalidation/schema should be relaxed. Preparedexact correction: use crypto.randomUUID() for3seedwrite commands. Preserveinitialresults andrerunaffected7cases×3engines after controlledwritewindow/newlease. Alreadypassed3cases×3engines neednorunagain absentproductsourcechanges.

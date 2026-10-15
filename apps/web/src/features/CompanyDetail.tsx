@@ -1,6 +1,8 @@
+import { LoadingState } from "../components/LoadingRegion";
 import CompanyLogo from "./community/CompanyLogo";
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { useParams } from "react-router-dom";
+import { LocaleLink as Link } from "../seo/LocaleLink";
 import { useLanguage, text } from "../i18n";
 import { useSession } from "../session";
 import GoogleAction from "../components/GoogleAction";
@@ -39,7 +41,9 @@ export default function CompanyDetail() {
     [kind, setKind] = useState("ALL"),
     [stats, setStats] =
       useState<Awaited<ReturnType<typeof loadCompanyStats>>>(null),
-    a = useAction();
+    a = useAction(),
+    reportAction = useAction(),
+    reportIntent = useRef<string | null>(null);
   async function load(cursor?: string) {
     if (!companyId) return;
     setLoading(true);
@@ -69,8 +73,8 @@ export default function CompanyDetail() {
         ← {t(text("Danh mục công ty", "Company directory"))}
       </Link>
       <ErrorNotice error={error} retry={() => void load()} />
-      {loading && !company && (
-        <p role="status">{t(text("Đang tải công ty…", "Loading company…"))}</p>
+      {loading && !company && !error && (
+        <LoadingState label={t(text("Đang tải công ty…", "Loading company…"))} />
       )}
       {!loading && !error && !company && (
         <h1>{t(text("Không tìm thấy công ty", "Company not found"))}</h1>
@@ -318,9 +322,14 @@ export default function CompanyDetail() {
                           text("Báo cáo đánh giá", "Report review"),
                         )}
                         onClick={() => {
+                          if (reportAction.uncertain) {
+                            setReport(reportIntent.current);
+                            return;
+                          }
                           setReason("");
+                          reportIntent.current = r.id;
                           setReport(r.id);
-                          a.clear();
+                          reportAction.clear();
                         }}
                       >
                         <Icon name="flag" />
@@ -328,6 +337,7 @@ export default function CompanyDetail() {
                     </div>
                   </article>
                 ))}
+              {a.busy && !a.error && <LoadingState className="loading-state--compact" />}
               <ErrorNotice error={a.error} />
               {a.success && <p role="status">{a.success}</p>}
               {more && (
@@ -401,13 +411,20 @@ export default function CompanyDetail() {
             className="community-form"
             onSubmit={(e) => {
               e.preventDefault();
-              void a.run(
-                async () => {
-                  await changeCommunity({
-                    action: "report",
-                    id: report,
-                    reason,
-                  });
+              if (reportAction.uncertain) {
+                void reportAction.retry();
+                return;
+              }
+              void reportAction.run(
+                async (lookupOnly, signal, requestId) => {
+                  await changeCommunity(
+                    {
+                      action: "report",
+                      id: report,
+                      reason,
+                    },
+                    { lookupOnly, signal, requestId },
+                  );
                   setReport(null);
                 },
                 t(
@@ -416,6 +433,7 @@ export default function CompanyDetail() {
                     "Report sent privately to moderators.",
                   ),
                 ),
+                { recoverable: true },
               );
             }}
           >
@@ -425,14 +443,18 @@ export default function CompanyDetail() {
                 minLength={10}
                 maxLength={500}
                 required
+                disabled={reportAction.busy || reportAction.uncertain}
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
               />
             </label>
-            <ErrorNotice error={a.error} />
+            {reportAction.busy && !reportAction.error && <LoadingState className="loading-state--compact" />}
+            <ErrorNotice error={reportAction.error} />
             <div className="community-form-footer">
-              <button className="primary" disabled={a.busy}>
-                {t(text("Gửi báo cáo", "Send report"))}
+              <button className="primary" disabled={reportAction.busy}>
+                {reportAction.uncertain
+                  ? t(text("Kiểm tra kết quả", "Check result"))
+                  : t(text("Gửi báo cáo", "Send report"))}
               </button>
             </div>
           </form>

@@ -1,0 +1,224 @@
+{
+  "observedAt": "2026-10-14T20:54:42.718625+00:00",
+  "scope": "Independent artifact and current full-file hash verification; no rerun or production claim",
+  "checks": [
+    {
+      "path": "apps/web/index.html",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/components/LoadingRegion.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/components/route-loading.ts",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/loading.css",
+      "match": true
+    },
+    {
+      "path": "apps/web/public/loading-bootstrap.js",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/loading-messages.ts",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/locale-preference.ts",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/i18n.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/learner/LearnerLayout.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/learner/StateNotice.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/learner/Profile.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/learner/ProgressDashboard.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/Projects.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/Companies.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/CompanyDetail.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/Salaries.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/CommunityContributions.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/Account.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/Practice.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/ReferenceProblem.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/community/Forms.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/community/CompanyProfile.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/Assistant.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/workspace/RecoverableCodeEditor.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/workspace/PublishedChallengeWorkspace.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/workspace/PublishedDsaReader.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/workspace/AuthoredDsaWorkspace.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/workspace/PublishedDsaCatalogLinks.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/workspace/DsaExecutionPanel.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/workspace/SubmissionHistory.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/features/workspace/CloudDraftControls.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/studio/PublicContent.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/studio/Studio.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/studio/StudioEditor.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/studio/StudioCatalog.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/studio/StudioLibrary.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/studio/StudioOverview.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/studio/components/Management.tsx",
+      "match": true
+    },
+    {
+      "path": "apps/web/src/studio/StudioAssets.tsx",
+      "match": true
+    },
+    {
+      "path": "docs/evidence/feedcode-loading-v1/implementation/browser-results.json",
+      "match": true
+    },
+    {
+      "path": "docs/evidence/feedcode-loading-v1/implementation/execution-panel-results.json",
+      "match": true
+    },
+    {
+      "path": "docs/evidence/feedcode-loading-v1/implementation/unit-results.json",
+      "match": true
+    },
+    {
+      "path": "docs/evidence/feedcode-loading-v1/implementation/content-inventory.json",
+      "match": true
+    },
+    {
+      "path": "docs/evidence/feedcode-loading-v1/implementation/final-browser-results.json",
+      "match": true
+    }
+  ],
+  "stats": {
+    "browser-results.json": {
+      "startTime": "2026-10-14T20:41:33.254Z",
+      "duration": 27152.305,
+      "expected": 33,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "execution-panel-results.json": {
+      "startTime": "2026-10-14T20:39:46.307Z",
+      "duration": 28634.055,
+      "expected": 33,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "final-browser-results.json": {
+      "startTime": "2026-10-14T20:52:39.981Z",
+      "duration": 14830.604,
+      "expected": 9,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "unit-results.json": {
+      "numTotalTests": 25,
+      "numPassedTests": 25,
+      "numFailedTests": 0,
+      "success": true
+    }
+  },
+  "sourceSnapshotSha256": "a83f04a473baff26f6a8e2b13c361b875d1d2972599fb48b00c8d1997ce737c5",
+  "releaseReadiness": "NOT_READY; combined candidate and provider tests outstanding"
+}

@@ -206,3 +206,19 @@ test("oversized response denied without any container login or operation", async
   );
   assert(!f.calls.some((x) => x.args));
 });
+
+test("fixed diagnostics distinguish token exchange HTTP failure without body", async () => {
+ const f=fixture(); const original=f.dependencies.fetch;
+ f.dependencies.fetch=async(url,init)=>String(url).endsWith('/token')?new Response('SECRET-MUST-NOT-ESCAPE',{status:403,headers:{'content-type':'application/json'}}):original(url,init);
+ await assert.rejects(withVcrLogin(options,async()=>{},f.dependencies),error=>{assert.equal(error.diagnosticStage,'TOKEN_EXCHANGE');assert.equal(error.diagnosticHttpStatus,403);assert.ok(!JSON.stringify(error).includes('SECRET'));return true;});
+});
+test("docker failure diagnostic does not reuse prior successful HTTP status", async () => {
+ const f=fixture({loginFailure:true});
+ await assert.rejects(withVcrLogin(options,async()=>{},f.dependencies),error=>{assert.equal(error.diagnosticStage,'DOCKER_LOGIN');assert.equal(error.diagnosticHttpStatus,undefined);return true;});
+ assert.ok(f.calls.some(x=>x.url?.endsWith('/revoke')));
+});
+
+test("token exchange transport failure does not reuse OIDC HTTP200", async () => {
+ const f=fixture();const original=f.dependencies.fetch;f.dependencies.fetch=async(url,init)=>{if(String(url).endsWith('/token'))throw Error('SECRET');return original(url,init);};
+ await assert.rejects(withVcrLogin(options,async()=>{},f.dependencies),error=>{assert.equal(error.diagnosticStage,'TOKEN_EXCHANGE');assert.equal(error.diagnosticHttpStatus,undefined);return true;});
+});

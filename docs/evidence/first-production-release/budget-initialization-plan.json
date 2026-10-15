@@ -1,0 +1,45 @@
+{
+  "status": "REVIEWABLE_INITIALIZATION_PLAN_NOT_APPLIED",
+  "scope": "satsuniccode source-owned execution budget only",
+  "target": {
+    "provider": "vercel-sandbox",
+    "firebaseProject": "satsuniccode",
+    "teamId": "team_dtLGNjdUdVHnPLE22vOJlugW",
+    "projectId": "prj_4AsB83CJcDdimYUe6aqieEoOWoIt"
+  },
+  "sourceEvidence": {
+    "inventory": "446d06f3881f8addfa2f372bdd4d0df45c8e9c9e5a05ce711ff6e23e7c70aaec",
+    "reserveSemantics": "2570a73146f6bfe247ffcc525fcf3c6495046354c96ce161260bc63a6cb29d94"
+  },
+  "preconditions": {
+    "sixControlDocuments": "must still be ABSENT in transaction",
+    "dispatchCollectionCount": 0,
+    "qualificationReservationCount": 0,
+    "latestAggregateRead": "must repeat before transaction; error or unexpected count stops",
+    "publicExecution": "registration remains empty; no paid job allowed"
+  },
+  "proposedFinancialCoverage": {
+    "combinedLimitMicroUsd": 100000000,
+    "qualificationLimitMicroUsd": 10000000,
+    "planExpenseMicroUsd": 21320000,
+    "legacyCarryMicroUsd": 42000000,
+    "knownLegacy34Included": true,
+    "legacyCarryState": "RESERVED_UNRECONCILED",
+    "externalUnknownResolved": false,
+    "otherExternalExposureMicroUsd": "Must bind current VCR gross storage/fees and actor journal continuity before enabling"
+  },
+  "initializationStrategy": [
+    "Create only missing six source-defined control documents atomically with exists=false preconditions",
+    "Keep authority.enabled=false and admission.enabled=false until exact provider credential/storage reservation and fresh coverage review",
+    "Initialize source-owned month exposure only from independently verified empty collection aggregates",
+    "Retain42USD external reserve including known34microUSD exactly once; do not touch historical reservation records",
+    "Readback every committed field/updateTime and store sanitized canonical digests",
+    "No provider start, upload, deploy, settlement or hold release in initialization"
+  ],
+  "blockedBeforeEnabledAdmission": [
+    "VCR private repository ACL and exact OIDC policy",
+    "Current actor journal continuity and upload storage reservation",
+    "Fresh two-hour authority window at actual qualification start"
+  ],
+  "financialWritesPerformed": false
+}

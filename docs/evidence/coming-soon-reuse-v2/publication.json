@@ -1,0 +1,9 @@
+{
+  "status": "PASSED",
+  "checks": [
+    "valid published roadmap takes precedence over ComingSoon fallback",
+    "missing publication uses known-track ComingSoon fallback",
+    "publication failure preserves error and Retry without ComingSoon"
+  ],
+  "evidence": "Browser-only getDocFromServer fixture at PublicContent boundary; parser/render/router remain actual implementation. No Firestore write or production availability claim."
+}

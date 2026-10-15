@@ -12,20 +12,20 @@
   gap: 10px;
   padding: 10px 12px 10px 26px;
   min-height: 74px;
-  border: 2px solid #6378ff;
+  border: 2px solid var(--accent);
   border-radius: 40px;
   background: var(--surface);
   box-shadow:
-    0 0 0 4px #163cff0c,
+    0 0 0 4px color-mix(in srgb, var(--accent) 4.71%, transparent),
     0 12px 36px #111c3512;
   transition:
     border-color 160ms,
     box-shadow 160ms;
 }
 .composer:focus-within {
-  border-color: #163cff;
+  border-color: var(--accent);
   box-shadow:
-    0 0 0 4px #163cff20,
+    0 0 0 4px color-mix(in srgb, var(--accent) 12.55%, transparent),
     0 12px 36px #111c3512;
 }
 .composer textarea {
@@ -66,12 +66,12 @@
 }
 .composer .send,
 .launcher {
-  background: #163cff;
-  color: white;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 .composer .send:hover:not(:disabled),
 .launcher:hover {
-  background: #1030df;
+  background: var(--accent-hover);
 }
 .composer .send:disabled {
   opacity: 0.5;
@@ -87,7 +87,7 @@
 }
 .composer button:focus-visible,
 .launcher:focus-visible {
-  outline: 2px solid #6378ff;
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 .launcher {
@@ -97,7 +97,7 @@
   z-index: 60;
   width: 56px;
   height: 56px;
-  box-shadow: 0 6px 24px #163cff30;
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--accent) 18.82%, transparent);
   animation: emerge 180ms ease-out;
 }
 .dialog {
@@ -144,7 +144,7 @@
   letter-spacing: -0.5px;
 }
 .header strong span {
-  color: #6378ff;
+  color: var(--accent);
 }
 .header > span {
   font-size: 13px;
@@ -264,20 +264,20 @@
 .idle,
 .dialog,
 .launcher {
-  --ink: #111c35;
-  --muted: #55627a;
-  --line: #dbe0eb;
-  --surface: #fff;
-  --page: #f8f9fc;
+  --ink: var(--fc-ink);
+  --muted: var(--fc-muted);
+  --line: var(--fc-line);
+  --surface: var(--fc-surface);
+  --page: var(--fc-bg);
 }
 :global(body[data-theme="dark"]) .idle,
 :global(body[data-theme="dark"]) .dialog,
 :global(body[data-theme="dark"]) .launcher {
-  --ink: #edf1ff;
-  --muted: #b4bfd6;
-  --line: #36445f;
-  --surface: #1a2640;
-  --page: #111a2c;
+  --ink: var(--fc-ink);
+  --muted: var(--fc-muted);
+  --line: var(--fc-line);
+  --surface: var(--fc-surface);
+  --page: var(--fc-bg);
 }
 /* HunpeoLabs motion parity: panel geometry is measured by WAAPI. */
 .dialog {
@@ -302,7 +302,7 @@
 .launcher {
   animation: none;
   box-shadow:
-    0 6px 18px #163cff33,
+    0 6px 18px color-mix(in srgb, var(--accent) 20.00%, transparent),
     inset 0 1px 0 #ffffff33;
 }
 .launcher[data-emerging] {
@@ -318,7 +318,7 @@
   border: 1px solid var(--line);
   border-radius: 24px;
   background: var(--surface);
-  color: #6378ff;
+  color: var(--accent);
   font-size: 14px;
   white-space: nowrap;
   opacity: 0;

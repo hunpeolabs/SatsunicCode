@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-RECAPTCHA-RISK-v1",
+  "scope": "Research, implementation plan and standalone design prototype only",
+  "repository_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "status": "PASSED",
+  "implementation_status": "NOT_STARTED",
+  "production_readiness": "NOT_READY",
+  "reviewer": "Codex self-review; no independent human or agent reviewer",
+  "cycles": [
+    {
+      "cycle": 1,
+      "status": "CHANGES_REQUIRED",
+      "findings": [
+        {"id":"P1","severity":"HIGH","location":"docs/plans/recaptcha-risk-v1.md section 6","summary":"Changing receipt fingerprint serialization could invalidate historical retries.","fix":"Preserve existing parsed business-command serialization and exclude protection metadata.","verification":"Fresh plan review against runCommunity and client retryIds."},
+        {"id":"P2","severity":"MEDIUM","location":"docs/plans/recaptcha-risk-v1.md section 6","summary":"Upload uses uploadId rather than contribution requestId.","fix":"Specify stable uploadId in its own operation namespace; preserve upload lifecycle.","verification":"Read uploadCompanyLogo and CompanyProfile upload/send order."},
+        {"id":"P3","severity":"MEDIUM","location":"docs/design/recaptcha-risk-v1.html","summary":"Prototype omitted a distinct verification-pending state.","fix":"Add checking state separate from business sending; no success from verification click.","verification":"Playwright functional assertion and layout sweep."},
+        {"id":"P4","severity":"LOW","location":"docs/design/recaptcha-risk-v1.html","summary":"Initial browser request generated favicon 404.","fix":"Use local data icon.","verification":"Subsequent Playwright console: zero errors and warnings."},
+        {"id":"P5","severity":"MEDIUM","location":"docs/plans/recaptcha-risk-v1.md section 7","summary":"Observe-mode provider failures and enforce-mode failures needed distinct behavior.","fix":"Observe preserves authorized baseline; enforce remains fail-closed.","verification":"Fresh policy consistency review."}
+      ]
+    },
+    {
+      "cycle": 2,
+      "status": "PASSED",
+      "findings": [],
+      "summary": "Fresh review of the final plan/prototype scope after fixes. Provider, implementation and production gates remain explicit outstanding work. Concurrent source changes were reread in relevant sections."
+    }
+  ],
+  "dimensions": {
+    "requirement_match": {"status":"PASSED","summary":"Researches invisible checks plus conditional challenge, specifies centered blurred design and concrete phased/file-level plan."},
+    "security": {"status":"PASSED","summary":"Plan preserves auth/App Check/quota/moderation, server validation, replay protection, payload binding, atomic receipt and no raw token logs."},
+    "code_quality": {"status":"PASSED","summary":"Documentation/prototype only; prototype JavaScript syntax check passed; no protected application edits by this task."},
+    "failure_paths": {"status":"PASSED","summary":"Expiry, outage, offline, cancellation, stale auth/payload, quota, unknown outcome, concurrency and overlay risks specified; prototype states exercised."},
+    "error_handling": {"status":"PASSED","summary":"Recoverable retry is distinguished from terminal/rate-limit state; receipt recovery prevents blind duplicate submission."},
+    "product_content": {"status":"PASSED","summary":"59 VI/EN inventory entries and eight-principle design-proxy review; future real implementation gate remains blocked."},
+    "production_readiness": {"status":"PASSED","summary":"Readiness assessment explicitly NOT_READY: no live keys/billing/IAM/provider/UI evidence or deployment authority inferred."},
+    "trade_offs": {"status":"PASSED","summary":"Three separate key purposes, score context versus lazy loading, overhead, false positives, provider-owned challenge layout and Preview Universal option disclosed."}
+  },
+  "validation": {
+    "prototype_layout_cases": 160,
+    "prototype_additional_assertions": 8,
+    "prototype_engine": "Chromium",
+    "axe_scope": "Prototype dialog only",
+    "axe_violations": 0,
+    "axe_passes": 11,
+    "axe_incomplete": ["color-contrast"],
+    "manual_contrast_minimum": 5.84,
+    "application_tests": "NOT_APPLICABLE to planning-only artifact changes",
+    "real_provider_tests": "NOT_RUN",
+    "real_screen_reader_tests": "NOT_RUN",
+    "native_browser_zoom_tests": "NOT_RUN"
+  },
+  "residual_risks": [
+    "Actual policy-based Google overlay with existing native dialog is not verified; S0 go/no-go required.",
+    "App Check pre-handler rejection cannot be remedied by an action-level challenge.",
+    "Real screen-reader, audio, Safari iOS, false-positive and latency acceptance remain unverified.",
+    "Worktree has concurrent unrelated source changes; freeze and refresh evidence before implementation."
+  ],
+  "limitations": [
+    "Repository intelligence DEGRADED after one refresh attempt.",
+    "No provider writes, paid assessment, credential access, billing activation, deployment or Git commit/push.",
+    "ai-agent-kit executable unavailable; file-based report only, no runtime-ledger receipt claimed.",
+    "Provider-reported token usage and actual billed cost unavailable."
+  ]
+}

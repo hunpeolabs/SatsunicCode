@@ -1,0 +1,316 @@
+{
+  "checkedAtUTC": "2026-10-14T15:40:06.160850+00:00",
+  "mode": "READ_ONLY_PRE_RELEASE",
+  "secretPayloadReads": 0,
+  "github": {
+    "repository": {
+      "visibility": "private",
+      "defaultBranch": "main"
+    },
+    "ownerType": "User",
+    "mainSHA": "d72dfb0605416752da8590206e33a932a673e9c0",
+    "mainProtection": {
+      "readStatus": "UNAVAILABLE",
+      "requiredPRReview": false,
+      "requiredStatusChecks": []
+    },
+    "productionEnvironment": {
+      "exists": true,
+      "reviewerGate": false,
+      "branchPolicy": {
+        "protected_branches": false,
+        "custom_branch_policies": true
+      }
+    },
+    "variableNames": [
+      "COMMUNITY_PROGRESS_ENABLED",
+      "LEARNER_PROGRESS_ENABLED",
+      "PRODUCTION_CONFIG_SHA256",
+      "PRODUCTION_FUNCTIONS_BASELINE",
+      "PRODUCTION_SOURCE_CONTRACT_JSON",
+      "RECAPTCHA_ALLOWED_HOSTS",
+      "RECAPTCHA_CHALLENGE_SITE_KEY",
+      "RECAPTCHA_LIVE_ENABLED",
+      "RECAPTCHA_MODE",
+      "RECAPTCHA_MONTHLY_LIMIT",
+      "RECAPTCHA_SCORE_SITE_KEY",
+      "RECAPTCHA_THRESHOLD",
+      "STUDIO_ENABLED",
+      "VITE_FIREBASE_ANALYTICS_REVIEWED",
+      "VITE_FIREBASE_API_KEY",
+      "VITE_FIREBASE_APPCHECK_SITE_KEY",
+      "VITE_FIREBASE_APP_ID",
+      "VITE_FIREBASE_ENV",
+      "VITE_FIREBASE_MEASUREMENT_ID",
+      "VITE_FIREBASE_STORAGE_BUCKET",
+      "VITE_GOOGLE_CLIENT_ID",
+      "VITE_RECAPTCHA_CHALLENGE_SITE_KEY",
+      "VITE_RECAPTCHA_ENABLED",
+      "VITE_RECAPTCHA_SCORE_SITE_KEY"
+    ],
+    "backendBaseline": "not-deployed",
+    "oidcConfigured": false,
+    "secretNames": [],
+    "secretMetadataReadStatus": "READ",
+    "mainWorkflowFiles": [
+      "verify.yml"
+    ]
+  },
+  "cloud": {
+    "firebase": {
+      "readStatus": "READ",
+      "active": true,
+      "projectNumber": "295420145391",
+      "resources": {
+        "hostingSite": "satsuniccode"
+      }
+    },
+    "billing": {
+      "readStatus": "READ",
+      "enabled": true
+    },
+    "functions": {
+      "readStatus": "READ",
+      "count": 0,
+      "more": false,
+      "states": []
+    },
+    "services": {
+      "readStatus": "READ",
+      "enabled": [
+        "analyticshub.googleapis.com",
+        "appengine.googleapis.com",
+        "apptopology.googleapis.com",
+        "artifactregistry.googleapis.com",
+        "bigquery.googleapis.com",
+        "bigqueryconnection.googleapis.com",
+        "bigquerydatapolicy.googleapis.com",
+        "bigquerydatatransfer.googleapis.com",
+        "bigquerymigration.googleapis.com",
+        "bigqueryreservation.googleapis.com",
+        "bigquerystorage.googleapis.com",
+        "billingbudgets.googleapis.com",
+        "cloudaicompanion.googleapis.com",
+        "cloudapis.googleapis.com",
+        "cloudbilling.googleapis.com",
+        "cloudbuild.googleapis.com",
+        "cloudfunctions.googleapis.com",
+        "cloudresourcemanager.googleapis.com",
+        "cloudtrace.googleapis.com",
+        "containerregistry.googleapis.com",
+        "dataform.googleapis.com",
+        "dataplex.googleapis.com",
+        "datastore.googleapis.com",
+        "fcm.googleapis.com",
+        "fcmregistrations.googleapis.com",
+        "firebase.googleapis.com",
+        "firebaseappcheck.googleapis.com",
+        "firebaseappdistribution.googleapis.com",
+        "firebasehosting.googleapis.com",
+        "firebaseinstallations.googleapis.com",
+        "firebaseremoteconfig.googleapis.com",
+        "firebaseremoteconfigrealtime.googleapis.com",
+        "firebaserules.googleapis.com",
+        "firebasestorage.googleapis.com",
+        "firestore.googleapis.com",
+        "iam.googleapis.com",
+        "iamcredentials.googleapis.com",
+        "identitytoolkit.googleapis.com",
+        "logging.googleapis.com",
+        "monitoring.googleapis.com",
+        "pubsub.googleapis.com",
+        "recaptchaenterprise.googleapis.com",
+        "run.googleapis.com",
+        "runtimeconfig.googleapis.com",
+        "secretmanager.googleapis.com",
+        "securetoken.googleapis.com",
+        "servicemanagement.googleapis.com",
+        "serviceusage.googleapis.com",
+        "source.googleapis.com",
+        "sql-component.googleapis.com",
+        "storage-api.googleapis.com",
+        "storage-component.googleapis.com",
+        "storage.googleapis.com",
+        "telemetry.googleapis.com",
+        "testing.googleapis.com"
+      ],
+      "more": false
+    },
+    "firestore": {
+      "readStatus": "READ",
+      "location": "asia-southeast1",
+      "type": "FIRESTORE_NATIVE",
+      "deleteProtection": "DELETE_PROTECTION_ENABLED",
+      "pitr": "POINT_IN_TIME_RECOVERY_ENABLED"
+    },
+    "rtdb": {
+      "readStatus": "HTTP_403"
+    },
+    "hosting": {
+      "readStatus": "READ",
+      "releases": [
+        {
+          "version": {
+            "name": "sites/satsuniccode/versions/34248b5bc8bc5415"
+          },
+          "type": "DEPLOY"
+        }
+      ]
+    },
+    "authConfig": {
+      "readStatus": "READ",
+      "initialized": true,
+      "authorizedDomainCount": 3
+    },
+    "runnerSecretMetadata": {
+      "readStatus": "READ",
+      "states": [
+        "ENABLED"
+      ],
+      "more": false
+    },
+    "publicHosting": {
+      "readStatus": "READ",
+      "httpStatus": 200,
+      "htmlSHA256": "18ca10356c36f9b9be5134148cd2cd84ca897d5d26eab143a5d21769685bc5fb",
+      "scriptAssets": [
+        "/assets/index-DR2KIudB.js"
+      ]
+    }
+  },
+  "source": {
+    "localConsumers": [
+      {
+        "path": "apps/web/src/analytics.ts",
+        "matchesBaseline": true
+      },
+      {
+        "path": "apps/web/src/features/Projects.tsx",
+        "matchesBaseline": true
+      },
+      {
+        "path": "apps/web/src/firebase.ts",
+        "matchesBaseline": true
+      },
+      {
+        "path": "apps/web/src/security/recaptcha.ts",
+        "matchesBaseline": true
+      },
+      {
+        "path": "functions/src/community.ts",
+        "matchesBaseline": true
+      },
+      {
+        "path": "functions/src/company-logo.ts",
+        "matchesBaseline": true
+      },
+      {
+        "path": "functions/src/execution/actor.ts",
+        "matchesBaseline": false
+      },
+      {
+        "path": "functions/src/execution/modal.ts",
+        "matchesBaseline": false
+      },
+      {
+        "path": "functions/src/index.ts",
+        "matchesBaseline": false
+      },
+      {
+        "path": "functions/src/learner-access.ts",
+        "matchesBaseline": false
+      },
+      {
+        "path": "functions/src/protection.ts",
+        "matchesBaseline": true
+      },
+      {
+        "path": "functions/src/recaptcha.ts",
+        "matchesBaseline": true
+      },
+      {
+        "path": "functions/src/studio-assets.ts",
+        "matchesBaseline": true
+      },
+      {
+        "path": "functions/src/studio-core.ts",
+        "matchesBaseline": true
+      },
+      {
+        "path": "functions/src/studio-operations.ts",
+        "matchesBaseline": true
+      },
+      {
+        "path": "functions/src/studio.ts",
+        "matchesBaseline": true
+      }
+    ],
+    "mainConsumers": [
+      {
+        "path": "apps/web/src/analytics.ts",
+        "status": "MISSING_OR_UNREADABLE"
+      },
+      {
+        "path": "apps/web/src/features/Projects.tsx",
+        "status": "MISSING_OR_UNREADABLE"
+      },
+      {
+        "path": "apps/web/src/firebase.ts",
+        "status": "DRIFT"
+      },
+      {
+        "path": "apps/web/src/security/recaptcha.ts",
+        "status": "MISSING_OR_UNREADABLE"
+      },
+      {
+        "path": "functions/src/community.ts",
+        "status": "DRIFT"
+      },
+      {
+        "path": "functions/src/company-logo.ts",
+        "status": "MATCH"
+      },
+      {
+        "path": "functions/src/execution/actor.ts",
+        "status": "MISSING_OR_UNREADABLE"
+      },
+      {
+        "path": "functions/src/execution/modal.ts",
+        "status": "MISSING_OR_UNREADABLE"
+      },
+      {
+        "path": "functions/src/index.ts",
+        "status": "DRIFT"
+      },
+      {
+        "path": "functions/src/learner-access.ts",
+        "status": "MISSING_OR_UNREADABLE"
+      },
+      {
+        "path": "functions/src/protection.ts",
+        "status": "MISSING_OR_UNREADABLE"
+      },
+      {
+        "path": "functions/src/recaptcha.ts",
+        "status": "MISSING_OR_UNREADABLE"
+      },
+      {
+        "path": "functions/src/studio-assets.ts",
+        "status": "MISSING_OR_UNREADABLE"
+      },
+      {
+        "path": "functions/src/studio-core.ts",
+        "status": "MISSING_OR_UNREADABLE"
+      },
+      {
+        "path": "functions/src/studio-operations.ts",
+        "status": "MISSING_OR_UNREADABLE"
+      },
+      {
+        "path": "functions/src/studio.ts",
+        "status": "MISSING_OR_UNREADABLE"
+      }
+    ],
+    "contractEntries": 16
+  }
+}

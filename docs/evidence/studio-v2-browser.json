@@ -1,0 +1,127 @@
+{
+  "menuChecks": [
+    {
+      "menu": "Tổng quan",
+      "heading": "Toàn cảnh nội dung & vận hành"
+    },
+    {
+      "menu": "Thư viện nội dung",
+      "heading": "Thư viện nội dung"
+    },
+    {
+      "menu": "Roadmaps",
+      "heading": "Roadmaps"
+    },
+    {
+      "menu": "Practice / DSA",
+      "heading": "Practice / DSA"
+    },
+    {
+      "menu": "Projects & Labs",
+      "heading": "Projects & Labs"
+    },
+    {
+      "menu": "Interviews",
+      "heading": "Interviews"
+    },
+    {
+      "menu": "Công ty & review",
+      "heading": "Công ty & review"
+    },
+    {
+      "menu": "Thu nhập",
+      "heading": "Thu nhập"
+    },
+    {
+      "menu": "Tiến độ học tập",
+      "heading": "Tiến độ học tập"
+    },
+    {
+      "menu": "Trang chủ & navbar",
+      "heading": "Trang chủ & navbar"
+    },
+    {
+      "menu": "Duyệt & xuất bản",
+      "heading": "Duyệt & xuất bản"
+    },
+    {
+      "menu": "Tài nguyên & nhập dữ liệu",
+      "heading": "Tài nguyên & nhập dữ liệu"
+    },
+    {
+      "menu": "Thành viên & phân quyền",
+      "heading": "Thành viên & phân quyền"
+    },
+    {
+      "menu": "Hệ thống & tích hợp",
+      "heading": "Hệ thống & tích hợp"
+    },
+    {
+      "menu": "Nhật ký",
+      "heading": "Nhật ký trong phiên"
+    }
+  ],
+  "adverseStates": [
+    {
+      "state": "empty",
+      "buttons": [
+        "Trở về bản mẫu"
+      ],
+      "text": "Chưa có dữ liệu phù hợp. Thay đổi bộ lọc hoặc tạo nội dung mới."
+    },
+    {
+      "state": "loading",
+      "buttons": [
+        "Trở về bản mẫu"
+      ],
+      "text": "Đang tải dữ liệu minh họa…"
+    },
+    {
+      "state": "offline",
+      "buttons": [
+        "Trở về bản mẫu"
+      ],
+      "text": "Mất kết nối. Bản nháp vẫn ở phiên này; chưa gửi thay đổi."
+    },
+    {
+      "state": "conflict",
+      "buttons": [
+        "Trở về bản mẫu"
+      ],
+      "text": "Revision đã thay đổi. Cần tải bản mới và so sánh trước khi quyết định."
+    },
+    {
+      "state": "forbidden",
+      "buttons": [
+        "Trở về bản mẫu"
+      ],
+      "text": "Tài khoản không có quyền trong phạm vi này. Liên hệ người quản lý quyền."
+    },
+    {
+      "state": "partial",
+      "buttons": [
+        "Trở về bản mẫu"
+      ],
+      "text": "Dữ liệu chưa đủ. Không tính tỷ lệ hoặc kết luận trạng thái hệ thống."
+    }
+  ],
+  "editorInventorySurfaces": 57,
+  "checks": [
+    "unchanged tabs preserve published revision",
+    "edited published title resets draft",
+    "duplicate roadmap node rejected without form submit",
+    "DSA empty submit rejected",
+    "script-like preview escaped",
+    "DSA draft-review-publish-restore on mobile",
+    "future track appears in editor options",
+    "salary process preview renders",
+    "30-day table has 30 rows",
+    "390px no horizontal overflow; SVG viewBox 360",
+    "browser error logs empty"
+  ],
+  "limits": [
+    "no backend integration",
+    "no real permissions, provider or production tests",
+    "no screen-reader/axe/cross-browser/zoom tests"
+  ]
+}

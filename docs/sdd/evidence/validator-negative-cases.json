@@ -1,0 +1,46 @@
+[
+  {
+    "case": "diagonal connector",
+    "status": "PASSED",
+    "rejected_with": "diagonal connector"
+  },
+  {
+    "case": "off-grid node",
+    "status": "PASSED",
+    "rejected_with": "node off 4px grid: Guest / learner"
+  },
+  {
+    "case": "label mask on node",
+    "status": "PASSED",
+    "rejected_with": "label mask overlaps node: Guest / learner"
+  },
+  {
+    "case": "connector transit",
+    "status": "PASSED",
+    "rejected_with": "connector enters node interior: Guest / learner"
+  },
+  {
+    "case": "overlapping strokes",
+    "status": "PASSED",
+    "rejected_with": "shared horizontal stroke"
+  },
+  {
+    "case": "node text overflow",
+    "status": "PASSED",
+    "rejected_with": "text width estimate exceeds node: Guest / learner long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long "
+  },
+  {
+    "case": "focal overuse",
+    "status": "PASSED",
+    "rejected_with": "more than two focal nodes"
+  },
+  {
+    "case": "crossing without bridge",
+    "status": "PASSED",
+    "rejected_with": "connector passes through label mask"
+  },
+  {
+    "case": "duplicate IDs and missing anchor detectable",
+    "status": "PASSED"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "scope": "LOCAL_SDK_EMULATOR",
+  "lifecycle": [
+    {
+      "phase": "initial",
+      "kind": "firestore-rest",
+      "status": 403,
+      "allowOrigin": "http://127.0.0.1:28614"
+    },
+    {
+      "phase": "initial",
+      "kind": "firestore-rest",
+      "status": 200,
+      "allowOrigin": "http://127.0.0.1:28614"
+    },
+    {
+      "phase": "exact-version",
+      "kind": "firestore-rest",
+      "status": 200,
+      "allowOrigin": "http://127.0.0.1:28614"
+    }
+  ]
+}

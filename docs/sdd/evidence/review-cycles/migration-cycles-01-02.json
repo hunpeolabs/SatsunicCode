@@ -1,0 +1,21 @@
+{
+  "cycle": "M1/M2",
+  "task_id": "SDD-MIGRATION-20261014",
+  "status": "CHANGES_REQUESTED_THEN_CORRECTED",
+  "findings": [
+    {
+      "id": "M1",
+      "summary": "Deleted-adapter trace anchor, old CI and old provider policy assumptions",
+      "status": "FIXED",
+      "fix": "Changed source generators, source anchors, migration chapter and regenerated all documentation."
+    },
+    {
+      "id": "M2",
+      "summary": "Concurrent backend/publish source drift",
+      "status": "FIXED_FOR_CAPTURED_SNAPSHOT",
+      "fix": "Reviewed bounded current declarations and refreshed snapshot; combined release source freeze remains mandatory."
+    }
+  ],
+  "archive_receipt": "archive-receipt.json",
+  "no_historical_provider_tests_relabelled": true
+}

@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-10-15T01:28:59.719697+00:00",
+  "status": "BOOTSTRAP_STOPPED_PROVIDER_READBACK_VERIFIED",
+  "caseId": "607e8e8d-b4bd-4e06-8dbd-565bee9d95b4",
+  "sandboxName": "dsa-97268a60d664ef7de3ee929d52445b0309f2a0c594e395ed69a6eba6598",
+  "sessionId": "sbx_lFnHkAf7OTIKJnDZ0Z81Hb3Pehib",
+  "resumed": false,
+  "sandbox": {
+    "name": "dsa-97268a60d664ef7de3ee929d52445b0309f2a0c594e395ed69a6eba6598",
+    "image": "hunpeolabs/feedcode-dsa/feedcode-json@sha256:7e98e6cae604d043340c83bf13fa3a5f400e458a44952b7341fe110e03a0e402",
+    "persistent": false,
+    "status": "stopped",
+    "currentSessionId": "sbx_lFnHkAf7OTIKJnDZ0Z81Hb3Pehib"
+  },
+  "session": {
+    "id": "sbx_lFnHkAf7OTIKJnDZ0Z81Hb3Pehib",
+    "status": "stopped",
+    "vcpus": 1,
+    "memory": 2048,
+    "timeout": 60000,
+    "region": "sin1",
+    "createdAt": 1792027603536,
+    "startedAt": 1792027603781,
+    "stoppedAt": 1792027615306,
+    "networkPolicy": {
+      "mode": "deny-all"
+    }
+  },
+  "commandListingPerformed": false,
+  "qualification": "BOOTSTRAP_PROBE_ONLY_NOT_DSA_OR_PRODUCTION",
+  "credentialsWritten": false
+}

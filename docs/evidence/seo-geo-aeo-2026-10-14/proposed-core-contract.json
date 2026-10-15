@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-14",
+  "site": {
+    "id": "site:feedcode",
+    "type": "GENERAL",
+    "base_url": "https://feedcode.me",
+    "owner": "HunpeoLabs",
+    "locales": [
+      "en",
+      "vi"
+    ]
+  },
+  "routes": [
+    {
+      "id": "route:core-0",
+      "url": "https://feedcode.me/",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:feedcode"
+      ],
+      "alternates": [],
+      "structured_data": [],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:core-1",
+      "url": "https://feedcode.me/roadmaps",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/roadmaps",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:feedcode"
+      ],
+      "alternates": [],
+      "structured_data": [],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:core-2",
+      "url": "https://feedcode.me/roadmaps/dsa",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/roadmaps/dsa",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:feedcode"
+      ],
+      "alternates": [],
+      "structured_data": [],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:core-3",
+      "url": "https://feedcode.me/projects",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/projects",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:feedcode"
+      ],
+      "alternates": [],
+      "structured_data": [],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:workflow-0",
+      "url": "https://feedcode.me/account",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:workflow-1",
+      "url": "https://feedcode.me/settings",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:workflow-2",
+      "url": "https://feedcode.me/progress",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:workflow-3",
+      "url": "https://feedcode.me/studio",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:workflow-4",
+      "url": "https://feedcode.me/admin",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:workflow-5",
+      "url": "https://feedcode.me/org",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:workflow-6",
+      "url": "https://feedcode.me/interview-board",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:workflow-7",
+      "url": "https://feedcode.me/community/contributions",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:workflow-8",
+      "url": "https://feedcode.me/community/moderation",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:workflow-9",
+      "url": "https://feedcode.me/account/access",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    }
+  ],
+  "entities": [
+    {
+      "id": "entity:feedcode",
+      "type": "WebSite",
+      "canonical_url": "https://feedcode.me/",
+      "names": {
+        "en": "Feedcode",
+        "vi": "Feedcode"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:brand",
+      "exact_claim": "Feedcode by HunpeoLabs",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:identity"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:core-0"
+      ],
+      "structured_data_fields": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "source:identity",
+      "type": "REPOSITORY",
+      "status": "CURRENT",
+      "locator": "apps/web/index.html",
+      "publisher": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "source:google",
+      "type": "OFFICIAL_PROVIDER",
+      "status": "CURRENT",
+      "locator": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "publisher": "Google",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "source:openai",
+      "type": "OFFICIAL_PROVIDER",
+      "status": "CURRENT",
+      "locator": "https://developers.openai.com/api/docs/bots",
+      "publisher": "OpenAI",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    }
+  ],
+  "crawler_policies": [
+    {
+      "id": "crawler:OAI-SearchBot",
+      "provider": "OpenAI",
+      "user_agent": "OAI-SearchBot",
+      "purpose": "SEARCH_RETRIEVAL",
+      "decision": "UNSPECIFIED",
+      "official_source_id": "source:openai",
+      "owner": "HunpeoLabs",
+      "reviewed_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "notes": "Owner policy not changed in audit. Search and training are distinct. No deployment claim."
+    },
+    {
+      "id": "crawler:GPTBot",
+      "provider": "OpenAI",
+      "user_agent": "GPTBot",
+      "purpose": "MODEL_TRAINING",
+      "decision": "UNSPECIFIED",
+      "official_source_id": "source:openai",
+      "owner": "HunpeoLabs",
+      "reviewed_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "notes": "Owner policy not changed in audit. Search and training are distinct. No deployment claim."
+    },
+    {
+      "id": "crawler:ChatGPT-User",
+      "provider": "OpenAI",
+      "user_agent": "ChatGPT-User",
+      "purpose": "USER_TRIGGERED",
+      "decision": "UNSPECIFIED",
+      "official_source_id": "source:openai",
+      "owner": "HunpeoLabs",
+      "reviewed_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "notes": "Owner policy not changed in audit. Search and training are distinct. No deployment claim."
+    }
+  ],
+  "provider_surfaces": [
+    {
+      "id": "surface:google-llms",
+      "provider": "Google Search",
+      "feature": "llms.txt",
+      "support_status": "IGNORED",
+      "official_source_id": "source:google",
+      "owner": "HunpeoLabs",
+      "reviewed_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "notes": "Optional file is not a Google Search eligibility requirement or ranking fix."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "measurement:technical",
+      "layer": "TECHNICAL_ELIGIBILITY",
+      "metric": "Target discovery contract deployed acceptance",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "measurement:search",
+      "layer": "SEARCH_VISIBILITY",
+      "metric": "Search Console indexing and impressions",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "measurement:ai",
+      "layer": "AI_VISIBILITY",
+      "metric": "Repeated provider citations and fidelity",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "measurement:business",
+      "layer": "BUSINESS_OUTCOME",
+      "metric": "Consented qualified learning actions",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "measurement:integrity",
+      "layer": "INTEGRITY_GUARDRAIL",
+      "metric": "Full published claim provenance coverage",
+      "status": "NOT_MEASURED"
+    }
+  ]
+}

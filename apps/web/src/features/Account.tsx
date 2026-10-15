@@ -1,23 +1,26 @@
+import { LoadingState } from "../components/LoadingRegion";
 import { useToastNotice } from "../hooks/useToastNotice";
-import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { NavigationLink as Link } from "../components/NavigationLink";
 import {
   collection,
   query,
   limit,
   orderBy,
-  onSnapshot,
+  getDocsFromServer,
+  startAfter,
+  where,
+  type QueryDocumentSnapshot,
   type DocumentData,
 } from "firebase/firestore";
-import { db } from "../firebase";
-import { useSession } from "../session";
+import { auth, db } from "../firebase";
+import { useSession, useAccountControls } from "../session";
 import { text, useLanguage } from "../i18n";
-import { Avatar } from "../components/AccountMenu";
-import GoogleAction from "../components/GoogleAction";
+import Profile from "./learner/Profile";
+import LearnerSignIn from "./learner/LearnerSignIn";
 import BookmarkButton from "../components/BookmarkButton";
-import {
-  dsaProblems,
-} from "../../../../packages/domain/src/dsa-catalog";
+import { dsaProblems } from "../../../../packages/domain/src/dsa-catalog";
 export default function Account({
   dark,
   onTheme,
@@ -25,7 +28,21 @@ export default function Account({
   dark: boolean;
   onTheme: () => void;
 }) {
+  const user = useSession();
+  // A direct identity replacement must never render the preceding owner's list.
+  return (
+    <AccountContent key={user?.uid ?? "guest"} dark={dark} onTheme={onTheme} />
+  );
+}
+function AccountContent({
+  dark,
+  onTheme,
+}: {
+  dark: boolean;
+  onTheme: () => void;
+}) {
   const user = useSession(),
+    { ready, failed } = useAccountControls(),
     { t, locale, toggle } = useLanguage(),
     location = useLocation();
   const page =
@@ -50,61 +67,67 @@ export default function Account({
       }
     }),
     [storageError, setStorageError] = useState(false);
-  useEffect(() => {
-    setRows([]);
-    setState("loading");
+  const [cursor, setCursor] = useState<QueryDocumentSnapshot | null>(null),
+    [hasMore, setHasMore] = useState(false),
+    [paging, setPaging] = useState(false),
+    [pageError, setPageError] = useState(false),
+    generation = useRef(0);
+  async function loadPage(append = false) {
     if (!user || user.isAnonymous || !["saved", "submissions"].includes(page))
       return;
-    return onSnapshot(
-      query(
-        collection(
-          db,
-          `users/${user.uid}/${page === "saved" ? "bookmarks" : "submissions"}`,
+    const request = ++generation.current,
+      uid = user.uid;
+    setPageError(false);
+    if (append) setPaging(true);
+    else setState("loading");
+    try {
+      const snapshot = await getDocsFromServer(
+        query(
+          collection(
+            db,
+            `users/${uid}/${page === "saved" ? "bookmarks" : "submissions"}`,
+          ),
+          ...(page === "saved" ? [where("starred", "==", true)] : []),
+          orderBy(page === "saved" ? "changedDate" : "createdDate", "desc"),
+          orderBy("__name__", "desc"),
+          ...(append && cursor ? [startAfter(cursor)] : []),
+          limit(51),
         ),
-        orderBy(page === "saved" ? "changedDate" : "createdDate", "desc"),
-        limit(50),
-      ),
-      { includeMetadataChanges: true },
-      (snapshot) => {
-        if (snapshot.metadata.hasPendingWrites) return;
-        setRows(snapshot.docs.map((d) => ({ id: d.id, data: d.data() })));
-        setState("ready");
-      },
-      () => setState("error"),
-    );
+      );
+      if (request !== generation.current || auth.currentUser?.uid !== uid)
+        return;
+      const next = snapshot.docs
+        .slice(0, 50)
+        .map((d) => ({ id: d.id, data: d.data() }));
+      setRows((old) =>
+        append
+          ? [...new Map([...old, ...next].map((r) => [r.id, r])).values()]
+          : next,
+      );
+      setCursor(snapshot.docs.slice(0, 50).at(-1) ?? null);
+      setHasMore(snapshot.docs.length > 50);
+      setState("ready");
+    } catch {
+      if (request === generation.current) {
+        if (append) setPageError(true);
+        else setState("error");
+      }
+    } finally {
+      if (request === generation.current) setPaging(false);
+    }
+  }
+  useEffect(() => {
+    setRows([]);
+    setFilter("");
+    setCursor(null);
+    setHasMore(false);
+    void loadPage();
+    return () => {
+      generation.current++;
+    };
   }, [user?.uid, page]);
-  const title = t(
-    page === "settings"
-      ? text("Cài đặt", "Settings")
-      : page === "saved"
-        ? text("Bài đã lưu", "Saved problems")
-        : page === "submissions"
-          ? text("Bài đã nộp", "My submissions")
-          : text("Hồ sơ của tôi", "My profile"),
-  );
   return (
-    <section className="narrow user-content">
-      <h1>{title}</h1>
-      <nav
-        className="account-page-tabs"
-        aria-label={t(text("Quản lý tài khoản", "Account pages"))}
-      >
-        {[
-          ["/account", text("Hồ sơ", "Profile")],
-          ["/progress", text("Tiến độ", "Progress")],
-          ["/account/saved", text("Bài đã lưu", "Saved problems")],
-          ["/account/submissions", text("Bài đã nộp", "Submissions")],
-          ["/settings", text("Cài đặt", "Settings")],
-        ].map(([href, label]) => (
-          <Link
-            key={href as string}
-            to={href as string}
-            aria-current={location.pathname === href ? "page" : undefined}
-          >
-            {t(label as { vi: string; en: string })}
-          </Link>
-        ))}
-      </nav>
+    <div className="learner-account user-content">
       {page === "settings" ? (
         <>
           <p className="muted">
@@ -141,7 +164,15 @@ export default function Account({
                   setStorageError(false);
                 } catch {
                   setStorageError(true);
-                  notify(t(text("Chưa lưu được tùy chọn. Trình duyệt có thể đang chặn bộ nhớ.", "The preference was not saved. Browser storage may be blocked.")), "error");
+                  notify(
+                    t(
+                      text(
+                        "Chưa lưu được tùy chọn. Trình duyệt có thể đang chặn bộ nhớ.",
+                        "The preference was not saved. Browser storage may be blocked.",
+                      ),
+                    ),
+                    "error",
+                  );
                 }
               }}
             >
@@ -162,45 +193,24 @@ export default function Account({
             </p>
           )}
         </>
+      ) : !ready ? (
+        <p role="status">
+          {t(
+            failed
+              ? text(
+                  "Chưa khôi phục được phiên đăng nhập. Tải lại trang để thử lại.",
+                  "Your session could not be restored. Reload to retry.",
+                )
+              : text(
+                  "Đang khôi phục phiên đăng nhập…",
+                  "Restoring your session…",
+                ),
+          )}
+        </p>
       ) : !user || user.isAnonymous ? (
-        <>
-          <p>
-            {t(
-              text(
-                "Dùng tài khoản Google để xem dữ liệu của bạn.",
-                "Use your Google account to view your data.",
-              ),
-            )}
-          </p>
-          <GoogleAction>
-            {t(text("Tiếp tục với Google", "Continue with Google"))}
-          </GoogleAction>
-        </>
+        <LearnerSignIn kind={page} />
       ) : page === "profile" ? (
-        <>
-          <div className="google-profile">
-            <Avatar large />
-            <div>
-              <h2>
-                {user.displayName ||
-                  t(text("Tài khoản Google", "Google account"))}
-              </h2>
-              {user.email && <p>{user.email}</p>}
-            </div>
-          </div>
-          <div className="account-setting-row">
-            <span>{t(text("Phương thức đăng nhập", "Sign-in method"))}</span>
-            <strong>Google One Tap</strong>
-          </div>
-          <p className="muted">
-            {t(
-              text(
-                "Tên và ảnh được lấy từ hồ sơ Google của bạn.",
-                "Your name and photo come from your Google profile.",
-              ),
-            )}
-          </p>
-        </>
+        <Profile key={user.uid} />
       ) : (
         <>
           {page === "saved" && (
@@ -213,7 +223,7 @@ export default function Account({
             </label>
           )}
           {state === "loading" ? (
-            <p role="status">{t(text("Đang tải…", "Loading…"))}</p>
+            <LoadingState label={t(text("Đang tải…", "Loading…"))} />
           ) : state === "error" ? (
             <p role="alert">
               {t(
@@ -238,7 +248,10 @@ export default function Account({
                   {t(
                     page === "saved"
                       ? filter
-                        ? text("Không có bài phù hợp.", "No matching problems.")
+                        ? text(
+                            "Không có bài phù hợp trong các mục đã tải. Tải thêm hoặc đổi từ khóa.",
+                            "No matching problems in the loaded items. Load more or change the search.",
+                          )
                         : text(
                             "Bạn chưa lưu bài nào.",
                             "You have no saved problems yet.",
@@ -256,7 +269,10 @@ export default function Account({
                     .filter(
                       (r) =>
                         page !== "saved" ||
-                        (dsaProblems.find((p) => p.slug === r.id)?.title ?? r.id)
+                        (
+                          dsaProblems.find((p) => p.slug === r.id)?.title ??
+                          r.id
+                        )
                           .toLowerCase()
                           .includes(filter.toLowerCase()),
                     )
@@ -265,7 +281,8 @@ export default function Account({
                         {page === "saved" ? (
                           <>
                             <Link to={`/practice/${r.id}`}>
-                              {(dsaProblems.find((p) => p.slug === r.id)?.title ?? r.id)}
+                              {dsaProblems.find((p) => p.slug === r.id)
+                                ?.title ?? r.id}
                             </Link>
                             <BookmarkButton slug={r.id} />
                           </>
@@ -320,12 +337,42 @@ export default function Account({
                     ))}
                 </div>
               )}
-              {rows.length === 50 && (
+              <p className="muted">
+                {t(
+                  text(
+                    `${rows.length} mục đã tải`,
+                    `${rows.length} items loaded`,
+                  ),
+                )}
+              </p>
+              {pageError && (
+                <p role="alert">
+                  {t(
+                    text(
+                      "Chưa tải được trang tiếp theo. Thử lại để giữ các mục đang xem.",
+                      "The next page could not be loaded. Retry to keep your current items.",
+                    ),
+                  )}
+                </p>
+              )}
+              {hasMore && (
+                <button disabled={paging} onClick={() => void loadPage(true)}>
+                  {t(
+                    paging
+                      ? text("Đang tải…", "Loading…")
+                      : text("Tải thêm", "Load more"),
+                  )}
+                </button>
+              )}
+              <button onClick={() => void loadPage()}>
+                {t(text("Làm mới danh sách", "Refresh list"))}
+              </button>
+              {hasMore && (
                 <p className="muted">
                   {t(
                     text(
-                      "Hiển thị 50 mục gần nhất.",
-                      "Showing the 50 most recent items.",
+                      "Còn mục chưa tải. Tìm kiếm áp dụng cho các mục đã tải.",
+                      "More items are available. Search applies to loaded items.",
                     ),
                   )}
                 </p>
@@ -334,6 +381,6 @@ export default function Account({
           )}
         </>
       )}
-    </section>
+    </div>
   );
 }

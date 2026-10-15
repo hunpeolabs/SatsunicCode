@@ -1,0 +1,25 @@
+{
+  "task_id": "SATSCODE-STUDIO-P2-QA-v1",
+  "review_cycle": 4,
+  "status": "CHANGES_REQUIRED",
+  "reviewer": "root visual/source discovery",
+  "previous_source_digest": "a93df74a5c412715043c018efff66b9771dc26819dfe976d4cf6071a3c750a23",
+  "findings": [
+    {
+      "id": "QA-04",
+      "severity": "Low",
+      "file": "apps/web/src/studio/StudioEditor.tsx",
+      "evidence": "Actual confirmed-save recovery screenshot showed Unsaved changes against stale detail while success was acknowledged.",
+      "fix": "Canonical confirmedSave baseline and input; reset on current-detail reads/compare choices; newer edits still dirty."
+    },
+    {
+      "id": "QA-05",
+      "severity": "Medium",
+      "file": "apps/web/src/studio/StudioEditor.tsx",
+      "evidence": "Editor fieldset disabled busy but not uncertain; edits during uncertain response could be overwritten by original-intent retry.",
+      "fix": "Disable editor fields during uncertainty; real lost-response retry E2E checks field locking, exact payload, one DB revision, restored Saved state."
+    }
+  ],
+  "verification": "Full13-case rerun and fresh final review pending",
+  "production_readiness": "NOT_READY"
+}

@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-10-14T19:48:05.025280+00:00",
+  "source": "Authenticated whole-team Usage UI and downloaded CSV",
+  "team": "hunpeolabs",
+  "cycle": "2026-10-14 to 2026-11-14",
+  "ui": {
+    "subscriptionSubtotalUsd": 20,
+    "infrastructureSubtotalUsd": 0,
+    "creditsAppliedUsd": 0,
+    "totalBeforeInvoiceTaxUsd": 20,
+    "freshnessWarning": "Usage data can be up to 1 hour old."
+  },
+  "csv": {
+    "path": "/private/tmp/first-release-vercel-usage-20261014.csv",
+    "sha256": "11fdd049b394f20b9d0df9192152f418dd8c9d78dbd0303be685cfe7fe1f5661",
+    "rowCount": 33,
+    "metricsSummedAsDecimalStrings": {
+      "Pro": "19.9999999999999986",
+      "Flat Rate CDN 1M": "0",
+      "Observability Plus": "0"
+    },
+    "hasProjectChargeRows": false
+  },
+  "invoiceAccounting": "Do not add CSV Pro again to already-paid 21.32USD gross invoice; CSV prorates plan rows including future dates.",
+  "proofPath": "docs/evidence/vercel-firebase-dsa-release-v1/vercel-team-usage.jpg",
+  "proofSha256": "40b319daa7e939a995b0d92593bc443e7b625d572fbea0a267374440366529dc",
+  "limitations": [
+    "Data may lag by up to one hour; no zero-pending-liability guarantee.",
+    "No ledger settlement or budget authority granted by this observation."
+  ],
+  "mutations": "CSV download only; no workload, plan, billing settings, or resource changes"
+}

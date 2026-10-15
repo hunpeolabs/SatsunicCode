@@ -1,0 +1,46 @@
+.dsa-review-workspace { color: var(--ink); background: var(--bg); padding: 16px; min-width: 0; }
+.dsa-review-workspace *, .dsa-review-workspace *::before, .dsa-review-workspace *::after { box-sizing: border-box; }
+.dsa-review-banner, .dsa-review-unavailable { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.dsa-review-header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.dsa-review-header h1 { margin: 0; font-size: 1.4rem; letter-spacing: normal; overflow-wrap: anywhere; }
+.dsa-review-header p { margin: 0; }
+.dsa-review-split { display: grid; grid-template-columns: minmax(0, var(--dsa-reader-width, 50%)) 12px minmax(0, 1fr); align-items: start; }
+.dsa-review-reader, .dsa-review-editor { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.dsa-review-reader { max-height: 75vh; overflow: auto; scrollbar-gutter: stable; }
+.dsa-review-editor { display: grid; gap: 10px; }
+.dsa-review-tabs, .dsa-review-toolbar, .dsa-review-actions, .dsa-review-mobile-switch { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.dsa-review-tabs { margin-bottom: 12px; }
+.dsa-review-workspace button, .dsa-review-workspace select { min-height: 44px; max-width: 100%; }
+.dsa-review-workspace select { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+.dsa-review-tabs [aria-selected="true"], .dsa-review-mobile-switch [aria-pressed="true"] { border-color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+.dsa-review-workspace :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.dsa-review-content h2, .dsa-review-content h3 { margin-top: 20px; }
+.dsa-review-content h2:first-child { margin-top: 0; }
+.dsa-review-prose { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.dsa-review-workspace pre { max-width: 100%; overflow: auto; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.dsa-review-workspace code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.dsa-review-example h4 { margin-bottom: 8px; }
+.dsa-review-example h5 { font-size: .9rem; margin: 10px 0 4px; }
+.dsa-review-resources { display: grid; gap: 8px; }
+.dsa-review-resources > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.dsa-review-resources dt { overflow-wrap: anywhere; }
+.dsa-review-resources dd { margin: 0; }
+.dsa-review-workspace summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
+.dsa-review-separator { align-self: stretch; cursor: col-resize; touch-action: none; border-radius: 4px; }
+.dsa-review-separator:hover, .dsa-review-separator:focus-visible { background: var(--line); }
+.dsa-review-source { min-width: 0; }
+.dsa-review-source .code-input { display: block; width: 100%; min-height: 300px; height: min(60vh, 560px); margin: 10px 0; resize: vertical; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.dsa-review-local-only { color: var(--muted); line-height: 1.5; }
+.dsa-review-mobile-switch { display: none; }
+@media (max-width: 760px) {
+  .dsa-review-workspace { padding: 8px; }
+  .dsa-review-mobile-switch { display: flex; margin-bottom: 12px; }
+  .dsa-review-split { display: block; }
+  .dsa-review-separator { display: none; }
+  .dsa-review-reader { max-height: none; }
+  .dsa-review-split[data-mobile-view="problem"] .dsa-review-editor,
+  .dsa-review-split[data-mobile-view="code"] .dsa-review-reader { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsa-review-workspace *, .dsa-review-workspace *::before, .dsa-review-workspace *::after { scroll-behavior: auto; animation: none; transition: none; }
+}

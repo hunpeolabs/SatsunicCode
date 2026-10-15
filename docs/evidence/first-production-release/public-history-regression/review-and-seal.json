@@ -1,0 +1,161 @@
+{
+  "scope": "Approved history test regression only; content and fixture sources untouched",
+  "observedAt": "2026-10-15T01:14:02.226704+00:00",
+  "head": "6af34c133f01e566d25f0cd0142cc2e4c3eea3df",
+  "status": "PASSED_SCOPED_TEST_FIX_ROOT_TYPECHECK_BLOCKED",
+  "files": {
+    "tests/unit/dsa-public-history.test.ts": "984b7d6607e342143afc03364c32670f8d46381b3c10d195faecf1885eb8f698",
+    "content/original/dsa/public-index.generated.json": "b456091793a10f8bee09677ab465d4620dd439d74baeaf653faedc4061e98812",
+    "content/original/dsa/public-archive.generated.json": "796d9a9de6861c8d29e8417becfd631ea200656d0c8dfdeb648a7d0a2658bf66",
+    "content/original/dsa/public-revisions.ts": "2d33713b5956c7849b2bae675d29c4408f311f24084217f3ca2b3d8f64b7d2a5",
+    "docs/evidence/first-production-release/dsa-editorial-manifest/ai-review/applied-content-fixes.json": "6fe661cd8f728230c9460ea8d3f9ab15ddbb9a49bab03c91962cd8a2eb4563a6",
+    "docs/evidence/first-production-release/dsa-editorial-manifest/ai-review/content-revision-plan.json": "f0a051a665df970d1d79183b567b16e6721ef56e1f71c683e468e9665dd08e27",
+    "docs/evidence/first-production-release/public-history-regression/unit.json": "10050f912c18fcdb0304a3c109f871d26624fb44673bd55af18617ae48e05229",
+    "docs/evidence/first-production-release/public-history-regression/provenance-unit.json": "b5fc63a1565e7d31ad0e49811cc8932f7b0e5f85c2a3376abfb8c97f6022dd3d",
+    "docs/evidence/first-production-release/public-history-regression/typecheck.log": "815905b378ef41b81ab8911d69281dfe99ed5c1bebc1c5a5c2b01886134d03e6"
+  },
+  "provenance": {
+    "originalIndexSha256": "26690755adcd482d98d935c97ef106c5fad5f4e3cdbb7d5317d68564fdbf8180",
+    "currentIndexSha256": "b456091793a10f8bee09677ab465d4620dd439d74baeaf653faedc4061e98812",
+    "total": 450,
+    "unchangedBindings": 439,
+    "archivedOldBindings": 11,
+    "approvedLocalizedFields": 16,
+    "delta": [
+      {
+        "slug": "is-subsequence",
+        "fields": [
+          "publicArtifactHash",
+          "revision"
+        ],
+        "beforeRevision": "dsa-005-v1",
+        "afterRevision": "dsa-005-v2"
+      },
+      {
+        "slug": "find-pivot-index",
+        "fields": [
+          "publicArtifactHash",
+          "revision"
+        ],
+        "beforeRevision": "dsa-017-v1",
+        "afterRevision": "dsa-017-v2"
+      },
+      {
+        "slug": "as-far-from-land-as-possible",
+        "fields": [
+          "publicArtifactHash",
+          "revision"
+        ],
+        "beforeRevision": "dsa-276-v1",
+        "afterRevision": "dsa-276-v2"
+      },
+      {
+        "slug": "number-of-closed-islands",
+        "fields": [
+          "publicArtifactHash",
+          "revision"
+        ],
+        "beforeRevision": "dsa-280-v1",
+        "afterRevision": "dsa-280-v2"
+      },
+      {
+        "slug": "number-of-enclaves",
+        "fields": [
+          "publicArtifactHash",
+          "revision"
+        ],
+        "beforeRevision": "dsa-281-v1",
+        "afterRevision": "dsa-281-v2"
+      },
+      {
+        "slug": "evaluate-division",
+        "fields": [
+          "publicArtifactHash",
+          "revision"
+        ],
+        "beforeRevision": "dsa-284-v1",
+        "afterRevision": "dsa-284-v2"
+      },
+      {
+        "slug": "min-cost-to-connect-all-points",
+        "fields": [
+          "publicArtifactHash",
+          "revision"
+        ],
+        "beforeRevision": "dsa-291-v1",
+        "afterRevision": "dsa-291-v2"
+      },
+      {
+        "slug": "swim-in-rising-water",
+        "fields": [
+          "publicArtifactHash",
+          "revision"
+        ],
+        "beforeRevision": "dsa-294-v1",
+        "afterRevision": "dsa-294-v2"
+      },
+      {
+        "slug": "stone-game-iii",
+        "fields": [
+          "publicArtifactHash",
+          "revision"
+        ],
+        "beforeRevision": "dsa-329-v1",
+        "afterRevision": "dsa-329-v2"
+      },
+      {
+        "slug": "cache-with-time-limit",
+        "fields": [
+          "publicArtifactHash",
+          "revision"
+        ],
+        "beforeRevision": "dsa-434-v1",
+        "afterRevision": "dsa-434-v2"
+      },
+      {
+        "slug": "array-prototype-last",
+        "fields": [
+          "publicArtifactHash",
+          "revision"
+        ],
+        "beforeRevision": "dsa-443-v1",
+        "afterRevision": "dsa-443-v2"
+      }
+    ]
+  },
+  "contentReadback": {
+    "baseline": "/private/tmp/feedcode-one-hour-root/before.json",
+    "comparedFiles": 125,
+    "drift": []
+  },
+  "checks": {
+    "historyUnit": "12/12 PASSED",
+    "editorialProvenance": "1/1 PASSED: actual artifacts exactly match approved16text changes",
+    "wholeRootSuite": "NOT_RERUN; coordinator owns whole suite",
+    "provider": "NOT_RUN",
+    "emulator": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "rootTypecheck": "BLOCKED_OUTSIDE_SCOPE: sole diagnostic functions/src/execution/vercel-bootstrap-qualification-entry.ts:4 TS2578; modified history test has no remaining diagnostic"
+  },
+  "reviewCycles": [
+    {
+      "cycle": 1,
+      "finding": "Old snapshot assumed v1-only current selectors and no archive. After switching to actual history, archive generation correctly rejected missing source bytes.",
+      "fix": "Pinned new current hash; explicit11v2selectors; pass actual archivebytes; verify all11lazy-loaded artifacts/hash/canonicalbytes; reconstruct and assert original catalog hash."
+    },
+    {
+      "cycle": 2,
+      "decision": "CHANGES_REQUESTED",
+      "summary": "Typecheck found generated archive JSON inferred strings at bindingOf; fix uses parseDsaPublicArchiveIndex before binding validation."
+    },
+    {
+      "cycle": 3,
+      "decision": "PASSED_SCOPED_TEST_REVIEW",
+      "summary": "Fresh12/12focused pass; root noEmit has only an unrelated backend TS2578. Original450 hash reconstruction and all11archived artifact bindings remain enforced."
+    }
+  ],
+  "productionReadiness": "NOT_ESTABLISHED_BY_TEST_ONLY_FIX",
+  "tokenUsage": "Unavailable",
+  "actualCost": "Unavailable",
+  "memoryCandidates": "None"
+}

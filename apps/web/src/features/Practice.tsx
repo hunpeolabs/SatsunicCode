@@ -1,17 +1,15 @@
+import { LoadingState } from "../components/LoadingRegion";
+import ComingSoon from "../components/ComingSoon";
+import { trackAction } from "../analytics";
+import PracticeStatusControl from "./learner/PracticeStatusControl";
 import { useLearningActivity } from "../hooks/useLearningActivity";
 import { useActionNotice } from "../hooks/useToastNotice";
 import GoogleAction from "../components/GoogleAction";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import {
-  doc,
-  getDoc,
-  runTransaction,
-  serverTimestamp,
-} from "firebase/firestore";
 import { httpsCallable } from "firebase/functions";
 import { challenge } from "../../../../packages/domain/src/catalog";
-import { db, functions } from "../firebase";
+import { functions } from "../firebase";
 import { useSession } from "../session";
 import { useLanguage, text } from "../i18n";
 import type { Draft } from "../../../../packages/contracts/src";
@@ -19,8 +17,15 @@ import { dsaProblems } from "../../../../packages/domain/src/dsa-catalog";
 import ReferenceProblem from "./ReferenceProblem";
 import PracticeCatalog from "./PracticeCatalog";
 import { useLocalDraft } from "./workspace/useLocalDraft";
-import { draftKey } from "./workspace/drafts";
-const CodeEditor = lazy(() => import("./CodeEditor"));
+import {
+  draftKey,
+  prefersTextarea,
+  storeEditorPreference,
+} from "./workspace/drafts";
+import CloudDraftControls from "./workspace/CloudDraftControls";
+import SubmissionHistory from "./workspace/SubmissionHistory";
+import GuestDraftRecovery from "./workspace/GuestDraftRecovery";
+import CodeEditor from "./workspace/RecoverableCodeEditor";
 type Language = Draft["language"];
 function Workspace({ language }: { language: Language }) {
   useLearningActivity("/practice/peak-requests");
@@ -33,13 +38,8 @@ function Workspace({ language }: { language: Language }) {
   );
   const source = localDraft.source,
     setSource = localDraft.edit;
-  const [revision, setRevision] = useState<number | null>(null),
-    [ready, setReady] = useState(false),
-    [cloudLoaded, setCloudLoaded] = useState(false),
-    [saving, setSaving] = useState(false),
-    [editor, setEditor] = useState(() =>
-      localStorage.getItem("satsuniccode.editor") === "textarea" ? false : true,
-    ),
+  const [executing, setExecuting] = useState(false),
+    [editor, setEditor] = useState(() => !prefersTextarea()),
     [hint, setHint] = useState(0);
   useEffect(() => {
     setStatus("");
@@ -47,99 +47,10 @@ function Workspace({ language }: { language: Language }) {
   const [contentTab, setContentTab] = useState("question"),
     [consoleOpen, setConsoleOpen] = useState(true),
     [split, setSplit] = useState(45);
-  const key = `${challenge.revision}-${language}-learning`;
-  useEffect(() => {
-    let live = true;
-    if (!user || user.isAnonymous) {
-      setReady(true);
-      return () => {
-        live = false;
-      };
-    }
-    setStatus(t(text("Đang đọc bản nháp…", "Loading draft…")));
-    getDoc(doc(db, `users/${user.uid}/drafts/${key}`))
-      .then((s) => {
-        if (!live) return;
-        if (s.exists()) {
-          if (!localDraft.hasStored) setSource(s.data().source);
-          setRevision(s.data().revision);
-        }
-        setReady(true);
-        setCloudLoaded(true);
-        setStatus(
-          s.exists()
-            ? t(
-                text(
-                  localDraft.hasStored
-                    ? "Đã đọc trạng thái đồng bộ; giữ bản nháp trên thiết bị."
-                    : "Đã đọc bản nháp đã đồng bộ.",
-                  localDraft.hasStored
-                    ? "Sync state loaded; your device draft is preserved."
-                    : "Synced draft loaded.",
-                ),
-              )
-            : "",
-        );
-      })
-      .catch(() => {
-        if (live) {
-          setReady(true);
-          setStatus(
-            t(
-              text(
-                "Chưa đọc được bản nháp. Tải lại trước khi sửa để tránh ghi đè.",
-                "Draft could not be loaded. Reload before editing to avoid overwriting it.",
-              ),
-            ),
-          );
-        }
-      });
-    return () => {
-      live = false;
-    };
-  }, [user?.uid, key]);
-  async function save() {
-    if (!user || !ready || !cloudLoaded) return;
-    const immutable = source;
-    setSaving(true);
-    setStatus(t(text("Đang lưu…", "Saving…")), "info", true);
-    try {
-      await runTransaction(db, async (tx) => {
-        const ref = doc(db, `users/${user.uid}/drafts/${key}`);
-        const snapshot = await tx.get(ref);
-        if ((snapshot.exists() ? snapshot.data().revision : null) !== revision)
-          throw new Error("CONFLICT");
-        tx.set(ref, {
-          source: immutable,
-          language,
-          challengeRevision: challenge.revision,
-          context: "learning",
-          revision: revision === null ? 0 : revision + 1,
-          createdBy: user.uid,
-          changedBy: user.uid,
-          createdDate: snapshot.exists()
-            ? snapshot.data().createdDate
-            : serverTimestamp(),
-          changedDate: serverTimestamp(),
-          schemaVersion: 1,
-        });
-      });
-      setRevision(revision === null ? 0 : revision + 1);
-      setStatus(t(text("Đã đồng bộ bản nháp.", "Draft synced.")), "success");
-    } catch {
-      setStatus(
-        t(
-          text(
-            "Bản nháp chưa đồng bộ. Có thể có thay đổi ở thẻ khác hoặc mất kết nối. Giữ mã và tải lại bản mới trước khi ghi đè.",
-            "Draft was not synced. Another tab may have changed it or the connection failed. Keep your code and reload the latest version before overwriting.",
-          ),
-        ),
-       "error");
-    } finally {
-      setSaving(false);
-    }
-  }
-  async function submit() {
+  async function submit(mode: "run" | "submit") {
+    if (executing || !user || user.isAnonymous || !source.trim()) return;
+    trackAction(mode === "run" ? "run_intent" : "submit_intent");
+    setExecuting(true);
     setStatus(
       t(
         text(
@@ -147,17 +58,19 @@ function Workspace({ language }: { language: Language }) {
           "Checking execution availability…",
         ),
       ),
-     "info", true);
+      "info",
+      true,
+    );
     try {
       await httpsCallable(
         functions,
-        "createSubmission",
+        mode === "run" ? "createRun" : "createSubmission",
       )({
         problemRevision: challenge.revision,
         source,
         language,
         requestId: crypto.randomUUID(),
-        mode: "submit",
+        mode,
       });
     } catch {
       setStatus(
@@ -167,7 +80,10 @@ function Workspace({ language }: { language: Language }) {
             "No approved sandbox is configured. Code was not executed or graded; no verdict or evidence was created.",
           ),
         ),
-       "warning");
+        "warning",
+      );
+    } finally {
+      setExecuting(false);
     }
   }
   return (
@@ -176,6 +92,10 @@ function Workspace({ language }: { language: Language }) {
       style={{ gridTemplateColumns: `${split}% minmax(0,1fr)` }}
     >
       <article className="problem">
+        <PracticeStatusControl
+          slug="peak-requests"
+          title={t(challenge.title)}
+        />
         <div
           className="workspace-tabs"
           role="tablist"
@@ -238,22 +158,24 @@ function Workspace({ language }: { language: Language }) {
                 {t(text("Quay lại bài học", "Back to lesson"))}
               </Link>
             </>
+          ) : contentTab === "submissions" ? (
+            <SubmissionHistory problemRevision={challenge.revision} />
           ) : (
-            <>
-              <h2>
-                {t(
-                  text(
-                    "Chưa có nội dung được công bố",
-                    "No published content yet",
-                  ),
-                )}
-              </h2>
-              <p>{t(text("Đang phát triển", "Work in progress"))}</p>
-            </>
+            <ComingSoon variant="panel" />
           )}
         </div>
       </article>
       <section className="editor-pane">
+        <GuestDraftRecovery
+          revision={challenge.revision}
+          language={language}
+          restore={localDraft.replace}
+        />
+        {localDraft.canUndo && (
+          <button onClick={localDraft.undo}>
+            {t(text("Hoàn tác thay mã", "Undo code replacement"))}
+          </button>
+        )}
         <div className="editor-header">
           <strong>{language}</strong>
           <label className="split-control">
@@ -267,13 +189,9 @@ function Workspace({ language }: { language: Language }) {
             />
           </label>
           <button
-            disabled={!ready}
             onClick={() =>
               setEditor((x) => {
-                localStorage.setItem(
-                  "satsuniccode.editor",
-                  x ? "textarea" : "monaco",
-                );
+                storeEditorPreference(x);
                 return !x;
               })
             }
@@ -289,15 +207,16 @@ function Workspace({ language }: { language: Language }) {
         {editor ? (
           <Suspense
             fallback={
-              <p>{t(text("Đang tải trình soạn thảo…", "Loading editor…"))}</p>
+              <LoadingState label={t(text("Đang tải trình soạn thảo…", "Loading editor…"))} />
             }
           >
             <CodeEditor
               value={source}
               language={language}
-              readOnly={saving || !ready}
+              readOnly={false}
+              path={`${user?.uid ?? "guest"}/${challenge.revision}/${language}`}
               onChange={(v) => {
-                setSource(v ?? "");
+                const accepted = setSource(v ?? "");
                 setStatus(
                   t(
                     text(
@@ -306,6 +225,7 @@ function Workspace({ language }: { language: Language }) {
                     ),
                   ),
                 );
+                return accepted;
               }}
             />
           </Suspense>
@@ -314,7 +234,7 @@ function Workspace({ language }: { language: Language }) {
             id="source"
             className="code-input"
             spellCheck={false}
-            disabled={!ready || saving}
+            maxLength={100000}
             value={source}
             onChange={(e) => {
               setSource(e.target.value);
@@ -338,46 +258,82 @@ function Workspace({ language }: { language: Language }) {
           </button>
           <div className="actions">
             {user && !user.isAnonymous ? (
-              <button
-                className="primary"
-                disabled={!ready || !cloudLoaded || saving}
-                onClick={() => void save()}
-              >
-                {t(text("Lưu bản nháp", "Save draft"))}
-              </button>
+              <CloudDraftControls
+                revision={challenge.revision}
+                language={language}
+                source={source}
+                restore={localDraft.replace}
+              />
             ) : (
               <GoogleAction className="button">
                 {t(text("Đăng nhập để lưu", "Sign in to save"))}
               </GoogleAction>
             )}
             <button
-              onClick={() => void submit()}
-              disabled={!user || user.isAnonymous || !ready || saving}
+              onClick={() => void submit("submit")}
+              disabled={
+                !user || user.isAnonymous || executing || !source.trim()
+              }
             >
               {t(text("Kiểm tra khả năng chấm", "Check grading availability"))}
             </button>
           </div>
           <button
-            onClick={() => void submit()}
-            disabled={!user || user.isAnonymous || !ready || saving}
+            onClick={() => void submit("run")}
+            disabled={!user || user.isAnonymous || executing || !source.trim()}
           >
             {t(text("Chạy", "Run"))}
           </button>
           <button
-            onClick={() => void submit()}
-            disabled={!user || user.isAnonymous || !ready || saving}
+            onClick={() => void submit("submit")}
+            disabled={!user || user.isAnonymous || executing || !source.trim()}
           >
             {t(text("Nộp bài", "Submit"))}
           </button>
         </div>
-        <p role={transient ? undefined : "status"} className="draft-status" hidden={!consoleOpen}>
+        <p
+          role={transient ? undefined : "status"}
+          className="draft-status"
+          hidden={!consoleOpen}
+        >
           {status}
         </p>
+        <p role="status" className="draft-status">
+          {t(
+            {
+              limit: text(
+                "Đã đầy bộ nhớ khôi phục của trang. Mã mới chưa được nhận. Sao chép các bản nháp trước khi tải lại trang.",
+                "Page recovery memory is full. The new edit was not applied. Copy your drafts before reloading.",
+              ),
+              saved: text(
+                "Bản nháp đã lưu trên thiết bị này.",
+                "Draft saved on this device.",
+              ),
+              changed: text(
+                "Đang chờ lưu trên thiết bị…",
+                "Waiting to save on this device…",
+              ),
+              error: text(
+                "Trình duyệt chưa lưu được bản nháp. Sao chép mã trước khi rời trang.",
+                "The browser could not save this draft. Copy your code before leaving.",
+              ),
+              conflict: text(
+                "Bản nháp ở thẻ khác đã thay đổi. Mã đang sửa vẫn được giữ.",
+                "Another tab changed the draft. Your current code is preserved.",
+              ),
+            }[localDraft.state],
+          )}
+        </p>
+        {localDraft.state === "conflict" && (
+          <button onClick={localDraft.reload}>
+            {t(text("Đọc bản trên thiết bị", "Load device draft"))}
+          </button>
+        )}
         <p className="muted">
           {t(
             text(
-              "Bản nháp tự lưu trên thiết bị này. Đồng bộ tài khoản bằng Lưu bản nháp. Môi trường thực thi chưa được xác minh.",
-              "Drafts autosave on this device. Use Save draft to sync your account. Execution runtimes are not verified.",
+              "Bản nháp tự lưu trên thiết bị này. Đồng bộ tài khoản bằng Đồng bộ bản nháp. Môi trường thực thi chưa được xác minh.",
+              "Drafts autosave on this device. Use Sync draft to sync your account. Execution runtimes are not verified.",
             ),
           )}
         </p>
@@ -387,6 +343,7 @@ function Workspace({ language }: { language: Language }) {
 }
 export default function Practice() {
   const { challengeSlug } = useParams();
+  const user = useSession();
   const { t } = useLanguage();
   const [language, setLanguage] = useState<Language>("javascript");
   if (!challengeSlug) return <PracticeCatalog />;
@@ -420,7 +377,10 @@ export default function Practice() {
           ))}
         </select>
       </label>
-      <Workspace key={language} language={language} />
+      <Workspace
+        key={`${user?.uid ?? "guest"}:${language}`}
+        language={language}
+      />
     </>
   );
 }

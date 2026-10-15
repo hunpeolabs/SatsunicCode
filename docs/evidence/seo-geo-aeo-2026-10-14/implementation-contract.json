@@ -1,0 +1,3348 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-14",
+  "site": {
+    "id": "site:feedcode",
+    "type": "GENERAL",
+    "base_url": "https://feedcode.me",
+    "owner": "HunpeoLabs",
+    "locales": [
+      "en",
+      "vi"
+    ]
+  },
+  "routes": [
+    {
+      "id": "route:0",
+      "url": "https://feedcode.me/",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:0"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "WebSite",
+          "entity_ids": [
+            "entity:0"
+          ],
+          "claim_ids": [
+            "claim:0"
+          ]
+        },
+        {
+          "type": "WebPage",
+          "entity_ids": [
+            "entity:0"
+          ],
+          "claim_ids": [
+            "claim:0"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:1",
+      "url": "https://feedcode.me/?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:1"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "WebSite",
+          "entity_ids": [
+            "entity:1"
+          ],
+          "claim_ids": [
+            "claim:1"
+          ]
+        },
+        {
+          "type": "WebPage",
+          "entity_ids": [
+            "entity:1"
+          ],
+          "claim_ids": [
+            "claim:1"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:2",
+      "url": "https://feedcode.me/roadmaps",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/roadmaps",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:2"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/roadmaps"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/roadmaps?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "CollectionPage",
+          "entity_ids": [
+            "entity:2"
+          ],
+          "claim_ids": [
+            "claim:2"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:2"
+          ],
+          "claim_ids": [
+            "claim:2"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:3",
+      "url": "https://feedcode.me/roadmaps?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/roadmaps?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:3"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/roadmaps"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/roadmaps?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "CollectionPage",
+          "entity_ids": [
+            "entity:3"
+          ],
+          "claim_ids": [
+            "claim:3"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:3"
+          ],
+          "claim_ids": [
+            "claim:3"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:4",
+      "url": "https://feedcode.me/roadmaps/dsa",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/roadmaps/dsa",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:4"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/roadmaps/dsa"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/roadmaps/dsa?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "CollectionPage",
+          "entity_ids": [
+            "entity:4"
+          ],
+          "claim_ids": [
+            "claim:4"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:4"
+          ],
+          "claim_ids": [
+            "claim:4"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:5",
+      "url": "https://feedcode.me/roadmaps/dsa?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/roadmaps/dsa?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:5"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/roadmaps/dsa"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/roadmaps/dsa?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "CollectionPage",
+          "entity_ids": [
+            "entity:5"
+          ],
+          "claim_ids": [
+            "claim:5"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:5"
+          ],
+          "claim_ids": [
+            "claim:5"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:6",
+      "url": "https://feedcode.me/projects",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/projects",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:6"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/projects"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/projects?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "CollectionPage",
+          "entity_ids": [
+            "entity:6"
+          ],
+          "claim_ids": [
+            "claim:6"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:6"
+          ],
+          "claim_ids": [
+            "claim:6"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:7",
+      "url": "https://feedcode.me/projects?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/projects?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:7"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/projects"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/projects?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "CollectionPage",
+          "entity_ids": [
+            "entity:7"
+          ],
+          "claim_ids": [
+            "claim:7"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:7"
+          ],
+          "claim_ids": [
+            "claim:7"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:8",
+      "url": "https://feedcode.me/learn/request-window",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/learn/request-window",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:8"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/learn/request-window"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/learn/request-window?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:8"
+          ],
+          "claim_ids": [
+            "claim:8"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:8"
+          ],
+          "claim_ids": [
+            "claim:8"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:9",
+      "url": "https://feedcode.me/learn/request-window?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/learn/request-window?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:9"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/learn/request-window"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/learn/request-window?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:9"
+          ],
+          "claim_ids": [
+            "claim:9"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:9"
+          ],
+          "claim_ids": [
+            "claim:9"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:10",
+      "url": "https://feedcode.me/salaries",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/salaries",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:10"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/salaries"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/salaries?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "WebPage",
+          "entity_ids": [
+            "entity:10"
+          ],
+          "claim_ids": [
+            "claim:10"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:10"
+          ],
+          "claim_ids": [
+            "claim:10"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:11",
+      "url": "https://feedcode.me/salaries?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/salaries?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:11"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/salaries"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/salaries?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "WebPage",
+          "entity_ids": [
+            "entity:11"
+          ],
+          "claim_ids": [
+            "claim:11"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:11"
+          ],
+          "claim_ids": [
+            "claim:11"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:12",
+      "url": "https://feedcode.me/guides/ai-builder/foundations",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/foundations",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:12"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/foundations"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/foundations?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:12"
+          ],
+          "claim_ids": [
+            "claim:12"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:12"
+          ],
+          "claim_ids": [
+            "claim:12"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:13",
+      "url": "https://feedcode.me/guides/ai-builder/foundations?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/foundations?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:13"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/foundations"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/foundations?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:13"
+          ],
+          "claim_ids": [
+            "claim:13"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:13"
+          ],
+          "claim_ids": [
+            "claim:13"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:14",
+      "url": "https://feedcode.me/guides/ai-builder/idea",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/idea",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:14"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/idea"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/idea?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:14"
+          ],
+          "claim_ids": [
+            "claim:14"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:14"
+          ],
+          "claim_ids": [
+            "claim:14"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:15",
+      "url": "https://feedcode.me/guides/ai-builder/idea?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/idea?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:15"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/idea"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/idea?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:15"
+          ],
+          "claim_ids": [
+            "claim:15"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:15"
+          ],
+          "claim_ids": [
+            "claim:15"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:16",
+      "url": "https://feedcode.me/guides/ai-builder/setup",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/setup",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:16"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/setup"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/setup?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:16"
+          ],
+          "claim_ids": [
+            "claim:16"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:16"
+          ],
+          "claim_ids": [
+            "claim:16"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:17",
+      "url": "https://feedcode.me/guides/ai-builder/setup?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/setup?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:17"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/setup"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/setup?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:17"
+          ],
+          "claim_ids": [
+            "claim:17"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:17"
+          ],
+          "claim_ids": [
+            "claim:17"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:18",
+      "url": "https://feedcode.me/guides/ai-builder/prompt",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/prompt",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:18"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/prompt"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/prompt?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:18"
+          ],
+          "claim_ids": [
+            "claim:18"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:18"
+          ],
+          "claim_ids": [
+            "claim:18"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:19",
+      "url": "https://feedcode.me/guides/ai-builder/prompt?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/prompt?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:19"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/prompt"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/prompt?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:19"
+          ],
+          "claim_ids": [
+            "claim:19"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:19"
+          ],
+          "claim_ids": [
+            "claim:19"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:20",
+      "url": "https://feedcode.me/guides/ai-builder/rules",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/rules",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:20"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/rules"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/rules?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:20"
+          ],
+          "claim_ids": [
+            "claim:20"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:20"
+          ],
+          "claim_ids": [
+            "claim:20"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:21",
+      "url": "https://feedcode.me/guides/ai-builder/rules?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/rules?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:21"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/rules"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/rules?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:21"
+          ],
+          "claim_ids": [
+            "claim:21"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:21"
+          ],
+          "claim_ids": [
+            "claim:21"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:22",
+      "url": "https://feedcode.me/guides/ai-builder/design",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/design",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:22"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/design"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/design?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:22"
+          ],
+          "claim_ids": [
+            "claim:22"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:22"
+          ],
+          "claim_ids": [
+            "claim:22"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:23",
+      "url": "https://feedcode.me/guides/ai-builder/design?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/design?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:23"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/design"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/design?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:23"
+          ],
+          "claim_ids": [
+            "claim:23"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:23"
+          ],
+          "claim_ids": [
+            "claim:23"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:24",
+      "url": "https://feedcode.me/guides/ai-builder/build",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/build",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:24"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/build"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/build?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:24"
+          ],
+          "claim_ids": [
+            "claim:24"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:24"
+          ],
+          "claim_ids": [
+            "claim:24"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:25",
+      "url": "https://feedcode.me/guides/ai-builder/build?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/build?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:25"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/build"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/build?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:25"
+          ],
+          "claim_ids": [
+            "claim:25"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:25"
+          ],
+          "claim_ids": [
+            "claim:25"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:26",
+      "url": "https://feedcode.me/guides/ai-builder/security",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/security",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:26"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/security"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/security?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:26"
+          ],
+          "claim_ids": [
+            "claim:26"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:26"
+          ],
+          "claim_ids": [
+            "claim:26"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:27",
+      "url": "https://feedcode.me/guides/ai-builder/security?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/security?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:27"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/security"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/security?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:27"
+          ],
+          "claim_ids": [
+            "claim:27"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:27"
+          ],
+          "claim_ids": [
+            "claim:27"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:28",
+      "url": "https://feedcode.me/guides/ai-builder/review",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/review",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:28"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/review"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/review?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:28"
+          ],
+          "claim_ids": [
+            "claim:28"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:28"
+          ],
+          "claim_ids": [
+            "claim:28"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:29",
+      "url": "https://feedcode.me/guides/ai-builder/review?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/review?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:29"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/review"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/review?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:29"
+          ],
+          "claim_ids": [
+            "claim:29"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:29"
+          ],
+          "claim_ids": [
+            "claim:29"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:30",
+      "url": "https://feedcode.me/guides/ai-builder/quality",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/quality",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:30"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/quality"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/quality?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:30"
+          ],
+          "claim_ids": [
+            "claim:30"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:30"
+          ],
+          "claim_ids": [
+            "claim:30"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:31",
+      "url": "https://feedcode.me/guides/ai-builder/quality?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/quality?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:31"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/quality"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/quality?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:31"
+          ],
+          "claim_ids": [
+            "claim:31"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:31"
+          ],
+          "claim_ids": [
+            "claim:31"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:32",
+      "url": "https://feedcode.me/guides/ai-builder/release",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/release",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:32"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/release"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/release?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:32"
+          ],
+          "claim_ids": [
+            "claim:32"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:32"
+          ],
+          "claim_ids": [
+            "claim:32"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:33",
+      "url": "https://feedcode.me/guides/ai-builder/release?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/release?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:33"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/release"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/release?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:33"
+          ],
+          "claim_ids": [
+            "claim:33"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:33"
+          ],
+          "claim_ids": [
+            "claim:33"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:34",
+      "url": "https://feedcode.me/guides/ai-builder/operate",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/operate",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:34"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/operate"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/operate?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:34"
+          ],
+          "claim_ids": [
+            "claim:34"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:34"
+          ],
+          "claim_ids": [
+            "claim:34"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:35",
+      "url": "https://feedcode.me/guides/ai-builder/operate?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/operate?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:35"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/operate"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/operate?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:35"
+          ],
+          "claim_ids": [
+            "claim:35"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:35"
+          ],
+          "claim_ids": [
+            "claim:35"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:36",
+      "url": "https://feedcode.me/guides/ai-builder/tools",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/tools",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:36"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/tools"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/tools?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:36"
+          ],
+          "claim_ids": [
+            "claim:36"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:36"
+          ],
+          "claim_ids": [
+            "claim:36"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:37",
+      "url": "https://feedcode.me/guides/ai-builder/tools?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/tools?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:37"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/tools"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/tools?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:37"
+          ],
+          "claim_ids": [
+            "claim:37"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:37"
+          ],
+          "claim_ids": [
+            "claim:37"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:38",
+      "url": "https://feedcode.me/guides/ai-builder/team",
+      "status": "PUBLIC",
+      "locale": "en",
+      "canonical": "https://feedcode.me/guides/ai-builder/team",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:38"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/team"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/team?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:38"
+          ],
+          "claim_ids": [
+            "claim:38"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:38"
+          ],
+          "claim_ids": [
+            "claim:38"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:39",
+      "url": "https://feedcode.me/guides/ai-builder/team?lang=vi",
+      "status": "PUBLIC",
+      "locale": "vi",
+      "canonical": "https://feedcode.me/guides/ai-builder/team?lang=vi",
+      "indexable": true,
+      "robots": "INDEX_FOLLOW",
+      "sitemap": true,
+      "redirect_target": null,
+      "primary_entity_ids": [
+        "entity:39"
+      ],
+      "alternates": [
+        {
+          "locale": "en",
+          "url": "https://feedcode.me/guides/ai-builder/team"
+        },
+        {
+          "locale": "vi",
+          "url": "https://feedcode.me/guides/ai-builder/team?lang=vi"
+        }
+      ],
+      "structured_data": [
+        {
+          "type": "LearningResource",
+          "entity_ids": [
+            "entity:39"
+          ],
+          "claim_ids": [
+            "claim:39"
+          ]
+        },
+        {
+          "type": "BreadcrumbList",
+          "entity_ids": [
+            "entity:39"
+          ],
+          "claim_ids": [
+            "claim:39"
+          ]
+        }
+      ],
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "route:40",
+      "url": "https://feedcode.me/account",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:41",
+      "url": "https://feedcode.me/account/saved",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:42",
+      "url": "https://feedcode.me/account/submissions",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:43",
+      "url": "https://feedcode.me/account/access",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:44",
+      "url": "https://feedcode.me/progress",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:45",
+      "url": "https://feedcode.me/settings",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:46",
+      "url": "https://feedcode.me/studio",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:47",
+      "url": "https://feedcode.me/admin",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:48",
+      "url": "https://feedcode.me/org",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:49",
+      "url": "https://feedcode.me/community/contributions",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:50",
+      "url": "https://feedcode.me/community/moderation",
+      "status": "PRIVATE",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:51",
+      "url": "https://feedcode.me/practice",
+      "status": "EXCLUDED",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:52",
+      "url": "https://feedcode.me/practice/contains-duplicate",
+      "status": "EXCLUDED",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:53",
+      "url": "https://feedcode.me/interview-board",
+      "status": "EXCLUDED",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    },
+    {
+      "id": "route:54",
+      "url": "https://feedcode.me/published/example--1",
+      "status": "EXCLUDED",
+      "locale": "en",
+      "canonical": null,
+      "indexable": false,
+      "robots": "NOINDEX_NOFOLLOW",
+      "sitemap": false,
+      "redirect_target": null,
+      "primary_entity_ids": [],
+      "alternates": [],
+      "structured_data": []
+    }
+  ],
+  "entities": [
+    {
+      "id": "entity:feedcode",
+      "type": "WebSite",
+      "canonical_url": "https://feedcode.me/",
+      "names": {
+        "en": "Feedcode",
+        "vi": "Feedcode"
+      }
+    },
+    {
+      "id": "entity:0",
+      "type": "WebPage",
+      "canonical_url": "https://feedcode.me/",
+      "names": {
+        "en": "Feedcode — Learn programming with a roadmap"
+      }
+    },
+    {
+      "id": "entity:1",
+      "type": "WebPage",
+      "canonical_url": "https://feedcode.me/?lang=vi",
+      "names": {
+        "vi": "Feedcode — Học lập trình theo lộ trình"
+      }
+    },
+    {
+      "id": "entity:2",
+      "type": "CollectionPage",
+      "canonical_url": "https://feedcode.me/roadmaps",
+      "names": {
+        "en": "Programming roadmaps"
+      }
+    },
+    {
+      "id": "entity:3",
+      "type": "CollectionPage",
+      "canonical_url": "https://feedcode.me/roadmaps?lang=vi",
+      "names": {
+        "vi": "Lộ trình học lập trình"
+      }
+    },
+    {
+      "id": "entity:4",
+      "type": "CollectionPage",
+      "canonical_url": "https://feedcode.me/roadmaps/dsa",
+      "names": {
+        "en": "DSA & Coding Interviews"
+      }
+    },
+    {
+      "id": "entity:5",
+      "type": "CollectionPage",
+      "canonical_url": "https://feedcode.me/roadmaps/dsa?lang=vi",
+      "names": {
+        "vi": "DSA & Phỏng vấn lập trình"
+      }
+    },
+    {
+      "id": "entity:6",
+      "type": "CollectionPage",
+      "canonical_url": "https://feedcode.me/projects",
+      "names": {
+        "en": "AI Builder"
+      }
+    },
+    {
+      "id": "entity:7",
+      "type": "CollectionPage",
+      "canonical_url": "https://feedcode.me/projects?lang=vi",
+      "names": {
+        "vi": "AI Builder"
+      }
+    },
+    {
+      "id": "entity:8",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/learn/request-window",
+      "names": {
+        "en": "Count requests in a time window"
+      }
+    },
+    {
+      "id": "entity:9",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/learn/request-window?lang=vi",
+      "names": {
+        "vi": "Đếm yêu cầu trong một cửa sổ thời gian"
+      }
+    },
+    {
+      "id": "entity:10",
+      "type": "WebPage",
+      "canonical_url": "https://feedcode.me/salaries",
+      "names": {
+        "en": "Salary information"
+      }
+    },
+    {
+      "id": "entity:11",
+      "type": "WebPage",
+      "canonical_url": "https://feedcode.me/salaries?lang=vi",
+      "names": {
+        "vi": "Thông tin lương"
+      }
+    },
+    {
+      "id": "entity:12",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/foundations",
+      "names": {
+        "en": "Understand AI agents"
+      }
+    },
+    {
+      "id": "entity:13",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/foundations?lang=vi",
+      "names": {
+        "vi": "Hiểu AI agent"
+      }
+    },
+    {
+      "id": "entity:14",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/idea",
+      "names": {
+        "en": "Shape the idea"
+      }
+    },
+    {
+      "id": "entity:15",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/idea?lang=vi",
+      "names": {
+        "vi": "Chốt ý tưởng"
+      }
+    },
+    {
+      "id": "entity:16",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/setup",
+      "names": {
+        "en": "Set up your workspace"
+      }
+    },
+    {
+      "id": "entity:17",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/setup?lang=vi",
+      "names": {
+        "vi": "Chuẩn bị chỗ làm"
+      }
+    },
+    {
+      "id": "entity:18",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/prompt",
+      "names": {
+        "en": "Give a clear task"
+      }
+    },
+    {
+      "id": "entity:19",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/prompt?lang=vi",
+      "names": {
+        "vi": "Giao việc rõ ràng"
+      }
+    },
+    {
+      "id": "entity:20",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/rules",
+      "names": {
+        "en": "Keep project rules clear"
+      }
+    },
+    {
+      "id": "entity:21",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/rules?lang=vi",
+      "names": {
+        "vi": "Giữ quy tắc gọn"
+      }
+    },
+    {
+      "id": "entity:22",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/design",
+      "names": {
+        "en": "Design a usable journey"
+      }
+    },
+    {
+      "id": "entity:23",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/design?lang=vi",
+      "names": {
+        "vi": "Thiết kế luồng dễ dùng"
+      }
+    },
+    {
+      "id": "entity:24",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/build",
+      "names": {
+        "en": "Build the first feature"
+      }
+    },
+    {
+      "id": "entity:25",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/build?lang=vi",
+      "names": {
+        "vi": "Làm tính năng đầu tiên"
+      }
+    },
+    {
+      "id": "entity:26",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/security",
+      "names": {
+        "en": "Check access rules"
+      }
+    },
+    {
+      "id": "entity:27",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/security?lang=vi",
+      "names": {
+        "vi": "Kiểm tra quyền"
+      }
+    },
+    {
+      "id": "entity:28",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/review",
+      "names": {
+        "en": "Find and fix a bug"
+      }
+    },
+    {
+      "id": "entity:29",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/review?lang=vi",
+      "names": {
+        "vi": "Tìm và sửa lỗi"
+      }
+    },
+    {
+      "id": "entity:30",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/quality",
+      "names": {
+        "en": "Test beyond the happy path"
+      }
+    },
+    {
+      "id": "entity:31",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/quality?lang=vi",
+      "names": {
+        "vi": "Thử cả lúc có lỗi"
+      }
+    },
+    {
+      "id": "entity:32",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/release",
+      "names": {
+        "en": "Prepare a release"
+      }
+    },
+    {
+      "id": "entity:33",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/release?lang=vi",
+      "names": {
+        "vi": "Chuẩn bị phát hành"
+      }
+    },
+    {
+      "id": "entity:34",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/operate",
+      "names": {
+        "en": "Observe and respond"
+      }
+    },
+    {
+      "id": "entity:35",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/operate?lang=vi",
+      "names": {
+        "vi": "Theo dõi và xử lý sự cố"
+      }
+    },
+    {
+      "id": "entity:36",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/tools",
+      "names": {
+        "en": "Add tools when needed"
+      }
+    },
+    {
+      "id": "entity:37",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/tools?lang=vi",
+      "names": {
+        "vi": "Thêm công cụ khi cần"
+      }
+    },
+    {
+      "id": "entity:38",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/team",
+      "names": {
+        "en": "Split work and hand it over"
+      }
+    },
+    {
+      "id": "entity:39",
+      "type": "LearningResource",
+      "canonical_url": "https://feedcode.me/guides/ai-builder/team?lang=vi",
+      "names": {
+        "vi": "Chia việc và bàn giao"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:0",
+      "exact_claim": "Feedcode — Learn programming with a roadmap. Learn with direction. Practice your discipline. Build evidence from work you can actually do.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:0"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:1",
+      "exact_claim": "Feedcode — Học lập trình theo lộ trình. Học có hướng đi. Thực hành đúng chuyên ngành. Tạo bằng chứng từ công việc bạn thực sự làm được.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:1"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:2",
+      "exact_claim": "Programming roadmaps. Start with DSA or learn to build a product with AI Builder.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:2"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:3",
+      "exact_claim": "Lộ trình học lập trình. Bắt đầu với DSA hoặc học cách xây sản phẩm với AI Builder.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:3"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:4",
+      "exact_claim": "DSA & Coding Interviews. Build a foundation in data structures and problem solving.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:4"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:5",
+      "exact_claim": "DSA & Phỏng vấn lập trình. Từ cấu trúc dữ liệu đến cách giải quyết vấn đề rõ ràng.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:5"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:6",
+      "exact_claim": "AI Builder. From an idea to a product: learn, practice and verify each step with AI.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:6"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:7",
+      "exact_claim": "AI Builder. Từ ý tưởng đến sản phẩm: học, thực hành và kiểm chứng từng bước với AI.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:7"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:8",
+      "exact_claim": "Count requests in a time window. Traverse timestamps, distinguish open and closed interval boundaries, and explain why two pointers only move forward.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:8"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:9",
+      "exact_claim": "Đếm yêu cầu trong một cửa sổ thời gian. Duyệt mảng thời điểm, phân biệt biên mở/đóng và giải thích vì sao hai con trỏ chỉ cần đi về phía trước.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:9"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:10",
+      "exact_claim": "Salary information. Compare aggregated salary data using filters. Salary amounts are withheld for groups with insufficient data.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:10"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:11",
+      "exact_claim": "Thông tin lương. So sánh dữ liệu lương tổng hợp theo bộ lọc. Các nhóm chưa đủ dữ liệu sẽ không hiển thị mức lương.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:11"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:12",
+      "exact_claim": "Understand AI agents. Choose what to delegate and how to check it.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:12"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:13",
+      "exact_claim": "Hiểu AI agent. Biết việc nào giao cho agent và cách kiểm tra.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:13"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:14",
+      "exact_claim": "Shape the idea. Choose one small problem and one journey.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:14"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:15",
+      "exact_claim": "Chốt ý tưởng. Chọn một vấn đề nhỏ và một luồng cần làm.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:15"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:16",
+      "exact_claim": "Set up your workspace. Run the starter and understand tool permissions.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:16"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:17",
+      "exact_claim": "Chuẩn bị chỗ làm. Chạy app mẫu và biết công cụ được quyền làm gì.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:17"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:18",
+      "exact_claim": "Give a clear task. Write a prompt someone else can verify.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:18"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:19",
+      "exact_claim": "Giao việc rõ ràng. Viết prompt mà người khác cũng biết cách kiểm tra.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:19"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:20",
+      "exact_claim": "Keep project rules clear. A fresh session can pick up the work.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:20"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:21",
+      "exact_claim": "Giữ quy tắc gọn. Agent mới vào vẫn biết cách tiếp việc.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:21"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:22",
+      "exact_claim": "Design a usable journey. Make the form clear in success, empty and error states.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:22"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:23",
+      "exact_claim": "Thiết kế luồng dễ dùng. Biểu mẫu rõ cả lúc đúng, rỗng và lỗi.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:23"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:24",
+      "exact_claim": "Build the first feature. Create a valid ticket and reject invalid data.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:24"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:25",
+      "exact_claim": "Làm tính năng đầu tiên. Tạo được phiếu hợp lệ và chặn dữ liệu sai.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:25"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:26",
+      "exact_claim": "Check access rules. Test both allowed and denied access.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:26"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:27",
+      "exact_claim": "Kiểm tra quyền. Thử được ca cho phép và ca phải từ chối.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:27"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:28",
+      "exact_claim": "Find and fix a bug. Reproduce the bug, then verify the fix.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:28"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:29",
+      "exact_claim": "Tìm và sửa lỗi. Tái hiện lỗi trước, sửa có bằng chứng.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:29"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:30",
+      "exact_claim": "Test beyond the happy path. Retrying a request does not create a duplicate ticket.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:30"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:31",
+      "exact_claim": "Thử cả lúc có lỗi. Gửi lại một yêu cầu không tạo phiếu trùng.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:31"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:32",
+      "exact_claim": "Prepare a release. Know what is verified locally and what a real release still needs.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:32"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:33",
+      "exact_claim": "Chuẩn bị phát hành. Biết bản local đã thử gì và còn thiếu gì trước khi đưa lên thật.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:33"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:34",
+      "exact_claim": "Observe and respond. Interpret bounded logs and write a clear response.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:34"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:35",
+      "exact_claim": "Theo dõi và xử lý sự cố. Đọc log có giới hạn và viết hướng xử lý rõ.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:35"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:36",
+      "exact_claim": "Add tools when needed. A ticket-search tool has a clear contract and limits.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:36"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:37",
+      "exact_claim": "Thêm công cụ khi cần. Một tool tìm phiếu có mô tả hàm và giới hạn rõ.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:37"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:38",
+      "exact_claim": "Split work and hand it over. Combine changes without losing someone else’s work.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:38"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    },
+    {
+      "id": "claim:39",
+      "exact_claim": "Chia việc và bàn giao. Ghép thay đổi mà không mất việc của người khác.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:discovery"
+      ],
+      "owner": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "qualification": null,
+      "scopes": [
+        "route:39"
+      ],
+      "structured_data_fields": [
+        "name",
+        "description",
+        "inLanguage"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source:identity",
+      "type": "REPOSITORY",
+      "status": "CURRENT",
+      "locator": "apps/web/index.html",
+      "publisher": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "source:google",
+      "type": "OFFICIAL_PROVIDER",
+      "status": "CURRENT",
+      "locator": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "publisher": "Google",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "source:openai",
+      "type": "OFFICIAL_PROVIDER",
+      "status": "CURRENT",
+      "locator": "https://developers.openai.com/api/docs/bots",
+      "publisher": "OpenAI",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    },
+    {
+      "id": "source:discovery",
+      "type": "REPOSITORY",
+      "status": "CURRENT",
+      "locator": "packages/domain/src/discovery/catalog.ts; content/original/ai-builder/curriculum.json; packages/domain/src/ai-builder-catalog.ts",
+      "publisher": "HunpeoLabs",
+      "verified_at": "2026-10-14",
+      "review_due_at": "2026-11-14"
+    }
+  ],
+  "crawler_policies": [
+    {
+      "id": "crawler:OAI-SearchBot",
+      "provider": "OpenAI",
+      "user_agent": "OAI-SearchBot",
+      "purpose": "SEARCH_RETRIEVAL",
+      "decision": "UNSPECIFIED",
+      "official_source_id": "source:openai",
+      "owner": "HunpeoLabs",
+      "reviewed_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "notes": "No provider-specific restriction added. Public default crawl access is preserved; robots noindex remains observable. This is not an access control or a license grant. Private content still requires authorization. Search retrieval, training and user fetch remain separate purposes."
+    },
+    {
+      "id": "crawler:GPTBot",
+      "provider": "OpenAI",
+      "user_agent": "GPTBot",
+      "purpose": "MODEL_TRAINING",
+      "decision": "UNSPECIFIED",
+      "official_source_id": "source:openai",
+      "owner": "HunpeoLabs",
+      "reviewed_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "notes": "No provider-specific restriction added. Public default crawl access is preserved; robots noindex remains observable. This is not an access control or a license grant. Private content still requires authorization. Search retrieval, training and user fetch remain separate purposes."
+    },
+    {
+      "id": "crawler:ChatGPT-User",
+      "provider": "OpenAI",
+      "user_agent": "ChatGPT-User",
+      "purpose": "USER_TRIGGERED",
+      "decision": "UNSPECIFIED",
+      "official_source_id": "source:openai",
+      "owner": "HunpeoLabs",
+      "reviewed_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "notes": "No provider-specific restriction added. Public default crawl access is preserved; robots noindex remains observable. This is not an access control or a license grant. Private content still requires authorization. Search retrieval, training and user fetch remain separate purposes."
+    }
+  ],
+  "provider_surfaces": [
+    {
+      "id": "surface:google-llms",
+      "provider": "Google Search",
+      "feature": "llms.txt",
+      "support_status": "IGNORED",
+      "official_source_id": "source:google",
+      "owner": "HunpeoLabs",
+      "reviewed_at": "2026-10-14",
+      "review_due_at": "2026-11-14",
+      "notes": "Optional file is not a Google Search eligibility requirement or ranking fix."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "measure:technical",
+      "layer": "TECHNICAL_ELIGIBILITY",
+      "metric": "Local HTML/HTTP/metadata consistency",
+      "status": "MEASURED",
+      "evidence_source": "docs/evidence/seo-geo-aeo-2026-10-14/hosting-integration.json",
+      "observed_from": "2026-10-14",
+      "observed_to": "2026-10-14",
+      "sample_size": 23,
+      "value": 23,
+      "unit": "passing HTTP checks",
+      "limitations": [
+        "Isolated demo emulator evidence; not deployed production or provider certification.",
+        "Dynamic production publication inventory is not captured by this static contract."
+      ]
+    },
+    {
+      "id": "measure:external-0",
+      "layer": "SEARCH_VISIBILITY",
+      "metric": "SEARCH_VISIBILITY",
+      "status": "NOT_MEASURED",
+      "limitations": [
+        "Release and provider observation are required; no ranking, indexing, citation or revenue claim."
+      ]
+    },
+    {
+      "id": "measure:external-1",
+      "layer": "AI_VISIBILITY",
+      "metric": "AI_VISIBILITY",
+      "status": "NOT_MEASURED",
+      "limitations": [
+        "Release and provider observation are required; no ranking, indexing, citation or revenue claim."
+      ]
+    },
+    {
+      "id": "measure:external-2",
+      "layer": "BUSINESS_OUTCOME",
+      "metric": "BUSINESS_OUTCOME",
+      "status": "NOT_MEASURED",
+      "limitations": [
+        "Release and provider observation are required; no ranking, indexing, citation or revenue claim."
+      ]
+    },
+    {
+      "id": "measure:integrity",
+      "layer": "INTEGRITY_GUARDRAIL",
+      "metric": "Public projection negative tests",
+      "status": "MEASURED",
+      "evidence_source": "tests/unit/seo-store.test.ts; tests/unit/seo-discovery.test.ts",
+      "sample_size": 102,
+      "value": 102,
+      "unit": "passing focused checks including privacy negatives",
+      "observed_from": "2026-10-14",
+      "observed_to": "2026-10-14",
+      "limitations": [
+        "Focused local suite including regressions, not a universal privacy or SEO score."
+      ]
+    }
+  ]
+}

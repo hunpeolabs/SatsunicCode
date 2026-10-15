@@ -1,0 +1,88 @@
+{
+  "observedAt": "2026-10-14T19:45:09.313994+00:00",
+  "scope": "Complete450pair/900locale/3600command editorial preparation",
+  "status": "OFFLINE_VALIDATION_PASSED_PUBLICATION_BLOCKED",
+  "manifestSha256": "a1768d0519cca4c5fdd2210a05535e8f02dfcbdfeff1578ad55bc5a5fc0f371b",
+  "sourceHashDrift": [],
+  "cycles": [
+    {
+      "cycle": 1,
+      "status": "FAILED",
+      "findings": [
+        "Five registry titles had trailing whitespace rejected by exact descriptor comparison after schema trim"
+      ],
+      "evidence": "validation-cycle1.json"
+    },
+    {
+      "cycle": 2,
+      "status": "PASSED_OFFLINE",
+      "fix": "Backend owner trims descriptor title for comparison; input generator uses existing schema trim; original source/hash preserved",
+      "evidence": "validation-cycle2.json"
+    },
+    {
+      "cycle": 3,
+      "status": "PASSED_OFFLINE",
+      "evidence": [
+        "validation-cycle3.json",
+        "title-boundary-results.json"
+      ],
+      "scope": "Fresh seal includes backend reader normalization and new boundary tests; independently reran all900/3600 and owner test file; immutable artifacts and index hashes match cycle1"
+    },
+    {
+      "cycle": 4,
+      "status": "FAILED_THEN_FIXED",
+      "findings": [
+        "16 wording fields across11problems",
+        "Two stale v1-only test assumptions",
+        "Real web archive loader lacked11literal imports"
+      ],
+      "fix": "16 exact text corrections;11v2 bindings; immutable11v1archives; exact selector/archive tests; real lazyloader red/green regression",
+      "evidence": [
+        "ai-review/applied-content-fixes.json",
+        "ai-review/content-cycle1.json",
+        "ai-review/archive-loader-red.json",
+        "ai-review/archive-loader-green.json"
+      ]
+    },
+    {
+      "cycle": 5,
+      "status": "PASSED_OFFLINE_PRODUCT_AND_PRODUCTION_BLOCKED",
+      "evidence": [
+        "ai-review/content-final-results.json",
+        "ai-review/content-final.log",
+        "ai-review/editorial-contract-test-results.json",
+        "validation-content-v2.json",
+        "source-seal.json"
+      ],
+      "scope": "741 assertions, 2 independent audits,900inputs/3600actions plus replay, exact11old/11new/439unchanged artifact proof, real11archive imports; root/functions noEmit exit0",
+      "rejectedEvidence": "content-incomplete-run.json recorded732success but process exit1; excluded from acceptance"
+    }
+  ],
+  "coverage": {
+    "registeredPairs": 450,
+    "localeInputs": 900,
+    "plannedCommands": 3600,
+    "exactReplayChecks": 3600,
+    "publicVersionsVerified": 900,
+    "humanReadableProblemPackets": 450
+  },
+  "security": "No network, impersonation or production mutations; synthetic actor IDs only in simulation; manifest maps real actors by hash from approved/readback grant evidence",
+  "remaining": [
+    "Human independent rights/provenance and semantic review for all450",
+    "Rendered EN/VI desktop/mobile content review",
+    "Fresh production document preflight and current unexpired grants",
+    "CI deploy matching candidate; real Google Auth/AppCheck sessions",
+    "Actual publication and complete readback",
+    "Qualified provider end-to-end execution"
+  ],
+  "limitations": [
+    "Offline exercised-case evidence is not exhaustive correctness, translation or rights certification",
+    "Rendered changed fields assigned to UI; pending fresh sealed snapshot evidence",
+    "No paid provider calls or production writes by this lane",
+    "Reproduction harnesses contain workspace/tmp paths; adapt paths when moved"
+  ],
+  "productionReadiness": "NOT_READY",
+  "usage": "Unavailable",
+  "actualBilledCost": "Unavailable",
+  "memoryCandidates": "None"
+}

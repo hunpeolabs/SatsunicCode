@@ -1,0 +1,51 @@
+// Explicit one-case operator only. Never imported by production.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'),arg=name=>{const i=process.argv.indexOf(name);return i<0?undefined:process.argv[i+1];},
+ sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex'),execute=process.argv.includes('--execute-paid'),derive=arg('--derive'),
+ approvedPlan='6a425bc551b31f7b28f173ab637cb4aab42628500f61bb99838617fe08c88549';
+if(!execute&&!derive){console.log(JSON.stringify({status:'PREPARED_NOT_RUN',paidCalls:0,
+ derive:'--derive <freshUUID> --source-seal <reviewedProbeSeal>',execute:'--execute-paid --packet <reviewedPrivatePacket> --source-seal <reviewedProbeSeal> --credential-evidence <privateScopeEvidence> --approval <humanReceipt>',
+ requiredEnvironment:['FEEDCODE_OPERATOR_QUALIFICATION_APPROVED=true','FEEDCODE_VERCEL_ACCESS_TOKEN','FEEDCODE_VERCEL_TOKEN_EXPIRES_AT_MS','FEEDCODE_VERCEL_SDK_CANDIDATE (optional exact3.8.0)','authenticated Google ADC for satsuniccode']}));process.exit(0);}
+let app,tmp,resultFile,journalFile;const journal={format:'feedcode-bootstrap-attempt-v1',attemptId:crypto.randomUUID(),stage:'SOURCE_PRECHECK',status:'IN_PROGRESS',credentialValuesWritten:false};
+function atomic(file,value){const pending=file+'.pending-'+crypto.randomUUID();try{fs.writeFileSync(pending,JSON.stringify(value,null,2)+'\n',{flag:'wx',mode:0o600});fs.renameSync(pending,file);}finally{fs.rmSync(pending,{force:true});}}
+function stage(value){journal.stage=value;if(journalFile)atomic(journalFile,journal);}
+function read(file,max){if(!file)throw Error('BOOTSTRAP_REQUIRED_FILE');const info=fs.lstatSync(file);if(!info.isFile()||info.isSymbolicLink()||info.size>max)throw Error('BOOTSTRAP_INVALID_FILE');return fs.readFileSync(file);}
+async function main(){
+ const sealBytes=read(arg('--source-seal'),262144),seal=JSON.parse(sealBytes),sealHash=sha(sealBytes);
+ if(seal.format!=='feedcode-bootstrap-source-seal-v1'||!seal.files||Object.keys(seal.files).length<10||!['scripts/feedcode-vercel-bootstrap-qualification.cjs','functions/src/execution/vercel-bootstrap-qualification-entry.ts','functions/runner/qualification-bootstrap-probe.py'].every(p=>Object.hasOwn(seal.files,p)))throw Error('BOOTSTRAP_SOURCE_SEAL_INVALID');
+ const verify=()=>{for(const [name,expected]of Object.entries(seal.files)){const file=path.resolve(root,name);
+  if(!file.startsWith(root+path.sep)||name.split('/').includes('..')||!(/^[a-f0-9]{64}$/).test(expected)||fs.realpathSync(file)!==file||!fs.lstatSync(file).isFile()||sha(fs.readFileSync(file))!==expected)throw Error('BOOTSTRAP_SOURCE_DRIFT');}};verify();
+ tmp=fs.mkdtempSync(path.join(os.tmpdir(),'feedcode-bootstrap-entry-'));fs.symlinkSync(path.join(root,'node_modules'),path.join(tmp,'node_modules'),'dir');
+ const inputs=new Set(),{build}=await import('vite');await build({root,configFile:false,logLevel:'silent',plugins:[{name:'sealed-bootstrap-source',enforce:'pre',load(id){
+  const file=id.split('?')[0];if(file.startsWith(root+path.sep)&&!file.includes('/node_modules/')&&fs.existsSync(file)&&fs.statSync(file).isFile())inputs.add(path.relative(root,file).split(path.sep).join('/'));return null;}}],
+  build:{outDir:tmp,emptyOutDir:false,minify:false,target:'node22',lib:{entry:path.join(root,'functions/src/execution/vercel-bootstrap-qualification-entry.ts'),formats:['cjs'],fileName:()=> 'entry.cjs'},rolldownOptions:{external:id=>!id.startsWith('.')&&!id.startsWith('/')}}});
+ verify();for(const name of inputs)if(!Object.hasOwn(seal.files,name))throw Error('BOOTSTRAP_SOURCE_INPUT_UNSEALED');
+ const entry=require(path.join(tmp,'entry.cjs'));
+ if(derive){if(execute)throw Error('BOOTSTRAP_CONFLICTING_MODE');const profile=entry.bootstrapProfileForCase(derive);
+  console.log(JSON.stringify({profile,profileHash:entry.bootstrapProfileHash(profile),purposeHash:entry.bootstrapPurpose(profile,sealHash),sourceSealHash:sealHash,...(entry.bootstrapPrecreateRecoveryForCase(profile)?{precreateRecovery:entry.bootstrapPrecreateRecoveryForCase(profile)}:{}),probeSourceHash:entry.bootstrapProbeSourceHash,paidCalls:0}));return;}
+ const directory=path.join(root,'docs/evidence/vercel-firebase-dsa-release-v1');fs.mkdirSync(directory,{recursive:true,mode:0o700});journalFile=path.join(directory,`bootstrap-attempt-${journal.attemptId}.json`);fs.writeFileSync(journalFile,JSON.stringify(journal)+'\n',{flag:'wx',mode:0o600});
+ stage('OPERATOR_CONTEXT');if(process.versions.node.split('.')[0]!=='22'||process.env.FIRESTORE_EMULATOR_HOST||process.env.FUNCTIONS_EMULATOR||process.env.FEEDCODE_OPERATOR_QUALIFICATION_APPROVED!=='true')throw Error('BOOTSTRAP_OPERATOR_CONTEXT_REQUIRED');
+ const packetBytes=read(arg('--packet'),65536),packet=entry.bootstrapPacketSchema.parse(JSON.parse(packetBytes));
+ if(packet.sourceSealHash!==sealHash)throw Error('BOOTSTRAP_SOURCE_SEAL_MISMATCH');
+ const approvalBytes=read(arg('--approval'),16384),approval=JSON.parse(approvalBytes);
+ if(sha(approvalBytes)!==packet.approvalHash||approval.planSha256!==approvedPlan||approval.questionId!=='call_ae9676caf9c94ed0b08c46c622dcbdfb'||
+  approval.status!=='APPROVED_IMPLEMENTATION_AND_ONE_DIAGNOSTIC_CASE'||approval.scope?.maxFreshVMs!==1||approval.scope.maxNewHoldMicroUsd!==100000||approval.scope.priorHoldsRetainedMicroUsd!==500000||approval.scope.fixedSudoFalseProbe!==true||approval.scope.rootGuardRequired!==true||approval.scope.emptyOwnedCgroupCreateConfigureReadbackRemove!==true||approval.scope.learnerExecution!==false||approval.scope.productionRunnerChange!==false||approval.scope.qualificationAllInLimitMicroUsd!==5000000||approval.scope.monthlyLimitMicroUsd!==100000000||JSON.stringify(approval.scope.pollScheduleMs)!==JSON.stringify([0,3000,6000,10000])||approval.scope.sharedReadBudgetMs!==15000||approval.scope.maxActualCommandGets!==4||approval.scope.fixedPythonAndImageUnchanged!==true||approval.previousApprovalConsumed!==true)throw Error('BOOTSTRAP_HUMAN_APPROVAL_MISMATCH');
+ journal.caseId=packet.id;journal.packetSha256=sha(packetBytes);journal.sourceSealHash=sealHash;
+ const file=path.join(directory,packet.precreateRecovery?`bootstrap-probe-${packet.id}-precreate-recovery.json`:`bootstrap-probe-${packet.id}.json`);fs.writeFileSync(file,JSON.stringify({...journal,status:'PRECHECK_BEFORE_IO'})+'\n',{flag:'wx',mode:0o600});resultFile=file;
+ stage('CREDENTIAL_EVIDENCE');const token=process.env.FEEDCODE_VERCEL_ACCESS_TOKEN,expires=Number(process.env.FEEDCODE_VERCEL_TOKEN_EXPIRES_AT_MS),at=Date.now();
+ if(!token||token.split('.').length===3||!Number.isSafeInteger(expires)||expires<=at+120000)throw Error('BOOTSTRAP_CREDENTIAL_UNAVAILABLE');
+ const scopeBytes=read(arg('--credential-evidence'),4096),scope=JSON.parse(scopeBytes),target=packet.profile.target;
+ if(sha(scopeBytes)!==packet.credentialScopeEvidenceHash||scope.format!=='feedcode-vercel-credential-scope-v1'||scope.status!=='VERIFIED'||scope.tokenMode!=='EXPLICIT_NON_JWT_PAT'||scope.tokenSha256!==sha(token)||scope.teamId!==target.teamId||scope.projectId!==target.projectId||!Number.isSafeInteger(scope.verifiedAtMs)||scope.verifiedAtMs>at||!Number.isSafeInteger(scope.expiresAtMs)||scope.expiresAtMs<=at||scope.expiresAtMs-scope.verifiedAtMs>900000)throw Error('BOOTSTRAP_CREDENTIAL_SCOPE_MISMATCH');
+ stage('PROJECT_SCOPE_READ');const response=await fetch(`https://api.vercel.com/v9/projects/${target.projectId}?teamId=${target.teamId}`,{headers:{Authorization:`Bearer ${token}`},redirect:'error',signal:AbortSignal.timeout(5000)});
+ if(!response.ok||!response.body)throw Error('BOOTSTRAP_PROJECT_SCOPE_DENIED');const reader=response.body.getReader(),chunks=[];let size=0;
+ try{for(;;){const row=await reader.read();if(row.done)break;size+=row.value.length;if(size>65536)throw Error('BOOTSTRAP_PROJECT_RESPONSE_OVERSIZE');chunks.push(row.value);}}finally{void reader.cancel().catch(()=>{});}
+ const project=JSON.parse(Buffer.concat(chunks).toString('utf8'));if(project.id!==target.projectId||project.accountId!==target.teamId||project.sandbox?.region!=='sin1')throw Error('BOOTSTRAP_PROJECT_MISMATCH');
+ const sdk=await entry.loadPinnedVercelSdk(process.env.FEEDCODE_VERCEL_SDK_CANDIDATE||path.join(root,'functions/node_modules/@vercel/sandbox'));
+ if(sdk.sourcePinHash!==packet.expectedSdkPinHash)throw Error('BOOTSTRAP_SDK_PIN_MISMATCH');verify();
+ const admin=require('firebase-admin/app');app=admin.initializeApp({projectId:'satsuniccode'},'bootstrap-'+crypto.randomUUID());const db=require('firebase-admin/firestore').getFirestore(app),budget=entry.createVercelQualificationBudget(db,target,Date.now,packet.budgetAuthorityRevision);
+ stage('PROBE');const result=await entry.runBootstrapQualification({db,sdk,budget,packet,token,network:globalThis.fetch,onStage:stage});
+ const report={recordedAt:new Date().toISOString(),packetSha256:sha(packetBytes),sourceSealHash:sealHash,result,credentialValuesWritten:false};atomic(resultFile,report);journal.status=result.passed?'BOOTSTRAP_PROBE_PASSED_NOT_DSA_QUALIFICATION':'BOOTSTRAP_PROBE_FAILED';stage('COMPLETE');
+ console.log(JSON.stringify({status:journal.status,evidenceFile:resultFile,journalFile,cleanup:result.cleanup,totalMs:result.totalMs,totalSeconds:result.totalSeconds,money:result.money}));process.exitCode=result.passed?0:2;
+}
+main().catch(error=>{const codes=new Set(['GLOBAL_LIABILITY_AUTHORITY_UNAVAILABLE','ADMISSION_DISABLED','QUALIFICATION_AUTHORITY_CHANGED','QUALIFICATION_COST_BOUND_UNAVAILABLE','BOOTSTRAP_RECOVERY_ORIGINAL_MISMATCH','BOOTSTRAP_RECOVERY_ALREADY_USED','BOOTSTRAP_RECOVERY_EXECUTION_EXISTS','BOOTSTRAP_PRIOR_HOLDS_UNVERIFIED','BOOTSTRAP_ALL_IN_TEST_CAP_UNVERIFIED']);journal.failureCode=codes.has(error?.message)?error.message:'BOOTSTRAP_BLOCKED_OR_UNCERTAIN';journal.status='BLOCKED_OR_UNCERTAIN_NO_RETRY';try{if(journalFile)atomic(journalFile,journal);if(resultFile)atomic(resultFile,journal);}catch{}console.error(JSON.stringify({status:journal.status,stage:journal.stage,...(journalFile?{journalFile}:{})}));process.exitCode=2;})
+ .finally(async()=>{try{if(app)await require('firebase-admin/app').deleteApp(app);if(tmp)fs.rmSync(tmp,{recursive:true,force:true});}catch{console.error(JSON.stringify({status:'BOOTSTRAP_LOCAL_CLEANUP_UNCERTAIN'}));process.exitCode=2;}});

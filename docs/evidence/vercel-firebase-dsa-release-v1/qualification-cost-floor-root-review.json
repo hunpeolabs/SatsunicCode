@@ -1,0 +1,29 @@
+{
+  "observedAt": "2026-10-14T21:08:58.363556+00:00",
+  "scope": "Independent targeted synthetic budget test; no provider call",
+  "test": {
+    "passed": 1,
+    "failed": 0,
+    "pending": 47,
+    "passedNames": [
+      "internal DSA API; synthetic ports only; never learner or provider execution qualification subcap shares combined holds, refuses missing initialization and cannot consume twice"
+    ],
+    "reportSha256": "33a1d3c283ad978ca9a4313244042ae61d01dee3c9bdb0b7f316bd2e0ad6cab2"
+  },
+  "sourceHashes": {
+    "functions/src/execution/vercel-qualification-budget.ts": "b692add46c75721b2dda2d9a651372c4c3230dd327ef75e5262e45014b16fec3",
+    "tests/unit/dsa-execution-api.test.ts": "a196d5e0165e7acd076f38fc2824aaec2502826c4bf8345d5743cc42e04df55b"
+  },
+  "verified": [
+    "Below reviewed bound rejected before any store mutation",
+    "Qualification subcap applied to combined hold",
+    "Identical reservation consumes once"
+  ],
+  "limits": [
+    "Real provider cost bound value and supporting fee evidence still CI-owned, not established by synthetic test",
+    "Live entry source-seal and credential readback not executed here",
+    "First attempted command rejected unsupported cacheDir option before tests; corrected isolated config used"
+  ],
+  "paidCalls": 0,
+  "releaseReadiness": "NOT_READY"
+}

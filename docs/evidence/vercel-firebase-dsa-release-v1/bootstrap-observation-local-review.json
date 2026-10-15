@@ -1,0 +1,77 @@
+{
+  "format": "feedcode-bootstrap-observation-review-v1",
+  "recordedAt": "2026-10-15T01:44:28.453706+00:00",
+  "status": "SOURCE_READY_FOR_ROOT_CI_ONE_APPROVED_CASE_REVIEW",
+  "sourceSealHash": "201856005390921d940d1b9f48fbad11dd1a14a0ca45a9db9f6502c1a9cb9bdc",
+  "sourceInputs": 30,
+  "planSha256": "6a425bc551b31f7b28f173ab637cb4aab42628500f61bb99838617fe08c88549",
+  "sourceDrift": [],
+  "unchangedProbeHash": "31012b90cd41a6681bc74bd4b99f2322401b1cb30a52e6acad5b5b294b707c12",
+  "historicalActualCaseSource": "da76ac8253bd7c3ea1ce934aee4fa67bab152d7c2b93b72a27930da4958560f5",
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "FIX_REQUIRED",
+      "findings": [
+        "Current250ms poll spacing consumes4readcap without using15s window.",
+        "Genericerror alone does not identifyfourthpending vsvalidation failure.",
+        "Reject target beyondclippedcutoff before sleeping.",
+        "Use trusted captured firstHTTP error despite SDKretry replay masking."
+      ]
+    },
+    {
+      "cycle": 2,
+      "decision": "PASSED_LOCAL_SOURCE_ONLY",
+      "tests": {
+        "passed": 29,
+        "failed": 0
+      },
+      "rootNoEmit": "PASSED",
+      "functionsNoEmit": "PASSED",
+      "reviewed": [
+        "absolute0/3/6/10 monotonic targets, shared15/work45/hard60 unchanged",
+        "completionvisible3s/9s synthetic cases",
+        "HTTPtime not cumulatively added to schedule",
+        "lateSTARTACK40s yields only2GETs/STOP43s",
+        "PENDING_EXHAUSTED onlywhenall4verifiedpending",
+        "fourthforeignassociation retains first3pending without guessingfourthstatus",
+        "HTTP500 retained despiteSDKreplay, hangingread READ_TIMEOUT",
+        "boundedobservations enum/elapsed/hash only no rawbody/source/env/path",
+        "newprofileidentityschedule andpurpose rebind",
+        "priorheld500000minimum and fullnewholdretention",
+        "oldfixedhumanreceipt/oneuseguardremainsconsumed; no fabricatednewauthority",
+        "Python/image/command/sharedproductionfiles unchanged"
+      ]
+    },
+    {
+      "cycle": 3,
+      "decision": "PASSED_APPROVAL_BINDING_AND_TIGHTER_CAP",
+      "testsPassed": 30,
+      "testsFailed": 0,
+      "rootNoEmit": "PASSED",
+      "functionsNoEmit": "PASSED",
+      "cliSyntax": "PASSED",
+      "checks": [
+        "exactnewreceipt/question/plan/scope literal validation",
+        "oldconsumedapprovalkey remainsuntouched",
+        "newreceiptcreateonce preventsanysecondVM",
+        "prior500000hold guard",
+        "stale5m ledger cap plus500k shared reserve rejected before approval consumption",
+        "same100000 case reservation no goal to spend5USD"
+      ]
+    }
+  ],
+  "paidGate": "DIRECT_HUMAN_NEW_APPROVAL_BOUND_ONE_VM_ONLY",
+  "expectedNewHoldMicroUsd": 100000,
+  "verifiedPriorHeldMicroUsd": 500000,
+  "expectedMinimumHeldAfterNewCase": 600000,
+  "productionReadiness": "NOT_READY",
+  "backendPaidCalls": 0,
+  "tokenUsage": "Unavailable",
+  "actualBilledCost": "Unavailable",
+  "memoryCandidates": "None",
+  "humanApprovalSha256": "b6875f0a4fa9cb2572e9a3c3cacb75948c871e1a4801d7ee8b2a50b8238da722",
+  "qualificationAllInLimitMicroUsd": 5000000,
+  "maximumQualificationLedgerSubcapMicroUsd": 4500000,
+  "minimumSharedTestingReserveMicroUsd": 500000
+}

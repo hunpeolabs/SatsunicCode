@@ -24,7 +24,7 @@ import { ref as storageRef, uploadString, getBytes } from "firebase/storage";
 let env: RulesTestEnvironment;
 beforeAll(async () => {
   env = await initializeTestEnvironment({
-    projectId: "demo-satsuniccode",
+    projectId: "demo-studio-p2-access-rules",
     firestore: {
       host: "127.0.0.1",
       port: Number(process.env.FIRESTORE_TEST_PORT ?? 8080),

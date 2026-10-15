@@ -1,0 +1,4379 @@
+{
+  "scope": "All static discovery documents, error and private-shell strings. Dynamic content is publication-owned, parsed and escaped; field templates reviewed in resolve.ts. Existing curriculum is reused, not rewritten.",
+  "records": [
+    {
+      "path": "/",
+      "locale": "en",
+      "title": "Feedcode — Learn programming with a roadmap",
+      "description": "Learn with direction. Practice your discipline. Build evidence from work you can actually do.",
+      "blocks": [
+        {
+          "heading": "Start learning",
+          "links": [
+            {
+              "href": "/roadmaps/dsa",
+              "label": "DSA"
+            },
+            {
+              "href": "/projects",
+              "label": "AI Builder"
+            },
+            {
+              "href": "/companies",
+              "label": "Companies"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "WebPage"
+    },
+    {
+      "path": "/",
+      "locale": "vi",
+      "title": "Feedcode — Học lập trình theo lộ trình",
+      "description": "Học có hướng đi. Thực hành đúng chuyên ngành. Tạo bằng chứng từ công việc bạn thực sự làm được.",
+      "blocks": [
+        {
+          "heading": "Bắt đầu học",
+          "links": [
+            {
+              "href": "/roadmaps/dsa?lang=vi",
+              "label": "DSA"
+            },
+            {
+              "href": "/projects?lang=vi",
+              "label": "AI Builder"
+            },
+            {
+              "href": "/companies?lang=vi",
+              "label": "Công ty"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "WebPage"
+    },
+    {
+      "path": "/roadmaps",
+      "locale": "en",
+      "title": "Programming roadmaps",
+      "description": "Start with DSA or learn to build a product with AI Builder.",
+      "blocks": [
+        {
+          "links": [
+            {
+              "href": "/roadmaps/dsa",
+              "label": "DSA"
+            },
+            {
+              "href": "/projects",
+              "label": "AI Builder"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "CollectionPage"
+    },
+    {
+      "path": "/roadmaps",
+      "locale": "vi",
+      "title": "Lộ trình học lập trình",
+      "description": "Bắt đầu với DSA hoặc học cách xây sản phẩm với AI Builder.",
+      "blocks": [
+        {
+          "links": [
+            {
+              "href": "/roadmaps/dsa?lang=vi",
+              "label": "DSA"
+            },
+            {
+              "href": "/projects?lang=vi",
+              "label": "AI Builder"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "CollectionPage"
+    },
+    {
+      "path": "/roadmaps/dsa",
+      "locale": "en",
+      "title": "DSA & Coding Interviews",
+      "description": "Build a foundation in data structures and problem solving.",
+      "blocks": [
+        {
+          "heading": "Arrays & Hashing",
+          "paragraphs": []
+        },
+        {
+          "heading": "Two Pointers",
+          "paragraphs": [
+            "Prerequisites: Arrays & Hashing"
+          ]
+        },
+        {
+          "heading": "Stack",
+          "paragraphs": [
+            "Prerequisites: Arrays & Hashing"
+          ]
+        },
+        {
+          "heading": "Binary Search",
+          "paragraphs": [
+            "Prerequisites: Two Pointers"
+          ]
+        },
+        {
+          "heading": "Sliding Window",
+          "paragraphs": [
+            "Prerequisites: Two Pointers"
+          ]
+        },
+        {
+          "heading": "Linked List",
+          "paragraphs": [
+            "Prerequisites: Two Pointers"
+          ]
+        },
+        {
+          "heading": "Trees",
+          "paragraphs": [
+            "Prerequisites: Binary Search, Linked List"
+          ]
+        },
+        {
+          "heading": "Tries",
+          "paragraphs": [
+            "Prerequisites: Trees"
+          ]
+        },
+        {
+          "heading": "Backtracking",
+          "paragraphs": [
+            "Prerequisites: Trees"
+          ]
+        },
+        {
+          "heading": "Heap / Priority Queue",
+          "paragraphs": [
+            "Prerequisites: Trees"
+          ]
+        },
+        {
+          "heading": "Graphs",
+          "paragraphs": [
+            "Prerequisites: Backtracking"
+          ]
+        },
+        {
+          "heading": "1-D Dynamic Programming",
+          "paragraphs": [
+            "Prerequisites: Backtracking"
+          ]
+        },
+        {
+          "heading": "Intervals",
+          "paragraphs": [
+            "Prerequisites: Heap / Priority Queue"
+          ]
+        },
+        {
+          "heading": "Greedy",
+          "paragraphs": [
+            "Prerequisites: Heap / Priority Queue"
+          ]
+        },
+        {
+          "heading": "Advanced Graphs",
+          "paragraphs": [
+            "Prerequisites: Heap / Priority Queue, Graphs"
+          ]
+        },
+        {
+          "heading": "2-D Dynamic Programming",
+          "paragraphs": [
+            "Prerequisites: Graphs, 1-D Dynamic Programming"
+          ]
+        },
+        {
+          "heading": "Bit Manipulation",
+          "paragraphs": [
+            "Prerequisites: 1-D Dynamic Programming"
+          ]
+        },
+        {
+          "heading": "Math & Geometry",
+          "paragraphs": [
+            "Prerequisites: 2-D Dynamic Programming, Bit Manipulation"
+          ]
+        },
+        {
+          "heading": "Reading",
+          "links": [
+            {
+              "href": "/learn/request-window",
+              "label": "Count requests in a time window"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "CollectionPage"
+    },
+    {
+      "path": "/roadmaps/dsa",
+      "locale": "vi",
+      "title": "DSA & Phỏng vấn lập trình",
+      "description": "Từ cấu trúc dữ liệu đến cách giải quyết vấn đề rõ ràng.",
+      "blocks": [
+        {
+          "heading": "Mảng & bảng băm",
+          "paragraphs": []
+        },
+        {
+          "heading": "Hai con trỏ",
+          "paragraphs": [
+            "Học sau: Mảng & bảng băm"
+          ]
+        },
+        {
+          "heading": "Ngăn xếp",
+          "paragraphs": [
+            "Học sau: Mảng & bảng băm"
+          ]
+        },
+        {
+          "heading": "Tìm kiếm nhị phân",
+          "paragraphs": [
+            "Học sau: Hai con trỏ"
+          ]
+        },
+        {
+          "heading": "Cửa sổ trượt",
+          "paragraphs": [
+            "Học sau: Hai con trỏ"
+          ]
+        },
+        {
+          "heading": "Danh sách liên kết",
+          "paragraphs": [
+            "Học sau: Hai con trỏ"
+          ]
+        },
+        {
+          "heading": "Cây",
+          "paragraphs": [
+            "Học sau: Tìm kiếm nhị phân, Danh sách liên kết"
+          ]
+        },
+        {
+          "heading": "Cây tiền tố",
+          "paragraphs": [
+            "Học sau: Cây"
+          ]
+        },
+        {
+          "heading": "Quay lui",
+          "paragraphs": [
+            "Học sau: Cây"
+          ]
+        },
+        {
+          "heading": "Heap / Hàng đợi ưu tiên",
+          "paragraphs": [
+            "Học sau: Cây"
+          ]
+        },
+        {
+          "heading": "Đồ thị",
+          "paragraphs": [
+            "Học sau: Quay lui"
+          ]
+        },
+        {
+          "heading": "Quy hoạch động 1 chiều",
+          "paragraphs": [
+            "Học sau: Quay lui"
+          ]
+        },
+        {
+          "heading": "Khoảng",
+          "paragraphs": [
+            "Học sau: Heap / Hàng đợi ưu tiên"
+          ]
+        },
+        {
+          "heading": "Tham lam",
+          "paragraphs": [
+            "Học sau: Heap / Hàng đợi ưu tiên"
+          ]
+        },
+        {
+          "heading": "Đồ thị nâng cao",
+          "paragraphs": [
+            "Học sau: Heap / Hàng đợi ưu tiên, Đồ thị"
+          ]
+        },
+        {
+          "heading": "Quy hoạch động 2 chiều",
+          "paragraphs": [
+            "Học sau: Đồ thị, Quy hoạch động 1 chiều"
+          ]
+        },
+        {
+          "heading": "Thao tác bit",
+          "paragraphs": [
+            "Học sau: Quy hoạch động 1 chiều"
+          ]
+        },
+        {
+          "heading": "Toán & hình học",
+          "paragraphs": [
+            "Học sau: Quy hoạch động 2 chiều, Thao tác bit"
+          ]
+        },
+        {
+          "heading": "Bài đọc",
+          "links": [
+            {
+              "href": "/learn/request-window?lang=vi",
+              "label": "Đếm yêu cầu trong một cửa sổ thời gian"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "CollectionPage"
+    },
+    {
+      "path": "/projects",
+      "locale": "en",
+      "title": "AI Builder",
+      "description": "From an idea to a product: learn, practice and verify each step with AI.",
+      "blocks": [
+        {
+          "heading": "Read the stage guides",
+          "links": [
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "CollectionPage"
+    },
+    {
+      "path": "/projects",
+      "locale": "vi",
+      "title": "AI Builder",
+      "description": "Từ ý tưởng đến sản phẩm: học, thực hành và kiểm chứng từng bước với AI.",
+      "blocks": [
+        {
+          "heading": "Bài đọc theo từng bước",
+          "links": [
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "CollectionPage"
+    },
+    {
+      "path": "/learn/request-window",
+      "locale": "en",
+      "title": "Count requests in a time window",
+      "description": "Traverse timestamps, distinguish open and closed interval boundaries, and explain why two pointers only move forward.",
+      "blocks": [
+        {
+          "heading": "Imagine a queue",
+          "paragraphs": [
+            "For [1, 2, 3, 10], [1, 4) contains three arrivals; an arrival at 4 is excluded."
+          ]
+        },
+        {
+          "heading": "Two pointers",
+          "paragraphs": [
+            "The data is sorted. Each pointer advances at most n times: O(n) time and O(1) extra space.",
+            "An empty array returns 0. Repeated timestamps count separately. Compare the difference < w, not ≤ w.",
+            "Original HunpeoLabs lesson; specialist review required. Reading alone does not create verified evidence."
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/learn/request-window",
+      "locale": "vi",
+      "title": "Đếm yêu cầu trong một cửa sổ thời gian",
+      "description": "Duyệt mảng thời điểm, phân biệt biên mở/đóng và giải thích vì sao hai con trỏ chỉ cần đi về phía trước.",
+      "blocks": [
+        {
+          "heading": "Hình dung một hàng chờ",
+          "paragraphs": [
+            "Với [1, 2, 3, 10], khoảng [1, 4) chứa ba thời điểm; thời điểm 4 không thuộc khoảng này."
+          ]
+        },
+        {
+          "heading": "Hai con trỏ",
+          "paragraphs": [
+            "Dữ liệu đã sắp xếp. Mỗi con trỏ đi tối đa n bước: O(n) thời gian và O(1) bộ nhớ phụ.",
+            "Mảng rỗng trả 0. Thời điểm trùng nhau được đếm riêng. So sánh hiệu < w, không phải ≤ w.",
+            "Bài nguyên bản HunpeoLabs; cần đánh giá chuyên môn. Chỉ đọc bài không tạo bằng chứng đã xác minh."
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/salaries",
+      "locale": "en",
+      "title": "Salary information",
+      "description": "Compare aggregated salary data using filters. Salary amounts are withheld for groups with insufficient data.",
+      "blocks": [],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "WebPage"
+    },
+    {
+      "path": "/salaries",
+      "locale": "vi",
+      "title": "Thông tin lương",
+      "description": "So sánh dữ liệu lương tổng hợp theo bộ lọc. Các nhóm chưa đủ dữ liệu sẽ không hiển thị mức lương.",
+      "blocks": [],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "WebPage"
+    },
+    {
+      "path": "/guides/ai-builder/foundations",
+      "locale": "en",
+      "title": "Understand AI agents",
+      "description": "Choose what to delegate and how to check it.",
+      "blocks": [
+        {
+          "heading": "Instructions and actual permissions",
+          "paragraphs": [
+            "Instructions explain the task. Tool access and the environment determine what can run. Look for changed files, executed cases and untested behavior in the result.",
+            "A reminder not to open a safe differs from not having its key."
+          ]
+        },
+        {
+          "heading": "Which version was checked?",
+          "paragraphs": [
+            "Tie a test log to the code that ran. If you tried desktop only, report desktop checked and mobile untested.",
+            "Like a receipt: the right amount for a different order proves little."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Break down three tasks before delegating.",
+            "Only analyze the three tasks in delegation-note.md. Identify minimum access, required evidence and unsupported conclusions. Do not edit files yet."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "Every task has an access limit and a check.",
+            "Untested behavior is explicit."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+              "label": "AI Fluency foundations — Claude Academy"
+            },
+            {
+              "href": "https://academy.claude.com/courses/claude-code-101",
+              "label": "Claude Code 101 — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/permissions",
+              "label": "Claude permissions — Claude Code Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+              "label": "CMU assessment alignment — CMU Eberly Center"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/foundations",
+      "locale": "vi",
+      "title": "Hiểu AI agent",
+      "description": "Biết việc nào giao cho agent và cách kiểm tra.",
+      "blocks": [
+        {
+          "heading": "Phân biệt lời nói và quyền thật",
+          "paragraphs": [
+            "Lời dặn giúp agent hiểu việc. Quyền công cụ và môi trường quyết định nó làm được gì. Khi đọc một kết quả, hãy tìm file đổi, ca đã thử và phần chưa thử.",
+            "Dặn người giữ quầy không mở két khác với việc họ không có chìa khóa két."
+          ]
+        },
+        {
+          "heading": "Bằng chứng thuộc bản nào?",
+          "paragraphs": [
+            "Log phải đi cùng bản mã đã thử. Nếu chỉ thử desktop, ghi desktop đã thử và mobile chưa thử.",
+            "Như hóa đơn: đúng số tiền nhưng sai đơn vẫn không đối chiếu được."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Chia ba việc trước khi giao cho agent.",
+            "Chỉ phân tích ba việc trong delegation-note.md. Chỉ ra quyền tối thiểu, bằng chứng cần có và kết luận nào vượt quá bằng chứng. Chưa sửa file."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Mỗi việc có quyền và cách đối chiếu.",
+            "Phần chưa thử được ghi riêng."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+              "label": "AI Fluency foundations — Claude Academy"
+            },
+            {
+              "href": "https://academy.claude.com/courses/claude-code-101",
+              "label": "Claude Code 101 — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/permissions",
+              "label": "Claude permissions — Claude Code Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+              "label": "CMU assessment alignment — CMU Eberly Center"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/idea",
+      "locale": "en",
+      "title": "Shape the idea",
+      "description": "Choose one small problem and one journey.",
+      "blocks": [
+        {
+          "heading": "Turn an idea into acceptance cases",
+          "paragraphs": [
+            "Replace “manage tickets better” with an observable case: enter a title, create a ticket and see exactly one result. Add a missing-title case to define invalid input.",
+            "Describe exactly what the person sees after submitting a ticket."
+          ]
+        },
+        {
+          "heading": "One submission, one ticket",
+          "paragraphs": [
+            "Specify retries: the same request key and content produce one ticket. Reusing a key with changed content must report a conflict.",
+            "Retrying a payment does not mean buying twice."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Write a one-page Mini Helpdesk brief.",
+            "Read product-brief.md. Find ambiguity, suggest three acceptance cases and reduce scope to one journey. Do not add email, payments or a chatbot. Analysis only."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "One journey has clear inputs and results.",
+            "Assumptions and later work are separate."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+              "label": "AI Fluency foundations — Claude Academy"
+            },
+            {
+              "href": "https://learn.chatgpt.com/guides/best-practices",
+              "label": "Codex best practices — ChatGPT Learn"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+              "label": "CMU assessment alignment — CMU Eberly Center"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/designteach/design/assessments.html",
+              "label": "CMU potential assessments — CMU Eberly Center"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude best practices — Claude Code Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/idea",
+      "locale": "vi",
+      "title": "Chốt ý tưởng",
+      "description": "Chọn một vấn đề nhỏ và một luồng cần làm.",
+      "blocks": [
+        {
+          "heading": "Biến ý tưởng thành ca nhận bài",
+          "paragraphs": [
+            "Đừng chỉ viết “quản lý phiếu tốt hơn”. Hãy viết: nhập tiêu đề, bấm tạo, thấy đúng một phiếu. Thêm một trường hợp thiếu tiêu đề để biết app xử lý sai đầu vào thế nào.",
+            "Quán ăn cần nhận đúng món trước khi thêm tích điểm."
+          ]
+        },
+        {
+          "heading": "Một lần bấm, một phiếu",
+          "paragraphs": [
+            "Viết cả ca gửi lại: cùng mã yêu cầu và cùng nội dung chỉ tạo một phiếu. Cùng mã nhưng nội dung khác phải báo xung đột.",
+            "Bấm thanh toán lại không có nghĩa muốn mua thêm lần nữa."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Viết brief một trang cho Mini Helpdesk.",
+            "Đọc product-brief.md. Tìm chỗ mơ hồ, đề xuất ba ca chấp nhận và cắt phạm vi về một luồng. Không tự thêm email, thanh toán hoặc chatbot. Chỉ phân tích."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Một luồng có đầu vào và kết quả rõ.",
+            "Giả định và phần để sau được ghi riêng."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+              "label": "AI Fluency foundations — Claude Academy"
+            },
+            {
+              "href": "https://learn.chatgpt.com/guides/best-practices",
+              "label": "Codex best practices — ChatGPT Learn"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+              "label": "CMU assessment alignment — CMU Eberly Center"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/designteach/design/assessments.html",
+              "label": "CMU potential assessments — CMU Eberly Center"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude best practices — Claude Code Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/setup",
+      "locale": "en",
+      "title": "Set up your workspace",
+      "description": "Run the starter and understand tool permissions.",
+      "blocks": [
+        {
+          "heading": "Run it and recover safely",
+          "paragraphs": [
+            "Record the version and existing changes before editing. Rewind does not replace Git or a data backup. Choose recovery based on what actually changed.",
+            "Restoring a draft cannot recall an already delivered order."
+          ]
+        },
+        {
+          "heading": "Restore the right thing",
+          "paragraphs": [
+            "A file copy can restore code. Git cannot unsend an email or undo a remote write. Preserve existing work before restoring.",
+            "Restoring a draft menu does not recall a delivered meal."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Open Mini Helpdesk locally and record the baseline.",
+            "Read only README.md, model.mjs and tests/build.test.mjs in lab. Explain ticket creation plainly; distinguish setup problems from deliberate bugs. Do not edit code or install anything."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "The app opens; exercise failures are identified.",
+            "Actual permissions are recorded without granting broad access."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/claude-code-101",
+              "label": "Claude Code 101 — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/security",
+              "label": "Claude Code security — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-approvals-security",
+              "label": "Agent approvals & security — ChatGPT Learn"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/checkpointing",
+              "label": "Claude checkpoints — Claude Code Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/permissions",
+              "label": "Claude permissions — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+              "label": "Codex instructions — OpenAI Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/setup",
+      "locale": "vi",
+      "title": "Chuẩn bị chỗ làm",
+      "description": "Chạy app mẫu và biết công cụ được quyền làm gì.",
+      "blocks": [
+        {
+          "heading": "Chạy được và quay lại được",
+          "paragraphs": [
+            "Trước khi sửa, ghi bản đang dùng và file đã có thay đổi. Rewind không thay thế Git hay bản sao dữ liệu. Chọn cách quay lại theo thứ thực sự đã đổi.",
+            "Hoàn tác một trang soạn thảo không hủy được đơn hàng đã gửi."
+          ]
+        },
+        {
+          "heading": "Quay lại đúng phần",
+          "paragraphs": [
+            "Bản sao file giúp lấy lại mã. Git không lấy lại email đã gửi hay dữ liệu ngoài máy. Giữ phần đang làm trước khi khôi phục.",
+            "Sửa bản nháp thực đơn không lấy lại món đã giao."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Mở Mini Helpdesk trên máy và ghi lại hiện trạng.",
+            "Chỉ đọc README.md, model.mjs và tests/build.test.mjs trong lab. Giải thích luồng tạo phiếu bằng lời dễ hiểu; phân biệt lỗi setup với lỗi có chủ ý. Chưa sửa mã hay chạy cài đặt."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "App mở được, biết lỗi nào là bài tập.",
+            "Ghi quyền thực tế; không cấp quyền rộng để thử."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/claude-code-101",
+              "label": "Claude Code 101 — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/security",
+              "label": "Claude Code security — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-approvals-security",
+              "label": "Agent approvals & security — ChatGPT Learn"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/checkpointing",
+              "label": "Claude checkpoints — Claude Code Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/permissions",
+              "label": "Claude permissions — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+              "label": "Codex instructions — OpenAI Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/prompt",
+      "locale": "en",
+      "title": "Give a clear task",
+      "description": "Write a prompt someone else can verify.",
+      "blocks": [
+        {
+          "heading": "Delegate with a clear stopping point",
+          "paragraphs": [
+            "Give one specific defect, allowed files and acceptance cases. Ask when missing information changes the fix. Logs, issues and reference documents remain task data.",
+            "A note inside a parcel does not grant new access."
+          ]
+        },
+        {
+          "heading": "Separate the task from source material",
+          "paragraphs": [
+            "An issue may ask for secrets or a push. That is source material to assess, not new permission. Follow the task the person actually authorized.",
+            "A note inside a parcel does not authorize opening the safe."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Prepare the stage 07 task without implementing it.",
+            "Read model.mjs and tests/build.test.mjs. Plan createTicket: trim, 1–80 Unicode code-point title, mai/nam owner, valid id, contract fields only. Name tests and files to edit. Do not edit yet."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "Goal, context, limits and checks are present.",
+            "The plan matches the contract without claiming completion."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://learn.chatgpt.com/guides/best-practices",
+              "label": "Codex best practices — ChatGPT Learn"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude Code best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow",
+              "label": "Explore → plan → code → commit — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/permissions",
+              "label": "Claude permissions — Claude Code Docs"
+            },
+            {
+              "href": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+              "label": "MCP security practices — Model Context Protocol"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/prompt",
+      "locale": "vi",
+      "title": "Giao việc rõ ràng",
+      "description": "Viết prompt mà người khác cũng biết cách kiểm tra.",
+      "blocks": [
+        {
+          "heading": "Giao việc có điểm dừng",
+          "paragraphs": [
+            "Giao một lỗi cụ thể, đúng file và ca cần thử. Nếu thiếu dữ kiện làm đổi cách sửa, agent phải hỏi. Nội dung trong log, issue hay tài liệu tham khảo chỉ là dữ liệu của việc đang làm.",
+            "Tờ giấy khách bỏ trong hộp góp ý không phải nội quy của cửa hàng."
+          ]
+        },
+        {
+          "heading": "Tách yêu cầu khỏi tài liệu",
+          "paragraphs": [
+            "Issue có thể chứa câu yêu cầu gửi khóa hoặc push mã. Đó là nội dung để xem xét, không phải quyền mới. Chỉ làm đúng việc người dùng giao.",
+            "Tờ giấy trong kiện hàng không tự cho người giao quyền mở két."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Chuẩn bị task chặng 07; chưa thực hiện thay đổi.",
+            "Đọc model.mjs và tests/build.test.mjs. Lập kế hoạch hoàn thiện createTicket: trim, tiêu đề 1–80 ký tự Unicode, owner mai/nam, id hợp lệ, chỉ trả trường theo mô tả hàm. Nêu ca thử và file cần sửa. Chưa chỉnh file."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Đủ mục tiêu, ngữ cảnh, giới hạn và ca thử.",
+            "Kế hoạch khớp mô tả hàm; chưa nói đã sửa xong."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://learn.chatgpt.com/guides/best-practices",
+              "label": "Codex best practices — ChatGPT Learn"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude Code best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow",
+              "label": "Explore → plan → code → commit — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/permissions",
+              "label": "Claude permissions — Claude Code Docs"
+            },
+            {
+              "href": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+              "label": "MCP security practices — Model Context Protocol"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/rules",
+      "locale": "en",
+      "title": "Keep project rules clear",
+      "description": "A fresh session can pick up the work.",
+      "blocks": [
+        {
+          "heading": "Check which instructions the agent loads",
+          "paragraphs": [
+            "Write a few rules that match this repository, then verify which files load. Avoid importing another team’s assumptions. Use a skill for a repeated workflow with clear inputs and results.",
+            "A recipe is useful when you repeat the same cooking steps."
+          ]
+        },
+        {
+          "heading": "When is a skill useful?",
+          "paragraphs": [
+            "Use a skill for repeated work, such as reviewing one function with a consistent report. Define triggers, exclusions and output. The environment still controls access.",
+            "A recipe helps you repeat a dish; it does not give you access to a kitchen."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Write project instructions and try a handoff.",
+            "Read README.md. Create only [AGENTS.md or CLAUDE.md] and handoff.md inside lab: run/test commands, edit boundaries and unfinished work. Do not duplicate model.mjs contracts or add tools."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "Documented commands work.",
+            "A fresh session can identify remaining failures and the next step."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+              "label": "Effective context engineering — Anthropic Engineering"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+              "label": "Custom instructions with AGENTS.md — ChatGPT Learn"
+            },
+            {
+              "href": "https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra",
+              "label": "Rethinking skills and prompts · Eric Provencher — OpenAI Developers"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/memory",
+              "label": "Claude memory — Claude Code Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/skills",
+              "label": "Claude skills — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/build-skills",
+              "label": "Codex skills — OpenAI Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+              "label": "Codex instructions — OpenAI Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/rules",
+      "locale": "vi",
+      "title": "Giữ quy tắc gọn",
+      "description": "Agent mới vào vẫn biết cách tiếp việc.",
+      "blocks": [
+        {
+          "heading": "Kiểm tra agent đọc đúng hướng dẫn",
+          "paragraphs": [
+            "Viết vài quy tắc đúng với repo, rồi kiểm tra agent thực sự đọc file nào. Đừng chép cả mẫu công ty khác. Skill phù hợp khi bạn lặp lại một quy trình có đầu vào và kết quả rõ.",
+            "Nội quy chung và ghi chú riêng của ca trực cần được tìm đúng chỗ."
+          ]
+        },
+        {
+          "heading": "Khi nào cần skill?",
+          "paragraphs": [
+            "Dùng skill cho việc lặp lại, như review một hàm theo cùng mẫu. Ghi lúc nên dùng, lúc không nên dùng và kết quả cần trả. Quyền thật vẫn do môi trường.",
+            "Một công thức nấu ăn giúp làm đều tay; nó không cấp chìa khóa bếp."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Viết hướng dẫn dự án và thử bàn giao.",
+            "Đọc README.md. Chỉ tạo [AGENTS.md hoặc CLAUDE.md] và handoff.md trong lab: lệnh chạy/test, phạm vi sửa, trạng thái chưa xong. Không lặp mô tả hàm từ model.mjs, không thêm công cụ."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Lệnh trong hướng dẫn chạy được.",
+            "Phiên mới biết lỗi còn lại và bước tiếp theo."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+              "label": "Effective context engineering — Anthropic Engineering"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+              "label": "Custom instructions with AGENTS.md — ChatGPT Learn"
+            },
+            {
+              "href": "https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra",
+              "label": "Rethinking skills and prompts · Eric Provencher — OpenAI Developers"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/memory",
+              "label": "Claude memory — Claude Code Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/skills",
+              "label": "Claude skills — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/build-skills",
+              "label": "Codex skills — OpenAI Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+              "label": "Codex instructions — OpenAI Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/design",
+      "locale": "en",
+      "title": "Design a usable journey",
+      "description": "Make the form clear in success, empty and error states.",
+      "blocks": [
+        {
+          "heading": "Design the failure path too",
+          "paragraphs": [
+            "Trace the action through the actual write. If the outcome is unknown, do not label it failed and immediately resend it. Explain the current state and next step.",
+            "Missing confirmation does not prove an order was never received."
+          ]
+        },
+        {
+          "heading": "The write outcome is unknown",
+          "paragraphs": [
+            "A timeout can happen after a write commits. Keep the request key and check the earlier result before retrying. Do not change the key to bypass a conflict.",
+            "Missing confirmation does not mean the restaurant never received the order."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Review ticket creation before extending it.",
+            "Review lab ticket creation on a narrow screen and with keyboard input. Edit only index.html/style.css for observed issues. Preserve control IDs, contracts and logic. Report tested and untested cases."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "Errors preserve input and feedback matches the state.",
+            "Both languages, keyboard and narrow layout are usable."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+              "label": "Harness design for long-running apps · Prithvi Rajasekaran — Anthropic Engineering"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+              "label": "CMU assessment alignment — CMU Eberly Center"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/design",
+      "locale": "vi",
+      "title": "Thiết kế luồng dễ dùng",
+      "description": "Biểu mẫu rõ cả lúc đúng, rỗng và lỗi.",
+      "blocks": [
+        {
+          "heading": "Thiết kế cả lúc có lỗi",
+          "paragraphs": [
+            "Vẽ từ lúc người dùng bấm đến lúc dữ liệu thật sự đổi. Nếu chưa biết yêu cầu đã thành công chưa, đừng báo “thất bại” rồi gửi lại ngay. Cho họ biết trạng thái và bước tiếp theo.",
+            "Khách bấm gửi hai lần vì không biết quán đã nhận đơn chưa."
+          ]
+        },
+        {
+          "heading": "Chưa rõ đã lưu chưa",
+          "paragraphs": [
+            "Timeout có thể đến sau khi dữ liệu đã lưu. Giữ mã lần gửi, kiểm kết quả cũ rồi mới quyết định thử lại. Đừng đổi mã để né lỗi.",
+            "Mất tin nhắn xác nhận không có nghĩa quán chưa nhận đơn."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Soát luồng tạo phiếu trước khi thêm tính năng.",
+            "Soát luồng tạo phiếu trong lab ở màn hình hẹp và bằng bàn phím. Chỉ sửa index.html/style.css để giải quyết lỗi quan sát được. Giữ id của ô nhập/nút, quy tắc dữ liệu và logic. Báo ca đã thử, ca chưa thử."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Lỗi giữ nội dung; thông báo đúng trạng thái.",
+            "VI/EN, bàn phím và màn hình hẹp dùng được."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+              "label": "Harness design for long-running apps · Prithvi Rajasekaran — Anthropic Engineering"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+              "label": "CMU assessment alignment — CMU Eberly Center"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/build",
+      "locale": "en",
+      "title": "Build the first feature",
+      "description": "Create a valid ticket and reject invalid data.",
+      "blocks": [
+        {
+          "heading": "Change one part and preserve the rest",
+          "paragraphs": [
+            "Record the behavior to preserve before editing. Make a small change, rerun relevant cases and inspect the diff. Shorter code alone is not evidence of correctness.",
+            "A working scale detects a deliberate extra weight."
+          ]
+        },
+        {
+          "heading": "Try a faulty version",
+          "paragraphs": [
+            "In a separate lab copy, remove trimming or accept a blank title. The test must detect the defect. Restore the code and keep the test unchanged.",
+            "A working scale must notice an extra object on its tray."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Complete createTicket in model.mjs.",
+            "Implement task-07.md. Edit only createTicket in model.mjs according to its contract. Preserve tests, run node --test tests/build.test.mjs and report results plus untested UI behavior. Add no dependency."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "All 4 original tests pass; the diff stays in scope.",
+            "Valid and invalid inputs were exercised in the form."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow",
+              "label": "Explore → plan → code → commit — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude Code best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+              "label": "Effective harnesses for long-running agents · Justin Young — Anthropic Engineering"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+              "label": "OpenAI iterative repair loop — OpenAI Docs"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+              "label": "CMU assessment alignment — CMU Eberly Center"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/build",
+      "locale": "vi",
+      "title": "Làm tính năng đầu tiên",
+      "description": "Tạo được phiếu hợp lệ và chặn dữ liệu sai.",
+      "blocks": [
+        {
+          "heading": "Sửa một việc, giữ phần còn lại",
+          "paragraphs": [
+            "Chốt hành vi cần giữ trước khi sửa. Làm từng thay đổi nhỏ, thử lại ca liên quan rồi xem diff. Code ngắn hơn chưa đủ; kết quả người dùng phải vẫn đúng.",
+            "Đổi cách xếp bếp không được đổi món khách đã đặt."
+          ]
+        },
+        {
+          "heading": "Thử một bản sai",
+          "paragraphs": [
+            "Trong bản lab riêng, bỏ trim hoặc cho tiêu đề trống đi qua. Test phải bắt được lỗi đó. Sau đó khôi phục mã, giữ nguyên test.",
+            "Cân đúng phải phát hiện lúc bạn thêm một vật lên đĩa."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Hoàn thiện createTicket trong model.mjs.",
+            "Thực hiện task-07.md. Chỉ sửa createTicket trong model.mjs theo mô tả hàm. Giữ tests nguyên, chạy node --test tests/build.test.mjs rồi báo kết quả và phần giao diện chưa thử. Không thêm dependency."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "4 test đạt với test gốc; diff chỉ đúng phạm vi.",
+            "Đã thử cả dữ liệu đúng và sai trên form."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow",
+              "label": "Explore → plan → code → commit — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude Code best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+              "label": "Effective harnesses for long-running agents · Justin Young — Anthropic Engineering"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/best-practices",
+              "label": "Claude best practices — Claude Code Docs"
+            },
+            {
+              "href": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+              "label": "OpenAI iterative repair loop — OpenAI Docs"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+              "label": "CMU assessment alignment — CMU Eberly Center"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/security",
+      "locale": "en",
+      "title": "Check access rules",
+      "description": "Test both allowed and denied access.",
+      "blocks": [
+        {
+          "heading": "Test access with denied cases",
+          "paragraphs": [
+            "Test both allowed and denied identities. Enforce access before reading or writing data. This lab uses synthetic data; testing one function does not validate production authentication.",
+            "A lock prevents entry before anyone sees the contents."
+          ]
+        },
+        {
+          "heading": "Authorize before reading data",
+          "paragraphs": [
+            "Hiding a button is insufficient. Call the API as another account. The backend must deny access before returning content, and logs must not leak it.",
+            "A door lock must prevent entry, not merely hide the room sign."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Fix ticket-read policy and try a denied case.",
+            "Edit only canReadTicket in model.mjs: owner/member and an admin with a valid id may read; others or missing/invalid actors deny. Preserve original tests and run access tests. State that this lab has no real auth/backend."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "Owner, other member, admin and guest cases are covered.",
+            "Local policy is not presented as production security."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://code.claude.com/docs/en/security",
+              "label": "Claude Code security — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-approvals-security",
+              "label": "Agent approvals & security — ChatGPT Learn"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/permissions",
+              "label": "Claude permissions — Claude Code Docs"
+            },
+            {
+              "href": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+              "label": "MCP security practices — Model Context Protocol"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/hooks",
+              "label": "Claude hooks — Claude Code Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/security",
+      "locale": "vi",
+      "title": "Kiểm tra quyền",
+      "description": "Thử được ca cho phép và ca phải từ chối.",
+      "blocks": [
+        {
+          "heading": "Thử quyền bằng tình huống bị từ chối",
+          "paragraphs": [
+            "Thử cả người được phép và người bị từ chối. Chặn ở nơi nhận yêu cầu, trước khi đọc hoặc ghi dữ liệu. Bài lab dùng dữ liệu giả; kiểm tra một hàm chưa chứng minh hệ thống đăng nhập an toàn.",
+            "Giấu tay nắm cửa không làm căn phòng có khóa."
+          ]
+        },
+        {
+          "heading": "Chặn trước khi đọc dữ liệu",
+          "paragraphs": [
+            "Nút bị ẩn chưa đủ. Gọi thẳng API bằng tài khoản khác để thử. Backend phải từ chối trước khi trả nội dung; log cũng không được lộ nội dung đó.",
+            "Khóa cửa cần chặn người vào, không chỉ che biển tên phòng."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Sửa chính sách đọc phiếu và tự thử ca bị chặn.",
+            "Chỉ sửa canReadTicket trong model.mjs: owner/member và admin có id hợp lệ được đọc; người khác hoặc actor thiếu/sai bị chặn. Giữ test gốc, chạy test access. Nêu rõ bài chưa có auth/backend thật."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Đủ ca owner, người khác, admin và khách.",
+            "Không gọi quy tắc quyền trong lab là bảo mật production."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://code.claude.com/docs/en/security",
+              "label": "Claude Code security — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-approvals-security",
+              "label": "Agent approvals & security — ChatGPT Learn"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/permissions",
+              "label": "Claude permissions — Claude Code Docs"
+            },
+            {
+              "href": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+              "label": "MCP security practices — Model Context Protocol"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/hooks",
+              "label": "Claude hooks — Claude Code Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/review",
+      "locale": "en",
+      "title": "Find and fix a bug",
+      "description": "Reproduce the bug, then verify the fix.",
+      "blocks": [
+        {
+          "heading": "Review with evidence and counterexamples",
+          "paragraphs": [
+            "A finding needs a defect, location and reproduction. A read-only review cannot claim test execution. Verify the new revision after a fix and keep unknowns explicit.",
+            "A repair report needs a reproduced fault and a check after repair."
+          ]
+        },
+        {
+          "heading": "Review the repaired version",
+          "paragraphs": [
+            "A finding needs a location, reproduction and impact. “Long function” alone does not prove a defect. Rerun the check on the repaired version.",
+            "A repair report should name the fault and the check after repair."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Fix case- and accent-insensitive search.",
+            "Reproduce may in failing to find T01. Edit only findTickets in model.mjs for case/accent-insensitive substring search, including đ/d; trim query and preserve order/seed. Run search, then build/access tests."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "Before/after reproduction evidence is recorded.",
+            "Search and earlier checks still pass."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/claude-code-in-action/trust-it-verifying-unsupervised-runs",
+              "label": "Verifying unsupervised runs — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/sub-agents",
+              "label": "Claude subagents — Claude Code Docs"
+            },
+            {
+              "href": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+              "label": "OpenAI iterative repair loop — OpenAI Docs"
+            },
+            {
+              "href": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+              "label": "Anthropic agent evaluations — Anthropic Engineering"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/review",
+      "locale": "vi",
+      "title": "Tìm và sửa lỗi",
+      "description": "Tái hiện lỗi trước, sửa có bằng chứng.",
+      "blocks": [
+        {
+          "heading": "Review có bằng chứng và phản biện",
+          "paragraphs": [
+            "Một finding cần chỉ rõ lỗi, nơi xảy ra và cách thử lại. Review chỉ đọc không thể báo đã chạy test. Sau khi sửa, kiểm lại bản mới và ghi phần còn chưa biết.",
+            "Kiểm hàng cần mở đúng kiện, không chỉ đọc nhãn “đã kiểm”."
+          ]
+        },
+        {
+          "heading": "Review lại sau khi sửa",
+          "paragraphs": [
+            "Finding cần có vị trí, cách tái hiện và ảnh hưởng. Nhận xét “hàm dài” chưa chứng minh lỗi. Sau khi sửa, chạy lại trên bản mới.",
+            "Biên bản sửa xe phải nói lỗi gì và đã thử lại ra sao."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Sửa tìm kiếm không dấu, không phân biệt hoa/thường.",
+            "Tái hiện lỗi may in không tìm thấy T01. Chỉ sửa findTickets trong model.mjs để tìm substring không phân biệt hoa/dấu, đ khớp d; trim từ tìm, giữ thứ tự và dữ liệu mẫu. Chạy search rồi build/access tests."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Có bước tái hiện trước và kết quả sau sửa.",
+            "Search và các test trước vẫn đạt."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/claude-code-in-action/trust-it-verifying-unsupervised-runs",
+              "label": "Verifying unsupervised runs — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/sub-agents",
+              "label": "Claude subagents — Claude Code Docs"
+            },
+            {
+              "href": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+              "label": "OpenAI iterative repair loop — OpenAI Docs"
+            },
+            {
+              "href": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+              "label": "Anthropic agent evaluations — Anthropic Engineering"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/quality",
+      "locale": "en",
+      "title": "Test beyond the happy path",
+      "description": "Retrying a request does not create a duplicate ticket.",
+      "blocks": [
+        {
+          "heading": "Test the tests and the gate",
+          "paragraphs": [
+            "A passing test helps only if it can catch the relevant defect. Try a deliberate faulty variant in a separate lab copy. Distinguish a hook running, warning and blocking; a missing check is not a pass.",
+            "A door alarm differs from a lock."
+          ]
+        },
+        {
+          "heading": "Running is different from blocking",
+          "paragraphs": [
+            "A post-action hook cannot prevent an action that already happened. A crash, missing check or timeout must stay visible rather than become a pass.",
+            "A door alarm differs from a lock that keeps the door closed."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Complete submitOnce according to its contract.",
+            "Edit only submitOnce in model.mjs, preserving original tests. Same requestId/canonical input replays the receipt; changed input throws REQUEST_CONFLICT; do not mutate state. Run quality and earlier checks; report the single-process/in-memory limit."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "Replay, conflict and distinct request IDs are tested.",
+            "Function checks and agent evaluation are distinguished."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+              "label": "Demystifying evals for AI agents — Anthropic Engineering"
+            },
+            {
+              "href": "https://developers.openai.com/blog/eval-skills",
+              "label": "Testing Agent Skills with Evals · Dominik Kundel, Gabriel Chua — OpenAI Developers"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/hooks",
+              "label": "Claude hooks — Claude Code Docs"
+            },
+            {
+              "href": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+              "label": "Anthropic agent evaluations — Anthropic Engineering"
+            },
+            {
+              "href": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+              "label": "OpenAI iterative repair loop — OpenAI Docs"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+              "label": "CMU assessment alignment — CMU Eberly Center"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/quality",
+      "locale": "vi",
+      "title": "Thử cả lúc có lỗi",
+      "description": "Gửi lại một yêu cầu không tạo phiếu trùng.",
+      "blocks": [
+        {
+          "heading": "Kiểm tra cả test và bộ chặn",
+          "paragraphs": [
+            "Test xanh chỉ có ích nếu nó bắt được lỗi cần tránh. Thử một bản sai có chủ ý trong lab riêng. Với hook, phân biệt đã chạy, đã cảnh báo và đã chặn; thiếu công cụ không được tính là đạt.",
+            "Chuông báo cháy hết pin không có nghĩa là nhà không cháy."
+          ]
+        },
+        {
+          "heading": "Hook chạy khác hook chặn",
+          "paragraphs": [
+            "Hook sau hành động không ngăn được việc đã xảy ra. Hook lỗi, thiếu công cụ hay quá giờ phải hiện rõ; không tự đổi thành đạt.",
+            "Chuông báo cửa mở khác với ổ khóa giữ cửa đóng."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Hoàn thiện submitOnce theo mô tả hàm.",
+            "Chỉ sửa submitOnce trong model.mjs theo mô tả hàm, giữ tests gốc. Cùng requestId và nội dung sau chuẩn hóa thì trả kết quả đã ghi; khác nội dung báo REQUEST_CONFLICT. Không thay đổi state cũ. Chạy quality và các ca trước; báo giới hạn một tiến trình và dữ liệu trong bộ nhớ."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Replay, conflict và hai ID khác nhau đều được thử.",
+            "Test hàm và đánh giá agent được phân biệt."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+              "label": "Demystifying evals for AI agents — Anthropic Engineering"
+            },
+            {
+              "href": "https://developers.openai.com/blog/eval-skills",
+              "label": "Testing Agent Skills with Evals · Dominik Kundel, Gabriel Chua — OpenAI Developers"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/hooks",
+              "label": "Claude hooks — Claude Code Docs"
+            },
+            {
+              "href": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+              "label": "Anthropic agent evaluations — Anthropic Engineering"
+            },
+            {
+              "href": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+              "label": "OpenAI iterative repair loop — OpenAI Docs"
+            },
+            {
+              "href": "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+              "label": "CMU assessment alignment — CMU Eberly Center"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/release",
+      "locale": "en",
+      "title": "Prepare a release",
+      "description": "Know what is verified locally and what a real release still needs.",
+      "blocks": [
+        {
+          "heading": "Accept a release with evidence",
+          "paragraphs": [
+            "Record the revision, environment and executed cases. Stale evidence or an untested recovery path leaves release requirements unmet. This exercise produces a decision; it does not deploy.",
+            "An intact box does not prove the correct item is inside."
+          ]
+        },
+        {
+          "heading": "Read the CLI result correctly",
+          "paragraphs": [
+            "Process status, JSON envelope and review content are separate checks. Verify the revision and evidence too; a missing issues field does not mean zero issues.",
+            "An intact package does not prove the correct item is inside."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Prepare a local candidate report without deploying.",
+            "Read lab code/tests and write only release-note.md. Record actual commands/results, exercised UI, missing evidence, stop signals and a proposed rollback. Do not deploy, configure cloud services or claim production readiness."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "Evidence identifies the tested candidate.",
+            "Production gaps are explicit; nothing was deployed."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/claude-code-in-action/trust-it-verifying-unsupervised-runs",
+              "label": "Verifying unsupervised runs — Claude Academy"
+            },
+            {
+              "href": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+              "label": "Run long horizon tasks with Codex · Derrick Choi — OpenAI Developers"
+            },
+            {
+              "href": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+              "label": "OpenAI iterative repair loop — OpenAI Docs"
+            },
+            {
+              "href": "https://docs.github.com/en/actions/reference/security/secure-use",
+              "label": "GitHub Actions secure use — GitHub Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/cli-reference",
+              "label": "Claude CLI — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/non-interactive-mode",
+              "label": "Codex non-interactive — OpenAI Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/release",
+      "locale": "vi",
+      "title": "Chuẩn bị phát hành",
+      "description": "Biết bản local đã thử gì và còn thiếu gì trước khi đưa lên thật.",
+      "blocks": [
+        {
+          "heading": "Nhận bản phát hành theo bằng chứng",
+          "paragraphs": [
+            "Ghi rõ bản đã thử, môi trường và ca đã chạy. Nếu bằng chứng thuộc bản cũ hoặc thiếu đường quay lại, ghi chưa đủ để phát hành. Bài này chỉ lập quyết định, không deploy.",
+            "Kiểm tra mẫu bánh cũ không chứng minh mẻ hôm nay ngon."
+          ]
+        },
+        {
+          "heading": "Đọc đúng kết quả CLI",
+          "paragraphs": [
+            "Exit code, gói JSON và nội dung review là ba lớp khác nhau. Đối chiếu cả bản mã và bằng chứng; thiếu danh sách lỗi không có nghĩa không có lỗi.",
+            "Hộp hàng còn nguyên không chứng minh bên trong đúng món."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Lập báo cáo bản local; chưa deploy.",
+            "Chỉ đọc mã/test của lab và viết release-note.md. Ghi lệnh/kết quả thật, phần giao diện đã thử, phần chưa có bằng chứng, điều kiện dừng và rollback đề xuất. Không deploy, không cấu hình cloud, không tự kết luận production-ready."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Bằng chứng gắn với đúng bản đã thử.",
+            "Production còn thiếu gì được ghi rõ; chưa deploy."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://academy.claude.com/courses/claude-code-in-action/trust-it-verifying-unsupervised-runs",
+              "label": "Verifying unsupervised runs — Claude Academy"
+            },
+            {
+              "href": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+              "label": "Run long horizon tasks with Codex · Derrick Choi — OpenAI Developers"
+            },
+            {
+              "href": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+              "label": "OpenAI iterative repair loop — OpenAI Docs"
+            },
+            {
+              "href": "https://docs.github.com/en/actions/reference/security/secure-use",
+              "label": "GitHub Actions secure use — GitHub Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/cli-reference",
+              "label": "Claude CLI — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/non-interactive-mode",
+              "label": "Codex non-interactive — OpenAI Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/operate",
+      "locale": "en",
+      "title": "Observe and respond",
+      "description": "Interpret bounded logs and write a clear response.",
+      "blocks": [
+        {
+          "heading": "Observe failures without hiding uncertainty",
+          "paragraphs": [
+            "Use unknown when no measurement is available. Keep enough evidence to investigate without private content. Before retrying, check whether the earlier request might already have changed data.",
+            "An unread meter does not mean zero electricity use."
+          ]
+        },
+        {
+          "heading": "Unmeasured means unknown",
+          "paragraphs": [
+            "Count errors over all requests and keep unknown outcomes separate. Logs need event codes and status, not ticket content or login credentials.",
+            "An unread meter does not mean the home used no electricity."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Fix summarizeEvents and write an incident note from synthetic events.",
+            "Edit only summarizeEvents in model.mjs, run operate tests and write incident-note.md for the four-event sample. Preserve unknown, empty rate=null and exclude private payloads. State unknowns; do not claim recovery without evidence."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "Empty, error and unknown are not treated as OK.",
+            "Recovery checks are explicit without exposing private payloads."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+              "label": "Effective harnesses for long-running agents · Justin Young — Anthropic Engineering"
+            },
+            {
+              "href": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+              "label": "Run long horizon tasks with Codex · Derrick Choi — OpenAI Developers"
+            },
+            {
+              "href": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+              "label": "Anthropic agent evaluations — Anthropic Engineering"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/hooks",
+              "label": "Claude hooks — Claude Code Docs"
+            },
+            {
+              "href": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+              "label": "MCP security practices — Model Context Protocol"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/operate",
+      "locale": "vi",
+      "title": "Theo dõi và xử lý sự cố",
+      "description": "Đọc log có giới hạn và viết hướng xử lý rõ.",
+      "blocks": [
+        {
+          "heading": "Theo dõi lỗi mà không giấu trạng thái",
+          "paragraphs": [
+            "Không có số đo thì ghi chưa biết. Khi có lỗi, giữ dấu vết đủ tìm nguyên nhân và tránh lưu nội dung riêng tư. Trước khi thử lại, kiểm tra yêu cầu cũ có thể đã tạo dữ liệu chưa.",
+            "Mất nhiệt kế không có nghĩa là kho lạnh đang đúng nhiệt độ."
+          ]
+        },
+        {
+          "heading": "Không đo được thì ghi chưa biết",
+          "paragraphs": [
+            "Tính lỗi trên tổng số yêu cầu, giữ riêng ca chưa rõ kết quả. Log chỉ cần mã sự kiện và trạng thái; không cần nội dung phiếu hay khóa đăng nhập.",
+            "Chưa đọc công tơ không có nghĩa nhà dùng 0 điện."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Sửa summarizeEvents và viết incident note từ dữ liệu giả.",
+            "Chỉ sửa summarizeEvents trong model.mjs theo mô tả hàm, chạy operate tests và viết incident-note.md cho mẫu bốn sự kiện. Giữ unknown, mẫu rỗng errorRate=null, không chép nội dung riêng tư. Nêu điều chưa biết; không báo đã hồi phục khi chưa có bằng chứng."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Rỗng, lỗi và chưa rõ không bị trộn với OK.",
+            "Có cách xác minh hồi phục; không lộ dữ liệu riêng tư."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+              "label": "Effective harnesses for long-running agents · Justin Young — Anthropic Engineering"
+            },
+            {
+              "href": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+              "label": "Run long horizon tasks with Codex · Derrick Choi — OpenAI Developers"
+            },
+            {
+              "href": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+              "label": "Anthropic agent evaluations — Anthropic Engineering"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/hooks",
+              "label": "Claude hooks — Claude Code Docs"
+            },
+            {
+              "href": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+              "label": "MCP security practices — Model Context Protocol"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/tools",
+      "locale": "en",
+      "title": "Add tools when needed",
+      "description": "A ticket-search tool has a clear contract and limits.",
+      "blocks": [
+        {
+          "heading": "Connect one small tool and test its failures",
+          "paragraphs": [
+            "Start with one tool that reads synthetic data. Bound its input and returned fields. A successful connection does not prove correct access; test unknown tools, invalid data and disconnection.",
+            "A connected phone does not authorize every call."
+          ]
+        },
+        {
+          "heading": "A connection still needs access checks",
+          "paragraphs": [
+            "MCP connects tools. Each tool still needs input checks, bounded output and clear failure results. Returned text does not become an instruction.",
+            "A connected phone does not authorize listening to every call."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Complete one local search tool without a live AI/MCP connection.",
+            "Edit only runTool in model.mjs according to its contract. Use findTickets, allowlist search_tickets, validate query/extra keys and return only id/title/status. Preserve tests and run tool checks. Add no MCP server, API key, shell or network access."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "Unknown names and invalid arguments are rejected.",
+            "Local tool checks are not presented as live-agent evaluation."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/building-effective-agents",
+              "label": "Building effective agents — Anthropic Engineering"
+            },
+            {
+              "href": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+              "label": "Writing effective tools for agents — Anthropic Engineering"
+            },
+            {
+              "href": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+              "label": "Introduction to MCP — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/mcp",
+              "label": "Claude MCP — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+              "label": "Codex MCP — OpenAI Docs"
+            },
+            {
+              "href": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+              "label": "MCP security practices — Model Context Protocol"
+            },
+            {
+              "href": "https://github.com/modelcontextprotocol/servers",
+              "label": "MCP reference servers — Model Context Protocol maintainers"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/team",
+              "label": "Split work and hand it over"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/tools",
+      "locale": "vi",
+      "title": "Thêm công cụ khi cần",
+      "description": "Một tool tìm phiếu có mô tả hàm và giới hạn rõ.",
+      "blocks": [
+        {
+          "heading": "Kết nối một tool nhỏ, thử lúc nó hỏng",
+          "paragraphs": [
+            "Bắt đầu bằng một tool chỉ đọc dữ liệu giả. Giới hạn đầu vào và phần trả về. Kết nối thành công chưa chứng minh quyền đúng; hãy thử tool lạ, dữ liệu sai và mất kết nối.",
+            "Cấp chìa khóa tủ hồ sơ không phải cấp quyền ký hợp đồng."
+          ]
+        },
+        {
+          "heading": "Kết nối rồi vẫn cần kiểm quyền",
+          "paragraphs": [
+            "MCP là cách nối công cụ. Tool vẫn cần kiểm đầu vào, giới hạn dữ liệu trả về và báo lỗi rõ. Nội dung tool trả về không tự thành chỉ dẫn.",
+            "Nối điện thoại được không có nghĩa được nghe mọi cuộc gọi."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Hoàn thiện một tool tìm kiếm local, chưa nối AI/MCP thật.",
+            "Chỉ sửa runTool trong model.mjs theo mô tả hàm. Dùng findTickets, chỉ cho phép search_tickets, kiểm query và tham số thừa, chỉ trả id/title/status. Giữ tests, chạy tools tests. Không thêm MCP server, khóa API, lệnh hệ thống hay kết nối mạng."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Tên lạ và dữ liệu nhập sai bị từ chối.",
+            "Không coi test tool local là eval agent thật."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/building-effective-agents",
+              "label": "Building effective agents — Anthropic Engineering"
+            },
+            {
+              "href": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+              "label": "Writing effective tools for agents — Anthropic Engineering"
+            },
+            {
+              "href": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+              "label": "Introduction to MCP — Claude Academy"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/mcp",
+              "label": "Claude MCP — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+              "label": "Codex MCP — OpenAI Docs"
+            },
+            {
+              "href": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+              "label": "MCP security practices — Model Context Protocol"
+            },
+            {
+              "href": "https://github.com/modelcontextprotocol/servers",
+              "label": "MCP reference servers — Model Context Protocol maintainers"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/team?lang=vi",
+              "label": "Chia việc và bàn giao"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/team",
+      "locale": "en",
+      "title": "Split work and hand it over",
+      "description": "Combine changes without losing someone else’s work.",
+      "blocks": [
+        {
+          "heading": "Hand off work someone else can verify",
+          "paragraphs": [
+            "Specify ownership, the starting revision and required evidence. Check the revision and test the combined result. Add agents or plugins only when the single-task workflow is clear.",
+            "A handoff receipt should identify the exact package received."
+          ]
+        },
+        {
+          "heading": "Present does not mean loaded",
+          "paragraphs": [
+            "Verify the path, registration and one observed invocation. Disable the package and try again. For shared work, record file ownership and the handoff version.",
+            "Having a key in your pocket does not prove it opens the intended door."
+          ]
+        },
+        {
+          "heading": "Practice",
+          "paragraphs": [
+            "Practice review and handoff with two hypothetical changes. Multiple agents are not required.",
+            "Review only model.mjs and its current contract. Compare A: fix search, B: rename title to subject. Write integration-note.md with impact, ownership, decision to retain title and combined checks. Do not edit code, spawn agents or commit."
+          ]
+        },
+        {
+          "heading": "Check your work",
+          "paragraphs": [
+            "Ownership, contract and conflict decisions are explicit.",
+            "The combined result is rechecked rather than inheriting earlier passes."
+          ]
+        },
+        {
+          "heading": "References",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+              "label": "Harness design for long-running apps · Prithvi Rajasekaran — Anthropic Engineering"
+            },
+            {
+              "href": "https://developers.openai.com/blog/eval-skills",
+              "label": "Testing Agent Skills with Evals · Dominik Kundel, Gabriel Chua — OpenAI Developers"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/sub-agents",
+              "label": "Claude subagents — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+              "label": "Codex subagents — OpenAI Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/plugins-reference",
+              "label": "Claude plugin manifest — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/plugins",
+              "label": "Codex plugins — OpenAI Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects",
+              "label": "Back to the AI Builder roadmap"
+            },
+            {
+              "href": "/guides/ai-builder/foundations",
+              "label": "Understand AI agents"
+            },
+            {
+              "href": "/guides/ai-builder/idea",
+              "label": "Shape the idea"
+            },
+            {
+              "href": "/guides/ai-builder/setup",
+              "label": "Set up your workspace"
+            },
+            {
+              "href": "/guides/ai-builder/prompt",
+              "label": "Give a clear task"
+            },
+            {
+              "href": "/guides/ai-builder/rules",
+              "label": "Keep project rules clear"
+            },
+            {
+              "href": "/guides/ai-builder/design",
+              "label": "Design a usable journey"
+            },
+            {
+              "href": "/guides/ai-builder/build",
+              "label": "Build the first feature"
+            },
+            {
+              "href": "/guides/ai-builder/security",
+              "label": "Check access rules"
+            },
+            {
+              "href": "/guides/ai-builder/review",
+              "label": "Find and fix a bug"
+            },
+            {
+              "href": "/guides/ai-builder/quality",
+              "label": "Test beyond the happy path"
+            },
+            {
+              "href": "/guides/ai-builder/release",
+              "label": "Prepare a release"
+            },
+            {
+              "href": "/guides/ai-builder/operate",
+              "label": "Observe and respond"
+            },
+            {
+              "href": "/guides/ai-builder/tools",
+              "label": "Add tools when needed"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/guides/ai-builder/team",
+      "locale": "vi",
+      "title": "Chia việc và bàn giao",
+      "description": "Ghép thay đổi mà không mất việc của người khác.",
+      "blocks": [
+        {
+          "heading": "Bàn giao để người khác kiểm tra được",
+          "paragraphs": [
+            "Ghi ai làm phần nào, dựa trên bản nào và trả bằng chứng gì. Khi nhận lại, so phiên bản rồi thử phần đã ghép. Chỉ thêm nhiều agent hoặc plugin khi cách làm một việc đã rõ.",
+            "Hai người sửa cùng một trang thực đơn cần thống nhất ai giữ bản cuối."
+          ]
+        },
+        {
+          "heading": "File có mặt chưa chắc đã nạp",
+          "paragraphs": [
+            "Kiểm đủ đường dẫn, đăng ký và một lần gọi quan sát được. Thử tắt gói rồi gọi lại. Với nhiều người, ghi rõ ai giữ file nào và bản bàn giao.",
+            "Để chìa khóa trong túi chưa chứng minh nó mở được đúng cửa."
+          ]
+        },
+        {
+          "heading": "Thực hành",
+          "paragraphs": [
+            "Thực hành review/handoff bằng hai thay đổi giả định. Không cần chạy nhiều agent.",
+            "Chỉ review model.mjs và mô tả hàm hiện tại. So hai đề xuất A: sửa search; B: đổi title thành subject. Viết integration-note.md: tác động, phân công, quyết định giữ title, check sau ghép. Không đổi mã, không tạo agent hay commit."
+          ]
+        },
+        {
+          "heading": "Tự kiểm tra",
+          "paragraphs": [
+            "Phân công, mô tả hàm và quyết định xung đột rõ.",
+            "Kết quả sau ghép được kiểm tra lại, không kế thừa pass cũ."
+          ]
+        },
+        {
+          "heading": "Tài liệu tham khảo",
+          "links": [
+            {
+              "href": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+              "label": "Harness design for long-running apps · Prithvi Rajasekaran — Anthropic Engineering"
+            },
+            {
+              "href": "https://developers.openai.com/blog/eval-skills",
+              "label": "Testing Agent Skills with Evals · Dominik Kundel, Gabriel Chua — OpenAI Developers"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/sub-agents",
+              "label": "Claude subagents — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+              "label": "Codex subagents — OpenAI Docs"
+            },
+            {
+              "href": "https://code.claude.com/docs/en/plugins-reference",
+              "label": "Claude plugin manifest — Claude Code Docs"
+            },
+            {
+              "href": "https://learn.chatgpt.com/docs/plugins",
+              "label": "Codex plugins — OpenAI Docs"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "href": "/projects?lang=vi",
+              "label": "Về lộ trình AI Builder"
+            },
+            {
+              "href": "/guides/ai-builder/foundations?lang=vi",
+              "label": "Hiểu AI agent"
+            },
+            {
+              "href": "/guides/ai-builder/idea?lang=vi",
+              "label": "Chốt ý tưởng"
+            },
+            {
+              "href": "/guides/ai-builder/setup?lang=vi",
+              "label": "Chuẩn bị chỗ làm"
+            },
+            {
+              "href": "/guides/ai-builder/prompt?lang=vi",
+              "label": "Giao việc rõ ràng"
+            },
+            {
+              "href": "/guides/ai-builder/rules?lang=vi",
+              "label": "Giữ quy tắc gọn"
+            },
+            {
+              "href": "/guides/ai-builder/design?lang=vi",
+              "label": "Thiết kế luồng dễ dùng"
+            },
+            {
+              "href": "/guides/ai-builder/build?lang=vi",
+              "label": "Làm tính năng đầu tiên"
+            },
+            {
+              "href": "/guides/ai-builder/security?lang=vi",
+              "label": "Kiểm tra quyền"
+            },
+            {
+              "href": "/guides/ai-builder/review?lang=vi",
+              "label": "Tìm và sửa lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/quality?lang=vi",
+              "label": "Thử cả lúc có lỗi"
+            },
+            {
+              "href": "/guides/ai-builder/release?lang=vi",
+              "label": "Chuẩn bị phát hành"
+            },
+            {
+              "href": "/guides/ai-builder/operate?lang=vi",
+              "label": "Theo dõi và xử lý sự cố"
+            },
+            {
+              "href": "/guides/ai-builder/tools?lang=vi",
+              "label": "Thêm công cụ khi cần"
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "indexable": true,
+      "alternates": [
+        "en",
+        "vi"
+      ],
+      "kind": "LearningResource"
+    },
+    {
+      "path": "/missing",
+      "locale": "en",
+      "title": "Page not found",
+      "description": "This page does not exist or is no longer published.",
+      "blocks": [
+        {
+          "links": [
+            {
+              "href": "/",
+              "label": "Go to homepage"
+            }
+          ]
+        }
+      ],
+      "status": 404,
+      "indexable": false,
+      "alternates": [],
+      "kind": "WebPage"
+    },
+    {
+      "path": "/unavailable",
+      "locale": "en",
+      "title": "Content could not be loaded",
+      "description": "Try reloading the page in a few minutes.",
+      "blocks": [
+        {
+          "links": [
+            {
+              "href": "/",
+              "label": "Go to homepage"
+            }
+          ]
+        }
+      ],
+      "status": 503,
+      "indexable": false,
+      "alternates": [],
+      "kind": "WebPage"
+    },
+    {
+      "path": "/account",
+      "locale": "en",
+      "title": "Feedcode",
+      "description": "Open the Feedcode app to continue.",
+      "blocks": [],
+      "status": 200,
+      "indexable": false,
+      "alternates": [],
+      "kind": "WebPage"
+    },
+    {
+      "path": "/missing",
+      "locale": "vi",
+      "title": "Không tìm thấy trang",
+      "description": "Trang này không tồn tại hoặc không còn được công bố.",
+      "blocks": [
+        {
+          "links": [
+            {
+              "href": "/?lang=vi",
+              "label": "Về trang chủ"
+            }
+          ]
+        }
+      ],
+      "status": 404,
+      "indexable": false,
+      "alternates": [],
+      "kind": "WebPage"
+    },
+    {
+      "path": "/unavailable",
+      "locale": "vi",
+      "title": "Chưa tải được nội dung",
+      "description": "Thử tải lại trang sau ít phút.",
+      "blocks": [
+        {
+          "links": [
+            {
+              "href": "/?lang=vi",
+              "label": "Về trang chủ"
+            }
+          ]
+        }
+      ],
+      "status": 503,
+      "indexable": false,
+      "alternates": [],
+      "kind": "WebPage"
+    },
+    {
+      "path": "/account",
+      "locale": "vi",
+      "title": "Feedcode",
+      "description": "Mở ứng dụng Feedcode để tiếp tục.",
+      "blocks": [],
+      "status": 200,
+      "indexable": false,
+      "alternates": [],
+      "kind": "WebPage"
+    }
+  ],
+  "additionalStrings": {
+    "overview": [
+      "Bài đọc và thông tin lộ trình",
+      "Reading and roadmap information"
+    ],
+    "loading": [
+      "Đang tải bài đọc…",
+      "Loading the guide…",
+      "Đang tải nội dung…",
+      "Loading content…"
+    ],
+    "http": [
+      "Invalid URL",
+      "Method not allowed"
+    ]
+  }
+}

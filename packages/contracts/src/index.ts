@@ -54,3 +54,16 @@ export const executionInputSchema = z
 export type ExecutionInput = z.infer<typeof executionInputSchema>;
 export * from "./community";
 export * from "./progress";
+export {
+  executionJobQuerySchema, executionCancelSchema, executionBindingSchema,
+  DSA_EXECUTION_PROTOCOL, DSA_PUBLIC_HASH_FORMAT, DSA_EXECUTION_SOURCE_BYTES, DSA_CAPABILITIES_TTL_MS,
+  dsaSourceSchema, dsaPublicIdentitySchema, dsaExecutionContextSchema, dsaExecutionInputSchema,
+  assertDsaPublicExampleOrdinal, dsaCapabilitiesInputSchema, dsaModeAvailabilitySchema,
+  dsaCapabilitiesResultSchema, dsaExecutionJobSnapshotSchema, dsaExecutionJobResultSchema,
+  dsaExecutionCancelResultSchema,
+} from "./execution";
+export type {
+  ExecutionBinding, DsaPublicIdentity, DsaExecutionContext, DsaExecutionInput,
+  DsaCapabilitiesInput, DsaModeAvailability, DsaCapabilitiesResult,
+  DsaExecutionJobSnapshot, DsaExecutionJobResult, DsaExecutionCancelResult,
+} from "./execution";

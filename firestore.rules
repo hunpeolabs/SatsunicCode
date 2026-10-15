@@ -2,6 +2,11 @@ rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
   function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+  // Authoring, grants, receipts and audit are callable-only; deny-all fallback applies.
+  match /publicSiteConfig/current { allow get: if true; allow list, write: if false; }
+  match /publicStudioContent/{key} { allow get: if true; allow list: if bounded(); allow write: if false; }
+  match /publicStudioVersions/{key} { allow get: if true; allow list, write: if false; }
+  match /publicDsaBindings/{key} { allow get: if true; allow list, write: if false; }
   match /catalog/{version} { allow read: if resource.data.publicationState == 'PUBLISHED'; allow write: if false; }
   match /dsaReferences/{slug} { allow read: if resource.data.contentState == "REFERENCE_ONLY"; allow write: if false; }
   function moderator() { return request.auth != null && request.auth.token.communityModerator == true; }
@@ -24,6 +29,13 @@ service cloud.firestore {
    match /enrollments/{id} { allow read: if owner(uid); allow write: if false; }
    match /topicStatuses/{id} { allow read: if owner(uid); allow write: if false; }
    match /learningActivity/{id} { allow read: if owner(uid); allow write: if false; }
+   match /learnerProfile/{id} { allow read: if owner(uid); allow write: if false; }
+   match /practiceStatuses/{id} { allow read: if owner(uid); allow write: if false; }
+   match /learningSummary/{id} { allow read: if owner(uid); allow write: if false; }
+   match /learningDays/{id} { allow read: if owner(uid); allow write: if false; }
+   match /learningEvents/{id} { allow read: if owner(uid); allow write: if false; }
+   match /learnerRequests/{id} { allow read, write: if false; }
+   match /learnerReadRate/{id} { allow read, write: if false; }
    match /progress/{id} { allow read: if owner(uid); allow write: if false; }
    match /submissions/{id} { allow read: if owner(uid); allow write: if false; }
    match /drafts/{id} {

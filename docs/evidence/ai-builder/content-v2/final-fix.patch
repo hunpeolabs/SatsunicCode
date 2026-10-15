@@ -1,0 +1,72 @@
+--- apps/web/src/features/Projects.tsx before
++++ apps/web/src/features/Projects.tsx after
+@@ -46,6 +46,8 @@
+     throw new Error("AI Builder stylesheet unavailable");
+   return module;
+ });
++// Reuse the loaded component on later route visits; its state stays local.
++let recoveredBuilder: typeof AiBuilderRoadmap | undefined;
+ class BuilderBoundary extends Component<
+   { children: ReactNode; fallback: ReactNode },
+   { failed: boolean }
+@@ -177,7 +179,9 @@
+ }
+ export default function Projects() {
+   const { w } = useWords();
+-  const [Roadmap, setRoadmap] = useState(() => AiBuilderRoadmap);
++  const [Roadmap, setRoadmap] = useState(
++    () => recoveredBuilder ?? AiBuilderRoadmap,
++  );
+   const [attempt, setAttempt] = useState(0);
+   function retryBuilder(url: URL) {
+     url.search = "";
+@@ -191,6 +195,7 @@
+         const module = await import(/* @vite-ignore */ url.href);
+         if (!import.meta.env.DEV && !builderStylesReady())
+           throw new Error("AI Builder stylesheet unavailable");
++        recoveredBuilder = RetryRoadmap;
+         return module;
+       },
+     );
+--- apps/web/src/features/AiBuilderRoadmap.tsx before
++++ apps/web/src/features/AiBuilderRoadmap.tsx after
+@@ -237,7 +237,11 @@
+         </aside>
+         <div className="ab-main">
+           <p className="ab-sr" role="status">
+-            {t(text(`${visible.length} chặng`, `${visible.length} stages`))}
++            {t(
++              visible.length === 1
++                ? text("1 chặng", "1 stage")
++                : text(`${visible.length} chặng`, `${visible.length} stages`),
++            )}
+           </p>
+           {rawStage && !selected && (
+             <p className="ab-message" role="status">
+--- tests/e2e/ai-builder.spec.ts before
++++ tests/e2e/ai-builder.spec.ts after
+@@ -90,6 +90,14 @@
+         })
+         .click();
+       await expect(page.locator(".ab-map")).toBeVisible();
++      await expect(page.locator("#existing-projects-title")).toBeVisible();
++      await expect(page).toHaveURL(/keep=1/);
++      await page.getByRole("banner").locator('a[href="/"]').click();
++      await expect(page).toHaveURL(/\/$/);
++      await expect(page.locator(".ai-builder")).toHaveCount(0);
++      await page.goBack();
++      await expect(page.locator(".ab-map")).toBeVisible();
++      await expect(page.locator(".ab-map")).toHaveCSS("position", "relative");
+       await expect(page.locator("#existing-projects-title")).toBeVisible();
+       await expect(page).toHaveURL(/keep=1/);
+     });
+@@ -556,6 +564,9 @@
+   const zoom = await page.locator(".ab-map-controls output").textContent();
+   await page.locator("#ab-search").fill("01");
+   await expect(page.locator(".ab-map .ab-node")).toHaveCount(1);
++  await expect(page.locator('.ab-main > p[role="status"]').first()).toHaveText(
++    "1 stage",
++  );
+   await page.locator(".ab-map .ab-node").click();
+   await expect(page.locator(".ab-dialog")).toBeVisible();
+   await page.keyboard.press("Escape");

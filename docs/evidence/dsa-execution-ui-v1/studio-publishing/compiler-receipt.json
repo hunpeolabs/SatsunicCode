@@ -1,0 +1,25 @@
+{
+  "command": "node_modules/node/bin/node node_modules/typescript/bin/tsc --noEmit",
+  "exitCode": 0,
+  "status": "PASSED",
+  "scope": "ROOT_NO_EMIT_CURRENT_FRONTEND_AND_TEST_SOURCE",
+  "production": "NOT_VERIFIED",
+  "priorAttempt": {
+    "exitCode": 1,
+    "status": "NOT_VERIFIED",
+    "ownerFix": "Backend narrowed parsed algorithm artifact before comparison access"
+  },
+  "observedAt": "2026-10-14T22:12:16.245577+00:00",
+  "sourceHashes": {
+    "apps/web/src/studio/Studio.tsx": "5471c70e14b90b43b8789d597469f02062cd5029b7875b8cf08a0d6286f43aff",
+    "apps/web/src/studio/StudioEditorialEntry.tsx": "1fb06fcdd9d7e935e45ef203aeddec69dabbc7918145e7a78e630af1c5ad194f",
+    "apps/web/src/studio/StudioDsaPublishing.tsx": "8f77f08561d150c44edd03b39eca95a882fafc7c121d526c11a3c714e60ef94e",
+    "apps/web/src/studio/dsa-publishing-client.ts": "f2fbf4e518430554e9da29d146e74f848220567b69163790344f231809a1807f",
+    "apps/web/src/studio/dsa-publishing-journal.ts": "c6447f71ff7e22293f040c38bf1137719880bd1d8df335013d5bc83d34ca217b",
+    "apps/web/src/studio/dsa-publishing-manifest.ts": "114c7ff53fbfb0bfc8dc35f1fd810bed14131e15f8d6bba5d5d41b4d009e16ea",
+    "apps/web/src/studio/dsa-publishing-preflight-pins.ts": "cc45e0d71e5dbd1131a8e53ada69d227b22d6b2a9ef6c718097526c2e9b70bba",
+    "apps/web/src/studio/dsa-publishing-preflight.ts": "b7c7bb452e72ed1fb37a9e67d8c9b337d005fc288ad069dc5b3fa402079a4a50",
+    "apps/web/src/studio/dsa-publishing-readback.ts": "c518c5de0a0921e04cbebf5cc153f07d169f3e24ea7080c91b3472553e8c72cc",
+    "apps/web/src/studio/dsa-publishing-session.ts": "0976a3674a5c514c0556878241bd8d2a68fb1aeb78a5971d945f5fb7a1821fde"
+  }
+}

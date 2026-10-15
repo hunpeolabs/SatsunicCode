@@ -1,0 +1,263 @@
+{
+  "scope": "Root-owned release/dependency/config slice plus exact approved Firebase emulator hunk and CI-owned editorial preflight pin; not full concurrent app freeze",
+  "observedAt": "2026-10-14T20:47:25.112989+00:00",
+  "baseRevision": "6af34c133f01e566d25f0cd0142cc2e4c3eea3df",
+  "files": [
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "ea03f44772b0539839d6d439be0b147030c7c5f410adcc51101f4ed052d687cb"
+    },
+    {
+      "path": "config/production-config-contract.json",
+      "sha256": "813901fa324066df8f51c90698f47021dccbd23728adc3043770b06eaeb748d1"
+    },
+    {
+      "path": "config/release-policy.json",
+      "sha256": "39a074b7f5a96654f5168967160f1c4e71348baee3c7da280d1fd8e474dd5cdd"
+    },
+    {
+      "path": "config/vercel-target.json",
+      "sha256": "b239c37c500aafd795cb76a70bad34f5cc130b2f5c2e0d865a330d340b07ed7e"
+    },
+    {
+      "path": "functions/package-lock.json",
+      "sha256": "a86589b2bc5757e3bf6bcc5690d322652700a103173cab2509f56e10aae0bcdd"
+    },
+    {
+      "path": "functions/package.json",
+      "sha256": "256f9bb2fd68c93ecc39bfb0accb5b61357c31f43edde127f780db7980e12a82"
+    },
+    {
+      "path": "functions/src/release-runtime.ts",
+      "sha256": "d6f9569a0eda4157b9d65c7b46bc0325667565ef598972020d12fd963aa26581"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "34182cce9bcfe75814c46ac1f999a5e3a24777b943e67a53acaa80fc61923093"
+    },
+    {
+      "path": "package.json",
+      "sha256": "630205841db45e28ad4a119399ee58639e88084e443f680340fcfb322987ea04"
+    },
+    {
+      "path": "scripts/production-config.mjs",
+      "sha256": "382dab37fe43087263e9c54500a966560d48eeda0b9bfb21088156cc905f0a80"
+    },
+    {
+      "path": "scripts/production-config.test.mjs",
+      "sha256": "d81b6cc3d9c581e5feeab1144dcf08636b1b241b222d501e5245fd0acc755845"
+    },
+    {
+      "path": "scripts/release/acquire.mjs",
+      "sha256": "20aa6be961dcc5e0608a97f4a74d4bba749328eb0e67c2a9234759224e094de1"
+    },
+    {
+      "path": "scripts/release/admission.mjs",
+      "sha256": "8913182b74f86ea2251e1b05459d86b1908b5235c7de76410e67f60a2f18981c"
+    },
+    {
+      "path": "scripts/release/bootstrap.mjs",
+      "sha256": "22678ac338052317cc3b3dd5fd1e7b68ad88c7ab58ee2f58f763c3abf41bd1c0"
+    },
+    {
+      "path": "scripts/release/check.mjs",
+      "sha256": "ef70d2c5171064f5984e20d8adea69429f25c9abe16da7e3fb269b0aa726cc48"
+    },
+    {
+      "path": "scripts/release/core.mjs",
+      "sha256": "72081c516cbc8cbd4ea45d6f9de50b944d96286c696d82993c55483ffac8c5e3"
+    },
+    {
+      "path": "scripts/release/evidence.mjs",
+      "sha256": "6db5f872288921a0d0b25a116b07519c949de274128cd79f3e729ec03961a218"
+    },
+    {
+      "path": "scripts/release/finalize.mjs",
+      "sha256": "1c6f49dd4d5dc2535380615bd6d6809adc9344667766200d01bb962b11a40814"
+    },
+    {
+      "path": "scripts/release/firebase-build-identity.cjs",
+      "sha256": "31de21f338bafcc582361423f8bed72a9cab2156223b0695f0af478d80d99e20"
+    },
+    {
+      "path": "scripts/release/issue-bootstrap.mjs",
+      "sha256": "a36111f9d79d67f824b6f1a7e982ce7dadca9a6de54b084f8804c41892b5e226"
+    },
+    {
+      "path": "scripts/release/kms.mjs",
+      "sha256": "a248085627d1d3e47ba66613397e6648220a9ccbf1be5347c0e97db628f86b84"
+    },
+    {
+      "path": "scripts/release/lab-artifact.mjs",
+      "sha256": "15351a7f8e0307a8f4f00ebd996212bdb18eacd6ea338e82e07c0a15d5208771"
+    },
+    {
+      "path": "scripts/release/package.mjs",
+      "sha256": "e6bae461b30ad875c8eee673eb2de11d191837f45d7c8b245f34d7b18c6a96c9"
+    },
+    {
+      "path": "scripts/release/policy.mjs",
+      "sha256": "4312dbdb0d759a50b7ff2ad1115e2385827d4923e95e306b545f61aad53263eb"
+    },
+    {
+      "path": "scripts/release/produce.mjs",
+      "sha256": "0ef292a2c468d7b2443fcbf01db73df4c077d6e8c0f036f830afe11fe1dc8e2f"
+    },
+    {
+      "path": "scripts/release/profile-progress.mjs",
+      "sha256": "6c1ba8963d76926a535148b82cfacb54124044de6e208d5151ee2b6c267ca595"
+    },
+    {
+      "path": "scripts/release/proof-reference.mjs",
+      "sha256": "1edf3c28cce887c8e518088abe0f51af7e299d87134877663ac9814765466a02"
+    },
+    {
+      "path": "scripts/release/provider.mjs",
+      "sha256": "519dd32a50f2b95c0da4628a9782b2fa246fb463d0339938c58f9631d3fd78eb"
+    },
+    {
+      "path": "scripts/release/publish.mjs",
+      "sha256": "e583ede7a3ab296e31a52af982b87b0bed8f9d0f381ae172782f05c543927332"
+    },
+    {
+      "path": "scripts/release/qualify.mjs",
+      "sha256": "17dcc23711d65b4e70a0aee1e515b86db7384240e0e9a1d4f34a7e2e725df8b5"
+    },
+    {
+      "path": "scripts/release/recover.mjs",
+      "sha256": "b254dcaccc573a7ddd50b4d0141e3eb81810cf1ff4e334057c176750d033ecdc"
+    },
+    {
+      "path": "scripts/release/run.mjs",
+      "sha256": "e212b8b0a105b429487e3f56754f3d4b6777a35d4c125f715c812412f6c45b08"
+    },
+    {
+      "path": "scripts/release/runner-build-context.mjs",
+      "sha256": "67f23683f0ec83028beb5e86a0ea1d1cdf2fe728036d311f0c37a1b8adcf7e26"
+    },
+    {
+      "path": "scripts/release/runner-readback.mjs",
+      "sha256": "341670fdcf7c1f16c7c516d271c9d488df439f6f7ef7dd108119368a783fddaa"
+    },
+    {
+      "path": "scripts/release/runtime.mjs",
+      "sha256": "93e54411adc060a0abcca44340940bd048eb5a4bb7f623f83d540afcfb9ebc0e"
+    },
+    {
+      "path": "scripts/release/sign.mjs",
+      "sha256": "9d8570a7b1fa7fc151a119fd19f4a8aae1bdc0bc90265918f863f89d08a6871d"
+    },
+    {
+      "path": "scripts/release/smoke.mjs",
+      "sha256": "895c362ee776bf637dd09b8b8af05ca1db0d7f0a70427e2c7073db1523245333"
+    },
+    {
+      "path": "scripts/release/source-contract.mjs",
+      "sha256": "a9ff574ae1ff20b69250d02ebf2965e1002cead96219f738ab36b7a913ae2c13"
+    },
+    {
+      "path": "tests/release/bootstrap-issuer.test.mjs",
+      "sha256": "7f21dad53100b9890f35fb472ec036fc176a9894914712e8d664b23f0ffada25"
+    },
+    {
+      "path": "tests/release/build-identity.test.mjs",
+      "sha256": "b3d21d19034124526a5c4cb75f9abb693df1abee65c31235dd4b1313c738d17a"
+    },
+    {
+      "path": "tests/release/core.test.mjs",
+      "sha256": "b7432d579207217f0c89716473b7edbd32fbe76588a9d5c336a88831eee9ccc0"
+    },
+    {
+      "path": "tests/release/dependency-compat.test.mjs",
+      "sha256": "931d9d5a838e7f7c845a39a4bbf8d6b0ad8ebd1d923b7c5564699edf74c4a3f3"
+    },
+    {
+      "path": "tests/release/fixtures.mjs",
+      "sha256": "732bb4c3e6587fe919f6acd0921257f70ef459671dcf188babee7b91992e8af0"
+    },
+    {
+      "path": "tests/release/kms.test.mjs",
+      "sha256": "1102814c3197597526385ded6906ec492c3f9de1605296b22f5063977b4a8560"
+    },
+    {
+      "path": "tests/release/lab-artifact.test.mjs",
+      "sha256": "9fab0e5baab114f207a01dec2a95021c03c2bfab46edb73d8671fc1ee405ac37"
+    },
+    {
+      "path": "tests/release/mock-hosting.mjs",
+      "sha256": "2b3b0ed730047563279d1c0d966c345c2caac1ade7d1aff682d62750e66ac432"
+    },
+    {
+      "path": "tests/release/package.test.mjs",
+      "sha256": "a72f958983948b6ea349909c4bd68c0842f0e9e41f0ad46b6b748954d02e7726"
+    },
+    {
+      "path": "tests/release/policy-v2.test.mjs",
+      "sha256": "a171978fb4a77886407166c0b767381a9b83307aa32d6dc1d7eff6749b407e5d"
+    },
+    {
+      "path": "tests/release/preflight.test.mjs",
+      "sha256": "b23ba99ea255509351093c36ff6d36e3931d6c7b31b9be1033b8babe87989f1c"
+    },
+    {
+      "path": "tests/release/production-only.test.mjs",
+      "sha256": "26de1336fe5f74fa3392ac723aa6162afb0b573137908640cc7a4ed67cd87ca3"
+    },
+    {
+      "path": "tests/release/profile-progress.test.mjs",
+      "sha256": "c162f414a674788b02167ebbcd1be1ee7fadf085fb3947d570cfe8bf56d1925f"
+    },
+    {
+      "path": "tests/release/recovery.test.mjs",
+      "sha256": "f20bbc7e44596deb1687b65ba4d45fa997426ccc76b47f9b8dc2671ed1256308"
+    },
+    {
+      "path": "tests/release/runner-build-context.test.mjs",
+      "sha256": "68970c2873ff926be6c3ea7e39b596876d4827dcf6aabc5f71283bb94d70395f"
+    },
+    {
+      "path": "tests/release/runner-readback.test.mjs",
+      "sha256": "f60977a53d3080bcb32127920db6d3ec34059e9908c10d4dc8197e383d87effe"
+    },
+    {
+      "path": "tests/release/runtime.test.mjs",
+      "sha256": "b737cc18a5ec2aba79e68d956a40022e564e0caa45b77e660bf3ad7411e12f28"
+    },
+    {
+      "path": "tests/release/source-readback.test.mjs",
+      "sha256": "cbaca4cb7d72ef97ee574527c9eb4253f4846f24141548a281d72245f5a6366a"
+    },
+    {
+      "path": "tests/release/vitest.config.mjs",
+      "sha256": "49d995c98be34b8df13095c044c1027fbfedcd26a67e3e393e1c461102f853f5"
+    },
+    {
+      "path": "tests/release/workflow.test.mjs",
+      "sha256": "3ec892ef1dff868704a660ba64dcf32b0e96edf521a039b6541e0974b9bf04f3"
+    },
+    {
+      "path": "vendor/firebase-chokidar/index.cjs",
+      "sha256": "1d0b7094b732c6de99c8cb74353a1bae1d8b5b90844e0748390e5ee28bba7a79"
+    },
+    {
+      "path": "vendor/firebase-chokidar/package.json",
+      "sha256": "7d2c1e32978f71f23a29b6e8892ca1613ba9aa535bbf9fd7cd021601effed9bf"
+    },
+    {
+      "path": "scripts/release/vcr-oidc.mjs",
+      "sha256": "8051e51c0df9a8d13accad3ecf76ad53f26848a6d4b9060cb31fc5e379a8713c"
+    },
+    {
+      "path": "tests/release/vcr-oidc.test.mjs",
+      "sha256": "ce9c85d6c437c2760d58cca67f0a17ebacb1f888bf5a007cd18f2ad5ec3e0c41"
+    },
+    {
+      "path": "apps/web/src/studio/dsa-publishing-preflight-pins.ts",
+      "sha256": "16a9638f1e0e5156c9bb8ba53b815082acde5a063bc75f024ae1d181cf0e58e2"
+    },
+    {
+      "path": "apps/web/src/firebase.ts",
+      "sha256": "e507a6e33e8d57e0f7234102558ecd282a0f435938eebe2e3903a430dc9983e5"
+    }
+  ]
+}

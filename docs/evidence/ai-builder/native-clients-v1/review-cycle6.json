@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-NATIVE-v1",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "FAILED",
+      "summary": "Codex exercises and observed source defects are verified. Required Claude and trusted-hook observations remain blocked; automated approval validation also remains blocked.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/matrix-final.md",
+        "docs/evidence/ai-builder/native-clients-v1/claude-auth-latest.json",
+        "docs/evidence/ai-builder/native-clients-v1/hook-probe.json",
+        "docs/evidence/ai-builder/native-clients-v1/approval-validator.log"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Current bounded source, approval, native, archive and executed-check evidence reviewed; see scope and limitations.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Current bounded source, approval, native, archive and executed-check evidence reviewed; see scope and limitations.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md",
+        "docs/evidence/ai-builder/native-clients-v1/product-content-review.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "FAILED",
+      "summary": "Application/API/SQLite/browser/CLI failure paths pass within scope; trusted native hook failure policy and Claude failures remain unexecuted.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Current bounded source, approval, native, archive and executed-check evidence reviewed; see scope and limitations.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Assessed fail-closed as NOT_READY; no deploy. Local lab evidence does not prove full Feedcode provider/release readiness.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Current bounded source, approval, native, archive and executed-check evidence reviewed; see scope and limitations.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "N01",
+      "severity": "MEDIUM",
+      "category": "correctness",
+      "location": "lab/workshops/*/skills/bounded-review/SKILL.md",
+      "summary": "Skill denied the file-read commands needed by Codex CLI",
+      "status": "FIXED",
+      "resolution": "Allow scoped file-reading commands while retaining no edit/test/application execution; native manual/automatic reads verified.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/a01-final-review.json",
+        "docs/evidence/ai-builder/native-clients-v1/a01-automatic.json"
+      ]
+    },
+    {
+      "id": "N02",
+      "severity": "MEDIUM",
+      "category": "correctness",
+      "location": "reference/model.mjs:fold",
+      "summary": "Contextual sigma lowercase lost an exact substring",
+      "status": "FIXED",
+      "resolution": "Normalize final sigma in the worked reference and native solution; original and added search assertions pass on Node22.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/search-before.json",
+        "docs/evidence/ai-builder/native-clients-v1/core-node22.json",
+        "docs/evidence/ai-builder/native-clients-v1/zip-reference.log"
+      ]
+    },
+    {
+      "id": "N03",
+      "severity": "MEDIUM",
+      "category": "correctness",
+      "location": "lab/capstone/app.mjs:submit",
+      "summary": "Confirmed save followed by failed refresh locked the form",
+      "status": "FIXED",
+      "resolution": "Separate confirmed commit from list refresh; provide recovery without entering unknown or locking the form.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/regression-before.log",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json"
+      ]
+    },
+    {
+      "id": "N04",
+      "severity": "HIGH",
+      "category": "correctness",
+      "location": "lab/capstone/app.mjs:api; server.mjs:session assertion",
+      "summary": "A stale tab could submit under a different cookie owner",
+      "status": "FIXED",
+      "resolution": "Check page intent against server session actor, reject stale operations, preserve original draft/key and clear stale lists.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/regression-before.log",
+        "docs/evidence/ai-builder/native-clients-v1/zip-capstone.log",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json"
+      ]
+    },
+    {
+      "id": "N05",
+      "severity": "MEDIUM",
+      "category": "correctness",
+      "location": "lab/capstone/app.mjs:initialization",
+      "summary": "Initial session discovery raced with interactive login",
+      "status": "FIXED",
+      "resolution": "Serialize initial session discovery with busy state and bounded fetch deadline; stale initialization cannot overwrite login.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/regression-before.log",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json"
+      ]
+    },
+    {
+      "id": "N06",
+      "severity": "HIGH",
+      "category": "correctness",
+      "location": "lab/capstone/store.mjs:backup",
+      "summary": "Backup count/checksum could describe live data newer than the file",
+      "status": "FIXED",
+      "resolution": "Read count/checksum from the produced backup opened read-only; real second-connection interleaving regression passes.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/backup-before.log",
+        "docs/evidence/ai-builder/native-clients-v1/zip-capstone.log"
+      ]
+    },
+    {
+      "id": "N07",
+      "severity": "MEDIUM",
+      "category": "correctness",
+      "location": "lab/capstone/app.mjs:reconcile",
+      "summary": "Confirmed receipt followed by failed refresh showed an incorrect failure",
+      "status": "FIXED",
+      "resolution": "Use refreshSaved on both POST and receipt-confirmed paths; failed refresh keeps the confirmed outcome.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/receipt-before.log",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json"
+      ]
+    },
+    {
+      "id": "N08",
+      "severity": "MEDIUM",
+      "category": "correctness",
+      "location": "lab/capstone/release.mjs",
+      "summary": "Malformed and duplicate release checks threw or escaped rejection",
+      "status": "FIXED",
+      "resolution": "Reject null, primitive, malformed and duplicate release check entries with NO_GO.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/release-before.log",
+        "docs/evidence/ai-builder/native-clients-v1/zip-capstone.log"
+      ]
+    },
+    {
+      "id": "N09",
+      "severity": "MEDIUM",
+      "category": "correctness",
+      "location": "lab/capstone/release.mjs",
+      "summary": "Sparse release-check arrays skipped validation then threw",
+      "status": "FIXED",
+      "resolution": "Spread the array before validation so sparse positions are rejected; Node22 regression passes.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/release-sparse-before.log",
+        "docs/evidence/ai-builder/native-clients-v1/zip-capstone.log"
+      ]
+    },
+    {
+      "id": "N10",
+      "severity": "LOW",
+      "category": "verification",
+      "location": "tests/e2e/ai-builder-native.spec.ts",
+      "summary": "Browser readback could race ahead of the POST response",
+      "status": "FIXED",
+      "resolution": "Wait for the actual successful POST response before independent DB readback; isolate each test DB/port/clock.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/regression-final.log",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json"
+      ]
+    },
+    {
+      "id": "N11",
+      "severity": "LOW",
+      "category": "verification",
+      "location": "Native verification runtime",
+      "summary": "Shell PATH used Node25 instead of the documented Node22 runtime",
+      "status": "FIXED",
+      "resolution": "Canonical Node22.22.2 native/runtime/archive/browser reruns pass; earlier Node25 runs remain supplementary history.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/core-node22.json",
+        "docs/evidence/ai-builder/native-clients-v1/archive-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/legacy-final.json"
+      ]
+    },
+    {
+      "id": "N12",
+      "severity": "MEDIUM",
+      "category": "correctness",
+      "location": "lab/capstone/app.mjs:submit",
+      "summary": "One shared-server Firefox lost-response case ended in generic failure",
+      "status": "FIXED",
+      "resolution": "Reproduced Firefox final429 with one committed row; retain original unknown key for transient429/5xx, preserving LAB_QUOTA semantics.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/retry-rate-before.json",
+        "docs/evidence/ai-builder/native-clients-v1/retry-rate-after.json",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json"
+      ]
+    },
+    {
+      "id": "N13",
+      "severity": "LOW",
+      "category": "verification",
+      "location": "Native verification harness",
+      "summary": "App-server model configuration was not accepted by the CLI account",
+      "status": "FIXED",
+      "resolution": "Retain rejected model attempt; actual CLI default probe confirms gpt-6-astra and later calls explicitly bind it.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/l05-override.json",
+        "docs/evidence/ai-builder/native-clients-v1/model-probe.json"
+      ]
+    },
+    {
+      "id": "N14",
+      "severity": "MEDIUM",
+      "category": "verification",
+      "location": "Native Codex hook trust",
+      "summary": "Native hook is registered but untrusted, so no enforcement was observed",
+      "status": "OPEN",
+      "resolution": "Required: human review/trust of the lab hook, then native invocation/deny/failure/cleanup verification. No trust bypass or fabricated enforcement.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/hook-probe.json"
+      ]
+    },
+    {
+      "id": "N15",
+      "severity": "MEDIUM",
+      "category": "verification",
+      "location": "Native Claude authentication",
+      "summary": "Claude Code cannot authenticate a real request yet",
+      "status": "OPEN",
+      "resolution": "Required: authenticate Claude Code and run its version-bound exercises. Human stated intent is not completed authentication evidence.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/claude-smoke.json",
+        "docs/evidence/ai-builder/native-clients-v1/claude-auth-latest.json"
+      ]
+    },
+    {
+      "id": "N16",
+      "severity": "LOW",
+      "category": "governance",
+      "location": ".ai/scripts/validate_implementation_approval.py",
+      "summary": "Approval validator requires READY while repository policy permits bounded DEGRADED work.",
+      "status": "OPEN",
+      "resolution": "Required: reconcile READY-only validator with permitted DEGRADED fallback or obtain healthy indexes. No fake READY, validator change or bypass.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/approval-validator.log",
+        "docs/plans/ai-builder-native-clients-v1-approval.md"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Claude authentication, trusted native hook observations and the READY-only approval validator remain blocking.",
+    "The synthetic worked reference is not a production service; full Feedcode release is unverified."
+  ],
+  "limitations": [
+    "Repository intelligence is DEGRADED; both indexes stale, semantic health unavailable. Bounded direct evidence only.",
+    "No real Claude execution, trusted native hook deny/crash/timeout observation, learner study or native assistive-technology study.",
+    "No whole-product/cloud provider, identity, Rules, restore/load/alert-delivery or production release verification.",
+    "Native CLI usage is partial; parent chat and actual billed cost unavailable.",
+    "Historical review cycles are recorded retrospectively from immutable pre-fix/native evidence and do not certify the current source until the final checkpoint."
+  ]
+}

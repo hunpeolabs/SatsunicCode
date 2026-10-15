@@ -1,0 +1,27 @@
+{
+  "format": "feedcode-r5-operator-scoped-review-v1",
+  "decision": "SCOPED_PASS_NOT_FULL_ACCEPTANCE",
+  "sourceSealSha256": "2bcb6a9b098c485ec1da03fdafe69625e53d86ccbbf37bb58f86227560b7077a",
+  "caseId": "1aeb44a4-beda-435f-8ae2-338e839ca4da",
+  "priorHeldMicroUsd": 200000,
+  "additionalGrossHoldMicroUsd": 100000,
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "FIX_REQUIRED",
+      "finding": "Prepare could overwrite attempt UUID/evidence on rerun"
+    },
+    {
+      "cycle": 2,
+      "decision": "SCOPED_PASS",
+      "fix": "Exclusive initial private directory; no rerun permitted, unchanged case ID and no intents before entry independently verified"
+    }
+  ],
+  "scriptHashes": {
+    "/private/tmp/first-release-prepare-json-smoke-r5.py": "8eb5bd332a5b47dba685646b6447c2cfb72a050a2280788e911c64a8eccf2900",
+    "/private/tmp/first-release-enable-json-smoke-r5.py": "bab2bc37f4c1be1bdeb7a47450cfa5249dd101ae2e446d5660cb573adc5106bd",
+    "/private/tmp/first-release-run-json-smoke-r5.py": "fbdeb123066d2b25aba5b46337d81f5912c237356508cce46410e97601ee04e3"
+  },
+  "publicActivation": false,
+  "productionDeployment": false
+}

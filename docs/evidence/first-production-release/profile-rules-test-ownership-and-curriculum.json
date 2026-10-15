@@ -1,0 +1,33 @@
+{
+  "observedAt": "2026-10-14T18:01:12.194590+00:00",
+  "rulesTestOwnership": "RELEASED_TO_PROFILE_OWNER",
+  "path": "tests/rules/learner-profile.test.ts",
+  "beforeSha256": "717cafaaad4272f321e4dbdf49d686a546a8c5b00b2f5a3d15b75253d5f2de7c",
+  "scope": "Add profile/progress owner isolation and auth-context negative assertions; preserve existing eight collection groups and denied direct writes/receipt reads",
+  "restrictions": [
+    "No firestore.rules/storage.rules edits or rules relaxation",
+    "No edits to access/community/studio/dsa-publication tests under this transfer",
+    "CI owns shared test configs/workflow/release tests; coordinate changes there with CI",
+    "No use/reset of shared8080; claim dedicated emulator port and pass FIRESTORE_TEST_PORT",
+    "Callable Google/AppCheck verification belongs to callable handler/SDK integration, not Rules-only tests"
+  ],
+  "curriculum": {
+    "version": "ai-builder-curriculum-v3",
+    "integratedNodes": 14,
+    "sourceBasis": "packages/domain/src/ai-builder-catalog.ts; curriculum-v3/completion.md",
+    "zipSha256": "f70fb54b25eaa0f556ffc66642632e6bfbe7d16245df2d4a73b17ad0a499f5f6",
+    "matchesNativeArchiveEvidence": true,
+    "existingContentIncluded": true,
+    "newWorkspaceDeferred": true,
+    "nativeClaudeAndHook": "Last evidence blocked; not freshly rerun",
+    "production": "NOT_VERIFIED"
+  },
+  "publication": {
+    "reader": "Current published-reader validates input, coherent publication, registration and artifact digest; invalid/unavailable states retained",
+    "sourceReadOnlyReview": true,
+    "productionPublishedContent": "NOT_FRESHLY_QUERIED",
+    "realProviderReadiness": "NOT_VERIFIED"
+  },
+  "testsRerun": false,
+  "applicationChanges": false
+}

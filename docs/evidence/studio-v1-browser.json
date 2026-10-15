@@ -1,0 +1,135 @@
+{
+  "scope": "Standalone Studio design prototype, not backend acceptance",
+  "date": "2026-10-10",
+  "checks": {
+    "navigationEnglish": [
+      {
+        "surface": "Learning content",
+        "heading": "Learning content",
+        "dimensions": {
+          "scroll": 1280,
+          "width": 1280
+        }
+      },
+      {
+        "surface": "Publishing",
+        "heading": "Publishing",
+        "dimensions": {
+          "scroll": 1280,
+          "width": 1280
+        }
+      },
+      {
+        "surface": "Moderation",
+        "heading": "Moderation",
+        "dimensions": {
+          "scroll": 1280,
+          "width": 1280
+        }
+      },
+      {
+        "surface": "Operations",
+        "heading": "Operations",
+        "dimensions": {
+          "scroll": 1280,
+          "width": 1280
+        }
+      },
+      {
+        "surface": "Access",
+        "heading": "Access",
+        "dimensions": {
+          "scroll": 1280,
+          "width": 1280
+        }
+      },
+      {
+        "surface": "Activity log",
+        "heading": "Activity log",
+        "dimensions": {
+          "scroll": 1280,
+          "width": 1280
+        }
+      },
+      {
+        "surface": "Overview",
+        "heading": "Your work, in focus",
+        "dimensions": {
+          "scroll": 1280,
+          "width": 1280
+        }
+      }
+    ],
+    "adverseStates": [
+      {
+        "state": "loading",
+        "actionCount": 1
+      },
+      {
+        "state": "empty",
+        "actionCount": 1
+      },
+      {
+        "state": "error",
+        "actionCount": 1
+      },
+      {
+        "state": "offline",
+        "actionCount": 1
+      },
+      {
+        "state": "conflict",
+        "actionCount": 1
+      },
+      {
+        "state": "forbidden",
+        "actionCount": 0
+      },
+      {
+        "state": "stale",
+        "actionCount": 1
+      },
+      {
+        "state": "partial",
+        "actionCount": 1
+      }
+    ],
+    "filteredRowNavigation": "PASS after delegated navigation fix",
+    "draftSessionRecovery": "PASS",
+    "safeTextPreview": "PASS; script-like input rendered as text",
+    "salaryAndReportSemantics": "PASS in rendered VI",
+    "dialogTabWrap": "PASS final cycle: confirm→reason, Shift+Tab reason→confirm",
+    "dialogEscapeAndFocusReturn": "PASS final cycle: returns to Approve button",
+    "mobileMenuEscape": "PASS",
+    "visibleControlHeightAt390": "all measured controls >=44 CSS px",
+    "overflowWidths": [
+      390,
+      768,
+      1280,
+      1440
+    ],
+    "longTextPreviewAt390": {
+      "viewport": 390,
+      "documentScrollWidth": 390,
+      "previewClientWidth": 322,
+      "previewScrollWidth": 322
+    },
+    "duplicateIdsFinalOverview": []
+  },
+  "notRun": [
+    "Real Studio backend",
+    "Firebase rules/integration for new Studio APIs",
+    "real screen reader",
+    "automated axe",
+    "browser zoom 200%",
+    "physical-device testing",
+    "cross-browser matrix",
+    "provider or production acceptance"
+  ],
+  "images": [
+    "studio-v1-desktop-vi.jpg",
+    "studio-v1-mobile-en.jpg",
+    "studio-v1-tablet-en.jpg",
+    "studio-v1-moderation-vi.jpg"
+  ]
+}

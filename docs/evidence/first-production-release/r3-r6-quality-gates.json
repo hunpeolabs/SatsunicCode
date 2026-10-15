@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-10-15T00:23:25.450385+00:00",
+  "scope": "R3_RECOVERY_R5_R6_DIAGNOSTIC_OPERATOR_AND_HANDOFF",
+  "overall": "BLOCKED_NOT_READY",
+  "requirements": {
+    "r3StoppedVerificationSlot0Audit": "PASS_ACTUAL_READBACK",
+    "r3OriginalHoldAndAuthorityInvariance": "PASS_EXACT_HASH_READBACK",
+    "r5r6SafeDiagnosticAndCleanup": "PASS_OBSERVABILITY_NOT_QUALIFICATION",
+    "finalAdmissionAndCapacity": "PASS_BOTH_FLAGS_FALSE_BOTH_SLOTS_FREE",
+    "allProductionFirstRelease": "BLOCKED_NOT_DEPLOYED"
+  },
+  "dimensions": {
+    "securitySecrets": "PASS_SCOPED_NO_RAW_PROVIDER_TEXT_OR_TOKEN",
+    "authorization": "PASS_R3_EXPLICIT_APPROVAL_QUALIFICATION_EXISTING_CAPPED_BUDGET",
+    "failureCleanup": "PASS_ACK_AND_ACTUAL_STOPPED_READBACK",
+    "ledger": "PASS_FOUR_HOLDS_RETAINED_400000_SPENT0_REV4_NOT_SETTLED",
+    "publicApiUi": "NOT_APPLICABLE_OPERATOR_METADATA_ONLY",
+    "codeQuality": "PASS_SOURCE119_LOCAL_TESTS_COMPILER_AND_BOUNDED_WRAPPER_REVIEW",
+    "providerCorrectnessIsolationPerformance": "BLOCKED_START400_BEFORE_INPUT",
+    "deploymentRollback": "NOT_RUN",
+    "sourceWholeCandidate": "NOT_FROZEN_CONCURRENT_WIP"
+  },
+  "reviewFindingsFixed": [
+    "Durable intent file+directory fsync before recovery",
+    "Exclusive initial diagnostic preparation to avoid overwriting UUID",
+    "Close helper reports only enabled flags actually read",
+    "Historical evidence explicitly superseded by current R6readbacks",
+    "Support draft states absence of command ACK and observed empty listing, not historical-record nonexistence"
+  ],
+  "supportDraft": {
+    "path": "vercel-start-400-support-draft.md",
+    "sha256": "7a0708232feae341acd7f09ffbd3a08fe3b3c505afcbfc30909b0caece2c71dc",
+    "state": "NOT_SENT_EXPLICIT_EXTERNAL_RECIPIENT_AUTHORIZATION_REQUIRED"
+  },
+  "actualBilledCost": "UNAVAILABLE_UNRECONCILED",
+  "tokenUsage": "Unavailable",
+  "memoryCandidates": "None"
+}

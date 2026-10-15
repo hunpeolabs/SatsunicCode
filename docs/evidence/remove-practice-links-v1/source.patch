@@ -1,0 +1,370 @@
+--- a/apps/web/src/components/TrackSwitcher.tsx
++++ b/apps/web/src/components/TrackSwitcher.tsx
+@@ -1,6 +1,6 @@
+ import { trackAction } from "../analytics";
+ import { usePublicSiteConfig } from "../studio/PublicSiteConfig";
+-import { Link } from "react-router-dom";
++import { NavigationLink as Link } from "./NavigationLink";
+ import { tracks } from "../../../../packages/domain/src/catalog";
+ import { useLanguage, text } from "../i18n";
+ const names = ["DSA", "AI Engineer", "Cybersecurity", "Web", "Mobile", "Game"];
+@@ -108,10 +108,7 @@
+           {t(text("Khám phá lộ trình", "Explore roadmap"))}
+           <span aria-hidden="true">↗</span>
+         </Link>
+-        <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} className="practice-text-link" to="/practice">
+-          {t(text("Vào luyện tập", "Open Practice"))}
+-          <span aria-hidden="true"> →</span>
+-        </Link>
++
+       </div>
+     </div>
+   );
+--- a/apps/web/src/features/DsaRoadmap.tsx
++++ b/apps/web/src/features/DsaRoadmap.tsx
+@@ -7,7 +7,8 @@
+ import { useGraphViewport } from "../hooks/useGraphViewport";
+ import BookmarkButton from "../components/BookmarkButton";
+ import { useEffect, useRef, useState } from "react";
+-import { Link, useSearchParams } from "react-router-dom";
++import { useSearchParams } from "react-router-dom";
++import { NavigationLink as Link } from "../components/NavigationLink";
+ import { httpsCallable } from "firebase/functions";
+ import {
+   dsaGraph,
+@@ -345,35 +346,6 @@
+             ),
+           )}
+         </p>
+-        <h3>{t(text("Kiến thức tiên quyết", "Prerequisites"))}</h3>
+-        <div className="prerequisite-cards">
+-          {topic?.parents.length ? (
+-            topic.parents.map((p) => (
+-              <button key={p} onClick={() => { trackAction("topic_select"); setParams({ topic: p }); }}>
+-                {t(topicLabels[p]!)}
+-                <small>{t(text("Chủ đề trước", "Previous topic"))} →</small>
+-              </button>
+-            ))
+-          ) : (
+-            <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/learn/request-window">
+-              {t(
+-                text(
+-                  "Duyệt mảng & ranh giới cửa sổ",
+-                  "Array iteration & window boundaries",
+-                ),
+-              )}
+-              <small>
+-                {t(
+-                  text(
+-                    "Bài Feedcode · Đang phát triển",
+-                    "Feedcode lesson · Work in progress",
+-                  ),
+-                )}{" "}
+-                →
+-              </small>
+-            </Link>
+-          )}
+-        </div>
+         <div className="dsa-table-wrap">
+           <table>
+             <thead>
+--- a/apps/web/src/features/PracticeCatalog.tsx
++++ b/apps/web/src/features/PracticeCatalog.tsx
+@@ -5,7 +5,7 @@
+ import { practiceLabels } from "./learner/PracticeStatusControl";
+ import { StateNotice } from "./learner/StateNotice";
+ import { useState } from "react";
+-import { Link } from "react-router-dom";
++import { NavigationLink as Link } from "../components/NavigationLink";
+ import {
+   dsaProblems,
+   topicLabels,
+--- a/apps/web/src/features/Lesson.tsx
++++ b/apps/web/src/features/Lesson.tsx
+@@ -3,7 +3,7 @@
+ import { useLearnerData } from "./learner/useLearnerData";
+ import { StateNotice } from "./learner/StateNotice";
+ import { useLearningActivity } from "../hooks/useLearningActivity";
+-import { Link, useParams } from "react-router-dom";
++import { useParams } from "react-router-dom";
+ import { useLanguage, text } from "../i18n";
+ export default function Lesson() {
+   const { lessonSlug } = useParams();
+@@ -95,14 +95,7 @@
+       </p>
+       <StateNotice error={progress.error} retry={() => void progress.reload()} />
+       {progress.data && <TopicStatus topicId="sliding-window" data={progress.data} refresh={progress.reload} />}
+-      <Link className="button primary" to="/practice/peak-requests">
+-        {t(
+-          text(
+-            "Thực hành: Đỉnh lưu lượng yêu cầu",
+-            "Practice: Peak request window",
+-          ),
+-        )}
+-      </Link>
++
+     </article>
+   );
+ }
+--- a/apps/web/src/features/Roadmap.tsx
++++ b/apps/web/src/features/Roadmap.tsx
+@@ -2,7 +2,8 @@
+ import { useActionNotice } from "../hooks/useToastNotice";
+ import GoogleAction from "../components/GoogleAction";
+ import { useEffect, useState } from "react";
+-import { Link, useParams, useSearchParams } from "react-router-dom";
++import { useParams, useSearchParams } from "react-router-dom";
++import { NavigationLink as Link } from "../components/NavigationLink";
+ import { httpsCallable } from "firebase/functions";
+ import { tracks, dsaNodes } from "../../../../packages/domain/src/catalog";
+ import { functions } from "../firebase";
+@@ -200,9 +201,7 @@
+                       <Link to={`/learn/${n.lesson}`}>
+                         {t(text("Đọc bài học", "Read lesson"))}
+                       </Link>
+-                      <Link to={`/practice/${n.challenge}`}>
+-                        {t(text("Mở bài thực hành", "Open challenge"))}
+-                      </Link>
++
+                     </div>
+                   </div>
+                 </li>
+--- a/apps/web/src/features/ReferenceProblem.tsx
++++ b/apps/web/src/features/ReferenceProblem.tsx
+@@ -8,11 +8,8 @@
+ import AccountMenu from "../components/AccountMenu";
+ import BookmarkButton from "../components/BookmarkButton";
+ import { useState, Suspense, useEffect } from "react";
+-import { Link } from "react-router-dom";
+-import {
+-  dsaProblems,
+-  type DsaProblem,
+-} from "../../../../packages/domain/src/dsa-catalog";
++import { NavigationLink as Link } from "../components/NavigationLink";
++import { type DsaProblem } from "../../../../packages/domain/src/dsa-catalog";
+ import { duplicateCheck } from "../../../../content/original/duplicate-check";
+ import { useLanguage, text } from "../i18n";
+ import { useSession, useAccountControls } from "../session";
+@@ -78,7 +75,6 @@
+   useEffect(() => {
+     setStatus("");
+   }, [locale]);
+-  const index = dsaProblems.findIndex((p) => p.slug === problem.slug);
+   async function execute(mode: "run" | "submit") {
+     if (busy) return;
+     trackAction(mode === "run" ? "run_intent" : "submit_intent");
+@@ -181,20 +177,8 @@
+         </Link>
+         <strong>{problem.title}</strong>
+         <BookmarkButton slug={problem.slug} workspace />
+-        <Link
+-          to={`/practice/${dsaProblems[(index - 1 + dsaProblems.length) % dsaProblems.length]!.slug}`}
+-          aria-label={t(text("Bài trước", "Previous problem"))}
+-          title={t(text("Bài trước", "Previous problem"))}
+-        >
+-          <WorkspaceIcon name="previous" />
+-        </Link>
+-        <Link
+-          to={`/practice/${dsaProblems[(index + 1) % dsaProblems.length]!.slug}`}
+-          aria-label={t(text("Bài sau", "Next problem"))}
+-          title={t(text("Bài sau", "Next problem"))}
+-        >
+-          <WorkspaceIcon name="next" />
+-        </Link>
++
++
+         {ready &&
+           (userAuthenticated ? (
+             <AccountMenu />
+@@ -351,17 +335,6 @@
+                 >
+                   {t(text("Đọc đề tại nguồn", "Read the source problem"))} ↗
+                 </a>
+-                <p>
+-                  <Link to="/practice/peak-requests">
+-                    {t(
+-                      text(
+-                        "Thử bài Feedcode đã biên soạn",
+-                        "Open the Feedcode exercise",
+-                      ),
+-                    )}{" "}
+-                    →
+-                  </Link>
+-                </p>
+               </>
+             ) : tab === "submissions" && authored ? (
+               <SubmissionHistory problemRevision="duplicate-check-v1" />
+--- a/apps/web/src/features/Account.tsx
++++ b/apps/web/src/features/Account.tsx
+@@ -1,6 +1,7 @@
+ import { useToastNotice } from "../hooks/useToastNotice";
+ import { useEffect, useRef, useState } from "react";
+-import { Link, useLocation } from "react-router-dom";
++import { useLocation } from "react-router-dom";
++import { NavigationLink as Link } from "../components/NavigationLink";
+ import {
+   collection,
+   query,
+--- a/apps/web/src/features/learner/ProgressDashboard.tsx
++++ b/apps/web/src/features/learner/ProgressDashboard.tsx
+@@ -1,5 +1,5 @@
+ import { useEffect, useRef, useState } from "react";
+-import { Link } from "react-router-dom";
++import { NavigationLink as Link } from "../../components/NavigationLink";
+ import { useSession } from "../../session";
+ import { auth } from "../../firebase";
+ import { text, useLanguage } from "../../i18n";
+--- a/apps/web/src/features/learner/PracticeProgressList.tsx
++++ b/apps/web/src/features/learner/PracticeProgressList.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from "react";
+-import { Link } from "react-router-dom";
++import { NavigationLink as Link } from "../../components/NavigationLink";
+ import BookmarkButton from "../../components/BookmarkButton";
+ import { text, useLanguage } from "../../i18n";
+ import {
+--- a/apps/web/src/features/learner/ReviewQueue.tsx
++++ b/apps/web/src/features/learner/ReviewQueue.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from "react";
+-import { Link } from "react-router-dom";
++import { NavigationLink as Link } from "../../components/NavigationLink";
+ import { text, useLanguage } from "../../i18n";
+ import {
+   problemsFor,
+--- a/apps/web/src/features/learner/LegacyProgress.tsx
++++ b/apps/web/src/features/learner/LegacyProgress.tsx
+@@ -1,6 +1,6 @@
+ import { trackAction, trackOutcome } from "../../analytics";
+ import { useRef, useState } from "react";
+-import { Link } from "react-router-dom";
++import { NavigationLink as Link } from "../../components/NavigationLink";
+ import { text, useLanguage } from "../../i18n";
+ import {
+   learningTopics,
+--- a/apps/web/src/studio/PublicContent.tsx
++++ b/apps/web/src/studio/PublicContent.tsx
+@@ -17,7 +17,7 @@
+   type QueryDocumentSnapshot,
+ } from "firebase/firestore";
+ import { useParams } from "react-router-dom";
+-import { Link } from "react-router-dom";
++import { NavigationLink as Link } from "../components/NavigationLink";
+ import { db } from "../firebase";
+ import { useLanguage, text } from "../i18n";
+ import {
+@@ -160,13 +160,9 @@
+         <Link className="brand" to="/">
+           <Brand />
+         </Link>
+-        <Link to={value.input.kind === "challenge" ? "/practice" : "/roadmaps"}>
+-          {t(
+-            value.input.kind === "challenge"
+-              ? text("← Luyện tập", "← Practice")
+-              : text("← Lộ trình", "← Roadmaps"),
+-          )}
+-        </Link>
++        {value.input.kind !== "challenge" && (
++          <Link to="/roadmaps">{t(text("← Lộ trình", "← Roadmaps"))}</Link>
++        )}
+       </nav>
+       <ContentView
+         input={value.input}
+--- a/apps/web/src/studio/PublicSiteConfig.tsx
++++ b/apps/web/src/studio/PublicSiteConfig.tsx
+@@ -1,6 +1,6 @@
+ import { useEffect, useState } from "react";
+ import { getDocFromServer, doc } from "firebase/firestore";
+-import { Link } from "react-router-dom";
++import { NavigationLink as Link } from "../components/NavigationLink";
+ import {
+   siteConfig,
+   type SiteConfig,
+--- a/apps/web/src/studio/StudioCatalog.tsx
++++ b/apps/web/src/studio/StudioCatalog.tsx
+@@ -1,5 +1,5 @@
+ import { useEffect, useState } from "react";
+-import { Link } from "react-router-dom";
++import { NavigationLink as Link } from "../components/NavigationLink";
+ import { useLanguage } from "../i18n";
+ import type {
+   StudioInput,
+--- a/apps/web/src/components/SiteChrome.tsx
++++ b/apps/web/src/components/SiteChrome.tsx
+@@ -5,6 +5,7 @@
+ import { useEffect, useRef, useState } from "react";
+ import { Link, NavLink, useLocation } from "react-router-dom";
+ import { useLanguage, text } from "../i18n";
++import { isPracticePath } from "./NavigationLink";
+ const links = [
+   ["/roadmaps", text("Lộ trình", "Roadmaps")],
+   ["/projects", text("AI Builder", "AI Builder")],
+@@ -23,7 +24,7 @@
+   const menuTrigger = useRef<HTMLButtonElement>(null);
+   const config = usePublicSiteConfig();
+   const primaryLinks = config
+-    ? config.navigation.filter((n) => n.path !== "/practice").map(
++    ? config.navigation.filter((n) => !isPracticePath(n.path)).map(
+         (n) =>
+           [
+             n.path,
+--- /dev/null
++++ b/apps/web/src/components/NavigationLink.tsx
+@@ -0,0 +1,21 @@
++import { Link, useResolvedPath, type LinkProps } from "react-router-dom";
++
++/** Practice stays directly addressable, but is no longer a navigation destination. */
++export function isPracticePath(pathname: string): boolean {
++  const path = pathname.split(/[?#]/, 1)[0] ?? "";
++  try {
++    return /^\/practice(?:\/|$)/i.test(decodeURIComponent(path));
++  } catch {
++    return /^\/practice(?:\/|$)/i.test(path);
++  }
++}
++
++/** Preserve descriptive titles; omit action-only controls for Practice destinations. */
++export function NavigationLink({ children, ...props }: LinkProps) {
++  const resolved = useResolvedPath(props.to, { relative: props.relative });
++  if (isPracticePath(resolved.pathname)) {
++    if (props.className?.split(/\s+/).includes("button")) return null;
++    return <span className={props.className}>{children}</span>;
++  }
++  return <Link {...props}>{children}</Link>;
++}
+--- /dev/null
++++ b/tests/unit/navigation-links.test.ts
+@@ -0,0 +1,33 @@
++import { createElement } from "react";
++import { describe, expect, it } from "vitest";
++import { renderToStaticMarkup } from "react-dom/server";
++import { MemoryRouter } from "react-router-dom";
++import { NavigationLink, isPracticePath } from "../../apps/web/src/components/NavigationLink";
++
++function render(to: string | { pathname: string }, className?: string, initial = "/") {
++  return renderToStaticMarkup(
++    createElement(MemoryRouter, { initialEntries: [initial] },
++      createElement(NavigationLink, { to, className, onClick: () => { throw new Error("Unexpected navigation"); } }, "Problem title")),
++  );
++}
++
++describe("Practice navigation removal", () => {
++  it.each(["/practice", "/practice/", "/practice/peak-requests", "/practice?track=dsa", "/PRACTICE/test", "/%70ractice/test"])("keeps %s descriptive and non-interactive", path => {
++    expect(isPracticePath(path)).toBe(true);
++    expect(render(path)).toBe("<span>Problem title</span>");
++  });
++  it("covers object destinations and relative links inside Practice", () => {
++    expect(render({ pathname: "/practice/test" })).toBe("<span>Problem title</span>");
++    expect(render("practice/other")).not.toContain("<a");
++  });
++  it("omits action-only buttons instead of leaving dead controls", () => {
++    expect(render("/practice/test", "button primary")).toBe("");
++  });
++  it.each(["/roadmaps/dsa", "/progress", "/published/version", "/practice-guide"])("preserves %s navigation", path => {
++    expect(render(path)).toContain(`href="${path}"`);
++  });
++  it("handles malformed encoding without throwing", () => {
++    expect(isPracticePath("/practice/%invalid")).toBe(true);
++    expect(isPracticePath("/roadmaps/%invalid")).toBe(false);
++  });
++});

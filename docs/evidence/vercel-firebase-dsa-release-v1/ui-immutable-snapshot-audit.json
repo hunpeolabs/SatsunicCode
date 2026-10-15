@@ -1,0 +1,31 @@
+{
+  "observedAt": "2026-10-14T19:58:33.900966+00:00",
+  "scope": "Local immutable actual-app snapshot; synthetic backend, no production/provider proof",
+  "snapshot": "/private/tmp/feedcode-dsa-sdk-z4Xe9V",
+  "resultSha256": "b00227a63f85bed16d64c272b692e7a63ea80ef62fe975e1a95f9e05086232d8",
+  "stats": {
+    "startTime": "2026-10-14T19:52:37.831Z",
+    "duration": 63980.114,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "backend": {
+    "fileCount": 47,
+    "snapshotHashMismatches": [],
+    "currentSourceDrift": [
+      "functions/src/execution/run-submit-worker.ts",
+      "functions/src/execution/performance.ts",
+      "tests/e2e/dsa-published-sdk-runtime.cjs"
+    ],
+    "manifestSha256": "7491e025bb37e8c8cef737942213d04728f064d05ea32caf2af698b54f334167"
+  },
+  "compiledFixtureMatches": true,
+  "app": {
+    "fileCount": 309,
+    "snapshotHashMismatches": [],
+    "currentSourceDrift": [],
+    "manifestSha256": "35444994ccf3a3ff935aaf7313cf41e361f38b3ae8e6647177404d0001d164f8"
+  }
+}

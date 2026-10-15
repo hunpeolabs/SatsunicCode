@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-14T20:19:30.099057+00:00",
+  "status": "NO_ACTIVE_UI_PRESENTATION_EDITS",
+  "presentationOwnership": "Released bounded pending/status markup to approved loading lane; no current conflict",
+  "sourceHashes": {
+    "apps/web/src/features/workspace/PublishedDsaReader.tsx": "c8d7d784ae073c76429bac1a5731a2a2221b0c4688d167889825d94510915c92",
+    "apps/web/src/features/workspace/AuthoredDsaWorkspace.tsx": "4f98cc304e1c1650629181dbd4bfaa9ee3aab8bbfae9b637b374b8a607cb6546",
+    "apps/web/src/features/workspace/PublishedDsaWorkspace.tsx": "af59d6a08a930b836ec63987bf58a2305463701500de94d5be6930a7ed159dbc",
+    "apps/web/src/features/workspace/DsaExecutionPanel.tsx": "d44c3f5a2cde860addc9fe421ea86dda428f81dcef6882539881ceb92ef14fc9"
+  },
+  "boundaries": [
+    "No session/callable/archive/state/persistence/provider changes",
+    "Keep Cancel/Check result/editor/owner-context boundaries intact",
+    "Keep valid opaque Monaco URI fix",
+    "Loading text change requires new product-content/in-context validation"
+  ],
+  "evidence": "Previous12case copiedsnapshot remains historical until loading integration/finalcandidate checks; do not call old UI hashes current"
+}

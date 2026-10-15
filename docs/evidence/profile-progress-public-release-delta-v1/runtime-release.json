@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-10-14T18:42:32.230603+00:00",
+  "status": "RELEASED",
+  "ports": {
+    "28601": "CLOSED_FREE_BIND_VERIFIED",
+    "28611": "CLOSED_FREE_BIND_VERIFIED",
+    "28612": "CLOSED_FREE_BIND_VERIFIED",
+    "28613": "CLOSED_FREE_BIND_VERIFIED",
+    "28614": "CLOSED_FREE_BIND_VERIFIED",
+    "28615": "CLOSED_FREE_BIND_VERIFIED",
+    "28616": "CLOSED_FREE_BIND_VERIFIED",
+    "28617": "CLOSED_FREE_BIND_VERIFIED"
+  },
+  "stoppedSessions": [
+    25240,
+    59645
+  ],
+  "scope": "Only own Vite and demo emulator; shared runtimes untouched",
+  "productionWrites": 0,
+  "stopExitCodes": {
+    "25240": 1,
+    "59645": 0
+  },
+  "shutdownEvidence": "Vite ended after requested SIGINT (exit1); Firebase emulator reports graceful shutdown (exit0); every owned port bind-verified free"
+}
