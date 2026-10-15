@@ -2,18 +2,18 @@
   "schema_version": 1,
   "task_id": "FIRST-PRODUCTION-RELEASE",
   "status": "BLOCKED",
-  "observedAt": "2026-10-15T01:49:46.020602+00:00",
+  "observedAt": "2026-10-15T02:00:22.115890+00:00",
   "overallReview": "BLOCKED_NOT_READY",
   "providerQualification": "ATTEMPTED_NOT_PASSED",
   "applicationDeployment": "NOT_RUN",
   "currentOperatorCheckpoint": {
-    "observedAt": "2026-10-15T01:49:46.020602+00:00",
-    "aggregateDecision": "BLOCKED_BOOTSTRAP_COMMAND_RESULT_AND_FULL_QUALIFICATION",
+    "observedAt": "2026-10-15T02:00:22.115890+00:00",
+    "aggregateDecision": "BLOCKED_BOOTSTRAP_PENDING_EXHAUSTED_AND_REGISTRY_TOKEN_EXCHANGE400",
     "r4": "CREATE_ASSOCIATION_PASS_START_FAILED_BEFORE_INPUT",
     "actualStartCause": "UNKNOWN",
-    "cleanup": "ADMISSION_CLOSED_BOTH_SLOTS_FREE_NO_NEW_SESSION",
+    "cleanup": "PROVIDER_STOPPED_BOTH_SLOTS_FREE_BOTH_FLAGS_FALSE",
     "bothAdmissionFlags": false,
-    "retainedConsumedHoldMicroUsd": 500000,
+    "retainedConsumedHoldMicroUsd": 600000,
     "r3Slot": "FREE_CAPACITY_ONLY_RECOVERY_READBACK_VERIFIED",
     "diagnosticSourceSealSha256": "27d7ece2ddfa62fe22a3a0bbb14635a016f1adb7e811f270e0dfaf3cb5294990",
     "diagnosticLocalTests": "119/119_NOT_PROVIDER",
@@ -25,7 +25,7 @@
     "capacityRecoveryExecution": "PASS_RESERVATION_LEDGER_AUTHORITY_HASHES_UNCHANGED",
     "r5": "CREATE_PASS_START_HTTP400_NO_INPUT",
     "r5ProviderCode": "UNRECOGNIZED_REDACTED",
-    "monthlyAndQualificationLedgerRevision": 5,
+    "monthlyAndQualificationLedgerRevision": 6,
     "spentMicroUsd": 0,
     "r5TotalOperatorMs": 15735.94325,
     "r5FinalCost": "NOT_RECONCILED",
@@ -44,12 +44,19 @@
     "bootstrapApproval": "CONSUMED_ONE_USE_NO_SECOND_VM",
     "bootstrapTotalOperatorMs": 17661.598417,
     "observationCaseId": "40a690f5-309b-49ce-bccd-eb68ad52c57e",
-    "observationInvocation": "BLOCKED_AT_RESERVE_NO_RESERVATION_CAPACITY_SESSION",
-    "observationSourceSealSha256": "201856005390921d940d1b9f48fbad11dd1a14a0ca45a9db9f6502c1a9cb9bdc",
-    "observationOneUseApproval": "CREATED_NO_RETRY",
+    "observationInvocation": "RECOVERY_CREATE_PASS_START_ACK_FOUR_VERIFIED_PENDING_STOP_ACK",
+    "observationSourceSealSha256": "feb701790cdd0881d050f26e3034e493cc6341c03d9e3bd59d81765e0e2bb7da",
+    "observationOneUseApproval": "ORIGINAL_IMMUTABLE_RECOVERY_CONSUMED_NO_FURTHER_VM",
     "qualificationAllInLimitMicroUsd": 5000000,
     "qualificationComputeSubcapMicroUsd": 4500000,
-    "observationAdmissionDefect": "COMBINED_AUTHORITY_HASH_CHANGED_WITHOUT_LIABILITY_COVERAGE_HASH_REBIND"
+    "observationAdmissionDefect": "COMBINED_AUTHORITY_HASH_CHANGED_WITHOUT_LIABILITY_COVERAGE_HASH_REBIND",
+    "observationFailure": "PENDING_EXHAUSTED",
+    "observationRootCgroup": "NOT_VERIFIED",
+    "observationCommandGets": 4,
+    "observationFileReads": 0,
+    "observationTotalOperatorMs": 22523.542166,
+    "mainControlPlaneCommit": "bbd4fad06ada687cfdccb06d9e7358b9a85a255c",
+    "registry": "TOKEN_EXCHANGE_HTTP400_MANIFESTS_NOT_READ"
   },
   "currentEvidence": [
     "r3-capacity-recovery-review.json",
@@ -76,7 +83,14 @@
     "bootstrap-probe-close-readback.json",
     "../vercel-firebase-dsa-release-v1/bootstrap-probe-607e8e8d-b4bd-4e06-8dbd-565bee9d95b4.json",
     "bootstrap-observation-reserve-reconciliation.json",
-    "bootstrap-observation-close-readback.json"
+    "bootstrap-observation-close-readback.json",
+    "bootstrap-precreate-recovery-provider-detail-readback.json",
+    "bootstrap-precreate-recovery-financial-readback.json",
+    "bootstrap-precreate-recovery-close-readback.json",
+    "bootstrap-observation-admission-replay.json",
+    "../vercel-firebase-dsa-release-v1/bootstrap-probe-40a690f5-309b-49ce-bccd-eb68ad52c57e-precreate-recovery.json",
+    "vcr-staged-commit.json",
+    "vcr-diagnostics-candidate.json"
   ],
   "review_cycles": [
     {
@@ -123,10 +137,16 @@
       "finding": "Operator lowered combined cap without rebinding coverage externalReservationEvidenceHash; fail-closed reserve prevented creation; guard already created",
       "evidence": "bootstrap-observation-reserve-reconciliation.json",
       "fix": "Both flags closed; no automatic retry; recovery plan pending"
+    },
+    {
+      "cycle": "PRECREATE_RECOVERY_ACTUAL_1",
+      "decision": "SCOPED_CLEANUP_READBACK_PASS_AGGREGATE_BLOCKED",
+      "fix": "Coverage hash rebound and actual requirePaidAdmission passed before admission; original guard immutable, append-only recovery consumed",
+      "actual": "Four verified pending polls; root/cgroup not verified; stopped/free/closed and600000held revision6 confirmed"
     }
   ],
   "remaining": [
-    "Review exact pre-reserve recovery without resetting one-use guard; correct liability coverage hash binding before any further entry",
+    "Diagnose actual four verified PENDING results without further command reads or paid VM; verify official VCR token exchange contract",
     "Native immutable image readiness and access reconciliation",
     "Full actual correctness/isolation/recovery/performance qualification",
     "Authenticated Auth/AppCheck/editorial/business acceptance and paired publication",

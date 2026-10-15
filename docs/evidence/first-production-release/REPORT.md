@@ -1,6 +1,12 @@
 # First production release: current checkpoint
 
-Status: **BLOCKED / NOT_READY**. Target: production-only `satsuniccode`, Firebase + Vercel Sandbox. Gemini and new AI Builder Workspace remain deferred. No main push, application deployment or public DSA activation in this continuation.
+Status: **BLOCKED / NOT_READY**. Target: production-only `satsuniccode`, Firebase + Vercel Sandbox. Gemini and new AI Builder Workspace remain deferred. Only separately approved manual registry workflow commits were pushed to main; no application deployment or public DSA activation occurred.
+
+## Current checkpoint — 2026-10-15 02:00 UTC
+
+Same-case reviewed pre-CREATE recovery ran the one approved VM: CREATE passed, START acknowledged, four actual command GETs verified PENDING at208/3157/6178/10170ms. PENDING_EXHAUSTED, exit UNKNOWN, zero file reads/input/public writes. Root/cgroup remains NOT_VERIFIED. STOP acknowledged; exact provider metadata readback confirms stopped without resume. Both slots FREE and both admission flags FALSE. Monthly and qualification ledgers held600000microUSD/spent0/revision6; final costs unreconciled. Original approval guard remains immutable, append-only recovery guard consumed; no further VM or extra command read authorized. Operator22.523542166seconds includes cleanup and is not learner latency.
+
+Main now contains only the separately human-approved manual registry control-plane commits9102b544 andbbd4fad. Application release source has NOT been pushed/deployed. Actual registry run38668595110 failed TOKEN_EXCHANGE HTTP400; manifests were not verified. Full production release remains BLOCKED/NOT_READY.
 
 ## Completed and verified
 

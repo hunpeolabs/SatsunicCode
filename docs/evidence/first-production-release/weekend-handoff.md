@@ -1,3 +1,11 @@
+## Current checkpoint — 2026-10-15 02:00 UTC
+
+Same-case reviewed pre-CREATE recovery ran the one approved VM: CREATE passed, START acknowledged, four actual command GETs verified PENDING at208/3157/6178/10170ms. PENDING_EXHAUSTED, exit UNKNOWN, zero file reads/input/public writes. Root/cgroup remains NOT_VERIFIED. STOP acknowledged; exact provider metadata readback confirms stopped without resume. Both slots FREE and both admission flags FALSE. Monthly and qualification ledgers held600000microUSD/spent0/revision6; final costs unreconciled. Original approval guard remains immutable, append-only recovery guard consumed; no further VM or extra command read authorized. Operator22.523542166seconds includes cleanup and is not learner latency.
+
+Main now contains only the separately human-approved manual registry control-plane commits9102b544 andbbd4fad. Application release source has NOT been pushed/deployed. Actual registry run38668595110 failed TOKEN_EXCHANGE HTTP400; manifests were not verified. Full production release remains BLOCKED/NOT_READY.
+
+## Historical checkpoints — superseded above
+
 # Current bootstrap checkpoint
 
 Approved one-use probe CREATE PASS / START ACK / COMMAND_READ FAILED, exit UNKNOWN, four GETs, zero file reads/learner inputs. Root/cgroup NOT_VERIFIED. STOP ACK and exact stopped readback. Both slots FREE/admission FALSE; both ledgers held500000microUSD/spent0/revision5. Final billing unreconciled. One-use approval consumed; no second VM under it. Full release remains BLOCKED/NOT_READY; no main push or application deployment. See REPORT.md and bootstrap-probe financial/provider readbacks.
