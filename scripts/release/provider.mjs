@@ -107,7 +107,7 @@ export async function deployIndexes(root) {
     await readFile(path.join(root, "firestore.indexes.json"), "utf8"),
   );
   const existing = await listAll(
-    `${fsBase}/collectionGroups/-/indexes?pageSize=100`,
+    `${fsBase}/collectionGroups/-/indexes`,
     "indexes",
   );
   for (const desired of spec.indexes) {
@@ -148,7 +148,7 @@ export async function verifyIndexes(root) {
   );
   await waitFor(
     async () =>
-      listAll(`${fsBase}/collectionGroups/-/indexes?pageSize=100`, "indexes"),
+      listAll(`${fsBase}/collectionGroups/-/indexes`, "indexes"),
     (rows) =>
       spec.indexes.every((index) =>
         rows.some(
