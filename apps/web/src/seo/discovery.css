@@ -29,13 +29,8 @@
   max-width: 80rem;
   margin: 2rem auto;
   padding: 1rem;
-  border-top: 1px solid #52645e;
 }
-.discovery-overview > summary {
-  cursor: pointer;
-}
-.discovery-content a:focus-visible,
-.discovery-overview > summary:focus-visible {
+.discovery-content a:focus-visible {
   outline: 2px solid #5ee6ac;
   outline-offset: 4px;
 }

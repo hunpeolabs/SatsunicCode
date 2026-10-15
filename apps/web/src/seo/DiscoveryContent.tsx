@@ -7,7 +7,6 @@ import "./discovery.css";
 export function DiscoveryOverview() {
   const { pathname } = useLocation(),
     doc = useDiscovery();
-  const { t } = useLanguage();
   if (
     !doc ||
     !["/", "/roadmaps", "/roadmaps/dsa", "/projects"].includes(pathname) ||
@@ -15,17 +14,10 @@ export function DiscoveryOverview() {
   )
     return null;
   return (
-    <details className="discovery-overview">
-      <summary>
-        {t(
-          text(
-            "Bài đọc và thông tin lộ trình",
-            "Reading and roadmap information",
-          ),
-        )}
-      </summary>
-      <div dangerouslySetInnerHTML={{ __html: renderContent(doc, "h2") }} />
-    </details>
+    <div
+      className="discovery-overview"
+      dangerouslySetInnerHTML={{ __html: renderContent(doc, "h2") }}
+    />
   );
 }
 export default function DiscoveryGuide() {
