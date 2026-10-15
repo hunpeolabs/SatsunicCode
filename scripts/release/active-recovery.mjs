@@ -17,7 +17,7 @@ import { discoverInvokerMapping } from "./recovery-invoker-map.mjs";
 import { invokerPolicy, policyShape } from "./invoker-policy.mjs";
 import { validateEventDestination } from "./event-destination.mjs";
 export const ACTIVE_RECORD_SHA256 =
-  "5044d2fd7973a4ed16ed4468781a4062af0c2c03822bea107e59fc5d3a6ada32";
+  "0cefa13a0cf8af55d7670fd114a5ce0c2b4e1de20dd0e9b5baf9c2da99a332e6";
 const handles = new WeakSet();
 export function requireActiveRecovery(value) {
   assert(handles.has(value), "ACTIVE_RECOVERY_HANDLE_REQUIRED");
@@ -38,7 +38,14 @@ export async function loadActiveRecord(root) {
 }
 export const activeFunctionProjection = (f) => ({
   ...functionProjection(f),
-  eventTrigger: f.eventTrigger,
+  eventTrigger: f.eventTrigger
+    ? {
+        ...f.eventTrigger,
+        eventFilters: [...(f.eventTrigger.eventFilters ?? [])].sort((a, b) =>
+          canonical(a).localeCompare(canonical(b)),
+        ),
+      }
+    : undefined,
   labels: f.labels,
 });
 export const runProjection = (r) => ({

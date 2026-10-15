@@ -287,3 +287,59 @@ for (const [name, mutate] of [
       validateActiveJournal(x.r, x.s, x.run, x.artifact, x.files),
     );
   });
+
+test("CF embedded event filters are order independent while content and duplicates remain bound", () => {
+  const s = read("./fixtures/active-bootstrap-control-plane.json"),
+    r = {
+      ...record,
+      resources: activeRows(s),
+      snapshotDigest: activeSnapshotDigest(s),
+    };
+  const worker = s.functions.find((f) =>
+    f.name.endsWith("/dispatchDsaExecutionV1"),
+  );
+  worker.eventTrigger.eventFilters.reverse();
+  validateActiveInventory(r, s, fixture.manifest);
+  worker.eventTrigger.eventFilters[0].value += "-foreign";
+  strict.throws(
+    () => validateActiveInventory(r, s, fixture.manifest),
+    /SNAPSHOT_DRIFT/,
+  );
+  worker.eventTrigger.eventFilters[0].value =
+    worker.eventTrigger.eventFilters[0].value.replace(/-foreign$/, "");
+  worker.eventTrigger.eventFilters.push({
+    ...worker.eventTrigger.eventFilters[0],
+  });
+  strict.throws(
+    () => validateActiveInventory(r, s, fixture.manifest),
+    /SNAPSHOT_DRIFT/,
+  );
+});
+
+test("normalization does not mutate metadata; attribute/operator/add/remove changes deny", () => {
+  const s = read("./fixtures/active-bootstrap-control-plane.json"),
+    before = structuredClone(s);
+  const r = {
+    ...record,
+    resources: activeRows(s),
+    snapshotDigest: activeSnapshotDigest(s),
+  };
+  strict.deepEqual(s, before);
+  const worker = s.functions.find((f) =>
+    f.name.endsWith("/dispatchDsaExecutionV1"),
+  );
+  const original = structuredClone(worker.eventTrigger.eventFilters);
+  for (const change of [
+    (filters) => (filters[0].attribute += "-foreign"),
+    (filters) => (filters[0].operator = "foreign"),
+    (filters) => filters.push({ attribute: "foreign", value: "foreign" }),
+    (filters) => filters.pop(),
+  ]) {
+    worker.eventTrigger.eventFilters = structuredClone(original);
+    change(worker.eventTrigger.eventFilters);
+    strict.throws(
+      () => validateActiveInventory(r, s, fixture.manifest),
+      /SNAPSHOT_DRIFT/,
+    );
+  }
+});
