@@ -353,7 +353,7 @@ jobs:
   bootstrap-qualification:
     name: Issue approved closed-bootstrap evidence without deployment
     needs: [verify, candidate, policy]
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.policy.outputs.mode == 'bootstrap' && inputs.stage == 'qualify-bootstrap'
+    if: always() && !cancelled() && needs.verify.result == 'success' && needs.candidate.result == 'success' && needs.policy.result == 'success' && (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.policy.outputs.mode == 'bootstrap' && inputs.stage == 'qualify-bootstrap')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: production
@@ -419,7 +419,7 @@ jobs:
   production:
     name: Deploy and verify all production components
     needs: [verify, candidate, policy]
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && needs.policy.outputs.mode == 'automatic') || (github.event_name == 'workflow_dispatch' && needs.policy.outputs.mode == 'bootstrap' && inputs.stage == 'deploy-bootstrap'))
+    if: always() && !cancelled() && needs.verify.result == 'success' && needs.candidate.result == 'success' && needs.policy.result == 'success' && (github.ref == 'refs/heads/main' && ((github.event_name == 'push' && needs.policy.outputs.mode == 'automatic') || (github.event_name == 'workflow_dispatch' && needs.policy.outputs.mode == 'bootstrap' && inputs.stage == 'deploy-bootstrap')))
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     environment: production

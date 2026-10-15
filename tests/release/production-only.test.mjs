@@ -409,6 +409,11 @@ test("workflow has a nondeploying issuer and an explicit same-source bootstrap d
   );
   const eligible = (condition, event, mode, stage, ref = "refs/heads/main") => {
     const replaced = condition
+      .replaceAll("always()", "true")
+      .replaceAll("cancelled()", "false")
+      .replaceAll("needs.verify.result", JSON.stringify("success"))
+      .replaceAll("needs.candidate.result", JSON.stringify("success"))
+      .replaceAll("needs.policy.result", JSON.stringify("success"))
       .replaceAll("github.event_name", JSON.stringify(event))
       .replaceAll("github.ref", JSON.stringify(ref))
       .replaceAll("needs.policy.outputs.mode", JSON.stringify(mode))
