@@ -1,0 +1,117 @@
+{
+  "task_id": "PRODUCTION-ENVIRONMENT-V1",
+  "date": "2026-10-14",
+  "status": "IMPLEMENTED_NOT_DEPLOYED",
+  "provider": {
+    "firebase_sdk_and_hosting_public_config": "PASSED",
+    "functions_list_gcloud": 0,
+    "functions_list_firebase": 0,
+    "secret_payload_read": false,
+    "github_environment_readback": {
+      "status": "PASSED",
+      "count": 24,
+      "names": [
+        "COMMUNITY_PROGRESS_ENABLED",
+        "LEARNER_PROGRESS_ENABLED",
+        "PRODUCTION_CONFIG_SHA256",
+        "PRODUCTION_FUNCTIONS_BASELINE",
+        "PRODUCTION_SOURCE_CONTRACT_JSON",
+        "RECAPTCHA_ALLOWED_HOSTS",
+        "RECAPTCHA_CHALLENGE_SITE_KEY",
+        "RECAPTCHA_LIVE_ENABLED",
+        "RECAPTCHA_MODE",
+        "RECAPTCHA_MONTHLY_LIMIT",
+        "RECAPTCHA_SCORE_SITE_KEY",
+        "RECAPTCHA_THRESHOLD",
+        "STUDIO_ENABLED",
+        "VITE_FIREBASE_ANALYTICS_REVIEWED",
+        "VITE_FIREBASE_API_KEY",
+        "VITE_FIREBASE_APPCHECK_SITE_KEY",
+        "VITE_FIREBASE_APP_ID",
+        "VITE_FIREBASE_ENV",
+        "VITE_FIREBASE_MEASUREMENT_ID",
+        "VITE_FIREBASE_STORAGE_BUCKET",
+        "VITE_GOOGLE_CLIENT_ID",
+        "VITE_RECAPTCHA_CHALLENGE_SITE_KEY",
+        "VITE_RECAPTCHA_ENABLED",
+        "VITE_RECAPTCHA_SCORE_SITE_KEY"
+      ],
+      "branch": "main",
+      "values_match": true
+    }
+  },
+  "checks": {
+    "node_tests": "PASSED: 8 tests including missing/invalid/drift, source override, .env isolation, Vite config isolation and failure cleanup",
+    "node_syntax": "PASSED",
+    "actionlint": "PASSED",
+    "diff_whitespace": "PASSED",
+    "real_application_build": {
+      "status": "PASSED",
+      "files": 88,
+      "configuration": "2678e4c316f2d78997e0dc50921abfe146d48c9c91fc1eb798ede263d2588d4c",
+      "sourceContract": "4926dd2e71b954a9c9348a4ea9162db72c36ee3ffacb42900d16ca69b36e4595",
+      "hostingPublicConfigMatch": true,
+      "localAppCheckOverrideAbsent": true,
+      "deployment": "NOT_RUN"
+    },
+    "remote_main_source_parity": "BLOCKED: current production Analytics absent on remote main",
+    "deployment": "NOT_RUN: expressly prohibited"
+  },
+  "review_cycles": [
+    {
+      "cycle": 1,
+      "status": "CHANGES_REQUESTED",
+      "findings": [
+        {
+          "id": "R1",
+          "severity": "medium",
+          "issue": "Post-build consumer changes and failed-build output could retain a stale candidate",
+          "fix": "Revalidate source after build; remove incomplete output on failure; restore process env",
+          "verification": "Real Vite success/failure tests passed after fix"
+        },
+        {
+          "id": "R2",
+          "severity": "medium",
+          "issue": "Ambient VITE variables could leak into direct API builds",
+          "fix": "Sanitize all ambient VITE env during isolated build, reject unknown inputs",
+          "verification": "Ambient and .env conflict integration test passed"
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "status": "PASSED",
+      "dimensions": {
+        "requirement_match": "PASSED for scoped environment configuration and preparation workflow; activation remains pending PR merge",
+        "security": "PASSED: public configuration only, zero secret payload access, no deploy permissions or command, main-only Environment",
+        "code_quality": "PASSED: Node 22 ESM; no dependency changes; source/schema and workflow checks",
+        "failure_paths": "PASSED: missing/malformed config, valid wrong identity, source drift, backend activation, unsupported scope, build failure and cleanup",
+        "error_handling": "PASSED: variable names only in errors; output cleanup and env restoration; no retry or automatic baseline renewal",
+        "production_readiness": "NOT_READY: deliberate remote parity and Functions baseline blockers; no deployment claim",
+        "trade_offs": "PASSED: conservative full consumer-file pinning requires review for unrelated changes"
+      }
+    }
+  ],
+  "profiles": [
+    "universal",
+    "typescript-javascript",
+    "devops",
+    "infrastructure"
+  ],
+  "product_language": "NOT_APPLICABLE: no application/UI strings changed",
+  "git": {
+    "workspace_head": "6af34c133f01e566d25f0cd0142cc2e4c3eea3df",
+    "remote_main_base": "d72dfb0605416752da8590206e33a932a673e9c0",
+    "worktree": "dirty shared workspace preserved; only listed new files published"
+  },
+  "source_hashes": {
+    ".github/workflows/production-config.yml": "73437926639ec56a5e473c2c41721d093389f57da50884302b1bedaa8d9cb38d",
+    "scripts/production-config.mjs": "036deae7421835052322608a4558db80fc28764e1acf61d363d60119da1cae6a",
+    "scripts/production-config.test.mjs": "a364f2d5658d15c6586f404246624caad07003dfeb98c03ee3f920ed4d631b5f",
+    "docs/production-environment.md": "668d17e3188ac5dbc81638ed2abaa6af6b98e9304413d7fd7f89065232d31713",
+    "docs/plans/production-environment-v1.md": "3f85fb73c81ca0f54a2e0df8f8c3fa18341ead0d9ad1dc70a9a6a9a78a18bade"
+  },
+  "memory_candidates": "None",
+  "token_usage": "Unavailable",
+  "actual_cost": "Unavailable"
+}
