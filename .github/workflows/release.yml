@@ -359,6 +359,7 @@ jobs:
     environment: production
     permissions:
       contents: read
+      actions: read
       id-token: write
       attestations: write
     env:
@@ -428,6 +429,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: read
+      actions: read
       id-token: write
       attestations: write
     env:

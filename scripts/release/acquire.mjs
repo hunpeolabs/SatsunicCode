@@ -1,3 +1,4 @@
+import { githubRead } from "./github-read.mjs";
 import {
   mkdtemp,
   mkdir,
@@ -58,21 +59,15 @@ export async function acquireEvidence(
     artifactId: Number(selectors.RELEASE_PROOF_ARTIFACT_ID),
     revision: selectors.RELEASE_PROOF_REVISION,
   });
-  const api = async (endpoint) =>
-    JSON.parse(
-      (
-        await executePort("gh", ["api", endpoint], {
-          encoding: "utf8",
-          timeout: 30000,
-          maxBuffer: 1024 * 1024,
-        })
-      ).stdout,
-    );
+  const api = async (endpoint, phase) =>
+    JSON.parse((await githubRead(endpoint, phase, {}, executePort)).stdout);
   const run = await api(
       `repos/${policy.repository}/actions/runs/${reference.runId}`,
+      "PROOF_RUN",
     ),
     artifact = await api(
       `repos/${policy.repository}/actions/artifacts/${reference.artifactId}`,
+      "PROOF_ARTIFACT",
     );
   validateProofMetadata(reference, policy, run, artifact);
   await mkdir(destination, { recursive: false });
@@ -82,13 +77,11 @@ export async function acquireEvidence(
       artifact.size_in_bytes <= 3 * 1024 * 1024,
     "PROOF_ARCHIVE_SIZE_FORBIDDEN",
   );
-  const { stdout: bytes } = await executePort(
-    "gh",
-    [
-      "api",
-      `repos/${policy.repository}/actions/artifacts/${reference.artifactId}/zip`,
-    ],
+  const { stdout: bytes } = await githubRead(
+    `repos/${policy.repository}/actions/artifacts/${reference.artifactId}/zip`,
+    "PROOF_ARCHIVE",
     { encoding: "buffer", timeout: 30000, maxBuffer: 4 * 1024 * 1024 },
+    executePort,
   );
   const archive = path.join(path.dirname(destination), "proof.zip");
   await writeFile(archive, bytes, { mode: 0o600 });

@@ -1,5 +1,4 @@
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { githubRead } from "./github-read.mjs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { request, listAll, currentHosting, ruleRelease } from "./provider.mjs";
@@ -25,17 +24,8 @@ import {
   evidenceDir,
   safeCode,
 } from "./core.mjs";
-const execute = promisify(execFile);
-const gh = async (endpoint) =>
-  JSON.parse(
-    (
-      await execute("gh", ["api", endpoint], {
-        encoding: "utf8",
-        timeout: 30000,
-        maxBuffer: 1024 * 1024,
-      })
-    ).stdout,
-  );
+const gh = async (endpoint, phase) =>
+  JSON.parse((await githubRead(endpoint, phase)).stdout);
 export const CLOSED_SERVICES = [
   "cloudfunctions",
   "cloudbuild",
@@ -315,6 +305,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       actor = process.env.GITHUB_ACTOR;
     const permission = await gh(
       `repos/${policy.repository}/collaborators/${encodeURIComponent(actor)}/permission`,
+      "ACTOR_PERMISSION",
     );
     const context = {
       repository: process.env.GITHUB_REPOSITORY,
@@ -328,6 +319,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     };
     const jobs = await gh(
       `repos/${policy.repository}/actions/runs/${context.runId}/attempts/${context.runAttempt}/jobs?per_page=100`,
+      "QUALITY_JOBS",
     );
     assert(
       !jobs.total_count || jobs.total_count <= 100,
