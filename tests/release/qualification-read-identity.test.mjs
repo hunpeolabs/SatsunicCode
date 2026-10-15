@@ -157,6 +157,7 @@ test("signing transport rejects other APIs and body shape before credentials", a
 });
 test("pre-auth approval rejects nonadmin, stale quality, missing approval and wrong source binding", async () => {
   const p = await loadPolicy();
+  delete p.scopedActivation;
   const m = {
     project: p.project,
     revision: "a".repeat(40),
@@ -275,6 +276,9 @@ test("pre-auth recovery/pristine selection and source/closed/record denial do no
       ),
     ),
   ).manifest;
+  // Preserve the exact archived closed policy; current scoped admission is separate.
+  delete p.scopedActivation;
+  p.configDigest = m.productionConfigHash;
   const context = {
     repository: p.repository,
     ref: p.ref,

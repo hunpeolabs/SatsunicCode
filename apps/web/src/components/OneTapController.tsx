@@ -6,7 +6,8 @@ import { useAccountControls, useSession } from "../session";
 import { text, useLanguage } from "../i18n";
 export default function OneTapController() {
   const user = useSession(),
-    { ready, failed, promptVersion, suppressed } = useAccountControls(),
+    { ready, failed, promptVersion, suppressed, googlePending } =
+      useAccountControls(),
     { t } = useLanguage();
   const [error, setError] = useState(false);
   const { notify } = useToastNotice();
@@ -15,6 +16,7 @@ export default function OneTapController() {
     if (
       !ready ||
       suppressed ||
+      googlePending ||
       !googleOneTapReady ||
       (user && !user.isAnonymous)
     )
@@ -40,9 +42,18 @@ export default function OneTapController() {
       controller.abort();
       cleanup?.();
     };
-  }, [ready, suppressed, user?.uid, promptVersion]);
+  }, [ready, suppressed, googlePending, user?.uid, promptVersion]);
   useEffect(() => {
-    if (error || failed) notify(t(text("Đăng nhập Google chưa hoàn tất. Bạn có thể thử lại khi lưu bài tập.", "Google sign-in did not complete. You can retry when saving a problem.")), "warning");
+    if (error || failed)
+      notify(
+        t(
+          text(
+            "Chưa đăng nhập được bằng gợi ý Google. Dùng nút đăng nhập để thử lại.",
+            "Google sign-in suggestion did not complete. Use the sign-in button to try again.",
+          ),
+        ),
+        "warning",
+      );
   }, [error, failed, notify, t]);
   return null;
 }

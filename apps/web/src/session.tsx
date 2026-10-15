@@ -4,17 +4,20 @@ import {
   useContext,
   useEffect,
   useState,
+  useRef,
   type ReactNode,
 } from "react";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { auth, authReady } from "./firebase";
-import { stopGoogleAutoSignIn } from "./google-one-tap";
+import { startGooglePopup, stopGoogleAutoSignIn } from "./google-one-tap";
 const Session = createContext<User | null>(null);
 const Controls = createContext({
   ready: false,
   failed: false,
   promptVersion: 0,
   suppressed: false,
+  googlePending: false,
+  googleError: null as "blocked" | "failed" | null,
   requestGoogle: () => {},
   logout: async () => {},
 });
@@ -22,7 +25,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null),
     [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false),
-    [promptVersion, setPromptVersion] = useState(0),
+    [promptVersion] = useState(0),
     [suppressed, setSuppressed] = useState(() => {
       try {
         return (
@@ -32,16 +35,28 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         return false;
       }
     });
+  const pendingRef = useRef(false);
+  const [googlePending, setGooglePending] = useState(false);
+  const [googleError, setGoogleError] = useState<"blocked" | "failed" | null>(
+    null,
+  );
   useEffect(() => {
     let live = true;
     let stop: (() => void) | undefined;
-    let observed = false, signedIn = false;
+    let observed = false,
+      signedIn = false;
     void authReady
       .then(() => {
         if (live)
           stop = onAuthStateChanged(auth, (u) => {
             const next = !!u && !u.isAnonymous;
-            if (observed && !signedIn && next && u?.providerData.some(p => p.providerId === "google.com")) trackOutcome("login", "google");
+            if (
+              observed &&
+              !signedIn &&
+              next &&
+              u?.providerData.some((p) => p.providerId === "google.com")
+            )
+              trackOutcome("login", "google");
             observed = true;
             signedIn = next;
             setUser(u);
@@ -63,13 +78,32 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         failed,
         promptVersion,
         suppressed,
+        googlePending,
+        googleError,
         requestGoogle: () => {
+          if (pendingRef.current || !ready || failed) return;
+          pendingRef.current = true;
+          setGooglePending(true);
+          setGoogleError(null);
           trackAction("login_intent");
-          setSuppressed(false);
+          // A deliberate click must not compete with automatic One Tap.
+          setSuppressed(true);
           try {
-            sessionStorage.removeItem("satsuniccode.one-tap-suppressed");
+            sessionStorage.setItem("satsuniccode.one-tap-suppressed", "true");
           } catch {}
-          setPromptVersion((x) => x + 1);
+          void startGooglePopup(auth)
+            .catch((error: unknown) => {
+              setGoogleError(
+                (error as { code?: string } | null)?.code ===
+                  "auth/popup-blocked"
+                  ? "blocked"
+                  : "failed",
+              );
+            })
+            .finally(() => {
+              pendingRef.current = false;
+              setGooglePending(false);
+            });
         },
         logout: async () => {
           setSuppressed(true);

@@ -78,6 +78,7 @@ export function validateContext(env, admin, main, stage = "verify-components") {
       "verify-components",
       "finish-components",
       "verify-public-release",
+      "release-public-app",
     ].includes(stage) &&
       env.RELEASE_STAGE === stage &&
       env.GITHUB_WORKFLOW_REF ===
@@ -229,7 +230,19 @@ export async function candidateSources(root, m) {
   sources.database = JSON.parse(bytes);
   return sources;
 }
-export async function validateComponents(root, m, transport) {
+export async function validateComponents(
+  root,
+  m,
+  transport,
+  expectedHosting = "sites/satsuniccode/versions/34248b5bc8bc5415",
+) {
+  assert(
+    [
+      "sites/satsuniccode/versions/34248b5bc8bc5415",
+      "sites/satsuniccode/versions/0e8c0794535f39b0",
+    ].includes(expectedHosting),
+    "PREFLIGHT_UNREVIEWED_HOSTING_BASELINE",
+  );
   const results = [];
   const read = async (k) => (await transport(READ_URLS[k])).json();
   const required = (
@@ -376,8 +389,7 @@ export async function validateComponents(root, m, transport) {
     "PREFLIGHT_HOSTING_REWRITE_MISMATCH",
   );
   assert(
-    releases.releases?.[0]?.version?.name ===
-      "sites/satsuniccode/versions/34248b5bc8bc5415",
+    releases.releases?.[0]?.version?.name === expectedHosting,
     "PREFLIGHT_HOSTING_BASELINE_DRIFT",
   );
   results.push({

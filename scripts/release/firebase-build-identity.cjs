@@ -1,5 +1,6 @@
 // Source-owned serialization adapter; never modify generated Firebase CLI files.
 const fs = require("node:fs");
+const { functionEnvironment } = require("./function-environment.cjs");
 const { createHash } = require("node:crypto");
 const {
   BUILD_SERVICE_ACCOUNT,
@@ -23,6 +24,17 @@ function bindBuildIdentity(value) {
     throw new Error("UNREVIEWED_EXISTING_BUILD_IDENTITY");
   return {
     ...value,
+    ...(value.serviceConfig?.environmentVariables
+      ? {
+          serviceConfig: {
+            ...value.serviceConfig,
+            environmentVariables: functionEnvironment(
+              value.name.split("/").at(-1),
+              value.serviceConfig.environmentVariables,
+            ),
+          },
+        }
+      : {}),
     buildConfig: {
       ...value.buildConfig,
       serviceAccount: BUILD_SERVICE_ACCOUNT,
@@ -157,6 +169,8 @@ function install() {
     throw new Error("FUNCTION_SERIALIZER_UNAVAILABLE");
   api.functionFromEndpoint = (...args) => bindBuildIdentity(original(...args));
   installRecoveryConverter(api);
+  if (process.env.RELEASE_STAGE === "release-public-app")
+    require("./public-app-cli-guard.cjs").installPublicAppCliGuard();
   const iam = require("firebase-tools/lib/gcp/iam.js");
   const checks = require("firebase-tools/lib/deploy/functions/checkIam.js");
   checks.checkServiceAccountIam = (projectId) =>

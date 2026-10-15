@@ -1,3 +1,4 @@
+import activation from "./function-environment.cjs";
 import { verifyDiscoveryArtifact } from "../discovery-build.mjs";
 import { cp, readFile, mkdir, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
@@ -14,10 +15,7 @@ import {
 import { policyDigest } from "./policy.mjs";
 import { validateProfileProgressInventory } from "./profile-progress.mjs";
 import { verifyLabArchive } from "./lab-artifact.mjs";
-import {
-  validateRuntimeContract,
-  BUILD_SERVICE_ACCOUNT,
-} from "./runtime.mjs";
+import { validateRuntimeContract, BUILD_SERVICE_ACCOUNT } from "./runtime.mjs";
 import {
   PROJECT,
   assert,
@@ -126,8 +124,14 @@ export async function packageCandidate(
       path.join(output, "functions", name),
       { recursive: true },
     );
-  await cp(path.join(output, "hosting/discovery-shell.json"), path.join(output, "functions/discovery-shell.json"));
-  await verifyDiscoveryArtifact(path.join(output, "hosting"), path.join(output, "functions"));
+  await cp(
+    path.join(output, "hosting/discovery-shell.json"),
+    path.join(output, "functions/discovery-shell.json"),
+  );
+  await verifyDiscoveryArtifact(
+    path.join(output, "hosting"),
+    path.join(output, "functions"),
+  );
   await cp(path.join(root, "functions/runner"), path.join(output, "runner"), {
     recursive: true,
   });
@@ -152,7 +156,16 @@ export async function packageCandidate(
     storage: original.storage,
     hosting: { ...original.hosting, public: "hosting" },
   };
-  assert(config.hosting.rewrites?.some(r => r.source === "**" && r.function?.functionId === "publicDiscovery" && r.function?.region === "us-central1" && !r.function.pinTag) && config.hosting.ignore?.includes("discovery-shell.json"), "DISCOVERY_HOSTING_CONFIG_INVALID");
+  assert(
+    config.hosting.rewrites?.some(
+      (r) =>
+        r.source === "**" &&
+        r.function?.functionId === "publicDiscovery" &&
+        r.function?.region === "us-central1" &&
+        !r.function.pinTag,
+    ) && config.hosting.ignore?.includes("discovery-shell.json"),
+    "DISCOVERY_HOSTING_CONFIG_INVALID",
+  );
   await saveJson(path.join(output, "firebase.json"), config);
   const fnPackage = JSON.parse(
     await readFile(path.join(output, "functions/package.json"), "utf8"),
@@ -179,17 +192,32 @@ export async function packageCandidate(
     .flatMap(([id, value]) => {
       const endpoint = value.__endpoint;
       assert(endpoint.platform === "gcfv2", "UNREVIEWED_FUNCTION_PLATFORM");
-      const runtime = validateRuntimeContract({
-        serviceAccount: endpoint.serviceAccountEmail,
-        minInstances: endpoint.minInstances,
-        maxInstances: endpoint.maxInstances,
-        concurrency: endpoint.concurrency,
-      }, id);
+      const runtime = validateRuntimeContract(
+        {
+          serviceAccount: endpoint.serviceAccountEmail,
+          minInstances: endpoint.minInstances,
+          maxInstances: endpoint.maxInstances,
+          concurrency: endpoint.concurrency,
+        },
+        id,
+      );
       return (endpoint.region ?? ["us-central1"]).map((region) => ({
         id,
         region,
         runtime,
         buildServiceAccount: BUILD_SERVICE_ACCOUNT,
+        environmentVariables: activation.functionEnvironment(
+          id,
+          Object.fromEntries(
+            runtimeDotenv(productionConfig)
+              .trimEnd()
+              .split("\n")
+              .map((line) => {
+                const i = line.indexOf("=");
+                return [line.slice(0, i), line.slice(i + 1)];
+              }),
+          ),
+        ),
       }));
     })
     .sort((a, b) => a.id.localeCompare(b.id));

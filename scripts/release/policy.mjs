@@ -1,3 +1,4 @@
+import activation from "./function-environment.cjs";
 import { readFile, appendFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -13,6 +14,10 @@ import {
 
 export const policyDigest = (policy) => sha256(canonical(policy));
 export function validatePolicy(policy) {
+  if (policy?.scopedActivation) {
+    activation.validateScopedActivation(policy.scopedActivation);
+    assert(policy.mode !== "prepare", "PREPARE_ACTIVATION_FORBIDDEN");
+  }
   assert(
     policy?.schemaVersion === 2 &&
       policy.project === PROJECT &&

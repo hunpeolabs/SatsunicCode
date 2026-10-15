@@ -10,6 +10,7 @@ const SUBJECTS = new Set([
   "runtime-bindings.json",
   "postdeploy-assessment.json",
   "component-intent.json",
+  "public-app-intent.json",
 ]);
 const MESSAGE_KEYS = [
   "schemaVersion",

@@ -1,0 +1,55 @@
+{
+  "status": "ALL_THREE_READBACK_VERIFIED",
+  "verifiedAt": "2026-10-15T18:50:26.174672+00:00",
+  "operatorSha256": "051070f99da9c38fa60edb085ab0c2c388037a53608992ca4b43f765adfe2b90",
+  "packetSha256": "6a4127e0a7366b17053739d5cb844313d26eb7a05f0e13a7c366aeec7b635baa",
+  "resources": [
+    "firebase-auth-authorized-domains",
+    "existing-appcheck-recaptcha-key-domain",
+    "production-frontend-appcheck-variable"
+  ],
+  "canonicalDomain": "feedcode.me",
+  "authDomainCount": 4,
+  "appCheckDomainCount": 5,
+  "appCheckProviderPreserved": true,
+  "wildcardAllowed": false,
+  "writeAttempts": 3,
+  "receipts": {
+    "auth.intent.json": {
+      "resource": "auth",
+      "packetDigest": "eb0c131eb3e50266cd819d1f9d2df87aa32d5940ecea835dd601b8341f7e764e",
+      "beforeDigest": "97bb246aa1bc558d182c81653f4e7651c4feeec1a13e9a8fe0984e6b2d546a1d",
+      "desiredDigest": "7fab3bf71e07e2e03b6c10fac5032bfca7d5d70aaa9f572a2bfb0a121bab82a9",
+      "writeAttempts": 1
+    },
+    "frontend.verified.json": {
+      "resource": "frontend",
+      "state": "VERIFIED",
+      "readbackDigest": "1f34503e50b6c86cb957c5c799b52e2d9ee1cb03e7cd8c625a6892a2b8d4d4b8"
+    },
+    "key.verified.json": {
+      "resource": "key",
+      "state": "VERIFIED",
+      "readbackDigest": "528e4cf80ca51853683121350618e3378809b9599540818b4e387b48b5b9e965"
+    },
+    "key.intent.json": {
+      "resource": "key",
+      "packetDigest": "eb0c131eb3e50266cd819d1f9d2df87aa32d5940ecea835dd601b8341f7e764e",
+      "beforeDigest": "cdba82a30ed586292d70276bb2ee09dbbbabff6e987dce48060967cbe44b009f",
+      "desiredDigest": "528e4cf80ca51853683121350618e3378809b9599540818b4e387b48b5b9e965",
+      "writeAttempts": 1
+    },
+    "auth.verified.json": {
+      "resource": "auth",
+      "state": "VERIFIED",
+      "readbackDigest": "7fab3bf71e07e2e03b6c10fac5032bfca7d5d70aaa9f572a2bfb0a121bab82a9"
+    },
+    "frontend.intent.json": {
+      "resource": "frontend",
+      "packetDigest": "eb0c131eb3e50266cd819d1f9d2df87aa32d5940ecea835dd601b8341f7e764e",
+      "beforeDigest": "35664c1b37bca53e9847df976ed3133f261cf4766142ccb23e5228c7bdcf323b",
+      "desiredDigest": "1f34503e50b6c86cb957c5c799b52e2d9ee1cb03e7cd8c625a6892a2b8d4d4b8",
+      "writeAttempts": 1
+    }
+  }
+}

@@ -233,7 +233,14 @@ async function responses(url, options, baseline, mode, calls) {
   if (url === READ_URLS.releases)
     body = {
       releases: [
-        { version: { name: "sites/satsuniccode/versions/34248b5bc8bc5415" } },
+        {
+          version: {
+            name:
+              mode === "public-app"
+                ? "sites/satsuniccode/versions/0e8c0794535f39b0"
+                : "sites/satsuniccode/versions/34248b5bc8bc5415",
+          },
+        },
       ],
     };
   return new Response(JSON.stringify(body));
@@ -426,5 +433,41 @@ test("singular remote Rules compilation error is classified safely", () => {
       "firestore:rules",
     ),
     "FIREBASE_FIRESTORE_RULES_RULES_COMPILATION_FAILED_EXIT_1",
+  );
+});
+
+test("public app preflight binds the actual applied Hosting baseline; historical default stays closed", async (t) => {
+  const f = await fixture(t),
+    calls = [],
+    baseline = await readFile(
+      new URL("./fixtures/database-rules-recovery.raw", import.meta.url),
+    );
+  const transport = createTransport(
+    f.sources,
+    async () => client(),
+    (url, options) => responses(url, options, baseline, "public-app", calls),
+  );
+  const result = await validateComponents(
+    f.root,
+    f.m,
+    transport,
+    "sites/satsuniccode/versions/0e8c0794535f39b0",
+  );
+  strict.equal(
+    result.at(-1).previousVersion,
+    "sites/satsuniccode/versions/0e8c0794535f39b0",
+  );
+  await strict.rejects(
+    validateComponents(f.root, f.m, transport),
+    /HOSTING_BASELINE_DRIFT/,
+  );
+  await strict.rejects(
+    validateComponents(
+      f.root,
+      f.m,
+      transport,
+      "sites/satsuniccode/versions/foreign",
+    ),
+    /UNREVIEWED/,
   );
 });

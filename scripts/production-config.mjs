@@ -1,3 +1,4 @@
+import activation from "./release/function-environment.cjs";
 import { discoveryBuild, verifyDiscoveryArtifact } from "./discovery-build.mjs";
 import { createHash } from "node:crypto";
 import {
@@ -122,10 +123,14 @@ export function validateConfig(env, options = {}) {
   );
   if (
     (!options.policy || options.policy.mode !== "automatic") &&
+    !options.policy?.scopedActivation &&
     config.LEARNER_PROGRESS_ACCESS_MODE !== "closed"
   )
     fail("Profile progress activation requires verified production admission");
-  // Closed preparation/bootstrap keeps server features disabled. Automatic admission is verified separately.
+  // Bootstrap admission can open only the reviewed per-function scope.
+  const scoped = options.policy?.scopedActivation;
+  if (scoped) activation.validateScopedActivation(scoped);
+  // Automatic admission remains independently verified.
   if (
     (!options.policy || options.policy.mode !== "automatic") &&
     ([
@@ -133,7 +138,13 @@ export function validateConfig(env, options = {}) {
       "COMMUNITY_PROGRESS_ENABLED",
       "LEARNER_PROGRESS_ENABLED",
       "RECAPTCHA_LIVE_ENABLED",
-    ].some((key) => config[key] !== "false") ||
+    ].some(
+      (key) =>
+        config[key] !== "false" &&
+        !(
+          scoped && ["STUDIO_ENABLED", "LEARNER_PROGRESS_ENABLED"].includes(key)
+        ),
+    ) ||
       config.RECAPTCHA_MODE !== "off")
   )
     fail("Backend activation has no verified production baseline");

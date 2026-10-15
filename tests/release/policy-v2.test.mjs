@@ -32,6 +32,7 @@ const prepare = {
   qualification: { ...shippedPolicy.qualification, maxPaidCalls: 0,
     budgetApproved: false, providerMutationApproved: false, credentialAccessApproved: false },
 };
+delete prepare.scopedActivation;
 validatePolicy(prepare);
 const manifest = {
   project: prepare.project,

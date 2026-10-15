@@ -16,7 +16,7 @@ export function validateDeferral(env, approvedBytes, now = Date.now()) {
     env.GITHUB_EVENT_NAME !== 'workflow_dispatch' ||
     env.GITHUB_REPOSITORY !== 'phamhungptithcm/SatsunicCode' ||
     env.GITHUB_REF !== 'refs/heads/main' ||
-    !['prepare', 'qualify-bootstrap', 'deploy-bootstrap'].includes(env.RELEASE_STAGE) ||
+    !['prepare', 'qualify-bootstrap', 'deploy-bootstrap', 'release-public-app'].includes(env.RELEASE_STAGE) ||
     !/^[a-f0-9]{40}$/.test(env.GITHUB_SHA ?? '') ||
     env.RELEASE_APPROVED_REVISION !== env.GITHUB_SHA ||
     env.RELEASE_E2E_DEFERRAL_REVISION !== env.GITHUB_SHA ||

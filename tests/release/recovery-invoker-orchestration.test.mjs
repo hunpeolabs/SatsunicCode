@@ -54,6 +54,9 @@ async function setup(t, active = false) {
     recursive: true,
   });
   const policy = await loadPolicy();
+  // This archived closed-bootstrap fixture retains its original configuration.
+  delete policy.scopedActivation;
+  policy.configDigest = fixture.manifest.productionConfigHash;
   policy.provenance.publicKeyPem = keys.publicKey.export({
     type: "spki",
     format: "pem",

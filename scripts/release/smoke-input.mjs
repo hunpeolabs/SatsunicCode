@@ -6,6 +6,15 @@ export async function verifySmokeInput(
   operatorRevision = process.env.GITHUB_SHA,
   verify = verifyCandidate,
 ) {
+  const scoped = journal.mode === "scoped-public-production";
+  if (scoped)
+    assert(
+      journal.applicationRevision === operatorRevision &&
+        journal.phase === "public-auth-editorial-profile" &&
+        journal.publicOrigin === "https://feedcode.me" &&
+        /^[a-f0-9]{64}$/.test(journal.intentDigest ?? ""),
+      "PUBLIC_APP_SMOKE_BINDING_INVALID",
+    );
   const targeted = journal.mode === "targeted-public-production";
   assert(
     /^[a-f0-9]{40}$/.test(operatorRevision ?? "") &&
@@ -27,6 +36,9 @@ export async function verifySmokeInput(
   );
   return {
     manifest,
-    origin: targeted ? "https://feedcode.me" : "https://satsuniccode.web.app",
+    origin:
+      targeted || scoped
+        ? "https://feedcode.me"
+        : "https://satsuniccode.web.app",
   };
 }

@@ -1,3 +1,4 @@
+import type { EditorialBatchScope } from "./dsa-publishing-batch";
 import { useEffect, useRef, useState } from "react";
 import type { StudioGrant } from "../../../../packages/domain/src/studio";
 import type { DsaPublicArtifact } from "../../../../content/original/dsa/public-index-contract";
@@ -135,7 +136,7 @@ export default function StudioDsaPublishing({
       setBusy(false);
     }
   }
-  async function execute(retry: boolean) {
+  async function execute(retry: boolean, scope: EditorialBatchScope = "all") {
     if (busy || !manifest || !preflight || !role) return;
     setBusy(true);
     setError(false);
@@ -165,6 +166,7 @@ export default function StudioDsaPublishing({
             setTotal(size);
             if (duration !== undefined) setTiming(duration);
           },
+          scope,
         );
     } catch (e) {
       if (
@@ -340,6 +342,25 @@ export default function StudioDsaPublishing({
                   "I reviewed the approved content package and confirm approval and publication using this independent account.",
                 )}
           </label>
+          <p>
+            {w(
+              "Chế độ cặp bài đầu tiên: VI và EN · 4 lệnh bằng tài khoản hiện tại.",
+              "First-pair mode: VI and EN · 4 commands for this account.",
+            )}
+          </p>
+          <button
+            disabled={
+              busy ||
+              !preflight ||
+              !confirmed ||
+              journal?.state === "uncertain" ||
+              !access.active ||
+              access.expiresAtMs <= Date.now()
+            }
+            onClick={() => void execute(false, "first-pair")}
+          >
+            {w("Chỉ xử lý cặp bài đầu tiên", "Process first problem pair only")}
+          </button>
           <button
             disabled={
               busy ||

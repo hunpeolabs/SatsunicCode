@@ -8,7 +8,7 @@ on:
       stage:
         description: Preparation, approved closed-bootstrap proof, or exact bootstrap deployment
         type: choice
-        options: [prepare, qualify-bootstrap, deploy-bootstrap, reconcile-registry, verify-components, finish-components, verify-public-release]
+        options: [prepare, qualify-bootstrap, deploy-bootstrap, reconcile-registry, verify-components, finish-components, verify-public-release, release-public-app]
         default: prepare
       defer_e2e:
         description: Defer browser E2E only for the externally pinned human-approved candidate
@@ -743,6 +743,79 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: public-production-readback-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ env.RELEASE_EVIDENCE_DIR }}
+          if-no-files-found: ignore
+          retention-days: 30
+
+  scoped-public-app:
+    name: Release reviewed public application and verify all 76 functions
+    needs: [verify, candidate, policy]
+    if: always() && !cancelled() && needs.verify.result == 'success' && needs.candidate.result == 'success' && needs.policy.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.stage == 'release-public-app' && github.repository == 'phamhungptithcm/SatsunicCode' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment: production
+    concurrency:
+      group: satsuniccode-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APPROVED_OPERATOR_REVISION: ${{ inputs.approved_revision }}
+      APPROVED_APPLICATION_PAYLOAD: ${{ inputs.approved_payload }}
+      RELEASE_STAGE: release-public-app
+      RELEASE_E2E_DEFERRED: ${{ needs.policy.outputs.e2e-deferred }}
+      PREFLIGHT_EVIDENCE_DIR: .ai-agent-kit/runtime/cicd-full-release-v1/evidence
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.22.2"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.candidate.outputs.artifact-id }}
+          path: ${{ env.RELEASE_DIR }}
+          merge-multiple: true
+      - name: Verify admin, exact reviewed candidate and historical deployed source before cloud credentials
+        run: node scripts/release/public-app-rollout.mjs precheck
+      - run: npx --no-install playwright install --with-deps chromium
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          project_id: satsuniccode
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+      - name: Verify completed production and prepare fresh scoped public intent
+        run: node scripts/release/public-app-rollout.mjs prepare
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          project_id: satsuniccode
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_RELEASE_SIGNER_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+      - name: Sign exact public application intent
+        run: node scripts/release/public-app-rollout.mjs sign
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          project_id: satsuniccode
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+      - name: Admit fresh intent, deploy one candidate and verify complete source and security state
+        run: node scripts/release/public-app-rollout.mjs execute
+      - name: Verify canonical public routes and anonymous rejection
+        run: node scripts/release/smoke.mjs
+      - name: Preserve exact public application release evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: scoped-public-production-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ env.RELEASE_EVIDENCE_DIR }}
           if-no-files-found: ignore
           retention-days: 30

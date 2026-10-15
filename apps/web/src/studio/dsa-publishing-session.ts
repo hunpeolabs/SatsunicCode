@@ -1,3 +1,7 @@
+import {
+  selectEditorialBatchActions,
+  type EditorialBatchScope,
+} from "./dsa-publishing-batch";
 import type { StudioDsaCommand } from "../../../../packages/domain/src/studio-dsa";
 import {
   assertEditorialOwner,
@@ -162,11 +166,11 @@ export async function runEditorialBatch(
   preflight: EditorialPreflight,
   stopped: () => boolean,
   progress: (completed: number, total: number, timingMs?: number) => void,
+  scope: EditorialBatchScope = "all",
 ) {
   return lease(uid, async (actor) => {
-    const role = manifest.actorMapping.find((a) => a.uidSha256 === actor)?.role;
-    if (!role) throw Error("EDITORIAL_ACTOR_MISMATCH");
-    const actions = manifest.actions.filter((a) => a.actorRole === role);
+    const actions = selectEditorialBatchActions(manifest, actor, scope);
+    progress(0, actions.length);
     let completed = 0;
     const verified = new Set<string>();
     for (const action of actions) {

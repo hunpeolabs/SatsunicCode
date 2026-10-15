@@ -1,6 +1,7 @@
 import {
   GoogleAuthProvider,
   signInWithCredential,
+  signInWithPopup,
   type Auth,
 } from "firebase/auth";
 type Moment = {
@@ -51,8 +52,56 @@ function loadIdentity(): Promise<void> {
   });
   return loader;
 }
+let activePrompt: (() => void) | undefined;
+let promptEpoch = 0;
+let credentialExchangePending = false;
+let popup: Promise<"completed" | "cancelled"> | undefined;
+function cancelGooglePrompt() {
+  promptEpoch++;
+  const stop = activePrompt;
+  if (stop) stop();
+}
+export function startGooglePopup(
+  auth: Auth,
+): Promise<"completed" | "cancelled"> {
+  if (popup) return popup;
+  if (auth.app.options.projectId !== "satsuniccode" || auth.emulatorConfig)
+    return Promise.reject(
+      new Error("BLOCKED_EXTERNAL: production Google Auth required"),
+    );
+  if (credentialExchangePending)
+    return Promise.reject(new Error("GOOGLE_SIGN_IN_IN_PROGRESS"));
+  let operation: ReturnType<typeof signInWithPopup>;
+  try {
+    cancelGooglePrompt();
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    // Invoke synchronously in the click stack, before awaiting anything.
+    operation = signInWithPopup(auth, provider);
+  } catch (error) {
+    return Promise.reject(error);
+  }
+  popup = operation
+    .then(
+      () => "completed" as const,
+      (error: unknown) => {
+        const code = (error as { code?: string } | null)?.code;
+        if (
+          code === "auth/popup-closed-by-user" ||
+          code === "auth/cancelled-popup-request"
+        )
+          return "cancelled" as const;
+        throw error;
+      },
+    )
+    .finally(() => {
+      popup = undefined;
+    });
+  return popup;
+}
 export function stopGoogleAutoSignIn() {
-  identity()?.cancel();
+  if (!activePrompt) identity()?.cancel();
+  cancelGooglePrompt();
   identity()?.disableAutoSelect();
 }
 /** GIS ID token is exchanged only with this project's Firebase Auth. Never log it. */
@@ -73,9 +122,11 @@ export async function startGoogleOneTap(
     throw new Error(
       "BLOCKED_EXTERNAL: satsuniccode Google OAuth configuration required",
     );
-  if (signal?.aborted) return () => {};
+  if (signal?.aborted || popup || credentialExchangePending) return () => {};
+  cancelGooglePrompt();
+  const epoch = promptEpoch;
   await loadIdentity();
-  if (signal?.aborted) return () => {};
+  if (signal?.aborted || popup || epoch !== promptEpoch) return () => {};
   const gis = identity();
   if (!gis) throw new Error("Google identity unavailable");
   let active = true,
@@ -83,9 +134,13 @@ export async function startGoogleOneTap(
   const stop = () => {
     if (!active) return;
     active = false;
-    gis.cancel();
+    if (activePrompt === stop) {
+      activePrompt = undefined;
+      gis.cancel();
+    }
     signal?.removeEventListener("abort", stop);
   };
+  activePrompt = stop;
   signal?.addEventListener("abort", stop, { once: true });
   gis.initialize({
     client_id: clientId,
@@ -93,13 +148,15 @@ export async function startGoogleOneTap(
     callback: ({ credential }) => {
       if (!active || exchanging || !credential) return;
       exchanging = true;
-      void signInWithCredential(
-        auth,
-        GoogleAuthProvider.credential(credential),
-      ).catch(() => {
-        exchanging = false;
-        if (active) onError();
-      });
+      credentialExchangePending = true;
+      void signInWithCredential(auth, GoogleAuthProvider.credential(credential))
+        .catch(() => {
+          exchanging = false;
+          if (active) onError();
+        })
+        .finally(() => {
+          credentialExchangePending = false;
+        });
     },
   });
   gis.prompt((moment) => {

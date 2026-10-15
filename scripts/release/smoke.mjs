@@ -22,6 +22,8 @@ assert(
   "DEPLOYMENT_VERIFICATION_REQUIRED",
 );
 const { manifest, origin } = await verifySmokeInput(journal, candidateDir());
+let stage = "launch",
+  routeIndex = null;
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({
@@ -38,11 +40,25 @@ try {
   });
   const routes = ["/", "/roadmaps", "/projects", "/settings"];
   for (let i = 0; i < routes.length; i++) {
+    routeIndex = i;
+    stage = "navigation";
     const response = await page.goto(`${origin}${routes[i]}`, {
-      waitUntil: "networkidle",
+      waitUntil: "domcontentloaded",
       timeout: 30000,
     });
     assert(response?.ok(), "BROWSER_ROUTE_FAILED");
+    stage = "route-content";
+    const readyNames = [
+      /Choose your path|Chọn.*lộ trình/i,
+      /^DSA Roadmap$/,
+      /^AI Builder Roadmap$/,
+      /^(Settings|Cài đặt)$/,
+    ];
+    await page
+      .getByRole("heading", { name: readyNames[i] })
+      .first()
+      .waitFor({ state: "visible", timeout: 30000 });
+    await page.locator("main").waitFor({ state: "visible", timeout: 5000 });
     await page.locator("#root").waitFor({ state: "visible" });
     assert(
       (await page.locator("#root").innerText()).trim().length > 20,
@@ -67,6 +83,8 @@ try {
     "BROWSER_RUNTIME_FAILED",
   );
   // Genuine backend rejection, with no token or production write.
+  stage = "anonymous-denial";
+  routeIndex = null;
   const denied = await fetch(
     `https://us-central1-${PROJECT}.cloudfunctions.net/getLearnerDashboard`,
     {
@@ -102,7 +120,18 @@ try {
     authenticatedAcceptance: "POSTDEPLOY_SIGNED_ACCEPTANCE_REQUIRED",
   });
   console.log("PRODUCTION_ANONYMOUS_SMOKE_PASSED_ACCEPTANCE_PENDING");
-} catch {
+} catch (error) {
+  const category =
+    error?.name === "TimeoutError"
+      ? "TIMEOUT"
+      : /^[A-Z][A-Z0-9_]{0,90}$/.test(error?.message ?? "")
+        ? error.message
+        : "UNCLASSIFIED";
+  await saveJson(path.join(output, "browser-failure.json"), {
+    stage,
+    routeIndex,
+    category,
+  });
   journal.status = "BROWSER_FAILED";
   await saveJson(path.join(output, "journal.json"), journal);
   process.exitCode = 1;

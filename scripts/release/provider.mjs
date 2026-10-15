@@ -1,3 +1,4 @@
+import activation from "./function-environment.cjs";
 import {
   validateHostingInventory,
   validateManagedHosting,
@@ -391,8 +392,15 @@ export async function verifyFunctions(m, root) {
         ].includes(f.buildConfig.serviceAccount),
         "FUNCTION_BUILD_IDENTITY_MISMATCH",
       );
+      const desiredEnvironment = expected.environmentVariables ?? runtime;
+      if (expected.environmentVariables)
+        assert(
+          canonical(desiredEnvironment) ===
+            canonical(activation.functionEnvironment(expected.id, runtime)),
+          "UNREVIEWED_FUNCTION_ENVIRONMENT",
+        );
       assert(
-        Object.entries(runtime).every(
+        Object.entries(desiredEnvironment).every(
           ([key, value]) =>
             f.serviceConfig?.environmentVariables?.[key] === value,
         ),
