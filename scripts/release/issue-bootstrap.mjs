@@ -1,4 +1,12 @@
 import {
+  loadActiveRecord,
+  validateActiveRecord,
+  reconcileActiveRecovery,
+  requireActiveRecovery,
+  validateActiveBinding,
+} from "./active-recovery.mjs";
+import { readPriorActiveJournal } from "./active-journal.mjs";
+import {
   reconcileBootstrapRecovery,
   loadRecoveryRecord,
   validateRecoveryRecord,
@@ -17,6 +25,7 @@ import {
   currentHosting,
   ruleRelease,
   verifyIndexes,
+  verifyFunctions,
   qualificationReadIdentity,
 } from "./provider.mjs";
 import { loadPolicy, validatePolicy, policyDigest } from "./policy.mjs";
@@ -64,6 +73,8 @@ export async function readBootstrapPrerequisites(
     ruleRelease,
     verifyIndexes,
     readPriorJournal,
+    readPriorActiveJournal,
+    verifyFunctions,
     qualificationReadIdentity,
   },
   manifest = null,
@@ -104,19 +115,32 @@ export async function readBootstrapPrerequisites(
     `https://cloudfunctions.googleapis.com/v2/projects/${PROJECT}/locations/-/functions?pageSize=100&fields=functions(name,state),nextPageToken`,
     "functions",
   );
-  let bootstrapContinuation = null;
-  if (manifest)
-    bootstrapContinuation = await reconcileBootstrapRecovery(
-      manifest,
-      sourceRoot,
+  let bootstrapContinuation = null,
+    bootstrapActiveContinuation = null;
+  if (manifest) {
+    const active = await loadActiveRecord(sourceRoot);
+    const candidate =
       process.env.RELEASE_DIR ??
-        path.join(
-          sourceRoot,
-          ".ai-agent-kit/runtime/cicd-full-release-v1/candidate",
-        ),
-      ports,
-    );
-  else
+      path.join(
+        sourceRoot,
+        ".ai-agent-kit/runtime/cicd-full-release-v1/candidate",
+      );
+    if (active)
+      bootstrapActiveContinuation = await reconcileActiveRecovery(
+        manifest,
+        sourceRoot,
+        candidate,
+        ports,
+        active,
+      );
+    else
+      bootstrapContinuation = await reconcileBootstrapRecovery(
+        manifest,
+        sourceRoot,
+        candidate,
+        ports,
+      );
+  } else
     assert(functions.length === 0, "BOOTSTRAP_ALREADY_STARTED_RECONCILE_FIRST");
   const provider = await read(
     "ISSUER_AUTH",
@@ -194,6 +218,7 @@ export async function readBootstrapPrerequisites(
     billingEnabled: true,
     functionCount: functions.length,
     bootstrapContinuation,
+    bootstrapActiveContinuation,
     ...(ports.qualificationReadIdentity
       ? { readIdentity: await ports.qualificationReadIdentity() }
       : {}),
@@ -257,8 +282,10 @@ export async function precheckBootstrapQualification({
     sourceHash === manifest.productionSourceHash && closedRuntime,
     "BOOTSTRAP_SOURCE_RUNTIME_PRECHECK_REQUIRED",
   );
-  const recovery = await loadRecoveryRecord(root);
-  if (recovery) validateRecoveryRecord(recovery, manifest);
+  const active = await loadActiveRecord(root);
+  if (active) validateActiveRecord(active, manifest);
+  const recovery = active ?? (await loadRecoveryRecord(root));
+  if (recovery && !active) validateRecoveryRecord(recovery, manifest);
   return {
     recovery: !!recovery,
     reader: recovery
@@ -295,11 +322,21 @@ export async function issueBootstrap(
         providerSnapshot.requiredServices?.includes(service),
       ) &&
       ((providerSnapshot.functionCount === 0 &&
-        !providerSnapshot.bootstrapContinuation) ||
+        !providerSnapshot.bootstrapContinuation &&
+        !providerSnapshot.bootstrapActiveContinuation) ||
         (providerSnapshot.functionCount === 76 &&
+          !providerSnapshot.bootstrapActiveContinuation &&
           requireReconciledRecovery(providerSnapshot.bootstrapContinuation) &&
           validateRecoveryBinding(
             providerSnapshot.bootstrapContinuation,
+            manifest,
+            now,
+          )) ||
+        (providerSnapshot.functionCount === 76 &&
+          !providerSnapshot.bootstrapContinuation &&
+          requireActiveRecovery(providerSnapshot.bootstrapActiveContinuation) &&
+          validateActiveBinding(
+            providerSnapshot.bootstrapActiveContinuation,
             manifest,
             now,
           ))) &&
@@ -346,6 +383,13 @@ export async function issueBootstrap(
     storageBucket: providerSnapshot.storageBucket,
     rollbackHostingCompatible: true,
     recovery,
+    ...(providerSnapshot.bootstrapActiveContinuation
+      ? {
+          bootstrapActiveContinuation: structuredClone(
+            providerSnapshot.bootstrapActiveContinuation,
+          ),
+        }
+      : {}),
     ...(providerSnapshot.bootstrapContinuation
       ? {
           bootstrapContinuation: structuredClone(

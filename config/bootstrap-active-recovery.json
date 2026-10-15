@@ -1,0 +1,1301 @@
+{
+  "schemaVersion": 1,
+  "kind": "active-functions-pending-invokers",
+  "supersedesFailedRecordSha256": "51d41f1d9b0f732c1d4fadd0c33825cad66cdc6beec1a367295ef80760db28d0",
+  "project": "satsuniccode",
+  "projectNumber": "295420145391",
+  "region": "us-central1",
+  "eventRegion": "asia-southeast1",
+  "priorRunId": 38764120109,
+  "priorRevision": "fd2fdf7e91020bf4dec249d5cba6a637de84c2d0",
+  "priorRunAttempt": 1,
+  "journalArtifactId": 11988238449,
+  "journalArtifactDigest": "sha256:5854a43e8517f3db93e6484b55f90c74941b490ff90d1098be3bf3d0483dbadb",
+  "observedAt": "2026-10-15T16:39:39.438Z",
+  "expiresAt": "2026-10-15T18:00:00Z",
+  "payloadHash": "6b27deb1a67e4551978a0d55cc16902a21780e739108955750f4d31b52bf66fe",
+  "productionConfigHash": "cd92ebf08486d29b760073bdede34220a03ef245995769eea53d3dda489fe335",
+  "productionSourceHash": "9c82c314a84803b391077cc3707f11b59acc606db4413e733d0319671f98f610",
+  "runnerSourceHash": "4ee540b4f9d516f04167ed396fc8d43551a7d703ab6e2e700b73392d93458381",
+  "functionFilesDigest": "ecc17451f6ac7c558690350ec24d90569f7ab459ff90621d8d2fa6b64dba5947",
+  "invokerMappingHash": "2aeb9e78aa76d04d066fb41750f2823ad9d8bef924b6d08c4603df4c26de85c1",
+  "previousHosting": "sites/satsuniccode/versions/34248b5bc8bc5415",
+  "previousRules": {
+    "cloud.firestore": "projects/satsuniccode/rulesets/972f7b6b-4dad-4348-9e25-1d236b5087ef",
+    "firebase.storage/satsuniccode.firebasestorage.app": "projects/satsuniccode/rulesets/f7768bec-30bb-453b-adac-754008d049bd"
+  },
+  "storageBucket": "satsuniccode.firebasestorage.app",
+  "databaseUrl": "https://satsuniccode-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "databaseRulesSha256": "05c29e1d3198e68b33d9931086890252dc2ae5e0a97c5e241756865a74456ea7",
+  "snapshotDigest": "3e275f1b6bcd1544904c2e9be6b20fc7ff8ab056ec45fe146a6cd17cc5495bc0",
+  "resources": [
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/applyStudioImportBatch",
+      "functionHash": "5d2ede2fbc577ea20754dbc6a88f0cfd8c9d8128f8098c8da92c3d6df47c6aa2",
+      "service": "projects/satsuniccode/locations/us-central1/services/applystudioimportbatch",
+      "runHash": "5a9fb0cb6f27c8dc4a4199d0163ca6677af9decf2491998bfcb356ba2cf83190",
+      "policyHash": "c66402d3e27166e1678e025f666f817638f493fe96da63d47c320cb2ab66487f",
+      "uid": "eda4e57d-4598-4652-af0a-686e1e5ad5e6",
+      "revision": "projects/satsuniccode/locations/us-central1/services/applystudioimportbatch/revisions/applystudioimportbatch-00001-zin",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "applyStudioImportBatch/function-source.zip",
+        "generation": "1792080229989432"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/assignProjectReviewer",
+      "functionHash": "6494f48d04060eede8a8ac92560e17fecd3b16531a252284f6272bfeda0a5b64",
+      "service": "projects/satsuniccode/locations/us-central1/services/assignprojectreviewer",
+      "runHash": "2f0ed406d24be4d46954316b9c57ee5a17c65a3f1062f268345f0476ea3f2d07",
+      "policyHash": "c952673af349fb0f45cd6b6acf6ca5a8ab32063969decc53d188c42fef38f6e8",
+      "uid": "5e5243de-dd53-4657-ba16-d1081251e1f1",
+      "revision": "projects/satsuniccode/locations/us-central1/services/assignprojectreviewer/revisions/assignprojectreviewer-00001-pur",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "assignProjectReviewer/function-source.zip",
+        "generation": "1792080171939835"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/assignSupportCase",
+      "functionHash": "5296754c627c4a6cb62b11f2e2c5aa54803e2fdc0cffa47b1189970b97640314",
+      "service": "projects/satsuniccode/locations/us-central1/services/assignsupportcase",
+      "runHash": "9cb1b22ec38d3d00fa6617d870dfd7cd12c6de61121f8a49c620d7f8209412d8",
+      "policyHash": "f41479ec520469c9c79078ee6df06516bd357b00f38983641d1b4c25a7a3eee7",
+      "uid": "fe9cfd42-9569-4db5-ad78-820540ba2ce5",
+      "revision": "projects/satsuniccode/locations/us-central1/services/assignsupportcase/revisions/assignsupportcase-00001-wuh",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "assignSupportCase/function-source.zip",
+        "generation": "1792080172027369"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/cancelDsaExecutionV1",
+      "functionHash": "b485a288a62d79f7fcc207f042ecdfd66dcb438cdedbe3ad8c0620a996989810",
+      "service": "projects/satsuniccode/locations/us-central1/services/canceldsaexecutionv1",
+      "runHash": "e7d27ef26c6dc3ab67dbe5c384f415eb58dacd2d77739cefefa3d4fd6c8e95dd",
+      "policyHash": "b4614f4a00e876941b1abe56ab55113bc90ded2740c0f1ddd2508641cd276e4b",
+      "uid": "1df22305-26ec-4fb0-8e85-2b7c7ffb1a9b",
+      "revision": "projects/satsuniccode/locations/us-central1/services/canceldsaexecutionv1/revisions/canceldsaexecutionv1-00001-jef",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "cancelDsaExecutionV1/function-source.zip",
+        "generation": "1792080240661635"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeCommunity",
+      "functionHash": "8bf65c278882b9a79b4c3a60ff3022b23b3c83d8097e231181b4f8177600d8ce",
+      "service": "projects/satsuniccode/locations/us-central1/services/changecommunity",
+      "runHash": "d360d9326661497e39844ec784801bf06083db038193042c3c39eefbe9cc24ed",
+      "policyHash": "6183c9760eea8968ffafaa0e4fe92fa856ac4ff6a71240a8998f9040d9d127d9",
+      "uid": "3fc13e0f-1f85-4cac-b759-96408418f8c3",
+      "revision": "projects/satsuniccode/locations/us-central1/services/changecommunity/revisions/changecommunity-00001-koh",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeCommunity/function-source.zip",
+        "generation": "1792080171997189"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeInterviewMaterial",
+      "functionHash": "0a21e878da8c5ce119336880b01e89e8691fa5cbeee82d3021c2f028ec35c7b2",
+      "service": "projects/satsuniccode/locations/us-central1/services/changeinterviewmaterial",
+      "runHash": "462591857371777c6065658048a9d2a575e6f8c5e903cda182e94e0971d0d267",
+      "policyHash": "edb918efedf44e8ffbfd3d10fe9171044f03cd674777cb4bae461107c6510c16",
+      "uid": "92b2a19b-16d9-45e3-aa10-fd40dcfeda88",
+      "revision": "projects/satsuniccode/locations/us-central1/services/changeinterviewmaterial/revisions/changeinterviewmaterial-00001-xaz",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeInterviewMaterial/function-source.zip",
+        "generation": "1792080172463932"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeLearnerProfile",
+      "functionHash": "2e30eff5dce4e3f98a59f516aff0a001c7b3ae40bd127f89aea538335a1acc9b",
+      "service": "projects/satsuniccode/locations/us-central1/services/changelearnerprofile",
+      "runHash": "c29787dd5ec3d9b3078fdfcfa7d0f32d4112b73124401b4ebb69a7cfcd098120",
+      "policyHash": "8f2e071021f8c3323e5621f15e2e4a65d08c1a68d072500609f283b191e720b2",
+      "uid": "1e1c4348-2037-4dfb-8896-ec22708addec",
+      "revision": "projects/satsuniccode/locations/us-central1/services/changelearnerprofile/revisions/changelearnerprofile-00001-fib",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeLearnerProfile/function-source.zip",
+        "generation": "1792080238156468"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeLearningProgress",
+      "functionHash": "db3c1641ccee9c76ed50ca1b8e2d6a14013dd7e85fe13f47de7cecae24f05422",
+      "service": "projects/satsuniccode/locations/us-central1/services/changelearningprogress",
+      "runHash": "f1af7df70366d2f7cbf5392745463ab3601c502c72b820cb10e25815c884f2fb",
+      "policyHash": "d3bbabde361a5041fa62d05098cf0f0fc89640aa53686721d332cfccb4313fc8",
+      "uid": "bdfeaa76-dc95-4be9-9622-3ec3519db98f",
+      "revision": "projects/satsuniccode/locations/us-central1/services/changelearningprogress/revisions/changelearningprogress-00001-poc",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeLearningProgress/function-source.zip",
+        "generation": "1792080171994199"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeOwnProjectWork",
+      "functionHash": "f07fa82ea337ae12eedd798bb3a5b686565459debc319c9b2e1146d6d5391936",
+      "service": "projects/satsuniccode/locations/us-central1/services/changeownprojectwork",
+      "runHash": "a3abcfaa4d6847f68e2d5ffb4d2a469e228ff7121a64675621a575214db7118a",
+      "policyHash": "b3fc3b391427872a5c20319ab7d0b6561d15dfa876f2996ca9c66d0b65a6456f",
+      "uid": "4541c2f9-67fd-46cd-9657-75649d4d2e3f",
+      "revision": "projects/satsuniccode/locations/us-central1/services/changeownprojectwork/revisions/changeownprojectwork-00001-veg",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeOwnProjectWork/function-source.zip",
+        "generation": "1792080172135251"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeOwnPublishedProgress",
+      "functionHash": "d67544651ff4c2bfa71cffbdb9e90d6e7d41d650137ee599b480d5b39d2f993e",
+      "service": "projects/satsuniccode/locations/us-central1/services/changeownpublishedprogress",
+      "runHash": "d53aa1b7991ec08d23ebbaafc03bc07ac7f9e26ce6bc484c8d90ac7d88c2396c",
+      "policyHash": "d9795173b48a8613871fd6b36ee98eecf98a67ab19c3b0504eef4181d4d94145",
+      "uid": "e029bde7-0b91-47dd-8535-fb73e9ec0e5e",
+      "revision": "projects/satsuniccode/locations/us-central1/services/changeownpublishedprogress/revisions/changeownpublishedprogress-00001-jog",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeOwnPublishedProgress/function-source.zip",
+        "generation": "1792080221539318"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeStudioCommunity",
+      "functionHash": "97ceb99beac5aa583cd62409a2a55cb2b820d72a452df5578dd5b891f078680f",
+      "service": "projects/satsuniccode/locations/us-central1/services/changestudiocommunity",
+      "runHash": "f8a34aeecc50dff23002c2f45446cd78f2ab3008e9c748e74cc831af5274c79a",
+      "policyHash": "f43bf88c69eeb160a23d731d6ba290cf7b2765f0e6deaa2466562bc9082d5660",
+      "uid": "c742c0d0-da37-4656-a881-ea488ed7125e",
+      "revision": "projects/satsuniccode/locations/us-central1/services/changestudiocommunity/revisions/changestudiocommunity-00001-qow",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeStudioCommunity/function-source.zip",
+        "generation": "1792080230611085"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeStudioContent",
+      "functionHash": "2a18bf7341c32b476a8c11871a6679d321c1d55ff291ed793850666b74ae9d52",
+      "service": "projects/satsuniccode/locations/us-central1/services/changestudiocontent",
+      "runHash": "838c7333e04b6fa53788223a3ca2f1557ee30dcaa83e856d82d1234feabc4281",
+      "policyHash": "4edc4979cde6b4e22deb1663abc3bd4e878be9922814975cd60adfdac0952157",
+      "uid": "f6567cd1-e2cd-49ba-a552-093e79ebbc0d",
+      "revision": "projects/satsuniccode/locations/us-central1/services/changestudiocontent/revisions/changestudiocontent-00001-kib",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeStudioContent/function-source.zip",
+        "generation": "1792080172048344"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeStudioSiteConfig",
+      "functionHash": "c3bd22bb703fb9e94a639c1c37f250fd77afe085decfe93efa2ac7d5577e5f3c",
+      "service": "projects/satsuniccode/locations/us-central1/services/changestudiositeconfig",
+      "runHash": "ca41f012870eeb4508fee925b17c14b3c82494cda1aa6edf77add4a130a78485",
+      "policyHash": "3b5c412c1f6590f07528a27dad768f4e978809696890f674017119220ec61b66",
+      "uid": "9dfcad76-55a4-4c8b-8e82-77e10f8b75c8",
+      "revision": "projects/satsuniccode/locations/us-central1/services/changestudiositeconfig/revisions/changestudiositeconfig-00001-vur",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeStudioSiteConfig/function-source.zip",
+        "generation": "1792080220077082"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/changeSupportCase",
+      "functionHash": "30912e8146315c669d3551b88963f9cfaa4545e5bf1b2c25635deda5d4c4da7e",
+      "service": "projects/satsuniccode/locations/us-central1/services/changesupportcase",
+      "runHash": "fc3ec70c1f459ad7b13d12f04a4e9c3aa85c7b574554db622b6caa41faab91b3",
+      "policyHash": "8f51936131426570f183656ad929a4f09e05be23586b1fc43138feb680c16d45",
+      "uid": "b397f57b-c057-45bb-acc0-e05d22ca395f",
+      "revision": "projects/satsuniccode/locations/us-central1/services/changesupportcase/revisions/changesupportcase-00001-dac",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "changeSupportCase/function-source.zip",
+        "generation": "1792080219718134"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/createDsaRunV1",
+      "functionHash": "a8975b5ebf6347860635552ae37cb0f5ec15d1a33402d2614760f6cb1211b74e",
+      "service": "projects/satsuniccode/locations/us-central1/services/createdsarunv1",
+      "runHash": "03a611ed4c58cfa694afcd794f9c9030e4f123f4d37ccce1712b99faee972213",
+      "policyHash": "d063c99840d656056a2b7969404d783262ddf8412f253c7f314aa5d2a9106c4f",
+      "uid": "a35db89a-c3ba-4e95-b846-b512c0280afe",
+      "revision": "projects/satsuniccode/locations/us-central1/services/createdsarunv1/revisions/createdsarunv1-00001-qiv",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createDsaRunV1/function-source.zip",
+        "generation": "1792080239608326"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/createDsaSubmissionV1",
+      "functionHash": "fe829909a046d4fa17e78de553a80a6ac48a1e6f0c57064e81c0d408aa07a97f",
+      "service": "projects/satsuniccode/locations/us-central1/services/createdsasubmissionv1",
+      "runHash": "1c11723877d9459bcef6e4d492d5827c49232a1b4783bb4b43200c10b8df2345",
+      "policyHash": "77efbf6855d001bb7a30599dde9311338a8a1b22b860f525acbb0a43d3216c5a",
+      "uid": "9bfc9539-bb5f-4dc8-a7a7-30c1600caa37",
+      "revision": "projects/satsuniccode/locations/us-central1/services/createdsasubmissionv1/revisions/createdsasubmissionv1-00001-huy",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createDsaSubmissionV1/function-source.zip",
+        "generation": "1792080240019694"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/createRun",
+      "functionHash": "1156902ff38c44fdcc0f5ea74d79878cf414b1931381b73b78f438723a560539",
+      "service": "projects/satsuniccode/locations/us-central1/services/createrun",
+      "runHash": "fcfb3a9842ae6a8f913f81bc36ccc93de4d0ba90c3a77eac1e8b8155025197b0",
+      "policyHash": "9dc0ed6e16f1491a82be82fbdbeb5fad2caff0a011efb51e26ac1d04e66e71d4",
+      "uid": "33ef1661-6788-432d-b3d6-c2c41d704670",
+      "revision": "projects/satsuniccode/locations/us-central1/services/createrun/revisions/createrun-00001-vob",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createRun/function-source.zip",
+        "generation": "1792080172062916"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/createStudioAccessLink",
+      "functionHash": "63227e1b716d6a73267323e2bf730e01c9821d1561eb3ee200070a194672a8bf",
+      "service": "projects/satsuniccode/locations/us-central1/services/createstudioaccesslink",
+      "runHash": "1972e98d6d1d608e9e9eb62c53a6fb5c1ac5b2fa9323700fc943547672865ba0",
+      "policyHash": "c857012c5066e5479ef574c9d30821dce465b8449d436735a5c2d59888e615bc",
+      "uid": "00640c9d-d62c-4ee0-ad8a-10a287a6d26b",
+      "revision": "projects/satsuniccode/locations/us-central1/services/createstudioaccesslink/revisions/createstudioaccesslink-00001-xoy",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createStudioAccessLink/function-source.zip",
+        "generation": "1792080230431749"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/createSubmission",
+      "functionHash": "1ef47eaba9dc2251271d50dfd50e87809d0665d5518795c714bb9f50daad6857",
+      "service": "projects/satsuniccode/locations/us-central1/services/createsubmission",
+      "runHash": "0fd30e699f316d2402c549c2d98259bea46ff85e2a2aacf4ede59bdee863d974",
+      "policyHash": "a1db1456f956d42f80f454cfe85150a30fccdab43d1afa8513a4ad7fa544c4e0",
+      "uid": "8759b434-2a51-447d-8eb3-088733a4253c",
+      "revision": "projects/satsuniccode/locations/us-central1/services/createsubmission/revisions/createsubmission-00001-tag",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "createSubmission/function-source.zip",
+        "generation": "1792080172006345"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/decideStudioAccess",
+      "functionHash": "569a59dc776ac2030f9d2f7f5e0ae3d3b0515d46e4870bb2f163e6ca4f0bf0ee",
+      "service": "projects/satsuniccode/locations/us-central1/services/decidestudioaccess",
+      "runHash": "4154de213f102a4dcac51e1f5e10052f396549fb8f603545f05e20e8502aa487",
+      "policyHash": "d22ba0cb072b785dcf886353784a436a95b412f7d9bbedffe95b7392d5b4b710",
+      "uid": "a5dea3fc-4271-4291-963e-fac037066486",
+      "revision": "projects/satsuniccode/locations/us-central1/services/decidestudioaccess/revisions/decidestudioaccess-00001-cuy",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "decideStudioAccess/function-source.zip",
+        "generation": "1792080230315330"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/discardCompanyLogo",
+      "functionHash": "2d0c4b23013e0d49131d1bcef5a3deb2c18447cd2d99cc92eae5b1067619ea5b",
+      "service": "projects/satsuniccode/locations/us-central1/services/discardcompanylogo",
+      "runHash": "fe8e57f1dcdb1f80178ed98dbfee8e0d66f9da0c13d77e9c7e33c49afa862219",
+      "policyHash": "aa9743eade8ec4c1042b0f516d17ba56edbdbc23dbb78382148275a2b433811b",
+      "uid": "65f530bb-a7e2-4769-869d-ca6b11239626",
+      "revision": "projects/satsuniccode/locations/us-central1/services/discardcompanylogo/revisions/discardcompanylogo-00001-wun",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "discardCompanyLogo/function-source.zip",
+        "generation": "1792080172110854"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/dispatchDsaExecutionV1",
+      "functionHash": "14e03483c21dbb7186444edfadb5ff67d9fdffa9ed071f2bbf9ccce6a63f3583",
+      "service": "projects/satsuniccode/locations/us-central1/services/dispatchdsaexecutionv1",
+      "runHash": "bfa91aaf0ffe83017018ee37450a106d19533eadec46d6a705342800fec4fc41",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "8b0caa3c-607a-4e3e-980b-53ee7f903574",
+      "revision": "projects/satsuniccode/locations/us-central1/services/dispatchdsaexecutionv1/revisions/dispatchdsaexecutionv1-00001-neq",
+      "build": "projects/satsuniccode/locations/us-central1/builds/0548a5f2-705d-4163-8f9d-31379473ba9f",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "dispatchDsaExecutionV1/function-source.zip",
+        "generation": "1792080241982594"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/dryRunStudioImport",
+      "functionHash": "4221a51bdb6836f7a470f7e94918ed0841fbd9b5a8a16f6682c6c35f218a3dc0",
+      "service": "projects/satsuniccode/locations/us-central1/services/dryrunstudioimport",
+      "runHash": "52631cf5572d21626b43f28655058828b6470dcca01faa58ad5d26f2b780f741",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "88535f55-75ef-4968-a96f-14a77d120aea",
+      "revision": "projects/satsuniccode/locations/us-central1/services/dryrunstudioimport/revisions/dryrunstudioimport-00001-tex",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "dryRunStudioImport/function-source.zip",
+        "generation": "1792080220998141"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/enrollRoadmap",
+      "functionHash": "3a168f9ab73c88d24bfab0bc949572ec24da2c63be468955211435e067b67e9f",
+      "service": "projects/satsuniccode/locations/us-central1/services/enrollroadmap",
+      "runHash": "49969d4b725491016a81065571d547f5125bec608718b78d07777fc1a46f1b2f",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "50b40387-9d82-4940-a9da-a315cba1905f",
+      "revision": "projects/satsuniccode/locations/us-central1/services/enrollroadmap/revisions/enrollroadmap-00001-cub",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "enrollRoadmap/function-source.zip",
+        "generation": "1792080052073445"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getDsaExecutionCapabilitiesV1",
+      "functionHash": "63c056c067ca9602524fdff13b7ee986f9f5e7ba6b13d2e43acd3a0e08d07180",
+      "service": "projects/satsuniccode/locations/us-central1/services/getdsaexecutioncapabilitiesv1",
+      "runHash": "1f3c1ca224f5185a7acea91b4b168febc0837245747442c5b60c22fa4bf0d9b6",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "9c5af2f6-2e67-48e9-a9f5-58be64599940",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getdsaexecutioncapabilitiesv1/revisions/getdsaexecutioncapabilitiesv1-00001-vec",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getDsaExecutionCapabilitiesV1/function-source.zip",
+        "generation": "1792080239315945"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getDsaExecutionJobV1",
+      "functionHash": "7089ad0ff469bcf44b1b28200ad1e24bd97158be30e75d225f839223d40f46d9",
+      "service": "projects/satsuniccode/locations/us-central1/services/getdsaexecutionjobv1",
+      "runHash": "c62bf89b43d69a62a8db57ffbd4e3d89d27078807f4eea3c900bd22237d4c205",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "9909de63-9105-4a21-82e9-7cebe2c4551f",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getdsaexecutionjobv1/revisions/getdsaexecutionjobv1-00001-qex",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getDsaExecutionJobV1/function-source.zip",
+        "generation": "1792080239954877"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getExecutionCapabilities",
+      "functionHash": "4a0318f59438c49093352ee01846d3a5c0598ff481402d751e4e67298a944347",
+      "service": "projects/satsuniccode/locations/us-central1/services/getexecutioncapabilities",
+      "runHash": "b5e06b15c98da2d14554ee4dba43d28d43bab21c3a703fa101dfc01034b86a93",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "71af80d8-6394-4c11-935f-088df7ad4a42",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getexecutioncapabilities/revisions/getexecutioncapabilities-00001-dac",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getExecutionCapabilities/function-source.zip",
+        "generation": "1792080172078052"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getInterviewMaterial",
+      "functionHash": "28d8652797ca7a9d0d0d4f39583860b829e29cc76412f58388f4861216c9e2e6",
+      "service": "projects/satsuniccode/locations/us-central1/services/getinterviewmaterial",
+      "runHash": "3b7e8e2440702740d6a9b9b0b881ee7ab24e4a0b2d306a8af1ff1bc06464bb03",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "a3df43ee-624d-4715-82cd-5a224e3b31e8",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getinterviewmaterial/revisions/getinterviewmaterial-00001-jig",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getInterviewMaterial/function-source.zip",
+        "generation": "1792080172136287"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getLearnerDashboard",
+      "functionHash": "5082cccaaf053e2e39d076e99d5b88aa6d93c7425e2ddb61f98fb8edd9193eec",
+      "service": "projects/satsuniccode/locations/us-central1/services/getlearnerdashboard",
+      "runHash": "3d06c6d29f60406c5d79c2f06f450042741f7af8966530395b12611b116ebce1",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "0eff56d8-fe11-4d0f-9a65-4d0044973604",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getlearnerdashboard/revisions/getlearnerdashboard-00001-woy",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getLearnerDashboard/function-source.zip",
+        "generation": "1792080238158236"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getLearnerProfile",
+      "functionHash": "4bf540a1e8342fc90427115454e6aafd5123920c1c4ae74f035b736c34fa011d",
+      "service": "projects/satsuniccode/locations/us-central1/services/getlearnerprofile",
+      "runHash": "b4d21bde53fbd63610f8bfeba86dc7ed172e106d407c0d3e64951e6e8674c05b",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "ae0d5e44-2e3d-45e3-8b2a-3aa419e05849",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getlearnerprofile/revisions/getlearnerprofile-00001-weg",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getLearnerProfile/function-source.zip",
+        "generation": "1792080236853012"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getLearningProgress",
+      "functionHash": "42c6590c081aa662b070fb309887317423395e08e1275ba1787a854ea054bc4a",
+      "service": "projects/satsuniccode/locations/us-central1/services/getlearningprogress",
+      "runHash": "e20fc91bc9038d8615adc85923c57af37fb0ba2a1c21550b400e504aad397af4",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "6e659f05-875a-4976-8c25-623fbae28b6a",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getlearningprogress/revisions/getlearningprogress-00001-tex",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getLearningProgress/function-source.zip",
+        "generation": "1792080172208130"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getNextActions",
+      "functionHash": "6bbfc578b3c3227ed9b683bb3c6c61d9e35c4aa39c4112e01a53f7ce228582bb",
+      "service": "projects/satsuniccode/locations/us-central1/services/getnextactions",
+      "runHash": "55132de9770657e2ae139188505624e1a5b420ca93d10f3db8671a89bf4fd47f",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "feebd1bb-0a90-4a0a-a1ec-bc8d46e7b62a",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getnextactions/revisions/getnextactions-00001-sic",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getNextActions/function-source.zip",
+        "generation": "1792080171933316"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getOwnCommunityContribution",
+      "functionHash": "00c033c22a9295e14f8178588e5cbe8dbf90fc3607be8f9628f8489f816636d7",
+      "service": "projects/satsuniccode/locations/us-central1/services/getowncommunitycontribution",
+      "runHash": "89a268d4daf8e7dfa0d7596ce2b93fd414b66d4109106e3043f12822ed34a25b",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "11180aa8-02a6-4c76-a859-b82165a704fc",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getowncommunitycontribution/revisions/getowncommunitycontribution-00001-lec",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getOwnCommunityContribution/function-source.zip",
+        "generation": "1792080172005601"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getOwnProjectWork",
+      "functionHash": "4da4f4c652a0eb15fb30764c76089165c208f34fba1363ed75001c9f211dd72a",
+      "service": "projects/satsuniccode/locations/us-central1/services/getownprojectwork",
+      "runHash": "47f438cdd571880986366376f17aa779e997e008be7de93a4808ff1ec1c88459",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "32e1ceec-ae9b-4365-b4d3-741160b34c6b",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getownprojectwork/revisions/getownprojectwork-00001-rag",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getOwnProjectWork/function-source.zip",
+        "generation": "1792080172421259"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getOwnVersionedProgress",
+      "functionHash": "53947486ae254896082b0a44073bf3c5015e3f0adeadc7155bec4d6fa67c9e72",
+      "service": "projects/satsuniccode/locations/us-central1/services/getownversionedprogress",
+      "runHash": "59a0d19f6b7448b8dc7e26b69da19dd0c60b6c117789d053538e89524cd93247",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "f2fe048f-fe4e-459e-8b28-dacd34e7ce80",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getownversionedprogress/revisions/getownversionedprogress-00001-fem",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getOwnVersionedProgress/function-source.zip",
+        "generation": "1792080220067056"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getProjectAttempt",
+      "functionHash": "46350fe5b415fc0043ecd25352dc37b0b03517966d245c32aefe7447106a568b",
+      "service": "projects/satsuniccode/locations/us-central1/services/getprojectattempt",
+      "runHash": "3d5cc6c497ace288184e9f3fc6016173cdeaac8dc3dbe2c975636521c7b79bcd",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "dd0c8f8d-5a31-452e-bf43-757590131a06",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getprojectattempt/revisions/getprojectattempt-00001-cop",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getProjectAttempt/function-source.zip",
+        "generation": "1792080172029543"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getPublishedDsaV1",
+      "functionHash": "fe9abe5bfcdcee4b32bcfd24af6388666e31484cedb36924ab019d84d8823b97",
+      "service": "projects/satsuniccode/locations/us-central1/services/getpublisheddsav1",
+      "runHash": "e89eff97f02d6e80fdded615ee926837079de745a80d4e8d7a771ddf391c0d69",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "b7106911-8325-4353-9a7b-5a194ff4a6c5",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getpublisheddsav1/revisions/getpublisheddsav1-00001-hut",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getPublishedDsaV1/function-source.zip",
+        "generation": "1792080239160762"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getScopedAsset",
+      "functionHash": "c4bb3167f1de892479b2ecaa4cdb1858d26bcf156f4a90969acab4c3d5c1c469",
+      "service": "projects/satsuniccode/locations/us-central1/services/getscopedasset",
+      "runHash": "36e6acbdad9f7a45592f366c36d9b3371b7e888d6f0a8f5880905478cb94c10e",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "c62db824-1e2b-4844-84e7-31565cdd9176",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getscopedasset/revisions/getscopedasset-00001-wos",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getScopedAsset/function-source.zip",
+        "generation": "1792080172418584"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioCapabilities",
+      "functionHash": "1ddfa8a2aeaef77172a7f259718b311e5be0324e6f229544185cc314a4874e17",
+      "service": "projects/satsuniccode/locations/us-central1/services/getstudiocapabilities",
+      "runHash": "2d4d4113b79ae925b0f0e10979100a9522f812bdc177f4bd7dadd385120003c8",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "041ada12-89c1-47c9-b32c-b9d47718a188",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getstudiocapabilities/revisions/getstudiocapabilities-00001-yig",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioCapabilities/function-source.zip",
+        "generation": "1792080172045976"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioCommunityCase",
+      "functionHash": "082a4a0909c5cc19208e4275aba9682bf9389cca19c2bb47e3f0b0b48c6dca7e",
+      "service": "projects/satsuniccode/locations/us-central1/services/getstudiocommunitycase",
+      "runHash": "63988463500bf098ee5cbc24fd3a29cce8c462b17147d279cccd19ac58fdc578",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "0c2d20c5-f69b-45a4-b302-9142238f1df3",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getstudiocommunitycase/revisions/getstudiocommunitycase-00001-muy",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioCommunityCase/function-source.zip",
+        "generation": "1792080230781073"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioContent",
+      "functionHash": "c99f95e7fb03ef8dfb328faf3342b0ec76e8ff4d82d626b2fb4960656a060ae2",
+      "service": "projects/satsuniccode/locations/us-central1/services/getstudiocontent",
+      "runHash": "2f4e9a127d9d5134c796fe588653efd19f1a26dfb94aa56aa40099eb66a16c7c",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "40f54960-2274-4913-99a7-4b1f5e02f2f5",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getstudiocontent/revisions/getstudiocontent-00001-vep",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioContent/function-source.zip",
+        "generation": "1792080171940936"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioImport",
+      "functionHash": "e64be4b9d44f822f5cb5de415908e11df5e7cc1b5dc718daf50a336e95b5e9b3",
+      "service": "projects/satsuniccode/locations/us-central1/services/getstudioimport",
+      "runHash": "ca4cf4845454a271dbd0e68788f3d17e23c31be47d7f81442d9a9b87d5f13a98",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "51b57d19-0410-4606-b8b3-b43300c9459f",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getstudioimport/revisions/getstudioimport-00001-jar",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioImport/function-source.zip",
+        "generation": "1792080222881700"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioManagementOverview",
+      "functionHash": "7857ff58d8ea413161d0f9ea0bf647e3ab6f38ffa1f65006f2745a2a4bdba1bd",
+      "service": "projects/satsuniccode/locations/us-central1/services/getstudiomanagementoverview",
+      "runHash": "d1c36f688600d60516d15dff2162b58a219148f3d94ed7078b71de75500a76fb",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "db3bbc4c-da50-4304-a21d-acfa83474778",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getstudiomanagementoverview/revisions/getstudiomanagementoverview-00001-cez",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioManagementOverview/function-source.zip",
+        "generation": "1792080231279535"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioOperations",
+      "functionHash": "8b4cf4c879a036915c7a897ecfad21b7dce0831c78a2000e2bb5bb0e28ab1e6c",
+      "service": "projects/satsuniccode/locations/us-central1/services/getstudiooperations",
+      "runHash": "dcf6bd261224bf2c25da095b09f06862f23efe2e9f68e88ed7e344352f5ca12a",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "d63d8588-8029-4caf-b7d1-9d71c0a2a669",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getstudiooperations/revisions/getstudiooperations-00001-jax",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioOperations/function-source.zip",
+        "generation": "1792080230864484"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioOverview",
+      "functionHash": "b2a817e214bf27dd859d04d6298891af44e8521f820848ac93b793a3951ee50c",
+      "service": "projects/satsuniccode/locations/us-central1/services/getstudiooverview",
+      "runHash": "6a947e1ea47b6983ba80deefb78bbb0424ca8ff4bbfb7fb56a9911c2b3b16fd8",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "e920adfc-9890-425c-9578-d2e1f10af2e8",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getstudiooverview/revisions/getstudiooverview-00001-yec",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioOverview/function-source.zip",
+        "generation": "1792080172448983"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioSession",
+      "functionHash": "2fc7feff1ef494d6e3c3695b79aa5f20da9dadb370b3444864e98511d9347133",
+      "service": "projects/satsuniccode/locations/us-central1/services/getstudiosession",
+      "runHash": "67608426d6fc8dc3c16b83864adc8fb1098d9f2ce63d6937e79888274335c12e",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "e2c1b8e2-108e-4bd7-9866-afed4d8b432b",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getstudiosession/revisions/getstudiosession-00001-wad",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioSession/function-source.zip",
+        "generation": "1792080172210574"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getStudioSiteConfig",
+      "functionHash": "b448cb5789303262296d689f236c7d0b068b1349b440336dee270744e9dc7539",
+      "service": "projects/satsuniccode/locations/us-central1/services/getstudiositeconfig",
+      "runHash": "f11854ea54ff5751b36a1952b089174fd340dc06b2bf061d5bdffdfcca50626d",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "2d023858-4728-4303-b751-8f5c756a1612",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getstudiositeconfig/revisions/getstudiositeconfig-00001-vik",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getStudioSiteConfig/function-source.zip",
+        "generation": "1792080220045269"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/getSupportCase",
+      "functionHash": "e2055a32a9a4c9736ec812aa90beda0d24a48a3416680363ea97901466abfe11",
+      "service": "projects/satsuniccode/locations/us-central1/services/getsupportcase",
+      "runHash": "f18569d4a1ba439bfbcb9a1d04798e9c13fa725b4d43fa0b6dc4737908652129",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "16676ff3-59c5-4ad0-9f41-5779f51172fe",
+      "revision": "projects/satsuniccode/locations/us-central1/services/getsupportcase/revisions/getsupportcase-00001-yel",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "getSupportCase/function-source.zip",
+        "generation": "1792080172145026"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listAssignableStudioStaff",
+      "functionHash": "fd7bf5c7fd8350d4bc624ed2bdae0cc43002303a50de723c4544b77250b7c1c3",
+      "service": "projects/satsuniccode/locations/us-central1/services/listassignablestudiostaff",
+      "runHash": "80670a5150d070ab76e49674790102cff9e742a475a2402a2a96f3d8dc08c2b6",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "7363a330-7481-4ffa-bee3-adbeedd46b3a",
+      "revision": "projects/satsuniccode/locations/us-central1/services/listassignablestudiostaff/revisions/listassignablestudiostaff-00001-zun",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listAssignableStudioStaff/function-source.zip",
+        "generation": "1792080172046280"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listAssignedSupportCases",
+      "functionHash": "99471deca92a6f129c430bb7ea48f2f271028f4da28a5cd75073881326ff2341",
+      "service": "projects/satsuniccode/locations/us-central1/services/listassignedsupportcases",
+      "runHash": "5eb56631d96337f894c041ed446a0a7ad2493ebe756270305b79546ef92fb496",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "90ddfc94-1bec-4912-97cf-211cb20e5ce7",
+      "revision": "projects/satsuniccode/locations/us-central1/services/listassignedsupportcases/revisions/listassignedsupportcases-00001-qen",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listAssignedSupportCases/function-source.zip",
+        "generation": "1792080172126749"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listCommunityContributions",
+      "functionHash": "f64264ff8fc5422fc7f15045d2998d1361b9339395bdee36f94ed8a4852d2389",
+      "service": "projects/satsuniccode/locations/us-central1/services/listcommunitycontributions",
+      "runHash": "52bf54ddfae12a2aeab0cac0c9b0c6cb35b40e1619eb868129c03eeb66173923",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "059e1eb0-11f4-4da4-8686-738d5d854a52",
+      "revision": "projects/satsuniccode/locations/us-central1/services/listcommunitycontributions/revisions/listcommunitycontributions-00001-gip",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listCommunityContributions/function-source.zip",
+        "generation": "1792080171987472"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listInterviewMaterials",
+      "functionHash": "606698874822083c8d23b3bb99499479e63fa5b9ec62d57cdd7844becd0e7cc3",
+      "service": "projects/satsuniccode/locations/us-central1/services/listinterviewmaterials",
+      "runHash": "8e52db6219afc121f348ffbbe86017f4ae47582a4bfba0cae77510d3f9a159ec",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "7210dccc-9edd-4626-9313-d00b482ca545",
+      "revision": "projects/satsuniccode/locations/us-central1/services/listinterviewmaterials/revisions/listinterviewmaterials-00001-xoz",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listInterviewMaterials/function-source.zip",
+        "generation": "1792080172178988"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listOwnProjectWork",
+      "functionHash": "567062516f1a5ad3163c41d802887d4aac3ff1b76ef38b65f8b416a805f2e5aa",
+      "service": "projects/satsuniccode/locations/us-central1/services/listownprojectwork",
+      "runHash": "2e11d1274b3cc9c5928a93e78768248900bb6a5014e10e736757c6d6f2712936",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "7569ee8c-a3b6-423f-88d4-41159305f925",
+      "revision": "projects/satsuniccode/locations/us-central1/services/listownprojectwork/revisions/listownprojectwork-00001-rip",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listOwnProjectWork/function-source.zip",
+        "generation": "1792080172169945"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listOwnSupportCases",
+      "functionHash": "3c2bfc5536ad1699a13bb75c75f3398875aa3a2069369d51d378f4b9b75af6ce",
+      "service": "projects/satsuniccode/locations/us-central1/services/listownsupportcases",
+      "runHash": "6dbc99f27f3274f72279dc2327907cf7063dfcef409f0528f3613038beaf9e7b",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "a865fde1-8135-46cd-98e4-e291df70c96e",
+      "revision": "projects/satsuniccode/locations/us-central1/services/listownsupportcases/revisions/listownsupportcases-00001-tid",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listOwnSupportCases/function-source.zip",
+        "generation": "1792080172026770"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listProjectAttempts",
+      "functionHash": "ce930922b61bef0cf977e8e6cd3e91a3c21f1ae45be3679a31115b16c50b3fa0",
+      "service": "projects/satsuniccode/locations/us-central1/services/listprojectattempts",
+      "runHash": "44d85445e9a2c0afe5a8d0800e6a84d894b9f0d2c5c56a685a9b9be407be650f",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "f22060cb-4e6e-40bc-b9e8-6cd3c590ce28",
+      "revision": "projects/satsuniccode/locations/us-central1/services/listprojectattempts/revisions/listprojectattempts-00001-sow",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listProjectAttempts/function-source.zip",
+        "generation": "1792080171944839"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioAccessRequests",
+      "functionHash": "386691d431eac29d5ad893e213b10cb6d1b5f99b71e9c257213844c2f52bfa2a",
+      "service": "projects/satsuniccode/locations/us-central1/services/liststudioaccessrequests",
+      "runHash": "668fb95920949612349b77085883611bce549e73d7ba7d2387930b64136cf7ad",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "bb191958-c66c-457b-b4ed-f03cf18feaf7",
+      "revision": "projects/satsuniccode/locations/us-central1/services/liststudioaccessrequests/revisions/liststudioaccessrequests-00001-yel",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioAccessRequests/function-source.zip",
+        "generation": "1792080230197096"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioAssets",
+      "functionHash": "6adb97132ae54a759838d02614ce4bfc5d31be0cf974ea87963a9d19598ec93f",
+      "service": "projects/satsuniccode/locations/us-central1/services/liststudioassets",
+      "runHash": "f9d5b0951f5eac6364a668e931386203b095068ddfae6d6a5b0df9d570145567",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "c9d8865d-a85d-4d10-b2fa-9b31fd529ff8",
+      "revision": "projects/satsuniccode/locations/us-central1/services/liststudioassets/revisions/liststudioassets-00001-voj",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioAssets/function-source.zip",
+        "generation": "1792080171984894"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioAudit",
+      "functionHash": "48fa449235406cd7c42d31df70f8022ab4133d571c0f40443f6d97bb07388ec0",
+      "service": "projects/satsuniccode/locations/us-central1/services/liststudioaudit",
+      "runHash": "cdbb93ce5d9a91630007276c2125e43af2314aafcbf75dbcb4f166768c6f617c",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "6f840233-7009-40d8-9636-bd9e99b9db24",
+      "revision": "projects/satsuniccode/locations/us-central1/services/liststudioaudit/revisions/liststudioaudit-00001-god",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioAudit/function-source.zip",
+        "generation": "1792080230611087"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioCatalog",
+      "functionHash": "831e62490d1a3d6dc73849cacdc9d569dd77ffe2624a2f126dedfa81e7f1539b",
+      "service": "projects/satsuniccode/locations/us-central1/services/liststudiocatalog",
+      "runHash": "a7ebc99687556d6c17791e86194819ec77028a6f899678c8b5ceaf3fb2fdf5b1",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "a8651928-9979-487f-b588-d5ae2cba437c",
+      "revision": "projects/satsuniccode/locations/us-central1/services/liststudiocatalog/revisions/liststudiocatalog-00001-voj",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioCatalog/function-source.zip",
+        "generation": "1792080172260652"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioCommunity",
+      "functionHash": "3596613fa2d39ab25b74f8a60bd4bbc6329268e7dbbaaa3378561843c70a09cd",
+      "service": "projects/satsuniccode/locations/us-central1/services/liststudiocommunity",
+      "runHash": "f4e53af650fa023a727b0c9ae25e78cfd0017ab5f7edad813a3a378ae440eda6",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "11f1bbc5-6f99-4e49-9177-bd9fb4c92ea2",
+      "revision": "projects/satsuniccode/locations/us-central1/services/liststudiocommunity/revisions/liststudiocommunity-00001-xuz",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioCommunity/function-source.zip",
+        "generation": "1792080230544992"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioContent",
+      "functionHash": "a98d9902499be08cc43496293fe1c651c9fae1ef58d0e616ceb629c46468cd20",
+      "service": "projects/satsuniccode/locations/us-central1/services/liststudiocontent",
+      "runHash": "fda033c2cf31fdd44969fe283e64055dacfe85b3ed776265b02cab00db7dfc2f",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "be6174c2-1be7-4679-b67d-f17fae5a1f11",
+      "revision": "projects/satsuniccode/locations/us-central1/services/liststudiocontent/revisions/liststudiocontent-00001-poj",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioContent/function-source.zip",
+        "generation": "1792080171973252"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioImports",
+      "functionHash": "3691fdb77ef211481137eda7dda1c546a9aadeb9fea30c213db20f82b9ff1e66",
+      "service": "projects/satsuniccode/locations/us-central1/services/liststudioimports",
+      "runHash": "d8dbe9ff51b32f92a1a524dffff808ac610cb56c7e836ab019f270ad04004e02",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "c12232d8-5a44-442a-96ba-4a8bac6be82f",
+      "revision": "projects/satsuniccode/locations/us-central1/services/liststudioimports/revisions/liststudioimports-00001-veb",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioImports/function-source.zip",
+        "generation": "1792080229857331"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listStudioStaff",
+      "functionHash": "9f111073db4e0c739ce0744cf44072b2224d677d21988c51860b2710aaa29151",
+      "service": "projects/satsuniccode/locations/us-central1/services/liststudiostaff",
+      "runHash": "9350738e2d50a9b8d0b9e987f6b7eebfe1073fb0afc38d06b199fe2b8598754c",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "f9b55472-2746-48fe-8639-ac5522b15298",
+      "revision": "projects/satsuniccode/locations/us-central1/services/liststudiostaff/revisions/liststudiostaff-00001-bib",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listStudioStaff/function-source.zip",
+        "generation": "1792080230326607"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/listSupportTriage",
+      "functionHash": "8a45418861e91f85411c880b19cf918efd4a3ed08407536bb76cf6fbf9d6d5b9",
+      "service": "projects/satsuniccode/locations/us-central1/services/listsupporttriage",
+      "runHash": "73cffbb748f4f9709862d95ba8f43850114e5583ed70d0900e35e744b7df1812",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "af647d9f-5bf4-4dfe-b760-b526c243807f",
+      "revision": "projects/satsuniccode/locations/us-central1/services/listsupporttriage/revisions/listsupporttriage-00001-yod",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "listSupportTriage/function-source.zip",
+        "generation": "1792080172524585"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/lookupStudioAccount",
+      "functionHash": "80e6d91474a9b0afccfdba61beb76d86ba1a69823933a12afb5b5935d38d3f57",
+      "service": "projects/satsuniccode/locations/us-central1/services/lookupstudioaccount",
+      "runHash": "72abe6b7e52365e3eb283504ebbfc27785ad371695ba7b7c21af9532a8fb7ca7",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "424fe57e-dd89-4ef3-bbd3-245bf4f526d3",
+      "revision": "projects/satsuniccode/locations/us-central1/services/lookupstudioaccount/revisions/lookupstudioaccount-00001-hay",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "lookupStudioAccount/function-source.zip",
+        "generation": "1792080230050950"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/openOwnSupportCase",
+      "functionHash": "7a7a4165c4323598be7c068568a0f45328320f6e7cecf5eb5608328315d1171f",
+      "service": "projects/satsuniccode/locations/us-central1/services/openownsupportcase",
+      "runHash": "6e4785f9aef4ed75f3ade311a0c34e6e2ede7176e00c212807d37adb717dbc8b",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "9ff6ce0f-d14e-4cbb-8459-a45cda6ad201",
+      "revision": "projects/satsuniccode/locations/us-central1/services/openownsupportcase/revisions/openownsupportcase-00001-vum",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "openOwnSupportCase/function-source.zip",
+        "generation": "1792080172021214"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/proposeStudioAccess",
+      "functionHash": "d16fbbc827adf1f2c4cd4d22a43482f51b7bb94be50bd0176121646692b5d969",
+      "service": "projects/satsuniccode/locations/us-central1/services/proposestudioaccess",
+      "runHash": "cce43f59872de4c82df869684665fcfe15ec8fe42b03ccdebdca498c97d6fd4e",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "81ce3684-0a61-4b78-9648-be809fc32181",
+      "revision": "projects/satsuniccode/locations/us-central1/services/proposestudioaccess/revisions/proposestudioaccess-00001-zij",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "proposeStudioAccess/function-source.zip",
+        "generation": "1792080230218074"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/publicDiscovery",
+      "functionHash": "4f73abc6b1a80ebeb23d643908153fd121456fa477a30b0e352d1acbba492ea6",
+      "service": "projects/satsuniccode/locations/us-central1/services/publicdiscovery",
+      "runHash": "6e3cb01a96cfdc0eb1711f561794195764cce4b906e92587ac5fc3410b756080",
+      "policyHash": "a80405f4abb85d6178783f673aeabfbedac6ae1677c93d9589075803b308e17e",
+      "uid": "009e9f7f-bcce-4709-a053-bc6ea03e4985",
+      "revision": "projects/satsuniccode/locations/us-central1/services/publicdiscovery/revisions/publicdiscovery-00001-kis",
+      "build": "projects/satsuniccode/locations/us-central1/builds/01ced151-c895-4ef8-ac1e-37b0e1fbf9f8",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "publicDiscovery/function-source.zip",
+        "generation": "1792080240491190"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/recoverDsaExecutionsV1",
+      "functionHash": "3826ef8d8233431bd7968f9fed04293c0dd81dab2914a56b819edf7fb4054852",
+      "service": "projects/satsuniccode/locations/us-central1/services/recoverdsaexecutionsv1",
+      "runHash": "d1a3175642b005a7066d4b1db73af022e17c6dfe8fd161431dcc14739dcda13e",
+      "policyHash": "ae693618d8c01c8c5985b898f6aaa48a42131ceff185c17199bf79706535d422",
+      "uid": "dcb08279-1d68-4c5d-8d56-30def31471ad",
+      "revision": "projects/satsuniccode/locations/us-central1/services/recoverdsaexecutionsv1/revisions/recoverdsaexecutionsv1-00001-jac",
+      "build": "projects/satsuniccode/locations/us-central1/builds/0548a5f2-705d-4163-8f9d-31379473ba9f",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "recoverDsaExecutionsV1/function-source.zip",
+        "generation": "1792080412386570"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/redeemStudioAccessLink",
+      "functionHash": "20a6d1e30066b57e9af2f3d6e395de0269d20d2057c98dd7928b74cbbc467d4c",
+      "service": "projects/satsuniccode/locations/us-central1/services/redeemstudioaccesslink",
+      "runHash": "9a3640a36438c9f74691e68786026796e651a024d807eca8f7638882cb7c5448",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "168083f0-b1c8-428f-9eba-e3bbcbf57cbb",
+      "revision": "projects/satsuniccode/locations/us-central1/services/redeemstudioaccesslink/revisions/redeemstudioaccesslink-00001-taj",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "redeemStudioAccessLink/function-source.zip",
+        "generation": "1792080230640023"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/revalidateStudioImport",
+      "functionHash": "c554a8ef1a5968ac2a194db3522f2907df8e2e746137cbd40b51bac05548892c",
+      "service": "projects/satsuniccode/locations/us-central1/services/revalidatestudioimport",
+      "runHash": "931e92bb61c9509e1916ec0ccfea0c34723d5aca3f9a38723960288985581b82",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "7cde7744-0abb-4740-ad7e-c0a0eccaea90",
+      "revision": "projects/satsuniccode/locations/us-central1/services/revalidatestudioimport/revisions/revalidatestudioimport-00001-lek",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "revalidateStudioImport/function-source.zip",
+        "generation": "1792080220439241"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/reviewProjectAttempt",
+      "functionHash": "0154b057cdff6c92cf5c0533dd9a4c47bd53064c8efa5f656610be20c5f2cdfc",
+      "service": "projects/satsuniccode/locations/us-central1/services/reviewprojectattempt",
+      "runHash": "c08e323d570fd52604c2830968d6321a463b2ba2c6276ec200f01421544b7f14",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "c5638342-e449-4c6d-ad9d-9f9e43c41d78",
+      "revision": "projects/satsuniccode/locations/us-central1/services/reviewprojectattempt/revisions/reviewprojectattempt-00001-moq",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "reviewProjectAttempt/function-source.zip",
+        "generation": "1792080172239355"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/revokeStudioAccessLink",
+      "functionHash": "a06ad49b068cfd922ec6b02bc49accd90aa2e68d5850c49698bca0810c36f14c",
+      "service": "projects/satsuniccode/locations/us-central1/services/revokestudioaccesslink",
+      "runHash": "d1704fdab69aa73b83dc1439b2db415d934377ca8e699fd8403511afd1c05d91",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "7e9cac5e-b466-4725-87e1-e79dd3245652",
+      "revision": "projects/satsuniccode/locations/us-central1/services/revokestudioaccesslink/revisions/revokestudioaccesslink-00001-nab",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "revokeStudioAccessLink/function-source.zip",
+        "generation": "1792080230500021"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/sendAssistantMessage",
+      "functionHash": "441c4a1979c99281cd75b43509a949bbc88a967286be61fc6443eb0b8d11a3b9",
+      "service": "projects/satsuniccode/locations/us-central1/services/sendassistantmessage",
+      "runHash": "50c36602e8bf4a7ea3170a8bb7a496a12b382824f6d0dfe8d4cff4477ca29dd2",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "8a7de92a-48c7-44d7-a3cb-118965f793e0",
+      "revision": "projects/satsuniccode/locations/us-central1/services/sendassistantmessage/revisions/sendassistantmessage-00001-bag",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "sendAssistantMessage/function-source.zip",
+        "generation": "1792080172013021"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/uploadCompanyLogo",
+      "functionHash": "88085fa39c4195f9c2bb1004ca07e28dd9b1ac3fc58089fad555bf60fc0658f8",
+      "service": "projects/satsuniccode/locations/us-central1/services/uploadcompanylogo",
+      "runHash": "fc810c539248e3f01ec9358a266d496ba12c60902a649745813557f0670217cf",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "342f7c34-c8b3-476e-9399-96c173061619",
+      "revision": "projects/satsuniccode/locations/us-central1/services/uploadcompanylogo/revisions/uploadcompanylogo-00001-lec",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "uploadCompanyLogo/function-source.zip",
+        "generation": "1792080172463579"
+      }
+    },
+    {
+      "name": "projects/satsuniccode/locations/us-central1/functions/uploadStudioAsset",
+      "functionHash": "bab8dd3ccf10159a331b8e0f53fc53992def32399854c55cd682fcf81da61c9d",
+      "service": "projects/satsuniccode/locations/us-central1/services/uploadstudioasset",
+      "runHash": "1183e719e2b3fc5a53bbd88bdf59cf3baaadc5ed24209ef3bff02b208538bb52",
+      "policyHash": "de8e97540ca3499319bd4571ad89c465fd68328a4c4f26d143ca6f58d31816ac",
+      "uid": "0f53f26f-ecdc-45ea-afa2-834f7bff0da6",
+      "revision": "projects/satsuniccode/locations/us-central1/services/uploadstudioasset/revisions/uploadstudioasset-00001-cix",
+      "build": "projects/satsuniccode/locations/us-central1/builds/e8c399ea-4ade-46b0-99aa-faf20b3e1228",
+      "source": {
+        "bucket": "gcf-v2-sources-295420145391-us-central1",
+        "object": "uploadStudioAsset/function-source.zip",
+        "generation": "1792080172141185"
+      }
+    }
+  ],
+  "verifiedInvokers": [
+    {
+      "id": "applyStudioImportBatch",
+      "service": "projects/satsuniccode/locations/us-central1/services/applystudioimportbatch",
+      "uid": "eda4e57d-4598-4652-af0a-686e1e5ad5e6",
+      "policyDigest": "c66402d3e27166e1678e025f666f817638f493fe96da63d47c320cb2ab66487f"
+    },
+    {
+      "id": "assignProjectReviewer",
+      "service": "projects/satsuniccode/locations/us-central1/services/assignprojectreviewer",
+      "uid": "5e5243de-dd53-4657-ba16-d1081251e1f1",
+      "policyDigest": "c952673af349fb0f45cd6b6acf6ca5a8ab32063969decc53d188c42fef38f6e8"
+    },
+    {
+      "id": "assignSupportCase",
+      "service": "projects/satsuniccode/locations/us-central1/services/assignsupportcase",
+      "uid": "fe9cfd42-9569-4db5-ad78-820540ba2ce5",
+      "policyDigest": "f41479ec520469c9c79078ee6df06516bd357b00f38983641d1b4c25a7a3eee7"
+    },
+    {
+      "id": "cancelDsaExecutionV1",
+      "service": "projects/satsuniccode/locations/us-central1/services/canceldsaexecutionv1",
+      "uid": "1df22305-26ec-4fb0-8e85-2b7c7ffb1a9b",
+      "policyDigest": "b4614f4a00e876941b1abe56ab55113bc90ded2740c0f1ddd2508641cd276e4b"
+    },
+    {
+      "id": "changeCommunity",
+      "service": "projects/satsuniccode/locations/us-central1/services/changecommunity",
+      "uid": "3fc13e0f-1f85-4cac-b759-96408418f8c3",
+      "policyDigest": "6183c9760eea8968ffafaa0e4fe92fa856ac4ff6a71240a8998f9040d9d127d9"
+    },
+    {
+      "id": "changeInterviewMaterial",
+      "service": "projects/satsuniccode/locations/us-central1/services/changeinterviewmaterial",
+      "uid": "92b2a19b-16d9-45e3-aa10-fd40dcfeda88",
+      "policyDigest": "edb918efedf44e8ffbfd3d10fe9171044f03cd674777cb4bae461107c6510c16"
+    },
+    {
+      "id": "changeLearnerProfile",
+      "service": "projects/satsuniccode/locations/us-central1/services/changelearnerprofile",
+      "uid": "1e1c4348-2037-4dfb-8896-ec22708addec",
+      "policyDigest": "8f2e071021f8c3323e5621f15e2e4a65d08c1a68d072500609f283b191e720b2"
+    },
+    {
+      "id": "changeLearningProgress",
+      "service": "projects/satsuniccode/locations/us-central1/services/changelearningprogress",
+      "uid": "bdfeaa76-dc95-4be9-9622-3ec3519db98f",
+      "policyDigest": "d3bbabde361a5041fa62d05098cf0f0fc89640aa53686721d332cfccb4313fc8"
+    },
+    {
+      "id": "changeOwnProjectWork",
+      "service": "projects/satsuniccode/locations/us-central1/services/changeownprojectwork",
+      "uid": "4541c2f9-67fd-46cd-9657-75649d4d2e3f",
+      "policyDigest": "b3fc3b391427872a5c20319ab7d0b6561d15dfa876f2996ca9c66d0b65a6456f"
+    },
+    {
+      "id": "changeOwnPublishedProgress",
+      "service": "projects/satsuniccode/locations/us-central1/services/changeownpublishedprogress",
+      "uid": "e029bde7-0b91-47dd-8535-fb73e9ec0e5e",
+      "policyDigest": "d9795173b48a8613871fd6b36ee98eecf98a67ab19c3b0504eef4181d4d94145"
+    },
+    {
+      "id": "changeStudioCommunity",
+      "service": "projects/satsuniccode/locations/us-central1/services/changestudiocommunity",
+      "uid": "c742c0d0-da37-4656-a881-ea488ed7125e",
+      "policyDigest": "f43bf88c69eeb160a23d731d6ba290cf7b2765f0e6deaa2466562bc9082d5660"
+    },
+    {
+      "id": "changeStudioContent",
+      "service": "projects/satsuniccode/locations/us-central1/services/changestudiocontent",
+      "uid": "f6567cd1-e2cd-49ba-a552-093e79ebbc0d",
+      "policyDigest": "4edc4979cde6b4e22deb1663abc3bd4e878be9922814975cd60adfdac0952157"
+    },
+    {
+      "id": "changeStudioSiteConfig",
+      "service": "projects/satsuniccode/locations/us-central1/services/changestudiositeconfig",
+      "uid": "9dfcad76-55a4-4c8b-8e82-77e10f8b75c8",
+      "policyDigest": "3b5c412c1f6590f07528a27dad768f4e978809696890f674017119220ec61b66"
+    },
+    {
+      "id": "changeSupportCase",
+      "service": "projects/satsuniccode/locations/us-central1/services/changesupportcase",
+      "uid": "b397f57b-c057-45bb-acc0-e05d22ca395f",
+      "policyDigest": "8f51936131426570f183656ad929a4f09e05be23586b1fc43138feb680c16d45"
+    },
+    {
+      "id": "createDsaRunV1",
+      "service": "projects/satsuniccode/locations/us-central1/services/createdsarunv1",
+      "uid": "a35db89a-c3ba-4e95-b846-b512c0280afe",
+      "policyDigest": "d063c99840d656056a2b7969404d783262ddf8412f253c7f314aa5d2a9106c4f"
+    },
+    {
+      "id": "createDsaSubmissionV1",
+      "service": "projects/satsuniccode/locations/us-central1/services/createdsasubmissionv1",
+      "uid": "9bfc9539-bb5f-4dc8-a7a7-30c1600caa37",
+      "policyDigest": "77efbf6855d001bb7a30599dde9311338a8a1b22b860f525acbb0a43d3216c5a"
+    },
+    {
+      "id": "createRun",
+      "service": "projects/satsuniccode/locations/us-central1/services/createrun",
+      "uid": "33ef1661-6788-432d-b3d6-c2c41d704670",
+      "policyDigest": "9dc0ed6e16f1491a82be82fbdbeb5fad2caff0a011efb51e26ac1d04e66e71d4"
+    },
+    {
+      "id": "createStudioAccessLink",
+      "service": "projects/satsuniccode/locations/us-central1/services/createstudioaccesslink",
+      "uid": "00640c9d-d62c-4ee0-ad8a-10a287a6d26b",
+      "policyDigest": "c857012c5066e5479ef574c9d30821dce465b8449d436735a5c2d59888e615bc"
+    },
+    {
+      "id": "createSubmission",
+      "service": "projects/satsuniccode/locations/us-central1/services/createsubmission",
+      "uid": "8759b434-2a51-447d-8eb3-088733a4253c",
+      "policyDigest": "a1db1456f956d42f80f454cfe85150a30fccdab43d1afa8513a4ad7fa544c4e0"
+    },
+    {
+      "id": "decideStudioAccess",
+      "service": "projects/satsuniccode/locations/us-central1/services/decidestudioaccess",
+      "uid": "a5dea3fc-4271-4291-963e-fac037066486",
+      "policyDigest": "d22ba0cb072b785dcf886353784a436a95b412f7d9bbedffe95b7392d5b4b710"
+    },
+    {
+      "id": "discardCompanyLogo",
+      "service": "projects/satsuniccode/locations/us-central1/services/discardcompanylogo",
+      "uid": "65f530bb-a7e2-4769-869d-ca6b11239626",
+      "policyDigest": "aa9743eade8ec4c1042b0f516d17ba56edbdbc23dbb78382148275a2b433811b"
+    }
+  ]
+}

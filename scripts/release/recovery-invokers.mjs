@@ -1,58 +1,12 @@
+import { invokerPolicy, policyShape } from "./invoker-policy.mjs";
+import { validateEventDestination } from "./event-destination.mjs";
 import { discoverInvokerMapping } from "./recovery-invoker-map.mjs";
 import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { assert, canonical, sha256 } from "./core.mjs";
 import { requireVerifiedAdmission } from "./admission.mjs";
 import { runtimeContractFor } from "./runtime.mjs";
-export function invokerPolicy(before, row) {
-  assert(before.etag, "RECOVERY_INVOKER_ETAG_REQUIRED");
-  const worker = row.kind === "eventTrigger" || row.kind === "scheduleTrigger";
-  if (worker) {
-    assert(
-      !before.bindings?.some((b) =>
-        b.members?.some(
-          (m) => m === "allUsers" || m === "allAuthenticatedUsers",
-        ),
-      ),
-      "RECOVERY_PUBLIC_WORKER_DENIED",
-    );
-    assert(
-      !before.bindings?.some(
-        (b) =>
-          b.role === "roles/run.invoker" &&
-          (b.condition || b.members?.some((m) => !row.principals.includes(m))),
-      ),
-      "RECOVERY_FOREIGN_WORKER_INVOKER_DENIED",
-    );
-  }
-  const after = structuredClone(before);
-  after.version = 3;
-  after.bindings ??= [];
-  const existing = after.bindings.find(
-    (b) => b.role === "roles/run.invoker" && !b.condition,
-  );
-  if (existing)
-    existing.members = [
-      ...new Set([...existing.members, ...row.principals]),
-    ].sort();
-  else
-    after.bindings.push({
-      role: "roles/run.invoker",
-      members: [...row.principals],
-    });
-  return after;
-}
-const policyShape = (p) =>
-  canonical({
-    bindings: (p.bindings ?? [])
-      .map((b) => ({ ...b, members: [...b.members].sort() }))
-      .sort((a, b) => canonical(a).localeCompare(canonical(b))),
-    other: Object.fromEntries(
-      Object.entries(p).filter(
-        ([k]) => !["bindings", "etag", "version"].includes(k),
-      ),
-    ),
-  });
+export { invokerPolicy } from "./invoker-policy.mjs";
 export async function completeRecoveryInvokers(
   admission,
   manifest,
@@ -66,7 +20,9 @@ export async function completeRecoveryInvokers(
       canonical(admission.manifest) === canonical(manifest),
     "RECOVERY_ADMISSION_MANIFEST_MISMATCH",
   );
-  const binding = admission.bindings.bootstrapContinuation;
+  const binding =
+    admission.bindings.bootstrapActiveContinuation ??
+    admission.bindings.bootstrapContinuation;
   if (!binding) return { status: "NOT_APPLICABLE" };
   const mapping = discoverInvokerMapping(root, manifest);
   assert(
@@ -113,13 +69,7 @@ export async function completeRecoveryInvokers(
       const trigger = await ports.request(
         `https://eventarc.googleapis.com/v1/${f.eventTrigger.trigger}`,
       );
-      assert(
-        trigger.serviceAccount === f.serviceConfig.serviceAccountEmail &&
-          trigger.destination?.cloudRun?.service ===
-            service.split("/").at(-1) &&
-          trigger.destination.cloudRun.region === "us-central1",
-        "RECOVERY_EVENT_TARGET_INVALID",
-      );
+      validateEventDestination(trigger, f, service);
     }
     const get = () =>
       ports.request(url + ":getIamPolicy?options.requestedPolicyVersion=3");
@@ -250,7 +200,10 @@ export async function verifyRecoveryInvokers(
   receipt,
 ) {
   requireVerifiedAdmission(admission);
-  if (!admission.bindings.bootstrapContinuation)
+  if (!(
+    admission.bindings.bootstrapActiveContinuation ??
+    admission.bindings.bootstrapContinuation
+  ))
     return { status: "NOT_APPLICABLE" };
   assert(
     canonical(admission.manifest) === canonical(manifest),
@@ -259,9 +212,15 @@ export async function verifyRecoveryInvokers(
   const mapping = discoverInvokerMapping(root, manifest);
   assert(
     sha256(canonical(mapping)) ===
-      admission.bindings.bootstrapContinuation.invokerMappingHash &&
+      (
+        admission.bindings.bootstrapActiveContinuation ??
+        admission.bindings.bootstrapContinuation
+      ).invokerMappingHash &&
       receipt?.mappingHash ===
-        admission.bindings.bootstrapContinuation.invokerMappingHash &&
+        (
+          admission.bindings.bootstrapActiveContinuation ??
+          admission.bindings.bootstrapContinuation
+        ).invokerMappingHash &&
       receipt?.status === "VERIFIED",
     "RECOVERY_INVOKER_MAPPING_MISMATCH",
   );
@@ -309,13 +268,7 @@ export async function verifyRecoveryInvokers(
       const trigger = await ports.request(
         `https://eventarc.googleapis.com/v1/${f.eventTrigger.trigger}`,
       );
-      assert(
-        trigger.serviceAccount === f.serviceConfig.serviceAccountEmail &&
-          trigger.destination?.cloudRun?.service ===
-            prior.service.split("/").at(-1) &&
-          trigger.destination.cloudRun.region === "us-central1",
-        "RECOVERY_FINAL_EVENT_DRIFT",
-      );
+      validateEventDestination(trigger, f, prior.service);
     }
     if (row.kind === "scheduleTrigger") {
       const job = await ports.request(

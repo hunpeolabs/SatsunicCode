@@ -303,7 +303,19 @@ test("pre-auth recovery/pristine selection and source/closed/record denial do no
     sourceHash: m.productionSourceHash,
     closedRuntime: true,
   };
-  const recovery = await precheckBootstrapQualification(args);
+  const failedRoot = await mkdtemp(path.join(os.tmpdir(), "failed-precheck-"));
+  t.after(() => rm(failedRoot, { recursive: true, force: true }));
+  await mkdir(path.join(failedRoot, "config"));
+  await writeFile(
+    path.join(failedRoot, "config/bootstrap-recovery.json"),
+    await readFile(
+      new URL("../../config/bootstrap-recovery.json", import.meta.url),
+    ),
+  );
+  const recovery = await precheckBootstrapQualification({
+    ...args,
+    root: failedRoot,
+  });
   strict.equal(
     recovery.reader,
     "release-deployer@satsuniccode.iam.gserviceaccount.com",

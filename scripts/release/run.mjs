@@ -1,3 +1,6 @@
+import { deployFunctionsStage } from "./functions-stage.mjs";
+import { reconcileActiveRecovery } from "./active-recovery.mjs";
+import { readPriorActiveJournal } from "./active-journal.mjs";
 import { reconcileBootstrapRecovery } from "./bootstrap-recovery.mjs";
 import { readPriorJournal } from "./recovery-journal.mjs";
 import {
@@ -54,6 +57,8 @@ export async function preflight(
     runnerBinding,
     verifyIndexes,
     readPriorJournal,
+    readPriorActiveJournal,
+    verifyFunctions,
   },
   admission = null,
 ) {
@@ -166,7 +171,18 @@ export async function preflight(
     "functions",
   );
   if (admission.policy.mode === "bootstrap") {
-    if (r.bootstrapContinuation) {
+    if (r.bootstrapActiveContinuation) {
+      const observed = await reconcileActiveRecovery(
+        m,
+        process.cwd(),
+        candidateDir(),
+        ports,
+      );
+      assert(
+        canonical(observed) === canonical(r.bootstrapActiveContinuation),
+        "ACTIVE_SIGNED_SNAPSHOT_MISMATCH",
+      );
+    } else if (r.bootstrapContinuation) {
       const observed = await reconcileBootstrapRecovery(
         m,
         process.cwd(),
@@ -321,24 +337,28 @@ async function main() {
     let recoveryInvokerReceipt;
     await runStages(
       [
-        ["indexes", () => deployIndexes(workspace)],
+        [
+          "indexes",
+          () =>
+            r.bootstrapActiveContinuation
+              ? verifyIndexes(workspace)
+              : deployIndexes(workspace),
+        ],
         ...(admission.policy.mode === "automatic"
           ? [["runner", () => runnerBinding(r, tag, true)]]
           : []),
         [
           "functions",
           async () => {
-            await firebaseDeploy("functions", workspace);
-            const verified = await verifyFunctions(m, workspace);
-            const invokers = await completeRecoveryInvokers(
+            const result = await deployFunctionsStage(
               admission,
               m,
               workspace,
-              { request, verifyFunctions },
+              { request, verifyFunctions, firebaseDeploy },
               evidenceDir(),
             );
-            recoveryInvokerReceipt = invokers;
-            return { ...verified, recoveryInvokers: invokers };
+            recoveryInvokerReceipt = result.recoveryInvokers;
+            return result;
           },
         ],
         [

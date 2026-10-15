@@ -1,3 +1,4 @@
+import { validateActiveBinding } from "./active-recovery.mjs";
 import { validateRecoveryBinding } from "./bootstrap-recovery.mjs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -74,11 +75,17 @@ export function validateBootstrapBindings(value, manifest, now = Date.now()) {
     assert(
       value.readOperation === "GET_ONLY" &&
         value.readIdentity ===
-          (value.bootstrapContinuation
+          (value.bootstrapContinuation || value.bootstrapActiveContinuation
             ? "release-deployer@satsuniccode.iam.gserviceaccount.com"
             : "release-qualifier@satsuniccode.iam.gserviceaccount.com"),
       "BOOTSTRAP_READ_IDENTITY_INVALID",
     );
+  assert(
+    !(value.bootstrapContinuation && value.bootstrapActiveContinuation),
+    "BOOTSTRAP_MIXED_RECOVERY_BRANCHES",
+  );
+  if (value.bootstrapActiveContinuation)
+    validateActiveBinding(value.bootstrapActiveContinuation, manifest, now);
   if (value.bootstrapContinuation)
     validateRecoveryBinding(value.bootstrapContinuation, manifest, now);
   return value;

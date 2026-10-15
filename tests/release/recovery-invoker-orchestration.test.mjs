@@ -41,7 +41,10 @@ const record = JSON.parse(
 );
 const fixed = Date.parse("2026-10-15T15:00:00Z");
 const keys = generateKeyPairSync("rsa", { modulusLength: 3072 });
-async function setup(t) {
+async function setup(t, active = false) {
+  const fixed = Date.parse(
+    active ? "2026-10-15T17:00:00Z" : "2026-10-15T15:00:00Z",
+  );
   t.mock.timers.enable({ apis: ["Date"], now: fixed });
   const root = await mkdtemp(path.join(os.tmpdir(), "recovery-orchestration-"));
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -94,7 +97,7 @@ async function setup(t) {
     actorAdmin: true,
     actor: "synthetic-local-test",
   };
-  const proof = await issueBootstrap(
+  let proof = await issueBootstrap(
     manifest,
     policy,
     context,
@@ -136,6 +139,67 @@ async function setup(t) {
     invokerMappingHash: record.invokerMappingHash,
     recordExpiresAt: record.expiresAt,
   };
+  if (active) {
+    const { activePorts } = await import("./active-ports.mjs");
+    const { reconcileActiveRecovery, requireActiveRecovery } =
+      await import("../../scripts/release/active-recovery.mjs");
+    const { ports } = activePorts();
+    const handle = await reconcileActiveRecovery(
+      manifest,
+      process.cwd(),
+      root,
+      ports,
+      undefined,
+      fixed,
+    );
+    requireActiveRecovery(handle);
+    const snapshot = {
+      project: "satsuniccode",
+      billingEnabled: true,
+      googleEnabled: true,
+      dataProtectionVerified: true,
+      requiredServices: CLOSED_SERVICES,
+      functionCount: 76,
+      bootstrapActiveContinuation: handle,
+      secretValuesRead: 0,
+      providerMutations: 0,
+      paidCalls: 0,
+      databaseUrl: record.databaseUrl,
+      storageBucket: record.storageBucket,
+      readIdentity: "release-deployer@satsuniccode.iam.gserviceaccount.com",
+    };
+    const inputs = {
+      stage: "qualify-bootstrap",
+      approveClosedBootstrap: "true",
+      approvedRevision: manifest.revision,
+      approvedPayloadHash: manifest.payloadHash,
+    };
+    await strict.rejects(
+      issueBootstrap(
+        manifest,
+        policy,
+        context,
+        inputs,
+        { ...snapshot, bootstrapActiveContinuation: { ...handle } },
+        { conclusion: "success", head_sha: manifest.revision, run_attempt: 1 },
+        manifest.productionSourceHash,
+        true,
+        fixed,
+      ),
+      /HANDLE/,
+    );
+    proof = await issueBootstrap(
+      manifest,
+      policy,
+      context,
+      inputs,
+      snapshot,
+      { conclusion: "success", head_sha: manifest.revision, run_attempt: 1 },
+      manifest.productionSourceHash,
+      true,
+      fixed,
+    );
+  }
   proof.assessment.runtimeBindingsDigest =
     proof.admission.scope.runtimeBindingsDigest = sha256(
       canonical(proof.bindings),
@@ -189,6 +253,7 @@ function provider(options = {}) {
           id.toLowerCase();
         const sa = runtimeContractFor(id).serviceAccount;
         return {
+          name: `projects/satsuniccode/locations/us-central1/functions/${id}`,
           state: "ACTIVE",
           serviceConfig: {
             service,
@@ -208,6 +273,7 @@ function provider(options = {}) {
       }
       if (url.includes("eventarc.googleapis.com"))
         return {
+          name: "projects/satsuniccode/locations/asia-southeast1/triggers/dispatch",
           serviceAccount: options.eventForeign
             ? "foreign"
             : runtimeContractFor("dispatchDsaExecutionV1").serviceAccount,
@@ -431,4 +497,107 @@ test("relative workflow candidate directory resolves for endpoint discovery", as
       .length,
     76,
   );
+});
+
+test("signed ACTIVE functions stage performs verification and invoker closure with zero Functions deploy/build calls", async (t) => {
+  const s = await setup(t, true),
+    p = provider({ noop: true });
+  let deploys = 0;
+  const { deployFunctionsStage } =
+    await import("../../scripts/release/functions-stage.mjs");
+  const result = await deployFunctionsStage(
+    s.admission,
+    s.manifest,
+    s.root,
+    {
+      ...p.ports,
+      firebaseDeploy: async () => {
+        deploys++;
+        throw Error("FUNCTIONS_DEPLOY_FORBIDDEN");
+      },
+    },
+    path.join(s.root, "active-evidence"),
+  );
+  strict.equal(result.functionDeploySkipped, true);
+  strict.equal(result.recoveryInvokers.services.length, 76);
+  strict.equal(deploys, 0);
+  strict.equal(p.writes, 0);
+});
+test("actual ACTIVE reconciliation -> issuer -> signed admission -> fresh preflight; drift denies before writes", async (t) => {
+  const s = await setup(t, true),
+    { activePorts } = await import("./active-ports.mjs"),
+    a = activePorts(),
+    { preflight } = await import("../../scripts/release/run.mjs");
+  let mutations = 0;
+  const raw = a.ports.request;
+  a.ports.request = async (url, args = {}) => {
+    if (args.method || args.body) {
+      mutations++;
+      throw Error("MUTATION_FORBIDDEN");
+    }
+    const u = new URL(url);
+    if (u.hostname === "firebase.googleapis.com")
+      return {
+        projectId: "satsuniccode",
+        projectNumber: "295420145391",
+        state: "ACTIVE",
+      };
+    if (u.hostname === "cloudbilling.googleapis.com")
+      return { billingEnabled: true };
+    if (u.hostname === "identitytoolkit.googleapis.com")
+      return { enabled: true };
+    if (u.hostname === "storage.googleapis.com")
+      return { projectNumber: "295420145391" };
+    if (u.hostname === "firebasestorage.googleapis.com")
+      return {
+        name: "projects/satsuniccode/defaultBucket",
+        bucket: {
+          name: "projects/satsuniccode/buckets/" + record.storageBucket,
+        },
+      };
+    return raw(url, args);
+  };
+  a.ports.listAll = async (url, field) =>
+    field === "services"
+      ? [...new Set([...CLOSED_SERVICES, "secretmanager.googleapis.com"])].map(
+          (name) => ({ state: "ENABLED", config: { name } }),
+        )
+      : field === "instances"
+        ? [{ state: "ACTIVE", databaseUrl: record.databaseUrl }]
+        : field === "functions"
+          ? a.s.functions
+          : [];
+  const env = {
+    GITHUB_ACTIONS: "true",
+    GITHUB_REF: "refs/heads/main",
+    GITHUB_EVENT_NAME: "workflow_dispatch",
+    RELEASE_STAGE: "deploy-bootstrap",
+    RELEASE_DIR: s.root,
+  };
+  const before = Object.fromEntries(
+    Object.keys(env).map((k) => [k, process.env[k]]),
+  );
+  Object.assign(process.env, env);
+  t.after(() => {
+    for (const [k, v] of Object.entries(before)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  });
+  const result = await preflight(
+    s.admission.bindings,
+    s.manifest,
+    a.ports,
+    s.admission,
+  );
+  strict.equal(result.previousFunctions.length, 76);
+  strict.equal(a.sourceChecks, 1);
+  strict.equal(a.journalChecks, 1);
+  a.s.services[0].policy.etag = "drift";
+  await strict.rejects(
+    preflight(s.admission.bindings, s.manifest, a.ports, s.admission),
+    /ACTIVE_PROVIDER_SNAPSHOT_DRIFT/,
+  );
+  strict.equal(mutations, 0);
+  strict.equal(a.sourceChecks, 1);
 });
