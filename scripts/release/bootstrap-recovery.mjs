@@ -418,6 +418,44 @@ export async function boundedRecoveryList(url, field, ports) {
   }
   throw Error("RECOVERY_PAGINATION_LIMIT");
 }
+const RECOVERY_READ_PHASES = new Set([
+  "ISSUER_PROJECT",
+  "ISSUER_BILLING",
+  "ISSUER_SERVICES",
+  "ISSUER_FUNCTIONS",
+  "ISSUER_AUTH",
+  "ISSUER_DEFAULT_BUCKET",
+  "ISSUER_STORAGE",
+  "ISSUER_DATABASES",
+  "ISSUER_FIRESTORE",
+  "ISSUER_HOSTING",
+  "ISSUER_RULES",
+
+  "FUNCTIONS",
+  "OPERATIONS",
+  "BUILDS",
+  "RUNSERVICES",
+  "RUNOPERATIONS",
+  "EVENTTRIGGERS",
+  "EVENTOPERATIONS",
+  "SCHEDULERJOBS",
+  "DATABASE_RULES",
+  "HOSTING",
+  "RULES",
+  "INDEXES",
+  "SOURCE_ARCHIVE",
+]);
+export async function recoveryReadPhase(phase, read) {
+  assert(RECOVERY_READ_PHASES.has(phase), "RECOVERY_READ_PHASE_INVALID");
+  try {
+    return await read();
+  } catch (error) {
+    const code = /^PROVIDER_HTTP_[1-5][0-9]{2}$/.test(error?.message ?? "")
+      ? error.message
+      : "READ_FAILED";
+    throw Error(`RECOVERY_${phase}_${code}`);
+  }
+}
 export async function readRecoverySnapshot(record, ports) {
   const base = `projects/${PROJECT}/locations/us-central1`;
   const event = `projects/${PROJECT}/locations/${record.eventRegion}`;
@@ -466,7 +504,9 @@ export async function readRecoverySnapshot(record, ports) {
   return Object.fromEntries(
     await Promise.all(
       queries.map(async ([key, url, field]) => {
-        const rows = await boundedRecoveryList(url, field, ports);
+        const rows = await recoveryReadPhase(key.toUpperCase(), () =>
+          boundedRecoveryList(url, field, ports),
+        );
         return [key, rows];
       }),
     ),
@@ -503,22 +543,26 @@ export async function reconcileBootstrapRecovery(
   validateFailedInventory(record, snapshot, m, environment);
   await ports.readPriorJournal(record);
   assert(
-    (await ports.currentHosting()) === record.previousHosting,
+    (await recoveryReadPhase("HOSTING", () => ports.currentHosting())) ===
+      record.previousHosting,
     "RECOVERY_HOSTING_DRIFT",
   );
   for (const [service, ruleset] of Object.entries(record.previousRules))
     assert(
-      (await ports.ruleRelease(service)).rulesetName === ruleset,
+      (await recoveryReadPhase("RULES", () => ports.ruleRelease(service)))
+        .rulesetName === ruleset,
       "RECOVERY_RULES_DRIFT",
     );
-  const db = await ports.request(record.databaseUrl + "/.settings/rules.json", {
-    binary: true,
-  });
+  const db = await recoveryReadPhase("DATABASE_RULES", () =>
+    ports.request(record.databaseUrl + "/.settings/rules.json", {
+      binary: true,
+    }),
+  );
   assert(
     sha256(db) === record.databaseRulesSha256,
     "RECOVERY_DATABASE_RULES_DRIFT",
   );
-  await ports.verifyIndexes(candidate);
+  await recoveryReadPhase("INDEXES", () => ports.verifyIndexes(candidate));
   const mapping = (ports.discoverInvokerMapping ?? discoverInvokerMapping)(
     candidate,
     m,
@@ -537,9 +581,11 @@ export async function reconcileBootstrapRecovery(
       });
   for (const { source, sha } of references.values()) {
     validateSource(source);
-    const bytes = await ports.request(
-      `https://storage.googleapis.com/storage/v1/b/${source.bucket}/o/${encodeURIComponent(source.object)}?alt=media&generation=${source.generation}`,
-      { binary: true },
+    const bytes = await recoveryReadPhase("SOURCE_ARCHIVE", () =>
+      ports.request(
+        `https://storage.googleapis.com/storage/v1/b/${source.bucket}/o/${encodeURIComponent(source.object)}?alt=media&generation=${source.generation}`,
+        { binary: true },
+      ),
     );
     const hash = sha256(bytes);
     assert(hash === sha, "RECOVERY_PINNED_ARCHIVE_DRIFT");

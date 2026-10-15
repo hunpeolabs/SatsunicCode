@@ -372,3 +372,24 @@ test("reconciler performs bounded provider reads and mints an opaque handle only
     /PINNED_ARCHIVE/,
   );
 });
+
+test("recovery phase failures identify fixed endpoint classes without raw error disclosure", async () => {
+  const { recoveryReadPhase } =
+    await import("../../scripts/release/bootstrap-recovery.mjs");
+  await strict.rejects(
+    recoveryReadPhase("DATABASE_RULES", async () => {
+      throw Error("PROVIDER_HTTP_401");
+    }),
+    { message: "RECOVERY_DATABASE_RULES_PROVIDER_HTTP_401" },
+  );
+  await strict.rejects(
+    recoveryReadPhase("FUNCTIONS", async () => {
+      throw Error("token=PRIVATE_BODY");
+    }),
+    { message: "RECOVERY_FUNCTIONS_READ_FAILED" },
+  );
+  await strict.rejects(
+    recoveryReadPhase("token=PRIVATE_BODY", async () => {}),
+    /PHASE_INVALID/,
+  );
+});

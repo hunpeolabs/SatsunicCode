@@ -1,5 +1,6 @@
 import {
   reconcileBootstrapRecovery,
+  recoveryReadPhase,
   validateRecoveryBinding,
   requireReconciledRecovery,
 } from "./bootstrap-recovery.mjs";
@@ -63,18 +64,25 @@ export async function readBootstrapPrerequisites(
   manifest = null,
   sourceRoot = process.cwd(),
 ) {
-  const project = await ports.request(
+  const read = (phase, ...args) =>
+    recoveryReadPhase(phase, () => ports.request(...args));
+  const list = (phase, ...args) =>
+    recoveryReadPhase(phase, () => ports.listAll(...args));
+  const project = await read(
+    "ISSUER_PROJECT",
     `https://firebase.googleapis.com/v1beta1/projects/${PROJECT}?fields=projectId,projectNumber,state,resources(storageBucket)`,
   );
   assert(
     project.projectId === PROJECT && project.state === "ACTIVE",
     "PROJECT_NOT_ACTIVE",
   );
-  const billing = await ports.request(
+  const billing = await read(
+    "ISSUER_BILLING",
     `https://cloudbilling.googleapis.com/v1/projects/${PROJECT}/billingInfo`,
   );
   assert(billing.billingEnabled === true, "BILLING_REQUIRED");
-  const services = await ports.listAll(
+  const services = await list(
+    "ISSUER_SERVICES",
     `https://serviceusage.googleapis.com/v1/projects/${project.projectNumber}/services?filter=state:ENABLED&pageSize=200&fields=services(config(name),state),nextPageToken`,
     "services",
   );
@@ -86,7 +94,8 @@ export async function readBootstrapPrerequisites(
     ),
     "BOOTSTRAP_REQUIRED_API_NOT_ENABLED",
   );
-  const functions = await ports.listAll(
+  const functions = await list(
+    "ISSUER_FUNCTIONS",
     `https://cloudfunctions.googleapis.com/v2/projects/${PROJECT}/locations/-/functions?pageSize=100&fields=functions(name,state),nextPageToken`,
     "functions",
   );
@@ -104,11 +113,13 @@ export async function readBootstrapPrerequisites(
     );
   else
     assert(functions.length === 0, "BOOTSTRAP_ALREADY_STARTED_RECONCILE_FIRST");
-  const provider = await ports.request(
+  const provider = await read(
+    "ISSUER_AUTH",
     `https://identitytoolkit.googleapis.com/admin/v2/projects/${PROJECT}/defaultSupportedIdpConfigs/google.com?fields=name,enabled,clientId`,
   );
   assert(provider.enabled === true, "GOOGLE_AUTH_NOT_ENABLED");
-  const defaultBucket = await ports.request(
+  const defaultBucket = await read(
+    "ISSUER_DEFAULT_BUCKET",
     `https://firebasestorage.googleapis.com/v1alpha/projects/${PROJECT}/defaultBucket`,
   );
   const prefix = `projects/${PROJECT}/buckets/`;
@@ -124,14 +135,16 @@ export async function readBootstrapPrerequisites(
     ),
     "BOOTSTRAP_STORAGE_TARGET_MISMATCH",
   );
-  const storage = await ports.request(
+  const storage = await read(
+    "ISSUER_STORAGE",
     `https://storage.googleapis.com/storage/v1/b/${bucket}?fields=name,projectNumber`,
   );
   assert(
     String(storage.projectNumber) === String(project.projectNumber),
     "STORAGE_PROJECT_MISMATCH",
   );
-  const databases = await ports.listAll(
+  const databases = await list(
+    "ISSUER_DATABASES",
     `https://firebasedatabase.googleapis.com/v1beta/projects/${PROJECT}/locations/-/instances?fields=instances(name,state,databaseUrl),nextPageToken`,
     "instances",
   );
@@ -139,7 +152,8 @@ export async function readBootstrapPrerequisites(
     databases.length === 1 && databases[0].state === "ACTIVE",
     "DATABASE_PROJECT_MISMATCH",
   );
-  const firestore = await ports.request(
+  const firestore = await read(
+    "ISSUER_FIRESTORE",
     `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)?fields=name,deleteProtectionState,pointInTimeRecoveryEnablement`,
   );
   assert(
@@ -148,14 +162,20 @@ export async function readBootstrapPrerequisites(
         "POINT_IN_TIME_RECOVERY_ENABLED",
     "BOOTSTRAP_DATA_PROTECTION_REQUIRED",
   );
-  const hosting = await ports.currentHosting();
+  const hosting = await recoveryReadPhase("ISSUER_HOSTING", () =>
+    ports.currentHosting(),
+  );
   assert(
     /^sites\/satsuniccode\/versions\/[A-Za-z0-9]+$/.test(hosting),
     "INVALID_PREVIOUS_HOSTING",
   );
   const rules = {
-    firestore: await ports.ruleRelease("cloud.firestore"),
-    storage: await ports.ruleRelease(`firebase.storage/${bucket}`),
+    firestore: await recoveryReadPhase("ISSUER_RULES", () =>
+      ports.ruleRelease("cloud.firestore"),
+    ),
+    storage: await recoveryReadPhase("ISSUER_RULES", () =>
+      ports.ruleRelease(`firebase.storage/${bucket}`),
+    ),
   };
   return {
     project: PROJECT,

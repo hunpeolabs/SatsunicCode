@@ -362,6 +362,29 @@ export async function verifyFunctions(m, root) {
     await rm(temp, { recursive: true, force: true });
   }
 }
+export function firebaseDeployEnvironment(
+  env = process.env,
+  base = process.cwd(),
+) {
+  return {
+    ...env,
+    NODE_OPTIONS: "",
+    FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true",
+    RELEASE_DIR: path.resolve(
+      base,
+      env.RELEASE_DIR ?? ".ai-agent-kit/runtime/cicd-full-release-v1/candidate",
+    ),
+    ...Object.fromEntries(
+      [
+        "RELEASE_ADMISSION_FILE",
+        "RELEASE_ASSESSMENT_FILE",
+        "RELEASE_RUNTIME_BINDINGS_FILE",
+      ]
+        .filter((key) => env[key])
+        .map((key) => [key, path.resolve(base, env[key])]),
+    ),
+  };
+}
 export async function firebaseDeploy(scope, root) {
   // No --force: deletion prompts or unapproved destructive changes must fail.
   try {
@@ -388,11 +411,7 @@ export async function firebaseDeploy(scope, root) {
         cwd: root,
         timeout: 35 * 60 * 1000,
         maxBuffer: 8 * 1024 * 1024,
-        env: {
-          ...process.env,
-          NODE_OPTIONS: "",
-          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true",
-        },
+        env: firebaseDeployEnvironment(),
       },
     );
   } catch {

@@ -207,3 +207,22 @@ test("modern Firebase default bucket is verified independently of legacy project
     /STORAGE_TARGET_MISMATCH/,
   );
 });
+
+test("issuer labels provider authentication failure without raw output", async () => {
+  await strict.rejects(
+    readBootstrapPrerequisites({
+      request: async () => {
+        throw Error("PROVIDER_HTTP_401");
+      },
+    }),
+    { message: "RECOVERY_ISSUER_PROJECT_PROVIDER_HTTP_401" },
+  );
+  await strict.rejects(
+    readBootstrapPrerequisites({
+      request: async () => {
+        throw Error("token=PRIVATE_BODY");
+      },
+    }),
+    { message: "RECOVERY_ISSUER_PROJECT_READ_FAILED" },
+  );
+});
