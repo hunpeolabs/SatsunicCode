@@ -46,9 +46,17 @@ function requestHttps(url, options) {
   });
 }
 
-async function boundedJson(response) {
+export const OAUTH_FAILURE_CODES = Object.freeze(["invalid_request", "invalid_grant", "access_denied", "unauthorized_client", "invalid_client", "unsupported_grant_type", "invalid_scope", "server_error", "temporarily_unavailable", "UNKNOWN"]);
+export function githubClaimChecks(token) {
+ try {
+  if (typeof token !== "string" || token.length > 16384 || token.split(".").length !== 3) return undefined;
+  const claims = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString("utf8"));
+  if (!claims || typeof claims !== "object" || Array.isArray(claims)) return undefined;
+  return Object.freeze({ issuer: claims.iss === "https://token.actions.githubusercontent.com", audience: claims.aud === VCR_AUDIENCE, repository: claims.repository === REPOSITORY, repositoryOwner: claims.repository_owner === "phamhungptithcm", ref: claims.ref === "refs/heads/main", workflowRef: claims.workflow_ref === `${REPOSITORY}/.github/workflows/release.yml@refs/heads/main`, productionSubject: claims.sub === `repo:${REPOSITORY}:environment:production` });
+ } catch { return undefined; }
+}
+async function boundedJson(response, onFailureCode) {
   try {
-    assert(response.ok, "VCR_AUTH_HTTP_FAILED");
     assert(
       response.headers.get("content-type")?.includes("application/json"),
       "VCR_AUTH_CONTENT_TYPE",
@@ -60,7 +68,9 @@ async function boundedJson(response) {
       assert(size <= 16384, "VCR_AUTH_RESPONSE_TOO_LARGE");
       chunks.push(chunk);
     }
-    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    const value = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    if (!response.ok) { onFailureCode?.(OAUTH_FAILURE_CODES.includes(value?.error) ? value.error : "UNKNOWN"); throw Error("VCR_AUTH_HTTP_FAILED"); }
+    return value;
   } finally {
     response.body?.destroy?.();
   }
@@ -133,6 +143,8 @@ export async function withVcrLogin(options, operation, dependencies = {}) {
   let cleanupFailed = false;
   let diagnosticStage = "OIDC_REQUEST";
   let diagnosticHttpStatus;
+  let diagnosticOAuthErrorCode;
+  let diagnosticGithubClaims;
   const observedRequest = async (...args) => { const response = await request(...args); diagnosticHttpStatus = Number.isInteger(response.status) ? response.status : undefined; return response; };
   try {
     await chmod(directory, 0o700);
@@ -149,6 +161,7 @@ export async function withVcrLogin(options, operation, dependencies = {}) {
       typeof oidc.value === "string" && oidc.value.length > 0,
       "VCR_GITHUB_OIDC_INVALID",
     );
+    diagnosticGithubClaims = githubClaimChecks(oidc.value);
     diagnosticStage = "TOKEN_EXCHANGE"; diagnosticHttpStatus = undefined;
     const response = await boundedJson(
       await observedRequest(API, {
@@ -165,6 +178,7 @@ export async function withVcrLogin(options, operation, dependencies = {}) {
           policy_id: options.policyId,
         }),
       }),
+      code => { diagnosticOAuthErrorCode = code; },
     );
     diagnosticStage = "TOKEN_VALIDATION";
     if (
@@ -193,7 +207,7 @@ export async function withVcrLogin(options, operation, dependencies = {}) {
       Object.freeze({ dockerConfig: directory, registry: REGISTRY, expiresAt }),
     );
   } catch {
-    failure = Object.assign(Error("VCR_AUTH_OR_OPERATION_FAILED"), { diagnosticStage, ...(diagnosticHttpStatus === undefined ? {} : { diagnosticHttpStatus }) });
+    failure = Object.assign(Error("VCR_AUTH_OR_OPERATION_FAILED"), { diagnosticStage, ...(diagnosticOAuthErrorCode === undefined ? {} : { diagnosticOAuthErrorCode }), ...(diagnosticGithubClaims === undefined ? {} : { diagnosticGithubClaims }), ...(diagnosticHttpStatus === undefined ? {} : { diagnosticHttpStatus }) });
   } finally {
     if (token) {
       try {

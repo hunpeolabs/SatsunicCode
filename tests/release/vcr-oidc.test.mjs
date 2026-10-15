@@ -222,3 +222,12 @@ test("token exchange transport failure does not reuse OIDC HTTP200", async () =>
  const f=fixture();const original=f.dependencies.fetch;f.dependencies.fetch=async(url,init)=>{if(String(url).endsWith('/token'))throw Error('SECRET');return original(url,init);};
  await assert.rejects(withVcrLogin(options,async()=>{},f.dependencies),error=>{assert.equal(error.diagnosticStage,'TOKEN_EXCHANGE');assert.equal(error.diagnosticHttpStatus,undefined);return true;});
 });
+
+for(const [providerCode,expected] of [['invalid_grant','invalid_grant'],['PRIVATE-ARBITRARY-CODE','UNKNOWN']]) test(`OAuth diagnostic allowlist ${expected}`, async()=>{
+ const f=fixture(),original=f.dependencies.fetch;f.dependencies.fetch=async(url,init)=>String(url).endsWith('/token')?new Response(JSON.stringify({error:providerCode,error_description:'SECRET-DESCRIPTION'}),{status:400,headers:{'content-type':'application/json'}}):original(url,init);
+ await assert.rejects(withVcrLogin(options,async()=>{},f.dependencies),error=>{assert.equal(error.diagnosticOAuthErrorCode,expected);assert.ok(!JSON.stringify(error).includes('SECRET'));assert.ok(!JSON.stringify(error).includes('PRIVATE'));return true;});
+});
+test('claim diagnostics expose only fixed booleans and never validate authorization', async()=>{
+ const {githubClaimChecks}=await import('../../scripts/release/vcr-oidc.mjs');const claims={iss:'https://token.actions.githubusercontent.com',aud:VCR_AUDIENCE,repository:'phamhungptithcm/SatsunicCode',repository_owner:'phamhungptithcm',ref:'refs/heads/main',workflow_ref:env.GITHUB_WORKFLOW_REF,sub:'repo:phamhungptithcm/SatsunicCode:environment:production',private:'SECRET'};
+ const token='header.'+Buffer.from(JSON.stringify(claims)).toString('base64url')+'.signature';const result=githubClaimChecks(token);assert.equal(Object.keys(result).length,7);assert.ok(Object.values(result).every(x=>x===true));assert.ok(!JSON.stringify(result).includes('SECRET'));assert.equal(githubClaimChecks('bad'),undefined);assert.equal(githubClaimChecks('x'.repeat(16385)),undefined);assert.equal(githubClaimChecks('x.'+Buffer.from('[]').toString('base64url')+'.x'),undefined);
+});
