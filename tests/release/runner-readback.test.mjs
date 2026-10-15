@@ -3,12 +3,13 @@ import strict from "node:assert/strict";
 import {
   createRunnerReadback,
   createFullRunnerReadback,
+  runnerProfileSchema,
 } from "../../scripts/release/runner-readback.mjs";
 import { vercelReadOnlyRequest } from "../../scripts/release/provider.mjs";
 import { canonical, sha256 } from "../../scripts/release/core.mjs";
 
 const now = Date.parse("2026-10-14T20:00:00Z");
-function fixture() {
+function fixture(version = 1) {
   const h = "a".repeat(64),
     target = {
       provider: "vercel-sandbox",
@@ -37,8 +38,19 @@ function fixture() {
     learnerMemoryBytes: 536870912,
     memoryEnforcementRevision: h,
   };
+  if (version === 2) {
+    delete profile.learnerMemoryBytes;
+    Object.assign(profile, {
+      format: "vercel-runner-profile-v2",
+      resourceModel: "whole-vm-v1",
+      vcpus: 2,
+      providerMemoryMb: 4096,
+      learnerDedicatedMemoryBytes: null,
+      memoryVerdictAvailable: false,
+    });
+  }
   const profileHash = sha256(
-      "feedcode-vercel-runner-profile-v1\n" + JSON.stringify(profile),
+      "feedcode-" + profile.format + "\n" + JSON.stringify(profile),
     ),
     providerScopeHash = sha256(
       "feedcode-vercel-scope-v1\n" + JSON.stringify(target),
@@ -100,7 +112,8 @@ function fixture() {
     session: {
       id: "session_witness",
       status: "stopped",
-      vcpus: 1,
+      vcpus: profile.vcpus,
+      memory: profile.vcpus * 2048,
       region: "sin1",
       timeout: 60000,
       networkPolicy: { mode: "deny-all" },
@@ -218,8 +231,8 @@ test("full release denies a single qualified profile before provider requests", 
   );
   strict.equal(p.calls.length, 0);
 });
-function fullFixture() {
-  const f = fixture(),
+function fullFixture(version = 1) {
+  const f = fixture(version),
     native = structuredClone(f.q);
   native.native = {
     observerHash: "a".repeat(64),
@@ -238,7 +251,9 @@ function fullFixture() {
     "registry/native@sha256:" + extra.imageDigest;
   extra.readback.profile.harnessHash = "c".repeat(64);
   extra.readback.profileHash = sha256(
-    "feedcode-vercel-runner-profile-v1\n" +
+    "feedcode-" +
+      extra.readback.profile.format +
+      "\n" +
       JSON.stringify(extra.readback.profile),
   );
   extra.readback.sandboxName = "native-witness";
@@ -334,3 +349,169 @@ for (const [name, mutate] of [
       /RUNNER_QUALIFICATION_SCHEMA_MISMATCH/,
     );
   });
+
+test("selected whole-VM v2 preserves backend field order and exact 2/4096 witness", async () => {
+  const f = fixture(2),
+    p = ports(f),
+    profile = f.readiness.runner.readback.profile;
+  strict.equal(
+    JSON.stringify(runnerProfileSchema.parse(profile)),
+    JSON.stringify(profile),
+  );
+  strict.equal(profile.learnerDedicatedMemoryBytes, null);
+  strict.equal(profile.memoryVerdictAvailable, false);
+  const result = await p.read(f.readiness);
+  strict.equal(result.profileHash, f.readiness.runner.readback.profileHash);
+  strict.equal(p.calls.length, 3);
+});
+test("full selected v2 release independently reads JSON and native witnesses", async () => {
+  const { f, p } = fullFixture(2);
+  const result = await createFullRunnerReadback(p.options)(f.readiness);
+  strict.equal(result.profiles.length, 2);
+});
+for (const [name, mutate] of [
+  [
+    "wrong observed CPU",
+    (f) => {
+      f.observed.session.vcpus = 1;
+    },
+  ],
+  [
+    "wrong observed RAM",
+    (f) => {
+      f.observed.session.memory = 2048;
+    },
+  ],
+  [
+    "missing observed RAM",
+    (f) => {
+      delete f.observed.session.memory;
+    },
+  ],
+  [
+    "legacy learner cap injected",
+    (f) => {
+      f.readiness.runner.readback.profile.learnerMemoryBytes = 536870912;
+    },
+  ],
+  [
+    "dedicated learner RAM claimed",
+    (f) => {
+      f.readiness.runner.readback.profile.learnerDedicatedMemoryBytes = 4294967296;
+    },
+  ],
+  [
+    "precise memory verdict claimed",
+    (f) => {
+      f.readiness.runner.readback.profile.memoryVerdictAvailable = true;
+    },
+  ],
+  [
+    "unselected v3",
+    (f) => {
+      Object.assign(f.readiness.runner.readback.profile, {
+        format: "vercel-runner-profile-v3",
+        vcpus: 4,
+        providerMemoryMb: 8192,
+      });
+    },
+  ],
+  [
+    "old v1 hash domain",
+    (f) => {
+      const w = f.readiness.runner.readback;
+      w.profileHash = sha256(
+        "feedcode-vercel-runner-profile-v1\n" + JSON.stringify(w.profile),
+      );
+    },
+  ],
+])
+  test(`selected v2 rejects ${name}`, async () => {
+    const f = fixture(2);
+    mutate(f);
+    await strict.rejects(
+      ports(f).read(f.readiness),
+      /RUNNER_(READBACK_REQUIRED|PROVIDER_RESOURCE_MISMATCH|PROFILE_HASH_MISMATCH)/,
+    );
+  });
+test("legacy readback also rejects unverified memory allocation", async () => {
+  const f = fixture();
+  delete f.observed.session.memory;
+  await strict.rejects(
+    ports(f).read(f.readiness),
+    /RUNNER_PROVIDER_RESOURCE_MISMATCH/,
+  );
+});
+function vcrFixture(repository = "feedcode-json") {
+  const f = fixture(2),
+    w = f.readiness.runner.readback;
+  w.profile.imageReference = `vcr.vercel.com/hunpeolabs/feedcode-dsa/${repository}@sha256:${w.profile.imageDigest}`;
+  w.profileHash = sha256(
+    "feedcode-" + w.profile.format + "\n" + JSON.stringify(w.profile),
+  );
+  f.q.vercel.imageReference = w.profile.imageReference;
+  f.q.vercel.profileHash = w.profileHash;
+  w.qualifications[0].sha256 = sha256(canonical(f.q));
+  f.observed.sandbox.image = w.profile.imageReference.slice(
+    "vcr.vercel.com/".length,
+  );
+  return f;
+}
+for (const repository of ["feedcode-json", "feedcode-native"])
+  test(`canonical hostless ${repository} image retains exact namespace and digest`, async () => {
+    const f = vcrFixture(repository);
+    strict.equal(
+      (await ports(f).read(f.readiness)).imageDigest,
+      f.readiness.runner.imageDigest,
+    );
+  });
+for (const [name, mutate] of [
+  [
+    "different namespace",
+    (f) => {
+      f.observed.sandbox.image = f.observed.sandbox.image.replace(
+        "hunpeolabs/",
+        "other/",
+      );
+    },
+  ],
+  [
+    "different digest",
+    (f) => {
+      f.observed.sandbox.image = f.observed.sandbox.image.replace(
+        /a{64}$/,
+        "b".repeat(64),
+      );
+    },
+  ],
+  [
+    "different host",
+    (f) => {
+      f.observed.sandbox.image = "other.example/" + f.observed.sandbox.image;
+    },
+  ],
+  [
+    "unpinned tag",
+    (f) => {
+      f.observed.sandbox.image = f.observed.sandbox.image.replace(
+        /@sha256:.+$/,
+        ":latest",
+      );
+    },
+  ],
+])
+  test(`hostless readback rejects ${name}`, async () => {
+    const f = vcrFixture();
+    mutate(f);
+    await strict.rejects(
+      ports(f).read(f.readiness),
+      /RUNNER_PROVIDER_RESOURCE_MISMATCH/,
+    );
+  });
+test("hostless normalization is not enabled for unapproved repositories", async () => {
+  const f = vcrFixture("unapproved");
+  await strict.rejects(
+    ports(f).read(f.readiness),
+    /RUNNER_PROVIDER_RESOURCE_MISMATCH/,
+  );
+});

@@ -12,7 +12,7 @@ const targetSchema = z
   .strict();
 // Field order is the backend vercelRunnerProfileSchema order, including its
 // identity hash. Neither this schema nor a matching hash issues qualification.
-export const runnerProfileSchema = z
+const legacyRunnerProfileSchema = z
   .object({
     format: z.literal("vercel-runner-profile-v1"),
     target: targetSchema,
@@ -38,6 +38,33 @@ export const runnerProfileSchema = z
     memoryEnforcementRevision: hash,
   })
   .strict();
+const wholeVmRunnerProfileSchema = legacyRunnerProfileSchema
+  .omit({ learnerMemoryBytes: true })
+  .extend({
+    format: z.literal("vercel-runner-profile-v2"),
+    resourceModel: z.literal("whole-vm-v1"),
+    vcpus: z.literal(2),
+    providerMemoryMb: z.literal(4096),
+    learnerDedicatedMemoryBytes: z.null(),
+    memoryVerdictAvailable: z.literal(false),
+  })
+  .strict();
+// v3 is deliberately excluded: the selected release allocation is 2/4096.
+// Preserve backend schema ordering because profile hashes bind JSON field order.
+export const runnerProfileSchema = z.discriminatedUnion("format", [
+  legacyRunnerProfileSchema,
+  wholeVmRunnerProfileSchema,
+]);
+function matchesPinnedImage(expected, observed) {
+  if (observed === expected) return true;
+  return (
+    typeof observed === "string" &&
+    /^vcr\.vercel\.com\/hunpeolabs\/feedcode-dsa\/(?:feedcode-json|feedcode-native)@sha256:[a-f0-9]{64}$/.test(
+      expected,
+    ) &&
+    observed === expected.slice("vcr.vercel.com/".length)
+  );
+}
 const token = z.string().regex(/^[a-zA-Z0-9_-]{1,128}$/);
 const instant = z.number().int().min(1).max(8640000000000000);
 const qualificationSchema = z
@@ -158,7 +185,7 @@ export function createRunnerReadback({
     );
     assert(
       w.profileHash ===
-        sha256("feedcode-vercel-runner-profile-v1\n" + JSON.stringify(p)) &&
+        sha256("feedcode-" + p.format + "\n" + JSON.stringify(p)) &&
         w.providerScopeHash ===
           sha256("feedcode-vercel-scope-v1\n" + JSON.stringify(t)),
       "RUNNER_PROFILE_HASH_MISMATCH",
@@ -186,13 +213,14 @@ export function createRunnerReadback({
       observed.resumed !== true &&
         b?.name === w.sandboxName &&
         b.currentSessionId === w.sessionId &&
-        b.image === p.imageReference &&
+        matchesPinnedImage(p.imageReference, b.image) &&
         b.persistent === false &&
         b.status === "stopped" &&
         !b.currentSnapshotId &&
         s?.id === w.sessionId &&
         s.status === "stopped" &&
         s.vcpus === p.vcpus &&
+        s.memory === p.vcpus * 2048 &&
         s.region === p.region &&
         s.timeout === p.sessionTimeoutMs &&
         canonical(s.networkPolicy) === canonical({ mode: p.networkPolicy }) &&
