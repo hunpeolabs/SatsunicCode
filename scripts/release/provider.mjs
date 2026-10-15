@@ -274,13 +274,24 @@ export async function currentHosting() {
   );
   return current.version.name;
 }
-export async function verifyHosting(m) {
+export function publishedHostingFiles(m) {
+  return m.files.filter(
+    (row) =>
+      row.path.startsWith("hosting/") &&
+      row.path !== "hosting/discovery-shell.json",
+  );
+}
+export async function verifyHosting(m, origin = `https://${PROJECT}.web.app`) {
+  assert(
+    [`https://${PROJECT}.web.app`, "https://feedcode.me"].includes(origin),
+    "UNAPPROVED_PUBLIC_HOSTING_ORIGIN",
+  );
   const version = await currentHosting();
   const files = await listAll(
     `https://firebasehosting.googleapis.com/v1beta1/${version}/files?pageSize=1000`,
     "files",
   );
-  const expected = m.files.filter((row) => row.path.startsWith("hosting/"));
+  const expected = publishedHostingFiles(m);
   assert(files.length === expected.length, "HOSTING_FILE_COUNT_MISMATCH");
   for (const row of expected) {
     const file = row.path.slice("hosting/".length);
@@ -288,7 +299,7 @@ export async function verifyHosting(m) {
       files.some((item) => item.path === `/${file}` || item.path === file),
       "HOSTING_FILE_MISSING",
     );
-    const url = `https://${PROJECT}.web.app/${file.split("/").map(encodeURIComponent).join("/")}?release=${m.revision}`;
+    const url = `${origin}/${file.split("/").map(encodeURIComponent).join("/")}?release=${m.revision}`;
     const response = await fetch(url, {
       redirect: "error",
       signal: AbortSignal.timeout(30000),
@@ -446,7 +457,16 @@ export function firebaseDeployEnvironment(
     ),
   };
 }
-export async function firebaseDeploy(scope, root) {
+export function firebaseDeployTimeout(deadline, now = Date.now()) {
+  if (deadline === undefined) return 35 * 60 * 1000;
+  assert(
+    Number.isFinite(deadline) && deadline - now > 1000,
+    "FIREBASE_EXECUTION_DEADLINE_EXPIRED",
+  );
+  return Math.min(35 * 60 * 1000, Math.floor(deadline - now));
+}
+export async function firebaseDeploy(scope, root, options = {}) {
+  const timeout = firebaseDeployTimeout(options.deadline);
   // No --force: deletion prompts or unapproved destructive changes must fail.
   try {
     await exec(
@@ -470,7 +490,7 @@ export async function firebaseDeploy(scope, root) {
       ],
       {
         cwd: root,
-        timeout: 35 * 60 * 1000,
+        timeout,
         maxBuffer: 8 * 1024 * 1024,
         env: firebaseDeployEnvironment(),
       },

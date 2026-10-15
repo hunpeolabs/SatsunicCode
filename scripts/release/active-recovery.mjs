@@ -98,33 +98,33 @@ export function activeRows(s) {
     })
     .sort((a, b) => a.name.localeCompare(b.name));
 }
-export function activeSnapshotDigest(s) {
+export function activeSnapshotProjection(s) {
   const sorted = (rows) => rows.sort((a, b) => a.name.localeCompare(b.name));
-  return sha256(
-    canonical({
-      resources: activeRows(s),
-      functionOperations: sorted(s.functionOperations.map(opProjection)),
-      runOperations: sorted(s.runOperations.map(opProjection)),
-      eventOperations: sorted(s.eventOperations.map(opProjection)),
-      builds: sorted(s.builds.map(buildProjection)),
-      triggers: sorted(
-        s.triggers.map((t) => ({
-          name: t.name,
-          serviceAccount: t.serviceAccount,
-          destination: t.destination,
-          eventFilters: [...(t.eventFilters ?? [])].sort((a, b) =>
-            canonical(a).localeCompare(canonical(b)),
-          ),
-          uid: t.uid,
-          transport: t.transport,
-          conditions: t.conditions,
-        })),
-      ),
-      schedules: sorted(s.schedules.map(scheduleProjection)),
-      runNames: [...s.runNames].map(normalizeResource).sort(),
-    }),
-  );
+  return {
+    resources: activeRows(s),
+    functionOperations: sorted(s.functionOperations.map(opProjection)),
+    runOperations: sorted(s.runOperations.map(opProjection)),
+    eventOperations: sorted(s.eventOperations.map(opProjection)),
+    builds: sorted(s.builds.map(buildProjection)),
+    triggers: sorted(
+      s.triggers.map((t) => ({
+        name: t.name,
+        serviceAccount: t.serviceAccount,
+        destination: t.destination,
+        eventFilters: [...(t.eventFilters ?? [])].sort((a, b) =>
+          canonical(a).localeCompare(canonical(b)),
+        ),
+        uid: t.uid,
+        transport: t.transport,
+        conditions: t.conditions,
+      })),
+    ),
+    schedules: sorted(s.schedules.map(scheduleProjection)),
+    runNames: [...s.runNames].map(normalizeResource).sort(),
+  };
 }
+export const activeSnapshotDigest = (s) =>
+  sha256(canonical(activeSnapshotProjection(s)));
 export function validateActiveRecord(r, m, now = Date.now()) {
   assert(
     r?.supersedesFailedRecordSha256 === RECOVERY_RECORD_SHA256,

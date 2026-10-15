@@ -28,6 +28,12 @@ async function fixture(t) {
     "firebase.json": JSON.stringify({
       hosting: {
         public: "hosting",
+        ignore: [
+          "firebase.json",
+          "**/.*",
+          "**/node_modules/**",
+          "discovery-shell.json",
+        ],
         rewrites: [
           {
             source: "**",

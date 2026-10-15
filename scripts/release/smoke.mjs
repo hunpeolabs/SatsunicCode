@@ -1,3 +1,4 @@
+import { verifySmokeInput } from "./smoke-input.mjs";
 import { chromium } from "@playwright/test";
 import path from "node:path";
 import { readFile } from "node:fs/promises";
@@ -7,7 +8,6 @@ import {
   candidateDir,
   evidenceDir,
   saveJson,
-  verifyCandidate,
 } from "./core.mjs";
 
 const output = evidenceDir();
@@ -21,8 +21,7 @@ assert(
   ].includes(journal.status),
   "DEPLOYMENT_VERIFICATION_REQUIRED",
 );
-const manifest = await verifyCandidate(candidateDir());
-assert(journal.revision === manifest.revision, "JOURNAL_REVISION_MISMATCH");
+const { manifest, origin } = await verifySmokeInput(journal, candidateDir());
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({
@@ -39,7 +38,7 @@ try {
   });
   const routes = ["/", "/roadmaps", "/ai-builder", "/settings"];
   for (let i = 0; i < routes.length; i++) {
-    const response = await page.goto(`https://${PROJECT}.web.app${routes[i]}`, {
+    const response = await page.goto(`${origin}${routes[i]}`, {
       waitUntil: "networkidle",
       timeout: 30000,
     });
@@ -85,7 +84,9 @@ try {
   await saveJson(path.join(output, "verification.json"), {
     status: "ANONYMOUS_SMOKE_ONLY",
     project: PROJECT,
-    revision: manifest.revision,
+    revision: journal.revision,
+    applicationRevision: manifest.revision,
+    origin,
     payloadHash: manifest.payloadHash,
     routes: routes.length,
     anonymousDenied: true,

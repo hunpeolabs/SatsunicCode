@@ -72,9 +72,10 @@ export const READ_URLS = {
     "https://run.googleapis.com/v2/projects/satsuniccode/locations/us-central1/services/publicdiscovery:getIamPolicy?options.requestedPolicyVersion=3",
 };
 const execute = promisify(execFile);
-export function validateContext(env, admin, main) {
+export function validateContext(env, admin, main, stage = "verify-components") {
   assert(
-    env.RELEASE_STAGE === "verify-components" &&
+    ["verify-components", "finish-components"].includes(stage) &&
+      env.RELEASE_STAGE === stage &&
       env.GITHUB_WORKFLOW_REF ===
         "phamhungptithcm/SatsunicCode/.github/workflows/release.yml@refs/heads/main" &&
       env.GITHUB_ACTIONS === "true" &&
@@ -352,6 +353,16 @@ export async function validateComponents(root, m, transport) {
   );
   const cfg = JSON.parse(await readFile(path.join(root, "firebase.json")));
   assert(
+    canonical(cfg.hosting.ignore) ===
+      canonical([
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**",
+        "discovery-shell.json",
+      ]),
+    "PREFLIGHT_HOSTING_PUBLISH_IGNORE_MISMATCH",
+  );
+  assert(
     cfg.hosting.public === "hosting" &&
       cfg.hosting.rewrites.length === 1 &&
       cfg.hosting.rewrites[0].source === "**" &&
@@ -374,7 +385,7 @@ export async function validateComponents(root, m, transport) {
   });
   return results;
 }
-async function precheck() {
+export async function precheck(stage = "verify-components") {
   const env = process.env;
   const gh = async (endpoint) =>
     JSON.parse(
@@ -392,7 +403,12 @@ async function precheck() {
     ),
     gh("repos/phamhungptithcm/SatsunicCode/git/ref/heads/main"),
   ]);
-  validateContext(env, permission.permission === "admin", main.object.sha);
+  validateContext(
+    env,
+    permission.permission === "admin",
+    main.object.sha,
+    stage,
+  );
   const run = await gh(
     `repos/phamhungptithcm/SatsunicCode/actions/runs/${PROOF_RUN}`,
   );
@@ -467,6 +483,7 @@ async function precheck() {
   );
   await verifyClosedBootstrapRuntime(target);
   await saveJson(path.join(env.PREFLIGHT_EVIDENCE_DIR, "preauth.json"), {
+    stage,
     operatorRevision: env.GITHUB_SHA,
     applicationRevision: APP_REVISION,
     artifactId: ARTIFACT_ID,
@@ -475,6 +492,7 @@ async function precheck() {
     adminVerified: true,
   });
   await writeFile(env.GITHUB_OUTPUT, `candidate=${target}\n`, { flag: "a" });
+  return { candidate: target, manifest: m };
 }
 async function main() {
   const dir = process.env.PREFLIGHT_EVIDENCE_DIR;
