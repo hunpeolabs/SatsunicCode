@@ -29,6 +29,7 @@ import {
   validateComponents,
   DATABASE,
   IDENTITY,
+  PUBLISHED_COMPONENT_BASELINE,
 } from "./component-preflight.mjs";
 import {
   downloadInput,
@@ -329,6 +330,7 @@ async function freshPrior(root, m) {
     m,
     createTransport(sources, () => auth.getClient()),
     PREVIOUS,
+    PUBLISHED_COMPONENT_BASELINE,
   );
   return { ...(await snapshot(root, m)), rules, components };
 }

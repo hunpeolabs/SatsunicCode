@@ -230,18 +230,31 @@ export async function candidateSources(root, m) {
   sources.database = JSON.parse(bytes);
   return sources;
 }
+export const PUBLISHED_COMPONENT_BASELINE = "published-closed-rules-v1";
+const COMPONENT_BASELINES = Object.freeze({
+  historical: {
+    hosting: "sites/satsuniccode/versions/34248b5bc8bc5415",
+    database:
+      "05c29e1d3198e68b33d9931086890252dc2ae5e0a97c5e241756865a74456ea7",
+  },
+  [PUBLISHED_COMPONENT_BASELINE]: {
+    hosting: "sites/satsuniccode/versions/0e8c0794535f39b0",
+    database:
+      "92a6903ac6ba7a85ea7a99a80ef3be90c990a11061a7d03d2d712223f0127b7f",
+  },
+});
 export async function validateComponents(
   root,
   m,
   transport,
   expectedHosting = "sites/satsuniccode/versions/34248b5bc8bc5415",
+  baselineProfile = "historical",
 ) {
+  const baseline = COMPONENT_BASELINES[baselineProfile];
   assert(
-    [
-      "sites/satsuniccode/versions/34248b5bc8bc5415",
-      "sites/satsuniccode/versions/0e8c0794535f39b0",
-    ].includes(expectedHosting),
-    "PREFLIGHT_UNREVIEWED_HOSTING_BASELINE",
+    Object.hasOwn(COMPONENT_BASELINES, baselineProfile) &&
+      baseline.hosting === expectedHosting,
+    "PREFLIGHT_UNREVIEWED_COMPONENT_BASELINE",
   );
   const results = [];
   const read = async (k) => (await transport(READ_URLS[k])).json();
@@ -292,10 +305,14 @@ export async function validateComponents(
   );
   const before = (await transport(READ_URLS.database)).bytes;
   assert(
-    sha256(before) ===
-      "05c29e1d3198e68b33d9931086890252dc2ae5e0a97c5e241756865a74456ea7",
+    sha256(before) === baseline.database,
     "PREFLIGHT_DATABASE_BASELINE_DRIFT",
   );
+  if (baselineProfile === PUBLISHED_COMPONENT_BASELINE)
+    assert(
+      canonical(JSON.parse(before.toString())) === canonical(sources.database),
+      "PREFLIGHT_DATABASE_SOURCE_MISMATCH",
+    );
   await transport(DATABASE + "/.settings/rules.json?dryRun=true", {
     method: "PUT",
     body: sources.database,

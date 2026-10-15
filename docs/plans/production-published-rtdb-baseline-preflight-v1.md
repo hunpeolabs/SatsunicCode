@@ -1,0 +1,11 @@
+# Pin the published RTDB Rules baseline for scoped release preflight
+
+Observed pre-mutation failure38795849625: PREFLIGHT_DATABASE_BASELINE_DRIFT. Actual security-rule config is41bytes, SHA25692a6903ac6ba7a85ea7a99a80ef3be90c990a11061a7d03d2d712223f0127b7f, canonical015b3c9522d817bcb4544d5df22b987b57dd6aa615028779c68cd0c6903428ab; exact candidate deny-all rules. Earlier rules deployment removed the historical161byte comment/formatting. No source, rule permission or data drift exists.
+
+Minimal reviewed implementation: retain the historical default profile (Hosting34248b5bc8bc5415/raw05c29e1d3198e68b33d9931086890252dc2ae5e0a97c5e241756865a74456ea7). Add one explicit published-closed-rules profile tied to current Hosting0e8c0794535f39b0 and exact raw92a690 hash. Reject unknown profile or mismatched Hosting/profile. Public-app operator selects published profile explicitly. Current published raw JSON must also semantically equal the sealed candidate; retain before/after equality around the existing nonpersistent dry run. Historical commented fixture stays hash-pinned without introducing a new parser.
+
+CI owns component-preflight.mjs, public-app-rollout.mjs, focused component tests, one exact41byte Rules fixture and this plan. No Rules writes, new permission, app/config/workflow/runner change or fallback acceptance. Existing real preflight passed both Firestore/Storage ruleset IDs before the DB failure; remaining resource identity/protection/publicDiscovery/Hosting checks were audited against current state.
+
+Validation: reproduce historical failure with actual41bytes and old profile; current profile passes full typed transport; historical default passes unchanged; reject wrong/unknown profile pair, source semantics mismatch, raw drift and after-read drift. Run complete release suite and preserve exactf70 app payload. Root reviews frozen patch before commit; root owns revision-only E2E binding with unchanged21:06Z deadline. One subsequent production workflow, no separate prepare.
+
+Technical GO received from root under existing direct human release-all authority. Actual current raw bytes and canonical parity independently verified by CI and root; no Rules mutation required.

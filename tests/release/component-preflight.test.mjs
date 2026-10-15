@@ -15,6 +15,7 @@ import {
   PERMISSIONS,
   DATABASE,
   IDENTITY,
+  PUBLISHED_COMPONENT_BASELINE,
 } from "../../scripts/release/component-preflight.mjs";
 import { sha256 } from "../../scripts/release/core.mjs";
 import { classifyFirebaseFailure } from "../../scripts/release/cli-error.mjs";
@@ -440,7 +441,7 @@ test("public app preflight binds the actual applied Hosting baseline; historical
   const f = await fixture(t),
     calls = [],
     baseline = await readFile(
-      new URL("./fixtures/database-rules-recovery.raw", import.meta.url),
+      new URL("./fixtures/database-rules-published.raw", import.meta.url),
     );
   const transport = createTransport(
     f.sources,
@@ -452,6 +453,7 @@ test("public app preflight binds the actual applied Hosting baseline; historical
     f.m,
     transport,
     "sites/satsuniccode/versions/0e8c0794535f39b0",
+    PUBLISHED_COMPONENT_BASELINE,
   );
   strict.equal(
     result.at(-1).previousVersion,
@@ -459,7 +461,7 @@ test("public app preflight binds the actual applied Hosting baseline; historical
   );
   await strict.rejects(
     validateComponents(f.root, f.m, transport),
-    /HOSTING_BASELINE_DRIFT/,
+    /DATABASE_BASELINE_DRIFT/,
   );
   await strict.rejects(
     validateComponents(
@@ -469,5 +471,80 @@ test("public app preflight binds the actual applied Hosting baseline; historical
       "sites/satsuniccode/versions/foreign",
     ),
     /UNREVIEWED/,
+  );
+});
+test("published profile rejects unknown/mismatched baseline pairs before any provider request", async (t) => {
+  const f = await fixture(t);
+  let calls = 0;
+  const transport = async () => {
+    calls++;
+    throw Error("NETWORK_MUST_NOT_RUN");
+  };
+  for (const [hosting, profile] of [
+    ["sites/satsuniccode/versions/0e8c0794535f39b0", "historical"],
+    [
+      "sites/satsuniccode/versions/34248b5bc8bc5415",
+      PUBLISHED_COMPONENT_BASELINE,
+    ],
+    ["sites/satsuniccode/versions/0e8c0794535f39b0", "unknown"],
+  ])
+    await strict.rejects(
+      validateComponents(f.root, f.m, transport, hosting, profile),
+      /UNREVIEWED/,
+    );
+  strict.equal(calls, 0);
+});
+test("published raw baseline must also match candidate semantics before dry-run", async (t) => {
+  const f = await fixture(t),
+    name = "database.rules.json",
+    text = '{"rules":{".read":true,".write":false}}';
+  await writeFile(path.join(f.root, name), text);
+  f.m.files.find((f) => f.path === name).sha256 = sha256(text);
+  f.sources = await candidateSources(f.root, f.m);
+  const calls = [],
+    baseline = await readFile(
+      new URL("./fixtures/database-rules-published.raw", import.meta.url),
+    );
+  const transport = createTransport(
+    f.sources,
+    async () => client(),
+    (url, options) => responses(url, options, baseline, "public-app", calls),
+  );
+  await strict.rejects(
+    validateComponents(
+      f.root,
+      f.m,
+      transport,
+      "sites/satsuniccode/versions/0e8c0794535f39b0",
+      PUBLISHED_COMPONENT_BASELINE,
+    ),
+    /SOURCE_MISMATCH/,
+  );
+  strict.ok(!calls.some((c) => c.method === "PUT"));
+});
+test("published profile rejects raw change after nonpersistent dry-run", async (t) => {
+  const f = await fixture(t),
+    calls = [],
+    baseline = await readFile(
+      new URL("./fixtures/database-rules-published.raw", import.meta.url),
+    );
+  let reads = 0;
+  const transport = createTransport(
+    f.sources,
+    async () => client(),
+    (url, options) => {
+      if (url === READ_URLS.database && ++reads > 1) return new Response("{}");
+      return responses(url, options, baseline, "public-app", calls);
+    },
+  );
+  await strict.rejects(
+    validateComponents(
+      f.root,
+      f.m,
+      transport,
+      "sites/satsuniccode/versions/0e8c0794535f39b0",
+      PUBLISHED_COMPONENT_BASELINE,
+    ),
+    /BASELINE_CHANGED/,
   );
 });
