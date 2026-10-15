@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-12",
+  "site": {
+    "id": "site:feedcode",
+    "type": "GENERAL",
+    "base_url": "https://satsuniccode.web.app",
+    "owner": "repository owner",
+    "locales": [
+      "en",
+      "vi"
+    ]
+  },
+  "routes": [],
+  "entities": [],
+  "claims": [
+    {
+      "id": "claim:name",
+      "exact_claim": "Feedcode by HunpeoLabs",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:metadata",
+        "source:approval"
+      ],
+      "owner": "repository owner",
+      "verified_at": "2026-10-12",
+      "review_due_at": "2026-11-12",
+      "qualification": null,
+      "scopes": [],
+      "structured_data_fields": []
+    },
+    {
+      "id": "claim:purpose",
+      "exact_claim": "Learn through roadmaps, practice skills and prepare for technical interviews.",
+      "status": "VERIFIED",
+      "source_ids": [
+        "source:metadata",
+        "source:approval"
+      ],
+      "owner": "repository owner",
+      "verified_at": "2026-10-12",
+      "review_due_at": "2026-11-12",
+      "qualification": null,
+      "scopes": [],
+      "structured_data_fields": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "source:metadata",
+      "type": "REPOSITORY",
+      "status": "CURRENT",
+      "locator": "apps/web/index.html and apps/web/src/features/Homepage.tsx (local source)",
+      "publisher": "HunpeoLabs",
+      "verified_at": "2026-10-12",
+      "review_due_at": "2026-11-12"
+    },
+    {
+      "id": "source:approval",
+      "type": "REPOSITORY",
+      "status": "CURRENT",
+      "locator": "docs/plans/feedcode-brand-v1-approval.md",
+      "publisher": "repository owner",
+      "verified_at": "2026-10-12",
+      "review_due_at": "2026-11-12"
+    }
+  ],
+  "crawler_policies": [],
+  "provider_surfaces": [],
+  "measurements": [
+    {
+      "id": "measurement:metadata-scope",
+      "layer": "TECHNICAL_ELIGIBILITY",
+      "metric": "Local brand metadata and asset checks only",
+      "status": "MEASURED",
+      "value": 1,
+      "unit": "boolean",
+      "evidence_source": "tests/e2e/feedcode-brand.spec.ts identity assets test",
+      "observed_from": "2026-10-12",
+      "observed_to": "2026-10-12",
+      "sample_size": 1,
+      "limitations": [
+        "Metadata-only change: no routing, canonical, hreflang, sitemap, crawler-policy or structured-data implementation is introduced; these arrays intentionally have no assertions.",
+        "Current Hosting address remains the OG artwork base; the new domain is owner-supplied and not verified or deployed.",
+        "No production eligibility or provider support is claimed."
+      ]
+    },
+    {
+      "id": "measurement:search",
+      "layer": "SEARCH_VISIBILITY",
+      "metric": "Search visibility",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "measurement:ai",
+      "layer": "AI_VISIBILITY",
+      "metric": "AI citations",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "measurement:business",
+      "layer": "BUSINESS_OUTCOME",
+      "metric": "Conversion",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "measurement:integrity",
+      "layer": "INTEGRITY_GUARDRAIL",
+      "metric": "Brand strings matched current source",
+      "status": "MEASURED",
+      "value": 32,
+      "unit": "content records",
+      "evidence_source": "content-inventory.json",
+      "observed_from": "2026-10-12",
+      "observed_to": "2026-10-12",
+      "sample_size": 32,
+      "limitations": [
+        "Covers only changed identity strings, not all website claims."
+      ]
+    }
+  ]
+}

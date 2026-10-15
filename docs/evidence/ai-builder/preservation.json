@@ -1,0 +1,66 @@
+{
+  "scope": "AI-BUILDER-v1",
+  "checks": {
+    "apps/web/src/features/Projects.tsx": {
+      "baseline": "7ee07ef5cbb055abe3b0c1e08dfb6154629f3c6c0a247fb9771902ef2d13c60e",
+      "current": "c58ec2c8b0bd777a061ff999a4ee3e47c7d492b34189187c722f70f72865760e",
+      "unchanged": false
+    },
+    "apps/web/src/components/SiteChrome.tsx": {
+      "baseline": "fc69e35a615ad2f636bd467bcf3d97cbe0a949b18d6b7dc11550d54051878178",
+      "current": "0cc0fac44db94872152b053751bea574e57534a2cdbba7187ea0542b5ece3bb5",
+      "unchanged": false
+    },
+    "apps/web/src/App.tsx": {
+      "baseline": "48939614521cf875aa352c02b8b2f4ae869d5b225dc415763fb56e2fffce2b72",
+      "current": "034cd6cbac313c9ee2b4fe5c562587f5e8494dd19f8119282059191283f76953",
+      "unchanged": false
+    },
+    "packages/domain/src/studio-site.ts": {
+      "baseline": "b33badd06ebf82ae68b319df4f43285a73b958c7761e9b4833624897cb49ccbb",
+      "current": "c2474d261819cf161a54a44d93e25562f7e267a679b428ca5ebd2d6ba7025864",
+      "unchanged": false
+    },
+    "apps/web/src/hooks/useGraphViewport.ts": {
+      "baseline": "2707415af31ccf4569954bc6e41826941a36dd5ecc97a098fd3e506beef64c2b",
+      "current": "2707415af31ccf4569954bc6e41826941a36dd5ecc97a098fd3e506beef64c2b",
+      "unchanged": true
+    },
+    "apps/web/src/studio/PublicContent.tsx": {
+      "baseline": "e7beb23ae703b65e7c8e3309bf8b84c703b656fb54232d981cd41932b260cec4",
+      "current": "f972bd6f4bc7e1c7e65750acf840348ff1537cdca35322e03716dbdf5718fe62",
+      "unchanged": false
+    },
+    "functions/src/studio-projects.ts": {
+      "baseline": "181e98a522792d90606c9b1c8cda14c0ba3b9a1b44608f970c4bca02a5d9d314",
+      "current": "181e98a522792d90606c9b1c8cda14c0ba3b9a1b44608f970c4bca02a5d9d314",
+      "unchanged": true
+    },
+    "packages/domain/src/studio-projects.ts": {
+      "baseline": "f3af848203a079bbc20b71aa34ee857cf671bef6c8d032e316db0b7df8d51798",
+      "current": "f3af848203a079bbc20b71aa34ee857cf671bef6c8d032e316db0b7df8d51798",
+      "unchanged": true
+    },
+    "firestore.rules": {
+      "baseline": "ab1cc7a98ef30a232883a35c0ec4425ac3bf0dcb54c4a31423b916d9f287f950",
+      "current": "ab1cc7a98ef30a232883a35c0ec4425ac3bf0dcb54c4a31423b916d9f287f950",
+      "unchanged": true
+    },
+    "storage.rules": {
+      "baseline": "fadbe3c289b59d975640b57e5b39b215c42cad0986fcc5162668ec2c567f371b",
+      "current": "fadbe3c289b59d975640b57e5b39b215c42cad0986fcc5162668ec2c567f371b",
+      "unchanged": true
+    },
+    "project_detail_tail": {
+      "baseline": "fa2506748f5dc4922c6f10d577f754830c7d77cf5470e95f77e254bfbcb3a6d1",
+      "current": "fa2506748f5dc4922c6f10d577f754830c7d77cf5470e95f77e254bfbcb3a6d1",
+      "unchanged": true
+    }
+  },
+  "notes": [
+    "SiteChrome and App have concurrent authorized peer edits. AI Builder owns only the approved project-label mapping/footer in SiteChrome.",
+    "PublicContent changed in the DSA task before the final browser run. AI Builder did not edit that file; the final browser matrix and root compiler ran with its current hash.",
+    "The exact ProjectDetail/ProjectWorkPanel/OwnProject tail, project domain/store, rules and shared DSA viewport are unchanged against this task baseline.",
+    "No data writes, reseeds, rule edits or project work-flow edits were performed by AI Builder. Private authenticated project submissions were not re-executed."
+  ]
+}

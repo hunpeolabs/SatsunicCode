@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-10-15T00:09:11.852Z",
+  "packetSha256": "f7b8948e7213e5e7b58582eb52d66e646fc62acde787e63eac7839828f651575",
+  "result": {
+    "scope": "REAL_SDK_SOURCE_PROFILE_SMOKE_NOT_FULL_DSA_QUALIFICATION",
+    "case": "json-python",
+    "measurementBoundary": "AFTER_OPERATOR_HOLD_CONSUME_THROUGH_CLEANUP",
+    "passed": false,
+    "cleanup": "ACKNOWLEDGED",
+    "failure": "QUALIFICATION_IO_UNCERTAIN",
+    "failedStage": "START",
+    "observabilityFailed": false,
+    "failureDiagnostic": {
+      "category": "HTTP_ERROR",
+      "httpStatus": 400,
+      "providerCode": "UNRECOGNIZED_REDACTED"
+    },
+    "firstHttpFailure": {
+      "stage": "START",
+      "diagnostic": {
+        "category": "HTTP_ERROR",
+        "httpStatus": 400,
+        "providerCode": "UNRECOGNIZED_REDACTED"
+      }
+    },
+    "totalMs": 15735.94325,
+    "totalSeconds": 15.73594325,
+    "phasesMs": {
+      "create": 5682.800166999999,
+      "start": 840.0886250000003,
+      "stop": 4452.834874999999
+    },
+    "grossHoldMicroUsd": 100000,
+    "money": "RESERVED_NOT_FINAL_COST",
+    "publicQualificationRecordsWritten": 0,
+    "learnerProgressWrites": 0
+  },
+  "providerMode": "ACTUAL_VERIFIED_SCOPE_SDK_CALLS",
+  "credentialValuesWritten": false
+}

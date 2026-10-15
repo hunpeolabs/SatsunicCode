@@ -1,0 +1,1252 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/private/tmp/ai-builder-content-v2-playwright.cjs",
+      "--list"
+    ],
+    "configFile": "/private/tmp/ai-builder-content-v2-playwright.cjs",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/content-v2/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ai-builder.spec.ts",
+      "file": "ai-builder.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0427401f0787b9ccaca9",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-222a2a6b35eba271f245",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cb5ab4d764000ddb4a27",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-39401c8b6aff857cd04c",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "vi 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-131a3187819ec1c8f7a1",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-924386d5173a79b845b0",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "vi 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-c765fc347d36635aed63",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "vi 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ac30b82fe1f37a191dcd",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-c8e279bfe7c19bb7e105",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-5a3731c5eccf1bc8b5a6",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0f78eb965ceccf4bc393",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a3ee7ac2bd2737525892",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-78cfbc0bbf3285f44db9",
+          "file": "ai-builder.spec.ts",
+          "line": 285,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0f02f710efe8e95ffadf",
+          "file": "ai-builder.spec.ts",
+          "line": 373,
+          "column": 1
+        },
+        {
+          "title": "download contains the generated starter, not an HTML fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ce1f5e2216da9d8e5a87",
+          "file": "ai-builder.spec.ts",
+          "line": 435,
+          "column": 1
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a5ad99b0c1778c4d8a46",
+          "file": "ai-builder.spec.ts",
+          "line": 457,
+          "column": 1
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1c455031be1c9dd5f2cf",
+          "file": "ai-builder.spec.ts",
+          "line": 475,
+          "column": 1
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-80ffdd169884bceb9b3e",
+          "file": "ai-builder.spec.ts",
+          "line": 567,
+          "column": 1
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-5cb90d79ff335c73a0c9",
+          "file": "ai-builder.spec.ts",
+          "line": 596,
+          "column": 1
+        },
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-627303f204b091acc406",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cf840eaef286f90f65fa",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-4fb49eadf5e21aa3547e",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e4c926f12837acd7ad2c",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "vi 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-694a623ebb63e9c13fee",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a217f8dab657caeebb94",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "vi 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-acc4ec35fa054b955a8e",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "vi 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-2985d93aabb9294a9795",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-faf994839b0808ad3a01",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-7c26c98eb21cab93cc03",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a5d54b710fedd8449bf9",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0a5558c17df0dcfef7b7",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-44d15bf7da9fc2182656",
+          "file": "ai-builder.spec.ts",
+          "line": 285,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e79affd004ef04de2959",
+          "file": "ai-builder.spec.ts",
+          "line": 373,
+          "column": 1
+        },
+        {
+          "title": "download contains the generated starter, not an HTML fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1d9045898e2567d11646",
+          "file": "ai-builder.spec.ts",
+          "line": 435,
+          "column": 1
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-bcb09eeabe634873c4ca",
+          "file": "ai-builder.spec.ts",
+          "line": 457,
+          "column": 1
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e44f2eef0ca6a045d13d",
+          "file": "ai-builder.spec.ts",
+          "line": 475,
+          "column": 1
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-906e4c8e503219d4df5c",
+          "file": "ai-builder.spec.ts",
+          "line": 567,
+          "column": 1
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cb3329234acbcac728de",
+          "file": "ai-builder.spec.ts",
+          "line": 596,
+          "column": 1
+        },
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-6fa9ff0e4ef161551bd6",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-6e8932a78d61fbeb20ee",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-05b5a20a23e8268fa04d",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-68ab03aca002b8a0258e",
+          "file": "ai-builder.spec.ts",
+          "line": 8,
+          "column": 5
+        },
+        {
+          "title": "vi 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1c89a0a285dfce0a19eb",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-4614b0cfd0a8d217a96f",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "vi 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ccda70c972e979019306",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "vi 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-3032d174ca21be33f52c",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ee959d1c2f81700c321d",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a4a5e90363f46138facd",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-61164a7f9221dcf0b622",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "en 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-70bc1603849141f62cc0",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 7
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1f593854dc48c162f049",
+          "file": "ai-builder.spec.ts",
+          "line": 285,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-aea2098019a855439ab3",
+          "file": "ai-builder.spec.ts",
+          "line": 373,
+          "column": 1
+        },
+        {
+          "title": "download contains the generated starter, not an HTML fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-3d320a5ded90015878d2",
+          "file": "ai-builder.spec.ts",
+          "line": 435,
+          "column": 1
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-8f2a8ffe1085f84f4bbd",
+          "file": "ai-builder.spec.ts",
+          "line": 457,
+          "column": 1
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-fb3914ca2bfcdf387a5e",
+          "file": "ai-builder.spec.ts",
+          "line": 475,
+          "column": 1
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-8bd3a0b3ac4829d1fca7",
+          "file": "ai-builder.spec.ts",
+          "line": 567,
+          "column": 1
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-d2cce4ad629a28b8e467",
+          "file": "ai-builder.spec.ts",
+          "line": 596,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T12:22:09.983Z",
+    "duration": 300.05899999999997,
+    "expected": 0,
+    "skipped": 57,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

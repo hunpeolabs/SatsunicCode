@@ -1,3 +1,4 @@
+import { LoadingState } from "../../components/LoadingRegion";
 import { useEffect, useRef, useState } from "react";
 import {
   collection,
@@ -103,9 +104,7 @@ function OwnerHistory({
     <section>
       <h2>{t(text("Bài nộp", "Submissions"))}</h2>
       {state === "loading" && (
-        <p role="status">
-          {t(text("Đang đọc bài nộp…", "Loading submissions…"))}
-        </p>
+        <LoadingState label={t(text("Đang đọc bài nộp…", "Loading submissions…"))} />
       )}
       {state === "error" && (
         <div role="alert">

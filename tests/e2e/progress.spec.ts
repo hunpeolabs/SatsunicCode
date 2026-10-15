@@ -183,8 +183,9 @@ test("saved pagination reaches starred matches beyond first page", async ({
   ).toBeVisible();
   await page.getByRole("button", { name: "Load more", exact: true }).click();
   await expect(
-    page.getByRole("link", { name: dsaProblems[0]!.title, exact: true }),
+    page.locator(".account-data-row").getByText(dsaProblems[0]!.title, { exact: true }),
   ).toBeVisible();
+  await expect(page.locator('.account-data-row a[href^="/practice"]')).toHaveCount(0);
   await expect(
     page.getByText("60 items loaded", { exact: true }),
   ).toBeVisible();
@@ -278,8 +279,7 @@ for (const section of ["saved", "submissions"] as const) {
       await expect(account.getByRole("alert")).toHaveCount(0);
       if (section === "saved")
         await expect(
-          account.getByRole("link", {
-            name: "Contains Duplicate",
+          account.locator(".account-data-row").getByText("Contains Duplicate", {
             exact: true,
           }),
         ).toBeVisible();
@@ -396,7 +396,7 @@ test("direct account replacement remounts private saved lists", async ({
   });
   await page.goto("/account/saved");
   await expect(
-    page.getByRole("link", { name: "Contains Duplicate", exact: true }),
+    page.locator(".account-data-row").getByText("Contains Duplicate", { exact: true }),
   ).toBeVisible();
   const old = await page.locator(".learner-account").elementHandle();
   await page.evaluate(async () => {
@@ -410,7 +410,7 @@ test("direct account replacement remounts private saved lists", async ({
     );
   });
   await expect(
-    page.getByRole("link", { name: "Contains Duplicate", exact: true }),
+    page.locator(".account-data-row").getByText("Contains Duplicate", { exact: true }),
   ).toHaveCount(0);
   expect(
     await page
@@ -492,7 +492,7 @@ test("history refresh fences a delayed earlier page without skipping records", a
   await expect(
     page
       .locator(".learner-history")
-      .getByRole("link", { name: dsaProblems[34]!.title, exact: true }),
+      .getByText(dsaProblems[34]!.title, { exact: true }),
   ).toBeVisible();
   release();
   await completed;
@@ -505,8 +505,9 @@ test("history refresh fences a delayed earlier page without skipping records", a
     await expect(
       page
         .locator(".learner-history")
-        .getByRole("link", { name: dsaProblems[i]!.title, exact: true }),
+        .getByText(dsaProblems[i]!.title, { exact: true }),
     ).toBeVisible();
+  await expect(page.locator('.learner-history a[href^="/practice"]')).toHaveCount(0);
 });
 
 test("status conflicts load latest and uncertain practice retry keeps its command", async ({

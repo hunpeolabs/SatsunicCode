@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-PROJECT-IDENTITY-v1",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "NOT_RUN",
+      "summary": "First actualUI9passed21fixture failures; UUID contract correction pending verification.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/review-history.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Server UID/auth/AppCheck/Rules and callable payloads unchanged; only authoritative not-found means absent, wrong version fails closed and stale old-owner response is ignored.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/backend.log",
+        "docs/evidence/ai-builder/project-identity/ui-summary.json"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Validated bounded IDs/safe revisions, async native WebCrypto, bounded1\u20132 resolution reads with prefetched detail reuse; compiler/unit evidence and current CodeGraph/source reviewed. Sandbox CLI CocoIndex degradation documented; no full-repo clean gate claim.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/intelligence-final.json",
+        "docs/evidence/ai-builder/project-identity/root-unit-settled.log",
+        "docs/evidence/ai-builder/project-identity/shared-current-unit-readback.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Invalid inputs/crypto failure/read errors, mismatched canonical/legacy/version, late account/publication responses, canceled draft, offline/lost response and history were exercised within the selected scope.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/ui-summary.json",
+        "docs/evidence/ai-builder/project-identity/root-unit-settled.log"
+      ]
+    },
+    "error_handling": {
+      "status": "NOT_RUN",
+      "summary": "Current cycle execution incomplete; no successful handoff.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/review-history.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_APPLICABLE",
+      "summary": "This approved delta authorizes local compatible correction and validation, not provider activation/deployment/migration. Full AI Builder/product production release remains NOT_READY; live callables/AppCheck/restore/index-query and physical-device proof are not certified.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/completion.md",
+        "docs/evidence/ai-builder/project-identity/provider-metadata-current.json",
+        "docs/evidence/ai-builder/project-identity/provider-index-metadata.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "HTTPS/localhost WebCrypto required for long IDs; matching legacy work stays in place. No bulk migration/merge. Partial rollback and old-client/historical misfiled-work limits disclosed.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/release-notes.md"
+      ]
+    }
+  },
+  "findings": [],
+  "residual_risks": [
+    "Full product production NOT_READY; management APIs disabled in fresh readback, protected endpoint/configuration and restore unverified.",
+    "Index source/provider drift does not prove equality-query failure; index merging/runtime plan not verified.",
+    "Already-open old clients retain the truncation bug; historically misfiled work is not auto-repaired.",
+    "Physical mobile/real screen readers/nativezoom/full light-theme matrix not run.",
+    "Existing global header visible EN/accessibility-name consistency and legacy fake-history key warning are outside the identity delta; no whole-site AA/console-health claim."
+  ],
+  "limitations": [
+    "Serial author review, no independent reviewer claim.",
+    "Review history/runtime ledger recorded after work as an evidence ledger; no fabricated workflow state transitions.",
+    "Current source-bound local scope only; concurrent DSA/content/reCAPTCHA changes have separate owners and readiness.",
+    "Ordinary sandbox CLI intelligence probe could not open CocoIndex daemon log; MCP semantic search and CodeGraph/source evidence worked, bounded verification used.",
+    "Retrospective historical cycle record, not a claim the final source still has this defect."
+  ]
+}

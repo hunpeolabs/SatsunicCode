@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-PROFILE-PROGRESS-v1",
+  "reviewer": "independent assurance_plan",
+  "cycle": 5,
+  "status": "PASSED",
+  "merge_readiness": "APPROVED",
+  "decision_scope": "Approved local profile/progress v1 and navigation/sign-in delta only; this is not deployment authorization or whole-product certification.",
+  "reviewed_at_utc": "2026-10-13T03:55:56Z",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "candidate_sha256": "1a295d9a44e5ab1caa1c1c7b2fab6dd5d60fd25f9c9520a91d7e88cd837f7d27",
+  "executive_summary": "No open actionable finding remains in the approved local scope. Six findings from earlier cycles are fixed and verified. Complete scoped source, approval, current product-content evidence and rebound dependency validation were reviewed; all eight required dimensions pass within the stated evidence boundary.",
+  "intelligence": {
+    "status": "READY",
+    "codegraph": "Current/healthy; version 1.5.0",
+    "cocoindex": "Current/healthy",
+    "indexed_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+    "refresh": "One successful refresh after the final coordinated stable revision: 956 files, five reprocessed, zero errors. READY was observed before queries and rechecked before recording this decision.",
+    "query_order": [
+      "CodeGraph changed symbols/callers: useLocalDraft, AccountContent, LearnerLayout, LearnerSignIn, GoogleAction, learnerQuota, ProfileForm and learner recovery controls",
+      "CocoIndex current candidate, product-content review, implementation report and dependency regression evidence",
+      "Targeted source, compiler, test-result, hash and rendered-image verification"
+    ],
+    "prior_attempts": "An earlier cycle-5 candidate had a shared hook hash mismatch and was held. The first refresh after rebind immediately became DEGRADED due unrelated AI Builder evidence writes. No final review was approved in that state. After explicit observed owner SETTLED/pause acknowledgement, the stable revision was refreshed and READY obtained. No gate or exclusion was weakened.",
+    "index_limitations": "CodeGraph did not identify the explicit E2E coverage and synthesized a same-named reload link between learner and workspace hooks. Direct source shows independent reload functions; actual source and test reports take precedence. No complete test-graph coverage is claimed."
+  },
+  "detected_context": {
+    "application": "Private learning profile, self-reported practice/topic progress and existing account/workspace integrations in a concurrent enterprise monorepo",
+    "platform": "Browser web application and Firebase callable backend; local demo emulators for backend evidence",
+    "declared_versions": {
+      "node": "root >=22.12.0; Functions 22",
+      "npm": "11.12.1",
+      "typescript": "7.0.2",
+      "react": "19.3.0",
+      "react_router": "7.18.4",
+      "vite": "8.3.2",
+      "firebase_web": "12.19.0",
+      "firebase_admin": "14.5.0",
+      "firebase_functions": "7.4.0",
+      "zod": "4.6.5",
+      "vitest": "5.0.3",
+      "playwright": "1.63.0"
+    },
+    "evidence_refs": ["package.json", "apps/web/package.json", "functions/package.json"]
+  },
+  "review_scope": {
+    "complete_approved_diff": "Reviewed root-owned changes against .ai/local/profile-progress-v1/before and approved plans, plus complete affected execution paths and callers. Git HEAD alone is not the change baseline because the checkout contains substantial concurrent WIP.",
+    "source_groups": [
+      "features/learner components, API, ownership/recovery hook, profile form, dashboard, history/calendar/review and status controls",
+      "Account/Progress, Lesson/PracticeCatalog and community read adapters",
+      "progress contracts/domain, profile/progress callables, exported handlers, Rules and additive indexes",
+      "App family lifecycle, eager learner navigation, GoogleAction asset/styling and learner-only visual correction",
+      "Meaningful unit, callable integration, isolated Rules and three-engine profile/progress/navigation/shared-layout regressions"
+    ],
+    "peer_boundary": "Branding/SiteChrome/theme, DSA Practice/ReferenceProblem/roadmap/workspace and AI Builder changes remain their owners' WIP. Listed shared hashes bind integration dependencies, not approval of those peers' complete deliverables. No peer WIP was reverted or edited by the reviewer.",
+    "reviewer_writes": "Only independent review artifacts; no application, runtime, source, test or candidate edit."
+  },
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Approved private profile/progress, canonical collection counts, saved/submission continuity and shared navigation/sign-in delta match the two approved plans. The text200 primary-target overlap is now corrected without changing assistant behavior.",
+      "evidence_refs": ["docs/plans/profile-progress-v1-approval.md", "docs/plans/profile-progress-v1-navigation-approval.md", "docs/evidence/profile-progress-v1-candidate.json", "docs/evidence/profile-progress-v1-browser-results.json"]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "UID-derived ownership, strict bounded input, denied direct private writes/receipt access, UID remounts and asynchronous ownership fences remain intact. User text renders as text. Self-report does not create a graded verdict or Studio verification. Authentication/readiness/App Check controls were preserved; live configuration is outside this local proof.",
+      "evidence_refs": ["firestore.rules", "functions/src/learner-profile.ts", "functions/src/progress.ts", "apps/web/src/features/learner/api.ts", "docs/evidence/profile-progress-v1-integration.log", "docs/evidence/profile-progress-v1-rules.log"]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Complete scoped execution paths and baseline diff reviewed. Strict web/Functions typecheck, 22-file/116-test repository unit suite and builds pass. Additive contracts and existing framework patterns preserve compatibility. Listener/timer cleanup, UID boundaries, bounded rendering/read work and CSS-only reduced-motion behavior were checked. Released shared-hook compile/build/regression evidence is separately attributed.",
+      "evidence_refs": ["docs/evidence/profile-progress-v1-typecheck.log", "docs/evidence/profile-progress-v1-unit.log", "docs/evidence/profile-progress-v1-build.log", "docs/evidence/profile-progress-v1-web-visual-build.log", "docs/evidence/profile-progress-v1-shared-current-typecheck.log", "docs/evidence/profile-progress-v1-shared-current-unit.log", "docs/evidence/profile-progress-v1-shared-current-web-build.log"]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Meaningful current regressions cover invalid/empty/partial/stale state, lost acknowledgements, exact-command replay, CAS, delayed/failed accepted-data recovery, direct account replacement, delayed history pages, unsaved navigation, uncertain close and draft continuity. The released dependency also has inspected storage-clear/write-denial/Undo recovery evidence.",
+      "evidence_refs": ["docs/evidence/profile-progress-v1-browser-results.json", "docs/evidence/profile-progress-v1-integration.log", "docs/evidence/profile-progress-v1-draft-regression-results.json", "docs/evidence/profile-progress-v1-shared-owner-focused.log"]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Conflict controls remain locked until an accepted latest response. Failed recovery preserves the actionable latest-read path. Acknowledged commands are not resubmitted merely because refresh failed; uncertain retry preserves the logical command ID. Missing sections stay unavailable rather than false zero. Safe structured logging avoids private payloads, and draft Saved follows actual storage success.",
+      "evidence_refs": ["apps/web/src/features/learner/useLearnerData.ts", "apps/web/src/features/learner/ProfileForm.tsx", "apps/web/src/features/learner/PracticeStatusControl.tsx", "docs/evidence/profile-progress-v1-browser-results.json", "docs/evidence/profile-progress-v1-shared-draft-delta.txt", "docs/community-progress-operations.md"]
+    },
+    "product_language": {
+      "status": "PASSED",
+      "summary": "Current 228-entry VI/EN inventory, recovery dictionary, 19 matching source hashes, complete state matrix, all eight Human Interface principles and actual web evidence are present. Counts, timezone periods, optional day goals, self-report, unknown/partial data and ACK-only success agree with source. Independent inspection of corrected VI-light and EN-dark text200 images confirms readable complete Google labels and clear targets/focus rings. Native-device/assistive and live-provider limits are explicit.",
+      "evidence_refs": ["docs/design/profile-progress-v1-app-content-inventory.json", "docs/design/profile-progress-v1-app-content-review.md", "docs/design/profile-progress-v1-navigation-review.md", "docs/evidence/profile-progress-v1-browser-results.json", "docs/evidence/profile-progress-v1-text200-vi-light.png", "docs/evidence/profile-progress-v1-text200-en-dark.png"]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "The approved local handoff truthfully documents additive deployment requirements, rollout/rollback posture, source/evidence provenance and unresolved cloud controls. Production remains NOT_READY: no deployment, production readback or provider authentication proof is inferred from emulator/browser passes.",
+      "evidence_refs": ["docs/community-progress-operations.md", "docs/evidence/profile-progress-v1-implementation-status.md", "docs/evidence/profile-progress-v1-candidate.json"]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Bounded 84-day/20-event reads, 50-row rendering, manual refresh, first-new-state day semantics, timezone periods and immutable history are explicit. Document-write counts are not cloud billing proof. Navigation measurements include driver overhead and do not promise physical-device frame rate. Custom Google button styling does not claim full app-verification branding compliance.",
+      "evidence_refs": ["docs/community-progress-operations.md", "docs/design/profile-progress-v1-navigation-review.md", "docs/evidence/profile-progress-v1-navigation-chromium.json", "docs/evidence/profile-progress-v1-shared-draft-delta.txt"]
+    }
+  },
+  "findings": [],
+  "fixed_findings": [
+    {
+      "id": "PP-F01",
+      "severity": "HIGH",
+      "location": "apps/web/src/features/Account.tsx — Account/AccountContent ownership boundary",
+      "status": "FIXED_AND_VERIFIED",
+      "correction": "Key the entire private AccountContent state boundary by UID and retain asynchronous ownership fences, preventing one-render reuse of private list/cursor state on direct A→B replacement.",
+      "evidence_refs": ["docs/evidence/profile-progress-v1-review-cycle2.json", "docs/evidence/profile-progress-v1-browser-results.json"]
+    },
+    {
+      "id": "PP-F02",
+      "severity": "MEDIUM",
+      "location": "apps/web/src/features/learner/ProgressDashboard.tsx — history paging and refreshed head",
+      "status": "FIXED_AND_VERIFIED",
+      "correction": "Invalidate delayed pages by history generation and reset paging/cursor on an accepted new head. The current test inserts five events while an earlier page is delayed and reaches all 35 records.",
+      "evidence_refs": ["docs/evidence/profile-progress-v1-review-cycle2.json", "docs/evidence/profile-progress-v1-browser-results.json"]
+    },
+    {
+      "id": "PP-F03",
+      "severity": "MEDIUM",
+      "location": "functions/src/learner-profile.ts and functions/src/progress.ts — transaction read order and command time",
+      "status": "FIXED_AND_VERIFIED",
+      "correction": "Use consistent receipt→profile→item→quota→aggregate ordering, and derive command time after reading shared quota in each attempt. Current real-callable concurrency evidence passes. This was a source-derived contention/day-order risk; no production deadlock or production concurrency mode is claimed.",
+      "evidence_refs": ["docs/evidence/profile-progress-v1-review-cycle2.json", "docs/evidence/profile-progress-v1-integration.log"]
+    },
+    {
+      "id": "PP-F04",
+      "severity": "MEDIUM",
+      "location": "apps/web/src/features/learner/PracticeStatusControl.tsx and LegacyProgress.tsx — command recovery controls",
+      "status": "FIXED_AND_VERIFIED",
+      "correction": "Offer Load latest for conflicts; suppress guaranteed-failing command Retry for terminal input/auth/access errors while retaining exact-command retry for uncertain outcomes.",
+      "evidence_refs": ["docs/evidence/profile-progress-v1-review-cycle2.json", "docs/evidence/profile-progress-v1-browser-results.json"]
+    },
+    {
+      "id": "PP-F05",
+      "severity": "MEDIUM",
+      "location": "apps/web/src/features/learner/useLearnerData.ts, PracticeStatusControl.tsx, LegacyProgress.tsx and ProfileForm.tsx — accepted recovery reads",
+      "status": "FIXED_AND_VERIFIED",
+      "correction": "Return true only for UID/generation-accepted reads; retain pending intent and reload-required locks through failed/held refresh. Keep explicit profile conflict state until a latest response is accepted. A failed post-ACK read cannot replay an acknowledged command.",
+      "evidence_refs": ["docs/evidence/profile-progress-v1-review-cycle3.json", "docs/evidence/profile-progress-v1-browser-results.json"]
+    },
+    {
+      "id": "PP-F06",
+      "severity": "MEDIUM",
+      "location": "apps/web/src/features/learner/learner.css — learner Google action at narrow/text-expanded sizes",
+      "status": "FIXED_AND_VERIFIED",
+      "correction": "Reserve symmetric viewport clearance for the existing fixed launcher; allow action text to wrap within the centered button. No assistant source or behavior changed. New actual bounding-box collision assertions pass for VI/EN/light/dark text200 in every engine; independent current-image review confirms full labels and clear targets/focus rings.",
+      "evidence_refs": ["docs/evidence/profile-progress-v1-review-cycle4.json", "docs/evidence/profile-progress-v1-browser-results.json", "docs/evidence/profile-progress-v1-text200-vi-light.png", "docs/evidence/profile-progress-v1-text200-en-dark.png"]
+    }
+  ],
+  "positive_findings": [
+    "Owner-derived identity, input validation and direct-write denial remain enforced in the inspected local callable/Rules paths.",
+    "Receipt-before-CAS replay preserves original acknowledgement; reusing an ID for a different payload is rejected.",
+    "Canonical collection membership and first-new-state milestones preserve distinct counting and self-report/grading semantics.",
+    "UID remounts, accepted-read fences, history generations and unsaved guards have meaningful adverse-path regressions.",
+    "Shared tabs stay outside Suspense; route-family content replacement preserves workspace keys, focus/history and reduced-motion behavior.",
+    "Current product-content review has full states, all eight principles, matching source hashes and rendered evidence rather than string-only approval."
+  ],
+  "verification": {
+    "candidate": {"scope_files": 37, "shared_dependency_snapshots": 17, "evidence_files": 35, "mismatches": 0},
+    "inventory": {"localized_entries": 228, "source_hashes": 19, "mismatches": 0},
+    "approved_plan_hashes": {
+      "profile_progress": "afe665836eefbbfe52b568a7132167cae8237245155fb8d03a93e0b8ed0a6a0e",
+      "navigation_delta": "aff68f392b8d14e815c06bd70ffbf56e06cd6da4a63604f2214462473fca1a06"
+    },
+    "typecheck": "PASSED; root and separately retained released-dependency web/Functions checks inspected",
+    "unit": "22 files / 116 repository tests PASSED; the separately retained owner run also reports 116, not an additional distinct 116-case suite",
+    "build": "Web and Functions PASSED; visual web rebuild and current released-dependency isolated web build PASSED; existing chunk-size warnings retained",
+    "callables": "6/6 PASSED on real local emulator callable paths; unchanged backend source/evidence after visual/dependency qualification",
+    "rules": "1/1 PASSED in isolated demo namespace; no shared app Rules reload",
+    "full_browser": "45/45 PASSED in 275.9s; 15 per engine, zero skipped/unexpected/flaky/retries; this run used pre-drift hook hash 42d5baf7bc5a05dbfb46b526ffe6f6b4e5411f8c6f6c9dc095fb0e7f1302776a",
+    "released_dependency_browser": "3/3 affected account/workspace draft/count/Studio-separation journeys PASSED in 27.1s on released hook 759a5e6b9b0b28ed346c992c59efcdf5ab5f67a8701c22434479833ecff5606d; one per engine, zero skipped/unexpected/flaky/retries",
+    "owner_focused_recovery": "Copied/inspected owner three-case log PASSED, including same-revision overwrite, storage.clear, write-denial and Undo assertions; this is attributed owner evidence, not a root three-engine recovery run",
+    "rendered_images": "Independent current VI-light and EN-dark text200 image inspection passed; previously inspected actual-app desktop/mobile and guest evidence remains hash-bound",
+    "provenance": {
+      "cycle4_candidate": "docs/evidence/profile-progress-v1-candidate-cycle4.json; bd3fc3c336c683f869bd1200c36593b0dacb03348e77219596b44c0c9565c00c",
+      "visual_pass_candidate": "docs/evidence/profile-progress-v1-candidate-visual-pass.json; 0a397565ecd4868c15f4e9cfd11f0145d5d8cb694f384d9b0267e4dedaff4652",
+      "dependency_delta": "docs/evidence/profile-progress-v1-shared-draft-delta.txt records owner-described delta, both hashes and current reload hunk. Current persist/reload semantics and focused assertions were inspected independently.",
+      "report_boundary": "The completion report remains outside candidate hashes so its PENDING decision can be rendered after this artifact without a circular dependency. Source/evidence stayed frozen for review."
+    }
+  },
+  "product_principles": {
+    "Purpose": "PASSED — real resume/review destinations and clear guest purpose",
+    "Agency": "PASSED — Cancel/Escape, dirty guard, preserved-input conflict recovery and optional goal",
+    "Responsibility": "PASSED — ownership/privacy, self-report, unknown/partial data and ACK-only success",
+    "Familiarity": "PASSED — native web controls and recognizable unmodified Google asset",
+    "Flexibility": "PASSED — VI/EN, themes, tested widths, keyboard, calendar alternative and text200 proxy with clear targets",
+    "Simplicity": "PASSED — short centered guest content, disclosure and bounded lists",
+    "Craft": "PASSED — stable tabs, quiet opacity change, readable wrapped action and matching current evidence",
+    "Delight": "PASSED — draft/resume continuity and useful partial-state retention without obstructive motion"
+  },
+  "quality_profiles": ["universal", "typescript-javascript", "web-app", "frontend-html-css", "api", "database", "concurrency", "product-content", "visual-design", "animation-motion"],
+  "traceability": {
+    "approved_plan": "MATCHED; both plan bytes and direct human approval records verified",
+    "docs_specs_operations": "REVIEWED; current product-content, navigation, bounded reads/writes, transactions, rollout/rollback and residual controls agree with source and execution evidence",
+    "diagrams": "No new architecture topology requiring a separate diagram; transaction/data flow is documented in operations material",
+    "pr_mr": "NOT_APPLICABLE; approved local-only scope, no PR/MR created or claimed",
+    "jira": "NOT_APPLICABLE; no verified issue key or authorized authenticated update; no Jira package/update claimed",
+    "demo": "Verified actual-app images, 45-case browser result, separate released-dependency three-case result, and three navigation metrics/trace pairs; prototype is historical design evidence only",
+    "cycle_history": ["cycle1 HELD/BLOCKED", "cycle2 BLOCKED: PP-F01–04", "cycle3 BLOCKED: PP-F05", "cycle4 BLOCKED: PP-F06", "cycle5 PASSED after visual closure and shared-dependency qualification"]
+  },
+  "documentation_gaps": "No open gap required for the approved local handoff. Production-owner decisions remain explicit deferred work, not fabricated readiness.",
+  "missing_or_unrun_tests": [
+    "Live Google OAuth/provider configuration and app-verification branding compliance NOT_VERIFIED.",
+    "Physical devices, native assistive technology and actual OS/browser text-setting behavior NOT_RUN; text200 is a documented proxy.",
+    "Deployed production Rules/indexes, App Check/readiness, real-cloud transaction/billing/performance and provider readback NOT_RUN."
+  ],
+  "production_status": "NOT_READY",
+  "deployment_migration_rollback_risks": [
+    "Approved scope contains no deploy/commit/push or production mutation. Additive Rules/index/callable rollout still requires authorized release and live readback.",
+    "Immutable historical events/receipts and timezone periods must be preserved during rollback; there is no authorized backfill, destructive migration or automatic TTL cleanup.",
+    "Retention/storage/read-abuse budgets and operator alert thresholds still require production-owner decisions. Bounded individual reads do not establish total cloud cost."
+  ],
+  "residual_risks": [
+    "Local review approval does not imply live Google authentication, provider eligibility or production readiness.",
+    "Custom button styling uses the official unmodified G; full Google Identity app-verification branding compliance remains NOT_VERIFIED, as current navigation documentation states.",
+    "Existing shared/editor chunk-size warnings remain outside approved refactoring scope.",
+    "Measured local navigation timings include test-driver overhead and do not establish universal smoothness, LCP/INP or a physical-device frame-rate guarantee."
+  ],
+  "limitations": [
+    "Root/DSA owner executed the tests. The independent reviewer inspected source, current hashes, logs/results, approvals and rendered images without starting concurrent browser or emulator suites.",
+    "The 45-case run is retained at its actual dependency snapshot; it is not relabeled as a complete run on the subsequently released shared hook. Proportional three-engine affected-journey qualification and owner focused recovery/compile/build evidence are separately recorded.",
+    "The old failing PP-F06 screenshot bytes were not archived by this reviewer. Cycle4 preserves the at-time direct observation/bounding boxes; the current image at that path is corrected closure evidence.",
+    "The ai-agent-kit runtime CLI was unavailable. These JSON files are explicit manual review ledgers, not fabricated runtime receipts.",
+    "Confidence is high for inspected approved local behavior and bounded evidence. Production/provider/physical-device facts remain unknown where marked."
+  ]
+}

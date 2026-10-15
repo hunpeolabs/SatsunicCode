@@ -1,0 +1,64 @@
+{
+  "observedAt": "2026-10-14T20:47:25.112989+00:00",
+  "scope": "Root OIDC authentication adapter, disabled budget initialization and trusted editorial-baseline pin",
+  "decision": "SCOPED_PASS",
+  "reviewMethod": "Source and failure-path review against approved first-release plan; not entire app/provider certification",
+  "profiles": [
+    "universal",
+    "typescript-javascript",
+    "devops"
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "findings": [
+        "Correct source-specific target scope hashing before any write",
+        "Explicit fixed audience needed to match project-only policy",
+        "Close response streams on rejected metadata/revocation",
+        "Avoid bundled third-party Undici by standard TLS client"
+      ],
+      "fixed": true
+    },
+    {
+      "cycle": 2,
+      "status": "SCOPED_PASS",
+      "openActionableFindings": []
+    }
+  ],
+  "dimensions": {
+    "requirementMatch": "PASSED for approved bounded slice",
+    "security": "PASSED: exact main/repo/workflow/team/policy, fixed TLS exchange/revoke, <=1hour TTL, no ambient Vercel token",
+    "correctness": "PASSED: six-control atomic initialization verified disabled; source-specific hashes validated",
+    "failurePaths": "PASSED:16 OIDC tests including invalid context/destination/TTL, oversize, login/operation/logout/revoke failure and config removal",
+    "dataIntegrity": "PASSED: consistent snapshot and fresh write-transaction absence/count preconditions; no settlement or existing hold mutation",
+    "cleanup": "PASSED locally; live token revocation NOT_RUN",
+    "productLanguage": "NOT_APPLICABLE: no root user-facing product strings",
+    "productionReadiness": "BLOCKED: private ACL/OIDC policy, paid provider qualification, complete candidate and acceptance remain pending"
+  },
+  "sourceHashes": {
+    "scripts/release/vcr-oidc.mjs": "e9cc1133ba345ee1847e4c5aec80fe4e9ff81acb1758120a393579746bb328ed",
+    "tests/release/vcr-oidc.test.mjs": "687a9d381f46f2cf5a40e8ba1b1224f8e514466a3c60e0eeab55847f63b2f0f4",
+    "apps/web/src/studio/dsa-publishing-preflight-pins.ts": "cc45e0d71e5dbd1131a8e53ada69d227b22d6b2a9ef6c718097526c2e9b70bba"
+  },
+  "evidence": [
+    "vcr-oidc-tests.log",
+    "budget-store-snapshot.json",
+    "budget-initialization-validation.json",
+    "budget-initialization-readback.json",
+    "editorial-operator-preflight-review.json"
+  ],
+  "limitations": [
+    "Live OIDC exchange not run; exact policy creation readback passed",
+    "Workflow upload integration not activated",
+    "Editorial allowlist intentionally empty",
+    "Overall release NOT_READY"
+  ],
+  "independentReview": {
+    "decision": "SCOPED_PASS",
+    "method": "Existing bounded-review agent; exact policy delta independently reviewed",
+    "helperHash": "e9cc1133ba345ee1847e4c5aec80fe4e9ff81acb1758120a393579746bb328ed",
+    "testHash": "687a9d381f46f2cf5a40e8ba1b1224f8e514466a3c60e0eeab55847f63b2f0f4",
+    "testsReportedNotIndependentlyRerun": true
+  },
+  "editorialPin": "EMPTY_UNTIL_PROVIDER_AND_EXACT_CANDIDATE_GATES"
+}

@@ -3,7 +3,8 @@ import { usePublicSiteConfig } from "../studio/PublicSiteConfig";
 import AccountMenu from "./AccountMenu";
 import Brand from "./Brand";
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { LocaleLink as Link, LocaleNavLink as NavLink } from "../seo/LocaleLink";
 import { useLanguage, text } from "../i18n";
 import { isPracticePath } from "./NavigationLink";
 const links = [

@@ -9,6 +9,7 @@ def run(*args):subprocess.run(list(args),check=True)
 for name in ['build_content.py'] :run(sys.executable,str(tools/name))
 run('node',str(tools/'build_inventory.mjs'))
 run(sys.executable,str(tools/'build_supplement.py'))
+run(sys.executable,str(tools/'build_migration.py'))
 run(sys.executable,str(tools/'build_diagrams.py'))
 # The HTML/SVG builder must regenerate deterministically for the same inputs.
 files=sorted((repo/'docs/sdd').glob('*.html'))+sorted((repo/'docs/sdd/diagrams').glob('*.html'))

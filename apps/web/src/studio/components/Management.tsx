@@ -1,3 +1,4 @@
+import { LoadingState } from "../../components/LoadingRegion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   selectCommand,
@@ -226,6 +227,7 @@ export function useCommand() {
     execute,
     messages: (
       <>
+        {busy && !error && <LoadingState className="loading-state--compact" />}
         {error && (
           <p className="studio-alert" role="alert">
             {error}
@@ -310,7 +312,7 @@ export function ResourceState({
       {error} <button onClick={reload}>{w("Thử lại", "Retry")}</button>
     </p>
   ) : loading ? (
-    <p role="status">{w("Đang tải…", "Loading…")}</p>
+    <LoadingState label={w("Đang tải…", "Loading…")} />
   ) : null;
 }
 export function Pager({

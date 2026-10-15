@@ -1,0 +1,20 @@
+{
+  "observedAt": "2026-10-15T01:29:56.195886+00:00",
+  "providerReportSha256": "9a031fbb0ad3d8e896df12068ea52a2734cf09d9c82aa81fe5379c39746c8cd7",
+  "sourceSealMatches": true,
+  "verifiedSteps": [
+    "CREATE association passed",
+    "START command ACK validated by pinned SDK and exact expected command association",
+    "Four actual command status HTTP calls, zero result-file reads",
+    "STOP acknowledgment verified by operator"
+  ],
+  "rootUid": "NOT_VERIFIED",
+  "cgroup": "NOT_VERIFIED",
+  "protectedFileObservation": "NOT_RUN",
+  "sourceInference": "At least the first three GETs returned pending, because only successful pending responses advance to the next poll. Final failure is unclassified; no raw final response retained.",
+  "causalInference": "Different program and sudo mode from production; success at START does not establish sudo alone caused earlier400",
+  "productionReadiness": "NOT_READY",
+  "nextPaidCase": "NOT_AUTHORIZED_BY_ONE_CASE_APPROVAL",
+  "operatorTotalMs": 17661.598417,
+  "isLearnerLatency": false
+}

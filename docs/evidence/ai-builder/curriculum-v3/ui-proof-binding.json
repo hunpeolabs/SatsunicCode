@@ -1,0 +1,33 @@
+{
+  "fullSuiteCandidateSha256": "41e4762f5e25b0e960c5ff6e2a016e529b9c55fb607eb8fe61f8765620a61842",
+  "currentCandidateSha256": "736ba2670db3a9a0a7753ffb286643a9cb62c7352d76f1d8248acd47f623cb00",
+  "changedArtifacts": [
+    "downloads/ai-builder-lab.zip"
+  ],
+  "changedSource": [
+    "apps/web/public/downloads/ai-builder-lab.zip",
+    "content/original/ai-builder/lab/capstone/README.md",
+    "content/original/ai-builder/lab/capstone/app.mjs",
+    "content/original/ai-builder/lab/capstone/index.html",
+    "content/original/ai-builder/lab/workshops/README.md",
+    "content/original/ai-builder/lab/workshops/mcp.mjs",
+    "content/original/ai-builder/lab/workshops/tests/mcp.test.mjs"
+  ],
+  "compiledUiAssetsUnchanged": true,
+  "capstoneUiAndApiUnchanged": false,
+  "fullSuite": "85 passed, 2 native clipboard skips",
+  "followup": "18 capstone/download cases on three engines; six VI/EN 1280/320 warning screenshots/axe cases",
+  "additionalPeerSourceFiles": [
+    "apps/web/src/features/workspace/AuthoredDsaWorkspace.tsx",
+    "apps/web/src/features/workspace/DsaProblemContent.tsx",
+    "apps/web/src/features/workspace/dsa-workspace-model.ts",
+    "apps/web/src/features/workspace/dsa-workspace.css"
+  ],
+  "removedSourceFiles": [],
+  "sourceCompatibility": "New additional source files do not alter compiled artifacts: all 84 non-ZIP compiled files match byte-for-byte. They are not claimed to have received their own scoped review.",
+  "capstoneApiUnchanged": true,
+  "capstoneUiChanges": [
+    "account-scoped draft/list clearing",
+    "localized pre-switch warning"
+  ]
+}

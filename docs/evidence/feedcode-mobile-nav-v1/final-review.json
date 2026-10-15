@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "task_id": "FEEDCODE-NAV-001",
+  "status": "PASSED",
+  "scope": "Approved local public-header navigation only",
+  "source_sha256": {
+    "apps/web/src/components/SiteChrome.tsx": "005a8fae99747a2250e8c47577142ddb260344bbb89e81101ff84f96e6383349",
+    "apps/web/src/styles.css": "7d60938f094c41d97fb00befedcd569661808260202ac3cf0da94242a909278b",
+    "tests/e2e/mobile-navigation.spec.ts": "dd191c0e5c8f3754aa5f810c8b255d182b89b9e9a8da8a830786ebca1820718b"
+  },
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Approved local responsive pattern, X-only expanded control, current URLs/config/AI Builder preserved;60 scoped scenarios pass after affected reruns.",
+      "evidence_refs": [
+        "docs/plans/feedcode-mobile-nav-v1-approval.md",
+        "docs/evidence/feedcode-mobile-nav-v1/product-content-review.md",
+        "docs/evidence/feedcode-mobile-nav-v1/completion.md",
+        "docs/evidence/feedcode-mobile-nav-v1/browser-results.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-chromium.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-webkit.json"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Existing auth/rules/data/API/provider boundaries retained. No unsafe rendering, secret or dependency added; demo-only isolated identity.",
+      "evidence_refs": [
+        "docs/plans/feedcode-mobile-nav-v1-approval.md",
+        "docs/evidence/feedcode-mobile-nav-v1/product-content-review.md",
+        "docs/evidence/feedcode-mobile-nav-v1/completion.md",
+        "docs/evidence/feedcode-mobile-nav-v1/browser-results.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-chromium.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-webkit.json"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "React19/Router7/TS7/CSS/Vite and selected profiles; tsc/build/unit115/format/diff pass. Product Language Gate eight principles and web fit pass within declared evidence.",
+      "evidence_refs": [
+        "docs/plans/feedcode-mobile-nav-v1-approval.md",
+        "docs/evidence/feedcode-mobile-nav-v1/product-content-review.md",
+        "docs/evidence/feedcode-mobile-nav-v1/completion.md",
+        "docs/evidence/feedcode-mobile-nav-v1/browser-results.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-chromium.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-webkit.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Escape/outside/focus/route/history/resize, short screens, long/custom config/fallback, reversal and account mutual dismissal verified; closed panel inert immediately.",
+      "evidence_refs": [
+        "docs/plans/feedcode-mobile-nav-v1-approval.md",
+        "docs/evidence/feedcode-mobile-nav-v1/product-content-review.md",
+        "docs/evidence/feedcode-mobile-nav-v1/completion.md",
+        "docs/evidence/feedcode-mobile-nav-v1/browser-results.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-chromium.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-webkit.json"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Bounded media/DOM/scroll listeners clean up on close/unmount. No new timers/stale callbacks. Existing page/provider failures unchanged.",
+      "evidence_refs": [
+        "docs/plans/feedcode-mobile-nav-v1-approval.md",
+        "docs/evidence/feedcode-mobile-nav-v1/product-content-review.md",
+        "docs/evidence/feedcode-mobile-nav-v1/completion.md",
+        "docs/evidence/feedcode-mobile-nav-v1/browser-results.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-chromium.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-webkit.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Assessment complete: approved local navigation passes; production NOT_READY. No deployment/domain/provider/whole-system certification.",
+      "evidence_refs": [
+        "docs/plans/feedcode-mobile-nav-v1-approval.md",
+        "docs/evidence/feedcode-mobile-nav-v1/product-content-review.md",
+        "docs/evidence/feedcode-mobile-nav-v1/completion.md",
+        "docs/evidence/feedcode-mobile-nav-v1/browser-results.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-chromium.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-webkit.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Mobile settings take an extra menu-open step; nonmodal panel temporarily covers content. DOM/account and platform/tool/device limits disclosed.",
+      "evidence_refs": [
+        "docs/plans/feedcode-mobile-nav-v1-approval.md",
+        "docs/evidence/feedcode-mobile-nav-v1/product-content-review.md",
+        "docs/evidence/feedcode-mobile-nav-v1/completion.md",
+        "docs/evidence/feedcode-mobile-nav-v1/browser-results.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-chromium.json",
+        "docs/evidence/feedcode-mobile-nav-v1/rerun-webkit.json"
+      ]
+    }
+  },
+  "findings": [],
+  "review_cycles": [
+    {
+      "cycle": 1,
+      "status": "BLOCKED",
+      "findings": [
+        "Assistantz60 intercepted settings in short viewports.",
+        "Test fixtures overwrote preferences, sampled lazy routes before commit, lacked full config, and measured transformed row heights.",
+        "WebKit/macOS default native Tab traversal differs; host Keyboard Navigation is0."
+      ],
+      "fixes": [
+        "Scoped open mobile headerz70 above assistant.",
+        "Preserve initialized preferences, wait resolved route, custom-nav fixture on Companies, settled geometry.",
+        "Option-Tab links; explicit-focus account activation and annotated native-button traversal limitation; no OS change."
+      ]
+    },
+    {
+      "cycle": 2,
+      "status": "PASSED",
+      "summary": "Fresh scoped source/diff/approval/product review after fixes and affected reruns.60 combined navigation scenarios pass across3 engines. No independent human/subagent reviewer claimed."
+    }
+  ],
+  "residual_risks": [
+    "Account dismissal reuses existing trigger DOM selector, covered by UI regression.",
+    "Physical devices/real assistive technology/native zoom/FPS not run.",
+    "WebKit/macOS account activation uses explicit focus; native button Tab traversal with host Keyboard Navigation0 not certified.",
+    "Legacy approval helper rejects literalDEGRADED; explicit human approval and repository-authorized fallback are recorded without falseREADY or guard changes.",
+    "Shared checkout is dirty/concurrent; no whole-checkout release approval."
+  ],
+  "limitations": [
+    "Custom/fallback config uses browser-module fixtures, not live CMS proof.",
+    "Passing60 is a combined-run result after6 affected reruns, not one clean66-case run.",
+    "No deployment/domain/provider/backend integration or ledger receipt asserted."
+  ],
+  "evidence_refs": [
+    "docs/plans/feedcode-mobile-nav-v1-approval.md",
+    "docs/evidence/feedcode-mobile-nav-v1/product-content-review.md",
+    "docs/evidence/feedcode-mobile-nav-v1/completion.md",
+    "docs/evidence/feedcode-mobile-nav-v1/browser-results.json",
+    "docs/evidence/feedcode-mobile-nav-v1/rerun-chromium.json",
+    "docs/evidence/feedcode-mobile-nav-v1/rerun-webkit.json"
+  ]
+}

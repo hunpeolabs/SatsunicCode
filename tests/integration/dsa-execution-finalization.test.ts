@@ -27,9 +27,9 @@ if (!match || port > 65535 || port === 8080 || !(host === "127.0.0.1" || host ==
 let app: App, db: Firestore, now: number, coordinator: ExecutionCoordinator, proofs: ProofAuthority;
 let allocated: Map<string, DocumentReference>;
 const owner = "finalization-owner", sha = (c = "a") => c.repeat(64), amount = 1000;
-const globalPaths = { authority: "executionBudgetAuthority/modal-main", month: "executionBudgetMonths/2026-10",
-  admission: "executionAdmissionControl/modal-main", liabilities: "executionLiabilities/modal-main",
-  coverage: "executionLiabilityAuthority/modal-main", integrity: "executionResultIntegrity/current",
+const globalPaths = { authority: "executionBudgetAuthority/runner-main", month: "executionBudgetMonths/2026-10",
+  admission: "executionAdmissionControl/runner-main", liabilities: "executionLiabilities/runner-main",
+  coverage: "executionLiabilityAuthority/runner-main", integrity: "executionResultIntegrity/current",
   qualification: "executionQualifications/finalization-q" };
 const bank = { format: "dsa-json-bank-v1" as const, problemRevision: "duplicate-check-v1" as const,
   comparison: "exact-json-v1" as const, comparisonRevision: JSON_COMPARISON_REVISION,

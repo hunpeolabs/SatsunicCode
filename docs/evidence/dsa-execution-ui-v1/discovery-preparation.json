@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-14T18:32:21.975697+00:00",
+  "status": "SOURCE_INTEGRATED_BROWSER_NOT_RUN",
+  "sourceHashes": {
+    "apps/web/src/features/workspace/PublishedDsaCatalogLinks.tsx": "528b39c02a24541efb11833ee07f4dfc056ad8e1fd1c598ce8262687545417d4",
+    "apps/web/src/features/workspace/dsa-published-catalog.ts": "05acd72ca4d4a9aab6231e5b188a1dd02f36fa7d3e10d99763a06e77d171db82",
+    "tests/unit/dsa-published-catalog.test.ts": "9a47e106090e9f9ac7c724c26b910104997f2b3767508bb18b3e23a0f5519c80",
+    "apps/web/src/features/DsaRoadmap.tsx": "be756e0c00d17d2d41d7e3d7ceaf8f146ffb6f04d459a26f26c8285900e59a9c"
+  },
+  "unit": {
+    "passed": 12,
+    "failed": 0,
+    "evidence": "discovery-unit.json"
+  },
+  "runtime": "NOT_RUN",
+  "scopeApproval": "Coordinator reviewed against prior approved full DSA release; no new provider/API/schema/permissions/global Practice navigation changes",
+  "pending": [
+    "Browser queue release",
+    "Actual App discovery/direct-refresh6case regression"
+  ],
+  "roadmapHandoff": {
+    "from": "Profile owner checkpoint implementation.md",
+    "beforeSha256": "24c94da90f415cf63abe521251228e9472ec9aab363fc80827e4f4b75e9e9ec7",
+    "afterSha256": "be756e0c00d17d2d41d7e3d7ceaf8f146ffb6f04d459a26f26c8285900e59a9c",
+    "hunk": "One import and one render only; Practice links unchanged"
+  },
+  "aliasFixtureSha256": "5ee00d46e2473be1b75ff41f612669a71536851e6ba507e031355e3c2e33cea1",
+  "freshBackendCompiledInputCount": 46
+}

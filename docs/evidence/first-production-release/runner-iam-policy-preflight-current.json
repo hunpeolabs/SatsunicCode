@@ -1,0 +1,44 @@
+{
+  "observedAt": "2026-10-14T22:52:26.622889+00:00",
+  "mutations": 0,
+  "policies": [
+    {
+      "resource": "projects/satsuniccode",
+      "http": 200,
+      "keys": [
+        "version",
+        "etag",
+        "bindings"
+      ],
+      "etagPresent": true,
+      "version": 1,
+      "bindingsCount": 17
+    },
+    {
+      "resource": "projects/295420145391/secrets/feedcode-vercel-sandbox-runtime",
+      "http": 200,
+      "keys": [
+        "etag"
+      ],
+      "etagPresent": true,
+      "version": null,
+      "bindingsCount": 0
+    },
+    {
+      "resource": "projects/satsuniccode/serviceAccounts/release-runner-runtime@satsuniccode.iam.gserviceaccount.com",
+      "http": 404,
+      "keys": [],
+      "etagPresent": false,
+      "version": null,
+      "bindingsCount": 0
+    },
+    {
+      "resource": "projects/satsuniccode/serviceAccounts/release-runner-qualifier@satsuniccode.iam.gserviceaccount.com",
+      "http": 404,
+      "keys": [],
+      "etagPresent": false,
+      "version": null,
+      "bindingsCount": 0
+    }
+  ]
+}

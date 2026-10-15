@@ -1,0 +1,414 @@
+diff --git a/tmp/coming-soon-reuse-v2/before/ComingSoon.tsx b/apps/web/src/components/ComingSoon.tsx
+index b2de49f..2f1a6ac 100644
+--- a/tmp/coming-soon-reuse-v2/before/ComingSoon.tsx
++++ b/apps/web/src/components/ComingSoon.tsx
+@@ -1,10 +1,17 @@
+ import { text, useLanguage } from "../i18n";
+ import styles from "./ComingSoon.module.css";
+ 
+-export default function ComingSoon() {
++export default function ComingSoon({
++  variant = "page",
++}: {
++  variant?: "page" | "panel";
++}) {
+   const { t } = useLanguage();
++  const Heading = variant === "panel" ? "h2" : "h1";
+   return (
+-    <section className={styles.placeholder}>
++    <section
++      className={`${styles.placeholder}${variant === "panel" ? ` ${styles.panel}` : ""}`}
++    >
+       <svg
+         className={styles.robot}
+         viewBox="0 0 128 128"
+@@ -24,7 +31,7 @@ export default function ComingSoon() {
+         <rect x="46" y="98" width="36" height="12" rx="6" fill="var(--accent)" />
+         <circle cx="64" cy="104" r="2" fill="var(--accent-ink)" />
+       </svg>
+-      <h1 className={styles.title}>{t(text("Sắp ra mắt...", "Coming soon..."))}</h1>
++      <Heading className={styles.title}>{t(text("Sắp ra mắt...", "Coming soon..."))}</Heading>
+     </section>
+   );
+ }
+
+diff --git a/tmp/coming-soon-reuse-v2/before/ComingSoon.module.css b/apps/web/src/components/ComingSoon.module.css
+index dd63c58..ac7fce5 100644
+--- a/tmp/coming-soon-reuse-v2/before/ComingSoon.module.css
++++ b/apps/web/src/components/ComingSoon.module.css
+@@ -23,3 +23,20 @@
+   letter-spacing: -0.035em;
+   text-wrap: balance;
+ }
++
++.panel {
++  min-block-size: 200px;
++  padding-block: 24px;
++  gap: 12px;
++}
++
++.panel .robot {
++  inline-size: 80px;
++  block-size: 80px;
++}
++
++.panel .title {
++  margin: 0;
++  font-size: 1.125rem;
++  line-height: 1.4;
++}
+
+diff --git a/tmp/coming-soon-reuse-v2/before/Roadmap.tsx b/apps/web/src/features/Roadmap.tsx
+index 1b563ea..b52c011 100644
+--- a/tmp/coming-soon-reuse-v2/before/Roadmap.tsx
++++ b/apps/web/src/features/Roadmap.tsx
+@@ -1,3 +1,4 @@
++import ComingSoon from "../components/ComingSoon";
+ import { useActionNotice } from "../hooks/useToastNotice";
+ import GoogleAction from "../components/GoogleAction";
+ import { useEffect, useState } from "react";
+@@ -55,14 +56,11 @@ export default function Roadmap() {
+       <p className="eyebrow">ROADMAP / {track.slug.toUpperCase()}</p>
+       <h1>{t(track.title)}</h1>
+       <p className="lede">{t(track.description)}</p>
+-      <p className="notice">
+-        {t(
+-          text(
+-            "Đang phát triển",
+-            "Work in progress",
+-          ),
+-        )}
+-      </p>
++      {track.version && (
++        <p className="notice">
++          {t(text("Đang phát triển", "Work in progress"))}
++        </p>
++      )}
+       {track.version ? (
+         <>
+           <div className="actions">
+@@ -213,12 +211,7 @@ export default function Roadmap() {
+           )}
+         </>
+       ) : (
+-        <p>
+-          {t(track.practice)}{" "}
+-          {t(
+-            text("Chưa có bài được công bố.", "No published assignments yet."),
+-          )}
+-        </p>
++        <ComingSoon variant="panel" />
+       )}
+     </section>
+   );
+
+diff --git a/tmp/coming-soon-reuse-v2/before/PracticeCatalog.tsx b/apps/web/src/features/PracticeCatalog.tsx
+index 6c058a1..0a3635a 100644
+--- a/tmp/coming-soon-reuse-v2/before/PracticeCatalog.tsx
++++ b/apps/web/src/features/PracticeCatalog.tsx
+@@ -1,3 +1,4 @@
++import ComingSoon from "../components/ComingSoon";
+ import { trackAction } from "../analytics";
+ import { getLearnerDashboard } from "./learner/api";
+ import { useLearnerData } from "./learner/useLearnerData";
+@@ -54,137 +55,127 @@ export default function PracticeCatalog() {
+             <h1>{t(currentTrack.title)}</h1>
+             <p>{t(currentTrack.practice)}</p>
+           </div>
+-          <span className="practice-readiness">{track === "dsa"
+-            ? t(text("Đang phát triển", "Work in progress"))
+-            : t(text("Sắp ra mắt", "Coming soon"))}</span>
++          {track === "dsa" && <span className="practice-readiness">{t(text("Đang phát triển", "Work in progress"))}</span>}
+         </div>
+         <StateNotice error={progress.error} retry={() => void progress.reload()} />
+         {progress.data && <p><Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/progress">{t(text("Xem tiến độ của tôi", "View my progress"))}</Link></p>}
+-        <div className="practice-filters">
+-          <label>
+-            {t(text("Tìm bài tập", "Search challenges"))}
+-            <input
+-              type="search"
+-              value={query}
+-              onChange={(e) => setQuery(e.target.value)}
+-              placeholder={t(text("Tên bài tập…", "Challenge title…"))}
+-            />
+-          </label>
+-          <label>
+-            {t(text("Độ khó", "Difficulty"))}
+-            <select
+-              value={difficulty}
+-              onChange={(e) => setDifficulty(e.target.value)}
+-            >
+-              <option value="all">{t(text("Tất cả", "All"))}</option>
+-              <option value="Easy">{t(text("Dễ", "Easy"))}</option>
+-              <option value="Medium">{t(text("Trung bình", "Medium"))}</option>
+-              <option value="Hard">{t(text("Khó", "Hard"))}</option>
+-            </select>
+-          </label>
+-        </div>
+-        <div className="problem-group">
+-          <h2>
+-            {track === "dsa"
+-              ? t(text("Cửa sổ trượt", "Sliding window"))
+-              : t(text("Bài thực hành", "Assignments"))}
+-          </h2>
+-          {visible ? (
+-            <table>
+-              <thead>
+-                <tr>
+-                  <th>{t(text("Trạng thái", "Status"))}</th>
+-                  <th>{t(text("Bài tập", "Challenge"))}</th>
+-                  <th>{t(text("Độ khó", "Difficulty"))}</th>
+-                </tr>
+-              </thead>
+-              <tbody>
+-                <tr>
+-                  <td>
+-                    <span className="ungraded">
+-                      {t(text("Chưa chấm", "Not graded"))}
+-                    </span>
+-                  </td>
+-                  <td>
+-                    <Link onClick={(e) => trackAction("practice_open", e.currentTarget.pathname)} to="/practice/peak-requests">
+-                      {t(challenge.title)}
+-                    </Link>
+-                  </td>
+-                  <td>
+-                    <span className="difficulty">{t(text("Dễ", "Easy"))}</span>
+-                  </td>
+-                </tr>
+-              </tbody>
+-            </table>
+-          ) : (
+-            <p className="empty" role="status">
+-              {track === "dsa"
+-                ? t(
+-                    text(
+-                      "Không có bài tập khớp bộ lọc.",
+-                      "No challenges match these filters.",
+-                    ),
+-                  )
+-                : t(
+-                    text(
+-                      "Chuyên ngành này chưa có bài được công bố.",
+-                      "This discipline has no published challenges yet.",
+-                    ),
+-                  )}
+-            </p>
+-          )}
+-        </div>
+-        {track === "dsa" && (
+-          <section className="reference-catalog">
+-            <div className="reference-heading">
+-              <h2>{t(text("Danh mục tham chiếu NeetCode", "NeetCode reference catalog"))}</h2>
+-              <span className="catalog-count" aria-live="polite">{filteredProblems.length} / {dsaProblems.length}</span>
++        {track === "dsa" ? (
++          <>
++            <div className="practice-filters">
++              <label>
++                {t(text("Tìm bài tập", "Search challenges"))}
++                <input
++                  type="search"
++                  value={query}
++                  onChange={(e) => setQuery(e.target.value)}
++                  placeholder={t(text("Tên bài tập…", "Challenge title…"))}
++                />
++              </label>
++              <label>
++                {t(text("Độ khó", "Difficulty"))}
++                <select
++                  value={difficulty}
++                  onChange={(e) => setDifficulty(e.target.value)}
++                >
++                  <option value="all">{t(text("Tất cả", "All"))}</option>
++                  <option value="Easy">{t(text("Dễ", "Easy"))}</option>
++                  <option value="Medium">{t(text("Trung bình", "Medium"))}</option>
++                  <option value="Hard">{t(text("Khó", "Hard"))}</option>
++                </select>
++              </label>
+             </div>
+-            <p>
+-              {t(
+-                text(
+-                  "Metadata MIT · Giữ tên bài gốc để đối chiếu. Đề và bộ chấm Feedcode đang phát triển.",
+-                  "MIT metadata · Original titles retained for reference. Feedcode exercises and evaluators: Work in progress.",
+-                ),
++            <div className="problem-group">
++              <h2>
++                {t(text("Cửa sổ trượt", "Sliding window"))}
++              </h2>
++              {visible ? (
++                <table>
++                  <thead>
++                    <tr>
++                      <th>{t(text("Trạng thái", "Status"))}</th>
++                      <th>{t(text("Bài tập", "Challenge"))}</th>
++                      <th>{t(text("Độ khó", "Difficulty"))}</th>
++                    </tr>
++                  </thead>
++                  <tbody>
++                    <tr>
++                      <td>
++                        <span className="ungraded">
++                          {t(text("Chưa chấm", "Not graded"))}
++                        </span>
++                      </td>
++                      <td>
++                        <Link onClick={(e) => trackAction("practice_open", e.currentTarget.pathname)} to="/practice/peak-requests">
++                          {t(challenge.title)}
++                        </Link>
++                      </td>
++                      <td>
++                        <span className="difficulty">{t(text("Dễ", "Easy"))}</span>
++                      </td>
++                    </tr>
++                  </tbody>
++                </table>
++              ) : (
++                <p className="empty" role="status">
++                  {t(text("Không có bài tập khớp bộ lọc.", "No challenges match these filters."))}
++                </p>
+               )}
+-            </p>
+-            {filteredProblems.length === 0 && <p className="empty" role="status">{t(text("Không có bài tập khớp bộ lọc.", "No challenges match these filters."))}</p>}
+-            <div className="topic-collection">
+-            {Object.keys(topicLabels).map((topic) => {
+-              const rows = filteredProblems.filter((p) => p.topic === topic);
+-              return rows.length ? (
+-                <details key={topic}>
+-                  <summary>
+-                    <span className="topic-chevron" aria-hidden="true">›</span>
+-                    <span>{t(topicLabels[topic]!)}</span>
+-                    <small>{rows.length}</small>
+-                  </summary>
+-                  <table>
+-                    <thead>
+-                      <tr>
+-                        <th>{t(text("Bài tập", "Problem"))}</th>
+-                        <th>{t(text("Độ khó", "Difficulty"))}</th>
+-                        <th>{t(text("Nội dung", "Content"))}</th>
+-                      </tr>
+-                    </thead>
+-                    <tbody>
+-                      {rows.map((p) => (
+-                        <tr key={p.slug}>
+-                          <td>
+-                            <Link onClick={(e) => trackAction("practice_open", e.currentTarget.pathname)} to={`/practice/${p.slug}`}>{p.title}</Link>
+-                            {progress.data && <small className="muted"> · {t(practiceLabels[progress.data.statuses[p.slug]?.status ?? "NOT_STARTED"])}</small>}
+-                          </td>
+-                          <td><span className="difficulty" data-difficulty={p.difficulty}>{difficultyLabel(p.difficulty)}</span></td>
+-                          <td>{t(text("Tham chiếu", "Reference"))}</td>
+-                        </tr>
+-                      ))}
+-                    </tbody>
+-                  </table>
+-                </details>
+-              ) : null;
+-            })}
+             </div>
+-          </section>
++            {track === "dsa" && (
++              <section className="reference-catalog">
++                <div className="reference-heading">
++                  <h2>{t(text("Danh mục tham chiếu NeetCode", "NeetCode reference catalog"))}</h2>
++                  <span className="catalog-count" aria-live="polite">{filteredProblems.length} / {dsaProblems.length}</span>
++                </div>
++                <p>
++                  {t(
++                    text(
++                      "Metadata MIT · Giữ tên bài gốc để đối chiếu. Đề và bộ chấm Feedcode đang phát triển.",
++                      "MIT metadata · Original titles retained for reference. Feedcode exercises and evaluators: Work in progress.",
++                    ),
++                  )}
++                </p>
++                {filteredProblems.length === 0 && <p className="empty" role="status">{t(text("Không có bài tập khớp bộ lọc.", "No challenges match these filters."))}</p>}
++                <div className="topic-collection">
++                {Object.keys(topicLabels).map((topic) => {
++                  const rows = filteredProblems.filter((p) => p.topic === topic);
++                  return rows.length ? (
++                    <details key={topic}>
++                      <summary>
++                        <span className="topic-chevron" aria-hidden="true">›</span>
++                        <span>{t(topicLabels[topic]!)}</span>
++                        <small>{rows.length}</small>
++                      </summary>
++                      <table>
++                        <thead>
++                          <tr>
++                            <th>{t(text("Bài tập", "Problem"))}</th>
++                            <th>{t(text("Độ khó", "Difficulty"))}</th>
++                            <th>{t(text("Nội dung", "Content"))}</th>
++                          </tr>
++                        </thead>
++                        <tbody>
++                          {rows.map((p) => (
++                            <tr key={p.slug}>
++                              <td>
++                                <Link onClick={(e) => trackAction("practice_open", e.currentTarget.pathname)} to={`/practice/${p.slug}`}>{p.title}</Link>
++                                {progress.data && <small className="muted"> · {t(practiceLabels[progress.data.statuses[p.slug]?.status ?? "NOT_STARTED"])}</small>}
++                              </td>
++                              <td><span className="difficulty" data-difficulty={p.difficulty}>{difficultyLabel(p.difficulty)}</span></td>
++                              <td>{t(text("Tham chiếu", "Reference"))}</td>
++                            </tr>
++                          ))}
++                        </tbody>
++                      </table>
++                    </details>
++                  ) : null;
++                })}
++                </div>
++              </section>
++            )}
++          </>
++        ) : (
++          <ComingSoon variant="panel" />
+         )}
+       </div>
+     </section>
+
+diff --git a/tmp/coming-soon-reuse-v2/before/Practice.tsx b/apps/web/src/features/Practice.tsx
+index c4d2ead..45e78bd 100644
+--- a/tmp/coming-soon-reuse-v2/before/Practice.tsx
++++ b/apps/web/src/features/Practice.tsx
+@@ -1,3 +1,4 @@
++import ComingSoon from "../components/ComingSoon";
+ import { trackAction } from "../analytics";
+ import PracticeStatusControl from "./learner/PracticeStatusControl";
+ import { useLearningActivity } from "../hooks/useLearningActivity";
+@@ -159,17 +160,7 @@ function Workspace({ language }: { language: Language }) {
+           ) : contentTab === "submissions" ? (
+             <SubmissionHistory problemRevision={challenge.revision} />
+           ) : (
+-            <>
+-              <h2>
+-                {t(
+-                  text(
+-                    "Chưa có nội dung được công bố",
+-                    "No published content yet",
+-                  ),
+-                )}
+-              </h2>
+-              <p>{t(text("Đang phát triển", "Work in progress"))}</p>
+-            </>
++            <ComingSoon variant="panel" />
+           )}
+         </div>
+       </article>
+
+diff --git a/tmp/coming-soon-reuse-v2/before/ReferenceProblem.tsx b/apps/web/src/features/ReferenceProblem.tsx
+index 5f37799..4172cba 100644
+--- a/tmp/coming-soon-reuse-v2/before/ReferenceProblem.tsx
++++ b/apps/web/src/features/ReferenceProblem.tsx
+@@ -1,3 +1,4 @@
++import ComingSoon from "../components/ComingSoon";
+ import { trackAction } from "../analytics";
+ import PracticeStatusControl from "./learner/PracticeStatusControl";
+ import { useLearningActivity } from "../hooks/useLearningActivity";
+@@ -392,7 +393,7 @@ function ReferenceWorkspace({
+                 </p>
+               </>
+             ) : (
+-              <p>{t(text("Sắp ra mắt", "Coming soon"))}</p>
++              <ComingSoon variant="panel" />
+             )}
+           </div>
+         </article>

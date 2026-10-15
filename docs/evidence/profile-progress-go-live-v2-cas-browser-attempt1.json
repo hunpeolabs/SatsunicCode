@@ -1,0 +1,2230 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      ".ai/local/profile-progress-go-live-v2/browser.config.ts"
+    ],
+    "configFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/.ai/local/profile-progress-go-live-v2/browser.config.ts",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/profile-progress-v2-browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "profile.spec.ts",
+          "progress.spec.ts",
+          "page-transition.spec.ts",
+          "shared-layout.spec.ts"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/private/tmp/profile-progress-v2-browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "profile.spec.ts",
+          "progress.spec.ts",
+          "page-transition.spec.ts",
+          "shared-layout.spec.ts"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/private/tmp/profile-progress-v2-browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "profile.spec.ts",
+          "progress.spec.ts",
+          "page-transition.spec.ts",
+          "shared-layout.spec.ts"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/profile-progress-go-live-v2-browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "page-transition.spec.ts",
+      "file": "page-transition.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "content transitions with stable shell and reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1934,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:12.644Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "883d9e5faed1af81a9b0-11c9bc55e11257ff0903",
+          "file": "page-transition.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "cold and rapid account navigation keeps tabs, focus, history and reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4335,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:15.020Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "883d9e5faed1af81a9b0-53f4b4798e943e43b5fa",
+          "file": "page-transition.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "content transitions with stable shell and reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1794,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:25:38.152Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "883d9e5faed1af81a9b0-fa4952806bf8ad4ddd68",
+          "file": "page-transition.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "cold and rapid account navigation keeps tabs, focus, history and reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1671,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:25:41.336Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "883d9e5faed1af81a9b0-59e3ab4413280996c68b",
+          "file": "page-transition.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "content transitions with stable shell and reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2601,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:20.267Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "883d9e5faed1af81a9b0-1acc0f17b897c5b7ca7f",
+          "file": "page-transition.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "cold and rapid account navigation keeps tabs, focus, history and reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2248,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:23.711Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "883d9e5faed1af81a9b0-75c7fe4245886f433328",
+          "file": "page-transition.spec.ts",
+          "line": 28,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "profile.spec.ts",
+      "file": "profile.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "pending command capacity preserves IDs and edits with deliberate browser reload recovery",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9752,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:19.427Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-aa60263adb4b3498823c",
+          "file": "profile.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "terminal learner activation is clear in both locales and hides futile retry; transient reads still recover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:29.190Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-182e48d359dda167ae5c",
+          "file": "profile.spec.ts",
+          "line": 186,
+          "column": 1
+        },
+        {
+          "title": "terminal profile rejection retains edits and releases its command ID for a new save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1708,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:41.049Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-d3bc11e3de22d83f58f3",
+          "file": "profile.spec.ts",
+          "line": 269,
+          "column": 1
+        },
+        {
+          "title": "lost profile acknowledgement stays uncertain through admission denial and replays the original receipt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2269,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:42.764Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-2d434e0d9b8c5b531047",
+          "file": "profile.spec.ts",
+          "line": 318,
+          "column": 1
+        },
+        {
+          "title": "profile save, validation, cancel, safe text, focus and a second isolated session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1930,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:45.040Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-a07acf25b92a62468836",
+          "file": "profile.spec.ts",
+          "line": 423,
+          "column": 1
+        },
+        {
+          "title": "profile lost acknowledgement retries the original command, preserves edits on conflict",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1202,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:46.977Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-6e4104dec589bac362ea",
+          "file": "profile.spec.ts",
+          "line": 512,
+          "column": 1
+        },
+        {
+          "title": "account switch discards delayed private data and dirty edits guard navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 919,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:48.186Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-e31b3cb51c9979133bd6",
+          "file": "profile.spec.ts",
+          "line": 616,
+          "column": 1
+        },
+        {
+          "title": "guest card stays centered with official logo across locale, theme, size and 200 percent text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:49.112Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-00d0ae7d28415295e482",
+          "file": "profile.spec.ts",
+          "line": 694,
+          "column": 1
+        },
+        {
+          "title": "closing an unconfirmed save explains uncertainty and reload reconciles durable state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 841,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:53.839Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-079d3176d3c6346a8c40",
+          "file": "profile.spec.ts",
+          "line": 788,
+          "column": 1
+        },
+        {
+          "title": "pending command capacity preserves IDs and edits with deliberate browser reload recovery",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8865,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:25:43.069Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-4460d302099108237d28",
+          "file": "profile.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "terminal learner activation is clear in both locales and hides futile retry; transient reads still recover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12678,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:25:51.941Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-566c15bf3423f76d4ef7",
+          "file": "profile.spec.ts",
+          "line": 186,
+          "column": 1
+        },
+        {
+          "title": "terminal profile rejection retains edits and releases its command ID for a new save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1490,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:26:04.626Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-719ea6339482359da7b8",
+          "file": "profile.spec.ts",
+          "line": 269,
+          "column": 1
+        },
+        {
+          "title": "lost profile acknowledgement stays uncertain through admission denial and replays the original receipt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2441,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:26:06.123Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-8b38764f7e818cdd4bfd",
+          "file": "profile.spec.ts",
+          "line": 318,
+          "column": 1
+        },
+        {
+          "title": "profile save, validation, cancel, safe text, focus and a second isolated session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2810,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:26:08.570Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-6b690ec13ad917e69f7a",
+          "file": "profile.spec.ts",
+          "line": 423,
+          "column": 1
+        },
+        {
+          "title": "profile lost acknowledgement retries the original command, preserves edits on conflict",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1215,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:26:11.387Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-8e0686748dadb38577f9",
+          "file": "profile.spec.ts",
+          "line": 512,
+          "column": 1
+        },
+        {
+          "title": "account switch discards delayed private data and dirty edits guard navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2366,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:26:12.610Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-812f5497f7fe3c0159de",
+          "file": "profile.spec.ts",
+          "line": 616,
+          "column": 1
+        },
+        {
+          "title": "guest card stays centered with official logo across locale, theme, size and 200 percent text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6397,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:26:14.983Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-de8fdd567273cdf426f0",
+          "file": "profile.spec.ts",
+          "line": 694,
+          "column": 1
+        },
+        {
+          "title": "closing an unconfirmed save explains uncertainty and reload reconciles durable state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1239,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:26:21.388Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-4a4cb1ce055a1b18088a",
+          "file": "profile.spec.ts",
+          "line": 788,
+          "column": 1
+        },
+        {
+          "title": "pending command capacity preserves IDs and edits with deliberate browser reload recovery",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6723,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:26.020Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-a8ffb11542c60200a1ac",
+          "file": "profile.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "terminal learner activation is clear in both locales and hides futile retry; transient reads still recover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9269,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:32.750Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-6d701a00056d541f927e",
+          "file": "profile.spec.ts",
+          "line": 186,
+          "column": 1
+        },
+        {
+          "title": "terminal profile rejection retains edits and releases its command ID for a new save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1672,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:42.026Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-8584dc868d971a6ac37c",
+          "file": "profile.spec.ts",
+          "line": 269,
+          "column": 1
+        },
+        {
+          "title": "lost profile acknowledgement stays uncertain through admission denial and replays the original receipt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2819,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:43.706Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-8874f8396b22066d4db4",
+          "file": "profile.spec.ts",
+          "line": 318,
+          "column": 1
+        },
+        {
+          "title": "profile save, validation, cancel, safe text, focus and a second isolated session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3107,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:46.532Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-209b0b9b034e0d85c1cc",
+          "file": "profile.spec.ts",
+          "line": 423,
+          "column": 1
+        },
+        {
+          "title": "profile lost acknowledgement retries the original command, preserves edits on conflict",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1532,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:49.648Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-bf212671b76dce062eaf",
+          "file": "profile.spec.ts",
+          "line": 512,
+          "column": 1
+        },
+        {
+          "title": "account switch discards delayed private data and dirty edits guard navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1421,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:51.187Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-7568280ea4f9a665cb31",
+          "file": "profile.spec.ts",
+          "line": 616,
+          "column": 1
+        },
+        {
+          "title": "guest card stays centered with official logo across locale, theme, size and 200 percent text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5377,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:52.615Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-7de1a26cf2a22298f27d",
+          "file": "profile.spec.ts",
+          "line": 694,
+          "column": 1
+        },
+        {
+          "title": "closing an unconfirmed save explains uncertainty and reload reconciles durable state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:57.998Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-c031355f8983c87ef70b",
+          "file": "profile.spec.ts",
+          "line": 788,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "progress.spec.ts",
+      "file": "progress.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "problem and legacy progress persist across workspace, collection, review and calendar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8056,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:24:55.158Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-f99c921d6cfc7b7435d2",
+          "file": "progress.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "saved pagination reaches starred matches beyond first page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1759,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:25:03.220Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-70f68590e9e26fad7c96",
+          "file": "progress.spec.ts",
+          "line": 146,
+          "column": 1
+        },
+        {
+          "title": "stale and partial sections keep available progress, then recover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1907,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:25:04.985Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-0a022a5d4b4ef1a8629b",
+          "file": "progress.spec.ts",
+          "line": 193,
+          "column": 1
+        },
+        {
+          "title": "direct account replacement remounts private saved lists",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 918,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:25:06.899Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-46810f4596b5d96f3383",
+          "file": "progress.spec.ts",
+          "line": 234,
+          "column": 1
+        },
+        {
+          "title": "history refresh fences a delayed earlier page without skipping records",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1440,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:25:07.824Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-a42d13c29278ef31ab8d",
+          "file": "progress.spec.ts",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "status conflicts load latest and uncertain practice retry keeps its command",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2090,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:25:09.271Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-6c712544b1af303f8a1a",
+          "file": "progress.spec.ts",
+          "line": 371,
+          "column": 1
+        },
+        {
+          "title": "problem and legacy progress persist across workspace, collection, review and calendar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10199,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:26:23.261Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-89fcfb98067d1bad2915",
+          "file": "progress.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "saved pagination reaches starred matches beyond first page",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13142,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('50 items loaded', { exact: true })\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('50 items loaded', { exact: true }) with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for getByText('50 items loaded', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('50 items loaded', { exact: true })\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('50 items loaded', { exact: true }) with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for getByText('50 items loaded', { exact: true })\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts:179:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts",
+                      "column": 5,
+                      "line": 179
+                    },
+                    "snippet": "  177 |   await expect(\n  178 |     page.getByText(\"50 items loaded\", { exact: true }),\n> 179 |   ).toBeVisible();\n      |     ^\n  180 |   await page.getByLabel(\"Find saved problems\").fill(dsaProblems[0]!.title);\n  181 |   await expect(\n  182 |     page.getByText(/No matching problems in the loaded items/),"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts",
+                        "column": 5,
+                        "line": 179
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('50 items loaded', { exact: true })\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('50 items loaded', { exact: true }) with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for getByText('50 items loaded', { exact: true })\u001b[22m\n\n\n  177 |   await expect(\n  178 |     page.getByText(\"50 items loaded\", { exact: true }),\n> 179 |   ).toBeVisible();\n      |     ^\n  180 |   await page.getByLabel(\"Find saved problems\").fill(dsaProblems[0]!.title);\n  181 |   await expect(\n  182 |     page.getByText(/No matching problems in the loaded items/),\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts:179:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:26:33.466Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/profile-progress-v2-browser/progress-saved-pagination--ed6b7-d-matches-beyond-first-page-firefox/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/profile-progress-v2-browser/progress-saved-pagination--ed6b7-d-matches-beyond-first-page-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts",
+                    "column": 5,
+                    "line": 179
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-47fc42c3e2685e135f8c",
+          "file": "progress.spec.ts",
+          "line": 146,
+          "column": 1
+        },
+        {
+          "title": "stale and partial sections keep available progress, then recover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3274,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:26:47.806Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-4b159d8bb7659174f144",
+          "file": "progress.spec.ts",
+          "line": 193,
+          "column": 1
+        },
+        {
+          "title": "direct account replacement remounts private saved lists",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:26:51.884Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-8a48a592d77fecfdf448",
+          "file": "progress.spec.ts",
+          "line": 234,
+          "column": 1
+        },
+        {
+          "title": "history refresh fences a delayed earlier page without skipping records",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1526,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:03.750Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-8cebcf23eeb754e336a2",
+          "file": "progress.spec.ts",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "status conflicts load latest and uncertain practice retry keeps its command",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1627,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:05.285Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-74d71a7375dd7d559b61",
+          "file": "progress.spec.ts",
+          "line": 371,
+          "column": 1
+        },
+        {
+          "title": "problem and legacy progress persist across workspace, collection, review and calendar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6598,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:59.935Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-9b5ed908c2ed6b322e31",
+          "file": "progress.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "saved pagination reaches starred matches beyond first page",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13293,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('50 items loaded', { exact: true })\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('50 items loaded', { exact: true }) with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for getByText('50 items loaded', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('50 items loaded', { exact: true })\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('50 items loaded', { exact: true }) with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for getByText('50 items loaded', { exact: true })\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts:179:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts",
+                      "column": 5,
+                      "line": 179
+                    },
+                    "snippet": "  177 |   await expect(\n  178 |     page.getByText(\"50 items loaded\", { exact: true }),\n> 179 |   ).toBeVisible();\n      |     ^\n  180 |   await page.getByLabel(\"Find saved problems\").fill(dsaProblems[0]!.title);\n  181 |   await expect(\n  182 |     page.getByText(/No matching problems in the loaded items/),"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts",
+                        "column": 5,
+                        "line": 179
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('50 items loaded', { exact: true })\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('50 items loaded', { exact: true }) with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for getByText('50 items loaded', { exact: true })\u001b[22m\n\n\n  177 |   await expect(\n  178 |     page.getByText(\"50 items loaded\", { exact: true }),\n> 179 |   ).toBeVisible();\n      |     ^\n  180 |   await page.getByLabel(\"Find saved problems\").fill(dsaProblems[0]!.title);\n  181 |   await expect(\n  182 |     page.getByText(/No matching problems in the loaded items/),\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts:179:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:28:06.539Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/profile-progress-v2-browser/progress-saved-pagination--ed6b7-d-matches-beyond-first-page-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/profile-progress-v2-browser/progress-saved-pagination--ed6b7-d-matches-beyond-first-page-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts",
+                    "column": 5,
+                    "line": 179
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-eeac60fb3dc45c46c6de",
+          "file": "progress.spec.ts",
+          "line": 146,
+          "column": 1
+        },
+        {
+          "title": "stale and partial sections keep available progress, then recover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2777,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:28:20.759Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-1312320b915ed9c8395c",
+          "file": "progress.spec.ts",
+          "line": 193,
+          "column": 1
+        },
+        {
+          "title": "direct account replacement remounts private saved lists",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13234,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'Contains Duplicate', exact: true })\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('link', { name: 'Contains Duplicate', exact: true }) with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'Contains Duplicate', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'Contains Duplicate', exact: true })\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('link', { name: 'Contains Duplicate', exact: true }) with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'Contains Duplicate', exact: true })\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts:259:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts",
+                      "column": 5,
+                      "line": 259
+                    },
+                    "snippet": "  257 |   await expect(\n  258 |     page.getByRole(\"link\", { name: \"Contains Duplicate\", exact: true }),\n> 259 |   ).toBeVisible();\n      |     ^\n  260 |   const old = await page.locator(\".learner-account\").elementHandle();\n  261 |   await page.evaluate(async () => {\n  262 |     const fixture = await import("
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts",
+                        "column": 5,
+                        "line": 259
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'Contains Duplicate', exact: true })\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('link', { name: 'Contains Duplicate', exact: true }) with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'Contains Duplicate', exact: true })\u001b[22m\n\n\n  257 |   await expect(\n  258 |     page.getByRole(\"link\", { name: \"Contains Duplicate\", exact: true }),\n> 259 |   ).toBeVisible();\n      |     ^\n  260 |   const old = await page.locator(\".learner-account\").elementHandle();\n  261 |   await page.evaluate(async () => {\n  262 |     const fixture = await import(\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts:259:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:28:23.768Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/profile-progress-v2-browser/progress-direct-account-re-e5ecc-emounts-private-saved-lists-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/profile-progress-v2-browser/progress-direct-account-re-e5ecc-emounts-private-saved-lists-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/progress.spec.ts",
+                    "column": 5,
+                    "line": 259
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-3a74fe9f8466614019ec",
+          "file": "progress.spec.ts",
+          "line": 234,
+          "column": 1
+        },
+        {
+          "title": "history refresh fences a delayed earlier page without skipping records",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2058,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:28:37.908Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-5beee7085c6931a5a8c3",
+          "file": "progress.spec.ts",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "status conflicts load latest and uncertain practice retry keeps its command",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2244,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:28:40.203Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca3a771848969cb77bf6-1df6bb6f7e567afc8225",
+          "file": "progress.spec.ts",
+          "line": 371,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "shared-layout.spec.ts",
+      "file": "shared-layout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9113,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:25:11.395Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-ce74cf9fcda1e8a84285",
+          "file": "shared-layout.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "account routes preserve workspace drafts, shared counts and separate Studio progress",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 75000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 17083,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/practice\\/contains-duplicate$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[39m\nTimeout: 12000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 12000ms\u001b[22m\n\u001b[2m    27 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/practice\\/contains-duplicate$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[39m\nTimeout: 12000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 12000ms\u001b[22m\n\u001b[2m    27 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts:119:22",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts",
+                      "column": 22,
+                      "line": 119
+                    },
+                    "snippet": "  117 |     .getByRole(\"link\", { name: \"Continue learning\", exact: true })\n  118 |     .click();\n> 119 |   await expect(page).toHaveURL(/\\/practice\\/contains-duplicate$/);\n      |                      ^\n  120 |   await expect(source).toHaveValue(\"# private profile-progress journey\");\n  121 |   await page.getByLabel(\"Programming language\").selectOption(\"javascript\");\n  122 |   await source.fill(\"// independent javascript draft\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts",
+                        "column": 22,
+                        "line": 119
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/practice\\/contains-duplicate$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[39m\nTimeout: 12000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 12000ms\u001b[22m\n\u001b[2m    27 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[22m\n\n\n  117 |     .getByRole(\"link\", { name: \"Continue learning\", exact: true })\n  118 |     .click();\n> 119 |   await expect(page).toHaveURL(/\\/practice\\/contains-duplicate$/);\n      |                      ^\n  120 |   await expect(source).toHaveValue(\"# private profile-progress journey\");\n  121 |   await page.getByLabel(\"Programming language\").selectOption(\"javascript\");\n  122 |   await source.fill(\"// independent javascript draft\");\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts:119:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:25:20.554Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/profile-progress-v2-browser/shared-layout-account-rout-6487a-nd-separate-Studio-progress-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/profile-progress-v2-browser/shared-layout-account-rout-6487a-nd-separate-Studio-progress-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts",
+                    "column": 22,
+                    "line": 119
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-faa0d620b3ae549a0c23",
+          "file": "shared-layout.spec.ts",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6751,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:06.928Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-2a36b1d7cd683e8a132f",
+          "file": "shared-layout.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "account routes preserve workspace drafts, shared counts and separate Studio progress",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 75000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5927,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:27:13.686Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-254533d5e1e9b61e88fb",
+          "file": "shared-layout.spec.ts",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4432,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:28:42.463Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-d2c0c600f628fe5abadb",
+          "file": "shared-layout.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "account routes preserve workspace drafts, shared counts and separate Studio progress",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 75000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4713,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:28:46.901Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-8cf88b0be6edf86cf77c",
+          "file": "shared-layout.spec.ts",
+          "line": 62,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T15:24:11.498Z",
+    "duration": 280185.231,
+    "expected": 53,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

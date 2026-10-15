@@ -20,9 +20,9 @@ Danh sách endpoint xuất từ **entrypoint thật** ở [api-inventory.json](e
 
 | API family | Backend source | Policy chính |
 |---|---|---|
-| Enrollment/next actions | index.ts | requireLearner còn reject nonlocal; published catalog required |
+| Enrollment/next actions | index.ts | requireLearner delegating learnerActor legacy pilot scope; published catalog required |
 | Community/logo | community.ts | account, moderator riêng, activation, bounded input/rate/protection |
-| Learning/profile | progress.ts, learner-profile.ts | learnerActor, pilot gate, own UID, request receipt |
+| Learning/profile | progress.ts, learner-profile.ts | learnerActor, scoped closed/pilot/public mode, own UID, request receipt |
 | Editorial | studio.ts | studioAccess roles + tracks, current revision/dependencies |
 | Management | studio-core.ts + studio-*.ts | scoped management permission, current org membership |
 | Assets | studio-assets.ts | authorize trước/sau I/O, bytes/hash, quota |

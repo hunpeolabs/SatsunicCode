@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-10-14T20:54:27.771435+00:00",
+  "status": "CREATED_UI_READBACK_VERIFIED",
+  "approval": {
+    "source": "direct human reply",
+    "questionId": "call_b6998a1f80bb4599b882995bc841840d",
+    "answer": "Duyệt tạo quyền VCR đúng phạm vi này",
+    "packetSha256": "afcfa3b28ed41883a692d80b52edf0610947d34eef23abb59b9b7d569afbd2b3"
+  },
+  "policyId": "pol_91cd3825-85da-4c51-9992-0648a18eb42a",
+  "verified": {
+    "team": "hunpeolabs",
+    "existingVcrPolicies": 1,
+    "policyName": "feedcode-dsa-main-release-vcr",
+    "provider": "GitHub Actions",
+    "issuer": "https://token.actions.githubusercontent.com",
+    "account": "phamhungptithcm",
+    "repository": "SatsunicCode",
+    "workflow": ".github/workflows/release.yml",
+    "branch": "main",
+    "audience": "https://vercel.com/hunpeolabs/feedcode-dsa/release-registry",
+    "access": "read-write:vcr",
+    "projectScope": "Specific Projects",
+    "project": "feedcode-dsa",
+    "finalAddClicked": true
+  },
+  "verification": "Success toast plus persisted policy reopened via Edit; all populated fields and sole project chip observed. No Save clicked during readback.",
+  "screenshot": {
+    "path": "docs/evidence/first-production-release/vcr-policy-created.jpg",
+    "sha256": "b4fa9f6c9c1807a79a7d70c904209018222bcb20758f36b89cf9a3a366e4809e"
+  },
+  "limitations": [
+    "Actual GitHub OIDC exchange, issued token expiry, registry ACL and image upload remain NOT_RUN",
+    "Policy creation does not enable paid Sandbox admission or approve additional costs"
+  ],
+  "mutationCount": 1,
+  "budgetCapsUSD": {
+    "combinedMonthly": 100,
+    "qualification": 10
+  }
+}

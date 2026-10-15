@@ -1,0 +1,42 @@
+{
+  "candidateSHA256": "181d6152d88b91bdeed4d5bfc84a9cccb80324f0fbfdf2f5bb050b79212df640",
+  "runtime": "Node22.22.2",
+  "exitCodes": {
+    "web-noemit": 0,
+    "functions-noemit": 0,
+    "units": 0,
+    "format": 0,
+    "build": 0,
+    "targeted": 0,
+    "browser": 0
+  },
+  "commands": {
+    "web-noemit": "node node_modules/typescript/bin/tsc --noEmit",
+    "functions-noemit": "node node_modules/typescript/bin/tsc --noEmit --project functions/tsconfig.json",
+    "units": "node node_modules/vitest/vitest.mjs run tests/unit/ai-builder.test.ts tests/unit/studio-phase2.test.ts --maxWorkers=1",
+    "format": "Prettier --check eight owned source/test files",
+    "build": "VITE_FIREBASE_ENV=emulator node node_modules/vite/bin/vite.js build apps/web --outDir /private/tmp/ai-builder-content-v2-dist --emptyOutDir",
+    "targeted": "21 listed recovery/counter/style/filter cases, three engines, one worker, zero retries",
+    "browser": "63 cases, three engines, one worker, zero retries"
+  },
+  "unitTests": 32,
+  "targeted": {
+    "startTime": "2026-10-13T20:06:47.792Z",
+    "duration": 44031.600000000006,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browser": {
+    "startTime": "2026-10-13T20:09:07.720Z",
+    "duration": 224595.377,
+    "expected": 61,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "intentionalSkips": "Native clipboard permission/read assertions on Firefox/WebKit; injected failure/late-result/manual-copy paths run on all engines.",
+  "externalHTTP": "Every non-local HTTP request aborted. Exact source-verified Firebase SDK helper attempts annotated; unknown origins fail. No query/payload retained.",
+  "sharedRuntime": "Not restarted/reset/reseeded; no Functions emit/reload or provider call."
+}

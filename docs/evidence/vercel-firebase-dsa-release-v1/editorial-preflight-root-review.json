@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-10-14T20:38:56.310274+00:00",
+  "status": "SCOPED_OPERATOR_PACKET_REVIEW_PASSED",
+  "packetSha256": "0a32c682346b871e3b9d9fcaa535c75dc521e45a6ecd4e261d09d82296569ae7",
+  "packetReadTime": "2026-10-14T20:35:13.499495Z",
+  "independentManifestCommandCoverage": 10800,
+  "independentNonReceiptPathHashes": 2250,
+  "uniqueDocumentHashes": 13050,
+  "actorHashMappings": "MATCH_ALL_THREE_MANIFESTS",
+  "querySourceReview": "Explicit missing only; fixed project, one readTime, complete batch membership, failure UNKNOWN, no mutation/replay",
+  "operatorScriptSha256": "88a82dea0b20ebb633c91a7a4c2713e213b6d22667ac18722256a6f1639d995b",
+  "limitations": [
+    "Root independently checked packet coverage/query implementation; did not repeat13050cloud reads",
+    "Receipt document path uses privateoperatorUID; independently checked actorhash map and exactmanifest/role/UUID coverage, not exporting rawUID",
+    "commandHash is rawmanifest JSON hash, not boundserver receipt fingerprint; allreceiptsABSENT so no fingerprint settlement claimed",
+    "Baseline is not perpetualabsence or permission to ignore freshAuth/CAS/runtime/release gates"
+  ],
+  "sourcePinAllowed": "Exact packet digest in reservedfrontendmodule only; no cloudpublication activation",
+  "production": "NOT_READY",
+  "memoryCandidates": "None"
+}

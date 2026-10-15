@@ -260,296 +260,434 @@
       "path_template": "companyUploads/${uid}/${uploadId}/logo.png"
     },
     {
-      "source": "functions/src/execution/budget.ts",
-      "line": 248,
+      "source": "functions/src/execution/api.ts",
+      "line": 31,
       "operation": "doc",
-      "path_template": "executionBudgetDispatches/${dispatchId}"
+      "path_template": "executionApiRates/${ownerUid}"
+    },
+    {
+      "source": "functions/src/execution/api.ts",
+      "line": 38,
+      "operation": "collection",
+      "path_template": "slots"
     },
     {
       "source": "functions/src/execution/budget.ts",
       "line": 252,
       "operation": "doc",
+      "path_template": "executionBudgetDispatches/${dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/budget.ts",
+      "line": 256,
+      "operation": "doc",
       "path_template": "executionBudgetMonths/${month}"
     },
     {
       "source": "functions/src/execution/budget.ts",
-      "line": 255,
+      "line": 259,
       "operation": "doc",
-      "path_template": "executionBudgetAuthority/modal-main"
+      "path_template": "executionBudgetAuthority/runner-main"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 150,
+      "line": 199,
       "operation": "doc",
       "path_template": "executionOwners/${ownerUid}/jobs/${requestId}"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 151,
+      "line": 200,
       "operation": "doc",
       "path_template": "executionOwners/${ownerUid}"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 152,
+      "line": 201,
       "operation": "doc",
       "path_template": "executionPayloads/${dispatchId}"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 153,
+      "line": 202,
       "operation": "doc",
       "path_template": "executionBudgetDispatches/${dispatchId}"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 201,
+      "line": 250,
       "operation": "collection",
       "path_template": "days"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 202,
+      "line": 251,
       "operation": "doc",
       "path_template": "executionBudgetMonths/${month}"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 205,
+      "line": 254,
       "operation": "doc",
-      "path_template": "executionBudgetAuthority/modal-main"
+      "path_template": "executionBudgetAuthority/runner-main"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 208,
+      "line": 257,
       "operation": "doc",
-      "path_template": "executionAdmissionControl/modal-main"
+      "path_template": "executionAdmissionControl/runner-main"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 209,
+      "line": 258,
       "operation": "doc",
-      "path_template": "executionLiabilities/modal-main"
+      "path_template": "executionLiabilities/runner-main"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 210,
+      "line": 259,
       "operation": "doc",
-      "path_template": "executionLiabilityAuthority/modal-main"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 249,
-      "operation": "doc",
-      "path_template": "executionLiabilities/modal-main"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 268,
-      "operation": "collection",
-      "path_template": "days"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 269,
-      "operation": "doc",
-      "path_template": "executionBudgetMonths/${reservation.month}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 270,
-      "operation": "doc",
-      "path_template": "executionBudgetAuthority/modal-main"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 296,
-      "operation": "doc",
-      "path_template": "executionBudgetMonths/${reservation.month}"
+      "path_template": "executionLiabilityAuthority/runner-main"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
       "line": 298,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 317,
       "operation": "collection",
       "path_template": "days"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 300,
+      "line": 318,
       "operation": "doc",
-      "path_template": "executionLiabilities/modal-main"
+      "path_template": "executionBudgetMonths/${reservation.month}"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 314,
+      "line": 319,
       "operation": "doc",
-      "path_template": "executionLiabilities/modal-main"
+      "path_template": "executionBudgetAuthority/runner-main"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 322,
+      "line": 345,
       "operation": "doc",
-      "path_template": "executionAttempts/${r.dispatchId}"
+      "path_template": "executionBudgetMonths/${reservation.month}"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 323,
-      "operation": "doc",
-      "path_template": "executionResults/${r.dispatchId}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 324,
-      "operation": "doc",
-      "path_template": "executionCancelIntents/${r.dispatchId}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 380,
+      "line": 347,
       "operation": "collection",
       "path_template": "days"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 428,
-      "operation": "collection",
-      "path_template": "days"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 461,
+      "line": 349,
       "operation": "doc",
-      "path_template": "executionResultIntegrity/current"
+      "path_template": "executionLiabilities/runner-main"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 462,
+      "line": 363,
       "operation": "doc",
-      "path_template": "executionQualifications/${s.attempt!.policy.qualificationId}"
+      "path_template": "executionLiabilities/runner-main"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 470,
+      "line": 433,
       "operation": "doc",
-      "path_template": "executionProofs/${digest}"
+      "path_template": "executionProofs/${record.certificateHash}"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 489,
-      "operation": "doc",
-      "path_template": "executionProofs/${retained}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 519,
-      "operation": "doc",
-      "path_template": "users/${ownerUid}/submissions/${requestId}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 520,
-      "operation": "doc",
-      "path_template": "users/${ownerUid}/verifiedProgress/${s.job.binding.problemRevision}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 522,
-      "operation": "doc",
-      "path_template": "executionProofs/${retained}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 523,
-      "operation": "doc",
-      "path_template": "executionProofs/${certificate.outcomeHash}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 524,
-      "operation": "doc",
-      "path_template": "executionResultIntegrity/current"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 524,
-      "operation": "doc",
-      "path_template": "executionQualifications/${a.policy.qualificationId}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 525,
-      "operation": "collection",
-      "path_template": "days"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 532,
-      "operation": "doc",
-      "path_template": "executionProofs/${storedOutcome.noncreationCostHash!}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 573,
-      "operation": "doc",
-      "path_template": "executionBudgetMonths/${a.originMonth}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 573,
-      "operation": "doc",
-      "path_template": "executionLiabilities/modal-main"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 574,
-      "operation": "doc",
-      "path_template": "executionAdmissionControl/modal-main"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 576,
-      "operation": "doc",
-      "path_template": "executionProofs/${retained}"
-    },
-    {
-      "source": "functions/src/execution/coordinator.ts",
-      "line": 608,
+      "line": 446,
       "operation": "doc",
       "path_template": "executionLocalFences/${a.dispatchId}"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 610,
+      "line": 486,
+      "operation": "doc",
+      "path_template": "executionDispatchQueue/${r.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 491,
       "operation": "collection",
       "path_template": "days"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 611,
+      "line": 492,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${month}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 493,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 524,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 535,
+      "operation": "doc",
+      "path_template": "executionGlobalSlots/${scope}--${i}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 549,
+      "operation": "doc",
+      "path_template": "executionVercelCapacityBindings/${s.r.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 562,
+      "operation": "doc",
+      "path_template": "executionDispatchQueue/${dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 595,
+      "operation": "doc",
+      "path_template": "executionDispatchQueue/${dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 607,
+      "operation": "doc",
+      "path_template": "executionDispatchQueue/${expiredDispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 619,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${s.money.month}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 619,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 620,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 663,
+      "operation": "doc",
+      "path_template": "executionAttempts/${r.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 664,
+      "operation": "doc",
+      "path_template": "executionResults/${r.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 665,
+      "operation": "doc",
+      "path_template": "executionCancelIntents/${r.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 732,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 787,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 830,
+      "operation": "doc",
+      "path_template": "executionResultIntegrity/current"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 831,
+      "operation": "doc",
+      "path_template": "executionQualifications/${s.attempt!.policy.qualificationId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 839,
+      "operation": "doc",
+      "path_template": "executionProofs/${digest}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 858,
+      "operation": "doc",
+      "path_template": "executionProofs/${retained}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 882,
+      "operation": "doc",
+      "path_template": "executionInputDeliveries/${a.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 883,
+      "operation": "doc",
+      "path_template": "executionProofs/${retained}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 920,
+      "operation": "doc",
+      "path_template": "executionInputDeliveries/${a.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 922,
+      "operation": "doc",
+      "path_template": "executionProofs/${record.receiptDigest}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 940,
+      "operation": "doc",
+      "path_template": "executionInputDeliveries/${a.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 952,
+      "operation": "doc",
+      "path_template": "executionInputDeliveries/${a.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 976,
+      "operation": "doc",
+      "path_template": "users/${ownerUid}/submissions/${requestId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 977,
+      "operation": "doc",
+      "path_template": "users/${ownerUid}/verifiedProgress/${s.job.binding.problemRevision}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 979,
+      "operation": "doc",
+      "path_template": "executionProofs/${retained}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 980,
+      "operation": "doc",
+      "path_template": "executionProofs/${certificate.outcomeHash}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 981,
+      "operation": "doc",
+      "path_template": "executionResultIntegrity/current"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 981,
+      "operation": "doc",
+      "path_template": "executionQualifications/${a.policy.qualificationId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 982,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 989,
+      "operation": "doc",
+      "path_template": "executionProofs/${storedOutcome.noncreationCostHash!}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1030,
       "operation": "doc",
       "path_template": "executionBudgetMonths/${a.originMonth}"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 611,
+      "line": 1030,
       "operation": "doc",
-      "path_template": "executionLiabilities/modal-main"
+      "path_template": "executionLiabilities/runner-main"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 647,
+      "line": 1031,
+      "operation": "doc",
+      "path_template": "executionAdmissionControl/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1033,
+      "operation": "doc",
+      "path_template": "executionProofs/${retained}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1065,
+      "operation": "doc",
+      "path_template": "executionLocalFences/${a.dispatchId}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1067,
+      "operation": "collection",
+      "path_template": "days"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1068,
       "operation": "doc",
       "path_template": "executionBudgetMonths/${a.originMonth}"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 648,
+      "line": 1068,
       "operation": "doc",
-      "path_template": "executionLiabilities/modal-main"
+      "path_template": "executionLiabilities/runner-main"
     },
     {
       "source": "functions/src/execution/coordinator.ts",
-      "line": 670,
+      "line": 1104,
+      "operation": "doc",
+      "path_template": "executionBudgetMonths/${a.originMonth}"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1105,
+      "operation": "doc",
+      "path_template": "executionLiabilities/runner-main"
+    },
+    {
+      "source": "functions/src/execution/coordinator.ts",
+      "line": 1127,
       "operation": "doc",
       "path_template": "executionReadLeases/${s.r.dispatchId}"
     },
@@ -590,32 +728,38 @@
       "path_template": "users/${owner}/submissions/${requestId}"
     },
     {
+      "source": "functions/src/execution/run-submit-worker.ts",
+      "line": 33,
+      "operation": "doc",
+      "path_template": "executionDispatchQueue/${dispatchId}"
+    },
+    {
       "source": "functions/src/index.ts",
-      "line": 49,
+      "line": 41,
       "operation": "doc",
       "path_template": "users/${uid}"
     },
     {
       "source": "functions/src/index.ts",
-      "line": 50,
+      "line": 42,
       "operation": "collection",
       "path_template": "enrollments"
     },
     {
       "source": "functions/src/index.ts",
-      "line": 54,
+      "line": 46,
       "operation": "doc",
       "path_template": "catalog/dsa-v1"
     },
     {
       "source": "functions/src/index.ts",
-      "line": 90,
+      "line": 83,
       "operation": "doc",
       "path_template": "users/${uid}"
     },
     {
       "source": "functions/src/learner-access.ts",
-      "line": 69,
+      "line": 94,
       "operation": "doc",
       "path_template": "users/${uid}/learnerReadRate/current"
     },

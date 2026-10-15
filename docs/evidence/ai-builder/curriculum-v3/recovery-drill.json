@@ -1,0 +1,26 @@
+{
+  "candidate": {
+    "README.md": "d503c5bc9db20d5eae00bf0ecd6149f7b7e3e9474674a40c9f89494df4c7ba07",
+    "app.mjs": "c629582b86caf5729474817dd3c7a0e75fff8a93337cbcde908618b8bfdb280f",
+    "drills.mjs": "c3bc26ca4af9e870d1dd34fc2c6537ed6727c26427e9a90a2b4c7215ae8b37c5",
+    "health.mjs": "dd7555c4f7e8aefa07b4dec0c3267269238f24b4241c7c77edf597ada6e2a7aa",
+    "index.html": "1f4417016557b7b010a0e24d0831a6d595eb868d550810be6457738b8fd49d10",
+    "release.mjs": "5802b798e80ce5f24ac0c6de65c9872580f5801e3156af05569e686dbfe9450c",
+    "server.mjs": "4697167b7c2236d95ce680d30b5ac84be9aa37384d569b183b456edd7888a092",
+    "store.mjs": "238c8a0d761fae8f1b5cc1917de7e2f333a040e5fff57cf339d8b763331d82bf",
+    "style.css": "37a3f655ce9d6aa5e7360380c6c511a6d717cf348cbf1e99d57bb37174965206",
+    "tests/api.test.mjs": "9ef3d0e8b7e91fa84f6aa9b8d3007aa707d4884628e7d93b686d5071d93d8d0b",
+    "tests/health.test.mjs": "42091f0530ad3ea2851c5a9e8c7136d3539cc0ce435c185c4cba808bc32d9da8",
+    "tests/release.test.mjs": "35c6c746bd46b5fd92ce69ea07a7b2dca4de9457344db1ad4e943965468376f7",
+    "tests/store.test.mjs": "d83cdab4ddd957fe19c8d6da292f5108e3db497f57e9e07db8f4e020e22cdb28",
+    "tests/worker.mjs": "04eb32d73062be86ec28c4204c65afad353118ecab2c5566627ec408026effd3"
+  },
+  "drill": {
+    "status": "PASSED_LOCAL_DRILL",
+    "rows": 2,
+    "checksum": "652c35979433f0a65a8418afc918e4a25cb3f2f0ee44e36fa60b57fb2dc02ebc",
+    "migration": "dry-run, partial batch, failed batch rollback, resume and idempotence",
+    "restore": "fresh isolated file; checksum/count/access verified"
+  },
+  "release": "LOCAL_ONLY_NO_DEPLOY"
+}

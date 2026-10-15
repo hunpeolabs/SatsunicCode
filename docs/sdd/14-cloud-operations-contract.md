@@ -13,7 +13,7 @@
 | App Check | browser site-key branch + enforceAppCheck | CONFIGURED | Verify app registration/token admission and enforcement |
 | Risk assessment | RECAPTCHA_MODE and RECAPTCHA_LIVE_ENABLED gates | SOURCE_VERIFIED | Approved policy/project/keys/hosts/IAM + bounded real assessment |
 | Studio/community/learner activation | server-side gates in handlers | SOURCE_VERIFIED | Intended feature flags + pilot authorization; no UID values in SDD |
-| Modal / Gemini | dormant module or unavailable exported flow | DORMANT | Runtime proof/model approval before integration |
+| Vercel Sandbox / Gemini | Vercel SDK 3.8.0 helpers + empty execution registration; Ask unavailable | IMPLEMENTATION_IN_PROGRESS / NOT_READY | Provider-qualified composition/model approval before activation |
 | Secret rotation / IAM least privilege | No live readback | NOT_VERIFIED | Owner provision and evidence, never paste values |
 | Backup/PITR / restore | No fresh provider/drill evidence | NOT_VERIFIED | Verified restore candidate + drill receipts |
 | Monitoring/SLO/DR/cost | Architecture recommendations only | PROPOSED | Choose owners, measured targets and alert/runbook evidence |

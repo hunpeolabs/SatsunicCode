@@ -1,3 +1,4 @@
+import { LoadingState } from "../../components/LoadingRegion";
 import { useEffect, useLayoutEffect, useState, type FormEvent } from "react";
 import Autocomplete from "./Autocomplete";
 import FormStepper, { useFormSteps } from "./FormStepper";
@@ -474,11 +475,10 @@ export function ReviewForm({
               )}
             </p>
           )}
+          {a.busy && !a.error && <LoadingState className="loading-state--compact" />}
           <ErrorNotice error={a.error} />
-          {reading && (
-            <p role="status">
-              {t(text("Đang đọc đánh giá của bạn…", "Loading your review…"))}
-            </p>
+          {reading && !readError && !a.busy && (
+            <LoadingState label={t(text("Đang đọc đánh giá của bạn…", "Loading your review…"))} />
           )}
           {readError && (
             <p role="alert">
@@ -986,6 +986,7 @@ export function SalaryForm({
               )}
             </p>
           )}
+          {a.busy && !a.error && <LoadingState className="loading-state--compact" />}
           <ErrorNotice error={a.error} />
           <div className="community-form-footer">
             <button

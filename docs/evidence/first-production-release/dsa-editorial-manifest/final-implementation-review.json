@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "task_id": "feedcode-editorial-content-v2",
+  "observedAt": "2026-10-14T19:46:07.125827+00:00",
+  "status": "BLOCKED",
+  "scopeStatus": "OFFLINE_SOURCE_CHECKS_PASSED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Exact16approved fields; eleven v2/current plus exact v1 archive;439unchanged; default browser old-binding loader repaired.",
+      "evidence_refs": [
+        "ai-review/content-final-results.json",
+        "source-seal.json"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Literal imports only; hashes and binding identity verified; forged binding rejected; no secret access, auth changes or production writes.",
+      "evidence_refs": [
+        "ai-review/content-final-results.json",
+        "source-seal.json"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "741 assertions exit0 and root/functions typecheck exit0; source/generated artifacts traced to existing generators.",
+      "evidence_refs": [
+        "ai-review/content-final-results.json",
+        "source-seal.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Current/old wrong hashes, unknown revisions, invalid registry/catalog, failed import retry and publication invalid/replay cases covered by scoped tests.",
+      "evidence_refs": [
+        "ai-review/content-final-results.json",
+        "source-seal.json"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "No error boundary changes; real loader now imports registered historical artifacts and preserves failure results.",
+      "evidence_refs": [
+        "ai-review/content-final-results.json",
+        "source-seal.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Immutable old artifacts add eleven public chunks; historical native execution qualification remains separate from display loading.",
+      "evidence_refs": [
+        "ai-review/content-final-results.json",
+        "source-seal.json"
+      ]
+    },
+    "product_language": {
+      "status": "BLOCKED",
+      "summary": "Source correction/contract checks pass; current rendered desktop/mobile ENVI review assigned to UI lane and not yet received.",
+      "evidence_refs": [
+        "ai-review/product-content-review.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "BLOCKED",
+      "summary": "CI source candidate/deploy, actual provider qualification, billing reconciliation, genuine editorial sessions and complete readback pending.",
+      "evidence_refs": [
+        "review.json"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "copy16",
+      "status": "FIXED",
+      "evidence": "ai-review/applied-content-fixes.json"
+    },
+    {
+      "id": "stale-v1-test-pins",
+      "status": "FIXED",
+      "evidence": "ai-review/content-cycle1.json"
+    },
+    {
+      "id": "missing-browser-archive-imports",
+      "status": "FIXED",
+      "severity": "HIGH",
+      "evidence": [
+        "ai-review/archive-loader-red.json",
+        "ai-review/archive-loader-green.json"
+      ]
+    },
+    {
+      "id": "incomplete-process-run",
+      "status": "EXCLUDED_AND_RERUN",
+      "evidence": [
+        "ai-review/content-incomplete-run.json",
+        "ai-review/content-final.log"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Not exhaustive algorithm/translation certification",
+    "Human rights/meaning review remains separate",
+    "Provider qualification must pin updated native434/443bindings"
+  ],
+  "limitations": [
+    "Shared worktree is dirty with concurrent owner changes; source seal covers only stated files",
+    "Runtime ledger CLI unavailable; structured evidence recorded directly",
+    "No deployment performed by this lane"
+  ]
+}

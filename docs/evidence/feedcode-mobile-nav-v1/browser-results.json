@@ -1,0 +1,2654 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/25.9.0_1/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "/private/tmp/feedcode-nav-v1.config.ts"
+    ],
+    "configFile": "/private/tmp/feedcode-nav-v1.config.ts",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/feedcode-nav-v1-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "mobile-navigation.spec.ts",
+          "shared-layout.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/private/tmp/feedcode-nav-v1-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "mobile-navigation.spec.ts",
+          "shared-layout.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/private/tmp/feedcode-nav-v1-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "mobile-navigation.spec.ts",
+          "shared-layout.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/feedcode-mobile-nav-v1/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "mobile-navigation.spec.ts",
+      "file": "mobile-navigation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "navigation 320 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8865,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T02:59:18.446Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-a09a6ce011557de20c14",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 320 en light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6481,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:106:49",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                      "column": 49,
+                      "line": 106
+                    },
+                    "snippet": "  104 |       );\n  105 |       expect(new Set(rows.map((r) => r.x)).size).toBe(1);\n> 106 |       expect(rows.every((r) => r.height >= 56)).toBe(true);\n      |                                                 ^\n  107 |       expect(rows.every((r, i) => i === 0 || r.y > rows[i - 1]!.y)).toBe(true);\n  108 |       const bounds = await page.locator(\".site-header\").boundingBox();\n  109 |       expect(bounds?.x).toBe(0);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                        "column": 49,
+                        "line": 106
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  104 |       );\n  105 |       expect(new Set(rows.map((r) => r.x)).size).toBe(1);\n> 106 |       expect(rows.every((r) => r.height >= 56)).toBe(true);\n      |                                                 ^\n  107 |       expect(rows.every((r, i) => i === 0 || r.y > rows[i - 1]!.y)).toBe(true);\n  108 |       const bounds = await page.locator(\".site-header\").boundingBox();\n  109 |       expect(bounds?.x).toBe(0);\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:106:49"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T02:59:27.888Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-navigation-320-en-light-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-navigation-320-en-light-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                    "column": 49,
+                    "line": 106
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-7a9ccefe16959f8641bb",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20353,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T02:59:42.501Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-50184c53b9d1706ccec1",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 vi light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11843,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:00:04.025Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-1e41de96d525f5345915",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 en dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25020,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:00:16.195Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-7aeb08d6f35ffc6cf3a7",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 31085,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:00:42.483Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-4d45f051db512364eac6",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 768 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 29754,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:01:15.097Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-e18f999990fd00586b41",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 768 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8884,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:01:45.405Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-17bf3f11dd0749f04e5b",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1100 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9267,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:01:54.363Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-aae577d96669d790f4c8",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1100 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7373,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:02:03.716Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-0bfe6896646708be924d",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1101 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5571,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:02:11.249Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-85cb8da1d1a9ed1456f2",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1280 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7576,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:02:16.976Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-42be8d6291245c779df7",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1440 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9158,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:02:24.722Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-8b3ce99c82d3ee58a1e2",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "keyboard, Escape, outside pointer/focus and rapid reversal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6303,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:02:33.982Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-fe5b1893697158d92bf1",
+          "file": "mobile-navigation.spec.ts",
+          "line": 139,
+          "column": 1
+        },
+        {
+          "title": "link navigation, history and desktop resize dismiss without hidden focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7972,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:02:40.790Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-7d2d907a6160335f2c49",
+          "file": "mobile-navigation.spec.ts",
+          "line": 169,
+          "column": 1
+        },
+        {
+          "title": "mobile settings use existing preferences through reload and navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7842,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:02:49.061Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-6aba5cdc17b2535837b3",
+          "file": "mobile-navigation.spec.ts",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "short screens, doubled navigation text and reduced motion remain operable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3533,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:02:57.154Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-7ccb5478dec55d8233c5",
+          "file": "mobile-navigation.spec.ts",
+          "line": 230,
+          "column": 1
+        },
+        {
+          "title": "isolated emulator account control fits320 and mutually dismisses navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10385,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:03:00.817Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-5f65a14eeb52777036c9",
+          "file": "mobile-navigation.spec.ts",
+          "line": 255,
+          "column": 1
+        },
+        {
+          "title": "navigation config unavailable fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5637,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:03:11.343Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-59640f0ef7b91eea0ade",
+          "file": "mobile-navigation.spec.ts",
+          "line": 296,
+          "column": 3
+        },
+        {
+          "title": "navigation config custom labels and long text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5418,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:03:17.210Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-27cb41bce2ee048ab870",
+          "file": "mobile-navigation.spec.ts",
+          "line": 296,
+          "column": 3
+        },
+        {
+          "title": "navigation 320 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 27633,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:04:16.526Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-da6ae1439e5b9fcc3a2f",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 320 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18116,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:04:58.681Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-0b6db4dfead1435c0d9e",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25819,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:05:16.948Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-81c5f80d52b4fac425ea",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 vi light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20979,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:05:42.869Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-cffeba4fec3d5eb8591b",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 en dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8323,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:06:03.938Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-8527516be158301645a0",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10090,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:06:12.330Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-6e71641ec906262cd9d0",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 768 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16460,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:06:22.503Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-498235ecf3fbe44fc8c9",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 768 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5003,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:06:39.012Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-a3736bb2bcbf68ba8010",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1100 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2448,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:06:44.024Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-4cb1e7d1dfa8c36f67e0",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1100 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4290,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:06:46.487Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-9c44d7dbfa36ce4a5a8b",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1101 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3547,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:06:50.792Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-4d41045d863d845e0b88",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1280 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2050,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:06:54.355Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-293863f7e65bfd429538",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1440 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1682,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:06:56.421Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-f0eb4a1e7590e5689413",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "keyboard, Escape, outside pointer/focus and rapid reversal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2185,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:06:58.125Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-7cae463acf1d09447479",
+          "file": "mobile-navigation.spec.ts",
+          "line": 139,
+          "column": 1
+        },
+        {
+          "title": "link navigation, history and desktop resize dismiss without hidden focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:00.337Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-2df2ce9e498343b42d29",
+          "file": "mobile-navigation.spec.ts",
+          "line": 169,
+          "column": 1
+        },
+        {
+          "title": "mobile settings use existing preferences through reload and navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4062,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:03.162Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-aac1674f468cc97ae631",
+          "file": "mobile-navigation.spec.ts",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "short screens, doubled navigation text and reduced motion remain operable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1843,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:07.254Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-583b1f9edeb7c952c521",
+          "file": "mobile-navigation.spec.ts",
+          "line": 230,
+          "column": 1
+        },
+        {
+          "title": "isolated emulator account control fits320 and mutually dismisses navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3138,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:09.114Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-30ad56628c8c36007d75",
+          "file": "mobile-navigation.spec.ts",
+          "line": 255,
+          "column": 1
+        },
+        {
+          "title": "navigation config unavailable fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2800,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:12.278Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-ffd4b1acf31daba7a9d8",
+          "file": "mobile-navigation.spec.ts",
+          "line": 296,
+          "column": 3
+        },
+        {
+          "title": "navigation config custom labels and long text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2517,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:15.092Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-8c45ab3e5baa2037c881",
+          "file": "mobile-navigation.spec.ts",
+          "line": 296,
+          "column": 3
+        },
+        {
+          "title": "navigation 320 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:45.842Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-f6f281ed8f1040ebbfc0",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 320 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1657,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:49.708Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-aa592c642663c52befc6",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 vi dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1403,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:106:49",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                      "column": 49,
+                      "line": 106
+                    },
+                    "snippet": "  104 |           y: a.getBoundingClientRect().y,\n  105 |           height: a.getBoundingClientRect().height,\n> 106 |         })),\n      |             ^\n  107 |       );\n  108 |       expect(new Set(rows.map((r) => r.x)).size).toBe(1);\n  109 |       expect(rows.every((r) => r.height >= 56)).toBe(true);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                        "column": 49,
+                        "line": 106
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  104 |           y: a.getBoundingClientRect().y,\n  105 |           height: a.getBoundingClientRect().height,\n> 106 |         })),\n      |             ^\n  107 |       );\n  108 |       expect(new Set(rows.map((r) => r.x)).size).toBe(1);\n  109 |       expect(rows.every((r) => r.height >= 56)).toBe(true);\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:106:49"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:51.377Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-navigation-390-vi-dark-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-navigation-390-vi-dark-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                    "column": 49,
+                    "line": 106
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-29da3a540094486bff33",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 vi light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2684,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:106:49",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                      "column": 49,
+                      "line": 106
+                    },
+                    "snippet": "  104 |           y: a.getBoundingClientRect().y,\n  105 |           height: a.getBoundingClientRect().height,\n> 106 |         })),\n      |             ^\n  107 |       );\n  108 |       expect(new Set(rows.map((r) => r.x)).size).toBe(1);\n  109 |       expect(rows.every((r) => r.height >= 56)).toBe(true);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                        "column": 49,
+                        "line": 106
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  104 |           y: a.getBoundingClientRect().y,\n  105 |           height: a.getBoundingClientRect().height,\n> 106 |         })),\n      |             ^\n  107 |       );\n  108 |       expect(new Set(rows.map((r) => r.x)).size).toBe(1);\n  109 |       expect(rows.every((r) => r.height >= 56)).toBe(true);\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:106:49"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:54.401Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-navigation-390-vi-light-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-navigation-390-vi-light-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                    "column": 49,
+                    "line": 106
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-a434da8214113a015a42",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 en dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2582,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:106:49",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                      "column": 49,
+                      "line": 106
+                    },
+                    "snippet": "  104 |           y: a.getBoundingClientRect().y,\n  105 |           height: a.getBoundingClientRect().height,\n> 106 |         })),\n      |             ^\n  107 |       );\n  108 |       expect(new Set(rows.map((r) => r.x)).size).toBe(1);\n  109 |       expect(rows.every((r) => r.height >= 56)).toBe(true);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                        "column": 49,
+                        "line": 106
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  104 |           y: a.getBoundingClientRect().y,\n  105 |           height: a.getBoundingClientRect().height,\n> 106 |         })),\n      |             ^\n  107 |       );\n  108 |       expect(new Set(rows.map((r) => r.x)).size).toBe(1);\n  109 |       expect(rows.every((r) => r.height >= 56)).toBe(true);\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:106:49"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:00.242Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-navigation-390-en-dark-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-navigation-390-en-dark-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                    "column": 49,
+                    "line": 106
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-00d024e7c004491bc8ca",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 390 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2318,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:04.601Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-c9b660fad342ec2a673b",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 768 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2158,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:07.655Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-785a9d6da039f918259c",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 768 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1694,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:09.821Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-8d58f4bf2cbee0c3f5f9",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1100 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1696,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:11.524Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-6402afe27622410767c0",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1100 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1896,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:13.227Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-882161b9cf3b3585142b",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1101 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1170,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:15.137Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-95b78c9463084005fff7",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1280 en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1560,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:16.318Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-92b1d23875fe903b6379",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "navigation 1440 vi dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1394,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:17.889Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-892b34e2e9f5bce880cd",
+          "file": "mobile-navigation.spec.ts",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "keyboard, Escape, outside pointer/focus and rapid reversal",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15758,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#mobile-nav').locator('nav a').first()\nExpected: focused\nReceived: inactive\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#mobile-nav').locator('nav a').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#mobile-nav').locator('nav a').first()\u001b[22m\n\u001b[2m    33 × locator resolved to <a class=\"\" href=\"/roadmaps\" data-discover=\"true\">Roadmaps</a>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#mobile-nav').locator('nav a').first()\nExpected: focused\nReceived: inactive\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#mobile-nav').locator('nav a').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#mobile-nav').locator('nav a').first()\u001b[22m\n\u001b[2m    33 × locator resolved to <a class=\"\" href=\"/roadmaps\" data-discover=\"true\">Roadmaps</a>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:149:48",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                      "column": 48,
+                      "line": 149
+                    },
+                    "snippet": "  147 |     panel = page.locator(\"#mobile-nav\");\n  148 |   await trigger.focus();\n> 149 |   await page.keyboard.press(\"Enter\");\n      |                                      ^\n  150 |   await expect(trigger).toBeFocused();\n  151 |   await page.keyboard.press(\"Tab\");\n  152 |   await expect(panel.locator(\"nav a\").first()).toBeFocused();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                        "column": 48,
+                        "line": 149
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#mobile-nav').locator('nav a').first()\nExpected: focused\nReceived: inactive\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('#mobile-nav').locator('nav a').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('#mobile-nav').locator('nav a').first()\u001b[22m\n\u001b[2m    33 × locator resolved to <a class=\"\" href=\"/roadmaps\" data-discover=\"true\">Roadmaps</a>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n\n  147 |     panel = page.locator(\"#mobile-nav\");\n  148 |   await trigger.focus();\n> 149 |   await page.keyboard.press(\"Enter\");\n      |                                      ^\n  150 |   await expect(trigger).toBeFocused();\n  151 |   await page.keyboard.press(\"Tab\");\n  152 |   await expect(panel.locator(\"nav a\").first()).toBeFocused();\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:149:48"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:19.302Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-keyboard-33983-er-focus-and-rapid-reversal-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-keyboard-33983-er-focus-and-rapid-reversal-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                    "column": 48,
+                    "line": 149
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-ee851339f4ec08a9c87e",
+          "file": "mobile-navigation.spec.ts",
+          "line": 139,
+          "column": 1
+        },
+        {
+          "title": "link navigation, history and desktop resize dismiss without hidden focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2495,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:36.531Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-4876cbae58835d53ea44",
+          "file": "mobile-navigation.spec.ts",
+          "line": 169,
+          "column": 1
+        },
+        {
+          "title": "mobile settings use existing preferences through reload and navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:40.418Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-64f3a78062171fc3ca1c",
+          "file": "mobile-navigation.spec.ts",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "short screens, doubled navigation text and reduced motion remain operable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1001,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:42.722Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-06d7b9c63d7163d9722a",
+          "file": "mobile-navigation.spec.ts",
+          "line": 230,
+          "column": 1
+        },
+        {
+          "title": "isolated emulator account control fits320 and mutually dismisses navigation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16157,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.site-header .account-trigger')\nExpected: focused\nReceived: inactive\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('.site-header .account-trigger') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-header .account-trigger')\u001b[22m\n\u001b[2m    34 × locator resolved to <button aria-haspopup=\"menu\" aria-expanded=\"false\" class=\"account-trigger\" aria-controls=\"account-menu-items\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.site-header .account-trigger')\nExpected: focused\nReceived: inactive\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('.site-header .account-trigger') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-header .account-trigger')\u001b[22m\n\u001b[2m    34 × locator resolved to <button aria-haspopup=\"menu\" aria-expanded=\"false\" class=\"account-trigger\" aria-controls=\"account-menu-items\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:280:25",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                      "column": 25,
+                      "line": 280
+                    },
+                    "snippet": "  278 |   await trigger.focus();\n  279 |   await page.keyboard.press(\"Enter\");\n> 280 |   await expect(trigger).toHaveAttribute(\"aria-expanded\", \"true\");\n      |                         ^\n  281 |   await expect(account).toHaveAttribute(\"aria-expanded\", \"false\");\n  282 |   await page.keyboard.press(\"Tab\");\n  283 |   await expect(account).toBeFocused();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                        "column": 25,
+                        "line": 280
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.site-header .account-trigger')\nExpected: focused\nReceived: inactive\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('.site-header .account-trigger') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.site-header .account-trigger')\u001b[22m\n\u001b[2m    34 × locator resolved to <button aria-haspopup=\"menu\" aria-expanded=\"false\" class=\"account-trigger\" aria-controls=\"account-menu-items\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n\n  278 |   await trigger.focus();\n  279 |   await page.keyboard.press(\"Enter\");\n> 280 |   await expect(trigger).toHaveAttribute(\"aria-expanded\", \"true\");\n      |                         ^\n  281 |   await expect(account).toHaveAttribute(\"aria-expanded\", \"false\");\n  282 |   await page.keyboard.press(\"Tab\");\n  283 |   await expect(account).toBeFocused();\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts:280:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:08:43.739Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-isolated-dd91f-tually-dismisses-navigation-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-nav-v1-results/mobile-navigation-isolated-dd91f-tually-dismisses-navigation-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/mobile-navigation.spec.ts",
+                    "column": 25,
+                    "line": 280
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-a759d41212b3d587a041",
+          "file": "mobile-navigation.spec.ts",
+          "line": 255,
+          "column": 1
+        },
+        {
+          "title": "navigation config unavailable fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1897,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:09:00.431Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-d3655b103fd84b080a1c",
+          "file": "mobile-navigation.spec.ts",
+          "line": 296,
+          "column": 3
+        },
+        {
+          "title": "navigation config custom labels and long text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1456,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:09:02.808Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5769ca8d3a9eeb2f0b2-bd0487b0af43fb37bd51",
+          "file": "mobile-navigation.spec.ts",
+          "line": 296,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "shared-layout.spec.ts",
+      "file": "shared-layout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16545,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:03:23.053Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-ce74cf9fcda1e8a84285",
+          "file": "shared-layout.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "account routes preserve workspace drafts, shared counts and separate Studio progress",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 26457,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.learner-overview').first()\nExpected substring: \u001b[32m\"1 / 150\"\u001b[39m\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.learner-overview').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.learner-overview').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.learner-overview').first()\nExpected substring: \u001b[32m\"1 / 150\"\u001b[39m\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.learner-overview').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.learner-overview').first()\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts:106:59",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts",
+                      "column": 59,
+                      "line": 106
+                    },
+                    "snippet": "  104 |     .getByRole(\"link\", { name: \"Progress\", exact: true })\n  105 |     .click();\n> 106 |   await expect(page.locator(\".learner-overview\").first()).toContainText(\n      |                                                           ^\n  107 |     \"1 / 150\",\n  108 |   );\n  109 |   await expect("
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts",
+                        "column": 59,
+                        "line": 106
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.learner-overview').first()\nExpected substring: \u001b[32m\"1 / 150\"\u001b[39m\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.learner-overview').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.learner-overview').first()\u001b[22m\n\n\n  104 |     .getByRole(\"link\", { name: \"Progress\", exact: true })\n  105 |     .click();\n> 106 |   await expect(page.locator(\".learner-overview\").first()).toContainText(\n      |                                                           ^\n  107 |     \"1 / 150\",\n  108 |   );\n  109 |   await expect(\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts:106:59"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:03:39.967Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/feedcode-nav-v1-results/shared-layout-account-rout-6487a-nd-separate-Studio-progress-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-nav-v1-results/shared-layout-account-rout-6487a-nd-separate-Studio-progress-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts",
+                    "column": 59,
+                    "line": 106
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-faa0d620b3ae549a0c23",
+          "file": "shared-layout.spec.ts",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7408,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:17.894Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-2a36b1d7cd683e8a132f",
+          "file": "shared-layout.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "account routes preserve workspace drafts, shared counts and separate Studio progress",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 19554,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/practice\\/contains-duplicate$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 15000ms\u001b[22m\n\u001b[2m    33 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/practice\\/contains-duplicate$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 15000ms\u001b[22m\n\u001b[2m    33 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts:118:22",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts",
+                      "column": 22,
+                      "line": 118
+                    },
+                    "snippet": "  116 |     .getByRole(\"link\", { name: \"Continue learning\", exact: true })\n  117 |     .click();\n> 118 |   await expect(page).toHaveURL(/\\/practice\\/contains-duplicate$/);\n      |                      ^\n  119 |   await expect(source).toHaveValue(\"# private profile-progress journey\");\n  120 |   await page.getByLabel(\"Programming language\").selectOption(\"javascript\");\n  121 |   await source.fill(\"// independent javascript draft\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts",
+                        "column": 22,
+                        "line": 118
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/practice\\/contains-duplicate$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 15000ms\u001b[22m\n\u001b[2m    33 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/practice/valid-anagram\"\u001b[22m\n\n\n  116 |     .getByRole(\"link\", { name: \"Continue learning\", exact: true })\n  117 |     .click();\n> 118 |   await expect(page).toHaveURL(/\\/practice\\/contains-duplicate$/);\n      |                      ^\n  119 |   await expect(source).toHaveValue(\"# private profile-progress journey\");\n  120 |   await page.getByLabel(\"Programming language\").selectOption(\"javascript\");\n  121 |   await source.fill(\"// independent javascript draft\");\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts:118:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:07:25.313Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/feedcode-nav-v1-results/shared-layout-account-rout-6487a-nd-separate-Studio-progress-firefox/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/feedcode-nav-v1-results/shared-layout-account-rout-6487a-nd-separate-Studio-progress-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/shared-layout.spec.ts",
+                    "column": 22,
+                    "line": 118
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-254533d5e1e9b61e88fb",
+          "file": "shared-layout.spec.ts",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:09:04.287Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-d2c0c600f628fe5abadb",
+          "file": "shared-layout.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "account routes preserve workspace drafts, shared counts and separate Studio progress",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11147,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T03:09:09.020Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eb7fec572d479bccd5f-8cf88b0be6edf86cf77c",
+          "file": "shared-layout.spec.ts",
+          "line": 62,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T02:59:05.035Z",
+    "duration": 615254.777,
+    "expected": 58,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-10-14T20:06:10.106754+00:00",
+  "status": "EDITORIAL_RENDER_EVIDENCE_ACCEPTED_SCOPED",
+  "manifestSha256": "a1768d0519cca4c5fdd2210a05535e8f02dfcbdfeff1578ad55bc5a5fc0f371b",
+  "sourceSealDrift": [],
+  "independentChecks": {
+    "exactFieldHashesMatched": 32,
+    "uniqueChangedFields": 16,
+    "viewports": [
+      1280,
+      390
+    ],
+    "languages": [
+      "en",
+      "vi"
+    ],
+    "engine": "Chromium",
+    "reportedTestPasses": 2,
+    "reportedPageErrors": 0,
+    "testImplementationReviewed": true,
+    "reexecutedByThisLane": false,
+    "visualSampleInspected": "docs/evidence/dsa-execution-ui-v1/editorial/chromium-390-is-subsequence-vi.png",
+    "visualSampleResult": "Vietnamese zero-deletion phrase readable at390px; paragraph wraps; examples and hint control visible. Review-only banner is fixture, not production copy."
+  },
+  "evidenceHashes": {
+    "docs/evidence/dsa-execution-ui-v1/editorial-render-results.json": "0dbea92573e591e5b4851873aaad5a5abae1ad545a8a6946c31553eed48a4f68",
+    "docs/evidence/dsa-execution-ui-v1/ui-final-checkpoint.json": "a84c78c874754d7525828b4037cb498c2f9d7443f222c8ea390b564b1f7281b0",
+    "docs/evidence/dsa-execution-ui-v1/real-app-final-review.json": "05f2d67b56be6a3d6ef1072cb8e0dd23de54ed3042acf8aef122ae38c54d9deb",
+    "tests/e2e/dsa-editorial-render.spec.ts": "8421c868a87c8fe11ea724422146e2613aaa578f044d446b55554db84482ea27",
+    "docs/evidence/dsa-execution-ui-v1/editorial/chromium-1280-verified.json": "409bad054c377abdf24710d3b19708fec8bba978cf9769d114bc83d35e217a20",
+    "docs/evidence/dsa-execution-ui-v1/editorial/chromium-390-verified.json": "409bad054c377abdf24710d3b19708fec8bba978cf9769d114bc83d35e217a20",
+    "docs/evidence/dsa-execution-ui-v1/editorial/chromium-390-is-subsequence-vi.png": "ddf4d9aec669da5e0fb14cae887c00e5a70b6c49c12fca1da015a96255e5e158"
+  },
+  "boundary": [
+    "Source artifacts and closed507file evidence unchanged",
+    "Accepts current16field component-render evidence only; does not approve all900translations or human rights",
+    "12actualApp/50unit owner reports remain separate snapshot proof; this audit did not reexecute them",
+    "Production publication, GoogleAppCheck, live provider, final combinedcandidate and finance remain separate gates"
+  ],
+  "productionReadiness": "NOT_READY"
+}

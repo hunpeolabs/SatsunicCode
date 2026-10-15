@@ -1,0 +1,77 @@
+{
+  "format": "feedcode-runner-iam-exact-apply-v1",
+  "status": "PREPARED_NOT_APPLIED",
+  "project": "satsuniccode",
+  "projectNumber": "295420145391",
+  "roles": [
+    {
+      "name": "projects/satsuniccode/roles/releaseRunnerExecution",
+      "body": {
+        "title": "releaseRunnerExecution",
+        "stage": "GA",
+        "includedPermissions": [
+          "datastore.databases.get",
+          "datastore.databases.getMetadata",
+          "datastore.entities.get",
+          "datastore.entities.list",
+          "datastore.entities.create",
+          "datastore.entities.update"
+        ]
+      },
+      "bindings": [
+        "serviceAccount:release-runner-runtime@satsuniccode.iam.gserviceaccount.com",
+        "serviceAccount:release-runner-qualifier@satsuniccode.iam.gserviceaccount.com"
+      ]
+    },
+    {
+      "name": "projects/satsuniccode/roles/releaseRunnerCredentialReader",
+      "body": {
+        "title": "releaseRunnerCredentialReader",
+        "stage": "GA",
+        "includedPermissions": [
+          "secretmanager.secrets.get",
+          "secretmanager.versions.get",
+          "secretmanager.versions.access"
+        ]
+      },
+      "bindings": [
+        "serviceAccount:release-runner-runtime@satsuniccode.iam.gserviceaccount.com",
+        "serviceAccount:release-runner-qualifier@satsuniccode.iam.gserviceaccount.com"
+      ]
+    },
+    {
+      "name": "projects/satsuniccode/roles/releaseRunnerEventReceiver",
+      "body": {
+        "title": "releaseRunnerEventReceiver",
+        "stage": "GA",
+        "includedPermissions": [
+          "eventarc.events.receiveEvent"
+        ]
+      },
+      "bindings": [
+        "serviceAccount:release-runner-runtime@satsuniccode.iam.gserviceaccount.com"
+      ]
+    }
+  ],
+  "principals": [
+    "release-runner-runtime@satsuniccode.iam.gserviceaccount.com",
+    "release-runner-qualifier@satsuniccode.iam.gserviceaccount.com"
+  ],
+  "secretRoleScope": "NEW_SECRET_ONLY",
+  "wifProvider": "projects/295420145391/locations/global/workloadIdentityPools/satsuniccode-production/providers/github",
+  "wifPrincipalSet": "principalSet://iam.googleapis.com/projects/295420145391/locations/global/workloadIdentityPools/satsuniccode-production/attribute.repository_id/1403508327",
+  "deployerActAs": "serviceAccount:release-deployer@satsuniccode.iam.gserviceaccount.com on new runner-runtime only",
+  "deferredRunInvokerServices": [
+    "projects/satsuniccode/locations/us-central1/services/dispatchdsaexecutionv1",
+    "projects/satsuniccode/locations/us-central1/services/recoverdsaexecutionsv1"
+  ],
+  "preconditions": [
+    "Exactapprovedplan",
+    "FreshWIFmetadataexactmatch",
+    "SAexplicitabsence",
+    "Roleabsenceorsamedefinition",
+    "IAMetagpreservebindings",
+    "Newsecretconfirmedownedversion1"
+  ],
+  "mutations": 0
+}

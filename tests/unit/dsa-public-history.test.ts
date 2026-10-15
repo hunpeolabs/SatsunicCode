@@ -49,16 +49,51 @@ function historyFor(slug = "contains-duplicate", version = 2) {
 }
 
 describe("Historical public bindings: exact revisions, no publication/runtime authority", () => {
-  it("preserves the actual current450 bytes and original identity anchors", () => {
+  it("preserves current450, the approved11 editorial revisions and original identity anchors", async () => {
     expect(generateRegisteredPublicIndex()).toEqual(generatedCurrent);
     expect(serializeRegisteredPublicIndex()).toBe(readFileSync(new URL("../../content/original/dsa/public-index.generated.json", import.meta.url), "utf8"));
     expect(createHash("sha256").update(serializeRegisteredPublicIndex()).digest("hex"))
+      .toBe("b456091793a10f8bee09677ab465d4620dd439d74baeaf653faedc4061e98812");
+    // Approved editorial corrections retain v1 bytes and select v2 for exactly these families.
+    const revisedSlugs = [
+      "is-subsequence", "find-pivot-index", "as-far-from-land-as-possible",
+      "number-of-closed-islands", "number-of-enclaves", "evaluate-division",
+      "min-cost-to-connect-all-points", "swim-in-rising-water", "stone-game-iii",
+      "cache-with-time-limit", "array-prototype-last",
+    ] as const;
+    expect(generatedCurrent.entries).toHaveLength(450);
+    expect(generatedCurrent.entries.map(row => row.slug)).toEqual(metadata.map(row => row.slug));
+    expect(currentPublicRevisions).toEqual({ ...originalIds,
+      ...Object.fromEntries(revisedSlugs.map(slug => [slug, originalIds[slug].replace(/-v1$/, "-v2")])),
+    });
+    expect(historicalPublicRegistrations.map(row => row.binding.slug)).toEqual(revisedSlugs);
+    expect(generatedArchive.entries).toHaveLength(11);
+    const archiveBytes = new Map(historicalPublicRegistrations.map(registration => [
+      registration.sourceFile,
+      readFileSync(new URL(`../../content/original/dsa/${registration.sourceFile}`, import.meta.url)),
+    ]));
+    expect(generateRegisteredPublicArchive(archiveBytes)).toEqual(generatedArchive);
+    expect(serializeRegisteredPublicArchive(archiveBytes)).toBe(canonicalPublicJson(generatedArchive) + "\n");
+    expect(Object.keys(PUBLIC_ARCHIVE_LOADERS).sort())
+      .toEqual(revisedSlugs.map(slug => `archive:${originalIds[slug]}`).sort());
+    for (const registration of historicalPublicRegistrations) {
+      const { slug, revision } = registration.binding;
+      expect(revision).toBe(originalIds[slug as keyof typeof originalIds]);
+      const row = parseDsaPublicArchiveIndex(generatedArchive).entries.find(entry => entry.slug === slug)!;
+      expect(bindingOf(row)).toEqual(registration.binding);
+      const loader = PUBLIC_ARCHIVE_LOADERS[row.chunk as keyof typeof PUBLIC_ARCHIVE_LOADERS]!;
+      const artifact = parseDsaPublicArtifact(await loader());
+      expect(binding(artifact)).toEqual(registration.binding);
+      expect(serializePublicArchiveArtifact(artifact)).toBe(readFileSync(
+        new URL(`../../content/original/dsa/${registration.sourceFile}`, import.meta.url), "utf8"));
+    }
+    // Reconstruct the original index from retained bindings: all439 other rows must stay exact.
+    const originalIndex = { ...generatedCurrent, entries: generatedCurrent.entries.map(row => {
+      const archived = generatedArchive.entries.find(entry => entry.slug === row.slug);
+      return archived ? { ...row, revision: archived.revision, publicArtifactHash: archived.publicArtifactHash } : row;
+    }) };
+    expect(createHash("sha256").update(canonicalPublicJson(originalIndex) + "\n").digest("hex"))
       .toBe("26690755adcd482d98d935c97ef106c5fad5f4e3cdbb7d5317d68564fdbf8180");
-    expect(currentPublicRevisions).toEqual(originalIds);
-    expect(historicalPublicRegistrations).toEqual([]);
-    expect(generateRegisteredPublicArchive()).toEqual(generatedArchive);
-    expect(serializeRegisteredPublicArchive()).toBe(canonicalPublicJson(generatedArchive) + "\n");
-    expect(Object.keys(PUBLIC_ARCHIVE_LOADERS)).toEqual([]);
   });
   it("retains v1 after a v2 current selector without changing the450 inventory", () => {
     const fixture = historyFor();

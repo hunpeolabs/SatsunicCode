@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { historicalPublicRegistrations } from "../../content/original/dsa/public-revisions";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import currentIndex from "../../content/original/dsa/public-index.generated.json";
@@ -92,7 +94,10 @@ describe("bound contracts preserve generic identity and strict public/private se
 });
 describe("data-only registration is identity metadata, not publish approval", () => {
   it("joins all450 strict current identities to actual catalog difficulty", () => {
-    const port = buildDsaRegistration(currentIndex, archiveIndex, catalog);
+    const historical = new Map(historicalPublicRegistrations.map(row => [row.binding.revision, JSON.parse(readFileSync(`content/original/dsa/${row.sourceFile}`, "utf8"))]));
+    const port = buildDsaRegistration(currentIndex, archiveIndex, catalog, historical);
+    for (const entry of parseDsaPublicArchiveIndex(archiveIndex).entries)
+      expect(port.get(bindingOf(entry)).binding).toEqual(bindingOf(entry));
     for (const entry of parseDsaDraftIndex(currentIndex).entries) {
       const row = port.get(bindingOf(entry));
       expect(row.difficulty).toBe(catalog.find(p => p.slug === entry.slug)!.difficulty);
@@ -100,7 +105,7 @@ describe("data-only registration is identity metadata, not publish approval", ()
     }
     const first = bindingOf(parseDsaDraftIndex(currentIndex).entries[0]!);
     expect(() => port.get({ ...first, publicArtifactHash: "0".repeat(64) })).toThrow("UNREGISTERED_DSA_BINDING");
-    expect(() => buildDsaRegistration(currentIndex, archiveIndex, catalog.slice(1))).toThrow("INVALID_REGISTRATION");
+    expect(() => buildDsaRegistration(currentIndex, archiveIndex, catalog.slice(1), historical)).toThrow("INVALID_REGISTRATION");
   });
   it("requires each historical actual artifact's strict full hash and original difficulty", () => {
     const current = parseDsaDraftIndex(currentIndex), original = current.entries[0]!;

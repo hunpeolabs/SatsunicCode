@@ -165,9 +165,9 @@ describe("actual owning transactions on allocated demo Firestore; no provider/le
     expect((await state("en-1"))?.revision).toBe(3);
     expect((await db.doc("publicStudioVersions/en-1--4").get()).exists).toBe(false);
   });
-  it("default actual handler rejects bound publication registration and generic management import cannot bypass", async () => {
+  it("actual handler rejects unregistered bindings and generic management import cannot bypass", async () => {
     const c = { requestId: crypto.randomUUID(), id: "default-bound", action: "save", expectedRevision: 0, input: input("en") };
-    await expect(handler(request("author-en", c))).rejects.toMatchObject({ code: "unavailable", message: "REGISTRATION_UNAVAILABLE" });
+    await expect(handler(request("author-en", c))).rejects.toMatchObject({ code: "failed-precondition", message: "UNREGISTERED_DSA_BINDING" });
     let callbacks = 0;
     await expect(handler(request("author-en", c), async () => { callbacks++; })).rejects.toMatchObject({ code: "failed-precondition", message: "BOUND_IMPORT_UNSUPPORTED" });
     expect(callbacks).toBe(0); expect(await state("default-bound")).toBeUndefined();

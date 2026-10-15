@@ -1,0 +1,15 @@
+# Current UI closure —2026-10-14
+
+PASSED_SCOPED_LOCAL_UI; fullproduction NOT_READY. Currentcheckpoint ui-final-checkpoint.json, review real-app-final-review.json, receipt real-app-source-readback.json. Earlier nine-case readback labeled historical real-app-source-readback-prior9.json. Do not use oldstalecheckpoints as finalcandidate evidence.
+
+Ownedchanges: exactpublishedreader/wire/hash/owner/session recovery, callableSDKadapter, localdraft/editor/nativepublicdata; boundedpublicdiscovery onroadmap canonical /published links; oneRoadmap import/renderhunk explicitlyreleasedbyProfile; globalPractice suppression/legacycatalog unchanged. Firebase-owner transferred Lite import/export/emulator-only validatedproject/ports hunk and onepublicSiteConfigread hunk; prodApp/Auth/AppCheckconfig unchanged. Immutableversion/singleton one-shot reads use same-app Lite, preventing persistent Listen unloaderrors. RealMonaco JSONpathbug fixed validopaque URI. SourceAPI/auth/rules/dependencies/publication no expansion.
+
+Currentproof:50units/rootnoEmitPASS.12actualmain.tsx/App/Firebase/BrowserRouter casesPASS across3engines, including directpublished Run/Submit/draftreload/exact2jobPOSTs, roadmapcanonicalnavigation/noPracticehref, keyboardEnter, VI390px200%/Axe, realMonaco, serverfresh/missing/malformed/nullfallback. Deniedsingleton case faultinjects typedRESTresponse, not Rules evidence. Staffendpoint is guardedalways-denied syntheticcallable, not actual staffhandler/rolegrant. Safari publicGAPIbootstrap is expected actualSDKbehavior, narrowHTTPSGETscript exception+recording; no pageerror/CORS filtering.
+
+Snapshotproof:47exactbackendsourceinputs+compiledbundle,309copiedapp/publicreference files match. Backend sourcecancontinuechanging; shareddrift inreceipt preventslatestbackendcertification. Node_modules symlinkshared, lock/install pinrequiredfor finalcombinedcandidate. No mutableledgerreseed; everyallocationseededonce. Allown28611–18ports CLOSED, browserlane released. No commit/PR/deploy/paidprovidercall byUIlane.
+
+LocalHTTPlatest:Run Chromium1386.171ms/1.386171s, Firefox631.455ms/0.631455s, WebKit394.935ms/0.394935s. Submit1239.025/418.376/400.250ms respectively. Detailedreal-app/*-result.json; syntheticprovider/sourceExecutionfalse, notrealVercel/candidateCPU/SLO. Suite~1.1min istestoverhead. Fake1s readiness unchanged; atmost3manual availability refreshactions beforefirstjob, noautomaticPOST/clockoverride.
+
+Editorial16fields/11problems validated via actualpubliccontentcomponent +registeredloader onsealedv2 ENVI desktop/mobile (32exactfieldchecks,2testsPASS). Source edit substring included inexactregistered field, commongeneratorconstraints retained. Theseare draft/unpublishedpublic artifacts, not humanpublication/productionproof. No nativeassets regeneratedbyUI.
+
+Remainingrelease:finalcombinedcandidate afterbackend/CI freeze, actualVercelqualification/headroom/containment/performance, productionGoogle/AppCheck andreadback. Physical/speechchecksNOT_RUN; StudioerrorcontrastoutsideUI sliceNOT_VERIFIED. Tokenusage/actualbilledcostUNAVAILABLE, paidprovidercalls0, memorycandidatesNone.

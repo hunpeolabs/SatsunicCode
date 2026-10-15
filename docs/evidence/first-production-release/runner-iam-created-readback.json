@@ -1,0 +1,36 @@
+{
+  "observedAt": "2026-10-14T22:49:10.060812+00:00",
+  "status": "FIVE_RESOURCES_CREATED_LIVE_READBACK_VERIFIED",
+  "resources": [
+    {
+      "status": "CREATED_READBACK_VERIFIED",
+      "resource": "projects/satsuniccode/serviceAccounts/release-runner-runtime@satsuniccode.iam.gserviceaccount.com",
+      "permissionsGranted": 0
+    },
+    {
+      "status": "CREATED_READBACK_VERIFIED",
+      "resource": "projects/satsuniccode/roles/releaseRunnerEventReceiver",
+      "permissionsGranted": 0
+    },
+    {
+      "status": "CREATED_READBACK_VERIFIED",
+      "resource": "projects/satsuniccode/serviceAccounts/release-runner-qualifier@satsuniccode.iam.gserviceaccount.com",
+      "permissionsGranted": 0
+    },
+    {
+      "status": "CREATED_READBACK_VERIFIED",
+      "resource": "projects/satsuniccode/roles/releaseRunnerCredentialReader",
+      "permissionsGranted": 0
+    },
+    {
+      "status": "CREATED_READBACK_VERIFIED",
+      "resource": "projects/satsuniccode/roles/releaseRunnerExecution",
+      "permissionsGranted": 0,
+      "reconciled": true
+    }
+  ],
+  "permissionGrants": 0,
+  "reviewCycles": 6,
+  "independentTestsPassed": 11,
+  "partialOutcomeReconciled": "Exactrolepermissionorderonly; intent+livehashmatched, remainingrolescreated; no duplicatedresource"
+}

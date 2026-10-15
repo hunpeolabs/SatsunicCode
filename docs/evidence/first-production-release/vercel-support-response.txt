@@ -1,0 +1,125 @@
+- banner:
+  - link "Vercel":
+    - /url: /home
+  - button "Open menu":
+- main:
+  - log:
+    - list:
+      - paragraph: Vercel Agent
+      - paragraph: Hello, I'm an AI assistant from Vercel. If we find something I can't solve, I'll help create a support case for you.
+      - radio "Vercel" [checked]
+      - paragraph: Vercel
+      - radio "v0"
+      - paragraph: v0
+      - paragraph: Thank you. Can you also let me know which account are you inquiring about?
+      - combobox:
+        - searchbox "Account": hunpeolabs
+        - generic: Pro
+        - button "Open menu":
+      - paragraph: What's the problem?
+    - paragraph: "Please create a support case for a human Sandbox engineer to diagnose the exact session below. An earlier AI chat suggested missing sudo but did not cite actual logs; that tab closed before a case number appeared, and the team Cases page currently says No Cases. Please avoid duplicate cases if the earlier request exists. Diagnosis only; no runtime changes or extra executions. Draft — not sent: custom-image Sandbox START returns HTTP400"
+    - paragraph: "Destination: Vercel Support for team hunpeolabs, project feedcode-dsa. Purpose: identify the static server rejection and required custom-image command prerequisites before another paid attempt. No credential, learner code, production data or error response body is included."
+    - paragraph: Our pinned @vercel/sandbox3.8.0 creates the exact linux/amd64 image successfully, then the first runCommand returns HTTP400 without a command acknowledgment; the subsequent command listing was empty. Stop is acknowledged; independent resume=false readback shows stopped. We have stopped paid retries pending diagnosis.
+    - paragraph: "Latest observed case: Team: team_dtLGNjdUdVHnPLE22vOJlugW; project: prj_4AsB83CJcDdimYUe6aqieEoOWoIt. Sandbox: dsa-3f2cb2ef19f54134d137605e26848ea2af313854d1ba7a2cd7fa788ff0d. Session: sbx_m8vpWpccEtEts47LDhzPYTQsLGFX. CreatedAt1792023626963, startedAt1792023627230, stoppedAt1792023636947 (Unix milliseconds). Region sin1;1vCPU;2048MB;60000ms;nonpersistent;deny-all egress. Image: vcr.vercel.com/hunpeolabs/feedcode-dsa/feedcode-json@sha256:7e98e6cae604d043340c83bf13fa3a5f400e458a44952b7341fe110e03a0e402. First command: /usr/local/bin/python3.13; cwd /opt/satscode; env {}; sudo true; attachStdin true. SDK detached mode is selected; it is not a REST command-body field. Arguments invoke a trusted owned launcher; no learner input is delivered before command acknowledgement. Response: HTTP400. Sanitized provider code hash aea61653030f6800a185e160114067ccba8dd590f5c62d5fd952ef1ec485c882 = SHA256 of UTF-8 \"feedcode-provider-error-code-v1\", LF, then the provider error.code string. Raw code/message were discarded; fixed pattern classification remains UNCLASSIFIED. This hash is an equality aid, not a cause assertion. Subsequent read-only command listing returned an empty commands array. Dashboard Activity also shows only VM lifecycle events; Reveal all commands adds no command/error row."
+    - paragraph: Please identify the static rejection code/category for this session and time. Is this request rejected due to a command parameter, execution-user resolution, cwd, or a missing executable? For arbitrary custom OCI images, does sudo:true require an installed sudo executable and a particular default service user/sudoers configuration? Which exact user selection applies to this custom image?
+    - paragraph: Our image's Python binary and supervisor file exist; local immutable-image inspection found neither /usr/bin/sudo nor /bin/sudo and no ubuntu account. This is a hypothesis only; we have not changed users, disabled sudo, rebuilt the image or relaxed isolation. Please confirm the specific server-side failure before we select a fix.
+    - paragraph: No restart, resume, execution, configuration change, credential creation or billing settlement is requested. Please provide diagnosis only.
+    - paragraph:
+      - text: Because Custom Images for Vercel Sandbox is currently a Beta feature, support cases cannot be opened for this topic on Pro plans. For assistance and discussions regarding Beta features, please reach out on the
+      - link "Vercel Community":
+        - /url: https://community.vercel.com/
+      - text: .
+    - paragraph: "Regarding your questions about command execution and the HTTP 400 rejection:"
+    - paragraph:
+      - text: When you run a command via
+      - code: runCommand
+      - text: with
+      - code: "sudo: true"
+      - text: ", the execution engine attempts to run the command using the"
+      - code: sudo
+      - text: binary inside the sandbox's filesystem.
+    - paragraph:
+      - text: Vercel Managed Images come with
+      - code: sudo
+      - text: pre-installed and configured with passwordless privileges. However, custom OCI images boot directly from your custom root filesystem without automatic package injection. If your custom image does not contain the
+      - code: sudo
+      - text: executable (such as
+      - code: /usr/bin/sudo
+      - text: or
+      - code: /bin/sudo
+      - text: ) or lacks the required user/sudoers setup, setting
+      - code: "sudo: true"
+      - text: results in a client error rejection.
+    - paragraph: "To resolve this issue in your custom image setup:"
+    - list:
+      - text: If your command does not require privilege escalation, run it with
+      - code: "sudo: false"
+      - text: (or omit the property).
+      - text: If root privileges or
+      - code: sudo
+      - text: execution are required, install the
+      - code: sudo
+      - text: package and configure the appropriate permissions in your image's Dockerfile before pushing it to Vercel Container Registry.
+    - button "Thumb up":
+    - button "Thumb down":
+    - button "Copy chat as markdown":
+    - paragraph: Please link the authoritative support policy that excludes this Sandbox custom-image issue from Pro support and the implementation documentation for the sudo behavior. Please confirm whether you inspected this exact session’s logs or are giving general guidance. We are not authorizing a public Community post or an upgrade; if a private case cannot be created, please state that explicitly.
+    - paragraph: A private support case cannot be created for this issue. Custom Images for Vercel Sandbox is currently in Public Beta, and features in Beta are not eligible for standard private support ticket handling on Pro plans.
+    - paragraph: "Here is the confirmation and documentation you requested:"
+    - heading "Scope Confirmation" [level=3]
+    - paragraph: The explanation provided is architectural guidance based on Vercel Sandbox documentation and container runtime mechanics, not a manual inspection of internal server logs for your specific session.
+    - heading "Policy and Feature Documentation" [level=3]
+    - list:
+      - text: "Release & Support Terms: You can review how Vercel handles features across release stages in the"
+      - link "Vercel Release Phases":
+        - /url: https://vercel.com/docs/release-phases
+      - text: ", the"
+      - link "Public Beta Agreement":
+        - /url: https://vercel.com/docs/release-phases/public-beta-agreement
+      - text: ", and the"
+      - link "Vercel Support Terms":
+        - /url: https://vercel.com/legal/support-terms
+      - text: .
+      - text: "Custom Images in Sandbox: Details on how custom root filesystems and images operate can be found in the"
+      - link "Sandbox Custom Images Documentation":
+        - /url: https://vercel.com/docs/sandbox/concepts/images
+      - text: and
+      - link "Understanding Sandboxes":
+        - /url: https://vercel.com/docs/sandbox/concepts
+      - text: .
+    - heading "Implementation Details for sudo" [level=3]:
+      - text: Implementation Details for
+      - code: sudo
+    - paragraph:
+      - text: In Vercel Sandbox, the
+      - code: "sudo: true"
+      - text: property instructs the command runner to invoke the command via the guest OS
+      - code: sudo
+      - text: binary.
+    - list:
+      - text: "Managed Images: Vercel Managed Images come pre-configured with the"
+      - code: sudo
+      - text: package and passwordless privileges for the default runtime user.
+      - text: "Custom OCI Images: Custom images boot directly from the exact filesystem built by your Dockerfile. Vercel does not inject missing system binaries or default"
+      - code: sudoers
+      - text: configurations at runtime. If
+      - code: "sudo: true"
+      - text: is passed and the image lacks a
+      - code: sudo
+      - text: binary or proper user permissions, the execution request is rejected.
+    - button "Thumb up":
+    - button "Thumb down":
+    - button "Copy chat as markdown":
+    - button "Scroll to bottom":
+    - group "Composer":
+      - toolbar "Composer context":
+        - text: Vercel Platform
+        - text: hunpeolabs
+        - button "Search conversation":
+      - textbox "Send a message..." [active]
+      - toolbar "Composer actions":
+        - button "Attach a file":
+          - button "Choose File"
+        - button "Send message" [disabled]:
+    - paragraph: Agent may make mistakes.
+- alert

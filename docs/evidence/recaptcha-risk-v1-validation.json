@@ -1,0 +1,1545 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-RECAPTCHA-RISK-v1",
+  "checkpoint": "Google S0 and Feedcode continuation; S1 sequencing pending",
+  "at_utc": "2026-10-13T05:31:58.692521+00:00",
+  "repository_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "status": "BLOCKED_COMPLETE_FEATURE",
+  "local_executed_artifacts": "PASSED_WITH_DISCLOSED_SCOPE_LIMITS",
+  "production_readiness": "NOT_READY",
+  "reviewer": "primary agent self-review",
+  "previous_review": {
+    "sha256": "1109ae310cbd7b7f644328f3852db68481da2948f755bccb4598715ccc0da0ab",
+    "historical_only": true,
+    "record": {
+      "schema_version": 2,
+      "task_id": "SATSCODE-RECAPTCHA-RISK-v1",
+      "scope": "Current UX interruption review, approved standalone fixes and regression; real feature remains blocked",
+      "repository_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+      "reviewed_at_utc": "2026-10-13T03:19:02.077186+00:00",
+      "status": "BLOCKED",
+      "production_readiness": "NOT_READY",
+      "reviewer": "Root self-review; no independent reviewer/runtime receipt claimed",
+      "previous_checkpoints": [
+        {
+          "schema_version": 1,
+          "task_id": "SATSCODE-RECAPTCHA-RISK-v1",
+          "scope": "Approved implementation preflight and explicitly authorized billing link; application implementation not started",
+          "repository_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+          "reviewed_at_utc": "2026-10-13T02:01:22.048317+00:00",
+          "status": "BLOCKED",
+          "reviewer": "Root agent self-review; no independent reviewer or runtime-ledger receipt claimed",
+          "cycles": [
+            {
+              "cycle": 1,
+              "status": "BLOCKED",
+              "summary": "Reviewed actual task-owned documentation, original plan hash, explicit target/account/budget authority and independent provider billing readback. S0/budget/implementation evidence is incomplete; no feature success claimed."
+            }
+          ],
+          "dimensions": {
+            "requirement_match": {
+              "status": "BLOCKED",
+              "summary": "Approval and billing preparation delivered; live S0 and implementation acceptance remain incomplete.",
+              "evidence_refs": [
+                "docs/plans/recaptcha-risk-v1-approval.md",
+                "docs/evidence/recaptcha-risk-v1-s0-readiness.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "security": {
+              "status": "PASSED",
+              "summary": "Billing linked only to selected existing project/account after direct human authorization. No project creation, assessment, key, IAM grant, App Check weakening, production-data write or deployment. Financial constraint kept explicit.",
+              "evidence_refs": [
+                "docs/plans/recaptcha-risk-v1-approval.md",
+                "docs/evidence/recaptcha-risk-v1-s0-readiness.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "code_quality": {
+              "status": "NOT_APPLICABLE",
+              "summary": "This checkpoint changes documentation and provider billing linkage, not application code or dependencies. Node/TS/React/Vite/Firebase source context was inspected. Profiles universal and infrastructure/operations review applied to this checkpoint; prior product-content review remains prototype-only.",
+              "evidence_refs": [
+                "docs/plans/recaptcha-risk-v1-approval.md",
+                "docs/evidence/recaptcha-risk-v1-s0-readiness.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "failure_paths": {
+              "status": "PASSED",
+              "summary": "Sandbox read errors were retried through approved escalation; no credential copy. Disabled API/key-list result reported as unavailable rather than zero. Billing mutation was followed by independent readback; no uncertain replay or unlink fallback.",
+              "evidence_refs": [
+                "docs/plans/recaptcha-risk-v1-approval.md",
+                "docs/evidence/recaptcha-risk-v1-s0-readiness.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "error_handling": {
+              "status": "PASSED",
+              "summary": "SERVICE_DISABLED and strict READY approval-validator incompatibility are disclosed. No fake key, mock provider success or false hard-cap claim.",
+              "evidence_refs": [
+                "docs/plans/recaptcha-risk-v1-approval.md",
+                "docs/evidence/recaptcha-risk-v1-s0-readiness.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "production_readiness": {
+              "status": "BLOCKED",
+              "summary": "The API is disabled; keys/allowance/limiter/assessment/host/accessibility evidence absent. First paid tier USD8 exceeds USD5 ceiling. Billing readiness is not feature readiness.",
+              "evidence_refs": [
+                "docs/plans/recaptcha-risk-v1-approval.md",
+                "docs/evidence/recaptcha-risk-v1-s0-readiness.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "trade_offs": {
+              "status": "PASSED",
+              "summary": "Production-only environment reflects direct human steering. Probe isolation and preserved shared-runtime ownership remain necessary. No automatic billing unlink or paid-budget expansion.",
+              "evidence_refs": [
+                "docs/plans/recaptcha-risk-v1-approval.md",
+                "docs/evidence/recaptcha-risk-v1-s0-readiness.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            }
+          },
+          "findings": [
+            {
+              "id": "RISK-V1-S0",
+              "severity": "HIGH",
+              "location": "docs/plans/recaptcha-risk-v1.md:110",
+              "status": "OPEN_BLOCKED_EXTERNAL",
+              "evidence": "No real provider/native-dialog coexistence or manual challenge completion evidence.",
+              "production_impact": "An unverified overlay could prevent users from submitting.",
+              "correction": "Keep S0 gate; collect supported integration and accessibility evidence before S1 host integration."
+            },
+            {
+              "id": "RISK-V1-BUDGET",
+              "severity": "HIGH",
+              "location": "docs/evidence/recaptcha-risk-v1-s0-readiness.md",
+              "status": "OPEN_BLOCKED_EXTERNAL",
+              "evidence": "Owner ceiling USD5; official first paid tier USD8; shared free-allowance headroom and enforced controls unverified.",
+              "production_impact": "Live assessments could exceed explicit spend authority.",
+              "correction": "Keep assessment path inactive until admissible budget/allowance controls are verified or a concrete revised decision is approved."
+            },
+            {
+              "id": "RISK-V1-LEGACY-GATE",
+              "severity": "MEDIUM",
+              "location": ".ai/scripts/validate_implementation_approval.py:81",
+              "status": "OPEN_OUTSIDE_TASK_SCOPE",
+              "evidence": "Validator requires literal READY while repository-intelligence policy permits DEGRADED; current target validation exits1.",
+              "production_impact": "Protected edits lack a passing executable approval receipt.",
+              "correction": "Do not falsify READY or edit policy/tooling under this task; obtain genuine READY before protected implementation or have the policy owner reconcile the guard separately."
+            }
+          ],
+          "validation": {
+            "approved_plan_hash_match": "PASSED",
+            "approval_record_present": "PASSED",
+            "legacy_approval_validation": "FAILED_READY_REQUIREMENT",
+            "billing_before": "DISABLED_VERIFIED",
+            "selected_account_open": "TRUE_VERIFIED",
+            "billing_link": "EXIT_0_TRUE",
+            "billing_readback": "ENABLED_AND_EXACT_ACCOUNT_MATCH",
+            "recaptcha_api": "DISABLED_VERIFIED",
+            "key_listing": "SERVICE_DISABLED_NOT_VERIFIED",
+            "repository_intelligence": "DEGRADED_AFTER_ONE_REFRESH",
+            "application_compilation": "NOT_RUN_NO_APP_IMPLEMENTATION",
+            "unit_integration_browser": "NOT_RUN_NO_APP_IMPLEMENTATION",
+            "product_language": "NOT_APPLICABLE_NO_PRODUCT_UI_COPY_CHANGED",
+            "coordination": "VERIFIED_HUMAN_AUTHORIZATION_AND_PEER_SCOPE_ACKNOWLEDGMENTS",
+            "runtime_ledger": "UNAVAILABLE_AI_AGENT_KIT_NOT_IN_PATH"
+          },
+          "source_and_artifact_hashes": {
+            "docs/plans/recaptcha-risk-v1.md": "2fa1876985f892921af932774bab4b56e80905cb9b22fb64344218c1d23af30d",
+            "docs/plans/recaptcha-risk-v1-approval.md": "c7ad5018ec806fbf4a33092d10326599c63c8a6bf24550228493dccc4b846032",
+            "docs/evidence/recaptcha-risk-v1-s0-readiness.md": "74b7deb4d3b8c1d571e2d6fdd345a5a437d83a9404a095a106c7451f2f75f011",
+            "docs/evidence/recaptcha-risk-v1-completion.md": "e22c044a9a6e5b148c3c4677314b477959a6baaeff4a0c5ca36255710ee61e6e",
+            "apps/web/src/firebase.ts": "552c1f6f28455f6f2a27d57320c10743e35a1d7338dd5723ab57875d3cc5d27b",
+            "apps/web/src/features/community/shared.tsx": "36fb3b12c9a0898c47b2ad7cd6c17acd1fbc84fdfc7a9c0940a863afcdca0d7d",
+            "apps/web/src/features/community/api.ts": "3d77af5fef020e40a7c5b78c825de38e8aecaed1d3231709026da2c65fc39914",
+            ".ai/guards/repository-intelligence-gate.yaml": "cfd65996d19e4b14a9b4beb7a5577587dd8e8e3d65e046238d7a9810cdcb12f1",
+            ".ai/scripts/validate_implementation_approval.py": "54ff2a0850848de9a8eecc5b306766f2dd2f61980ea390e565b6ad9bb18d00bb"
+          },
+          "residual_risks": [
+            "USD5 is a constraint, not an installed Google hard cap.",
+            "Billing enabled on the existing shared production project; other Firebase usage is separate.",
+            "Concurrent WIP can invalidate source hashes after this checkpoint."
+          ],
+          "limitations": [
+            "Self-review only.",
+            "No live CAPTCHA/provider assessment or screen-reader evidence.",
+            "No app code, tests, deployment, PR or commit produced.",
+            "Actual billed cost and provider token usage unavailable."
+          ]
+        },
+        {
+          "schema_version": 2,
+          "task_id": "SATSCODE-RECAPTCHA-RISK-v1",
+          "scope": "Current standalone-proxy hardening/scenario authoring; full approved feature remains blocked",
+          "repository_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+          "reviewed_at_utc": "2026-10-13T02:39:50.229242+00:00",
+          "status": "BLOCKED",
+          "production_readiness": "NOT_READY",
+          "reviewer": "Root agent self-review; no independent reviewer or runtime receipt claimed",
+          "local_hardening_review": {
+            "status": "PASSED",
+            "fresh_cycle": "H6",
+            "dimensions": {
+              "requirement_match": {
+                "status": "PASSED",
+                "summary": "All local hardening acceptance delivered: 104 actionable scenarios, 29 executable proxy cases in three engines, fixed reproduced defects, fresh evidence/report; 75 future cases honestly NOT_RUN.",
+                "evidence_refs": [
+                  "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                  "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                  "docs/design/recaptcha-risk-v1-content-review.md",
+                  "docs/evidence/recaptcha-risk-v1-completion.md"
+                ]
+              },
+              "security": {
+                "status": "PASSED",
+                "summary": "No external Google/provider/business I/O in proxy; literal input, safe policy links, bounded pattern scan; no app auth/AppCheck/IAM/dependency changes or new project.",
+                "evidence_refs": [
+                  "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                  "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                  "docs/design/recaptcha-risk-v1-content-review.md",
+                  "docs/evidence/recaptcha-risk-v1-completion.md"
+                ]
+              },
+              "code_quality": {
+                "status": "PASSED",
+                "summary": "Focused strict compiler with repository flags, syntax, test discovery/config and lifecycle reviewed; current source/inventory/scenario mapping verified; bounded workers/timeouts and no automatic retries.",
+                "evidence_refs": [
+                  "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                  "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                  "docs/design/recaptcha-risk-v1-content-review.md",
+                  "docs/evidence/recaptcha-risk-v1-completion.md"
+                ]
+              },
+              "failure_paths": {
+                "status": "PASSED",
+                "summary": "Cancel/resubmit, in-flight/unknown outcome, error/expiry/offline/limited, unchecked acknowledgement, typed markup, repeated interruptions and hidden activation executed.",
+                "evidence_refs": [
+                  "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                  "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                  "docs/design/recaptcha-risk-v1-content-review.md",
+                  "docs/evidence/recaptcha-risk-v1-completion.md"
+                ]
+              },
+              "error_handling": {
+                "status": "PASSED",
+                "summary": "Unavailable/unknown/pending/success remain distinct; no invented receipt; environment/tool failures disclosed and corrected without hiding regression failures.",
+                "evidence_refs": [
+                  "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                  "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                  "docs/design/recaptcha-risk-v1-content-review.md",
+                  "docs/evidence/recaptcha-risk-v1-completion.md"
+                ]
+              },
+              "product_content": {
+                "status": "PASSED",
+                "summary": "Current 62-pair inventory, 11 states and eight-principle review; four regenerated images inspected. Claims restricted to proxy. Real Google/AT/native zoom gate explicitly NOT_RUN.",
+                "evidence_refs": [
+                  "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                  "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                  "docs/design/recaptcha-risk-v1-content-review.md",
+                  "docs/evidence/recaptcha-risk-v1-completion.md"
+                ]
+              },
+              "production_readiness": {
+                "status": "NOT_APPLICABLE",
+                "summary": "This passing subreview approves only the isolated design/test artifact boundary, with no deployment. Overall feature production readiness below is BLOCKED.",
+                "evidence_refs": [
+                  "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                  "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                  "docs/design/recaptcha-risk-v1-content-review.md",
+                  "docs/evidence/recaptcha-risk-v1-completion.md"
+                ]
+              },
+              "trade_offs": {
+                "status": "PASSED",
+                "summary": "Original approved blue design retained while peer brand work continues; no SDK/host certainty or server security inferred; actual shared app WIP and USD5 constraints preserved.",
+                "evidence_refs": [
+                  "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                  "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                  "docs/design/recaptcha-risk-v1-content-review.md",
+                  "docs/evidence/recaptcha-risk-v1-completion.md"
+                ]
+              }
+            },
+            "findings": [
+              {
+                "id": "P-CANCEL",
+                "severity": "HIGH",
+                "location": "docs/design/recaptcha-risk-v1.html:88",
+                "status": "FIXED_AND_VERIFIED",
+                "evidence": "Cancellation originally let Send immediately acknowledge success instead of retaining risk.",
+                "impact": "Misleading or inaccessible standalone design behavior; no deployed application vulnerability is asserted.",
+                "correction": "Preserve nextSubmitState across internal dismiss.",
+                "verified_by": [
+                  "RP02",
+                  "RP03"
+                ],
+                "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+              },
+              {
+                "id": "P-UNKNOWN",
+                "severity": "HIGH",
+                "location": "docs/design/recaptcha-risk-v1.html:92",
+                "status": "FIXED_AND_VERIFIED",
+                "evidence": "Unknown-result Check result originally manufactured success without a receipt.",
+                "impact": "Misleading or inaccessible standalone design behavior; no deployed application vulnerability is asserted.",
+                "correction": "Add recovering; only explicit reviewer success simulates a receipt.",
+                "verified_by": [
+                  "RP05",
+                  "RP06",
+                  "RP24"
+                ],
+                "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+              },
+              {
+                "id": "P-INFLIGHT",
+                "severity": "HIGH",
+                "location": "docs/design/recaptcha-risk-v1.html:88",
+                "status": "FIXED_AND_VERIFIED",
+                "evidence": "Dismissing sending lost its unresolved outcome and could permit a new success.",
+                "impact": "Misleading or inaccessible standalone design behavior; no deployed application vulnerability is asserted.",
+                "correction": "Persist unknown next intent for verifying/unknown/recovering.",
+                "verified_by": [
+                  "RP07"
+                ],
+                "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+              },
+              {
+                "id": "P-RESTRICTION",
+                "severity": "MEDIUM",
+                "location": "docs/design/recaptcha-risk-v1.html:97",
+                "status": "FIXED_AND_VERIFIED",
+                "evidence": "Back discarded limited/offline restriction.",
+                "impact": "Misleading or inaccessible standalone design behavior; no deployed application vulnerability is asserted.",
+                "correction": "Retain restriction and block hidden verification activation.",
+                "verified_by": [
+                  "RP08",
+                  "RP09",
+                  "RP26"
+                ],
+                "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+              },
+              {
+                "id": "P-ACK",
+                "severity": "MEDIUM",
+                "location": "docs/design/recaptcha-risk-v1.html:70",
+                "status": "FIXED_AND_VERIFIED",
+                "evidence": "Send ignored unchecked contribution acknowledgement.",
+                "impact": "Misleading or inaccessible standalone design behavior; no deployed application vulnerability is asserted.",
+                "correction": "Disable Send and check acknowledgement in handler; locale/theme never recheck it.",
+                "verified_by": [
+                  "RP13",
+                  "RP28"
+                ],
+                "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+              },
+              {
+                "id": "P-VIEWPORT",
+                "severity": "MEDIUM",
+                "location": "docs/design/recaptcha-risk-v1.html:13",
+                "status": "FIXED_AND_VERIFIED",
+                "evidence": "Fixed iframe minimum exceeded short landscape viewport.",
+                "impact": "Misleading or inaccessible standalone design behavior; no deployed application vulnerability is asserted.",
+                "correction": "Use remaining viewport flex height and scrollable bounded dialog.",
+                "verified_by": [
+                  "RP20",
+                  "RP25"
+                ],
+                "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+              },
+              {
+                "id": "P-FOCUS",
+                "severity": "MEDIUM",
+                "location": "docs/design/recaptcha-risk-v1.html:83",
+                "status": "FIXED_AND_VERIFIED",
+                "evidence": "Opening iframe modal/hidden verify did not consistently keep useful focus across engines.",
+                "impact": "Misleading or inaccessible standalone design behavior; no deployed application vulnerability is asserted.",
+                "correction": "Focus frame before showModal and pending heading after verify; checkbox fallback if Send disabled.",
+                "verified_by": [
+                  "RP14",
+                  "RP22",
+                  "RP27"
+                ],
+                "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+              },
+              {
+                "id": "P-RELOAD",
+                "severity": "LOW",
+                "location": "docs/design/recaptcha-risk-v1.html:87",
+                "status": "FIXED_AND_VERIFIED",
+                "evidence": "Firefox restored prior selector while tests/design expected initial challenge.",
+                "impact": "Misleading or inaccessible standalone design behavior; no deployed application vulnerability is asserted.",
+                "correction": "Explicit initial state reset on frame load.",
+                "verified_by": [
+                  "RP17",
+                  "RP29"
+                ],
+                "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+              },
+              {
+                "id": "T-WEBKIT",
+                "severity": "INFORMATIONAL",
+                "location": "tests/design/recaptcha-risk-v1.spec.ts:109",
+                "status": "FIXED_AND_VERIFIED",
+                "evidence": "Test assumed default macOS Tab reaches buttons; active-element probe and Apple docs disproved this.",
+                "impact": "Misleading or inaccessible standalone design behavior; no deployed application vulnerability is asserted.",
+                "correction": "Use Option-Tab on WebKit only; retain assertions.",
+                "verified_by": [
+                  "RP14"
+                ],
+                "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+              }
+            ],
+            "acceptance_progress_percent": 100,
+            "percentage_scope": "local scenario authoring and proxy hardening only"
+          },
+          "cycles": [
+            {
+              "id": "H1",
+              "kind": "executed_browser_cycle",
+              "scope": "standalone_design_proxy",
+              "status": "FAILED",
+              "stats": {
+                "startTime": "2026-10-13T02:13:25.758Z",
+                "duration": 18531.082000000002,
+                "expected": 0,
+                "skipped": 0,
+                "unexpected": 8,
+                "flaky": 0
+              },
+              "report_sha256_at_execution": "21033b4090878270129bc5d4a5bd335946e22f4716d7ada758b3fa9032e1f1e6",
+              "failed_cases": [
+                {
+                  "title": "RP02 cancel cannot turn a risky intent into low risk",
+                  "project": "chromium"
+                },
+                {
+                  "title": "RP05 check-result waits for an explicit simulated receipt outcome",
+                  "project": "chromium"
+                },
+                {
+                  "title": "RP07 dismiss an in-flight write recovers its unknown outcome",
+                  "project": "chromium"
+                },
+                {
+                  "title": "RP08 cancel preserves limited restriction",
+                  "project": "chromium"
+                },
+                {
+                  "title": "RP09 cancel preserves offline restriction",
+                  "project": "chromium"
+                },
+                {
+                  "title": "RP13 contribution acknowledgement is required before send",
+                  "project": "chromium"
+                },
+                {
+                  "title": "RP20 short landscape viewport keeps the modal within the visible iframe",
+                  "project": "chromium"
+                },
+                {
+                  "title": "RP22 a hidden verify button hands keyboard focus to the pending heading",
+                  "project": "chromium"
+                }
+              ],
+              "correction": "Preserve safe next intent on cancel/retry; distinguish recovering from success; require checkbox; fit iframe to available viewport; move focus from hidden verify."
+            },
+            {
+              "id": "H2",
+              "kind": "executed_browser_cycle",
+              "scope": "standalone_design_proxy",
+              "status": "FAILED",
+              "stats": {
+                "startTime": "2026-10-13T02:15:50.397Z",
+                "duration": 80386.303,
+                "expected": 72,
+                "skipped": 0,
+                "unexpected": 3,
+                "flaky": 0
+              },
+              "report_sha256_at_execution": "9e4cf9f8643a756b6baeccad370a57d34e7977021d5ad7e7576d41647ca69d60",
+              "failed_cases": [
+                {
+                  "title": "RP17 preview makes no external requests and policy links are safe",
+                  "project": "firefox"
+                },
+                {
+                  "title": "RP14 keyboard Escape restores send focus and preserves risky intent",
+                  "project": "webkit"
+                },
+                {
+                  "title": "RP22 a hidden verify button hands keyboard focus to the pending heading",
+                  "project": "webkit"
+                }
+              ],
+              "correction": "Deterministic initial selector after reload; explicitly activate preview frame and focus pending heading for mouse/keyboard differences."
+            },
+            {
+              "id": "H3",
+              "kind": "executed_browser_cycle",
+              "scope": "standalone_design_proxy",
+              "status": "FAILED",
+              "stats": {
+                "startTime": "2026-10-13T02:19:39.711Z",
+                "duration": 32081.22,
+                "expected": 20,
+                "skipped": 0,
+                "unexpected": 1,
+                "flaky": 0
+              },
+              "report_sha256_at_execution": "6877329340ffdbb4ec9e6afda3c47d430155f0b06696da9077c8cb6607017ea7",
+              "failed_cases": [
+                {
+                  "title": "RP14 keyboard Escape restores send focus and preserves risky intent",
+                  "project": "webkit"
+                }
+              ],
+              "correction": "Investigated actual WebKit active elements; corrected keyboard test to documented macOS Option-Tab, preserving every focus/Escape/resubmit assertion."
+            },
+            {
+              "id": "H4",
+              "kind": "executed_browser_cycle",
+              "scope": "standalone_design_proxy",
+              "status": "PASSED",
+              "stats": {
+                "startTime": "2026-10-13T02:24:10.951Z",
+                "duration": 2243.793,
+                "expected": 1,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "report_sha256_at_execution": "9bc68dcbaa444dd482c86b21dbb93edfa54aba473e44ae736270442ba9a82765",
+              "failed_cases": [],
+              "correction": "Affected WebKit test passed; no application workaround or disabled assertion."
+            },
+            {
+              "id": "H5",
+              "kind": "executed_full_regression",
+              "scope": "standalone_design_proxy",
+              "status": "PASSED",
+              "stats": {
+                "startTime": "2026-10-13T02:24:40.291Z",
+                "duration": 46265.667,
+                "expected": 87,
+                "skipped": 0,
+                "unexpected": 0,
+                "flaky": 0
+              },
+              "report_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+              "report_sha256_at_execution": "3c264ec64c503aec2cf798f170e5bf3ba57c9daf1b26950511a1659308d418cd",
+              "unique_cases": 29,
+              "layout_combinations": 528,
+              "axe_scans": 27,
+              "axe_violations": 0,
+              "axe_incomplete": [
+                "color-contrast in challenge/error/limited/unknown on each engine"
+              ],
+              "retries": 0
+            },
+            {
+              "id": "H6",
+              "kind": "fresh_final_self_review",
+              "scope": "current_local_hardening_boundary",
+              "status": "PASSED",
+              "reviewed_at_utc": "2026-10-13T02:39:50.229242+00:00",
+              "summary": "Re-read approved scope, complete current prototype/test execution paths, runner discovery, all catalog layers, current copy/in-context images, completion/report and evidence mapping. No known actionable local proxy defects within executed checks. Full feature remains blocked; no provider/application acceptance inferred."
+            }
+          ],
+          "dimensions": {
+            "requirement_match": {
+              "status": "BLOCKED",
+              "summary": "Local scenario/proxy request passed; complete feature still needs S0 plus app/backend/provider implementation and 75 currently NOT_RUN cases.",
+              "evidence_refs": [
+                "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                "docs/design/recaptcha-risk-v1-content-review.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "security": {
+              "status": "PASSED",
+              "summary": "No external Google/provider/business I/O in proxy; literal input, safe policy links, bounded pattern scan; no app auth/AppCheck/IAM/dependency changes or new project.",
+              "evidence_refs": [
+                "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                "docs/design/recaptcha-risk-v1-content-review.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "code_quality": {
+              "status": "PASSED",
+              "summary": "Focused strict compiler with repository flags, syntax, test discovery/config and lifecycle reviewed; current source/inventory/scenario mapping verified; bounded workers/timeouts and no automatic retries.",
+              "evidence_refs": [
+                "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                "docs/design/recaptcha-risk-v1-content-review.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "failure_paths": {
+              "status": "PASSED",
+              "summary": "Cancel/resubmit, in-flight/unknown outcome, error/expiry/offline/limited, unchecked acknowledgement, typed markup, repeated interruptions and hidden activation executed.",
+              "evidence_refs": [
+                "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                "docs/design/recaptcha-risk-v1-content-review.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "error_handling": {
+              "status": "PASSED",
+              "summary": "Unavailable/unknown/pending/success remain distinct; no invented receipt; environment/tool failures disclosed and corrected without hiding regression failures.",
+              "evidence_refs": [
+                "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                "docs/design/recaptcha-risk-v1-content-review.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "product_content": {
+              "status": "PASSED",
+              "summary": "Current 62-pair inventory, 11 states and eight-principle review; four regenerated images inspected. Claims restricted to proxy. Real Google/AT/native zoom gate explicitly NOT_RUN.",
+              "evidence_refs": [
+                "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                "docs/design/recaptcha-risk-v1-content-review.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "production_readiness": {
+              "status": "BLOCKED",
+              "summary": "Provider preflight API disabled, keys/allowance/real challenge host unverified, no backend integration, USD8 paid tier exceeds USD5 authority; legacy protected-edit guard also lacks READY receipt.",
+              "evidence_refs": [
+                "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                "docs/design/recaptcha-risk-v1-content-review.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            },
+            "trade_offs": {
+              "status": "PASSED",
+              "summary": "Original approved blue design retained while peer brand work continues; no SDK/host certainty or server security inferred; actual shared app WIP and USD5 constraints preserved.",
+              "evidence_refs": [
+                "docs/evidence/recaptcha-risk-v1-scenarios.json",
+                "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+                "docs/design/recaptcha-risk-v1-content-review.md",
+                "docs/evidence/recaptcha-risk-v1-completion.md"
+              ]
+            }
+          },
+          "findings": [
+            {
+              "id": "RISK-V1-S0",
+              "severity": "HIGH",
+              "location": "docs/plans/recaptcha-risk-v1.md:110",
+              "status": "OPEN_BLOCKED_EXTERNAL",
+              "evidence": "No real provider/native-dialog coexistence or manual challenge completion evidence.",
+              "production_impact": "An unverified overlay could prevent users from submitting.",
+              "correction": "Keep S0 gate; collect supported integration and accessibility evidence before S1 host integration.",
+              "ux_alias": "UX-F04",
+              "additional_evidence": "Official policy-button guide does not establish the complete host lifecycle needed to prove no flash/extra Send; disabled button can be re-enabled by SDK load. Real supported SDK/overlay/button/AT tests NOT_RUN.",
+              "additional_ref": "docs/evidence/recaptcha-risk-v1-ux-review.md"
+            },
+            {
+              "id": "RISK-V1-BUDGET",
+              "severity": "HIGH",
+              "location": "docs/evidence/recaptcha-risk-v1-s0-readiness.md",
+              "status": "OPEN_BLOCKED_EXTERNAL",
+              "evidence": "Owner ceiling USD5; official first paid tier USD8; shared free-allowance headroom and enforced controls unverified.",
+              "production_impact": "Live assessments could exceed explicit spend authority.",
+              "correction": "Keep assessment path inactive until admissible budget/allowance controls are verified or a concrete revised decision is approved."
+            },
+            {
+              "id": "RISK-V1-LEGACY-GATE",
+              "severity": "MEDIUM",
+              "location": ".ai/scripts/validate_implementation_approval.py:81",
+              "status": "OPEN_OUTSIDE_TASK_SCOPE",
+              "evidence": "Validator requires literal READY while repository-intelligence policy permits DEGRADED; current target validation exits1.",
+              "production_impact": "Protected edits lack a passing executable approval receipt.",
+              "correction": "Do not falsify READY or edit policy/tooling under this task; obtain genuine READY before protected implementation or have the policy owner reconcile the guard separately."
+            }
+          ],
+          "validation": {
+            "browser": {
+              "status": "PASSED",
+              "passed": 87,
+              "failed": 0,
+              "skipped": 0,
+              "flaky": 0,
+              "unique_proxy_cases": 29,
+              "engines": [
+                "chromium",
+                "firefox",
+                "webkit"
+              ],
+              "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+            },
+            "layout": {
+              "status": "PASSED",
+              "combinations": 528,
+              "short_landscape": "480x320"
+            },
+            "axe": {
+              "status": "PASSED_WITH_DISCLOSED_INCOMPLETE",
+              "scans": 27,
+              "violations": 0,
+              "scope": "dialog only",
+              "incomplete": "color-contrast in four states in each engine; no WCAG or full AT claim"
+            },
+            "typescript": {
+              "status": "PASSED",
+              "node": "22.22.2",
+              "typescript": "7.0.2",
+              "flags": "strict,noUncheckedIndexedAccess,noFallthroughCasesInSwitch,noUnusedLocals,noUnusedParameters,skipLibCheck,esModuleInterop,targetES2022,moduleESNext,moduleResolutionBundler,typesnode,libES2022/DOM/DOM.Iterable,ignoreConfig"
+            },
+            "javascript_syntax": "PASSED",
+            "copy_inventory": {
+              "status": "PASSED",
+              "pairs": 62,
+              "missing": 0,
+              "duplicate": 0,
+              "mismatch": 0
+            },
+            "scenario_catalog": {
+              "status": "PASSED",
+              "authored": 104,
+              "happy": 17,
+              "negative": 64,
+              "boundary": 23,
+              "PASSED_PROXY_ONLY": 29,
+              "NOT_RUN_APP_PROVIDER_OPERATIONS": 75
+            },
+            "secret_patterns": "PASSED_0_MATCHES_BOUNDED_PATTERNS_NOT_FULL_SECURITY_SCAN",
+            "approved_plan_hash": "UNCHANGED",
+            "test_discovery_isolation": "VERIFIED_VITEST_UNIT_ONLY_DEFAULT_PLAYWRIGHT_E2E_ONLY",
+            "repository_intelligence": "DEGRADED_CODEGRAPH_STALE_HEALTHY_COCOINDEX_STALE_FINAL_HEALTH_FAILED_ONE_REFRESH_ALREADY_RUN",
+            "application_provider_integration": "NOT_RUN_NOT_IMPLEMENTED_S0_BUDGET_BLOCKED",
+            "runtime_ledger": "UNAVAILABLE_AI_AGENT_KIT_NOT_IN_PATH"
+          },
+          "source_and_artifact_hashes": {
+            "docs/plans/recaptcha-risk-v1.md": "2fa1876985f892921af932774bab4b56e80905cb9b22fb64344218c1d23af30d",
+            "docs/plans/recaptcha-risk-v1-approval.md": "75febf100bd868b691329919b415c21ecb261eadbd02492ab23bc9a7db776323",
+            "docs/design/recaptcha-risk-v1.html": "2886dbe63e520ee2cc5f9ca9a99e693236bc4bb90bff617826c03f72a9a0d356",
+            "docs/design/recaptcha-risk-v1-content-inventory.json": "a35c9078b2834e9cf4982b693968342109e23d35108b62c071815a69ba91ea31",
+            "docs/design/recaptcha-risk-v1-content-review.md": "2b64e3b5b584d9174f445444f773c2091d65ae5f2f3640853a69a5a95b309ac8",
+            "docs/evidence/recaptcha-risk-v1-scenarios.json": "028e593268cde414bb03a1633ccae3ecec9cf0d0ffe8064760afdb1f66db0fb5",
+            "docs/evidence/recaptcha-risk-v1-hardening-tests.json": "3c264ec64c503aec2cf798f170e5bf3ba57c9daf1b26950511a1659308d418cd",
+            "docs/evidence/recaptcha-risk-v1-s0-readiness.md": "74b7deb4d3b8c1d571e2d6fdd345a5a437d83a9404a095a106c7451f2f75f011",
+            "docs/evidence/recaptcha-risk-v1-completion.md": "c649fef6ec70323197e54c861f839016fec1b51ccf797855b33ae51bc5b1829d",
+            "tests/design/recaptcha-risk-v1.spec.ts": "343a561aa7ed92c97a0b1dcf67edcfc7fc3c97a3b99b17ab4b2b66f500c61f18",
+            "tests/design/recaptcha-risk-v1.config.ts": "a349bd2c745ab9e601aa591c0c0fba4efead669c1febf2f038c9a34801e829ae",
+            "output/playwright/recaptcha-risk-v1/desktop-vi-light.png": "00cac640ad41753dfeffc63c280e8668ae1746cb3cb814fd9d5c3284315acd8b",
+            "output/playwright/recaptcha-risk-v1/mobile-vi-light.png": "7e9ef026fe0c7cbcd6fd1eb57cd848fe451ddb63d07de2522352128aebbc7cf6",
+            "output/playwright/recaptcha-risk-v1/mobile-en-dark.png": "50c6280dbec8307dd5824a418bc8ae6b1c525a0e3a91d23ea23644f5011d9c07",
+            "output/playwright/recaptcha-risk-v1/error-vi-light.png": "a36dfd2c7a5bce73a45e77a960fc824901b26f60a73eedf6bce1207fb934b6d1"
+          },
+          "reference_source_hashes": {
+            "apps/web/src/firebase.ts": "552c1f6f28455f6f2a27d57320c10743e35a1d7338dd5723ab57875d3cc5d27b",
+            "apps/web/src/features/community/api.ts": "3d77af5fef020e40a7c5b78c825de38e8aecaed1d3231709026da2c65fc39914",
+            "functions/src/community.ts": "e1e0d69d152f6b13025d183df07e5a110c43f85755760bd1defe3931f09b8daa",
+            "vitest.config.ts": "29b431c77dda2c0e612f42a4785e598036817af1f3c67c5c6e9f2a936b8aaa69",
+            "playwright.config.ts": "a0774e3514486ff8b6d1755369d612390d47d10b34877557af2782aea71d9560",
+            "tsconfig.json": "d7503d9135b936dc6fc4f5de3902e7392b5cca433cf953b3a195cb430ab8ac55"
+          },
+          "hash_boundary": "Current owned artifacts above only; review JSON excludes its own hash. Historical planning candidate remains historical. Shared reference sources may change concurrently and are not a full-system certification.",
+          "quality_profiles": [
+            "universal",
+            "typescript-javascript",
+            "web-app",
+            "visual-design",
+            "product-content",
+            "animation-motion"
+          ],
+          "git": {
+            "dirty_concurrent_worktree": true,
+            "task_files_uncommitted": true,
+            "commit_created": false,
+            "pr_created": false,
+            "deployment": false
+          },
+          "cost": {
+            "provider_reported_tokens": "Unavailable",
+            "api_equivalent_estimate": "Unavailable",
+            "actual_billed_cost": "Unavailable",
+            "paid_assessments_this_loop": 0,
+            "approved_recaptcha_usd_month": 5,
+            "constraint_not_installed_hard_cap": true
+          },
+          "residual_risks": [
+            "75 app/provider/operations scenarios are authored only, NOT_RUN.",
+            "Real Google top-layer/focus/visual/audio/AT/native zoom and SDK coexistence remain unverified.",
+            "Shared free allowance and budget enforcement not proved; live assessment path inactive.",
+            "Repository intelligence DEGRADED; legacy READY guard conflict unchanged.",
+            "Axe color-contrast incomplete in four states per engine; not a complete accessibility audit.",
+            "Concurrent app/brand WIP can invalidate reference observations; app integration must reuse finalized tokens."
+          ],
+          "limitations": [
+            "Self-review only, not independent review.",
+            "No backend/app integration, provider activation or deploy in this loop.",
+            "No runtime-ledger receipts; explicit file-based fallback.",
+            "No actual billed cost or token usage metadata.",
+            "No broad app build/test pass is claimed."
+          ],
+          "memory_candidates": "None",
+          "merge_recommendation": "BLOCKED_FOR_COMPLETE_FEATURE_LOCAL_ARTIFACTS_REVIEWED"
+        }
+      ],
+      "local_hardening_review": {
+        "status": "PASSED",
+        "fresh_cycle": "UX8",
+        "dimensions": {
+          "requirement_match": {
+            "status": "PASSED",
+            "summary": "Reviewed user-interruption journey, fixed three reproduced proxy issues, added seven regressions and ten future experience gates; 108 current browser passes. No promise of measured satisfaction.",
+            "evidence_refs": [
+              "docs/evidence/recaptcha-risk-v1-ux-review.md",
+              "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+              "docs/evidence/recaptcha-risk-v1-scenarios.json",
+              "docs/design/recaptcha-risk-v1-content-review.md",
+              "docs/evidence/recaptcha-risk-v1-completion.md"
+            ]
+          },
+          "security": {
+            "status": "PASSED",
+            "summary": "Lookup does not send/acknowledge a contribution; fresh Send still requires acknowledgement. Literal input and safe links preserved. No auth/AppCheck/quota/provider/dependency or project mutation.",
+            "evidence_refs": [
+              "docs/evidence/recaptcha-risk-v1-ux-review.md",
+              "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+              "docs/evidence/recaptcha-risk-v1-scenarios.json",
+              "docs/design/recaptcha-risk-v1-content-review.md",
+              "docs/evidence/recaptcha-risk-v1-completion.md"
+            ]
+          },
+          "code_quality": {
+            "status": "PASSED",
+            "summary": "Focused strict TS after final config edit, JS syntax, source/inventory and scenario mapping; bounded single worker, original assertions/timeouts/retries. Actual owned execution paths and discovery isolation reviewed.",
+            "evidence_refs": [
+              "docs/evidence/recaptcha-risk-v1-ux-review.md",
+              "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+              "docs/evidence/recaptcha-risk-v1-scenarios.json",
+              "docs/design/recaptcha-risk-v1-content-review.md",
+              "docs/evidence/recaptcha-risk-v1-completion.md"
+            ]
+          },
+          "failure_paths": {
+            "status": "PASSED",
+            "summary": "State headings, unknown/pending recovery, unchecked acknowledgement, passive editing after cancel, repeated Verify activation and all prior adverse-state regressions executed across engines.",
+            "evidence_refs": [
+              "docs/evidence/recaptcha-risk-v1-ux-review.md",
+              "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+              "docs/evidence/recaptcha-risk-v1-scenarios.json",
+              "docs/design/recaptcha-risk-v1-content-review.md",
+              "docs/evidence/recaptcha-risk-v1-completion.md"
+            ]
+          },
+          "error_handling": {
+            "status": "PASSED",
+            "summary": "No false success/new submission on lookup; useful focus and draft preserved. Earlier timeout run retained and isolated retested; no sole environment-cause claim.",
+            "evidence_refs": [
+              "docs/evidence/recaptcha-risk-v1-ux-review.md",
+              "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+              "docs/evidence/recaptcha-risk-v1-scenarios.json",
+              "docs/design/recaptcha-risk-v1-content-review.md",
+              "docs/evidence/recaptcha-risk-v1-completion.md"
+            ]
+          },
+          "product_content": {
+            "status": "PASSED",
+            "summary": "62 exact localized pairs with changed usage tracked, correct five failure headings and lookup CTA; current eight-principle review, rendered assertions and four current images. Real AT/native zoom/provider gates remain NOT_RUN.",
+            "evidence_refs": [
+              "docs/evidence/recaptcha-risk-v1-ux-review.md",
+              "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+              "docs/evidence/recaptcha-risk-v1-scenarios.json",
+              "docs/design/recaptcha-risk-v1-content-review.md",
+              "docs/evidence/recaptcha-risk-v1-completion.md"
+            ]
+          },
+          "production_readiness": {
+            "status": "NOT_APPLICABLE",
+            "summary": "Passing local subreview covers only the standalone design/test artifact, with no release. Complete-feature readiness below remains BLOCKED.",
+            "evidence_refs": [
+              "docs/evidence/recaptcha-risk-v1-ux-review.md",
+              "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+              "docs/evidence/recaptcha-risk-v1-scenarios.json",
+              "docs/design/recaptcha-risk-v1-content-review.md",
+              "docs/evidence/recaptcha-risk-v1-completion.md"
+            ]
+          },
+          "trade_offs": {
+            "status": "PASSED",
+            "summary": "Reduces one recovery click and unrelated acknowledgement without creating a permanent CAPTCHA bypass. True silent-pass, latency, flash/lifecycle and user satisfaction require live implementation evidence; one-worker suite reduces shared load.",
+            "evidence_refs": [
+              "docs/evidence/recaptcha-risk-v1-ux-review.md",
+              "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+              "docs/evidence/recaptcha-risk-v1-scenarios.json",
+              "docs/design/recaptcha-risk-v1-content-review.md",
+              "docs/evidence/recaptcha-risk-v1-completion.md"
+            ]
+          }
+        },
+        "findings": [
+          {
+            "id": "UX-HEADING",
+            "severity": "MEDIUM",
+            "location": "docs/design/recaptcha-risk-v1.html:73",
+            "status": "FIXED_AND_VERIFIED",
+            "evidence": "UX1/RP30 reproduced generic verification heading for offline/limited/error/expired/unknown.",
+            "impact": "Misleading design feedback could cause unnecessary re-verification attempts; no deployed defect asserted.",
+            "correction": "Reuse accurate localized state labels.",
+            "verified_by": [
+              "RP30"
+            ],
+            "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+          },
+          {
+            "id": "UX-RECOVERY-CLICK",
+            "severity": "MEDIUM",
+            "location": "docs/design/recaptcha-risk-v1.html:71",
+            "status": "FIXED_AND_VERIFIED",
+            "evidence": "UX1/RP31/RP35 reproduced Send label and extra recovery click after dismiss.",
+            "impact": "Redundant action and uncertainty about whether another contribution is sent.",
+            "correction": "Check result form CTA enters recovering directly; preserve no-success/no-new-submit invariant.",
+            "verified_by": [
+              "RP06",
+              "RP07",
+              "RP31",
+              "RP35"
+            ],
+            "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+          },
+          {
+            "id": "UX-LOOKUP-ACK",
+            "severity": "MEDIUM",
+            "location": "docs/design/recaptcha-risk-v1.html:70",
+            "status": "FIXED_AND_VERIFIED",
+            "evidence": "UX3/RP36 reproduced disabled lookup after checkbox unchecked.",
+            "impact": "Unrelated acknowledgement requirement blocks safe old-result recovery.",
+            "correction": "Enable lookup without rechecking acknowledgement; new Send remains disabled until checked.",
+            "verified_by": [
+              "RP13",
+              "RP27",
+              "RP28",
+              "RP36"
+            ],
+            "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+          },
+          {
+            "id": "UX-TEST-LOAD",
+            "severity": "INFORMATIONAL",
+            "location": "tests/design/recaptcha-risk-v1.config.ts:12",
+            "status": "VERIFIED_MITIGATION",
+            "evidence": "UX5 had4 Firefox timeouts; UX6 affected4 and UX7 full108 passed at one worker with unchanged deadlines/assertions. High load observed; sole cause unproved.",
+            "impact": "A concurrent browser run could starve local validation; not evidence of production UI latency.",
+            "correction": "Bound only this suite to1 worker; preserve all executed failure history.",
+            "verified_by": [
+              "UX6",
+              "UX7"
+            ],
+            "verification_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+          }
+        ],
+        "acceptance_progress_percent": 100,
+        "percentage_scope": "bounded local UX review/fixes, not full feature or measured user satisfaction"
+      },
+      "cycles": [
+        {
+          "id": "UX1",
+          "kind": "executed_browser_cycle",
+          "scope": "standalone_design_proxy",
+          "status": "FAILED",
+          "stats": {
+            "startTime": "2026-10-13T02:53:39.675Z",
+            "duration": 7035.781,
+            "expected": 0,
+            "skipped": 0,
+            "unexpected": 3,
+            "flaky": 0
+          },
+          "report_sha256_at_execution": "9f623595c6aaf7fe846b6348c719dd0610ad4bc305dad83781e2c16a8ad1694a",
+          "failed_cases": [
+            {
+              "title": "RP30 failure headings explain the actual state instead of demanding verification",
+              "project": "chromium",
+              "status": "unexpected"
+            },
+            {
+              "title": "RP31 returning to an unresolved result takes one explicit recovery click",
+              "project": "chromium",
+              "status": "unexpected"
+            },
+            {
+              "title": "RP35 recovery CTA survives locale changes without losing the edited draft",
+              "project": "chromium",
+              "status": "unexpected"
+            }
+          ],
+          "correction": "Use correct failure headings and one-click check-result CTA; do not manufacture acknowledgement."
+        },
+        {
+          "id": "UX2",
+          "kind": "executed_browser_cycle",
+          "scope": "standalone_design_proxy",
+          "status": "PASSED",
+          "stats": {
+            "startTime": "2026-10-13T02:54:33.086Z",
+            "duration": 17041.731,
+            "expected": 27,
+            "skipped": 0,
+            "unexpected": 0,
+            "flaky": 0
+          },
+          "report_sha256_at_execution": "3b47c4866c9a63ac0cc6ea80996526348976f1705a8cd82acf21cee7f5bbf4cc",
+          "failed_cases": [],
+          "correction": "Affected 27 tests passed; further review found old-result lookup unnecessarily gated by checkbox."
+        },
+        {
+          "id": "UX3",
+          "kind": "executed_browser_cycle",
+          "scope": "standalone_design_proxy",
+          "status": "FAILED",
+          "stats": {
+            "startTime": "2026-10-13T02:55:37.230Z",
+            "duration": 6187.767,
+            "expected": 0,
+            "skipped": 0,
+            "unexpected": 1,
+            "flaky": 0
+          },
+          "report_sha256_at_execution": "b2ab47991c18f484f870b8e3f2d027c9a1bb885b354509711cbb5570ab7de8c1",
+          "failed_cases": [
+            {
+              "title": "RP36 checking an old result does not require acknowledging a new contribution",
+              "project": "chromium",
+              "status": "unexpected"
+            }
+          ],
+          "correction": "Allow lookup without a new acknowledgement; preserve disabled new Send and checkbox state."
+        },
+        {
+          "id": "UX4",
+          "kind": "executed_browser_cycle",
+          "scope": "standalone_design_proxy",
+          "status": "PASSED",
+          "stats": {
+            "startTime": "2026-10-13T02:56:27.254Z",
+            "duration": 13542.663,
+            "expected": 18,
+            "skipped": 0,
+            "unexpected": 0,
+            "flaky": 0
+          },
+          "report_sha256_at_execution": "f73ec351a89901c3c26817d062171755aae3c69f955492670a9fa5a27eae8cc4",
+          "failed_cases": [],
+          "correction": "Affected 18 tests passed; keep no-send/no-success/focus assertions."
+        },
+        {
+          "id": "UX5",
+          "kind": "executed_browser_cycle",
+          "scope": "standalone_design_proxy",
+          "status": "FAILED",
+          "stats": {
+            "startTime": "2026-10-13T02:58:12.972Z",
+            "duration": 390582.969,
+            "expected": 104,
+            "skipped": 0,
+            "unexpected": 4,
+            "flaky": 0
+          },
+          "report_sha256_at_execution": "847f99f950f572e92bee0b1b8e334e840296ebf7b28018fe12a0f9c2325170a9",
+          "failed_cases": [
+            {
+              "title": "RP21 axe checks every rendered modal state",
+              "project": "firefox",
+              "status": "unexpected"
+            },
+            {
+              "title": "RP22 a hidden verify button hands keyboard focus to the pending heading",
+              "project": "firefox",
+              "status": "unexpected"
+            },
+            {
+              "title": "RP23 repeated cancel/reopen does not erase draft or create duplicate modal nodes",
+              "project": "firefox",
+              "status": "unexpected"
+            },
+            {
+              "title": "RP25 responsive VI/EN light/dark states and viewport bounds",
+              "project": "firefox",
+              "status": "unexpected"
+            }
+          ],
+          "correction": "Retain four Firefox timeouts as failed evidence. Observed high workstation load; do not claim a proved sole cause. Re-run affected cases with one worker and unchanged deadlines/assertions."
+        },
+        {
+          "id": "UX6",
+          "kind": "executed_browser_cycle",
+          "scope": "standalone_design_proxy",
+          "status": "PASSED",
+          "stats": {
+            "startTime": "2026-10-13T03:06:15.738Z",
+            "duration": 51829.36,
+            "expected": 4,
+            "skipped": 0,
+            "unexpected": 0,
+            "flaky": 0
+          },
+          "report_sha256_at_execution": "8fd277b779e69419f8b0fe169cb477e871d4910e156ca9be4a40e1eb89c00727",
+          "failed_cases": [],
+          "correction": "All affected4 passed at one worker. Bound task config to one worker; do not alter timeout, assertion, retries or engine coverage."
+        },
+        {
+          "id": "UX7",
+          "kind": "executed_full_regression",
+          "scope": "standalone_design_proxy",
+          "status": "PASSED",
+          "stats": {
+            "startTime": "2026-10-13T03:08:11.518Z",
+            "duration": 87185.10200000001,
+            "expected": 108,
+            "skipped": 0,
+            "unexpected": 0,
+            "flaky": 0
+          },
+          "report_ref": "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+          "report_sha256_at_execution": "7b02e89ed3cca0c784bcc479291cbbbd71db5adcc3e423cefd373caedad7674c",
+          "unique_cases": 36,
+          "layout_combinations": 528,
+          "axe_scans": 27,
+          "axe_violations": 0,
+          "worker_count": 1,
+          "retries": 0
+        },
+        {
+          "id": "UX8",
+          "kind": "fresh_final_self_review",
+          "scope": "current_local_ux_hardening_boundary",
+          "status": "PASSED",
+          "reviewed_at_utc": "2026-10-13T03:19:02.077186+00:00",
+          "summary": "Actual source/test/config and all current artifacts re-read; requirement/security/quality/failure/error/content/trade-off dimensions reviewed. Three friction findings fixed and verified, all prior local regressions pass. No known actionable local defect within executed boundary. Feature remains blocked at S0/budget/implementation and real UX gates."
+        }
+      ],
+      "dimensions": {
+        "requirement_match": {
+          "status": "BLOCKED",
+          "summary": "Local UX review/fixes passed; production protection implementation and 75 backend/provider/operations cases remain unexecuted. Ten experience gates are acceptance contracts, not live passes.",
+          "evidence_refs": [
+            "docs/evidence/recaptcha-risk-v1-ux-review.md",
+            "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+            "docs/evidence/recaptcha-risk-v1-scenarios.json",
+            "docs/design/recaptcha-risk-v1-content-review.md",
+            "docs/evidence/recaptcha-risk-v1-completion.md"
+          ]
+        },
+        "security": {
+          "status": "PASSED",
+          "summary": "Lookup does not send/acknowledge a contribution; fresh Send still requires acknowledgement. Literal input and safe links preserved. No auth/AppCheck/quota/provider/dependency or project mutation.",
+          "evidence_refs": [
+            "docs/evidence/recaptcha-risk-v1-ux-review.md",
+            "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+            "docs/evidence/recaptcha-risk-v1-scenarios.json",
+            "docs/design/recaptcha-risk-v1-content-review.md",
+            "docs/evidence/recaptcha-risk-v1-completion.md"
+          ]
+        },
+        "code_quality": {
+          "status": "PASSED",
+          "summary": "Focused strict TS after final config edit, JS syntax, source/inventory and scenario mapping; bounded single worker, original assertions/timeouts/retries. Actual owned execution paths and discovery isolation reviewed.",
+          "evidence_refs": [
+            "docs/evidence/recaptcha-risk-v1-ux-review.md",
+            "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+            "docs/evidence/recaptcha-risk-v1-scenarios.json",
+            "docs/design/recaptcha-risk-v1-content-review.md",
+            "docs/evidence/recaptcha-risk-v1-completion.md"
+          ]
+        },
+        "failure_paths": {
+          "status": "PASSED",
+          "summary": "State headings, unknown/pending recovery, unchecked acknowledgement, passive editing after cancel, repeated Verify activation and all prior adverse-state regressions executed across engines.",
+          "evidence_refs": [
+            "docs/evidence/recaptcha-risk-v1-ux-review.md",
+            "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+            "docs/evidence/recaptcha-risk-v1-scenarios.json",
+            "docs/design/recaptcha-risk-v1-content-review.md",
+            "docs/evidence/recaptcha-risk-v1-completion.md"
+          ]
+        },
+        "error_handling": {
+          "status": "PASSED",
+          "summary": "No false success/new submission on lookup; useful focus and draft preserved. Earlier timeout run retained and isolated retested; no sole environment-cause claim.",
+          "evidence_refs": [
+            "docs/evidence/recaptcha-risk-v1-ux-review.md",
+            "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+            "docs/evidence/recaptcha-risk-v1-scenarios.json",
+            "docs/design/recaptcha-risk-v1-content-review.md",
+            "docs/evidence/recaptcha-risk-v1-completion.md"
+          ]
+        },
+        "product_content": {
+          "status": "PASSED",
+          "summary": "62 exact localized pairs with changed usage tracked, correct five failure headings and lookup CTA; current eight-principle review, rendered assertions and four current images. Real AT/native zoom/provider gates remain NOT_RUN.",
+          "evidence_refs": [
+            "docs/evidence/recaptcha-risk-v1-ux-review.md",
+            "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+            "docs/evidence/recaptcha-risk-v1-scenarios.json",
+            "docs/design/recaptcha-risk-v1-content-review.md",
+            "docs/evidence/recaptcha-risk-v1-completion.md"
+          ]
+        },
+        "production_readiness": {
+          "status": "BLOCKED",
+          "summary": "Existing S0 and budget/legacy gate blockers remain. Real Google SDK lifecycle, overlay/button behavior, false positives/latency/AT and backend receipts are unverified.",
+          "evidence_refs": [
+            "docs/evidence/recaptcha-risk-v1-ux-review.md",
+            "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+            "docs/evidence/recaptcha-risk-v1-scenarios.json",
+            "docs/design/recaptcha-risk-v1-content-review.md",
+            "docs/evidence/recaptcha-risk-v1-completion.md"
+          ]
+        },
+        "trade_offs": {
+          "status": "PASSED",
+          "summary": "Reduces one recovery click and unrelated acknowledgement without creating a permanent CAPTCHA bypass. True silent-pass, latency, flash/lifecycle and user satisfaction require live implementation evidence; one-worker suite reduces shared load.",
+          "evidence_refs": [
+            "docs/evidence/recaptcha-risk-v1-ux-review.md",
+            "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+            "docs/evidence/recaptcha-risk-v1-scenarios.json",
+            "docs/design/recaptcha-risk-v1-content-review.md",
+            "docs/evidence/recaptcha-risk-v1-completion.md"
+          ]
+        }
+      },
+      "findings": [
+        {
+          "id": "RISK-V1-S0",
+          "severity": "HIGH",
+          "location": "docs/plans/recaptcha-risk-v1.md:110",
+          "status": "OPEN_BLOCKED_EXTERNAL",
+          "evidence": "No real provider/native-dialog coexistence or manual challenge completion evidence.",
+          "production_impact": "An unverified overlay could prevent users from submitting.",
+          "correction": "Keep S0 gate; collect supported integration and accessibility evidence before S1 host integration.",
+          "ux_alias": "UX-F04",
+          "additional_evidence": "Official policy-button guide does not establish the complete host lifecycle needed to prove no flash/extra Send; disabled button can be re-enabled by SDK load. Real supported SDK/overlay/button/AT tests NOT_RUN.",
+          "additional_ref": "docs/evidence/recaptcha-risk-v1-ux-review.md"
+        },
+        {
+          "id": "RISK-V1-BUDGET",
+          "severity": "HIGH",
+          "location": "docs/evidence/recaptcha-risk-v1-s0-readiness.md",
+          "status": "OPEN_BLOCKED_EXTERNAL",
+          "evidence": "Owner ceiling USD5; official first paid tier USD8; shared free-allowance headroom and enforced controls unverified.",
+          "production_impact": "Live assessments could exceed explicit spend authority.",
+          "correction": "Keep assessment path inactive until admissible budget/allowance controls are verified or a concrete revised decision is approved."
+        },
+        {
+          "id": "RISK-V1-LEGACY-GATE",
+          "severity": "MEDIUM",
+          "location": ".ai/scripts/validate_implementation_approval.py:81",
+          "status": "OPEN_OUTSIDE_TASK_SCOPE",
+          "evidence": "Validator requires literal READY while repository-intelligence policy permits DEGRADED; current target validation exits1.",
+          "production_impact": "Protected edits lack a passing executable approval receipt.",
+          "correction": "Do not falsify READY or edit policy/tooling under this task; obtain genuine READY before protected implementation or have the policy owner reconcile the guard separately."
+        }
+      ],
+      "validation": {
+        "browser": {
+          "status": "PASSED",
+          "passed": 108,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retries": 0,
+          "worker_count": 1,
+          "unique_proxy_cases": 36,
+          "engines": [
+            "chromium",
+            "firefox",
+            "webkit"
+          ],
+          "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+        },
+        "layout": {
+          "status": "PASSED",
+          "combinations": 528,
+          "short_landscape": "480x320"
+        },
+        "axe": {
+          "status": "PASSED_WITH_DISCLOSED_INCOMPLETE",
+          "scans": 27,
+          "violations": 0,
+          "scope": "dialog only",
+          "incomplete": "color-contrast in four states in each engine; no WCAG or full AT claim"
+        },
+        "typescript": {
+          "status": "PASSED",
+          "node": "22.22.2",
+          "typescript": "7.0.2",
+          "flags": "strict,noUncheckedIndexedAccess,noFallthroughCasesInSwitch,noUnusedLocals,noUnusedParameters,skipLibCheck,esModuleInterop,targetES2022,moduleESNext,moduleResolutionBundler,typesnode,libES2022/DOM/DOM.Iterable,ignoreConfig",
+          "rerun_after_final_config_edit": true
+        },
+        "javascript_syntax": "PASSED",
+        "copy_inventory": {
+          "status": "PASSED",
+          "pairs": 62,
+          "missing": 0,
+          "duplicate": 0,
+          "mismatch": 0,
+          "new_values": 0,
+          "changed_usage": "five state headings plus check-result form CTA"
+        },
+        "scenario_catalog": {
+          "status": "PASSED",
+          "authored": 111,
+          "happy": 20,
+          "negative": 68,
+          "boundary": 23,
+          "PASSED_PROXY_ONLY": 36,
+          "NOT_RUN_APP_PROVIDER_OPERATIONS": 75,
+          "experience_gates_authored_not_live_passes": 10
+        },
+        "secret_patterns": "PASSED_0_MATCHES_BOUNDED_PATTERNS_NOT_FULL_SECURITY_SCAN",
+        "approved_plan_hash": "UNCHANGED",
+        "test_discovery_isolation": "VERIFIED_VITEST_UNIT_ONLY_DEFAULT_PLAYWRIGHT_E2E_ONLY",
+        "repository_intelligence": "DEGRADED_CODEGRAPH_STALE_HEALTHY_COCOINDEX_STALE_FINAL_HEALTH_FAILED_ONE_REFRESH_ALREADY_RUN",
+        "application_provider_integration": "NOT_RUN_NOT_IMPLEMENTED_S0_BUDGET_BLOCKED",
+        "runtime_ledger": "UNAVAILABLE_AI_AGENT_KIT_NOT_IN_PATH",
+        "coordination": "HUMAN_SYNC_AUTHORITY_PREVIOUSLY_VERIFIED; current coordinator notified all browser work ended, no shared frontend/emulator/backend touched; no further heavy suite scheduled"
+      },
+      "source_and_artifact_hashes": {
+        "docs/plans/recaptcha-risk-v1.md": "2fa1876985f892921af932774bab4b56e80905cb9b22fb64344218c1d23af30d",
+        "docs/plans/recaptcha-risk-v1-approval.md": "bc35748d5117614b01aae92af253006d4907db908ab4a8897a4fa222d4e78849",
+        "docs/design/recaptcha-risk-v1.html": "7e99da0fd944dcc59b8ebbceb8346fd2ff12fb005f1f48a4b522fe5fc3d7b91a",
+        "docs/design/recaptcha-risk-v1-content-inventory.json": "289f392459a2ddc5bf92beb905f66bea6687c1d0ce38d149fe0b16418a3502d8",
+        "docs/design/recaptcha-risk-v1-content-review.md": "47f1dab7356c271b698b0b98c8fc8968eec9f2b220abd53f0955423308ba6462",
+        "docs/evidence/recaptcha-risk-v1-scenarios.json": "3a8bcad4ad34533fcb51daa11c12cc6d29a3cfdf2efe390a3c7e40f362ab5379",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json": "7b02e89ed3cca0c784bcc479291cbbbd71db5adcc3e423cefd373caedad7674c",
+        "docs/evidence/recaptcha-risk-v1-s0-readiness.md": "74b7deb4d3b8c1d571e2d6fdd345a5a437d83a9404a095a106c7451f2f75f011",
+        "docs/evidence/recaptcha-risk-v1-completion.md": "2ba135cf96c38396a79f6e4a97aa0d82ceecbc50d3be32bb57fd2de99e57b001",
+        "tests/design/recaptcha-risk-v1.spec.ts": "5e2ef514cbb477dc1cde94c1857392c82b49793ad7f67973a5ba98ad2ab0e59e",
+        "tests/design/recaptcha-risk-v1.config.ts": "f06347ca7c1a2f42a26e208a8e4a39009bbbd5e265326133e6cda9d5e596c1bd",
+        "output/playwright/recaptcha-risk-v1/desktop-vi-light.png": "00cac640ad41753dfeffc63c280e8668ae1746cb3cb814fd9d5c3284315acd8b",
+        "output/playwright/recaptcha-risk-v1/mobile-vi-light.png": "ad5b9fc684abbb6ec02de664ba0ca4cc278824799ac68a2ee5f9a4cb1f9ceea6",
+        "output/playwright/recaptcha-risk-v1/mobile-en-dark.png": "0ba07ea30d7e6aa37e3192298f3e15e6000f531c4c5d312336db7adb5d94e28e",
+        "output/playwright/recaptcha-risk-v1/error-vi-light.png": "ae69fefdc4d65d61d1f9a2c1b507be5118d2f99e171ee9cffe633709acd5f876",
+        "docs/evidence/recaptcha-risk-v1-ux-review.md": "5406e61a84c92c8fd92ffb98ba683aff860c2d7812afc409cd015848a3cbeb30"
+      },
+      "reference_source_hashes": {
+        "apps/web/src/firebase.ts": "552c1f6f28455f6f2a27d57320c10743e35a1d7338dd5723ab57875d3cc5d27b",
+        "apps/web/src/features/community/api.ts": "3d77af5fef020e40a7c5b78c825de38e8aecaed1d3231709026da2c65fc39914",
+        "functions/src/community.ts": "e1e0d69d152f6b13025d183df07e5a110c43f85755760bd1defe3931f09b8daa",
+        "vitest.config.ts": "29b431c77dda2c0e612f42a4785e598036817af1f3c67c5c6e9f2a936b8aaa69",
+        "playwright.config.ts": "a0774e3514486ff8b6d1755369d612390d47d10b34877557af2782aea71d9560",
+        "tsconfig.json": "d7503d9135b936dc6fc4f5de3902e7392b5cca433cf953b3a195cb430ab8ac55"
+      },
+      "reference_source_status": "Historical app reference hashes only; concurrent peer WIP not certified. This review certifies current owned hashes, not complete shared source.",
+      "hash_boundary": "Review excludes its own hash; prior planning/hardening checkpoints remain historical after current source changes.",
+      "quality_profiles": [
+        "universal",
+        "typescript-javascript",
+        "web-app",
+        "visual-design",
+        "product-content",
+        "animation-motion"
+      ],
+      "git": {
+        "dirty_concurrent_worktree": true,
+        "task_files_uncommitted": true,
+        "commit_created": false,
+        "pr_created": false,
+        "deployment": false
+      },
+      "cost": {
+        "provider_reported_tokens": "Unavailable",
+        "api_equivalent_estimate": "Unavailable",
+        "actual_billed_cost": "Unavailable",
+        "paid_assessments_this_loop": 0,
+        "approved_recaptcha_usd_month": 5,
+        "constraint_not_installed_hard_cap": true
+      },
+      "residual_risks": [
+        "75 app/provider/operations scenarios are authored only, NOT_RUN.",
+        "Real Google top-layer/focus/visual/audio/AT/native zoom and SDK coexistence remain unverified.",
+        "Shared free allowance and budget enforcement not proved; live assessment path inactive.",
+        "Repository intelligence DEGRADED; legacy READY guard conflict unchanged.",
+        "Axe color-contrast incomplete in four states per engine; not a complete accessibility audit.",
+        "Concurrent app/brand WIP can invalidate reference observations; app integration must reuse finalized tokens.",
+        "UX-F04 aliases S0: no measured Google flash/frequency/latency, true silent-pass, button lifecycle or satisfaction evidence.",
+        "Four timeouts in earlier full run are retained; one-worker reruns pass without weakened checks."
+      ],
+      "limitations": [
+        "Self-review only, not independent review.",
+        "No backend/app integration, provider activation or deploy in this loop.",
+        "No runtime-ledger receipts; explicit file-based fallback.",
+        "No actual billed cost or token usage metadata.",
+        "No broad app build/test pass is claimed."
+      ],
+      "memory_candidates": "None",
+      "merge_recommendation": "BLOCKED_FOR_COMPLETE_FEATURE_CURRENT_LOCAL_UX_ARTIFACTS_REVIEWED"
+    }
+  },
+  "current_cycles": [
+    {
+      "id": "S0-01",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-02",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-03",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-04",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-05",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-06",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-07",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-08",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-09",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-10",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-11",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-12",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    },
+    {
+      "id": "S0-13",
+      "source": "docs/evidence/recaptcha-risk-v1-completion.md#current-google-s0-continuation"
+    }
+  ],
+  "validation": {
+    "browser": {
+      "startTime": "2026-10-13T05:07:00.032Z",
+      "duration": 63722.566,
+      "expected": 111,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "unique_proxy_tests": 37,
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "workers": 1,
+    "retries": 0,
+    "guards": {
+      "passed": 10,
+      "failed": 0,
+      "duration_seconds": 0.543,
+      "provider_io": "stubbed",
+      "resource_warnings": "errors"
+    },
+    "focused_strict_typescript": "PASSED_EXIT0",
+    "html_js_python_syntax": "PASSED",
+    "customer_copy_pairs": 62,
+    "operator_strings": 68,
+    "operator_diagnostic_definitions": 17,
+    "scenario_catalog": {
+      "authored": 112,
+      "happy": 20,
+      "negative": 68,
+      "boundary": 24,
+      "proxy_passed": 37,
+      "full_cases_not_complete": 75
+    },
+    "live_evidence": "docs/evidence/recaptcha-risk-v1-live-s0.json",
+    "repository_intelligence": {
+      "startup": "READY_CURRENT_HEALTHY_REFRESHED",
+      "startup_approval_validator": "PASSED",
+      "latest": "DEGRADED_BOTH_STALE_HEALTHY_AFTER_ARTIFACT_WRITES"
+    },
+    "no_new_google_calls_after_harness_cleanup_fixes": true
+  },
+  "source_and_artifact_hashes": {
+    "docs/design/recaptcha-risk-v1-content-inventory.json": "c0128625a4bb6162e639a46b834281c2d6928971a9b427863aa94fd858e3cd5e",
+    "docs/design/recaptcha-risk-v1-content-review.md": "889f31aebd44ca25cd38136303259f4d1494ca6ca1ef769673700a24c520e067",
+    "docs/design/recaptcha-risk-v1-s0-appcheck.js": "467ea5af60b3ac6559b4b39b4f723d91417c3eb8ad5f254b8ba5b1063c019b01",
+    "docs/design/recaptcha-risk-v1-s0-guards.py": "1cfc69162ecf3031910f877f27e1017b1a6e0d01bafb1df3301dc5d9ae957d08",
+    "docs/design/recaptcha-risk-v1-s0-policy.html": "bfe37ebd8a5cf9553d8d6441956204033337fb65fe3d9dfa42d552cc9249508a",
+    "docs/design/recaptcha-risk-v1-s0-server.py": "fa13ad1aa6116ee7d0482c323485b50ff479fb0cd68b8e58cc772ca0ad3faba0",
+    "docs/design/recaptcha-risk-v1-s0-verifier.cjs": "8e3eef5c5daa2f64de6ea6adec6f02add4216b42a121aa96fff2c67fa7065e59",
+    "docs/design/recaptcha-risk-v1-s0.html": "335c18b29b4c405d2bd3424e10d07939db57726576d030c5cf65c01771ef7074",
+    "docs/design/recaptcha-risk-v1.html": "01aa4ee82d9ead2a8b698f743690e1b667fc1bd6fe929f04750d4a2248757cee",
+    "docs/evidence/recaptcha-risk-v1-candidate.json": "f2a80460b753971a38fea9cceb2febfbac593e9ccc856f9e489f198c737fbc67",
+    "docs/evidence/recaptcha-risk-v1-completion.md": "d6c2e888365b9854b78ad788a4079428060bb81caa5a36b202cfdaa791eb56df",
+    "docs/evidence/recaptcha-risk-v1-hardening-tests.json": "a3ee851da2918d4a8529af24092db98abc96ac1f6aa8270b3b70aaab976a6b13",
+    "docs/evidence/recaptcha-risk-v1-implementation-review.json": "9e6b3179f7fe657691ecf82ad30b15c088b2996058eb19be4b09beacaeb40703",
+    "docs/evidence/recaptcha-risk-v1-live-s0.json": "83707d46d7f448fe04385eae69611b41df223467836c5c09316c4d66243667c6",
+    "docs/evidence/recaptcha-risk-v1-planning-review.json": "7928ded3f59ab25f0bf605d94e3b198f2c33785548e8a7f59c41e37081e55715",
+    "docs/evidence/recaptcha-risk-v1-s0-appcheck-first.jpg": "0c6dce9d9bdf091f342a37fda940c6c65c7405316018893d9835ca149cca7f97",
+    "docs/evidence/recaptcha-risk-v1-s0-passed.jpg": "5bf240a3906269a16344d10e59d669c83aaab0acf130a2f84a58bd707361261b",
+    "docs/evidence/recaptcha-risk-v1-s0-readiness.md": "af9b0518c703ef17b568843c7e4971dce5011001e357b69e3cfd147639878637",
+    "docs/evidence/recaptcha-risk-v1-s0-score-style.jpg": "8c5936ef63143e5ca0b43d1beb4b5802d6b7fed1850165185c21cd5e28bed01d",
+    "docs/evidence/recaptcha-risk-v1-scenarios.json": "f37a54667b9ba3227849b80748b52ad971c00f1f03367fcbb66a1db2172714d9",
+    "docs/evidence/recaptcha-risk-v1-ux-review.md": "c0f7d4f63467b69a8466fb6f5a7d2186d5ab072c296f3e7526e51a8dd9b2553a",
+    "docs/plans/recaptcha-risk-v1-approval.md": "85e06a8beb1a812a41ccff70470608f44e150cc53ad2d3ca84f223eeab7221b3",
+    "docs/plans/recaptcha-risk-v1.md": "2fa1876985f892921af932774bab4b56e80905cb9b22fb64344218c1d23af30d",
+    "output/playwright/recaptcha-risk-v1/desktop-vi-light.png": "76c201b35a7c3f47eb1b1d60b2504f0da12c39ca23443bdb32379470b489788a",
+    "output/playwright/recaptcha-risk-v1/error-vi-light.png": "d9a3a9302d361f650fa60b2c33965ec8e0fd1cc43fc27150984f1040e1d11e07",
+    "output/playwright/recaptcha-risk-v1/mobile-en-dark.png": "482a9ece3f9c1fe83ddd3306aaced07b9e70c3a97fab5fca15dd84cc9eca10c5",
+    "output/playwright/recaptcha-risk-v1/mobile-vi-light.png": "cf28cc4666939dec648b6a5bd27c36de5bd28d9e3c3b491cde92c1039e4f7cfe",
+    "tests/design/recaptcha-risk-v1.config.ts": "f06347ca7c1a2f42a26e208a8e4a39009bbbd5e265326133e6cda9d5e596c1bd",
+    "tests/design/recaptcha-risk-v1.spec.ts": "d7d012528225be88a4cc8bc77c451d88059b71494d033e23c42755243451ca2c"
+  },
+  "hash_boundary": "Includes current strict schema review; excludes this validation file. Historical review contains prior hashes/results, not current attestations.",
+  "git": {
+    "dirty_concurrent_worktree": true,
+    "task_uncommitted": true,
+    "commit_created": false,
+    "pr_created": false,
+    "deployment": false
+  },
+  "cost": {
+    "approved_recaptcha_usd_month": 5,
+    "conservative_reservation_limit": 40,
+    "used": 27,
+    "provider_reported_tokens": "Unavailable",
+    "api_equivalent_estimate": "Unavailable",
+    "actual_billed_amount": "Unavailable",
+    "hard_cap_installed": false
+  },
+  "memory_candidates": "None",
+  "final_validation": {
+    "at_utc": "2026-10-13T05:34:03.670894+00:00",
+    "review_json_schema": "PASSED_INSTALLED_AJV2020",
+    "hashes": "29_OF_29_MATCH",
+    "plan_hash": "UNCHANGED",
+    "secret_patterns": "0_MATCHES_BOUNDED_SCAN",
+    "exact_copy_inventory": "62_FLATTENED_VI_EN_PAIRS_MATCH",
+    "tool_corrections": [
+      "Python jsonschema unavailable; used installed AJV2020, no installation.",
+      "Initial inventory check assumed flat keys; corrected checker to flatten nested states; exact values match."
+    ],
+    "untracked_file_diff_limit": "git diff --check scoped command exits0; source/syntax/hash checks separately cover untracked files",
+    "full_feature_status": "BLOCKED_NOT_COMPLETE"
+  }
+}

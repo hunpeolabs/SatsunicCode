@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-RECAPTCHA-RISK-v1",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "NOT_RUN",
+      "summary": "Approved existing-project setup, exact AppCheck siteKey PATCH and bounded desktop Google subchecks completed. Current Feedcode design proxy verified. Requested S1 Community/upload app integration is not started; proposed S0/S1 sequencing amendment is pending human decision. Full requirement is incomplete.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Passed within current isolated probe boundary: Host/Origin/nonce and body/token bounds, fixed action/project/key mapping, persistent spent reservations, no retry/refresh, official Admin signature/issuer/audience/exact app checks. No raw tokens/credentials in repo/evidence/logs; SDK browser token cache may exist. No full app authorization or production security pass.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Reviewed actual owned HTML/JS/TS/Python/verifier execution paths. Strict focused TS and syntax passed; 111 design browser runs and10 stubbed guard fixtures passed. Current source/evidence hashes recorded; no dependency/app/backend edits or shared runtime restarts. Current language/content inventory and eight-principle proxy review available; live device/AT gate remains incomplete.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "NOT_RUN",
+      "summary": "Local forged requests, uncertain calls, verifier timeout, allowance/cap/full AppCheck weight and serialized last-slot contention pass. Real replayDUPE/wrong-action rejection verified. Required real SDK remount/loading/offline/late-callback/account-switch/race and complete Community/upload intent/receipt/quota failure matrix remain NOT_RUN.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Within probe scope, timeout/error retains reservations, no automatic retry/refund or invented contribution receipt; native form/draft/focus restored in observed desktop challenge. HTTPError resources and explicit subprocess timeout fixed, fixture verified. Human preview kept intact after reload rejection; current images presented separately. Not a full production recovery claim.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_RUN",
+      "summary": "Production NOT_READY. Full S0 device/audio/AT/native zoom/calibration/latency/callable evidence and S1 implementation absent. USD5 ceiling maintained as authority; continuous enforcing spend control is unverified and first paid tierUSD8 exceeds it. Local-only keys not enabled in production frontend, no business deployment or IAM change.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Uses silent score plus risk challenge concept to reduce normal-user friction while preserving draft/cancel and baseline auth/AppCheck/quotas. Actual98% silent-pass/700ms p95 remain targets. Desktop loader-order feasibility does not eliminate duplicate-load, native overlay, device/AT or shared-billing uncertainty. Self-review only; file-based fallback, no runtime receipt.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "RISK-V1-S0",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "category": "provider_accessibility",
+      "location": "docs/plans/recaptcha-risk-v1.md:173",
+      "summary": "Desktop SCORE/NOCAPTCHA/humanPASSED and AppCheck both orders verified, but full S0 supported host/device/accessibility/resilience acceptance remains incomplete.",
+      "resolution": "Keep original S0 gate or obtain exact pending sequencing amendment; preserve all missing gates before production.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    {
+      "id": "RISK-V1-BUDGET",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "category": "billing",
+      "location": "docs/evidence/recaptcha-risk-v1-s0-readiness.md",
+      "summary": "Bounded probe stopped at27/40; post-test telemetry is not an invoice/global enforcing cap. USD8 first paid tier exceeds USD5. Continuous shared-allowance spend protection not verified.",
+      "resolution": "Do not activate continuous production calls until enforceable controls and complete shared usage authority/evidence satisfy the ceiling.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    {
+      "id": "RISK-V1-S1-SEQUENCE",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "category": "approval",
+      "location": "docs/plans/recaptcha-risk-v1-approval.md",
+      "summary": "Concrete proposal allows S1 local while moving missing S0 device/AT gates to pre-production. Human has not answered that sequencing question.",
+      "resolution": "Do not edit dependent app/backend paths until exact human decision; existing siteKey approval is already fulfilled and does not need repetition.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    {
+      "id": "RISK-V1-VERIFIER",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "correctness",
+      "location": "docs/design/recaptcha-risk-v1-s0-verifier.cjs",
+      "summary": "Probe used mismatched project audience setup/old Admin SDK result shape; three failed verification attempts remain spent.",
+      "resolution": "Canonical verified project number and current result.appId applied without weakening signature/issuer/audience/exact app checks. Two loader orders genuinely verified afterward.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    {
+      "id": "RISK-V1-HTTP-RESOURCE",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "cleanup",
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "summary": "HTTPError responses were not explicitly closed; fixture emitted ResourceWarnings.",
+      "resolution": "Close fixture/provider error responses; warnings-as-errors final10 tests pass.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    {
+      "id": "RISK-V1-VERIFIER-TIMEOUT",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "error_handling",
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "summary": "Explicit subprocess.TimeoutExpired was missing from safe response branch.",
+      "resolution": "Catch timeout, retain4-slot reservation/no retry; dedicated fixture passed in final10.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    {
+      "id": "RISK-V1-ALLOWANCE-WEIGHT",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "billing_guard",
+      "location": "docs/design/recaptcha-risk-v1-s0-server.py",
+      "summary": "Shared usage admission cutoff counted1 while AppCheck reserves4.",
+      "resolution": "Pass full weight to usage_guard; boundary fixture accepts1 and rejects4 at997 observed+reserved units. No additional Google calls followed.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    {
+      "id": "RISK-V1-FEEDCODE-FOCUS",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "visual_design",
+      "location": "docs/design/recaptcha-risk-v1.html",
+      "summary": "UA blue checkbox/focus remained after current Feedcode palette update.",
+      "resolution": "Theme-bound accent/focus fixed; RP37 and fresh111/111 plus four screenshots verified. SCORE operator also restyled/static render inspected.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    },
+    {
+      "id": "RISK-V1-LEGACY-GATE",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "repository_intelligence",
+      "location": ".ai/scripts/validate_implementation_approval.py",
+      "summary": "Earlier checkpoint lacked a literalREADY approval receipt.",
+      "resolution": "Current-turn initial genuineREADY and approval validation passed. Later writes stale both healthy indexes; latestDEGRADED is disclosed. No tool/policy bypass or S1 edit.",
+      "evidence_refs": [
+        "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "docs/evidence/recaptcha-risk-v1-completion.md",
+        "docs/evidence/recaptcha-risk-v1-hardening-tests.json",
+        "docs/design/recaptcha-risk-v1-content-review.md",
+        "docs/evidence/recaptcha-risk-v1-validation.json"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "75 full backend/provider/operations cases not complete; some have partial live subchecks, not full passes.",
+    "Real Safari/iOS/mobile Google layout, audio, screen reader and native200%zoom not verified.",
+    "AppCheck-first creates two enterprise.js tags; repeated lifecycle and production cost implications not proved.",
+    "Axe dialog scans report0violations but contrast incomplete in four states per engine; no WCAG/AT pass.",
+    "Actual Community/upload/grant/receipt security and attached production identity/IAM remain absent.",
+    "Financial telemetry is delayed and declared-project-limited; no USD5 hard cap or billed-cost claim.",
+    "Concurrent dirty shared WIP may drift; this review binds only owned artifacts.",
+    "Source evolved across live runs; current retained probe hashes do not certify identical historical bytes."
+  ],
+  "limitations": [
+    "Self-review, not an independent reviewer.",
+    "App/backend integration NOT_RUN; full review BLOCKED, production NOT_READY.",
+    "No runtime ledger/receipt: ai-agent-kit unavailable inPATH; explicit file-based fallback.",
+    "Provider token usage, API-equivalent estimate and actual billed amount Unavailable.",
+    "No broad repository typecheck/build/security scan or production end-to-end claim."
+  ]
+}

@@ -5,7 +5,7 @@ Feedcode là tên hiển thị; `satsuniccode` vẫn là định danh kỹ thu�
 ### Cách đọc bằng chứng
 
 - **SOURCE_VERIFIED**: có source/config và đường gọi được kiểm tra; không có nghĩa đã deploy.
-- **DORMANT**: có module nhưng chưa nối vào callable đang export hoặc còn chặn kích hoạt.
+- **DORMANT / IMPLEMENTATION_IN_PROGRESS**: module hoặc callable source đã có nhưng registration/composition/qualification còn chặn kích hoạt.
 - **CONFIGURED**: khai báo trong repo; trạng thái cloud thực tế **NOT_VERIFIED**.
 - **PROPOSED**: khuyến nghị để vận hành; chưa là cam kết hay hạ tầng hiện hữu.
 

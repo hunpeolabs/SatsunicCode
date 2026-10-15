@@ -1,0 +1,46 @@
+{
+  "observedAt": "2026-10-14T19:10:56.199282+00:00",
+  "project": "satsuniccode",
+  "status": "APPLIED_READBACK_VERIFIED",
+  "privatePacketSha256": "c6597329ddffaa71176890bb352d4e4b1295292083506e79c6934181bbc7a486",
+  "atomicCommit": true,
+  "grantsWritten": true,
+  "actors": [
+    {
+      "uidSha256": "49b2bd867e4f09c3ee8cf245cdc5d49f8fe12b1c1e1c977729d4008e3c89ab6b",
+      "role": "author-editor",
+      "payload": {
+        "active": true,
+        "roles": [
+          "editor"
+        ],
+        "tracks": [
+          "dsa"
+        ],
+        "expiresAtMs": 1792609214452
+      },
+      "updateTime": "2026-10-14T19:10:52.908238Z",
+      "googleEnabledVerified": true
+    },
+    {
+      "uidSha256": "8f158fe530caaad4b9823291bc6a6e7ff3134c90c4e6643437e58a96f3db0d0d",
+      "role": "independent-reviewer-publisher",
+      "payload": {
+        "active": true,
+        "roles": [
+          "reviewer",
+          "publisher"
+        ],
+        "tracks": [
+          "dsa"
+        ],
+        "expiresAtMs": 1792609214452
+      },
+      "updateTime": "2026-10-14T19:10:52.908238Z",
+      "googleEnabledVerified": true
+    }
+  ],
+  "rollback": "Prepared conditional active=false only, bound to each readback updateTime; NOT_EXECUTED",
+  "contentPublished": false,
+  "managementOrIamChanges": false
+}

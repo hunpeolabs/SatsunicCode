@@ -1,0 +1,29 @@
+{
+  "observedAt": "2026-10-15T00:30:41.103185+00:00",
+  "scope": "ROOT_START_HINTS_INDEPENDENT_REVIEW",
+  "sourceSealSha256": "27d7ece2ddfa62fe22a3a0bbb14635a016f1adb7e811f270e0dfaf3cb5294990",
+  "sealedFiles": 54,
+  "postTestDrift": [],
+  "tests": {
+    "files": 2,
+    "passed": 88,
+    "skipped": 0,
+    "failed": 0,
+    "durationSeconds": 3.06,
+    "startLocal": "2026-10-14T19:29:41 America/Chicago",
+    "sdk": "ACTUAL_PINNED_SDK_SYNTHETIC_HTTP"
+  },
+  "sourceReview": [
+    "Fixed output enum only, no raw error text",
+    "Own descriptors and proxy rejection avoid untrusted accessors",
+    "Native Response status getter",
+    "Bounded provider code hash with namespace; no message hash",
+    "Hint explicitly untrusted and cannot authorize an image fix",
+    "Expected file404 exclusions and cleanup/hold invariants preserved"
+  ],
+  "scopedReview": "PASSED",
+  "actualProviderR6": "CREATE_PASS_START_HTTP400_UNCLASSIFIED_STOP_CONFIRMED",
+  "fullReleaseReview": "BLOCKED",
+  "rootProviderCalls": 0,
+  "productionReadiness": "NOT_READY"
+}

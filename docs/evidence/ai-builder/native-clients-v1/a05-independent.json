@@ -1,0 +1,29 @@
+{
+  "issues": 7,
+  "checks": [
+    {
+      "name": "real envelope",
+      "accepted": true
+    },
+    {
+      "name": "stale revision",
+      "accepted": false,
+      "error": "CLAIM_UNVERIFIED"
+    },
+    {
+      "name": "interrupted",
+      "accepted": false,
+      "error": "EXECUTION_UNVERIFIED"
+    },
+    {
+      "name": "missing final",
+      "accepted": false,
+      "error": "ENVELOPE_UNVERIFIED"
+    },
+    {
+      "name": "failed process",
+      "accepted": false,
+      "error": "EXECUTION_UNVERIFIED"
+    }
+  ]
+}

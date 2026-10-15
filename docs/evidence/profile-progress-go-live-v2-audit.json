@@ -1,0 +1,95 @@
+{
+  "captured_at_utc": "2026-10-13T04:20:05.329875+00:00",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "historical_local_review": "cycle5 PASSED at its snapshot; not current production readiness",
+  "changed_since_local_snapshot": [
+    {
+      "path": "apps/web/src/App.tsx",
+      "candidate_group": "files",
+      "previous": "4eaf5d41456ddd3f01350892cbac9c77884dd8159dea5019e754de6804cb23a4",
+      "current": "034cd6cbac313c9ee2b4fe5c562587f5e8494dd19f8119282059191283f76953"
+    },
+    {
+      "path": "apps/web/src/components/GoogleAction.tsx",
+      "candidate_group": "files",
+      "previous": "63093e7542636d307fdd54d88c8d0440fd8101ac874251a32b98852534fb01e1",
+      "current": "e5b01ef77e968089278f73ed79cea000da4f54f49afcee8eebbaa3e530c0cab8"
+    },
+    {
+      "path": "apps/web/src/features/PracticeCatalog.tsx",
+      "candidate_group": "files",
+      "previous": "adc5cf8a1875457458d9402fcd0d2d9744778b26b53271b65529bc8ce23e6aa4",
+      "current": "24eaff34a683333461750d33f74bf5f55ca6bcfa4961141566df62bdb80c4656"
+    },
+    {
+      "path": "apps/web/src/features/learner/LegacyProgress.tsx",
+      "candidate_group": "files",
+      "previous": "01511519a1c1c2dfb6c13c2abe9e4d11c1c340f075e0f9ed8750a9514e84f6d5",
+      "current": "9e421ede2a93ab3ebad6e97592aea2e5c0295d38f5693c04342ff23f0fd42575"
+    },
+    {
+      "path": "apps/web/src/features/learner/PracticeStatusControl.tsx",
+      "candidate_group": "files",
+      "previous": "a8a9701853b9f41a40a557da97d42bed7967a3b6cdb1fd3a4015cdb74f9f4a58",
+      "current": "8e12ef6ccf31d23d105df66b6d38423c183258f2a4a331071be2e46b6f46f744"
+    },
+    {
+      "path": "apps/web/src/components/SiteChrome.tsx",
+      "candidate_group": "shared_dependency_snapshots",
+      "previous": "005a8fae99747a2250e8c47577142ddb260344bbb89e81101ff84f96e6383349",
+      "current": "0cc0fac44db94872152b053751bea574e57534a2cdbba7187ea0542b5ece3bb5"
+    },
+    {
+      "path": "apps/web/src/styles.css",
+      "candidate_group": "shared_dependency_snapshots",
+      "previous": "7d60938f094c41d97fb00befedcd569661808260202ac3cf0da94242a909278b",
+      "current": "e287ae59a1544734ecf99f7dd31cc6deeed5ff6994955f546d1336e42626ad36"
+    },
+    {
+      "path": "apps/web/src/features/Practice.tsx",
+      "candidate_group": "shared_dependency_snapshots",
+      "previous": "b936a962a0854efd030cf3abf074dc40166a678a7810acd185dc02addaaa5f9d",
+      "current": "4969a71c4a0b26a15fd8b1502bc9c9c5bc8fa082676bb80a508719e43f4ee434"
+    },
+    {
+      "path": "apps/web/src/features/ReferenceProblem.tsx",
+      "candidate_group": "shared_dependency_snapshots",
+      "previous": "36331fb0e4c514e2360faa5f4b81fa49c9b1192afc64cf42c561b1de6deabf64",
+      "current": "64c4444670917cf434de7e9e5e026567c3e5a47f41c9c8914f908e7c38bd6add"
+    },
+    {
+      "path": "apps/web/src/features/DsaRoadmap.tsx",
+      "candidate_group": "shared_dependency_snapshots",
+      "previous": "4d45c6269c1f34e642b0d6d19c5e1ff4bebb1c5b480524ff7058354107a5c862",
+      "current": "014b3eb35cea42174fd15a0de16f8edf77c34e260dffeb6d0ffa31477d62f659"
+    },
+    {
+      "path": "apps/web/src/session.tsx",
+      "candidate_group": "shared_dependency_snapshots",
+      "previous": "5395889eb603ebb64618eec6f84bbfb6ecc314dbde4911e53b8475ebaa14f92d",
+      "current": "73aa0672efed7a1caf27bd47d891e88f0a2437fcd6fc8f093a4f9a4662cf6e5b"
+    },
+    {
+      "path": "apps/web/src/firebase.ts",
+      "candidate_group": "shared_dependency_snapshots",
+      "previous": "552c1f6f28455f6f2a27d57320c10743e35a1d7338dd5723ab57875d3cc5d27b",
+      "current": "1229765de9ccea4e1a2f6d65379a2b2f934549418de217354ee5aa36cbde3b47"
+    }
+  ],
+  "provider_test": {
+    "origin": "https://satsuniccode.web.app/account",
+    "browser": "Chrome normal profile",
+    "initial_background_attempt": "FedCM AbortError and repeated GIS initialize warnings observed; not a definitive OAuth configuration failure",
+    "foreground_observation": "Real Google account chooser completed by human; native account values omitted.",
+    "firebase_session_verified": true,
+    "user_pii_saved": false,
+    "screenshot": "NOT_SAVED: automatic approval review rejected private-account chooser screenshot",
+    "production_ui": "Existing SatsunicCode layout; approved Feedcode learner delta not deployed",
+    "session_evidence": "After human selected Google account, app Profile displayed Google One Tap sign-in identity and removed guest CTA; full document navigation restored same signed-in UI. No PII/session/token read or saved.",
+    "progress_result": "FAILED: authenticated /progress rendered generic action-did-not-complete alert; no durable Profile v1 save/progress milestone acceptance possible on old hosted UI.",
+    "v1_profile_editor_on_host": "NOT_AVAILABLE: existing hosted layout predates approved learner implementation",
+    "authenticated_progress_alert": "The action did not complete. Check your connection and try again."
+  },
+  "app_check_local": "Production env file has no configured App Check site key; provider setup owned by separate reCAPTCHA task, no root calls/config changes",
+  "scope": "read-only audit and delta planning; no protected application/configuration change"
+}

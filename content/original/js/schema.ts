@@ -1,5 +1,5 @@
 import metadata from "../../reference/neetcode-catalog.json";
-import revisions from "../dsa/ids.json";
+import { currentPublicRevisions as revisions } from "../dsa/public-revisions";
 export type Text = { en: string; vi: string };
 export type Json =
   null | boolean | number | string | Json[] | { [key: string]: Json };

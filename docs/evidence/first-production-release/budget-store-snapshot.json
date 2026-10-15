@@ -1,0 +1,101 @@
+{
+  "snapshot": "Firestore read-only transaction",
+  "observedAt": "2026-10-14T20:32:29.511844+00:00",
+  "scope": "Source-known execution budget stores; server-side aggregate only, no actor/payload enumeration",
+  "financialMutation": false,
+  "documents": [
+    {
+      "path": "executionBudgetAuthority/runner-main",
+      "state": "ABSENT",
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "path": "executionBudgetMonths/2026-10",
+      "state": "ABSENT",
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "path": "executionAdmissionControl/runner-main",
+      "state": "ABSENT",
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "path": "executionLiabilities/runner-main",
+      "state": "ABSENT",
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "path": "executionLiabilityAuthority/runner-main",
+      "state": "ABSENT",
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "path": "executionQualificationBudgetMonths/2026-10",
+      "state": "ABSENT",
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    }
+  ],
+  "aggregates": [
+    {
+      "collection": "executionBudgetMonths",
+      "status": "READ_VERIFIED",
+      "documentCount": 0,
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "collection": "executionBudgetDispatches",
+      "status": "READ_VERIFIED",
+      "documentCount": 0,
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "collection": "executionQualificationBudgetMonths",
+      "status": "READ_VERIFIED",
+      "documentCount": 0,
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "collection": "executionQualificationReservations",
+      "status": "READ_VERIFIED",
+      "documentCount": 0,
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "collection": "executionDispatchQueue",
+      "status": "READ_VERIFIED",
+      "documentCount": 0,
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "collection": "executionAttempts",
+      "status": "READ_VERIFIED",
+      "documentCount": 0,
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "collection": "executionVercelReceipts",
+      "status": "READ_VERIFIED",
+      "documentCount": 0,
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "collection": "executionVercelStarts",
+      "status": "READ_VERIFIED",
+      "documentCount": 0,
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "collection": "executionVercelCapacityBindings",
+      "status": "READ_VERIFIED",
+      "documentCount": 0,
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    },
+    {
+      "collection": "executionGlobalSlots",
+      "status": "READ_VERIFIED",
+      "documentCount": 0,
+      "readTime": "2026-10-14T20:32:30.813791Z"
+    }
+  ],
+  "status": "EMPTY_LEDGER_INITIALIZATION_CANDIDATE"
+}

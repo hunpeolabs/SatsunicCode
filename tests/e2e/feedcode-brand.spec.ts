@@ -138,7 +138,7 @@ test("identity assets load without a domain cutover", async ({
     "content",
     "Feedcode",
   );
-  expect(await page.locator('link[rel="canonical"]').count()).toBe(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://feedcode.me/');
   for (const file of [
     "favicon.svg",
     "favicon-32.png",

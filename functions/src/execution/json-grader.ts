@@ -258,6 +258,15 @@ const bankSchema = z
 export type JsonFixtureBank = z.input<typeof bankSchema>;
 type NormalizedJsonFixtureBank = z.output<typeof bankSchema>;
 
+/** Trusted server projection; no expected values or grader authority enter sandbox stdin. */
+export function runnerInputProjection(raw: unknown) {
+  const bank = snapshotBank(raw);
+  const suiteDigest = fixtureBankDigest(bank);
+  return { suiteDigest, problemRevision: bank.problemRevision,
+    comparison: bank.comparison, comparisonRevision: bank.comparisonRevision,
+    schedule: bank.cases.map(c => c.caseId), inputs: bank.cases.map(c => c.input) };
+}
+
 function snapshotBank(raw: unknown): NormalizedJsonFixtureBank {
   const bank = bankSchema.parse(raw);
   let totalBytes = 0,

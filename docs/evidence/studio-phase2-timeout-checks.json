@@ -1,0 +1,3528 @@
+{
+  "task_id": "SATSCODE-STUDIO-P2-FIREFOX-TIMEOUT-v1",
+  "source_digest": "75ee65012f52224053397ea43009918d2cbac7a878fc42172cdf4c0486174f2d",
+  "initial_diagnostic_full30": {
+    "stats": {
+      "startTime": "2026-10-10T18:04:29.128Z",
+      "duration": 289004.435,
+      "expected": 29,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "content transitions with stable shell and reduced motion",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 4619,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "content transitions with stable shell and reduced motion",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3237,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 8841,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5253,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5259,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 45493,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project language change protects canceled draft and permits explicit discard",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3408,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project offline before write then retry keeps exact intent and one durable revision",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2636,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3286,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "roadmap pending and uncertain progress cannot be edited; lost response is idempotent",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5033,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "import locks source/file/step during validation and uncertainty",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 4409,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "editor confirmed save with failed detail read offers compare without replaying write",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 6701,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "slug project cancel protects draft when translated publication is absent",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2720,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project upload and submission cannot overlap or lose an artifact",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 4170,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3233,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "file-only project draft survives canceled slug language change",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3014,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "editor lost save response locks input and retries the original confirmed intent once",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3781,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5446,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 67595,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project language change protects canceled draft and permits explicit discard",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5512,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project offline before write then retry keeps exact intent and one durable revision",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3443,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 4460,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "roadmap pending and uncertain progress cannot be edited; lost response is idempotent",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 7615,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "import locks source/file/step during validation and uncertainty",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 6369,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "editor confirmed save with failed detail read offers compare without replaying write",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 6725,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "slug project cancel protects draft when translated publication is absent",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 4341,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project upload and submission cannot overlap or lose an artifact",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5898,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "webkit",
+        "status": "unexpected",
+        "runs": [
+          {
+            "status": "failed",
+            "durationMs": 34778,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "file-only project draft survives canceled slug language change",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5703,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "editor lost save response locks input and retries the original confirmed intent once",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3665,
+            "retry": 0
+          }
+        ]
+      }
+    ],
+    "rawFile": "/private/tmp/studio-firefox-timeout-run1-results.json",
+    "sha256": "172a2fe42197e70d9394149ca1e57b488d31ff18be8d050c6933b6d4d3f7053b"
+  },
+  "deterministic_before_fix": {
+    "stats": {
+      "startTime": "2026-10-10T18:12:19.830Z",
+      "duration": 43225.00399999999,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "webkit",
+        "status": "unexpected",
+        "runs": [
+          {
+            "status": "failed",
+            "durationMs": 35713,
+            "retry": 0
+          }
+        ]
+      }
+    ],
+    "rawFile": "/private/tmp/studio-history-before-fix-results.json",
+    "sha256": "30c58123e240766de7cc40ab79bc8a949125ee369aa594e073335cd8c7ba12ea"
+  },
+  "focused_after_fix": {
+    "stats": {
+      "startTime": "2026-10-10T18:15:10.495Z",
+      "duration": 24273.863999999998,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 21152,
+            "retry": 0
+          }
+        ]
+      }
+    ],
+    "rawFile": "/private/tmp/studio-history-diagnostic-results.json",
+    "sha256": "2071120cd5a3dbb8ae025ab3494fed6dc3d042a7b05042bf0531e63bc691cdf9"
+  },
+  "final_single_full30": {
+    "stats": {
+      "startTime": "2026-10-10T18:16:04.895Z",
+      "duration": 388396.077,
+      "expected": 30,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "content transitions with stable shell and reduced motion",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 15640,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "content transitions with stable shell and reduced motion",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2741,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 23958,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 4390,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 18321,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 70381,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project language change protects canceled draft and permits explicit discard",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5832,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project offline before write then retry keeps exact intent and one durable revision",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 4630,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 15383,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "roadmap pending and uncertain progress cannot be edited; lost response is idempotent",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 36107,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "import locks source/file/step during validation and uncertainty",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 13942,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "editor confirmed save with failed detail read offers compare without replaying write",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 33526,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "slug project cancel protects draft when translated publication is absent",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 14474,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project upload and submission cannot overlap or lose an artifact",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 38545,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 4994,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "file-only project draft survives canceled slug language change",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3628,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "editor lost save response locks input and retries the original confirmed intent once",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3872,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3418,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 29751,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project language change protects canceled draft and permits explicit discard",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2004,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project offline before write then retry keeps exact intent and one durable revision",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 1747,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 1800,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "roadmap pending and uncertain progress cannot be edited; lost response is idempotent",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2620,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "import locks source/file/step during validation and uncertainty",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2625,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "editor confirmed save with failed detail read offers compare without replaying write",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2523,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "slug project cancel protects draft when translated publication is absent",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2801,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project upload and submission cannot overlap or lose an artifact",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2556,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2206,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "file-only project draft survives canceled slug language change",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2909,
+            "retry": 0
+          }
+        ]
+      },
+      {
+        "title": "editor lost save response locks input and retries the original confirmed intent once",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2098,
+            "retry": 0
+          }
+        ]
+      }
+    ],
+    "rawFile": "/private/tmp/studio-firefox-timeout-results.json",
+    "sha256": "28c7f532226f71c0667dd286049ad7c8c014fb08535e213469e4ca9950241add"
+  },
+  "diagnostic_timings": {
+    "status": "passed",
+    "runs": [
+      {
+        "title": "content transitions with stable shell and reduced motion",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 15640,
+        "load": [
+          18.7177734375,
+          14.90185546875,
+          13.98583984375
+        ],
+        "apiTimeMs": 21359,
+        "slowest": [
+          {
+            "kind": "Launch",
+            "durationMs": 7068
+          },
+          {
+            "kind": "Create",
+            "durationMs": 6914
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 5258,
+            "line": 5,
+            "file": "e2e/page-transition.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 1589,
+            "line": 9,
+            "file": "e2e/page-transition.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 293
+          },
+          {
+            "kind": "Bounding",
+            "durationMs": 120,
+            "line": 8,
+            "file": "e2e/page-transition.spec.ts"
+          },
+          {
+            "kind": "Bounding",
+            "durationMs": 85,
+            "line": 15,
+            "file": "e2e/page-transition.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 27
+          },
+          {
+            "kind": "Emulate",
+            "durationMs": 5,
+            "line": 16,
+            "file": "e2e/page-transition.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 23958,
+        "load": [
+          20.25390625,
+          15.59326171875,
+          14.26171875
+        ],
+        "apiTimeMs": 20649,
+        "slowest": [
+          {
+            "kind": "Navigate",
+            "durationMs": 1518,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1372,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1216,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1150,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1133,
+            "line": 28,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1113,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1102,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1092,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1003,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 985,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 975,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 905,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 867,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 859,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 744,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 18321,
+        "load": [
+          21.63818359375,
+          16.26806640625,
+          14.537109375
+        ],
+        "apiTimeMs": 4728,
+        "slowest": [
+          {
+            "kind": "Navigate",
+            "durationMs": 886,
+            "line": 215,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 653
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 341,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 201,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 173,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Press",
+            "durationMs": 158,
+            "line": 239,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 138,
+            "line": 245,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 128,
+            "line": 53,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Screenshot",
+            "durationMs": 126,
+            "line": 247,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 122,
+            "line": 53,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 116
+          },
+          {
+            "kind": "Click",
+            "durationMs": 115,
+            "line": 227,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 112,
+            "line": 227,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Set",
+            "durationMs": 103,
+            "line": 214,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 94,
+            "line": 227,
+            "file": "e2e/studio-hardening.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 70381,
+        "load": [
+          18.44384765625,
+          16.287109375,
+          14.671875
+        ],
+        "apiTimeMs": 55595,
+        "slowest": [
+          {
+            "kind": "Create",
+            "durationMs": 8585,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 1211,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 995,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 911,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 888,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 813,
+            "line": 262,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 771,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 650,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 604,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 571,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 571,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 566,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 511,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 486
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 482,
+            "line": 283,
+            "file": "dist/index.mjs"
+          }
+        ]
+      },
+      {
+        "title": "project language change protects canceled draft and permits explicit discard",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 5832,
+        "load": [
+          19.609375,
+          16.564453125,
+          14.77880859375
+        ],
+        "apiTimeMs": 3147,
+        "slowest": [
+          {
+            "kind": "Navigate",
+            "durationMs": 846,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 570,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 509,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 285
+          },
+          {
+            "kind": "Click",
+            "durationMs": 244,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Check",
+            "durationMs": 193,
+            "line": 347,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 188,
+            "line": 349,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 110,
+            "line": 353,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 96,
+            "line": 77,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 66,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 18
+          },
+          {
+            "kind": "Close",
+            "durationMs": 14
+          },
+          {
+            "kind": "Dismiss",
+            "durationMs": 4,
+            "line": 348,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Accept",
+            "durationMs": 4,
+            "line": 352,
+            "file": "e2e/studio-hardening.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "project offline before write then retry keeps exact intent and one durable revision",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 4630,
+        "load": [
+          20.201171875,
+          16.7373046875,
+          14.85009765625
+        ],
+        "apiTimeMs": 2391,
+        "slowest": [
+          {
+            "kind": "Navigate",
+            "durationMs": 834,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 495,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 293,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 192
+          },
+          {
+            "kind": "Click",
+            "durationMs": 165,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 96,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Check",
+            "durationMs": 92,
+            "line": 363,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 84,
+            "line": 366,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 47,
+            "line": 379,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 47
+          },
+          {
+            "kind": "Set",
+            "durationMs": 37,
+            "line": 365,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 8
+          },
+          {
+            "kind": "Set",
+            "durationMs": 1,
+            "line": 373,
+            "file": "e2e/studio-hardening.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 15383,
+        "load": [
+          21.6728515625,
+          17.26416015625,
+          15.072265625
+        ],
+        "apiTimeMs": 7383,
+        "slowest": [
+          {
+            "kind": "POST",
+            "durationMs": 2112,
+            "line": 87,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1863,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Uncheck",
+            "durationMs": 802,
+            "line": 392,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 773,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 384,
+            "line": 403,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 374,
+            "line": 417,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 312
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 282,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 252,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 153
+          },
+          {
+            "kind": "Click",
+            "durationMs": 59,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 17
+          }
+        ]
+      },
+      {
+        "title": "roadmap pending and uncertain progress cannot be edited; lost response is idempotent",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 36107,
+        "load": [
+          30.23486328125,
+          19.9794921875,
+          16.15380859375
+        ],
+        "apiTimeMs": 23589,
+        "slowest": [
+          {
+            "kind": "Navigate",
+            "durationMs": 8291,
+            "line": 426,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "POST",
+            "durationMs": 4248,
+            "line": 87,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 3381
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 2805,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1785,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 1242,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Check",
+            "durationMs": 714,
+            "line": 429,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 530,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 272
+          },
+          {
+            "kind": "Click",
+            "durationMs": 200,
+            "line": 441,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 86,
+            "line": 446,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 35
+          }
+        ]
+      },
+      {
+        "title": "import locks source/file/step during validation and uncertainty",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 13942,
+        "load": [
+          28.44873046875,
+          20.09228515625,
+          16.26123046875
+        ],
+        "apiTimeMs": 11531,
+        "slowest": [
+          {
+            "kind": "POST",
+            "durationMs": 5302,
+            "line": 87,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1850,
+            "line": 463,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 1756
+          },
+          {
+            "kind": "Click",
+            "durationMs": 1030,
+            "line": 464,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 651,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 341,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 112,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Fill",
+            "durationMs": 111,
+            "line": 467,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 82,
+            "line": 484,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 74,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 67
+          },
+          {
+            "kind": "Click",
+            "durationMs": 66,
+            "line": 497,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Set",
+            "durationMs": 55,
+            "line": 476,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 34
+          }
+        ]
+      },
+      {
+        "title": "editor confirmed save with failed detail read offers compare without replaying write",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 33526,
+        "load": [
+          26.19384765625,
+          20.62158203125,
+          16.61767578125
+        ],
+        "apiTimeMs": 20321,
+        "slowest": [
+          {
+            "kind": "Navigate",
+            "durationMs": 5631,
+            "line": 505,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 4997
+          },
+          {
+            "kind": "Create",
+            "durationMs": 2045,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1693,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 1498,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 1356,
+            "line": 506,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1117,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 548,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 464
+          },
+          {
+            "kind": "Click",
+            "durationMs": 242,
+            "line": 560,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 137,
+            "line": 201,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 129,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 88,
+            "line": 318,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 81,
+            "line": 528,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Screenshot",
+            "durationMs": 68,
+            "line": 539,
+            "file": "e2e/studio-hardening.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "slug project cancel protects draft when translated publication is absent",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 14474,
+        "load": [
+          31.83251953125,
+          22.1669921875,
+          17.240234375
+        ],
+        "apiTimeMs": 8038,
+        "slowest": [
+          {
+            "kind": "Check",
+            "durationMs": 2263,
+            "line": 572,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 2209,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 1375,
+            "line": 579,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 697,
+            "line": 569,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 404,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 395,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 336
+          },
+          {
+            "kind": "Close",
+            "durationMs": 209
+          },
+          {
+            "kind": "Click",
+            "durationMs": 82,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 51,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Dismiss",
+            "durationMs": 13,
+            "line": 577,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 4
+          }
+        ]
+      },
+      {
+        "title": "project upload and submission cannot overlap or lose an artifact",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 38545,
+        "load": [
+          27.70751953125,
+          22.22216796875,
+          17.458984375
+        ],
+        "apiTimeMs": 29688,
+        "slowest": [
+          {
+            "kind": "POST",
+            "durationMs": 13820,
+            "line": 627,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 4470,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 2745,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 1732
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1704,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 1612,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "POST",
+            "durationMs": 881,
+            "line": 648,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 754,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 452,
+            "line": 318,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 285,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 213,
+            "line": 331,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Fill",
+            "durationMs": 171,
+            "line": 602,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 122,
+            "line": 201,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 114,
+            "line": 592,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 112,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 4994,
+        "load": [
+          26.609375,
+          22.08544921875,
+          17.4384765625
+        ],
+        "apiTimeMs": 3049,
+        "slowest": [
+          {
+            "kind": "Create",
+            "durationMs": 1289
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 494,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 367,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 240,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Reload",
+            "durationMs": 224,
+            "line": 690,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 113
+          },
+          {
+            "kind": "POST",
+            "durationMs": 83,
+            "line": 706,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 58,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 58,
+            "line": 713,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 47,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 42,
+            "line": 729,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Check",
+            "durationMs": 28,
+            "line": 693,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 6
+          }
+        ]
+      },
+      {
+        "title": "file-only project draft survives canceled slug language change",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 3628,
+        "load": [
+          26.3203125,
+          22.1005859375,
+          17.470703125
+        ],
+        "apiTimeMs": 2000,
+        "slowest": [
+          {
+            "kind": "Navigate",
+            "durationMs": 440,
+            "line": 743,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 398,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 299,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 192,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 189
+          },
+          {
+            "kind": "Click",
+            "durationMs": 144,
+            "line": 764,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 116,
+            "line": 747,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 48,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Fill",
+            "durationMs": 47,
+            "line": 758,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 46,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 35,
+            "line": 768,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Set",
+            "durationMs": 28,
+            "line": 749,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 8
+          },
+          {
+            "kind": "Dismiss",
+            "durationMs": 5,
+            "line": 762,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 5
+          }
+        ]
+      },
+      {
+        "title": "editor lost save response locks input and retries the original confirmed intent once",
+        "project": "firefox",
+        "status": "passed",
+        "durationMs": 3872,
+        "load": [
+          24.37255859375,
+          21.7666015625,
+          17.3798828125
+        ],
+        "apiTimeMs": 1890,
+        "slowest": [
+          {
+            "kind": "Click",
+            "durationMs": 831,
+            "line": 780,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 254,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 230,
+            "line": 779,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 183
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 168,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 49,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 46,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "POST",
+            "durationMs": 37,
+            "line": 87,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 34,
+            "line": 795,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 23,
+            "line": 813,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Fill",
+            "durationMs": 17,
+            "line": 785,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 13
+          },
+          {
+            "kind": "Close",
+            "durationMs": 5
+          }
+        ]
+      },
+      {
+        "title": "content transitions with stable shell and reduced motion",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 2741,
+        "load": [
+          25.54345703125,
+          22.05224609375,
+          17.50634765625
+        ],
+        "apiTimeMs": 3747,
+        "slowest": [
+          {
+            "kind": "Launch",
+            "durationMs": 1522
+          },
+          {
+            "kind": "Create",
+            "durationMs": 940
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 531,
+            "line": 5,
+            "file": "e2e/page-transition.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 478
+          },
+          {
+            "kind": "Click",
+            "durationMs": 206,
+            "line": 9,
+            "file": "e2e/page-transition.spec.ts"
+          },
+          {
+            "kind": "Bounding",
+            "durationMs": 33,
+            "line": 8,
+            "file": "e2e/page-transition.spec.ts"
+          },
+          {
+            "kind": "Bounding",
+            "durationMs": 14,
+            "line": 15,
+            "file": "e2e/page-transition.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 12
+          },
+          {
+            "kind": "Emulate",
+            "durationMs": 11,
+            "line": 16,
+            "file": "e2e/page-transition.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 4390,
+        "load": [
+          24.13818359375,
+          21.81884765625,
+          17.4501953125
+        ],
+        "apiTimeMs": 2965,
+        "slowest": [
+          {
+            "kind": "Navigate",
+            "durationMs": 301,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 231
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 166,
+            "line": 53,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 161,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 137,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 131,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 125,
+            "line": 40,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 114,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 114,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 114,
+            "line": 53,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 111,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 108,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 105,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 103,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 102,
+            "line": 24,
+            "file": "e2e/shared-layout.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 3418,
+        "load": [
+          22.525390625,
+          21.52294921875,
+          17.37109375
+        ],
+        "apiTimeMs": 1646,
+        "slowest": [
+          {
+            "kind": "Create",
+            "durationMs": 257
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 188,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 142,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 141,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 95,
+            "line": 215,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 46,
+            "line": 227,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 44,
+            "line": 227,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 44,
+            "line": 245,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 43,
+            "line": 227,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Screenshot",
+            "durationMs": 43,
+            "line": 247,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 42,
+            "line": 227,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 41,
+            "line": 227,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 41,
+            "line": 227,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 40,
+            "line": 227,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 39,
+            "line": 227,
+            "file": "e2e/studio-hardening.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 29751,
+        "load": [
+          15.95556640625,
+          20.02294921875,
+          16.97021484375
+        ],
+        "apiTimeMs": 21930,
+        "slowest": [
+          {
+            "kind": "Create",
+            "durationMs": 344,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 312,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 308,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 302
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 293,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 265,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 251,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 250,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 239,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 238,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 237,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 235,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 225,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 224,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 224,
+            "line": 313,
+            "file": "dist/index.mjs"
+          }
+        ]
+      },
+      {
+        "title": "project language change protects canceled draft and permits explicit discard",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 2004,
+        "load": [
+          15.95556640625,
+          20.02294921875,
+          16.97021484375
+        ],
+        "apiTimeMs": 1012,
+        "slowest": [
+          {
+            "kind": "Create",
+            "durationMs": 171
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 158,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 138,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 122,
+            "line": 349,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 109,
+            "line": 77,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 105,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 96,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 50,
+            "line": 353,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Check",
+            "durationMs": 30,
+            "line": 347,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 26,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 4
+          },
+          {
+            "kind": "Dismiss",
+            "durationMs": 1,
+            "line": 348,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Accept",
+            "durationMs": 1,
+            "line": 352,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 1
+          }
+        ]
+      },
+      {
+        "title": "project offline before write then retry keeps exact intent and one durable revision",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 1747,
+        "load": [
+          15.95556640625,
+          20.02294921875,
+          16.97021484375
+        ],
+        "apiTimeMs": 852,
+        "slowest": [
+          {
+            "kind": "Create",
+            "durationMs": 197
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 159,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Check",
+            "durationMs": 102,
+            "line": 363,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 98,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 98,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 90,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 36,
+            "line": 379,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 31,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 31,
+            "line": 366,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Set",
+            "durationMs": 5,
+            "line": 365,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 3
+          },
+          {
+            "kind": "Set",
+            "durationMs": 1,
+            "line": 373,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 1
+          }
+        ]
+      },
+      {
+        "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 1800,
+        "load": [
+          14.998046875,
+          19.7568359375,
+          16.89404296875
+        ],
+        "apiTimeMs": 938,
+        "slowest": [
+          {
+            "kind": "Create",
+            "durationMs": 178
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 158,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 147,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Uncheck",
+            "durationMs": 129,
+            "line": 392,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 96,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 94,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 44,
+            "line": 403,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 36,
+            "line": 417,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "POST",
+            "durationMs": 30,
+            "line": 87,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 21,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 3
+          },
+          {
+            "kind": "Close",
+            "durationMs": 2
+          }
+        ]
+      },
+      {
+        "title": "roadmap pending and uncertain progress cannot be edited; lost response is idempotent",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 2620,
+        "load": [
+          14.998046875,
+          19.7568359375,
+          16.89404296875
+        ],
+        "apiTimeMs": 1103,
+        "slowest": [
+          {
+            "kind": "POST",
+            "durationMs": 320,
+            "line": 87,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 163
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 154,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 138,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 96,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 87,
+            "line": 426,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Check",
+            "durationMs": 40,
+            "line": 429,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 39,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 36,
+            "line": 441,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 25,
+            "line": 446,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 3
+          },
+          {
+            "kind": "Create",
+            "durationMs": 2
+          }
+        ]
+      },
+      {
+        "title": "import locks source/file/step during validation and uncertainty",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 2625,
+        "load": [
+          13.95703125,
+          19.4619140625,
+          16.806640625
+        ],
+        "apiTimeMs": 1456,
+        "slowest": [
+          {
+            "kind": "Click",
+            "durationMs": 319,
+            "line": 464,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "POST",
+            "durationMs": 312,
+            "line": 87,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 173,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 172
+          },
+          {
+            "kind": "Click",
+            "durationMs": 131,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 126,
+            "line": 463,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 102,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 37,
+            "line": 484,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 25,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Fill",
+            "durationMs": 24,
+            "line": 467,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 19,
+            "line": 497,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Set",
+            "durationMs": 9,
+            "line": 476,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 5
+          },
+          {
+            "kind": "Create",
+            "durationMs": 2
+          }
+        ]
+      },
+      {
+        "title": "editor confirmed save with failed detail read offers compare without replaying write",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 2523,
+        "load": [
+          13.95703125,
+          19.4619140625,
+          16.806640625
+        ],
+        "apiTimeMs": 1674,
+        "slowest": [
+          {
+            "kind": "Click",
+            "durationMs": 318,
+            "line": 506,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 181
+          },
+          {
+            "kind": "Create",
+            "durationMs": 179,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 170,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 111,
+            "line": 560,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 108,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 103,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 93,
+            "line": 505,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 90,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 56,
+            "line": 201,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 56,
+            "line": 318,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 45,
+            "line": 557,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Screenshot",
+            "durationMs": 43,
+            "line": 539,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 36,
+            "line": 528,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 25,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "slug project cancel protects draft when translated publication is absent",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 2801,
+        "load": [
+          14.92138671875,
+          19.5703125,
+          16.8603515625
+        ],
+        "apiTimeMs": 1705,
+        "slowest": [
+          {
+            "kind": "Navigate",
+            "durationMs": 513,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 256,
+            "line": 579,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 243
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 183,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Check",
+            "durationMs": 150,
+            "line": 572,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 139,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 92,
+            "line": 569,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 83,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 41,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 3
+          },
+          {
+            "kind": "Create",
+            "durationMs": 2
+          },
+          {
+            "kind": "Dismiss",
+            "durationMs": 0,
+            "line": 577,
+            "file": "e2e/studio-hardening.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "project upload and submission cannot overlap or lose an artifact",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 2556,
+        "load": [
+          14.92138671875,
+          19.5703125,
+          16.8603515625
+        ],
+        "apiTimeMs": 1566,
+        "slowest": [
+          {
+            "kind": "Create",
+            "durationMs": 189
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 173,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 166,
+            "line": 313,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 143,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 130,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 118,
+            "line": 283,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 109,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "POST",
+            "durationMs": 107,
+            "line": 627,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 76,
+            "line": 592,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 63,
+            "line": 201,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "POST",
+            "durationMs": 58,
+            "line": 648,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 53,
+            "line": 318,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 39,
+            "line": 633,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 36,
+            "line": 331,
+            "file": "dist/index.mjs"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 26,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 2206,
+        "load": [
+          13.80615234375,
+          19.26171875,
+          16.76708984375
+        ],
+        "apiTimeMs": 1094,
+        "slowest": [
+          {
+            "kind": "Navigate",
+            "durationMs": 197,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 176
+          },
+          {
+            "kind": "Click",
+            "durationMs": 142,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Check",
+            "durationMs": 121,
+            "line": 693,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 110,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 96,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Reload",
+            "durationMs": 93,
+            "line": 690,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 50,
+            "line": 713,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 49,
+            "line": 729,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 37,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "POST",
+            "durationMs": 18,
+            "line": 706,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 3
+          },
+          {
+            "kind": "Create",
+            "durationMs": 2
+          }
+        ]
+      },
+      {
+        "title": "file-only project draft survives canceled slug language change",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 2909,
+        "load": [
+          13.80615234375,
+          19.26171875,
+          16.76708984375
+        ],
+        "apiTimeMs": 1360,
+        "slowest": [
+          {
+            "kind": "Click",
+            "durationMs": 268,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 253,
+            "line": 764,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 199,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 169
+          },
+          {
+            "kind": "Click",
+            "durationMs": 129,
+            "line": 747,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 101,
+            "line": 66,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 93,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 87,
+            "line": 743,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 20,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Evaluate",
+            "durationMs": 17,
+            "line": 768,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Fill",
+            "durationMs": 9,
+            "line": 758,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Set",
+            "durationMs": 7,
+            "line": 749,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Close",
+            "durationMs": 4
+          },
+          {
+            "kind": "Create",
+            "durationMs": 3
+          },
+          {
+            "kind": "Dismiss",
+            "durationMs": 1,
+            "line": 762,
+            "file": "e2e/studio-hardening.spec.ts"
+          }
+        ]
+      },
+      {
+        "title": "editor lost save response locks input and retries the original confirmed intent once",
+        "project": "webkit",
+        "status": "passed",
+        "durationMs": 2098,
+        "load": [
+          12.9404296875,
+          18.99169921875,
+          16.68603515625
+        ],
+        "apiTimeMs": 1188,
+        "slowest": [
+          {
+            "kind": "Click",
+            "durationMs": 342,
+            "line": 780,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 188
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 178,
+            "line": 43,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 144,
+            "line": 48,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 113,
+            "line": 40,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Navigate",
+            "durationMs": 86,
+            "line": 779,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 40,
+            "line": 795,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "POST",
+            "durationMs": 37,
+            "line": 87,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 33,
+            "line": 41,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Click",
+            "durationMs": 16,
+            "line": 813,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Fill",
+            "durationMs": 8,
+            "line": 785,
+            "file": "e2e/studio-hardening.spec.ts"
+          },
+          {
+            "kind": "Create",
+            "durationMs": 2
+          },
+          {
+            "kind": "Close",
+            "durationMs": 1
+          }
+        ]
+      }
+    ]
+  },
+  "harness": {
+    "base": "const { defineConfig } = require('/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test');\nmodule.exports = defineConfig({\n testDir: '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e',\n testMatch: ['studio-hardening.spec.ts','page-transition.spec.ts','shared-layout.spec.ts'],\n workers: 1,\n timeout: 180000,\n expect: { timeout: 30000 },\n use: { baseURL: 'http://127.0.0.1:5173', headless: true, screenshot:'only-on-failure' },\n projects: [ {name:'firefox',use:{browserName:'firefox'}}, {name:'webkit',use:{browserName:'webkit'}} ],\n outputDir:'/private/tmp/studio-cross-browser-results',\n reporter:[['list'],['json',{outputFile:'/private/tmp/studio-cross-browser-results.json'}]]\n});\n",
+    "diagnostic": "const base=require('/private/tmp/studio-cross-browser.config.cjs');\nmodule.exports={...base,\n outputDir:'/private/tmp/studio-firefox-timeout-results',\n reporter:[['list'],['json',{outputFile:'/private/tmp/studio-firefox-timeout-results.json'}],['/private/tmp/studio-firefox-timeout-reporter.cjs']]\n};\n",
+    "assertions": "All original retained; pending-control and completed-return assertions added",
+    "retries": 0,
+    "axe_scans_per_engine": 43,
+    "axe_rules_excluded": false
+  },
+  "local_checks": {
+    "typecheck": "PASSED",
+    "unit": "70/70 across17files",
+    "web_and_functions_build": "PASSED; existing bundle size warning",
+    "format": "PASSED",
+    "diff_whitespace": "PASSED",
+    "log": "/private/tmp/studio-firefox-timeout-verify.log"
+  },
+  "historical_firefox_cause": "NOT_VERIFIED; no reproducible navigation defect; old trace/timing absent; load correlation is not causal proof",
+  "voiceover": "NOT_VERIFIED: speech/caption/rotor; original off preserved",
+  "production": "NOT_READY / NOT_VERIFIED; no deployment",
+  "runtime_ledger": "CLI unavailable; native evidence fallback",
+  "tokens_and_cost": "Unavailable"
+}

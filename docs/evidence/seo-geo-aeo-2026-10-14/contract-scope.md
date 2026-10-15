@@ -1,0 +1,3 @@
+# Proposed contract scope
+
+This is a proposed core release contract, not a representation of current implementation. It covers four finite public entry pages and ten workflow entry examples. The source route inventory and plan cover the remaining dynamic families, patterns, content state and unknown routes. Dynamic records need a verified public publication manifest before inclusion. Vietnamese URL alternates and substantive per-lesson publication require a follow-up implementation contract; no fictitious hreflang pairs are declared. A validator pass certifies internal consistency of this limited proposal only.

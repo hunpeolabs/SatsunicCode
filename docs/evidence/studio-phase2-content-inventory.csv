@@ -1,0 +1,867 @@
+Source,Line,Vietnamese,English,State
+apps/web/src/components/TrackSwitcher.tsx,28,Chọn hướng đi của bạn,Choose your direction,action / label
+apps/web/src/components/TrackSwitcher.tsx,52,Khám phá lộ trình,Explore roadmap,action / label
+apps/web/src/components/TrackSwitcher.tsx,60,Chọn hướng đi của bạn,Choose your direction,action / label
+apps/web/src/components/TrackSwitcher.tsx,107,Khám phá lộ trình,Explore roadmap,action / label
+apps/web/src/components/TrackSwitcher.tsx,111,Vào luyện tập,Open Practice,action / label
+apps/web/src/features/CommunityModeration.tsx,8,Bạn chưa có quyền duyệt mục này.,You do not have moderation access.,action / label
+apps/web/src/features/CommunityModeration.tsx,8,Cộng đồng,Community,action / label
+apps/web/src/features/CommunityModeration.tsx,8,Thu nhập,Compensation,action / label
+apps/web/src/features/Projects.tsx,36,Dự án & bài thực hành,Projects & labs,action / label
+apps/web/src/features/Projects.tsx,38,"Làm theo từng mốc, nộp minh chứng và nhận phản hồi.","Work through milestones, submit evidence and receive feedback.",action / label
+apps/web/src/features/Projects.tsx,88,← Dự án,← Projects,action / label
+apps/web/src/features/Projects.tsx,93,Thử lại,Retry,recovery
+apps/web/src/features/Projects.tsx,97,Đang tải…,Loading…,loading / pending
+apps/web/src/features/Projects.tsx,99,Không tìm thấy dự án,Project not found,forbidden / validation
+apps/web/src/features/Projects.tsx,198,Bài làm của bạn,Your work,action / label
+apps/web/src/features/Projects.tsx,202,Thử lại,Retry,recovery
+apps/web/src/features/Projects.tsx,206,Đang tải bài làm…,Loading your work…,loading / pending
+apps/web/src/features/Projects.tsx,214,Bắt đầu dự án,Start project,action / label
+apps/web/src/features/Projects.tsx,219,Bạn tự đánh dấu tiến độ theo từng mốc. Kết quả được chấm sẽ hiển thị riêng.,Milestone checkmarks are self-reported progress. Reviewed outcomes appear separately.,action / label
+apps/web/src/features/Projects.tsx,244,Lưu tiến độ,Save progress,action / label
+apps/web/src/features/Projects.tsx,247,Nộp bài / nộp lại,Submit / resubmit,action / label
+apps/web/src/features/Projects.tsx,267,Repo bài làm (HTTPS),Submission repository (HTTPS),action / label
+apps/web/src/features/Projects.tsx,280,Mã commit đầy đủ,Full commit hash,action / label
+apps/web/src/features/Projects.tsx,281,40 hoặc 64 ký tự hex.,40 or 64 hex characters.,action / label
+apps/web/src/features/Projects.tsx,305,Tệp minh chứng đã kiểm tra,Verified artifacts,action / label
+apps/web/src/features/Projects.tsx,315,Bỏ,Remove,action / label
+apps/web/src/features/Projects.tsx,325,Nộp bài,Submit work,action / label
+apps/web/src/features/Projects.tsx,333,Lần nộp & phản hồi,Submissions & feedback,action / label
+apps/web/src/features/Projects.tsx,340,Đã chấm,Reviewed,confirmed result
+apps/web/src/features/Projects.tsx,342,Đang chấm,Assigned,loading / pending
+apps/web/src/features/Projects.tsx,343,Đã nộp,Submitted,confirmed result
+apps/web/src/features/Projects.tsx,347,Chưa có phản hồi.,No feedback yet.,empty / unavailable
+apps/web/src/features/Projects.tsx,353,Đạt,Met,action / label
+apps/web/src/features/Projects.tsx,355,Đạt một phần,Partially met,action / label
+apps/web/src/features/Projects.tsx,357,Chưa đạt,Not met,empty / unavailable
+apps/web/src/features/Projects.tsx,358,Chưa quan sát được,Not observed,empty / unavailable
+apps/web/src/features/Projects.tsx,370,Kết quả đã được chấm,Outcomes verified by review,action / label
+apps/web/src/features/Projects.tsx,385,Chưa có kết quả đạt được ghi nhận.,No attained outcomes have been recorded.,empty / unavailable
+apps/web/src/features/Projects.tsx,405,Dự án của bạn,Your projects,action / label
+apps/web/src/features/community/moderation-labels.ts,4,Trụ sở chính,Headquarters,action / label
+apps/web/src/features/community/moderation-labels.ts,5,Điện thoại doanh nghiệp,Business phone,action / label
+apps/web/src/features/community/moderation-labels.ts,6,Website,Website,action / label
+apps/web/src/features/community/moderation-labels.ts,7,Tên công ty,Company name,action / label
+apps/web/src/features/community/moderation-labels.ts,8,Ngành,Industry,action / label
+apps/web/src/features/community/moderation-labels.ts,9,Quốc gia,Country,action / label
+apps/web/src/features/community/moderation-labels.ts,10,Công ty (mã),Company reference,action / label
+apps/web/src/features/community/moderation-labels.ts,11,Loại trải nghiệm,Experience type,action / label
+apps/web/src/features/community/moderation-labels.ts,12,Trạng thái làm việc,Employment status,action / label
+apps/web/src/features/community/moderation-labels.ts,13,Vị trí,Role,action / label
+apps/web/src/features/community/moderation-labels.ts,14,Năm dữ liệu,Reporting year,action / label
+apps/web/src/features/community/moderation-labels.ts,15,Đánh giá tổng thể,Overall rating,action / label
+apps/web/src/features/community/moderation-labels.ts,16,Văn hóa,Culture rating,action / label
+apps/web/src/features/community/moderation-labels.ts,17,Phát triển,Growth rating,action / label
+apps/web/src/features/community/moderation-labels.ts,18,Tiêu đề,Headline,action / label
+apps/web/src/features/community/moderation-labels.ts,19,Điểm tốt,Positives,action / label
+apps/web/src/features/community/moderation-labels.ts,20,Cần cải thiện,Could improve,action / label
+apps/web/src/features/community/moderation-labels.ts,21,Cấp bậc,Level,action / label
+apps/web/src/features/community/moderation-labels.ts,22,Kinh nghiệm (năm),Experience (years),action / label
+apps/web/src/features/community/moderation-labels.ts,23,Hình thức làm việc,Employment type,action / label
+apps/web/src/features/community/moderation-labels.ts,24,Tiền tệ,Currency,action / label
+apps/web/src/features/community/moderation-labels.ts,25,Cách tính,Tax basis,action / label
+apps/web/src/features/community/moderation-labels.ts,26,Lương cơ bản mỗi kỳ,Base per period,action / label
+apps/web/src/features/community/moderation-labels.ts,27,Kỳ lương,Pay period,action / label
+apps/web/src/features/community/moderation-labels.ts,28,Số kỳ bảo đảm/năm,Guaranteed pay periods/year,action / label
+apps/web/src/features/community/moderation-labels.ts,29,Thưởng năm,Annual bonus,action / label
+apps/web/src/features/community/moderation-labels.ts,30,Loại thưởng,Bonus basis,action / label
+apps/web/src/features/community/moderation-labels.ts,31,Cổ phần nhận năm,Annual equity,action / label
+apps/web/src/features/community/moderation-labels.ts,32,Cách tính cổ phần,Equity basis,action / label
+apps/web/src/features/community/moderation-labels.ts,33,Thưởng nhận việc,Sign-on bonus,action / label
+apps/web/src/features/community/moderation-labels.ts,34,Đánh giá được báo cáo (mã),Reported review reference,action / label
+apps/web/src/features/community/moderation-labels.ts,35,Lý do báo cáo,Report reason,action / label
+apps/web/src/features/community/moderation-labels.ts,42,Làm việc,Employment,action / label
+apps/web/src/features/community/moderation-labels.ts,43,Phỏng vấn,Interview,action / label
+apps/web/src/features/community/moderation-labels.ts,44,Nhân viên hiện tại,Current employee,action / label
+apps/web/src/features/community/moderation-labels.ts,45,Nhân viên cũ,Former employee,action / label
+apps/web/src/features/community/moderation-labels.ts,46,Ứng viên,Candidate,action / label
+apps/web/src/features/community/moderation-labels.ts,47,Trước thuế,Gross,action / label
+apps/web/src/features/community/moderation-labels.ts,48,Sau thuế,Net,action / label
+apps/web/src/features/community/moderation-labels.ts,49,Theo tháng,Monthly,action / label
+apps/web/src/features/community/moderation-labels.ts,50,Theo năm,Annual,action / label
+apps/web/src/features/community/moderation-labels.ts,51,Thực nhận,Actual,action / label
+apps/web/src/features/community/moderation-labels.ts,52,Mục tiêu,Target,action / label
+apps/web/src/features/community/moderation-labels.ts,53,Phần nhận trong năm,Annual vested amount,action / label
+apps/web/src/features/community/moderation-labels.ts,54,0–2,0–2,action / label
+apps/web/src/features/community/moderation-labels.ts,55,3–5,3–5,action / label
+apps/web/src/features/community/moderation-labels.ts,56,6–10,6–10,action / label
+apps/web/src/features/community/moderation-labels.ts,57,11+,11+,action / label
+apps/web/src/studio/ContentView.tsx,38,Ví dụ,Examples,action / label
+apps/web/src/studio/ContentView.tsx,42,Ví dụ,Example,action / label
+apps/web/src/studio/ContentView.tsx,51,Ràng buộc,Constraints,action / label
+apps/web/src/studio/ContentView.tsx,61,Bạn có thể đọc đề và tự luyện. Chạy mã và chấm bài chưa khả dụng.,Read the problem and practice independently. Execution and grading are unavailable.,action / label
+apps/web/src/studio/ContentView.tsx,71,Môi trường,Environment,action / label
+apps/web/src/studio/ContentView.tsx,75,Repo tham khảo,Reference repository,action / label
+apps/web/src/studio/ContentView.tsx,78,Mốc hoàn thành,Milestones,action / label
+apps/web/src/studio/ContentView.tsx,88,Tệp khởi đầu,Starter files,action / label
+apps/web/src/studio/ContentView.tsx,96,Tiêu chí chấm,Review criteria,action / label
+apps/web/src/studio/ContentView.tsx,107,Các bước học,Learning steps,action / label
+apps/web/src/studio/ContentView.tsx,114,tùy chọn,optional,action / label
+apps/web/src/studio/ContentView.tsx,120,Học sau,Prerequisites,action / label
+apps/web/src/studio/ContentView.tsx,138,Nội dung đã liên kết,Linked content,action / label
+apps/web/src/studio/ContentView.tsx,149,Nội dung liên quan,Related content,action / label
+apps/web/src/studio/ContentView.tsx,161,Nội dung đã liên kết,Linked content,action / label
+apps/web/src/studio/ContentView.tsx,171,Nguồn & quyền sử dụng,Source & rights,action / label
+apps/web/src/studio/ContentView.tsx,189,Mở nội dung,Open content,action / label
+apps/web/src/studio/LearnerStudio.tsx,27,Tài liệu phỏng vấn,Interview materials,action / label
+apps/web/src/studio/LearnerStudio.tsx,28,Đăng nhập để mở,Sign in to continue,action / label
+apps/web/src/studio/LearnerStudio.tsx,44,Bạn chưa có quyền đọc tài liệu phỏng vấn.,You do not have access to interview materials.,action / label
+apps/web/src/studio/LearnerStudio.tsx,64,Nhận quyền Studio,Redeem Studio access,action / label
+apps/web/src/studio/LearnerStudio.tsx,67,Đăng nhập đúng tài khoản được mời.,Sign in with the designated account.,action / label
+apps/web/src/studio/LearnerStudio.tsx,75,Link chỉ dùng cho tài khoản đã được duyệt.,This link is valid only for the approved account.,action / label
+apps/web/src/studio/LearnerStudio.tsx,96,Nhận quyền,Redeem access,action / label
+apps/web/src/studio/LearnerStudio.tsx,98,Mở Studio,Open Studio,action / label
+apps/web/src/studio/LearnerStudio.tsx,131,Lộ trình theo phiên bản,Versioned roadmaps,action / label
+apps/web/src/studio/LearnerStudio.tsx,139,mốc tự đánh dấu hoàn thành,steps marked complete,action / label
+apps/web/src/studio/LearnerStudio.tsx,148,Kết quả đã được chấm,Reviewed outcomes,action / label
+apps/web/src/studio/LearnerStudio.tsx,154,Chưa có kết quả đạt được ghi nhận.,No attained outcomes have been recorded.,empty / unavailable
+apps/web/src/studio/LearnerStudio.tsx,197,Tiến độ bạn tự đánh dấu,Progress you mark yourself,action / label
+apps/web/src/studio/LearnerStudio.tsx,243,Lưu tiến độ,Save progress,action / label
+apps/web/src/studio/LearnerStudio.tsx,244,Tham gia lộ trình,Join roadmap,action / label
+apps/web/src/studio/ManagementOverview.tsx,16,Việc cần xử lý,Work queues,action / label
+apps/web/src/studio/ManagementOverview.tsx,23,Số việc cần xử lý theo mục,Pending work by section,action / label
+apps/web/src/studio/ManagementOverview.tsx,32,Bài nộp dự án,Project submissions,action / label
+apps/web/src/studio/ManagementOverview.tsx,33,Yêu cầu hỗ trợ,Support requests,action / label
+apps/web/src/studio/ManagementOverview.tsx,41,Trên 100,Over 100,action / label
+apps/web/src/studio/ManagementOverview.tsx,46,Xem bảng dữ liệu,View data table,action / label
+apps/web/src/studio/ManagementOverview.tsx,51,Mục,Section,action / label
+apps/web/src/studio/ManagementOverview.tsx,54,Dự án,Projects,action / label
+apps/web/src/studio/ManagementOverview.tsx,55,Hỗ trợ,Support,action / label
+apps/web/src/studio/ManagementOverview.tsx,58,Đang chờ,Pending,loading / pending
+apps/web/src/studio/ManagementOverview.tsx,59,Trên 100,Over 100,action / label
+apps/web/src/studio/ManagementOverview.tsx,65,Nguồn: bài nộp và yêu cầu trong phạm vi của bạn.,Source: submissions and requests within your scope.,action / label
+apps/web/src/studio/ManagementOverview.tsx,74,Quyền hết hạn,Access expires,action / label
+apps/web/src/studio/PublicContent.tsx,103,Chưa tải được nội dung,Content could not be loaded,empty / unavailable
+apps/web/src/studio/PublicContent.tsx,106,Thử lại,Retry,recovery
+apps/web/src/studio/PublicContent.tsx,112,Đang tải nội dung…,Loading content…,loading / pending
+apps/web/src/studio/PublicContent.tsx,118,Không tìm thấy nội dung,Content not found,forbidden / validation
+apps/web/src/studio/PublicContent.tsx,126,Điều hướng nội dung,Content navigation,action / label
+apps/web/src/studio/PublicContent.tsx,132,← Luyện tập,← Practice,action / label
+apps/web/src/studio/PublicContent.tsx,133,← Lộ trình,← Roadmaps,action / label
+apps/web/src/studio/PublicContent.tsx,221,Nội dung mới,New content,action / label
+apps/web/src/studio/PublicContent.tsx,225,Chưa tải được nội dung mới.,New content could not be loaded.,empty / unavailable
+apps/web/src/studio/PublicContent.tsx,231,Thử lại,Retry,recovery
+apps/web/src/studio/PublicContent.tsx,246,Xem thêm,Show more,action / label
+apps/web/src/studio/PublicSiteConfig.tsx,33,Hướng học,Learning paths,action / label
+apps/web/src/studio/PublicSiteConfig.tsx,47,Nội dung nổi bật,Featured content,action / label
+apps/web/src/studio/Studio.tsx,87,Phần đang sửa chưa được lưu. Rời trang?,Your edits have not been saved. Leave this page?,unsaved confirmation
+apps/web/src/studio/Studio.tsx,114,Chưa kết nối được tài khoản,Account connection failed,empty / unavailable
+apps/web/src/studio/Studio.tsx,116,Tải lại trang để kết nối lại.,Reload this page to reconnect.,action / label
+apps/web/src/studio/Studio.tsx,119,Tải lại,Reload,action / label
+apps/web/src/studio/Studio.tsx,121,Về trang chủ,Home,action / label
+apps/web/src/studio/Studio.tsx,130,Đang mở Studio…,Opening Studio…,loading / pending
+apps/web/src/studio/Studio.tsx,137,Đăng nhập để mở Studio,Sign in to open Studio,action / label
+apps/web/src/studio/Studio.tsx,139,Studio dành cho người được cấp quyền quản lý nội dung.,Studio is available to authorized content staff.,action / label
+apps/web/src/studio/Studio.tsx,145,Đăng nhập,Sign in,action / label
+apps/web/src/studio/Studio.tsx,152,Chưa mở được Studio,Studio is not available,empty / unavailable
+apps/web/src/studio/Studio.tsx,155,Thử lại,Retry,recovery
+apps/web/src/studio/Studio.tsx,158,Về trang chủ,Home,action / label
+apps/web/src/studio/Studio.tsx,172,Quản lý nội dung,Content management,action / label
+apps/web/src/studio/Studio.tsx,174,Tổng quan,Overview,action / label
+apps/web/src/studio/Studio.tsx,175,Nội dung,Content,action / label
+apps/web/src/studio/Studio.tsx,176,Thư viện hiện có,Existing library,action / label
+apps/web/src/studio/Studio.tsx,177,Duyệt & xuất bản,Review & publish,action / label
+apps/web/src/studio/Studio.tsx,180,Dự án & thực hành,Projects & labs,action / label
+apps/web/src/studio/Studio.tsx,185,Phỏng vấn,Interviews,action / label
+apps/web/src/studio/Studio.tsx,190,Công ty & đánh giá,Companies & reviews,action / label
+apps/web/src/studio/Studio.tsx,193,Thu nhập,Compensation,action / label
+apps/web/src/studio/Studio.tsx,196,Hỗ trợ học viên,Learner support,action / label
+apps/web/src/studio/Studio.tsx,201,Trang chủ,Homepage,action / label
+apps/web/src/studio/Studio.tsx,206,Tệp & nhập dữ liệu,Files & imports,action / label
+apps/web/src/studio/Studio.tsx,209,Đội ngũ,Team,action / label
+apps/web/src/studio/Studio.tsx,212,Nhật ký & vận hành,Activity & operations,action / label
+apps/web/src/studio/Studio.tsx,228,"Quản lý bài học, đề lập trình và roadmap.","Manage lessons, coding problems and roadmaps.",action / label
+apps/web/src/studio/Studio.tsx,234,Kiểm duyệt cộng đồng,Community moderation,action / label
+apps/web/src/studio/Studio.tsx,253,Biên tập,Editor,action / label
+apps/web/src/studio/Studio.tsx,256,Tổng quan,Overview,action / label
+apps/web/src/studio/Studio.tsx,257,Nội dung,Content,action / label
+apps/web/src/studio/Studio.tsx,258,Dự án & thực hành,Projects & labs,action / label
+apps/web/src/studio/Studio.tsx,259,Phỏng vấn,Interviews,action / label
+apps/web/src/studio/Studio.tsx,260,Công ty & đánh giá,Companies & reviews,action / label
+apps/web/src/studio/Studio.tsx,261,Thu nhập,Compensation,action / label
+apps/web/src/studio/Studio.tsx,262,Hỗ trợ học viên,Learner support,action / label
+apps/web/src/studio/Studio.tsx,263,Trang chủ,Homepage,action / label
+apps/web/src/studio/Studio.tsx,264,Tệp & nhập dữ liệu,Files & imports,action / label
+apps/web/src/studio/Studio.tsx,265,Đội ngũ,Team,action / label
+apps/web/src/studio/Studio.tsx,266,Nhật ký & vận hành,Activity & operations,action / label
+apps/web/src/studio/Studio.tsx,267,Duyệt & xuất bản,Review & publish,action / label
+apps/web/src/studio/Studio.tsx,268,Thư viện hiện có,Existing library,action / label
+apps/web/src/studio/Studio.tsx,270,Studio,Studio,action / label
+apps/web/src/studio/Studio.tsx,275,Sáng,Light,action / label
+apps/web/src/studio/Studio.tsx,275,Tối,Dark,action / label
+apps/web/src/studio/Studio.tsx,344,Bạn chưa có quyền mở mục này.,You do not have access to this section.,action / label
+apps/web/src/studio/StudioAccess.tsx,21,Phân công dự án,Project assignment,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,22,Chấm dự án,Project review,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,23,Soạn phỏng vấn,Interview authoring,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,24,Duyệt phỏng vấn,Interview review,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,25,Phát hành phỏng vấn,Interview release,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,26,Duyệt cộng đồng,Community moderation,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,27,Duyệt thu nhập,Compensation moderation,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,28,Phân công hỗ trợ,Support assignment,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,29,Hỗ trợ học viên,Learner support,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,30,Sửa trang chủ,Homepage editing,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,31,Duyệt trang chủ,Homepage review,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,32,Xuất bản trang chủ,Homepage publishing,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,33,Quản lý tệp,File management,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,34,Nhập dữ liệu,Imports,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,35,Quản lý quyền,Access management,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,36,Xem vận hành,Operations,permission / status / option
+apps/web/src/studio/StudioAccess.tsx,106,Đội ngũ & quyền truy cập,Team & access,action / label
+apps/web/src/studio/StudioAccess.tsx,108,Mỗi thay đổi cần người khác duyệt. Không thể tự cấp quyền.,Each change requires independent approval. You cannot grant access to yourself.,forbidden / validation
+apps/web/src/studio/StudioAccess.tsx,119,Đội ngũ,Team,action / label
+apps/web/src/studio/StudioAccess.tsx,120,Đề xuất đổi quyền,Propose access,action / label
+apps/web/src/studio/StudioAccess.tsx,121,Yêu cầu duyệt,Approval requests,action / label
+apps/web/src/studio/StudioAccess.tsx,136,Tài khoản,Account,action / label
+apps/web/src/studio/StudioAccess.tsx,137,Bạn,You,action / label
+apps/web/src/studio/StudioAccess.tsx,140,Quyền,Access,action / label
+apps/web/src/studio/StudioAccess.tsx,147,Hết hạn,Expires,expiry
+apps/web/src/studio/StudioAccess.tsx,155,Đã thu hồi,Revoked,confirmed result
+apps/web/src/studio/StudioAccess.tsx,157,Đã hết hạn,Expired,confirmed result
+apps/web/src/studio/StudioAccess.tsx,159,Sắp hết hạn,Expires soon,action / label
+apps/web/src/studio/StudioAccess.tsx,160,Còn hiệu lực,Active,action / label
+apps/web/src/studio/StudioAccess.tsx,166,Thao tác,Action,action / label
+apps/web/src/studio/StudioAccess.tsx,176,Đổi / gia hạn quyền,Change / renew access,action / label
+apps/web/src/studio/StudioAccess.tsx,224,Email hoặc mã tài khoản,Email or account ID,action / label
+apps/web/src/studio/StudioAccess.tsx,253,Tìm tài khoản,Find account,action / label
+apps/web/src/studio/StudioAccess.tsx,256,Thay đổi,Change,action / label
+apps/web/src/studio/StudioAccess.tsx,262,Cấp / gia hạn quyền,Grant / renew access,action / label
+apps/web/src/studio/StudioAccess.tsx,265,Thu hồi quyền,Revoke access,action / label
+apps/web/src/studio/StudioAccess.tsx,269,Việc được làm,Allowed tasks,action / label
+apps/web/src/studio/StudioAccess.tsx,289,Hướng học,Tracks,action / label
+apps/web/src/studio/StudioAccess.tsx,315,Tổ chức,Organizations,action / label
+apps/web/src/studio/StudioAccess.tsx,333,Hết hạn (UTC),Expires (UTC),expiry
+apps/web/src/studio/StudioAccess.tsx,341,Lý do,Reason,action / label
+apps/web/src/studio/StudioAccess.tsx,358,Gửi đề xuất,Submit proposal,action / label
+apps/web/src/studio/StudioAccess.tsx,370,Lý do quyết định,Decision reason,action / label
+apps/web/src/studio/StudioAccess.tsx,382,Tài khoản,Account,action / label
+apps/web/src/studio/StudioAccess.tsx,384,Tài khoản đã chọn,Selected account,action / label
+apps/web/src/studio/StudioAccess.tsx,387,Thay đổi,Change,action / label
+apps/web/src/studio/StudioAccess.tsx,391,Thu hồi,Revoke,action / label
+apps/web/src/studio/StudioAccess.tsx,392,Cấp / gia hạn,Grant / renew,action / label
+apps/web/src/studio/StudioAccess.tsx,396,Xem quyền đề xuất,Review proposed access,action / label
+apps/web/src/studio/StudioAccess.tsx,399,Quyền,Tasks,action / label
+apps/web/src/studio/StudioAccess.tsx,405,Hướng học,Tracks,action / label
+apps/web/src/studio/StudioAccess.tsx,407,Tất cả,All,action / label
+apps/web/src/studio/StudioAccess.tsx,411,Tổ chức,Organizations,action / label
+apps/web/src/studio/StudioAccess.tsx,412,Không có,None,forbidden / validation
+apps/web/src/studio/StudioAccess.tsx,415,Hết hạn,Expires,expiry
+apps/web/src/studio/StudioAccess.tsx,421,Quyền hiện tại,Current tasks,action / label
+apps/web/src/studio/StudioAccess.tsx,424,Chưa có,None,empty / unavailable
+apps/web/src/studio/StudioAccess.tsx,428,Phạm vi hiện tại,Current scope,action / label
+apps/web/src/studio/StudioAccess.tsx,431,Không có tổ chức,No organizations,forbidden / validation
+apps/web/src/studio/StudioAccess.tsx,432,Hết hạn,Expires,expiry
+apps/web/src/studio/StudioAccess.tsx,452,Đã kiểm tra phạm vi và thời hạn,I reviewed the scope and expiry,confirmed result
+apps/web/src/studio/StudioAccess.tsx,462,Trạng thái,Status,action / label
+apps/web/src/studio/StudioAccess.tsx,465,Chờ duyệt,Pending,action / label
+apps/web/src/studio/StudioAccess.tsx,467,Đã duyệt · Chờ nhận quyền,Approved · Awaiting redemption,confirmed result
+apps/web/src/studio/StudioAccess.tsx,472,Đã áp dụng,Applied,confirmed result
+apps/web/src/studio/StudioAccess.tsx,473,Từ chối,Rejected,action / label
+apps/web/src/studio/StudioAccess.tsx,476,Thao tác,Action,action / label
+apps/web/src/studio/StudioAccess.tsx,503,Duyệt,Approve,action / label
+apps/web/src/studio/StudioAccess.tsx,525,Từ chối,Reject,action / label
+apps/web/src/studio/StudioAccess.tsx,551,Tạo link nhận quyền,Create access link,action / label
+apps/web/src/studio/StudioAccess.tsx,570,Thu hồi link,Revoke link,action / label
+apps/web/src/studio/StudioAccess.tsx,593,Link nhận quyền · Chỉ gửi đúng người nhận,Access link · Share only with the recipient,action / label
+apps/web/src/studio/StudioAccess.tsx,605,Sao chép,Copy,action / label
+apps/web/src/studio/StudioAccess.tsx,608,"Link dùng một lần, tối đa 24 giờ. Không lưu lại token trong nhật ký.","Single use, up to 24 hours. Keep the token out of logs.",forbidden / validation
+apps/web/src/studio/StudioAssets.tsx,48,"Chọn tệp text, PNG hoặc PDF tối đa 2 MiB.","Choose a text, PNG or PDF file up to 2 MiB.",action / label
+apps/web/src/studio/StudioAssets.tsx,85,Chưa đọc được tệp.,File could not be read.,empty / unavailable
+apps/web/src/studio/StudioAssets.tsx,90,Tệp · Tối đa 2 MiB,File · Up to 2 MiB,action / label
+apps/web/src/studio/StudioAssets.tsx,99,Nguồn & quyền sử dụng,Source & usage rights,action / label
+apps/web/src/studio/StudioAssets.tsx,107,Tải lên & kiểm tra,Upload & verify,action / label
+apps/web/src/studio/StudioAssets.tsx,136,Tệp & nhập dữ liệu,Files & imports,action / label
+apps/web/src/studio/StudioAssets.tsx,144,Tệp,Files,action / label
+apps/web/src/studio/StudioAssets.tsx,147,Nhập dữ liệu,Imports,action / label
+apps/web/src/studio/StudioAssets.tsx,156,Phạm vi,Scope,action / label
+apps/web/src/studio/StudioAssets.tsx,169,Hướng học,Track,action / label
+apps/web/src/studio/StudioAssets.tsx,170,Tổ chức,Organization,action / label
+apps/web/src/studio/StudioAssets.tsx,173,Hướng học / tổ chức,Track / organization,action / label
+apps/web/src/studio/StudioAssets.tsx,181,Chọn phạm vi,Choose scope,action / label
+apps/web/src/studio/StudioAssets.tsx,205,Tệp,File,action / label
+apps/web/src/studio/StudioAssets.tsx,214,Kích thước,Size,action / label
+apps/web/src/studio/StudioAssets.tsx,218,Trạng thái,Status,action / label
+apps/web/src/studio/StudioAssets.tsx,221,Đã kiểm tra,Verified,confirmed result
+apps/web/src/studio/StudioAssets.tsx,222,Đang kiểm tra,Verification pending,loading / pending
+apps/web/src/studio/StudioAssets.tsx,225,Quyền sử dụng,Usage rights,action / label
+apps/web/src/studio/StudioAssets.tsx,276,Tệp tối đa 200 KiB.,File limit is 200 KiB.,action / label
+apps/web/src/studio/StudioAssets.tsx,296,Tệp JSON cần 1–50 mục gồm mã và nội dung đúng mẫu.,JSON must contain 1–50 items with an ID and valid content.,action / label
+apps/web/src/studio/StudioAssets.tsx,309,Chọn tệp,Choose file,action / label
+apps/web/src/studio/StudioAssets.tsx,310,Kiểm tra,Validate,action / label
+apps/web/src/studio/StudioAssets.tsx,311,Nhập nháp,Import drafts,action / label
+apps/web/src/studio/StudioAssets.tsx,316,Nguồn & quyền sử dụng,Source & usage rights,action / label
+apps/web/src/studio/StudioAssets.tsx,328,Tệp JSON · Tối đa 50 mục / 200 KiB,JSON file · Up to 50 items / 200 KiB,action / label
+apps/web/src/studio/StudioAssets.tsx,340,"Chỉ nhập vào nháp. Không nhập quyền, điểm hoặc dữ liệu thu nhập.","Imports create drafts only. Access, scores and compensation data cannot be imported.",forbidden / validation
+apps/web/src/studio/StudioAssets.tsx,346,Tải mẫu JSON,Download JSON template,action / label
+apps/web/src/studio/StudioAssets.tsx,362,Kiểm tra tệp,Validate file,action / label
+apps/web/src/studio/StudioAssets.tsx,372,Tên,Title,action / label
+apps/web/src/studio/StudioAssets.tsx,373,Chưa đặt tên,Untitled,empty / unavailable
+apps/web/src/studio/StudioAssets.tsx,376,Kết quả,Result,action / label
+apps/web/src/studio/StudioAssets.tsx,379,Đã nhập,Imported,confirmed result
+apps/web/src/studio/StudioAssets.tsx,381,Hợp lệ,Valid,action / label
+apps/web/src/studio/StudioAssets.tsx,383,Chưa xác nhận,Unconfirmed,empty / unavailable
+apps/web/src/studio/StudioAssets.tsx,385,Mã đã tồn tại,ID already exists,action / label
+apps/web/src/studio/StudioAssets.tsx,387,Liên kết chưa xuất bản,Linked content is unpublished,action / label
+apps/web/src/studio/StudioAssets.tsx,391,Chưa nhập được,Import failed,empty / unavailable
+apps/web/src/studio/StudioAssets.tsx,396,Các mục lỗi sẽ được bỏ qua. Mục hợp lệ được lưu thành nháp.,Invalid rows are skipped. Valid rows are saved as drafts.,action / label
+apps/web/src/studio/StudioAssets.tsx,402,Kết quả kiểm tra có hiệu lực đến,Validation expires at,action / label
+apps/web/src/studio/StudioAssets.tsx,422,Kiểm tra lại các mục còn lại,Revalidate remaining rows,recovery
+apps/web/src/studio/StudioAssets.tsx,445,Chưa tải được kết quả. Mở lại từ lịch sử.,Results could not be loaded. Reopen from history.,empty / unavailable
+apps/web/src/studio/StudioAssets.tsx,456,Nhập các mục hợp lệ,Import valid rows,action / label
+apps/web/src/studio/StudioAssets.tsx,457,Tiếp tục / kiểm tra lại,Continue / check again,action / label
+apps/web/src/studio/StudioAssets.tsx,463,Lịch sử nhập,Import history,action / label
+apps/web/src/studio/StudioAssets.tsx,473,Nguồn,Source,action / label
+apps/web/src/studio/StudioAssets.tsx,475,Đã nhập,Imported,confirmed result
+apps/web/src/studio/StudioAssets.tsx,479,Thao tác,Action,action / label
+apps/web/src/studio/StudioAssets.tsx,494,Mở,Open,action / label
+apps/web/src/studio/StudioCatalog.tsx,49,Thư viện hiện có,Existing library,action / label
+apps/web/src/studio/StudioCatalog.tsx,51,Nội dung đi kèm ứng dụng và đề tham khảo. Các mục này chỉ xem; tạo bài mới ở Nội dung.,Bundled content and reference problems. These entries are read-only; create new material in Content.,action / label
+apps/web/src/studio/StudioCatalog.tsx,68,Tìm theo tên gốc,Search original title,action / label
+apps/web/src/studio/StudioCatalog.tsx,75,Tìm,Search,action / label
+apps/web/src/studio/StudioCatalog.tsx,76,Loại nội dung,Content type,action / label
+apps/web/src/studio/StudioCatalog.tsx,85,Tất cả,All types,action / label
+apps/web/src/studio/StudioCatalog.tsx,98,Thử lại,Retry,recovery
+apps/web/src/studio/StudioCatalog.tsx,102,Đang tải thư viện…,Loading library…,loading / pending
+apps/web/src/studio/StudioCatalog.tsx,109,Tên nội dung,Title,action / label
+apps/web/src/studio/StudioCatalog.tsx,110,Loại,Type,action / label
+apps/web/src/studio/StudioCatalog.tsx,111,Nguồn,Source,action / label
+apps/web/src/studio/StudioCatalog.tsx,112,Thao tác,Action,action / label
+apps/web/src/studio/StudioCatalog.tsx,125,Đề tham khảo,Reference problem,action / label
+apps/web/src/studio/StudioCatalog.tsx,126,Có sẵn trong ứng dụng,Bundled with app,action / label
+apps/web/src/studio/StudioCatalog.tsx,129,Chưa có nội dung đề tại đây.,Problem statement is hosted by the source.,empty / unavailable
+apps/web/src/studio/StudioCatalog.tsx,138,Xem trong ứng dụng,Open in app,action / label
+apps/web/src/studio/StudioCatalog.tsx,147,Nguồn gốc ↗,Original source ↗,action / label
+apps/web/src/studio/StudioCatalog.tsx,157,Chưa có mục phù hợp.,No matching entries.,empty / unavailable
+apps/web/src/studio/StudioCatalog.tsx,163,Tìm theo phần đầu tên gốc.,Search matches the beginning of the original title.,action / label
+apps/web/src/studio/StudioCatalog.tsx,175,Trang trước,Previous page,action / label
+apps/web/src/studio/StudioCatalog.tsx,184,Trang sau,Next page,action / label
+apps/web/src/studio/StudioCommunity.tsx,66,Công ty,Companies,action / label
+apps/web/src/studio/StudioCommunity.tsx,67,Đánh giá,Reviews,action / label
+apps/web/src/studio/StudioCommunity.tsx,68,Báo cáo,Reports,action / label
+apps/web/src/studio/StudioCommunity.tsx,84,Trạng thái,Status,action / label
+apps/web/src/studio/StudioCommunity.tsx,102,Đã chấp nhận báo cáo,Report upheld,confirmed result
+apps/web/src/studio/StudioCommunity.tsx,115,Nội dung,Content,action / label
+apps/web/src/studio/StudioCommunity.tsx,116,Đóng góp,Contribution,action / label
+apps/web/src/studio/StudioCommunity.tsx,119,Trạng thái,Status,action / label
+apps/web/src/studio/StudioCommunity.tsx,122,Đã xử lý,Report upheld,confirmed result
+apps/web/src/studio/StudioCommunity.tsx,126,Thao tác,Action,action / label
+apps/web/src/studio/StudioCommunity.tsx,129,Xem & quyết định,Review & decide,action / label
+apps/web/src/studio/StudioCommunity.tsx,193,Về danh sách,Back to list,action / label
+apps/web/src/studio/StudioCommunity.tsx,202,Nội dung,Content,action / label
+apps/web/src/studio/StudioCommunity.tsx,203,Tác động,Impact,action / label
+apps/web/src/studio/StudioCommunity.tsx,204,Lịch sử,History,action / label
+apps/web/src/studio/StudioCommunity.tsx,228,Công ty,Company,action / label
+apps/web/src/studio/StudioCommunity.tsx,231,Thông tin bổ sung,Additional information,action / label
+apps/web/src/studio/StudioCommunity.tsx,239,Chưa có tên công ty,Company name unavailable,empty / unavailable
+apps/web/src/studio/StudioCommunity.tsx,244,Chưa biết,Unknown,empty / unavailable
+apps/web/src/studio/StudioCommunity.tsx,267,Lương cơ bản theo năm,Annual base salary,action / label
+apps/web/src/studio/StudioCommunity.tsx,280,Hiện có bảng tổng hợp công khai. Quyết định này không có nghĩa bảng đã thay đổi.,A public aggregate is available. This decision does not imply the aggregate changed.,action / label
+apps/web/src/studio/StudioCommunity.tsx,284,Chưa có bảng tổng hợp công khai cho nhóm này.,No public aggregate is available for this cohort.,empty / unavailable
+apps/web/src/studio/StudioCommunity.tsx,290,Bảng công khai cần ít nhất 10 người khác nhau và đủ điều kiện bảo vệ riêng tư.,Public aggregates require at least 10 distinct contributors and privacy checks.,action / label
+apps/web/src/studio/StudioCommunity.tsx,299,Chấp nhận báo cáo sẽ gỡ đánh giá bị báo cáo nếu vẫn công khai.,Upholding a report removes the reported review if it remains public.,action / label
+apps/web/src/studio/StudioCommunity.tsx,312,Đánh giá không còn công khai.,The review is no longer public.,action / label
+apps/web/src/studio/StudioCommunity.tsx,338,Quyết định,Decision,action / label
+apps/web/src/studio/StudioCommunity.tsx,341,Đã xử lý,Report upheld,confirmed result
+apps/web/src/studio/StudioCommunity.tsx,344,Đã lưu,Saved,confirmed result
+apps/web/src/studio/StudioCommunity.tsx,347,Lý do,Reason,action / label
+apps/web/src/studio/StudioCommunity.tsx,351,Thời điểm,Time,action / label
+apps/web/src/studio/StudioCommunity.tsx,357,Chưa biết,Unknown,empty / unavailable
+apps/web/src/studio/StudioCommunity.tsx,393,Quyết định,Decision,action / label
+apps/web/src/studio/StudioCommunity.tsx,401,Chấp nhận báo cáo,Uphold report,action / label
+apps/web/src/studio/StudioCommunity.tsx,402,Duyệt,Approve,action / label
+apps/web/src/studio/StudioCommunity.tsx,407,Yêu cầu sửa và ẩn,Request changes & hide,action / label
+apps/web/src/studio/StudioCommunity.tsx,408,Yêu cầu sửa,Request changes,action / label
+apps/web/src/studio/StudioCommunity.tsx,412,Từ chối và ẩn,Reject & hide,action / label
+apps/web/src/studio/StudioCommunity.tsx,413,Từ chối,Reject,action / label
+apps/web/src/studio/StudioCommunity.tsx,418,Lý do · Người đóng góp sẽ đọc được,Reason · Visible to the contributor,action / label
+apps/web/src/studio/StudioCommunity.tsx,431,Lưu quyết định,Save decision,action / label
+apps/web/src/studio/StudioEditor.tsx,110,Đã lưu nháp.,Draft saved.,confirmed result
+apps/web/src/studio/StudioEditor.tsx,112,Đã gửi duyệt.,Review requested.,confirmed result
+apps/web/src/studio/StudioEditor.tsx,114,Đã duyệt nội dung.,Content approved.,confirmed result
+apps/web/src/studio/StudioEditor.tsx,116,Đã yêu cầu chỉnh sửa.,Changes requested.,confirmed result
+apps/web/src/studio/StudioEditor.tsx,118,Đã tạo bản nháp phục hồi.,Restore draft created.,confirmed result
+apps/web/src/studio/StudioEditor.tsx,119,Đã xuất bản.,Published.,confirmed result
+apps/web/src/studio/StudioEditor.tsx,165,Trường này chưa đúng định dạng hoặc vượt giới hạn.,Check this field's format or length.,action / label
+apps/web/src/studio/StudioEditor.tsx,180,Giữ tối đa 20 nội dung liên kết trong mỗi bài hoặc roadmap.,Keep at most 20 unique linked contents per item or roadmap.,action / label
+apps/web/src/studio/StudioEditor.tsx,202,Mở nội dung,Open content,action / label
+apps/web/src/studio/StudioEditor.tsx,206,Đang tải…,Loading…,loading / pending
+apps/web/src/studio/StudioEditor.tsx,209,Tải lại,Reload,action / label
+apps/web/src/studio/StudioEditor.tsx,211,Về danh sách,Back to content,action / label
+apps/web/src/studio/StudioEditor.tsx,220,Thông tin,Details,action / label
+apps/web/src/studio/StudioEditor.tsx,221,Nội dung,Content,action / label
+apps/web/src/studio/StudioEditor.tsx,222,Cấu trúc,Structure,action / label
+apps/web/src/studio/StudioEditor.tsx,223,Xem trước,Preview,action / label
+apps/web/src/studio/StudioEditor.tsx,224,Duyệt,Review,action / label
+apps/web/src/studio/StudioEditor.tsx,224,Gửi duyệt,Review,action / label
+apps/web/src/studio/StudioEditor.tsx,295,Nội dung,Content,action / label
+apps/web/src/studio/StudioEditor.tsx,297,Nội dung mới,New content,action / label
+apps/web/src/studio/StudioEditor.tsx,303,Phiên bản,Revision,action / label
+apps/web/src/studio/StudioEditor.tsx,309,Chưa lưu thay đổi,Unsaved changes,empty / unavailable
+apps/web/src/studio/StudioEditor.tsx,310,Đã lưu,Saved,confirmed result
+apps/web/src/studio/StudioEditor.tsx,320,Lưu nháp,Save draft,action / label
+apps/web/src/studio/StudioEditor.tsx,320,Đang lưu…,Saving…,loading / pending
+apps/web/src/studio/StudioEditor.tsx,335,Kiểm tra lại yêu cầu,Check request again,recovery
+apps/web/src/studio/StudioEditor.tsx,339,Xem bản mới,Compare latest,action / label
+apps/web/src/studio/StudioEditor.tsx,351,Cần chỉnh sửa,Changes requested,action / label
+apps/web/src/studio/StudioEditor.tsx,359,Bản mới trên hệ thống,Latest saved version,action / label
+apps/web/src/studio/StudioEditor.tsx,364,Đang sửa,Your edits,loading / pending
+apps/web/src/studio/StudioEditor.tsx,369,Đã lưu,Saved,confirmed result
+apps/web/src/studio/StudioEditor.tsx,383,Dùng bản đã lưu,Use saved version,action / label
+apps/web/src/studio/StudioEditor.tsx,393,Giữ phần đang sửa để lưu lại,Keep edits for a new save,action / label
+apps/web/src/studio/StudioEditor.tsx,401,Các bước biên tập,Editing steps,action / label
+apps/web/src/studio/StudioEditor.tsx,424,Cần bổ sung trước khi tiếp tục,Complete these fields,action / label
+apps/web/src/studio/StudioEditor.tsx,456,Tên nội dung,Title,action / label
+apps/web/src/studio/StudioEditor.tsx,459,Đường dẫn,URL slug,action / label
+apps/web/src/studio/StudioEditor.tsx,461,"Chữ thường, số và dấu gạch ngang. Giữ nguyên sau khi xuất bản.","Lowercase letters, numbers and hyphens. Fixed after publication.",action / label
+apps/web/src/studio/StudioEditor.tsx,468,Hướng học,Track,action / label
+apps/web/src/studio/StudioEditor.tsx,470,"Ví dụ: dsa, web-developer, data-engineering.","For example: dsa, web-developer, data-engineering.",action / label
+apps/web/src/studio/StudioEditor.tsx,475,Ngôn ngữ nội dung,Content language,action / label
+apps/web/src/studio/StudioEditor.tsx,490,Mục tiêu học tập,Learning outcome,action / label
+apps/web/src/studio/StudioEditor.tsx,495,Nguồn & quyền sử dụng,Source & rights,action / label
+apps/web/src/studio/StudioEditor.tsx,505,Đề bài,Problem statement,action / label
+apps/web/src/studio/StudioEditor.tsx,506,Nội dung,Content,action / label
+apps/web/src/studio/StudioEditor.tsx,508,Đoạn văn cách nhau bằng một dòng trống.,Separate paragraphs with a blank line.,action / label
+apps/web/src/studio/StudioEditor.tsx,528,Chi tiết đề,Problem details,action / label
+apps/web/src/studio/StudioEditor.tsx,539,Ví dụ,Examples,action / label
+apps/web/src/studio/StudioEditor.tsx,540,Ràng buộc,Constraints,action / label
+apps/web/src/studio/StudioEditor.tsx,541,Mã khởi đầu,Starter code,action / label
+apps/web/src/studio/StudioEditor.tsx,547,Độ khó,Difficulty,action / label
+apps/web/src/studio/StudioEditor.tsx,558,Cơ bản,Beginner,action / label
+apps/web/src/studio/StudioEditor.tsx,561,Trung bình,Intermediate,action / label
+apps/web/src/studio/StudioEditor.tsx,564,Nâng cao,Advanced,action / label
+apps/web/src/studio/StudioEditor.tsx,573,Ví dụ,Example,action / label
+apps/web/src/studio/StudioEditor.tsx,584,Giải thích,Explanation,action / label
+apps/web/src/studio/StudioEditor.tsx,613,Bỏ ví dụ,Remove example,action / label
+apps/web/src/studio/StudioEditor.tsx,627,Thêm ví dụ,Add example,action / label
+apps/web/src/studio/StudioEditor.tsx,635,Ràng buộc của đề,Problem constraints,action / label
+apps/web/src/studio/StudioEditor.tsx,639,Đề đăng để người học tự luyện. Chưa hỗ trợ chạy và chấm mã.,Learners can practice independently. Execution and grading are unavailable.,empty / unavailable
+apps/web/src/studio/StudioEditor.tsx,651,Mã khởi đầu,Starter code,action / label
+apps/web/src/studio/StudioEditor.tsx,654,Ngôn ngữ lập trình,Programming language,action / label
+apps/web/src/studio/StudioEditor.tsx,686,Mã nguồn,Source code,action / label
+apps/web/src/studio/StudioEditor.tsx,712,Bỏ mã khởi đầu,Remove starter,action / label
+apps/web/src/studio/StudioEditor.tsx,738,Thêm ngôn ngữ,Add language,action / label
+apps/web/src/studio/StudioEditor.tsx,747,"Mỗi bước có mục tiêu, nội dung và các bước cần học trước.","Each step has an outcome, content and prerequisites.",action / label
+apps/web/src/studio/StudioEditor.tsx,763,Bước học,Learning step,action / label
+apps/web/src/studio/StudioEditor.tsx,766,Tên bước học,Step title,action / label
+apps/web/src/studio/StudioEditor.tsx,773,Mã bước,Step key,action / label
+apps/web/src/studio/StudioEditor.tsx,774,Dùng để liên kết các bước học.,Used to connect learning steps.,action / label
+apps/web/src/studio/StudioEditor.tsx,785,Mục tiêu của bước,Step outcome,action / label
+apps/web/src/studio/StudioEditor.tsx,791,Cần học trước,Prerequisites,action / label
+apps/web/src/studio/StudioEditor.tsx,820,Bước tùy chọn,Optional step,action / label
+apps/web/src/studio/StudioEditor.tsx,843,Bỏ bước học,Remove step,action / label
+apps/web/src/studio/StudioEditor.tsx,865,Thêm bước học,Add learning step,action / label
+apps/web/src/studio/StudioEditor.tsx,870,Nội dung liên quan,Related content,action / label
+apps/web/src/studio/StudioEditor.tsx,896,Gửi bản đã lưu cho người duyệt. Mọi thay đổi sau đó cần được duyệt lại.,Send the saved version for review. Later edits require another review.,action / label
+apps/web/src/studio/StudioEditor.tsx,900,Xem lại nội dung trước khi duyệt hoặc xuất bản.,Check the preview before approving or publishing.,action / label
+apps/web/src/studio/StudioEditor.tsx,912,Đã đủ thông tin bắt buộc.,Required information is complete.,confirmed result
+apps/web/src/studio/StudioEditor.tsx,928,Gửi duyệt,Request review,action / label
+apps/web/src/studio/StudioEditor.tsx,933,Lưu nháp trước khi gửi duyệt.,Save the draft before requesting review.,action / label
+apps/web/src/studio/StudioEditor.tsx,941,Quyết định duyệt,Review decision,action / label
+apps/web/src/studio/StudioEditor.tsx,942,Lý do yêu cầu sửa,Reason for changes,action / label
+apps/web/src/studio/StudioEditor.tsx,955,Yêu cầu sửa,Request changes,action / label
+apps/web/src/studio/StudioEditor.tsx,969,Duyệt nội dung,Approve content,action / label
+apps/web/src/studio/StudioEditor.tsx,979,Xuất bản bản đã duyệt để người học xem. Bản công khai hiện tại được giữ trong lịch sử.,Publish the approved version for learners. The current public version stays in history.,action / label
+apps/web/src/studio/StudioEditor.tsx,990,Xuất bản,Publish,action / label
+apps/web/src/studio/StudioEditor.tsx,1002,Quay lại,Back,action / label
+apps/web/src/studio/StudioEditor.tsx,1025,Tiếp tục,Next,action / label
+apps/web/src/studio/StudioEditor.tsx,1030,Bản đã xuất bản,Published versions,action / label
+apps/web/src/studio/StudioEditor.tsx,1037,Phiên bản,Version,action / label
+apps/web/src/studio/StudioEditor.tsx,1052,Xem bản này,View version,action / label
+apps/web/src/studio/StudioEditor.tsx,1062,Tạo nháp phục hồi,Restore to draft,action / label
+apps/web/src/studio/StudioEditor.tsx,1070,Chưa xuất bản.,Not published yet.,empty / unavailable
+apps/web/src/studio/StudioEditor.tsx,1102,Xem bản cũ hơn,Older versions,action / label
+apps/web/src/studio/StudioEditor.tsx,1112,Mở trang công khai,Open public page,action / label
+apps/web/src/studio/StudioEditor.tsx,1168,Tìm nội dung đã xuất bản,Find published content,action / label
+apps/web/src/studio/StudioEditor.tsx,1184,Tìm nội dung,Find content,action / label
+apps/web/src/studio/StudioEditor.tsx,1188,Xem tiếp,Next results,action / label
+apps/web/src/studio/StudioEditor.tsx,1194,Đang tìm nội dung…,Finding content…,loading / pending
+apps/web/src/studio/StudioEditor.tsx,1198,Chưa có nội dung đã xuất bản phù hợp.,No matching published content.,empty / unavailable
+apps/web/src/studio/StudioEditor.tsx,1237,Đã chọn,Selected,confirmed result
+apps/web/src/studio/StudioEditor.tsx,1246,Nội dung đã liên kết,Linked content,action / label
+apps/web/src/studio/StudioInterviews.tsx,64,Tổ chức,Organization,action / label
+apps/web/src/studio/StudioInterviews.tsx,83,Bạn chưa có tổ chức được cấp quyền.,No organization access is assigned.,action / label
+apps/web/src/studio/StudioInterviews.tsx,112,Ngân hàng câu hỏi,Question bank,action / label
+apps/web/src/studio/StudioInterviews.tsx,113,Mẫu phỏng vấn,Templates,action / label
+apps/web/src/studio/StudioInterviews.tsx,134,Tạo mới,Create,action / label
+apps/web/src/studio/StudioInterviews.tsx,145,Tên,Title,action / label
+apps/web/src/studio/StudioInterviews.tsx,146,Chưa đặt tên,Untitled,empty / unavailable
+apps/web/src/studio/StudioInterviews.tsx,149,Trạng thái,Status,action / label
+apps/web/src/studio/StudioInterviews.tsx,152,Đã phát hành,Released,confirmed result
+apps/web/src/studio/StudioInterviews.tsx,154,Bản nháp,Draft,action / label
+apps/web/src/studio/StudioInterviews.tsx,156,Chờ duyệt,In review,action / label
+apps/web/src/studio/StudioInterviews.tsx,157,Đã duyệt,Approved,confirmed result
+apps/web/src/studio/StudioInterviews.tsx,160,Thao tác,Action,action / label
+apps/web/src/studio/StudioInterviews.tsx,163,Mở,Open,action / label
+apps/web/src/studio/StudioInterviews.tsx,305,Về danh sách,Back to list,action / label
+apps/web/src/studio/StudioInterviews.tsx,307,Tài liệu mới,New material,action / label
+apps/web/src/studio/StudioInterviews.tsx,316,Thông tin,Details,action / label
+apps/web/src/studio/StudioInterviews.tsx,317,Hướng dẫn,Instructions,action / label
+apps/web/src/studio/StudioInterviews.tsx,318,Cấu trúc,Structure,action / label
+apps/web/src/studio/StudioInterviews.tsx,319,Xem trước,Preview,action / label
+apps/web/src/studio/StudioInterviews.tsx,320,Duyệt & phát hành,Review & release,action / label
+apps/web/src/studio/StudioInterviews.tsx,332,Tên,Title,action / label
+apps/web/src/studio/StudioInterviews.tsx,333,Vị trí,Role,action / label
+apps/web/src/studio/StudioInterviews.tsx,334,Cấp độ,Level,action / label
+apps/web/src/studio/StudioInterviews.tsx,349,Thời lượng (phút),Duration (minutes),action / label
+apps/web/src/studio/StudioInterviews.tsx,361,Ngôn ngữ (ngăn cách bằng dấu phẩy),Languages (comma separated),action / label
+apps/web/src/studio/StudioInterviews.tsx,373,Nguồn & quyền sử dụng,Source & usage rights,action / label
+apps/web/src/studio/StudioInterviews.tsx,380,Hướng dẫn,Instructions,action / label
+apps/web/src/studio/StudioInterviews.tsx,383,Tài liệu & công cụ được dùng,Allowed resources & tools,action / label
+apps/web/src/studio/StudioInterviews.tsx,389,Quy định dùng AI,AI policy,action / label
+apps/web/src/studio/StudioInterviews.tsx,392,Điều chỉnh hỗ trợ,Accommodations,action / label
+apps/web/src/studio/StudioInterviews.tsx,403,Vòng phỏng vấn,Rounds,action / label
+apps/web/src/studio/StudioInterviews.tsx,404,Tiêu chí chấm,Criteria,action / label
+apps/web/src/studio/StudioInterviews.tsx,411,Tên vòng,Round title,action / label
+apps/web/src/studio/StudioInterviews.tsx,425,Thời lượng (phút),Duration (minutes),action / label
+apps/web/src/studio/StudioInterviews.tsx,448,Câu hỏi đã phát hành,Released question,action / label
+apps/web/src/studio/StudioInterviews.tsx,455,Chọn câu hỏi,Choose question,action / label
+apps/web/src/studio/StudioInterviews.tsx,490,Thêm câu hỏi,Add question,action / label
+apps/web/src/studio/StudioInterviews.tsx,497,Câu hỏi đã ghim phiên bản,Pinned question,action / label
+apps/web/src/studio/StudioInterviews.tsx,519,Bỏ,Remove,action / label
+apps/web/src/studio/StudioInterviews.tsx,532,Bỏ vòng,Remove round,action / label
+apps/web/src/studio/StudioInterviews.tsx,551,Thêm vòng,Add round,action / label
+apps/web/src/studio/StudioInterviews.tsx,557,Câu hỏi dùng hướng dẫn ở bước trước. Thêm tiêu chí để người chấm cùng cách hiểu.,The question uses the previous instructions. Add criteria for a consistent review.,action / label
+apps/web/src/studio/StudioInterviews.tsx,567,Tiêu chí,Criterion,action / label
+apps/web/src/studio/StudioInterviews.tsx,580,Mô tả cách chấm,Review guidance,action / label
+apps/web/src/studio/StudioInterviews.tsx,604,Bỏ tiêu chí,Remove criterion,action / label
+apps/web/src/studio/StudioInterviews.tsx,622,Thêm tiêu chí,Add criterion,action / label
+apps/web/src/studio/StudioInterviews.tsx,656,Lưu nháp,Save draft,action / label
+apps/web/src/studio/StudioInterviews.tsx,668,Gửi duyệt,Request review,action / label
+apps/web/src/studio/StudioInterviews.tsx,679,Duyệt,Approve,action / label
+apps/web/src/studio/StudioInterviews.tsx,681,Lý do cần sửa,Reason for changes,action / label
+apps/web/src/studio/StudioInterviews.tsx,691,Yêu cầu sửa,Request changes,action / label
+apps/web/src/studio/StudioInterviews.tsx,706,Phát hành nội bộ,Release internally,action / label
+apps/web/src/studio/StudioInterviews.tsx,747,Sơ cấp,Junior,action / label
+apps/web/src/studio/StudioInterviews.tsx,749,Trung cấp,Mid-level,action / label
+apps/web/src/studio/StudioInterviews.tsx,750,Cao cấp,Senior,action / label
+apps/web/src/studio/StudioInterviews.tsx,751,phút,minutes,action / label
+apps/web/src/studio/StudioInterviews.tsx,754,Tài liệu & công cụ,Resources & tools,action / label
+apps/web/src/studio/StudioInterviews.tsx,756,Quy định dùng AI,AI policy,action / label
+apps/web/src/studio/StudioInterviews.tsx,760,Điều chỉnh hỗ trợ,Accommodations,action / label
+apps/web/src/studio/StudioInterviews.tsx,767,phút,minutes,action / label
+apps/web/src/studio/StudioInterviews.tsx,785,câu hỏi đã ghim phiên bản,pinned questions,action / label
+apps/web/src/studio/StudioLibrary.tsx,105,Duyệt & xuất bản,Review & publish,action / label
+apps/web/src/studio/StudioLibrary.tsx,106,Nội dung,Content,action / label
+apps/web/src/studio/StudioLibrary.tsx,110,Xem nội dung trước khi quyết định.,Read the content before deciding.,action / label
+apps/web/src/studio/StudioLibrary.tsx,114,"Soạn bài, đăng đề và xây lộ trình học.","Write lessons, publish problems and build roadmaps.",action / label
+apps/web/src/studio/StudioLibrary.tsx,143,Tìm theo tên,Search by title,action / label
+apps/web/src/studio/StudioLibrary.tsx,150,Tìm,Search,action / label
+apps/web/src/studio/StudioLibrary.tsx,151,Loại nội dung,Content type,action / label
+apps/web/src/studio/StudioLibrary.tsx,160,Tất cả,All types,action / label
+apps/web/src/studio/StudioLibrary.tsx,177,Kiểm tra lại yêu cầu,Check request again,recovery
+apps/web/src/studio/StudioLibrary.tsx,181,Thử lại,Retry,recovery
+apps/web/src/studio/StudioLibrary.tsx,187,Đang tải nội dung…,Loading content…,loading / pending
+apps/web/src/studio/StudioLibrary.tsx,195,Tên nội dung,Title,action / label
+apps/web/src/studio/StudioLibrary.tsx,196,Loại / track,Type / track,action / label
+apps/web/src/studio/StudioLibrary.tsx,197,Trạng thái,Status,action / label
+apps/web/src/studio/StudioLibrary.tsx,198,Cập nhật,Updated,action / label
+apps/web/src/studio/StudioLibrary.tsx,199,Thao tác,Action,action / label
+apps/web/src/studio/StudioLibrary.tsx,205,Tên nội dung,Title,action / label
+apps/web/src/studio/StudioLibrary.tsx,207,Chưa đặt tên,Untitled,empty / unavailable
+apps/web/src/studio/StudioLibrary.tsx,211,Loại / track,Type / track,action / label
+apps/web/src/studio/StudioLibrary.tsx,215,Trạng thái,Status,action / label
+apps/web/src/studio/StudioLibrary.tsx,221,Có bản công khai,Has a public version,action / label
+apps/web/src/studio/StudioLibrary.tsx,225,Cập nhật,Updated,action / label
+apps/web/src/studio/StudioLibrary.tsx,230,Thao tác,Action,action / label
+apps/web/src/studio/StudioLibrary.tsx,233,Xem & duyệt,Review,action / label
+apps/web/src/studio/StudioLibrary.tsx,234,Mở nội dung,Open,action / label
+apps/web/src/studio/StudioLibrary.tsx,243,Chưa có nội dung phù hợp,No matching content,empty / unavailable
+apps/web/src/studio/StudioLibrary.tsx,245,Đổi bộ lọc hoặc tạo nội dung mới.,Change filters or create new content.,action / label
+apps/web/src/studio/StudioLibrary.tsx,255,Tìm theo phần đầu tên. Mỗi trang tối đa 20 mục.,Search matches the beginning of a title. Up to 20 items per page.,action / label
+apps/web/src/studio/StudioLibrary.tsx,267,Trang trước,Previous page,action / label
+apps/web/src/studio/StudioLibrary.tsx,276,Trang sau,Next page,action / label
+apps/web/src/studio/StudioOperations.tsx,59,Bài nộp dự án,Project submissions,action / label
+apps/web/src/studio/StudioOperations.tsx,60,Chấm dự án,Project reviews,action / label
+apps/web/src/studio/StudioOperations.tsx,61,Phỏng vấn,Interviews,action / label
+apps/web/src/studio/StudioOperations.tsx,62,Cộng đồng,Community,action / label
+apps/web/src/studio/StudioOperations.tsx,63,Thu nhập,Compensation,action / label
+apps/web/src/studio/StudioOperations.tsx,64,Hỗ trợ,Support,action / label
+apps/web/src/studio/StudioOperations.tsx,65,Trang chủ,Homepage,action / label
+apps/web/src/studio/StudioOperations.tsx,66,Tệp,Files,action / label
+apps/web/src/studio/StudioOperations.tsx,67,Nhập dữ liệu,Imports,action / label
+apps/web/src/studio/StudioOperations.tsx,68,Quyền truy cập,Access,action / label
+apps/web/src/studio/StudioOperations.tsx,69,Tiến độ,Progress,action / label
+apps/web/src/studio/StudioOperations.tsx,72,Lưu nháp,Save draft,action / label
+apps/web/src/studio/StudioOperations.tsx,73,Gửi duyệt,Request review,action / label
+apps/web/src/studio/StudioOperations.tsx,74,Duyệt,Approve,action / label
+apps/web/src/studio/StudioOperations.tsx,75,Xuất bản,Publish,action / label
+apps/web/src/studio/StudioOperations.tsx,76,Phát hành,Release,action / label
+apps/web/src/studio/StudioOperations.tsx,77,Phân công,Assign,action / label
+apps/web/src/studio/StudioOperations.tsx,78,Chấm bài,Review,action / label
+apps/web/src/studio/StudioOperations.tsx,79,Sửa kết quả,Correct review,action / label
+apps/web/src/studio/StudioOperations.tsx,80,Mở yêu cầu,Open request,action / label
+apps/web/src/studio/StudioOperations.tsx,81,Đóng yêu cầu,Close request,action / label
+apps/web/src/studio/StudioOperations.tsx,82,Mở lại,Reopen,action / label
+apps/web/src/studio/StudioOperations.tsx,83,Ghi phản hồi,Reply,action / label
+apps/web/src/studio/StudioOperations.tsx,84,Tải tệp,Upload,action / label
+apps/web/src/studio/StudioOperations.tsx,85,Đề xuất quyền,Propose access,action / label
+apps/web/src/studio/StudioOperations.tsx,86,Từ chối,Reject,action / label
+apps/web/src/studio/StudioOperations.tsx,87,Nhận quyền,Redeem access,action / label
+apps/web/src/studio/StudioOperations.tsx,88,Tạo link,Create link,action / label
+apps/web/src/studio/StudioOperations.tsx,89,Thu hồi link,Revoke link,action / label
+apps/web/src/studio/StudioOperations.tsx,90,Kiểm tra tệp nhập,Validate import,action / label
+apps/web/src/studio/StudioOperations.tsx,91,Bắt đầu dự án,Start project,action / label
+apps/web/src/studio/StudioOperations.tsx,92,Cập nhật,Update,action / label
+apps/web/src/studio/StudioOperations.tsx,93,Tham gia lộ trình,Enroll,action / label
+apps/web/src/studio/StudioOperations.tsx,97,Nhật ký & vận hành,Activity & operations,action / label
+apps/web/src/studio/StudioOperations.tsx,102,Nhật ký,Activity,action / label
+apps/web/src/studio/StudioOperations.tsx,104,Vận hành,Operations,action / label
+apps/web/src/studio/StudioOperations.tsx,118,Trạng thái môi trường,Environment status,action / label
+apps/web/src/studio/StudioOperations.tsx,120,Môi trường,Environment,action / label
+apps/web/src/studio/StudioOperations.tsx,123,Local emulator,Local emulator,action / label
+apps/web/src/studio/StudioOperations.tsx,124,Đã cấu hình,Configured,confirmed result
+apps/web/src/studio/StudioOperations.tsx,129,Đã mở,Enabled,confirmed result
+apps/web/src/studio/StudioOperations.tsx,130,Chưa mở,Disabled,empty / unavailable
+apps/web/src/studio/StudioOperations.tsx,135,Kiểm thử local,Local testing,action / label
+apps/web/src/studio/StudioOperations.tsx,136,Bắt buộc,Enforced,action / label
+apps/web/src/studio/StudioOperations.tsx,138,Dịch vụ bên ngoài,External providers,action / label
+apps/web/src/studio/StudioOperations.tsx,139,Chưa xác minh,Not verified,empty / unavailable
+apps/web/src/studio/StudioOperations.tsx,140,Kiểm tra lúc,Checked at,action / label
+apps/web/src/studio/StudioOperations.tsx,148,Kiểm tra lại,Refresh,recovery
+apps/web/src/studio/StudioOperations.tsx,151,Tác vụ nhập của bạn,Your import jobs,action / label
+apps/web/src/studio/StudioOperations.tsx,156,Tác vụ,Job,action / label
+apps/web/src/studio/StudioOperations.tsx,160,Đã nhập / tổng,Imported / total,confirmed result
+apps/web/src/studio/StudioOperations.tsx,164,Chưa xác nhận,Unconfirmed,empty / unavailable
+apps/web/src/studio/StudioOperations.tsx,171,Chỉ hiển thị 20 tác vụ đầu.,Showing the first 20 jobs.,action / label
+apps/web/src/studio/StudioOperations.tsx,183,Mục quản lý,Module,action / label
+apps/web/src/studio/StudioOperations.tsx,199,Tổ chức,Organization,action / label
+apps/web/src/studio/StudioOperations.tsx,215,Thao tác,Action,action / label
+apps/web/src/studio/StudioOperations.tsx,223,Tất cả,All,action / label
+apps/web/src/studio/StudioOperations.tsx,231,Từ ngày,From,action / label
+apps/web/src/studio/StudioOperations.tsx,241,Đến ngày,To,action / label
+apps/web/src/studio/StudioOperations.tsx,263,Thao tác,Action,action / label
+apps/web/src/studio/StudioOperations.tsx,265,Thay đổi,Change,action / label
+apps/web/src/studio/StudioOperations.tsx,268,Phiên bản,Revision,action / label
+apps/web/src/studio/StudioOperations.tsx,272,Thời điểm,Time,action / label
+apps/web/src/studio/StudioOverview.tsx,36,Lưu nháp,Saved draft,action / label
+apps/web/src/studio/StudioOverview.tsx,37,Gửi duyệt,Requested review,action / label
+apps/web/src/studio/StudioOverview.tsx,38,Duyệt nội dung,Approved content,action / label
+apps/web/src/studio/StudioOverview.tsx,39,Yêu cầu sửa,Requested changes,action / label
+apps/web/src/studio/StudioOverview.tsx,40,Xuất bản,Published,action / label
+apps/web/src/studio/StudioOverview.tsx,41,Phục hồi bản nháp,Restored draft,restore confirmation
+apps/web/src/studio/StudioOverview.tsx,51,Nhật ký,Activity,action / label
+apps/web/src/studio/StudioOverview.tsx,51,Tổng quan,Overview,action / label
+apps/web/src/studio/StudioOverview.tsx,54,Nội dung và hoạt động trong phạm vi bạn quản lý.,Content and activity within your access scope.,action / label
+apps/web/src/studio/StudioOverview.tsx,61,Cập nhật,Refresh,action / label
+apps/web/src/studio/StudioOverview.tsx,69,Đang tải…,Loading…,loading / pending
+apps/web/src/studio/StudioOverview.tsx,76,Danh mục vượt giới hạn tổng hợp. Chưa đủ dữ liệu để hiển thị số tổng.,The catalog exceeds the aggregation limit. Totals are unavailable.,empty / unavailable
+apps/web/src/studio/StudioOverview.tsx,84,Nội dung,Content,action / label
+apps/web/src/studio/StudioOverview.tsx,85,Bản nháp,Drafts,action / label
+apps/web/src/studio/StudioOverview.tsx,86,Chờ duyệt,In review,action / label
+apps/web/src/studio/StudioOverview.tsx,87,Đã xuất bản,Published,confirmed result
+apps/web/src/studio/StudioOverview.tsx,98,Nhịp xuất bản,Publication activity,action / label
+apps/web/src/studio/StudioOverview.tsx,101,Khoảng thời gian,Time range,action / label
+apps/web/src/studio/StudioOverview.tsx,107,7 ngày,7 days,action / label
+apps/web/src/studio/StudioOverview.tsx,108,30 ngày,30 days,action / label
+apps/web/src/studio/StudioOverview.tsx,116,Lịch sử vượt giới hạn đọc. Chưa đủ dữ liệu để vẽ biểu đồ.,The history exceeds the read limit. A complete chart is unavailable.,empty / unavailable
+apps/web/src/studio/StudioOverview.tsx,123,Phiên bản xuất bản / ngày · UTC,Published versions per day · UTC,action / label
+apps/web/src/studio/StudioOverview.tsx,130,Trạng thái nội dung,Content status,action / label
+apps/web/src/studio/StudioOverview.tsx,147,Nháp,Draft,action / label
+apps/web/src/studio/StudioOverview.tsx,148,Chờ duyệt,In review,action / label
+apps/web/src/studio/StudioOverview.tsx,149,Đã duyệt,Approved,confirmed result
+apps/web/src/studio/StudioOverview.tsx,155,Sửa bản nháp không thay đổi bản đang công khai.,Draft edits do not change the public version.,action / label
+apps/web/src/studio/StudioOverview.tsx,163,Luồng xuất bản,Publication flow,action / label
+apps/web/src/studio/StudioOverview.tsx,166,Soạn nội dung,Write,action / label
+apps/web/src/studio/StudioOverview.tsx,167,Kiểm tra,Validate,action / label
+apps/web/src/studio/StudioOverview.tsx,168,Duyệt,Review,action / label
+apps/web/src/studio/StudioOverview.tsx,169,Xuất bản,Publish,action / label
+apps/web/src/studio/StudioOverview.tsx,170,Người học đọc,Learners read,action / label
+apps/web/src/studio/StudioOverview.tsx,182,Hoạt động gần đây,Recent activity,action / label
+apps/web/src/studio/StudioOverview.tsx,190,Cập nhật nội dung,Content updated,action / label
+apps/web/src/studio/StudioOverview.tsx,199,Mở nội dung,Open content,action / label
+apps/web/src/studio/StudioOverview.tsx,205,Chưa có hoạt động.,No activity yet.,empty / unavailable
+apps/web/src/studio/StudioOverview.tsx,209,Cập nhật lúc,Updated at,action / label
+apps/web/src/studio/StudioOverview.tsx,229,Số phiên bản xuất bản từng ngày; dữ liệu trong bảng bên dưới.,Published versions by day; values are in the table below.,action / label
+apps/web/src/studio/StudioOverview.tsx,265,Xem số liệu,View data,action / label
+apps/web/src/studio/StudioOverview.tsx,269,Ngày · UTC,Date · UTC,action / label
+apps/web/src/studio/StudioOverview.tsx,270,Phiên bản,Versions,action / label
+apps/web/src/studio/StudioProjects.tsx,27,Đạt,Met,permission / status / option
+apps/web/src/studio/StudioProjects.tsx,28,Đạt một phần,Partially met,permission / status / option
+apps/web/src/studio/StudioProjects.tsx,29,Chưa đạt,Not met,permission / status / option
+apps/web/src/studio/StudioProjects.tsx,30,Chưa quan sát được,Not observed,permission / status / option
+apps/web/src/studio/StudioProjects.tsx,52,Biên soạn,Authoring,action / label
+apps/web/src/studio/StudioProjects.tsx,54,Phân công,Assignments,action / label
+apps/web/src/studio/StudioProjects.tsx,56,Bài cần chấm,Assigned attempts,action / label
+apps/web/src/studio/StudioProjects.tsx,59,Dự án & bài thực hành,Projects & labs,action / label
+apps/web/src/studio/StudioProjects.tsx,120,Phân công người chấm,Assign reviewer,action / label
+apps/web/src/studio/StudioProjects.tsx,147,Lưu phân công,Save assignment,action / label
+apps/web/src/studio/StudioProjects.tsx,157,Dự án,Project,action / label
+apps/web/src/studio/StudioProjects.tsx,166,Trạng thái,Status,action / label
+apps/web/src/studio/StudioProjects.tsx,169,Đã chấm,Reviewed,confirmed result
+apps/web/src/studio/StudioProjects.tsx,171,Đã phân công,Assigned,confirmed result
+apps/web/src/studio/StudioProjects.tsx,172,Chờ phân công,Needs assignment,action / label
+apps/web/src/studio/StudioProjects.tsx,175,Ngày nộp,Submitted,action / label
+apps/web/src/studio/StudioProjects.tsx,180,Thao tác,Action,action / label
+apps/web/src/studio/StudioProjects.tsx,184,Xem & chấm,Review,action / label
+apps/web/src/studio/StudioProjects.tsx,188,Bài của bạn cần người khác phân công.,Someone else must assign your submission.,action / label
+apps/web/src/studio/StudioProjects.tsx,201,Chọn người chấm,Choose reviewer,action / label
+apps/web/src/studio/StudioProjects.tsx,254,Chưa tải được tệp. Thử lại.,File could not be loaded. Try again.,empty / unavailable
+apps/web/src/studio/StudioProjects.tsx,268,Về danh sách,Back to list,action / label
+apps/web/src/studio/StudioProjects.tsx,279,Repo đã nộp,Submitted repository,action / label
+apps/web/src/studio/StudioProjects.tsx,282,Commit,Commit,action / label
+apps/web/src/studio/StudioProjects.tsx,292,Tải minh chứng,Download artifact,action / label
+apps/web/src/studio/StudioProjects.tsx,331,Kết quả,Result,action / label
+apps/web/src/studio/StudioProjects.tsx,351,Nhận xét tiêu chí,Criterion feedback,action / label
+apps/web/src/studio/StudioProjects.tsx,368,Phản hồi chung,Overall feedback,action / label
+apps/web/src/studio/StudioProjects.tsx,377,Lưu phản hồi tạo lượt chấm mới. Kết quả đã đạt phụ thuộc điều kiện của từng mốc.,Saving creates a new review. Attained outcomes follow each milestone’s completion rules.,action / label
+apps/web/src/studio/StudioProjects.tsx,384,Lưu bản sửa kết quả,Save corrected review,action / label
+apps/web/src/studio/StudioProjects.tsx,385,Gửi phản hồi,Submit review,action / label
+apps/web/src/studio/StudioProjects.tsx,390,Lịch sử chấm,Review history,action / label
+apps/web/src/studio/StudioSite.tsx,71,Trang chủ & hướng học,Homepage & paths,action / label
+apps/web/src/studio/StudioSite.tsx,76,Nội dung,Content,action / label
+apps/web/src/studio/StudioSite.tsx,77,Xem trước,Preview,action / label
+apps/web/src/studio/StudioSite.tsx,78,Duyệt & xuất bản,Review & publish,action / label
+apps/web/src/studio/StudioSite.tsx,89,Hướng học,Paths,action / label
+apps/web/src/studio/StudioSite.tsx,90,Nổi bật,Featured,action / label
+apps/web/src/studio/StudioSite.tsx,91,Điều hướng,Navigation,action / label
+apps/web/src/studio/StudioSite.tsx,98,Tên tiếng Việt,Vietnamese label,action / label
+apps/web/src/studio/StudioSite.tsx,116,Tên tiếng Anh,English label,action / label
+apps/web/src/studio/StudioSite.tsx,144,Bỏ hướng học,Remove path,action / label
+apps/web/src/studio/StudioSite.tsx,155,Đưa lên,Move up,action / label
+apps/web/src/studio/StudioSite.tsx,180,Tên tiếng Việt,Vietnamese label,action / label
+apps/web/src/studio/StudioSite.tsx,198,Tên tiếng Anh,English label,action / label
+apps/web/src/studio/StudioSite.tsx,225,Bỏ,Remove,action / label
+apps/web/src/studio/StudioSite.tsx,236,Đưa lên,Move up,action / label
+apps/web/src/studio/StudioSite.tsx,257,Tên tiếng Việt,Vietnamese label,action / label
+apps/web/src/studio/StudioSite.tsx,275,Tên tiếng Anh,English label,action / label
+apps/web/src/studio/StudioSite.tsx,302,Bỏ,Remove,action / label
+apps/web/src/studio/StudioSite.tsx,306,Thêm mục điều hướng,Add destination,action / label
+apps/web/src/studio/StudioSite.tsx,327,Chọn trang,Choose page,action / label
+apps/web/src/studio/StudioSite.tsx,340,Lộ trình,Roadmaps,action / label
+apps/web/src/studio/StudioSite.tsx,341,Luyện tập,Practice,action / label
+apps/web/src/studio/StudioSite.tsx,342,Dự án,Projects,action / label
+apps/web/src/studio/StudioSite.tsx,343,Phỏng vấn,Interviews,action / label
+apps/web/src/studio/StudioSite.tsx,344,Công ty,Companies,action / label
+apps/web/src/studio/StudioSite.tsx,345,Thu nhập,Compensation,action / label
+apps/web/src/studio/StudioSite.tsx,346,Tiến độ,Progress,action / label
+apps/web/src/studio/StudioSite.tsx,361,Lưu nháp,Save draft,action / label
+apps/web/src/studio/StudioSite.tsx,372,Gửi duyệt,Request review,action / label
+apps/web/src/studio/StudioSite.tsx,382,Duyệt,Approve,action / label
+apps/web/src/studio/StudioSite.tsx,384,Lý do cần sửa,Reason for changes,action / label
+apps/web/src/studio/StudioSite.tsx,394,Yêu cầu sửa,Request changes,action / label
+apps/web/src/studio/StudioSite.tsx,406,Xuất bản,Publish,action / label
+apps/web/src/studio/StudioSupport.tsx,62,Yêu cầu của bạn,Your requests,action / label
+apps/web/src/studio/StudioSupport.tsx,64,Phân công,Assignments,action / label
+apps/web/src/studio/StudioSupport.tsx,66,Đang phụ trách,Assigned to you,loading / pending
+apps/web/src/studio/StudioSupport.tsx,70,Hỗ trợ học viên,Learner support,action / label
+apps/web/src/studio/StudioSupport.tsx,72,Hỗ trợ học viên,Learner support,action / label
+apps/web/src/studio/StudioSupport.tsx,109,Hạn truy cập (giờ),Access duration (hours),action / label
+apps/web/src/studio/StudioSupport.tsx,120,Quyền đọc đến,Read access until,action / label
+apps/web/src/studio/StudioSupport.tsx,126,Lý do phân công,Assignment reason,action / label
+apps/web/src/studio/StudioSupport.tsx,158,Lưu phân công,Save assignment,action / label
+apps/web/src/studio/StudioSupport.tsx,170,Yêu cầu,Request,action / label
+apps/web/src/studio/StudioSupport.tsx,175,Nội dung,Content,action / label
+apps/web/src/studio/StudioSupport.tsx,177,Tiến độ,Progress,action / label
+apps/web/src/studio/StudioSupport.tsx,178,Kỹ thuật,Technical,action / label
+apps/web/src/studio/StudioSupport.tsx,187,Trạng thái,Status,action / label
+apps/web/src/studio/StudioSupport.tsx,190,Đã đóng,Closed,confirmed result
+apps/web/src/studio/StudioSupport.tsx,192,Đã phân công,Assigned,confirmed result
+apps/web/src/studio/StudioSupport.tsx,193,Đang mở,Open,loading / pending
+apps/web/src/studio/StudioSupport.tsx,196,Ngày gửi,Created,action / label
+apps/web/src/studio/StudioSupport.tsx,201,Thao tác,Action,action / label
+apps/web/src/studio/StudioSupport.tsx,211,Chọn người phụ trách,Choose assignee,action / label
+apps/web/src/studio/StudioSupport.tsx,215,Mở,Open,action / label
+apps/web/src/studio/StudioSupport.tsx,261,Gửi yêu cầu hỗ trợ,Request support,action / label
+apps/web/src/studio/StudioSupport.tsx,280,Nội dung đang học,Learning version,action / label
+apps/web/src/studio/StudioSupport.tsx,292,Chọn phiên bản,Choose version,action / label
+apps/web/src/studio/StudioSupport.tsx,308,Lộ trình,Roadmaps,action / label
+apps/web/src/studio/StudioSupport.tsx,317,Dự án,Projects,action / label
+apps/web/src/studio/StudioSupport.tsx,324,Vấn đề,Issue,action / label
+apps/web/src/studio/StudioSupport.tsx,329,Kỹ thuật,Technical,action / label
+apps/web/src/studio/StudioSupport.tsx,330,Nội dung,Content,action / label
+apps/web/src/studio/StudioSupport.tsx,331,Tiến độ,Progress,action / label
+apps/web/src/studio/StudioSupport.tsx,335,Bạn gặp vấn đề gì?,What went wrong?,action / label
+apps/web/src/studio/StudioSupport.tsx,336,Chỉ gửi thông tin cần hỗ trợ. Không gửi mật khẩu hoặc dữ liệu riêng của người khác.,Share only what support needs. Do not include passwords or another person’s private data.,forbidden / validation
+apps/web/src/studio/StudioSupport.tsx,349,Gửi yêu cầu,Send request,action / label
+apps/web/src/studio/StudioSupport.tsx,402,Phần đang sửa chưa được lưu. Rời trang?,Your edits have not been saved. Leave this page?,unsaved confirmation
+apps/web/src/studio/StudioSupport.tsx,412,Về danh sách,Back to list,action / label
+apps/web/src/studio/StudioSupport.tsx,418,Nội dung yêu cầu,Request details,action / label
+apps/web/src/studio/StudioSupport.tsx,422,Đã có người phụ trách.,An assignee is handling this request.,confirmed result
+apps/web/src/studio/StudioSupport.tsx,426,Đang chờ phân công.,Awaiting assignment.,loading / pending
+apps/web/src/studio/StudioSupport.tsx,431,Tiến độ người học tự đánh dấu,Related progress · Self-reported,action / label
+apps/web/src/studio/StudioSupport.tsx,440,mốc đã tự đánh dấu hoàn thành,steps marked complete,action / label
+apps/web/src/studio/StudioSupport.tsx,449,mốc dự án đã tự đánh dấu,project milestones marked complete,action / label
+apps/web/src/studio/StudioSupport.tsx,458,Trao đổi,Conversation,action / label
+apps/web/src/studio/StudioSupport.tsx,464,Ghi chú nội bộ,Internal note,action / label
+apps/web/src/studio/StudioSupport.tsx,466,Bạn,You,action / label
+apps/web/src/studio/StudioSupport.tsx,468,Người học,Learner,action / label
+apps/web/src/studio/StudioSupport.tsx,469,Hỗ trợ,Support,action / label
+apps/web/src/studio/StudioSupport.tsx,476,Xem tiếp,Next messages,action / label
+apps/web/src/studio/StudioSupport.tsx,502,Phản hồi,Reply,action / label
+apps/web/src/studio/StudioSupport.tsx,517,Ghi chú nội bộ,Internal note,action / label
+apps/web/src/studio/StudioSupport.tsx,520,Thao tác,Action,action / label
+apps/web/src/studio/StudioSupport.tsx,526,Gửi phản hồi,Send reply,action / label
+apps/web/src/studio/StudioSupport.tsx,530,Mở lại yêu cầu,Reopen request,action / label
+apps/web/src/studio/StudioSupport.tsx,534,Đóng yêu cầu,Close request,action / label
+apps/web/src/studio/StudioSupport.tsx,539,Lưu,Save,action / label
+apps/web/src/studio/api.ts,99,Đăng nhập để tiếp tục.,Sign in to continue.,permission / status / option
+apps/web/src/studio/api.ts,124,Không tìm thấy nội dung.,Content not found.,permission / status / option
+apps/web/src/studio/components/Management.tsx,49,Chưa có mục nào.,No items yet.,empty / unavailable
+apps/web/src/studio/components/Management.tsx,139,Đã lưu kết quả chấm.,Review saved.,permission / status / option
+apps/web/src/studio/components/Management.tsx,140,Đã kiểm tra tệp.,File checked.,permission / status / option
+apps/web/src/studio/components/Management.tsx,149,Đã gửi đề xuất.,Proposal submitted.,permission / status / option
+apps/web/src/studio/components/Management.tsx,161,Đã lưu.,Saved.,confirmed result
+apps/web/src/studio/components/Management.tsx,167,Đã lưu nhưng chưa tải lại được. Tải lại trang để xem kết quả.,"Saved, but the view could not refresh. Reload to see the result.",confirmed result
+apps/web/src/studio/components/Management.tsx,212,Chưa xác nhận được kết quả. Kiểm tra lại trước khi tiếp tục.,Result unconfirmed. Check again before continuing.,empty / unavailable
+apps/web/src/studio/components/Management.tsx,224,Kiểm tra lại,Check again,recovery
+apps/web/src/studio/components/Management.tsx,271,Thử lại,Retry,recovery
+apps/web/src/studio/components/Management.tsx,274,Đang tải…,Loading…,loading / pending
+apps/web/src/studio/components/Management.tsx,292,Trang trước,Previous page,action / label
+apps/web/src/studio/components/Management.tsx,295,Trang sau,Next page,action / label
+apps/web/src/studio/components/ProjectFields.tsx,24,Môi trường làm bài,Working environment,action / label
+apps/web/src/studio/components/ProjectFields.tsx,32,Repo tham khảo,Reference repository,action / label
+apps/web/src/studio/components/ProjectFields.tsx,43,Mốc hoàn thành,Milestones,action / label
+apps/web/src/studio/components/ProjectFields.tsx,44,Tệp khởi đầu,Starter files,action / label
+apps/web/src/studio/components/ProjectFields.tsx,45,Tiêu chí chấm,Review criteria,action / label
+apps/web/src/studio/components/ProjectFields.tsx,46,Điều kiện đạt,Completion rules,action / label
+apps/web/src/studio/components/ProjectFields.tsx,54,Mốc,Milestone,action / label
+apps/web/src/studio/components/ProjectFields.tsx,57,Tên mốc,Title,action / label
+apps/web/src/studio/components/ProjectFields.tsx,71,Yêu cầu,Instructions,action / label
+apps/web/src/studio/components/ProjectFields.tsx,92,Bỏ mốc này và các kết quả liên quan?,Remove this milestone and its linked outcomes?,action / label
+apps/web/src/studio/components/ProjectFields.tsx,106,Bỏ mốc,Remove milestone,action / label
+apps/web/src/studio/components/ProjectFields.tsx,124,Thêm mốc,Add milestone,action / label
+apps/web/src/studio/components/ProjectFields.tsx,132,Tên tệp,File name,action / label
+apps/web/src/studio/components/ProjectFields.tsx,145,Nội dung,Content,action / label
+apps/web/src/studio/components/ProjectFields.tsx,169,Bỏ tệp,Remove file,action / label
+apps/web/src/studio/components/ProjectFields.tsx,183,Thêm tệp,Add file,action / label
+apps/web/src/studio/components/ProjectFields.tsx,191,Tên tiêu chí,Criterion,action / label
+apps/web/src/studio/components/ProjectFields.tsx,205,Thế nào là đạt?,What meets this criterion?,action / label
+apps/web/src/studio/components/ProjectFields.tsx,225,Bỏ tiêu chí này khỏi các kết quả liên quan?,Remove this criterion from linked outcomes?,action / label
+apps/web/src/studio/components/ProjectFields.tsx,244,Bỏ tiêu chí,Remove criterion,action / label
+apps/web/src/studio/components/ProjectFields.tsx,262,Thêm tiêu chí,Add criterion,action / label
+apps/web/src/studio/components/ProjectFields.tsx,265,"Kết quả chấm: Đạt, Đạt một phần, Chưa đạt hoặc Chưa quan sát được.","Review results: Met, Partially met, Not met or Not observed.",empty / unavailable
+apps/web/src/studio/components/ProjectFields.tsx,282,Kỹ năng,Skill key,action / label
+apps/web/src/studio/components/ProjectFields.tsx,288,Mốc tương ứng,Milestone,action / label
+apps/web/src/studio/components/ProjectFields.tsx,294,Chọn mốc,Choose milestone,action / label
+apps/web/src/studio/components/ProjectFields.tsx,303,Tiêu chí bắt buộc,Required criteria,action / label
+apps/web/src/studio/components/ProjectFields.tsx,328,Cần tệp minh chứng,Artifact required,action / label
+apps/web/src/studio/components/ProjectFields.tsx,339,Bỏ kết quả,Remove outcome,action / label
+apps/web/src/studio/components/ProjectFields.tsx,360,Thêm kết quả,Add outcome,action / label
+apps/web/src/studio/components/ProjectFields.tsx,363,Chỉ ghi nhận kết quả khi các tiêu chí bắt buộc đều đạt và có đủ minh chứng.,An outcome is recorded only when every required criterion is met and evidence is ready.,action / label
+apps/web/src/studio/components/PublishedPicker.tsx,69,Chưa tải được nội dung.,Content could not be loaded.,empty / unavailable
+apps/web/src/studio/components/PublishedPicker.tsx,77,Chọn nội dung đã xuất bản,Choose published content,action / label
+apps/web/src/studio/components/PublishedPicker.tsx,79,Loại,Type,action / label
+apps/web/src/studio/components/PublishedPicker.tsx,97,Tải danh sách,Load list,action / label
+apps/web/src/studio/components/PublishedPicker.tsx,115,Chưa mở được phiên bản.,Version could not be opened.,empty / unavailable
+apps/web/src/studio/components/PublishedPicker.tsx,123,Chọn,Select,action / label
+apps/web/src/studio/components/PublishedPicker.tsx,129,Tải thêm,Load more,action / label
+apps/web/src/studio/components/StaffPicker.tsx,38,Người chấm,Reviewer,action / label
+apps/web/src/studio/components/StaffPicker.tsx,39,Người phụ trách,Assignee,action / label
+apps/web/src/studio/components/StaffPicker.tsx,50,Chọn người,Choose a person,action / label
+apps/web/src/studio/components/StaffPicker.tsx,65,Xem thêm người,More people,action / label
+apps/web/src/studio/components/StaffPicker.tsx,70,Về đầu danh sách,First page,action / label
+apps/web/src/studio/components/VersionHistory.tsx,24,Phiên bản đã phát hành,Released versions,action / label
+apps/web/src/studio/components/VersionHistory.tsx,28,Phiên bản,Version,action / label
+apps/web/src/studio/components/VersionHistory.tsx,30,Tạo nháp phục hồi,Restore as draft,action / label
+apps/web/src/studio/components/VersionHistory.tsx,41,Mới hơn,Newer,action / label
+apps/web/src/studio/components/VersionHistory.tsx,50,Cũ hơn,Older,action / label
+apps/web/src/studio/components/scope-labels.ts,15,Tất cả hướng học,All tracks,action / label
+apps/web/src/studio/components/scope-labels.ts,21,Tổ chức chưa đặt tên,Unnamed organization,action / label
+apps/web/src/studio/components/useUnsaved.ts,12,Phần đang sửa chưa được lưu. Rời trang?,Your edits have not been saved. Leave this page?,unsaved confirmation
+apps/web/src/studio/ui.tsx,4,Bài học,Lesson,action / label
+apps/web/src/studio/ui.tsx,5,Đề lập trình,Coding problem,action / label
+apps/web/src/studio/ui.tsx,6,Dự án,Project,action / label
+apps/web/src/studio/ui.tsx,7,Bài thực hành,Lab,action / label
+apps/web/src/studio/ui.tsx,8,Roadmap,Roadmap,action / label
+apps/web/src/studio/ui.tsx,11,Bản nháp,Draft,action / label
+apps/web/src/studio/ui.tsx,12,Chờ duyệt,In review,action / label
+apps/web/src/studio/ui.tsx,13,Đã duyệt,Approved,confirmed result

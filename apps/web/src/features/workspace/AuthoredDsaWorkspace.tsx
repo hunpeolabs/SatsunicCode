@@ -1,3 +1,4 @@
+import { LoadingState } from "../../components/LoadingRegion";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ClipboardEvent } from "react";
 import { parseDsaReaderBinding, type DsaLanguage, type DsaPublicArtifact, type DsaReaderBinding } from "../../../../../content/original/dsa/public-index-contract";
 import { text, useLanguage } from "../../i18n";
@@ -54,7 +55,7 @@ export default function AuthoredDsaWorkspace({ binding, loadArtifact, owner, ini
   const state = isCurrentDsaLoad(loaded.key, requestKey) ? loaded.value : null;
   return <section className="dsa-review-workspace" aria-label={t(text("Xem để duyệt bài DSA", "DSA review workspace"))}>
     <p className="dsa-review-banner">{t(text("Bản nháp chưa xuất bản · Xem để duyệt", "Unpublished draft · Review preview"))}</p>
-    {!state ? <p role="status">{t(text("Đang tải đề…", "Loading problem…"))}</p> : state.status === "error" ? <div role="alert">
+    {!state ? <LoadingState label={t(text("Đang tải đề…", "Loading problem…"))} /> : state.status === "error" ? <div role="alert">
       <p>{t(state.retryable
         ? text("Chưa tải hoặc xác minh được đề. Bạn có thể thử tải lại.", "The problem could not load or be verified. You can retry loading it.")
         : text("Chưa xác minh được phiên bản này nên chưa thể mở trình soạn mã.", "This version could not be verified. Its editor is unavailable."))}</p>

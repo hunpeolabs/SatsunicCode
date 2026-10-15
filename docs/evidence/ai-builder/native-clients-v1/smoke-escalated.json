@@ -1,0 +1,38 @@
+{
+  "case": "smoke-escalated",
+  "client": "codex",
+  "version": "0.155.0",
+  "sandbox": "read-only",
+  "ignore_user_config": true,
+  "ephemeral": true,
+  "network_for_tools": false,
+  "timeout_seconds": 180,
+  "timed_out": false,
+  "exit_code": 0,
+  "elapsed_seconds": 5.75,
+  "events": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "agent_message",
+        "text": "NATIVE_LAB_OK"
+      }
+    },
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 13883,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "stderr_categories": {
+    "permission": false,
+    "connection": false,
+    "hook_trust": false
+  }
+}

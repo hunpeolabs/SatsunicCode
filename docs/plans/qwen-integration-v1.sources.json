@@ -1,0 +1,82 @@
+{
+  "capturedAt": "2026-10-14T18:13:57.691211+00:00",
+  "head": "6af34c133f01e566d25f0cd0142cc2e4c3eea3df",
+  "scope": "Research snapshot only; concurrent worktree, no production certification",
+  "intelligenceGate": "DEGRADED_AFTER_ONE_REFRESH",
+  "plan": "docs/plans/qwen-integration-v1.md",
+  "planSha256": "b7ea7290f6031c948befa28216e061486fd5e0da2c13d7e6719ad6c866d68c31",
+  "files": [
+    {
+      "path": "apps/web/src/App.tsx",
+      "sha256": "034cd6cbac313c9ee2b4fe5c562587f5e8494dd19f8119282059191283f76953"
+    },
+    {
+      "path": "apps/web/src/features/Assistant.tsx",
+      "sha256": "22c5567fda274a7c6603529658888234c0c13db09e37263e2c154c02a6e05629"
+    },
+    {
+      "path": "functions/src/index.ts",
+      "sha256": "0001a5895473eed74b87244bc978ab0fc6ecb025000f257c0c8d928218991e80"
+    },
+    {
+      "path": "functions/src/gemini-provider.ts",
+      "sha256": "6b8f2e4a4a70ee637f60a2d07f0ef89cf29278560f0feae952489774030c91c9"
+    },
+    {
+      "path": "functions/src/learner-access.ts",
+      "sha256": "605da517fef542d510d8339f7c863a55cd738da5604420a759f6bdc352b1e0a8"
+    },
+    {
+      "path": "functions/src/execution/published-reader.ts",
+      "sha256": "ea679545550a2ec38866aabb7a6ae9ab0c342230308b8956eda69e852b35951f"
+    },
+    {
+      "path": "functions/src/studio-dsa.ts",
+      "sha256": "c476b83c6b91b47209070e607189fbd5970dec956f4fa304ad673a537522ad26"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "sha256": "283982be7e1e0aba78daed65d9ff096ed1f052a1ad488e30491eaf7ec8ba9685"
+    },
+    {
+      "path": "packages/domain/src/ai-builder-catalog.ts",
+      "sha256": "d65886ad21e1c21b4d56522bcb65e5715dfb88b46c6f7161834498d96297b5ca"
+    },
+    {
+      "path": "tests/rules/access.test.ts",
+      "sha256": "f42442f95dc88b5d83ae620ad0c88257273abbd09826961151c76b4e016bf696"
+    },
+    {
+      "path": "docs/plans/feedcode-vercel-firebase-dsa-release-v1.md",
+      "sha256": "5c9622ebcbbefbc925b0d164d3cdd87a68fba0a2b79a44c2a6a9a97bac6748aa"
+    },
+    {
+      "path": "docs/plans/ai-builder-hands-on-workspace-v1.md",
+      "sha256": "5548ec8d23b2cec37c977a2b8c01b6533e23b0fd3af993007882bccf37158fc6"
+    },
+    {
+      "path": "docs/plans/ai-builder-workspace-infrastructure-v1.md",
+      "sha256": "d22d6848df8e979cd29c1d480b113c52e740e4e093b3e1212741765d2f65357e"
+    },
+    {
+      "path": "docs/adr/002-provider-fail-closed.md",
+      "sha256": "9159dbf95e628bc0b264879e446ebac0d67a072e0bfd74c87924a84958d8eec7"
+    },
+    {
+      "path": "package.json",
+      "sha256": "630205841db45e28ad4a119399ee58639e88084e443f680340fcfb322987ea04"
+    },
+    {
+      "path": "functions/package.json",
+      "sha256": "256f9bb2fd68c93ecc39bfb0accb5b61357c31f43edde127f780db7980e12a82"
+    }
+  ],
+  "validation": {
+    "sourcePathsExist": true,
+    "planBoundaryAssertions": "PASS",
+    "applicationTests": "NOT_RUN",
+    "providerCalls": "NOT_RUN",
+    "deployment": "NOT_RUN"
+  },
+  "memoryCandidates": "None"
+}

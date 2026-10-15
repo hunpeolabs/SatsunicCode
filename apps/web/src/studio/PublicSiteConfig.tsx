@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
-import { getDocFromServer, doc } from "firebase/firestore";
+import { getDoc, doc } from "firebase/firestore/lite";
 import { NavigationLink as Link } from "../components/NavigationLink";
 import {
   siteConfig,
   type SiteConfig,
 } from "../../../../packages/domain/src/studio-site";
-import { db } from "../firebase";
+import { litePublicDb } from "../firebase";
 import { useWords } from "./ui";
 export function usePublicSiteConfig(enabled = true, revision = 0) {
   const [value, setValue] = useState<SiteConfig | null>(null);
   useEffect(() => {
     let alive = true;
     if (!enabled) return;
-    void getDocFromServer(doc(db, "publicSiteConfig", "current"))
+    void getDoc(doc(litePublicDb, "publicSiteConfig", "current"))
       .then((s) => {
         const p = siteConfig.safeParse(s.data()?.input);
         if (alive) setValue(p.success ? p.data : null);

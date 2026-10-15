@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "task_id": "FIRST-PRODUCTION-RELEASE",
+  "status": "BLOCKED",
+  "observedAt": "2026-10-15T02:00:22.115890+00:00",
+  "overallReview": "BLOCKED_NOT_READY",
+  "providerQualification": "ATTEMPTED_NOT_PASSED",
+  "applicationDeployment": "NOT_RUN",
+  "currentOperatorCheckpoint": {
+    "observedAt": "2026-10-15T02:00:22.115890+00:00",
+    "aggregateDecision": "BLOCKED_BOOTSTRAP_PENDING_EXHAUSTED_AND_REGISTRY_TOKEN_EXCHANGE400",
+    "r4": "CREATE_ASSOCIATION_PASS_START_FAILED_BEFORE_INPUT",
+    "actualStartCause": "UNKNOWN",
+    "cleanup": "PROVIDER_STOPPED_BOTH_SLOTS_FREE_BOTH_FLAGS_FALSE",
+    "bothAdmissionFlags": false,
+    "retainedConsumedHoldMicroUsd": 600000,
+    "r3Slot": "FREE_CAPACITY_ONLY_RECOVERY_READBACK_VERIFIED",
+    "diagnosticSourceSealSha256": "27d7ece2ddfa62fe22a3a0bbb14635a016f1adb7e811f270e0dfaf3cb5294990",
+    "diagnosticLocalTests": "119/119_NOT_PROVIDER",
+    "recoverySourceSealSha256": "de00078cade9cf4bacca215cdbf58f5d8acc889f9d370b8c7bec84a44eb62de4",
+    "recoveryBundlePreflight": "PASS_25_INPUTS_ZERO_PROVIDER_CALLS",
+    "productionDeployment": "NOT_RUN",
+    "capacityRecoveryApproval": "EXPLICIT_HUMAN_APPROVAL_RECEIVED",
+    "capacityRecoveryScopedReview": "PASS_AFTER_DURABLE_INTENT_FIX",
+    "capacityRecoveryExecution": "PASS_RESERVATION_LEDGER_AUTHORITY_HASHES_UNCHANGED",
+    "r5": "CREATE_PASS_START_HTTP400_NO_INPUT",
+    "r5ProviderCode": "UNRECOGNIZED_REDACTED",
+    "monthlyAndQualificationLedgerRevision": 6,
+    "spentMicroUsd": 0,
+    "r5TotalOperatorMs": 15735.94325,
+    "r5FinalCost": "NOT_RECONCILED",
+    "r6": "CREATE_PASS_START_HTTP400_NO_INPUT",
+    "r6CauseHint": "UNCLASSIFIED_UNTRUSTED_NOT_CAUSE_PROOF",
+    "r6ProviderCodeHash": "aea61653030f6800a185e160114067ccba8dd590f5c62d5fd952ef1ec485c882",
+    "r6TotalOperatorMs": 16993.744291,
+    "noFurtherOpaquePaidRetries": true,
+    "bootstrapCaseId": "607e8e8d-b4bd-4e06-8dbd-565bee9d95b4",
+    "bootstrap": "CREATE_PASS_START_ACK_COMMAND_READ_FAILED_STOP_ACK",
+    "bootstrapCommandGets": 4,
+    "bootstrapFileReads": 0,
+    "bootstrapExitClass": "UNKNOWN",
+    "bootstrapRootAndCgroupProof": "NOT_VERIFIED",
+    "bootstrapSourceSealSha256": "da76ac8253bd7c3ea1ce934aee4fa67bab152d7c2b93b72a27930da4958560f5",
+    "bootstrapApproval": "CONSUMED_ONE_USE_NO_SECOND_VM",
+    "bootstrapTotalOperatorMs": 17661.598417,
+    "observationCaseId": "40a690f5-309b-49ce-bccd-eb68ad52c57e",
+    "observationInvocation": "RECOVERY_CREATE_PASS_START_ACK_FOUR_VERIFIED_PENDING_STOP_ACK",
+    "observationSourceSealSha256": "feb701790cdd0881d050f26e3034e493cc6341c03d9e3bd59d81765e0e2bb7da",
+    "observationOneUseApproval": "ORIGINAL_IMMUTABLE_RECOVERY_CONSUMED_NO_FURTHER_VM",
+    "qualificationAllInLimitMicroUsd": 5000000,
+    "qualificationComputeSubcapMicroUsd": 4500000,
+    "observationAdmissionDefect": "COMBINED_AUTHORITY_HASH_CHANGED_WITHOUT_LIABILITY_COVERAGE_HASH_REBIND",
+    "observationFailure": "PENDING_EXHAUSTED",
+    "observationRootCgroup": "NOT_VERIFIED",
+    "observationCommandGets": 4,
+    "observationFileReads": 0,
+    "observationTotalOperatorMs": 22523.542166,
+    "mainControlPlaneCommit": "bbd4fad06ada687cfdccb06d9e7358b9a85a255c",
+    "registry": "TOKEN_EXCHANGE_HTTP400_MANIFESTS_NOT_READ"
+  },
+  "currentEvidence": [
+    "r3-capacity-recovery-review.json",
+    "r3-capacity-recovery-readback.json",
+    "first-json-smoke-r5-operator-review.json",
+    "first-json-smoke-r5-provider-detail-readback.json",
+    "first-json-smoke-r5-financial-readback.json",
+    "first-json-smoke-r5-close-readback.json",
+    "../vercel-firebase-dsa-release-v1/operator-smoke-1aeb44a4-beda-435f-8ae2-338e839ca4da.json",
+    "first-json-smoke-r6-operator-review.json",
+    "first-json-smoke-r6-close-readback.json",
+    "first-json-smoke-r6-provider-detail-readback.json",
+    "first-json-smoke-r6-financial-readback.json",
+    "../vercel-firebase-dsa-release-v1/operator-smoke-1dc0acce-3dd5-46c0-8ce2-4f89aff1eb53.json",
+    "vercel-start-400-support-draft.md",
+    "vcr-exact-selectors-readback.json",
+    "vcr-native-manifest-head-readback.json",
+    "vcr-json-manifest-head-control-readback.json",
+    "vercel-support-submission-readback.json",
+    "vercel-support-response.txt",
+    "../vercel-firebase-dsa-release-v1/retired-cloud-evidence-archive.json",
+    "bootstrap-probe-financial-readback.json",
+    "bootstrap-probe-provider-detail-readback.json",
+    "bootstrap-probe-close-readback.json",
+    "../vercel-firebase-dsa-release-v1/bootstrap-probe-607e8e8d-b4bd-4e06-8dbd-565bee9d95b4.json",
+    "bootstrap-observation-reserve-reconciliation.json",
+    "bootstrap-observation-close-readback.json",
+    "bootstrap-precreate-recovery-provider-detail-readback.json",
+    "bootstrap-precreate-recovery-financial-readback.json",
+    "bootstrap-precreate-recovery-close-readback.json",
+    "bootstrap-observation-admission-replay.json",
+    "../vercel-firebase-dsa-release-v1/bootstrap-probe-40a690f5-309b-49ce-bccd-eb68ad52c57e-precreate-recovery.json",
+    "vcr-staged-commit.json",
+    "vcr-diagnostics-candidate.json"
+  ],
+  "review_cycles": [
+    {
+      "cycle": "R3_WRAPPER_1",
+      "decision": "FIX_REQUIRED",
+      "finding": "Intent fsync required before capacity-only mutation"
+    },
+    {
+      "cycle": "R3_WRAPPER_2",
+      "decision": "SCOPED_PASS",
+      "fix": "Exclusive NOFOLLOW intent fsync file and directory"
+    },
+    {
+      "cycle": "R5_ADMISSION_1",
+      "decision": "FIX_REQUIRED",
+      "finding": "Initial prepare could overwrite packet UUID"
+    },
+    {
+      "cycle": "R5_ADMISSION_2",
+      "decision": "SCOPED_PASS",
+      "fix": "Exclusive private directory, original UUID unchanged"
+    },
+    {
+      "cycle": "CURRENT_EVIDENCE_1",
+      "decision": "FIX_REQUIRED",
+      "finding": "Historical report sections appeared current"
+    },
+    {
+      "cycle": "CURRENT_EVIDENCE_2",
+      "decision": "SCOPED_EVIDENCE_PASS_AGGREGATE_BLOCKED",
+      "fix": "Historical snapshot explicitly superseded; currentR5 readback authoritative"
+    },
+    {
+      "cycle": "BOOTSTRAP_EVIDENCE_REFRESH_1",
+      "decision": "SCOPED_EVIDENCE_PASS_AGGREGATE_BLOCKED",
+      "finding": "R6 checkpoint superseded by approved one-use bootstrap probe",
+      "fix": "Current checkpoint binds stopped/free/closed and500000 held revision5; START ACK does not prove root/cgroup completion",
+      "independentReviewer": "/root/bounded_review",
+      "verification": "Read actual case and stopped/financial/close readbacks; no provider calls or new tests"
+    },
+    {
+      "cycle": "OBSERVATION_ADMISSION_ACTUAL_1",
+      "decision": "BLOCKED",
+      "finding": "Operator lowered combined cap without rebinding coverage externalReservationEvidenceHash; fail-closed reserve prevented creation; guard already created",
+      "evidence": "bootstrap-observation-reserve-reconciliation.json",
+      "fix": "Both flags closed; no automatic retry; recovery plan pending"
+    },
+    {
+      "cycle": "PRECREATE_RECOVERY_ACTUAL_1",
+      "decision": "SCOPED_CLEANUP_READBACK_PASS_AGGREGATE_BLOCKED",
+      "fix": "Coverage hash rebound and actual requirePaidAdmission passed before admission; original guard immutable, append-only recovery consumed",
+      "actual": "Four verified pending polls; root/cgroup not verified; stopped/free/closed and600000held revision6 confirmed"
+    }
+  ],
+  "remaining": [
+    "Diagnose actual four verified PENDING results without further command reads or paid VM; verify official VCR token exchange contract",
+    "Native immutable image readiness and access reconciliation",
+    "Full actual correctness/isolation/recovery/performance qualification",
+    "Authenticated Auth/AppCheck/editorial/business acceptance and paired publication",
+    "Freeze full candidate and pass release checks",
+    "First backend/Hosting deployment with exact service grants, production readback and rollback verification"
+  ],
+  "tokenUsage": "Unavailable",
+  "actualBilledAgentCost": "Unavailable",
+  "actualSandboxFinalCost": "NOT_RECONCILED",
+  "memoryCandidates": "None",
+  "historicalSnapshot": {
+    "status": "HISTORICAL_SUPERSEDED_DO_NOT_USE_AS_CURRENT_STATE",
+    "explanation": "Preserves earlier review cycles/findings and source snapshots. Current state and readiness are defined only by top-level currentOperatorCheckpoint/currentEvidence. Earlier billing login, occupied slot and100000hold fields are obsolete observations.",
+    "record": {
+      "schema_version": 1,
+      "task_id": "FIRST-PRODUCTION-RELEASE",
+      "status": "BLOCKED",
+      "observedAt": "2026-10-14T20:48:45.066420+00:00",
+      "dimensions": {
+        "requirement_match": {
+          "status": "BLOCKED",
+          "summary": "Whole release source/provider migration incomplete; coherent candidate, current full gates and provider qualification/readback remain required.",
+          "evidence_refs": [
+            "weekend-handoff.md",
+            "../vercel-firebase-dsa-release-v1/backend-implementation.md"
+          ]
+        },
+        "security": {
+          "status": "PASSED",
+          "summary": "Bounded current root slice reviewed and validated; no full application certification.",
+          "evidence_refs": [
+            "SOURCE-MANIFEST.json",
+            "release-config-current.log",
+            "dependency-compat-current.log"
+          ]
+        },
+        "code_quality": {
+          "status": "BLOCKED",
+          "summary": "Root release/config194tests and fresh scoped review pass; full concurrent application candidate, browser/product and provider acceptance still incomplete.",
+          "evidence_refs": [
+            "weekend-handoff.md",
+            "../vercel-firebase-dsa-release-v1/backend-implementation.md"
+          ]
+        },
+        "failure_paths": {
+          "status": "PASSED",
+          "summary": "Bounded current root slice reviewed and validated; no full application certification.",
+          "evidence_refs": [
+            "SOURCE-MANIFEST.json",
+            "release-config-current.log",
+            "dependency-compat-current.log"
+          ]
+        },
+        "error_handling": {
+          "status": "PASSED",
+          "summary": "Bounded current root slice reviewed and validated; no full application certification.",
+          "evidence_refs": [
+            "SOURCE-MANIFEST.json",
+            "release-config-current.log",
+            "dependency-compat-current.log"
+          ]
+        },
+        "production_readiness": {
+          "status": "BLOCKED",
+          "summary": "Whole release source/provider migration incomplete; coherent candidate, current full gates and provider qualification/readback remain required.",
+          "evidence_refs": [
+            "weekend-handoff.md",
+            "../vercel-firebase-dsa-release-v1/backend-implementation.md"
+          ]
+        },
+        "trade_offs": {
+          "status": "PASSED",
+          "summary": "Bounded current root slice reviewed and validated; no full application certification.",
+          "evidence_refs": [
+            "SOURCE-MANIFEST.json",
+            "release-config-current.log",
+            "dependency-compat-current.log"
+          ]
+        }
+      },
+      "findings": [
+        {
+          "id": "F01",
+          "severity": "high",
+          "status": "FIXED_IN_BOUNDED_DEPENDENCY_SLICE",
+          "location": "root and Functions dependency locks",
+          "summary": "Previously19high2critical; current two audited Vercel-only locks0high0critical. Compatibility4/4 and release/config123/123 passed; moderate findings retained."
+        },
+        {
+          "id": "F02",
+          "severity": "high",
+          "status": "OPEN",
+          "location": "candidate/provider integration",
+          "summary": "No coherent reviewed commit/candidate yet. Vercel owning transaction/provider composition and actual budget/receipts/readback/restore/rollback proof incomplete."
+        },
+        {
+          "id": "F03",
+          "severity": "medium",
+          "status": "SUPERSEDED_PENDING_CURRENT_FREEZE",
+          "location": "concurrent application source",
+          "summary": "Earlier temporary-source typecheck/unit1691 passed after fixture correction; migration source changed since then and needs a fresh complete freeze/gates."
+        },
+        {
+          "id": "F04",
+          "severity": "high",
+          "status": "BLOCKED_EXTERNAL_EVIDENCE",
+          "location": "Vercel team billing",
+          "summary": "Connector metadata does not establish plan/usage/headroom; browser billing requires user login. No paid campaign admitted."
+        },
+        {
+          "id": "F05",
+          "severity": "high",
+          "status": "OPEN_CONCURRENT_INTEGRATION",
+          "location": "config/production-config-contract.json and current functions source",
+          "summary": "Current actual-source consumer contract check fails ENV_CONSUMER_SET_CHANGED while provider/profile owners migrate source. Do not refresh contract blindly; bind only reviewed exact delivered consumers."
+        },
+        {
+          "id": "F06",
+          "severity": "high",
+          "status": "OPEN",
+          "location": "current UI Firebase consumer",
+          "summary": "Actual source scan now fails ENV_OBJECT_ALIAS_FORBIDDEN after wholesale import.meta.env helper argument; preserve strict contract, owner explicit five-key fix needed."
+        },
+        {
+          "id": "F07",
+          "severity": "high",
+          "status": "OPEN",
+          "location": "DSA publication and Hosting ZIP",
+          "summary": "Real provider inventory0DSA publications/private qualification; current ZIPreturnsSPAHTML. Integrate approved paired transaction publication with real independent principals and immutableprivate manifest; do not seed/bypass controls."
+        }
+      ],
+      "residual_risks": [
+        "26moderate root and22moderate Functions audit findings retained; no reachability or full security certification",
+        "Default build SA retains legacy Editor; CI must never receive actAs on it; dedicated builder/runtime exist without execution role grants",
+        "Automatic baseline/postdeploy acceptance and source-contract/config baseline rebinding incomplete"
+      ],
+      "limitations": [
+        "Full new Vercel source gates and production acceptance NOT_RUN",
+        "Application deployments0; paid runner calls0; secret payload reads0; provider APIs/KMS/WIF/IAM provisioning already performed",
+        "Manual report; governed runtime CLI unavailable",
+        "Token usage and actual billed cost Unavailable; memory candidates None",
+        "Prettier source checks and actionlint passed; current full source consumer contract failed, so no deploy admission"
+      ],
+      "documentReviewCycles": [
+        {
+          "scope": "7 CI-owned plans/operations/config docs",
+          "decision": "PASSED_BOUNDED_SLICE",
+          "archiveHashReadback": "PASSED",
+          "currentLocalLinks": "PASSED",
+          "retiredActiveRequirements": "REMOVED",
+          "historicalEvidenceReclassified": false,
+          "codeOrProviderMutation": false,
+          "overallReleaseStatus": "BLOCKED"
+        }
+      ],
+      "boundedReviewCycles": [
+        {
+          "scope": "approved Profile/Progress CI companion",
+          "status": "PASSED",
+          "dimensions": [
+            "requirement_match",
+            "security",
+            "code_quality",
+            "failure_paths",
+            "error_handling",
+            "trade_offs"
+          ],
+          "independentReview": "bounded_review:PASS; no independent test rerun",
+          "parentVerification": "138release/config and22focused readback; formatter/actionlint passed",
+          "sourceHashEvidence": "profile-progress-ci-companion.json",
+          "production_readiness": "BLOCKED; source/provider/product acceptance incomplete"
+        }
+      ],
+      "providerProgress": {
+        "teamApi": "VERIFIED_OWNER_PRO_ACTIVE",
+        "emptyProject": "VERIFIED_SIN1_NO_GIT_NO_DEPLOYMENT",
+        "applicationDeployments": 0,
+        "sandboxCreates": 0,
+        "paidCalls": 0,
+        "runtimeCredentials": "NOT_CONFIGURED",
+        "financialHeadroom": "NOT_VERIFIED"
+      },
+      "review_cycles": [
+        {
+          "scope": "Runner readback companion",
+          "cycle": 1,
+          "decision": "FIX_REQUIRED",
+          "finding": "P2 backend qualification schema parity",
+          "fix": "Strict schema and negative tests using recomputed pointer digests"
+        },
+        {
+          "scope": "Runner readback companion",
+          "cycle": 2,
+          "decision": "SCOPED_PASS",
+          "evidence": [
+            "runner-readback-implementation.json",
+            "runner-readback-tests.log"
+          ],
+          "providerQualification": "NOT_VERIFIED"
+        },
+        {
+          "cycle": 1,
+          "finding": "P2 archive entry attributes could differ from regular source files",
+          "decision": "FIX_REQUIRED"
+        },
+        {
+          "cycle": 2,
+          "fix": "Source-generator exact archive structure and regular Unix0644 entry attributes; symlink/special/directory metadata tests",
+          "decision": "SCOPED_PASS",
+          "reviewer": "bounded_review"
+        },
+        {
+          "scope": "Full runner interfaces",
+          "decision": "SCOPED_PASS",
+          "limitations": "Required registration inventory coverage still must be established, not inferred from one pointer/profile"
+        },
+        {
+          "scope": "Local image renderer",
+          "cycle": 1,
+          "decision": "FIX_REQUIRED",
+          "finding": "Native asset paths/hash binding and Python context semantics"
+        },
+        {
+          "scope": "Local image renderer",
+          "cycle": 2,
+          "decision": "SCOPED_PASS",
+          "evidence": "vercel-image-build.json"
+        }
+      ],
+      "currentRootVerification": {
+        "releaseConfigTests": 194,
+        "oidcTests": 16,
+        "sourceConsumers": 16,
+        "appTypecheck": "PASSED",
+        "functionsCompile": "PASSED_ISOLATED",
+        "disabledBudgetReadback": "VERIFIED",
+        "editorialExactKeyAbsence": 13050,
+        "fullCandidate": "NOT_FROZEN",
+        "providerQualification": "NOT_RUN",
+        "productionReadiness": "NOT_READY"
+      },
+      "remaining": [
+        "Whole coherent source/candidate and current application gates",
+        "Explicit CI/runtime provider credential provisioning",
+        "Immutable runner image, stopped witness and actual qualification records",
+        "Combined financial coverage and valid headroom",
+        "Publication approval/paired production publication and private banks",
+        "Restore/rollback and postdeploy authenticated acceptance"
+      ],
+      "progress": "Root readback implemented and scoped review passed; full objective incomplete",
+      "tokenUsage": "Unavailable",
+      "actualBilledAgentCost": "Unavailable",
+      "memoryCandidates": "None",
+      "sourceFrozen": false,
+      "providerQualification": "NOT_RUN",
+      "applicationDeployment": "NOT_RUN",
+      "overallReview": "BLOCKED",
+      "imageBuilds": "BOTH_LOCAL_VERIFIED_NOT_PROVIDER_QUALIFIED",
+      "latestRootScopedReview": "operator-integration-review.json",
+      "currentSourceConsumerContract": "PASSED16_CONSUMERS_CONFIG_DIGEST_REBIND_PENDING",
+      "latestBudgetControlReadback": "DISABLED_CONTROLS_CREATED_READBACK_VERIFIED",
+      "latestEditorialPreflight": "13050_EXACT_KEYS_ABSENT_VERIFIED_SOURCE_PINNED",
+      "latestOidcAdapter": "16_LOCAL_TESTS_PASSED_LIVE_POLICY_EXCHANGE_NOT_RUN",
+      "credentialContinuation": {
+        "observedAt": "2026-10-14T23:10:59.901038+00:00",
+        "scopeReview": "SCOPED_PASS; aggregateBLOCKED",
+        "reviewCycles": 2,
+        "testsPassed": 10,
+        "independentTestsPassed": 10,
+        "newProviderToken": "CREATED_ONCE_EXACT_PROJECT_UI_API_VERIFIED",
+        "sandboxRead": "HTTP200_EMPTY_LIST",
+        "issuedUtcExpiry": "UNKNOWN_CONSERVATIVE_OPERATIONAL_JAN11UTC",
+        "vcrNativeReconciliation": "BLOCKED_PROJECT_TOKEN_REGISTRY_ACCESS_403_NO_RETRY",
+        "googlePreconditions": "EXACT_WIF_MATCH_NEW_RESOURCES_ABSENT",
+        "googleMutations": 0,
+        "fullProductionReadiness": "BLOCKED",
+        "remaining": [
+          "CanonicalproviderVCRimagereceipthandling",
+          "Failureevidencewriterandobservability",
+          "Lostpermitcapacityrecovery",
+          "Nativeimagereconciliation",
+          "Fullqualification/productionacceptance",
+          "Candidatefreeze/mainflowrelease"
+        ],
+        "tokenUsage": "Unavailable",
+        "actualBilledCost": "Unavailable",
+        "memoryCandidates": "None",
+        "secret": "VERSION1_EXACT_CRC32C_PAYLOAD_READBACK_VERIFIED",
+        "googleResources": "2SAS_3CUSTOMROLES_LIVE_VERIFIED",
+        "googlePermissionBindings": "4POLICIES_EXACT_READBACK_VERIFIED",
+        "qualificationFirstVm": "ACTUAL_CREATED_AUTO_STOPPED_60073MS_NOT_PASSED",
+        "qualificationHoldMicroUsd": 100000,
+        "admission": "BOTH_FLAGS_CLOSED_READBACK",
+        "capacity": "OCCUPIED_RECOVERY_PENDING_NO_MUTATION",
+        "releaseReadiness": "BLOCKED",
+        "currentScopedChecks": {
+          "credentialIngest": 10,
+          "identityRoleCreation": 11,
+          "policyBinding": 6,
+          "all": "PASSED"
+        },
+        "financialOperatorReviewCycles": 3,
+        "entryWrapperReview": "SCOPED_PASS; actualproviderresponse/evidencewriterFAILED",
+        "actualAgentCost": "Unavailable"
+      }
+    }
+  },
+  "supportDraft": "APPROVED_EXACT_PACKET_SENT_RECEIPT_AND_HASHES_VERIFIED",
+  "currentRegistryReadback": {
+    "exactSelectorsRestList": 403,
+    "existingPatNativeManifestHead": 404,
+    "knownReadyJsonPositiveControlHead": 404,
+    "conclusion": "PROTOCOL_AUTH_NOT_VERIFIED_NO_NATIVE_ABSENCE_INFERENCE",
+    "newCredentialOrUpload": false
+  },
+  "supportOutcome": {
+    "receipt": "vercel-support-submission-readback.json",
+    "caseId": null,
+    "actualSessionLogsInspected": false,
+    "explanationAuthority": "SUPPORT_AI_GENERAL_GUIDANCE_ONLY",
+    "rootCause": "NOT_CONFIRMED",
+    "privateCase": "UNAVAILABLE_REPORTED_FOR_CUSTOM_IMAGE_BETA_ON_PRO",
+    "newPaidAttempt": "NOT_AUTHORIZED_BY_AI_REPLY",
+    "nextIdentityDiagnostic": "PLAN_ONLY_PENDING_EXPLICIT_DELTA_APPROVAL"
+  }
+}

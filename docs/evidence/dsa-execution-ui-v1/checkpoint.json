@@ -1,0 +1,86 @@
+{
+  "at": "2026-10-14T17:42:46.205436+00:00",
+  "head": "6af34c133f01e566d25f0cd0142cc2e4c3eea3df",
+  "scope": "PROVIDER_NEUTRAL_LOCAL_UI",
+  "decision": "PASSED_SCOPED_LOCAL",
+  "production": "NOT_READY",
+  "sourceHashes": {
+    "apps/web/src/features/workspace/dsa-execution-session.ts": "97dde5d0888eb275e4bcbab37932068586c29658941c773e4920f8f8af348459",
+    "apps/web/src/features/workspace/dsa-execution-errors.ts": "85980d985d2a93a9d0eb7a7755ee90b7baf14639dcb63e7db22d8707ad3bae73",
+    "apps/web/src/features/workspace/dsa-public-loader.ts": "3ec3506445c96f063e2cb9551d1310c082207c0a1d02575790196bf7b1f544c1",
+    "apps/web/src/features/workspace/dsa-public-archive-loader.ts": "6c714987be13a6a7b5f57bd5bf204c9ef050869aac128fbf45d00990d3800c4b",
+    "apps/web/src/features/workspace/dsa-execution.css": "652b0ab3ceaeba1d2343fa35212509a9852fd97aa93f04aff252b5a011f042c3",
+    "apps/web/src/features/workspace/dsa-workspace.css": "57fc60943a727e454273c0e765835ebfc53959328a24bb4a19c4d7d6e3e60a2b",
+    "apps/web/src/features/workspace/dsa-published-model.ts": "d34ec1c5a0a2f596ed998965da12652d6fe1d6337ccc4b5c497555fecaba2365",
+    "apps/web/src/features/workspace/dsa-callable-port.ts": "ae2b7017b7cf823a0d34fc2eb5574007d6ffa8d8dba4a2ea33af12eb17231f1a",
+    "apps/web/src/features/workspace/dsa-workspace-model.ts": "0cd8a0553b1742f5dbc11e8a2f1158ca07dee5fe658a8013dd514e3f317a4b79",
+    "apps/web/src/features/workspace/DsaExecutionPanel.tsx": "d44c3f5a2cde860addc9fe421ea86dda428f81dcef6882539881ceb92ef14fc9",
+    "apps/web/src/features/workspace/PublishedDsaReader.tsx": "c8d7d784ae073c76429bac1a5731a2a2221b0c4688d167889825d94510915c92",
+    "apps/web/src/features/workspace/PublishedDsaWorkspace.tsx": "87d1bebc855e96fa377a0926c8b77cfc9811d7487acddd54b8a4eaf3901ad662",
+    "apps/web/src/studio/PublicContent.tsx": "f28c3228e1f34c2301141c71d303dba73840aae493911473eeffb8fc95ee1421",
+    "apps/web/src/firebase.ts": "3b9e855bea0dadcbd19fff904c511f52932ffeed456bb58f03861ddbcfb2847d",
+    "tests/unit/dsa-execution-session.test.ts": "e036fbdc5eb234b649dded8170635e94028eaa584c6d0519a3065c46bbfde66e",
+    "tests/unit/dsa-callable-port.test.ts": "efb656ec869eaa9693064e4c5819f6099642d9b144eee327557eac06a26dab1a",
+    "tests/unit/dsa-published-model.test.ts": "6a8ee38a1ac93522dd8b40b1b1b980a458797bac305e0f4de67eac1e2cc7c5c3",
+    "tests/e2e/dsa-execution-panel.spec.ts": "4adc89f687aeb35b68ea93d9f67558f7037441d0b2105c5841cfec511a3c518b",
+    "tests/e2e/dsa-published-sdk.spec.ts": "f76225b8d29190da680f58f3ad41fb182ce8afaabc417d2a7ee39af6b9cf3763",
+    "tests/e2e/dsa-published-sdk-runtime.cjs": "89a838518ded254be95a14c71118fcafe69525235a3b2fc0080513dcc5f8db41"
+  },
+  "checks": {
+    "unit": {
+      "passed": 23,
+      "failed": 0
+    },
+    "rootTypecheck": "PASS",
+    "panelBrowser": {
+      "startTime": "2026-10-14T17:33:39.430Z",
+      "duration": 29088.447,
+      "expected": 33,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "publishedSDKAndNativeUIBrowser": {
+      "startTime": "2026-10-14T17:39:43.166Z",
+      "duration": 31428.381,
+      "expected": 9,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "ports": {
+    "28601": "CLOSED",
+    "28611": "CLOSED",
+    "28612": "CLOSED",
+    "28613": "CLOSED",
+    "28614": "CLOSED",
+    "28615": "CLOSED",
+    "28616": "CLOSED",
+    "28617": "CLOSED"
+  },
+  "remaining": [
+    "Real Vercel qualification/budget/headroom/provider performance NOT_RUN by UI lane",
+    "Production Google OAuth/AppCheck/deploy readback NOT_RUN",
+    "Actual screen-reader speech and physical devices NOT_RUN",
+    "Production module initialization and BrowserRouter direct-version URL refresh NOT_RUN; generated fixture/MemoryRouter only"
+  ],
+  "ownership": "UI files and exact firebase.ts lite import/export/emulator hunk released for coordinated review; unrelated source not released",
+  "paidCalls": 0,
+  "tokenUsage": "UNAVAILABLE",
+  "billedCost": "UNAVAILABLE",
+  "memoryCandidates": "None",
+  "independentFirebaseReview": "firebase-lite-integration-review.json",
+  "backendSnapshotQualification": {
+    "at": "2026-10-14T17:51:41.720528+00:00",
+    "status": "HISTORICAL_COMPILED_BACKEND_SNAPSHOT",
+    "uiSourceChecks": "Unchanged UI source hashes; local UI checks still scoped valid",
+    "compiledFixturePath": "/private/tmp/feedcode-dsa-sdk-CiMjTw/functions/fixture.cjs",
+    "compiledFixtureSha256": "d427787ae5fd24e92790451c8ce7fcad6d70a7a5b48d62c2fb80da7436baa1ec",
+    "latestBackendIntegratedSDK": "NOT_RUN_AFTER_RUNNER_MAIN_NAMESPACE_CHANGE",
+    "policy": "Recompile into fresh dedicated allocation after backend checkpoint release; never reseed prior ledger/runtime"
+  },
+  "latestExtensionStatus": "BLOCKED_ACTUAL_APP_BROWSER_NOT_RUN",
+  "latestExtensionEvidence": "real-app-preparation.json",
+  "sourceSnapshotWarning": "Earlier20hash+9SDK proof precedes emulator-only configuration extension and runner-main backend update; not latest integrated evidence"
+}

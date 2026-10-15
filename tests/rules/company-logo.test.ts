@@ -16,7 +16,7 @@ beforeAll(async () => {
     projectId: "demo-logo-rules",
     storage: {
       host: "127.0.0.1",
-      port: 9199,
+      port: Number(process.env.STORAGE_TEST_PORT ?? 9199),
       rules: readFileSync("storage.rules", "utf8"),
     },
   });

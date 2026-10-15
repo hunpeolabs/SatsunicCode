@@ -16,7 +16,7 @@ IDOR: actor từ auth, tài nguyên kiểm scope/current membership. Replay: pay
 
 ### Secret handling
 
-Chỉ tài liệu hóa tên config và cơ chế inject. Không đọc/ghi credential values, raw assessment token, code người học, private salary hay PII vào log/diagram. Modal adapter chặn ambient config và mute SDK diagnostics; không chứng minh production identity đã provision.
+Chỉ tài liệu hóa tên config và cơ chế inject. Không đọc/ghi credential values, raw assessment token, code người học, private salary hay PII vào log/diagram. Vercel SDK loader không tự lấy credential; captured transport và owning fences là kiểm soát source riêng. Không chứng minh production identity đã provision hay sandbox qualified.
 
 ### Residual risks / owner action
 

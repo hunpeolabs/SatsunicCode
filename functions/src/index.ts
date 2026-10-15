@@ -1,6 +1,13 @@
 import { initializeApp } from "firebase-admin/app";
+import { configureReleaseRuntime } from "./release-runtime";
 import { getFirestore, FieldValue } from "firebase-admin/firestore";
-import { onCall, HttpsError, onCallGenkit } from "firebase-functions/https";
+import {
+  onCall,
+  HttpsError,
+  onCallGenkit,
+  type CallableRequest,
+} from "firebase-functions/https";
+import { learnerActor, admitLearnerRead } from "./learner-access";
 import { genkit, z } from "genkit";
 import {
   enrollSchema,
@@ -11,32 +18,17 @@ import { nextActions } from "../../packages/domain/src/learning";
 initializeApp();
 const db = getFirestore();
 const local = process.env.FUNCTIONS_EMULATOR === "true";
+configureReleaseRuntime(local);
 const opts = {
   region: "us-central1",
   enforceAppCheck: !local,
   maxInstances: 2,
 };
-function requireLearner(
-  auth: { uid: string; token: Record<string, unknown> } | undefined,
-) {
-  if (!auth) throw new HttpsError("unauthenticated", "Sign in first.");
-  if (!local)
-    throw new HttpsError(
-      "unavailable",
-      "Staging authorization/readiness is not approved yet.",
-    );
-  if (
-    (auth.token.firebase as { sign_in_provider?: string } | undefined)
-      ?.sign_in_provider === "anonymous"
-  )
-    throw new HttpsError(
-      "permission-denied",
-      "Create a learner account first.",
-    );
-  return auth.uid;
+function requireLearner(request: Pick<CallableRequest, "auth" | "app">) {
+  return learnerActor(request);
 }
 export const enrollRoadmap = onCall(opts, async (request) => {
-  const uid = requireLearner(request.auth);
+  const uid = requireLearner(request);
   const parsed = enrollSchema.safeParse(request.data);
   if (!parsed.success)
     throw new HttpsError("invalid-argument", "Invalid enrollment.");
@@ -86,14 +78,15 @@ export const enrollRoadmap = onCall(opts, async (request) => {
   });
 });
 export const getNextActions = onCall(opts, async (request) => {
-  const uid = requireLearner(request.auth);
+  const uid = requireLearner(request);
+  await admitLearnerRead(uid);
   const user = await db.doc(`users/${uid}`).get();
   if (user.data()?.activePlan !== "dsa-v1") return { actions: [] };
   // No verified progress can be minted until a trusted evaluator exists.
   return { actions: nextActions(dsaNodes, {}) };
 });
 export const createSubmission = onCall(opts, async (request) => {
-  requireLearner(request.auth);
+  requireLearner(request);
   const parsed = executionInputSchema.safeParse(request.data);
   if (!parsed.success || parsed.data.mode !== "submit")
     throw new HttpsError("invalid-argument", "Invalid submission.");
@@ -139,7 +132,7 @@ export const getExecutionCapabilities = onCall(opts, async () => ({
 }));
 
 export const createRun = onCall(opts, async (request) => {
-  requireLearner(request.auth);
+  requireLearner(request);
   const parsed = executionInputSchema.safeParse(request.data);
   if (!parsed.success || parsed.data.mode !== "run")
     throw new HttpsError("invalid-argument", "Invalid run request.");
@@ -166,7 +159,10 @@ export {
 
 export { listStudioCatalog } from "./studio";
 
-export { getStudioCapabilities, listAssignableStudioStaff } from "./studio-capabilities";
+export {
+  getStudioCapabilities,
+  listAssignableStudioStaff,
+} from "./studio-capabilities";
 export {
   changeOwnProjectWork,
   listOwnProjectWork,
@@ -229,3 +225,9 @@ export {
 } from "./studio-operations";
 export { getLearnerProfile, changeLearnerProfile } from "./learner-profile";
 export { getLearnerDashboard } from "./progress";
+export { getPublishedDsaV1, getDsaExecutionCapabilitiesV1, createDsaRunV1,
+  createDsaSubmissionV1, getDsaExecutionJobV1, cancelDsaExecutionV1 } from "./dsa-callables";
+export { dispatchDsaExecutionV1, recoverDsaExecutionsV1 } from "./dsa-runtime-workers";
+
+// Public read-only HTML/discovery endpoint. Its adapter enforces the public data boundary.
+export { publicDiscovery } from "./discovery/http";

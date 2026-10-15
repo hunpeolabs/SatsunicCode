@@ -101,11 +101,11 @@ class MemoryStore {
 type StoreOptions = { verifier?: ExecutionProofVerifier; zeroProfiles?: ReadonlySet<string>; clock?: () => number };
 async function admittedStore(options: StoreOptions = {}) {
   const f = fixtures(), store = new MemoryStore();
-  for (const [path, value] of Object.entries({ "executionBudgetAuthority/modal-main": f.controls.authority,
+  for (const [path, value] of Object.entries({ "executionBudgetAuthority/runner-main": f.controls.authority,
     "executionBudgetMonths/2026-10": { ...f.controls.month, heldMicroUsd: 0 },
-    "executionAdmissionControl/modal-main": f.controls.admission,
-    "executionLiabilities/modal-main": { ...f.controls.liabilities, openByOriginMonth: {} },
-    "executionLiabilityAuthority/modal-main": f.controls.liabilityAuthority,
+    "executionAdmissionControl/runner-main": f.controls.admission,
+    "executionLiabilities/runner-main": { ...f.controls.liabilities, openByOriginMonth: {} },
+    "executionLiabilityAuthority/runner-main": f.controls.liabilityAuthority,
     "executionQualifications/unit-q": f.qualification, "executionResultIntegrity/current": f.integrity })) store.values.set(path, value);
   const proofs = new ProofAuthority(options.verifier), coordinator = new ExecutionCoordinator(store.asFirestore(), options.clock ?? (() => now), proofs, options.zeroProfiles);
   await coordinator.prepareQualified(owner, input, reviewed, { concurrent: 2, daily: 4 }, 1000);
@@ -124,11 +124,11 @@ function providerFinalCost(a: DispatchAttempt, actualGrossMicroUsd: number) {
     evidence: { verifier: "synthetic-unit-only", verifiedAtMs: now, evidenceHash: sha(), evidenceRef: "private/unit-final-cost" } };
 }
 function corruptLiability(store: MemoryStore, shape: "missing" | "zero" | "short") {
-  const l = store.values.get("executionLiabilities/modal-main") as { openByOriginMonth: Record<string, unknown> };
+  const l = store.values.get("executionLiabilities/runner-main") as { openByOriginMonth: Record<string, unknown> };
   const next = { ...l, openByOriginMonth: shape === "missing" ? {} : { "2026-10": {
     openCount: shape === "zero" ? 0 : 1, heldMicroUsd: shape === "short" ? 999 : 0,
   } } };
-  store.values.set("executionLiabilities/modal-main", next); return next;
+  store.values.set("executionLiabilities/runner-main", next); return next;
 }
 
 describe("dormant finalization source candidate; synthetic authority only; no learner execution", () => {
@@ -339,7 +339,7 @@ describe("dormant finalization source candidate; synthetic authority only; no le
     expect(aborted.settledZero).toBe(true);
     expect((await f.coordinator.inspect(owner, input.requestId)).money.finalCostMicroUsd).toBe(0);
     expect((await f.coordinator.abortUnconsumed(owner, input.requestId, "PERMIT_LOST")).replay).toBe(true);
-    const exposure = f.store.values.get("executionLiabilities/modal-main") as { openByOriginMonth: Record<string, unknown> };
+    const exposure = f.store.values.get("executionLiabilities/runner-main") as { openByOriginMonth: Record<string, unknown> };
     expect(exposure.openByOriginMonth["2026-10"]).toEqual({ openCount: 0, heldMicroUsd: 0 });
     const controller = new ExecutionController(f.coordinator, f.proofs, { available: true,
       createOnce: async () => { throw Error("MUST_NOT_CREATE"); }, readKnown: async () => ({}) });
@@ -378,8 +378,8 @@ describe("dormant finalization source candidate; synthetic authority only; no le
       expect(snapshot.job.state).toBe("UNKNOWN"); expect(snapshot.job.verdict).toBeUndefined();
       expect(snapshot.money.state).toBe("SETTLED"); expect(snapshot.money.finalCostMicroUsd).toBe(1001);
       expect(f.store.values.get("executionBudgetMonths/2026-10")).toMatchObject({ heldMicroUsd: 0, spentMicroUsd: 1001 });
-      expect(f.store.values.get("executionAdmissionControl/modal-main")).toMatchObject({ overrunLatched: true });
-      expect(f.store.values.get("executionLiabilities/modal-main")).toMatchObject({ openByOriginMonth: { "2026-10": { openCount: 0, heldMicroUsd: 0 } } });
+      expect(f.store.values.get("executionAdmissionControl/runner-main")).toMatchObject({ overrunLatched: true });
+      expect(f.store.values.get("executionLiabilities/runner-main")).toMatchObject({ openByOriginMonth: { "2026-10": { openCount: 0, heldMicroUsd: 0 } } });
       expect(f.store.values.get(`executionOwners/${owner}`)).toMatchObject({ active: 1 });
       expect(f.store.values.has(`users/${owner}/submissions/${input.requestId}`)).toBe(false);
       const beforeReplay = structuredClone([...f.store.values.entries()].filter(([p]) => !p.startsWith("executionReadLeases/")));

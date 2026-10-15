@@ -19,7 +19,7 @@ SPA React/Vite chạy trên browser, Firebase Hosting phân phối `apps/web/dis
 | Studio editorial | studio.ts, domain/studio.ts | Soạn, duyệt, xuất bản bản công khai bất biến |
 | Studio management | studio-*.ts | Project review, support, assets, imports, team, site, audit |
 | Ask | index.ts, gemini-provider.ts | Export streaming callable đang ném unavailable; provider tách riêng |
-| Execution | execution/* | Coordinator/ledger/proof/Modal; dormant với public callable |
+| Execution | execution/*, dsa-callables.ts | Versioned handlers + empty registration; Vercel 3.8.0 implementation in progress, public activation NOT_READY |
 
 ### Đường dữ liệu
 

@@ -1,0 +1,146 @@
+{
+  "status": "PASSED",
+  "stages": [
+    {
+      "id": "foundations",
+      "n": "01",
+      "phase": 0,
+      "x": 450,
+      "y": 40,
+      "parents": []
+    },
+    {
+      "id": "idea",
+      "n": "02",
+      "phase": 0,
+      "x": 450,
+      "y": 150,
+      "parents": [
+        "foundations"
+      ]
+    },
+    {
+      "id": "setup",
+      "n": "03",
+      "phase": 1,
+      "x": 250,
+      "y": 280,
+      "parents": [
+        "idea"
+      ]
+    },
+    {
+      "id": "prompt",
+      "n": "04",
+      "phase": 1,
+      "x": 600,
+      "y": 280,
+      "parents": [
+        "setup"
+      ]
+    },
+    {
+      "id": "rules",
+      "n": "05",
+      "phase": 2,
+      "x": 250,
+      "y": 420,
+      "parents": [
+        "prompt"
+      ]
+    },
+    {
+      "id": "design",
+      "n": "06",
+      "phase": 2,
+      "x": 600,
+      "y": 420,
+      "parents": [
+        "rules"
+      ]
+    },
+    {
+      "id": "build",
+      "n": "07",
+      "phase": 3,
+      "x": 250,
+      "y": 560,
+      "parents": [
+        "design"
+      ]
+    },
+    {
+      "id": "security",
+      "n": "08",
+      "phase": 3,
+      "x": 600,
+      "y": 560,
+      "parents": [
+        "build"
+      ]
+    },
+    {
+      "id": "review",
+      "n": "09",
+      "phase": 4,
+      "x": 250,
+      "y": 700,
+      "parents": [
+        "security"
+      ]
+    },
+    {
+      "id": "quality",
+      "n": "10",
+      "phase": 4,
+      "x": 600,
+      "y": 700,
+      "parents": [
+        "review"
+      ]
+    },
+    {
+      "id": "release",
+      "n": "11",
+      "phase": 5,
+      "x": 250,
+      "y": 840,
+      "parents": [
+        "quality"
+      ]
+    },
+    {
+      "id": "operate",
+      "n": "12",
+      "phase": 5,
+      "x": 600,
+      "y": 840,
+      "parents": [
+        "release"
+      ]
+    },
+    {
+      "id": "tools",
+      "n": "13",
+      "phase": 6,
+      "x": 20,
+      "y": 550,
+      "optional": true,
+      "parents": [
+        "rules"
+      ]
+    },
+    {
+      "id": "team",
+      "n": "14",
+      "phase": 6,
+      "x": 850,
+      "y": 800,
+      "optional": true,
+      "parents": [
+        "review"
+      ]
+    }
+  ],
+  "phasesPreserved": true
+}

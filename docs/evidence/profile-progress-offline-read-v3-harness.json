@@ -1,0 +1,148 @@
+{
+  "scope": "Vite DEV real-SDK local QA; four guarded endpoint literals only, explicit spec host guards/import resolution only; no static-build substitution",
+  "runtime_config": {
+    "functions": [
+      {
+        "source": "functions",
+        "codebase": "default",
+        "runtime": "nodejs22"
+      }
+    ],
+    "firestore": {
+      "rules": "firestore.rules"
+    },
+    "storage": {
+      "rules": "storage.rules"
+    },
+    "emulators": {
+      "auth": {
+        "host": "127.0.0.1",
+        "port": 19098
+      },
+      "functions": {
+        "host": "127.0.0.1",
+        "port": 15008
+      },
+      "firestore": {
+        "host": "127.0.0.1",
+        "port": 18180,
+        "websocketPort": 19180
+      },
+      "storage": {
+        "host": "127.0.0.1",
+        "port": 19198
+      },
+      "hub": {
+        "host": "127.0.0.1",
+        "port": 14408
+      },
+      "logging": {
+        "host": "127.0.0.1",
+        "port": 14508
+      },
+      "eventarc": {
+        "host": "127.0.0.1",
+        "port": 19308
+      },
+      "tasks": {
+        "host": "127.0.0.1",
+        "port": 19508
+      },
+      "ui": {
+        "enabled": false
+      },
+      "singleProjectMode": true
+    }
+  },
+  "source_firebase_sha256": "1229765de9ccea4e1a2f6d65379a2b2f934549418de217354ee5aa36cbde3b47",
+  "specs": {
+    "tests/e2e/profile.spec.ts": {
+      "source_sha256": "de913f2ca757b800e313423ae0a387d6cefcbe03a6443301da1326c1393b4a4b",
+      "adapted_sha256": "de913f2ca757b800e313423ae0a387d6cefcbe03a6443301da1326c1393b4a4b",
+      "adapted_path": ".ai/local/profile-progress-offline-read-v3/specs/profile.spec.ts"
+    },
+    "tests/e2e/progress.spec.ts": {
+      "source_sha256": "3052309961684021aa155a1119ed7a4fcc98274d4445c208772333272f0ad5ed",
+      "adapted_sha256": "8898832c461230b7eec0ad73181801f0da85cc6a7b809974b5386f0a45710524",
+      "adapted_path": ".ai/local/profile-progress-offline-read-v3/specs/progress.spec.ts"
+    },
+    "tests/e2e/page-transition.spec.ts": {
+      "source_sha256": "1d2fc8245de3fd7a6f06e8bb8643c1b51d43d1c6af349d26a833cd6c81a43e93",
+      "adapted_sha256": "1d2fc8245de3fd7a6f06e8bb8643c1b51d43d1c6af349d26a833cd6c81a43e93",
+      "adapted_path": ".ai/local/profile-progress-offline-read-v3/specs/page-transition.spec.ts"
+    },
+    "tests/e2e/shared-layout.spec.ts": {
+      "source_sha256": "139b8cc482f697a39a6246bba3fb20ca2725713df963bd6dfd062c0144bb3d86",
+      "adapted_sha256": "139b8cc482f697a39a6246bba3fb20ca2725713df963bd6dfd062c0144bb3d86",
+      "adapted_path": ".ai/local/profile-progress-offline-read-v3/specs/shared-layout.spec.ts"
+    }
+  },
+  "compiled_backend": {
+    "lib/content/original/practice-catalog.json": "c6510e418cb54386bcad2507bf671710a24626d608fff2a1eb00f58edc83fd56",
+    "lib/content/reference/neetcode-catalog.json": "8ae07a50b7e77c44abf07edcef9ff45b08835e9d4e61aa3a7ab495ecdd69d293",
+    "lib/functions/src/community.js": "a916102085408accafb8ad0fe8e0f026f322c72e025491943dfad059910ae6c5",
+    "lib/functions/src/company-logo.js": "783709aae169ec05b38bc0aba6d65ea0ce003fcd12ed23bd054d2cc8c8569ea6",
+    "lib/functions/src/execution/budget.js": "ef692b54cc36a084a4ed78d2e4b868b29d5d08671fedab6e37fd540d3b6247ac",
+    "lib/functions/src/execution/json-grader.js": "8597375777ef10aa8972f30ad388a31d90864881d1ea3abcf5dbd9a2a08881db",
+    "lib/functions/src/execution/ledger.js": "7bcb0fc865e59743cb2ed295cf65cb5bd583466ce5d71348ca272b49d2095910",
+    "lib/functions/src/execution/modal.js": "d6ecaeed8282438878f869ad7d6c2ca179124ced80af55f73aee6c1340ce395b",
+    "lib/functions/src/gemini-provider.js": "c6c9d3c90b8a36166851a132c56c813014a192321ad6093d5edc6f4b7c6f8ffe",
+    "lib/functions/src/index.js": "4b48d23723cc5887b76ebc38f19c150922bdf480532d8d9f211c3acf31c4ffde",
+    "lib/functions/src/learner-access.js": "c6915bf1c525f888e38c9ff88f1e4e8de20c0c0da09587575f16c3541666d0db",
+    "lib/functions/src/learner-profile.js": "ce02309f338c67c220c8a2e840e76bb9930885e10f352765a5f350618af9ea99",
+    "lib/functions/src/progress.js": "64e1df58740537b245aabb710f52e6a44ce0093e23d060cac8d980a8a90c8ff5",
+    "lib/functions/src/protection.js": "ed7aad03621f6e2de4189d63a26f74dd7a7c7ab10db77b714c4149887ea4debc",
+    "lib/functions/src/recaptcha.js": "f20716377af5c3f7266353ce51126c4e588227f3cf15064221d32df2ea44f5c7",
+    "lib/functions/src/studio-access.js": "ffa7db755dab0c4af035c72bbefd10ef36b4daa084583f9642c0fbe9c37beaeb",
+    "lib/functions/src/studio-assets.js": "f8540c541eaaf0916d96ef13f670e9f44175c3141e1154f918e1b9d60be13925",
+    "lib/functions/src/studio-capabilities.js": "a9cc0cecc800fc20a7e805cd575c5405b86f64f4e2a166a10bfacf90d0fa6628",
+    "lib/functions/src/studio-community.js": "a058bb3f0e16e6e3c2104b94d39991d06f4853bc4408a87902404a87da36a575",
+    "lib/functions/src/studio-core.js": "37d2946e65ff64e62b22410319f94aa94f053baebb66228751a80e4437eb7959",
+    "lib/functions/src/studio-import.js": "4f0c29305090f9eff65e9ba41ab9aef27457f2f642a1f7d12ead2ea773c5d92a",
+    "lib/functions/src/studio-interviews.js": "873dd7fe6d669a81bb85719d6d80b81157f7a711de96bff9d3297b265fc3dba6",
+    "lib/functions/src/studio-operations.js": "a4b2e4e1f93240855dc40101f22e4d5dd5da292ab9dcde6d8a44a5eed6f9ebf9",
+    "lib/functions/src/studio-progress.js": "0d13005dd48a626f7887a4fe786a4f8ae1c8f04d386c1ce6c0bd8e87d8182b38",
+    "lib/functions/src/studio-projects.js": "38f76b52ef9a1a68444358876147f296181efe2fc008e2f80dd18a0afe226ca0",
+    "lib/functions/src/studio-site.js": "614d7b3d989e9d918bd8cd1db8a3f469411f0c5bb966342b9ccd515c9778b9ef",
+    "lib/functions/src/studio-support.js": "fe0cb8a220f91de6affd6ea6b04651fb0eafe5227b7d69c0103b45750d31b284",
+    "lib/functions/src/studio.js": "ac31b339c0c41b2d256baa1d7642845766872a331334862716cf72ddc870a29a",
+    "lib/packages/contracts/src/community.js": "f7e3eba0081caf28503f0cb91fdd2b6d46c48720b77fd9165b54d8fc2c3b9e24",
+    "lib/packages/contracts/src/execution.js": "b5f7a42f541835445196eea10561a5be4d07a2f5db7796daed80928f0a4507dc",
+    "lib/packages/contracts/src/index.js": "5428b7fd705787b9947fc92b7b24526b3b837da31f7a4bac26b76d4db368670d",
+    "lib/packages/contracts/src/progress.js": "62208c019efe8c22a32dd2b7733d20f5d2f91e02afe95a91dbcc13936ad41845",
+    "lib/packages/contracts/src/protection.js": "4dd35709d4d3a09e8798af88ad2a397a7ddce5b53a038bc76c18628b9ea66eb5",
+    "lib/packages/domain/src/ai-builder-catalog.js": "61939d63b80082f1c31404f118db9361e7b109793f9a513561d29d5fbf3c75e4",
+    "lib/packages/domain/src/catalog.js": "5658b614dd06bb4fdf18f20343f34fd46a4a3de10f2066dc787bbecc94ede7e6",
+    "lib/packages/domain/src/community.js": "8dc05d5234028c664d5cb26567984e36396bbba34c0c9d03263651a385f52df3",
+    "lib/packages/domain/src/compensation.js": "5da22fbbf11a853c29d9dc27718b061accb6e7c62ce8a5aac979cb8265d5fcee",
+    "lib/packages/domain/src/dsa-catalog.js": "81fc22ca28bcdeb1ea0715deec7a55a64e0d0d479a2f056541f01a47f636f3a5",
+    "lib/packages/domain/src/execution-comparison.js": "0920854af23682cad961188a13f8876ab659feebdcdc2481848cc76e9f7fd743",
+    "lib/packages/domain/src/execution-job.js": "77e9ec588702dc1909127a2260ca26a155d264f36240b6529e29b4121dcb5881",
+    "lib/packages/domain/src/execution-tree.js": "8366b928022b6c0828c70ceae9475c9f896b1e7d703074f6f7536e49d15baef8",
+    "lib/packages/domain/src/execution.js": "163423c6ecb5dfbe2bcc6afdcd2657c6dfb5f07a277bbae75d8587dc73cf2729",
+    "lib/packages/domain/src/learning.js": "e5f0081f6d23f9f1f9cd460846d3f4e61b2fe0d5c56980b1f4ab4b88587ba4bf",
+    "lib/packages/domain/src/progress.js": "0478124fa429d1c6306dccf1806e14eed84382c7f7a3a511127e88b4ce39e91f",
+    "lib/packages/domain/src/studio-interviews.js": "1068ecf8b0e8a150bfa1d072597494f156a93713240bb5c1bc4fa24592fc5c5d",
+    "lib/packages/domain/src/studio-management.js": "10251b6b87248b8378902402bcfd772093fcc8b6fdd0d5677930476c83fc0538",
+    "lib/packages/domain/src/studio-projects.js": "ba6527b6eace5bf89e412d1a9ec0e95e1adfed399c8ed26f000d65adcd876a47",
+    "lib/packages/domain/src/studio-site.js": "a4b33a2618203a6f0697533ee671a4e8698d22d735da91b00d53d137fb11e8f0",
+    "lib/packages/domain/src/studio.js": "14b1e3f097dca778f8d100f93988d7f4e787e52710f1fb97749e5f860a359331",
+    "package.json": "573c4809e1dfa1a433e6137a49e8a06c5d437df3e412016792201f9ae1fca379"
+  },
+  "rules_sha256": "01c54bb0e51d3b692f0731f13fa1267b3ad5d2df42aac900af591cc8b15a51b3",
+  "storage_rules_sha256": "fadbe3c289b59d975640b57e5b39b215c42cad0986fcc5162668ec2c567f371b",
+  "source_paths": {
+    "apps/web/src/features/Account.tsx": "d8926d5d53cf3396e8a9e8a788d2d7a87e1441935eaeee05bc720e49a7e96ca8",
+    "tests/e2e/progress.spec.ts": "3052309961684021aa155a1119ed7a4fcc98274d4445c208772333272f0ad5ed"
+  },
+  "backend_note": "Same frozen50-file demo package as independently verified parent run; six learner/direct compiled modules matched current source build. Unrelated DSA execution is outside this proof; no shared Functions emit/restart.",
+  "browser_before_inputs": "profile-progress-offline-read-v3-input-snapshot.json",
+  "cleanup": {
+    "focused_runner_exit": 0,
+    "full_runner_exit": 0,
+    "firebase_exit": 0,
+    "vite_controlled_ctrl_c_exit": 1,
+    "all10_ports": "FREE verified by escalated lsof after both finite runs",
+    "shared_runtime": "Untouched; shared8080 not repaired/qualified"
+  }
+}

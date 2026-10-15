@@ -1,3 +1,4 @@
+import { LoadingState } from "../components/LoadingRegion";
 import { usePublicationLocale } from "../studio/components/publication-locale";
 import {
   Component,
@@ -9,11 +10,13 @@ import {
   type ReactNode,
 } from "react";
 import { doc, getDocFromServer } from "firebase/firestore";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { LocaleLink as Link } from "../seo/LocaleLink";
 import { db } from "../firebase";
 import { useSession } from "../session";
 import {
   publicationKey,
+  parseStudioPublication,
   type StudioPublication,
 } from "../../../../packages/domain/src/studio";
 import {
@@ -213,9 +216,7 @@ export default function Projects() {
       >
         <Suspense
           fallback={
-            <p role="status">
-              {w("Đang tải AI Builder…", "Loading AI Builder…")}
-            </p>
+            <LoadingState label={w("Đang tải AI Builder…", "Loading AI Builder…")} />
           }
         >
           <Roadmap />
@@ -272,7 +273,7 @@ export function ProjectDetail() {
       .then((rows) => {
         if (alive)
           setPublication(
-            (rows.find((r) => r.exists())?.data() as StudioPublication) ?? null,
+            rows.find((r) => r.exists()) ? parseStudioPublication(rows.find((r) => r.exists())!.data(), undefined, rows.find((r) => r.exists())!.id) : null,
           );
       })
       .catch((e) => {
@@ -293,7 +294,7 @@ export function ProjectDetail() {
           </button>
         </p>
       ) : publication === undefined ? (
-        <p role="status">{w("Đang tải…", "Loading…")}</p>
+        <LoadingState label={w("Đang tải…", "Loading…")} />
       ) : !publication ? (
         <h1>{w("Không tìm thấy dự án", "Project not found")}</h1>
       ) : (
@@ -382,7 +383,7 @@ function LongProjectWork({ publication }: { publication: StudioPublication }) {
           </button>
         </p>
       ) : (
-        <p role="status">{w("Đang tải bài làm…", "Loading your work…")}</p>
+        <LoadingState label={w("Đang tải bài làm…", "Loading your work…")} />
       )}
     </section>
   );
@@ -509,7 +510,7 @@ function OwnProject({
       )}
       {identityFailed || detail === undefined ? (
         !error && (
-          <p role="status">{w("Đang tải bài làm…", "Loading your work…")}</p>
+          <LoadingState label={w("Đang tải bài làm…", "Loading your work…")} />
         )
       ) : detail === null ? (
         <button

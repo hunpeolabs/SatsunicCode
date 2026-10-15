@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-RECAPTCHA-RISK-v1",
+  "status": "PASSED",
+  "scope": "S1_LOCAL_ONLY; production NOT_READY",
+  "reviewer": "Primary agent fresh complete-source review; no independent human/subagent claim",
+  "at_utc": "2026-10-13T19:31:32.514832+00:00",
+  "repository_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "source_sha256": {
+    "apps/web/src/features/community/api.ts": "15dc45ab498ebb027aa5e7778d800f9294e64abda7c84c282a1154c692c6c1aa",
+    "functions/src/community.ts": "2facca9f0ac2b0bcfb3909ae055619cf96f28acc03df7b44704ff18f15fb0f88",
+    "apps/web/src/features/community/shared.tsx": "d658a341f0fcfa7d34bdc09b54d33cd830c744108532660c4eb66d3450180860",
+    "apps/web/src/features/community/Forms.tsx": "47e51f93e1ae97215ce2930be5f19ebb30384cd054e6f156df3ef1422b5d9b5e",
+    "apps/web/src/features/community/CompanyProfile.tsx": "983bba68d741bfd919b254222fb240a3c1115bbc17e4c9e4d6241619a797f9c1",
+    "apps/web/src/features/CompanyDetail.tsx": "7acd34d0a13746dabf005924bd1b0529b82dc39c27766a247b40b841bde8b554",
+    "apps/web/src/security/recaptcha.ts": "3792368ae9d225e50bdcbf4946385884faf402a7371370df7f46ada6f8e934f7",
+    "apps/web/src/security/VerificationHost.tsx": "825fd2ae307973c704fbeebe33538ed2c88ea60da6f46946182bb7b59dbe7d05",
+    "apps/web/src/security/VerificationHost.css": "a073cae6d40313779ea76426cf4141f7bd9fd1a91a8067fca5a2cbd1f62e4e40",
+    "functions/src/recaptcha.ts": "ecf0707f5a1891ba88d5eedd0f0e31644dfd8d9f455f246b2e4281c48004d59d",
+    "functions/src/protection.ts": "0906ca7e815ac3e03a9beaddf4036b7a6890b44cbab60d047246104220fa4231",
+    "packages/contracts/src/protection.ts": "c3714faf22b6c892037755c1b03acc64aec2e9a8996095683d4a43db43e2b2a0",
+    "tests/unit/recaptcha.test.ts": "53e27052ac2fdf144f264d99632e680a21128f9ae7c4d9660318a42a8833748f",
+    "tests/integration/recaptcha.test.ts": "8cc72c785cf2afe1e259e123e0dfae0bc5265c8a1e91ebab48c45c383b3fea2e",
+    "tests/e2e/recaptcha.spec.ts": "898c44cff31e032c51853ed0ad503c0165d34112c113249550778ec42be1e855"
+  },
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Approved S1 local integrated into all15 paths; silent ordinary send and risk-only host, Feedcode current styling, no project creation or production activation.",
+      "evidence_refs": [
+        "recaptcha-risk-v1-s1-execution.json",
+        "recaptcha-risk-v1-s1-content-review.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Strict envelope/action/UID/digest/UUID/replay/time/admission validation, atomic grant/domain receipt, server auth/quota preserved; local adversarial checks pass.",
+      "evidence_refs": [
+        "recaptcha-risk-v1-s1-execution.json",
+        "recaptcha-risk-v1-s1-content-review.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Root73, private13, current48 plus four supplemental passes; fresh shared396-input noEmit/build receipt revalidated; TypeScript/React/Firebase patterns and no dependency/schema refactor.",
+      "evidence_refs": [
+        "recaptcha-risk-v1-s1-execution.json",
+        "recaptcha-risk-v1-s1-content-review.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Timeout, cancellation, expiry, SDK/provider failure, unknown receipt, concurrent/replay, partial logo and account change covered proportionally; direct HTTP/provider/device gaps explicitly deferred.",
+      "evidence_refs": [
+        "recaptcha-risk-v1-s1-execution.json",
+        "recaptcha-risk-v1-s1-content-review.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Current VI/EN host, neutral limit copy, partial/unknown recovery, own loader/fixture cleanup; no false commit confirmation. Product-content review all8 principles passes declared local scope.",
+      "evidence_refs": [
+        "recaptcha-risk-v1-s1-execution.json",
+        "recaptcha-risk-v1-s1-content-review.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Readiness review completed: production remains NOT_READY/default-off. Required provider/device/financial/retention/calibration/rollout gates explicit; no deployment authorization inferred.",
+      "evidence_refs": [
+        "recaptcha-risk-v1-s1-execution.json",
+        "recaptcha-risk-v1-s1-content-review.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Finite lazy score/step-up minimizes interruption; enforce fails closed while preserving input. Fake provider/local emulators cannot certify live Google UX, false positives or a global USD5 cap.",
+      "evidence_refs": [
+        "recaptcha-risk-v1-s1-execution.json",
+        "recaptcha-risk-v1-s1-content-review.md"
+      ]
+    }
+  },
+  "product_content": {
+    "status": "PASSED",
+    "reference": "recaptcha-risk-v1-s1-content-review.md"
+  },
+  "findings": [
+    {
+      "id": "S1-R1",
+      "severity": "High",
+      "location": "community/shared.tsx + community/api.ts",
+      "problem": "Unresolved logical request identity could be lost after bounded retry cache eviction.",
+      "fix": "Retain original UUID in UI recovery closure and prefer explicit ID in API wrapper.",
+      "verification": "Root73 unit: original UUID retained after55-operation cache eviction.",
+      "status": "FIXED_VERIFIED"
+    },
+    {
+      "id": "S1-R2",
+      "severity": "Medium",
+      "location": "functions/protection.ts + web/security/recaptcha.ts",
+      "problem": "Assessment rejection mislabeled as expiry.",
+      "fix": "Add rejected protocol reason and incomplete UI mapping, preserving true expiry.",
+      "verification": "Root73 + S1-14 full48: rejection differs from expiry.",
+      "status": "FIXED_VERIFIED"
+    },
+    {
+      "id": "S1-R3",
+      "severity": "High",
+      "location": "web/security/recaptcha.ts",
+      "problem": "Dispatch timeout could be presented as known failure despite possible commit.",
+      "fix": "Map timeout/session change after dispatch to pending; do not automatically resubmit.",
+      "verification": "Root73 + S1-06/07: timeout-after-dispatch remains unknown, one write only.",
+      "status": "FIXED_VERIFIED"
+    },
+    {
+      "id": "S1-R4",
+      "severity": "High",
+      "location": "CompanyDetail.tsx",
+      "problem": "Report unknown state shared with votes or cleared on reopening could lose recovery intent.",
+      "fix": "Separate report action state; retain report target and reason while unresolved.",
+      "verification": "C4 cycle2 PASS: original report intent survives close, vote and alternate-target click.",
+      "status": "FIXED_VERIFIED"
+    },
+    {
+      "id": "S1-R5",
+      "severity": "Medium",
+      "location": "VerificationHost.tsx + recaptcha.ts",
+      "problem": "Aborted policy binding could leave owned SDK script/listeners pending.",
+      "fix": "Abort owned loader and remove owned policy script on settlement. Preserve shared score loader.",
+      "verification": "Root73 loader lifecycle; full48 cancel/late callback/logout.",
+      "status": "FIXED_VERIFIED"
+    },
+    {
+      "id": "S1-R6",
+      "severity": "Medium",
+      "location": "test harness",
+      "problem": "Missing ToastProvider prevented form UI startup; earlier Node Admin Auth import failed Playwright loader.",
+      "fix": "Use actual ToastProvider and scoped browser SDK fixture cleanup.",
+      "verification": "Current full48 PASS after real ToastProvider and scoped fixture cleanup.",
+      "status": "FIXED_VERIFIED"
+    },
+    {
+      "id": "S1-R7",
+      "severity": "Medium",
+      "location": "integration fixture",
+      "problem": "PNG metadata-only change was incorrectly expected to conflict.",
+      "fix": "Assert normalized metadata equivalence; use different dimensions for true digest conflict.",
+      "verification": "Private13 PASS including normalized-logo equivalence and real different-image conflict.",
+      "status": "FIXED_VERIFIED"
+    },
+    {
+      "id": "S1-R8",
+      "severity": "Medium",
+      "location": "functions/src/recaptcha.ts",
+      "problem": "Unused non-OK provider response body was not explicitly canceled, potentially retaining HTTP connection resources.",
+      "fix": "Cancel non-OK body before raising bounded provider error; cancellation failure remains sanitized and no automatic retry.",
+      "verification": "Root73 HTTP body cancellation cases PASS.",
+      "status": "FIXED_VERIFIED"
+    },
+    {
+      "id": "S1-R9",
+      "severity": "Medium",
+      "location": "apps/web/src/security/VerificationHost.css",
+      "problem": "App author button display rule overrode the native hidden attribute; expired/verifying primary button remained visible.",
+      "evidence": "Private48 cycle1:45PASS/3FAIL (S1-14 onall3), failed PNGs/context preserved. Screenshot visually confirms expired primary button still shown.",
+      "fix": "Scope display:none!important to own verification-card button[hidden], preserving DOM binding and capture guard.",
+      "verification": "Focused9 and fresh48 PASS after scoped hidden CSS fix.",
+      "status": "FIXED_VERIFIED"
+    },
+    {
+      "id": "S1-R10",
+      "severity": "Medium",
+      "location": "functions/protection.ts + typed client errorText",
+      "problem": "Shared monthly admission capacity surfaced as generic personal business-quota copy, blaming a normal first-time sender when capacity is exhausted by others.",
+      "fix": "Keep existing quota values and resource-exhausted code; add typed limited detail and neutral VI/EN message with no action popup.",
+      "verification": "Root73, private13 quota admission, current S1-09/11 neutral copy PASS.",
+      "status": "FIXED_VERIFIED"
+    },
+    {
+      "id": "S1-R11",
+      "severity": "Low",
+      "location": "Temporary supplemental test harness",
+      "problem": "Generic dialog locator matched hidden Review and Report dialogs; exact implicit-label lookup included retained textarea text.",
+      "fix": "Target Report dialog exactly; select address by stable autocomplete and independently assert exact visible label, accessible name and native labels association.",
+      "status": "FIXED_VERIFIED",
+      "verification": "C4 cycle2 PASS; C2 cycle3 PASS both locales; business sequence/assertions preserved."
+    }
+  ],
+  "residual_risks": [
+    "Integrated real Google lifecycle: cancel, expiration, errors, App Check coexistence and actual callable HTTP/business flow.",
+    "Native Safari/iOS/mobile and actual rendered blur: WebKit captures (headed and headless) are unblurred despite computed blur(3px); Chromium captured blur is verified. Do not infer native Safari success or a confirmed production CSS defect from capture alone.",
+    "Real assistive technology, Google audio challenge and native 200% zoom.",
+    "Observe-mode calibration of false positives, challenge frequency, latency and provisional threshold before enforcement.",
+    "Global financial admission across satsuniccode/satsunicgo, current shared usage and spend guard proving USD5/month; per-project1000 counter is not a global Google hard cap.",
+    "Production TTL/retention, monitoring, rollout/rollback and owner launch approval."
+  ],
+  "limitations": [
+    "Repository Intelligence DEGRADED with bounded source/hash/compiler/runtime fallback; no READY claim.",
+    "Dirty shared checkout with unrelated WIP; exact15 source hashes bind this review, no clean/commit/release claim.",
+    "Historical S0 real Google proof is separate from S1 mock-provider app proof.",
+    "Token usage/API-equivalent/actual billed cost Unavailable."
+  ],
+  "cycles": [
+    {
+      "cycle": "preintegration",
+      "status": "BLOCKED",
+      "evidence": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/s1-preintegration-review.json"
+    },
+    {
+      "cycle": "private browser1",
+      "status": "FAILED",
+      "result": "45/48; hidden primary defect on3engines"
+    },
+    {
+      "cycle": "private browser2",
+      "status": "PASSED",
+      "result": "9/9 affected +48/48full; private13/root73"
+    },
+    {
+      "cycle": "supplemental1",
+      "status": "FAILED",
+      "result": "2/4; two fixture-selector failures"
+    },
+    {
+      "cycle": "supplemental2",
+      "status": "FAILED",
+      "result": "C4PASS,C2label diagnostic still fails"
+    },
+    {
+      "cycle": "supplemental3",
+      "status": "PASSED",
+      "result": "C2PASS exact visible/native accessible labels; all four have current-source pass evidence"
+    },
+    {
+      "cycle": "fresh final local review",
+      "status": "PASSED",
+      "result": "Complete current15-path source reviewed; production gates retained under explicit S1 sequencing"
+    }
+  ]
+}

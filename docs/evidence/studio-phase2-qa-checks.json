@@ -1,0 +1,292 @@
+{
+  "task": "SATSCODE-STUDIO-P2-QA-v1",
+  "sourceDigest": "e76ef4af6afdb5be146d2fb72cafb8ba85862c96d2397ba71f086012308fcf9d",
+  "environment": "localhost and synthetic emulator only",
+  "studioE2E": {
+    "stats": {
+      "startTime": "2026-10-10T17:02:20.241Z",
+      "duration": 139380.46600000001,
+      "expected": 13,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 21403
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 34672
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "project language change protects canceled draft and permits explicit discard",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 12051
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "project offline before write then retry keeps exact intent and one durable revision",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 2526
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 2656
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "roadmap pending and uncertain progress cannot be edited; lost response is idempotent",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 7062
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "import locks source/file/step during validation and uncertainty",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 5148
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "editor confirmed save with failed detail read offers compare without replaying write",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 8929
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "slug project cancel protects draft when translated publication is absent",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 4769
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "project upload and submission cannot overlap or lose an artifact",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 20474
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 5866
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "file-only project draft survives canceled slug language change",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 4155
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "editor lost save response locks input and retries the original confirmed intent once",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 4276
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "regressionE2E": {
+    "stats": {
+      "startTime": "2026-10-10T16:37:39.008Z",
+      "duration": 8100.489,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "content transitions with stable shell and reduced motion",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 1689
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+        "ok": true,
+        "outcomes": [
+          {
+            "status": "expected",
+            "runs": [
+              {
+                "status": "passed",
+                "durationMs": 5510
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "unit": {
+    "passed": 70,
+    "files": 17,
+    "command": "npm run verify:local"
+  },
+  "integration": {
+    "phase1Passed": 18,
+    "phase2CommunityPassed": 32
+  },
+  "rules": {
+    "passed": 17,
+    "files": 4
+  },
+  "typecheck": "PASSED",
+  "webBuild": "PASSED",
+  "functionsBuild": "PASSED",
+  "diffCheck": "PASSED",
+  "production": "NOT_READY / NOT_VERIFIED",
+  "harness": {
+    "matrixScans": 43,
+    "workers": 1,
+    "testTimeoutMs": 180000,
+    "assertionTimeoutMs": 30000,
+    "navigation": "actual navbar clicks, same 13 modules x 3 variants",
+    "rulesExcluded": false,
+    "contention": "Prior runs timed out/interrupted during host load17-39. No app server, emulator or unrelated process restarted. All final assertions retained."
+  },
+  "postE2EDBReadback": {
+    "environment": "local emulator",
+    "status": "PASSED",
+    "checkedAt": "2026-10-10T17:05:33.702Z",
+    "latestSyntheticPublication": true,
+    "submittedArtifactReady": true,
+    "ownerMatches": true,
+    "immutableAttemptHashMatches": true,
+    "assetReceiptExists": true,
+    "assetAuditExists": true
+  }
+}

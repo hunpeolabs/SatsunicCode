@@ -1,0 +1,30 @@
+{
+  "observedAt": "2026-10-15T00:06:54.873628+00:00",
+  "scope": "ROOT_R4_DIAGNOSTIC_DELTA_REVIEW",
+  "sourceSealSha256": "2bcb6a9b098c485ec1da03fdafe69625e53d86ccbbf37bb58f86227560b7077a",
+  "sealedFileCount": 54,
+  "postTestDrift": [],
+  "preTestFreeze": "Backend explicitly released stable seal; pre-run hash was not independently recorded",
+  "tests": {
+    "command": "DSA_VERCEL_SDK_CANDIDATE=/private/tmp/first-release-dependency-proposal/node_modules/@vercel/sandbox node_modules/node/bin/node node_modules/vitest/vitest.mjs run tests/unit/dsa-qualification-diagnostics.test.ts tests/unit/dsa-execution-api.test.ts",
+    "exitCode": 0,
+    "passed": 62,
+    "skipped": 0,
+    "filesPassed": 2,
+    "startLocal": "2026-10-14 18:44:20 America/Chicago",
+    "durationSeconds": 2.43
+  },
+  "reviewed": [
+    "Fixed diagnostic vocabulary and provider-code redaction",
+    "First HTTP rejection survives SDK retry denial",
+    "Expected file-read 404 does not hide later failure",
+    "Cleanup and financial hold invariance",
+    "Actual SDK errors exercised with synthetic HTTP"
+  ],
+  "scopedDecision": "PASSED",
+  "fullReleaseReview": "BLOCKED",
+  "providerCalls": 0,
+  "productionReadiness": "NOT_READY",
+  "runtimeReceipt": "UNAVAILABLE_MANUAL_EVIDENCE",
+  "memoryCandidates": "None"
+}

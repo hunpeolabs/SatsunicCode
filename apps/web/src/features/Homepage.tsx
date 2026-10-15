@@ -4,7 +4,7 @@ import {
   SiteConfigPreview,
 } from "../studio/PublicSiteConfig";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { LocaleLink as Link } from "../seo/LocaleLink";
 import { tracks } from "../../../../packages/domain/src/catalog";
 import { useLanguage, text } from "../i18n";
 import TrackSwitcher from "../components/TrackSwitcher";

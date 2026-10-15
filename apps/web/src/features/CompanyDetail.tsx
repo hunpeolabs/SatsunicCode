@@ -1,6 +1,8 @@
+import { LoadingState } from "../components/LoadingRegion";
 import CompanyLogo from "./community/CompanyLogo";
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { LocaleLink as Link } from "../seo/LocaleLink";
 import { useLanguage, text } from "../i18n";
 import { useSession } from "../session";
 import GoogleAction from "../components/GoogleAction";
@@ -71,8 +73,8 @@ export default function CompanyDetail() {
         ← {t(text("Danh mục công ty", "Company directory"))}
       </Link>
       <ErrorNotice error={error} retry={() => void load()} />
-      {loading && !company && (
-        <p role="status">{t(text("Đang tải công ty…", "Loading company…"))}</p>
+      {loading && !company && !error && (
+        <LoadingState label={t(text("Đang tải công ty…", "Loading company…"))} />
       )}
       {!loading && !error && !company && (
         <h1>{t(text("Không tìm thấy công ty", "Company not found"))}</h1>
@@ -335,6 +337,7 @@ export default function CompanyDetail() {
                     </div>
                   </article>
                 ))}
+              {a.busy && !a.error && <LoadingState className="loading-state--compact" />}
               <ErrorNotice error={a.error} />
               {a.success && <p role="status">{a.success}</p>}
               {more && (
@@ -445,6 +448,7 @@ export default function CompanyDetail() {
                 onChange={(e) => setReason(e.target.value)}
               />
             </label>
+            {reportAction.busy && !reportAction.error && <LoadingState className="loading-state--compact" />}
             <ErrorNotice error={reportAction.error} />
             <div className="community-form-footer">
               <button className="primary" disabled={reportAction.busy}>

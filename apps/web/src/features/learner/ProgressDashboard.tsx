@@ -1,3 +1,4 @@
+import { LoadingRegion } from "../../components/LoadingRegion";
 import { useEffect, useRef, useState } from "react";
 import { NavigationLink as Link } from "../../components/NavigationLink";
 import { useSession } from "../../session";
@@ -117,39 +118,41 @@ export default function ProgressDashboard() {
   return (
     <>
       <StateNotice
-        loading={resource.loading}
+        loading={resource.loading && !data}
         error={resource.error}
         retry={() => void resource.reload()}
       />
       {data && count && (
         <>
-          <div className="learner-overview">
-            <div>
-              <span>
-                {t(text("Đã luyện · Tự ghi nhận", "Practiced · Self-reported"))}
-              </span>
-              <strong>
-                {count.practiced} <small>/ {count.total}</small>
-              </strong>
+          <LoadingRegion loading={resource.loading && !resource.error}>
+            <div className="learner-overview">
+              <div>
+                <span>
+                  {t(text("Đã luyện · Tự ghi nhận", "Practiced · Self-reported"))}
+                </span>
+                <strong>
+                  {count.practiced} <small>/ {count.total}</small>
+                </strong>
+              </div>
+              <div>
+                <span>
+                  {t(text("Cần ôn trong bộ bài", "To review in collection"))}
+                </span>
+                <strong>{count.review}</strong>
+              </div>
+              <div>
+                <span>
+                  {t(text("Ngày học tuần này", "Learning days this week"))}
+                </span>
+                <strong>
+                  {week === null ? "—" : week}{" "}
+                  {data.profile.weeklyDayGoal && (
+                    <small>/ {data.profile.weeklyDayGoal}</small>
+                  )}
+                </strong>
+              </div>
             </div>
-            <div>
-              <span>
-                {t(text("Cần ôn trong bộ bài", "To review in collection"))}
-              </span>
-              <strong>{count.review}</strong>
-            </div>
-            <div>
-              <span>
-                {t(text("Ngày học tuần này", "Learning days this week"))}
-              </span>
-              <strong>
-                {week === null ? "—" : week}{" "}
-                {data.profile.weeklyDayGoal && (
-                  <small>/ {data.profile.weeklyDayGoal}</small>
-                )}
-              </strong>
-            </div>
-          </div>
+          </LoadingRegion>
           <div className="learner-grid">
             <div className="learner-stack">
               <section className="learner-panel learner-resume">

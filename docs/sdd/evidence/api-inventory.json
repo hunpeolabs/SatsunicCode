@@ -2,43 +2,43 @@
   {
     "name": "enrollRoadmap",
     "implementation": "functions/src/index.ts",
-    "line": 38,
+    "line": 30,
     "kind": "onCall",
     "options": "opts",
     "entry": "functions/src/index.ts",
-    "status": "NONLOCAL_BLOCKED_OR_UNAVAILABLE"
+    "status": "EXPORTED_WITH_HANDLER_GATES"
   },
   {
     "name": "getNextActions",
+    "implementation": "functions/src/index.ts",
+    "line": 80,
+    "kind": "onCall",
+    "options": "opts",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "createSubmission",
     "implementation": "functions/src/index.ts",
     "line": 88,
     "kind": "onCall",
     "options": "opts",
     "entry": "functions/src/index.ts",
-    "status": "NONLOCAL_BLOCKED_OR_UNAVAILABLE"
-  },
-  {
-    "name": "createSubmission",
-    "implementation": "functions/src/index.ts",
-    "line": 95,
-    "kind": "onCall",
-    "options": "opts",
-    "entry": "functions/src/index.ts",
-    "status": "NONLOCAL_BLOCKED_OR_UNAVAILABLE"
+    "status": "UNAVAILABLE"
   },
   {
     "name": "sendAssistantMessage",
     "implementation": "functions/src/index.ts",
-    "line": 128,
+    "line": 121,
     "kind": "onCallGenkit",
     "options": "{ ...opts, authPolicy: (auth) => !!auth }",
     "entry": "functions/src/index.ts",
-    "status": "NONLOCAL_BLOCKED_OR_UNAVAILABLE"
+    "status": "UNAVAILABLE"
   },
   {
     "name": "getExecutionCapabilities",
     "implementation": "functions/src/index.ts",
-    "line": 134,
+    "line": 127,
     "kind": "onCall",
     "options": "opts",
     "entry": "functions/src/index.ts",
@@ -47,11 +47,11 @@
   {
     "name": "createRun",
     "implementation": "functions/src/index.ts",
-    "line": 141,
+    "line": 134,
     "kind": "onCall",
     "options": "opts",
     "entry": "functions/src/index.ts",
-    "status": "NONLOCAL_BLOCKED_OR_UNAVAILABLE"
+    "status": "UNAVAILABLE"
   },
   {
     "name": "uploadCompanyLogo",
@@ -601,5 +601,59 @@
     "options": "learnerOptions",
     "entry": "functions/src/index.ts",
     "status": "EXPORTED_WITH_HANDLER_GATES"
+  },
+  {
+    "name": "getPublishedDsaV1",
+    "implementation": "functions/src/dsa-callables.ts",
+    "line": 44,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_COHERENT_PUBLISHED_READER"
+  },
+  {
+    "name": "getDsaExecutionCapabilitiesV1",
+    "implementation": "functions/src/dsa-callables.ts",
+    "line": 45,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_RUNTIME_REGISTRATION_CLOSED"
+  },
+  {
+    "name": "createDsaRunV1",
+    "implementation": "functions/src/dsa-callables.ts",
+    "line": 46,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_RUNTIME_REGISTRATION_CLOSED"
+  },
+  {
+    "name": "createDsaSubmissionV1",
+    "implementation": "functions/src/dsa-callables.ts",
+    "line": 47,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_RUNTIME_REGISTRATION_CLOSED"
+  },
+  {
+    "name": "getDsaExecutionJobV1",
+    "implementation": "functions/src/dsa-callables.ts",
+    "line": 48,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_OWNER_GATED_HANDLER"
+  },
+  {
+    "name": "cancelDsaExecutionV1",
+    "implementation": "functions/src/dsa-callables.ts",
+    "line": 49,
+    "kind": "onCall",
+    "options": "options",
+    "entry": "functions/src/index.ts",
+    "status": "EXPORTED_OWNER_GATED_HANDLER"
   }
 ]

@@ -1,0 +1,46 @@
+{
+  "observedAt": "2026-10-14T20:07:03.297471+00:00",
+  "status": "LEGACY_COMPUTE_TAIL_CORROBORATED_FINANCIAL_BOUND_INCOMPLETE",
+  "supersedesScope": "Narrow prior legacy-tail evidence gap; original audit retained unchanged",
+  "sourceHashes": {
+    "docs/evidence/vercel-firebase-dsa-release-v1/legacy-resource-inventory.json": "2835186e5def3b41802726abbe133fc3a3683f85f611e694f35eedb49442bb2e",
+    "docs/evidence/vercel-firebase-dsa-release-v1/legacy-billing-ui-readback.json": "569ef85a5c08b5786deff506e9b9177e0235293fa95cabf3f62f19f107c6f0c3",
+    "docs/evidence/vercel-firebase-dsa-release-v1/legacy-billing-confirmation.json": "4a056f29898a0fbf7858f1f7e080262ef9bfef5b0fbc7ae824ea01c2e3aac018",
+    "docs/evidence/vercel-firebase-dsa-release-v1/financial-coverage-audit.json": "2239ef6457528cea6a75beeffac7807f6234ddff9b0aa64c279957d549a77805"
+  },
+  "independentChecks": {
+    "inventoryProofHashesVerified": 4,
+    "knownSmokePredatesConfirmedCutoff": true,
+    "observedPostCutoffSandboxRows": 0,
+    "observedCurrentContainers": 0
+  },
+  "reassessment": {
+    "sandboxCompute": "No additional sandbox usage is observed after13Z within the sole visible main environment and displayed24h history; only known pre-cutoff smoke is present. Do not continue treating that known smoke as an unexplained new workload.",
+    "timing": "790ms is displayed lifetime;1310ms time-to-start;15000ms was requested timeout, not actual runtime. None replaces provider-confirmed22microUSDsmoke cost.",
+    "ongoingStorage": "Existing empty storage view is affirmative evidence of no visible current storage resources. No actual storage charge is identified; do not invent one or require an API merely because evidence was obtained through authenticated UI.",
+    "scopeCompleteness": "All current containers/endpoints and sole visible app/environment are covered by supplied UI evidence. This is a useful practical current-resource inventory; it is not full historical image-build billing coverage.",
+    "futureExternalWorkloads": "Arbitrary future unrelated activity is not a prerequisite to close this audit. New authorized starts should obtain their own reservation at admission."
+  },
+  "remainingSpecificEvidence": {
+    "historicalImageBuildTail": "No post-cutoff image-build history or provider statement that no further billable build usage exists is supplied. Known earlier12microUSDbuild is already included once; no positive evidence of a new charge, but no finite current-dollar tail bound can be derived from live containers/sandbox history alone.",
+    "delayedMetering": "Confirmation explicitly excludes later/delayed collection. If complete workload/build history shows none outside covered work and provider coverage includes all settled work through cutoff, a conservative supported reserve can close this without month-end settlement. No arbitrary70USD reserve is justified by present files.",
+    "storageHistory": "Only relevant if additional historical storage activity is evidenced or excluded from the cost confirmation; not treated as an affirmative current liability.",
+    "vercel": "Independent1h lag and newly launched CI image commitments still require bounded reservation; this new legacy inventory does not close them."
+  },
+  "accounting": {
+    "knownSubtotalMicroUsd": 21320034,
+    "fullQualificationReserveMicroUsd": 10000000,
+    "maximumOtherReserveMicroUsd": 68679966,
+    "maximumIsThresholdNotEstablishedReserve": true,
+    "spendableHeadroomMicroUsd": null,
+    "unresolvedExistingHolds": "Retain until reconciled by authorized owner; no release from this audit",
+    "finalMonthEndSettlementRequired": false
+  },
+  "decision": "Accept practical observed sandbox/current-resource tail coverage. Do not certify numeric combined headroom until remaining image/delayed-collection and Vercel commitments are bounded.",
+  "mutations": {
+    "artifactOnly": true,
+    "financial": false,
+    "cloud": false,
+    "content": false
+  }
+}

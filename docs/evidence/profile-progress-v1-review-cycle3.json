@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-PROFILE-PROGRESS-v1",
+  "reviewer": "independent assurance_plan",
+  "cycle": 3,
+  "status": "BLOCKED",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "record_kind": "historical_reconstruction",
+  "record_note": "Reconstructed from this independent reviewer's prior held/finding handoffs. Recorded after the events; no immutable candidate or unexecuted test is fabricated for the historical cycle.",
+  "dimensions": {
+    "requirement_match": {
+      "status": "NOT_RUN",
+      "summary": "Fresh final browser/content evidence and the complete candidate were still pending.",
+      "evidence_refs": []
+    },
+    "security": {
+      "status": "NOT_RUN",
+      "summary": "Fresh final browser/content evidence and the complete candidate were still pending.",
+      "evidence_refs": []
+    },
+    "code_quality": {
+      "status": "NOT_RUN",
+      "summary": "Fresh final browser/content evidence and the complete candidate were still pending.",
+      "evidence_refs": []
+    },
+    "failure_paths": {
+      "status": "BLOCKED",
+      "summary": "Accepted-read recovery and failed profile reload semantics required correction.",
+      "evidence_refs": [
+        "PracticeStatusControl.tsx / LegacyProgress.tsx latest() and ProfileForm.tsx latest()"
+      ]
+    },
+    "error_handling": {
+      "status": "BLOCKED",
+      "summary": "Accepted-read recovery and failed profile reload semantics required correction.",
+      "evidence_refs": [
+        "PracticeStatusControl.tsx / LegacyProgress.tsx latest() and ProfileForm.tsx latest()"
+      ]
+    },
+    "product_language": {
+      "status": "BLOCKED",
+      "summary": "Accepted-read recovery and failed profile reload semantics required correction.",
+      "evidence_refs": [
+        "PracticeStatusControl.tsx / LegacyProgress.tsx latest() and ProfileForm.tsx latest()"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_RUN",
+      "summary": "Fresh final browser/content evidence and the complete candidate were still pending.",
+      "evidence_refs": []
+    },
+    "trade_offs": {
+      "status": "NOT_RUN",
+      "summary": "Fresh final browser/content evidence and the complete candidate were still pending.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "id": "PP-F05",
+      "severity": "MEDIUM",
+      "location": "PracticeStatusControl.tsx / LegacyProgress.tsx latest() and ProfileForm.tsx latest()",
+      "problem": "Status controls cleared pending state before the recovery read was accepted. A failed profile latest fetch also replaced the conflict error and unlocked Save with the stale revision.",
+      "production_impact": "Slow or failed recovery could let learners resubmit a stale revision and return immediately to conflict; acknowledged updates could also be unnecessarily replayed after a failed read.",
+      "evidence": "useLearnerData deliberately retains prior data while loading. Held/failing dashboard, topic and profile recovery tests now verify locked controls until an accepted read, retained input and preserved recovery after failure.",
+      "recommended_correction": "Return an accepted-read boolean from reload; retain pending intent/reload-required locks until acceptance. Keep profile conflict as explicit state until a latest profile response is accepted.",
+      "status_at_cycle": "OPEN"
+    }
+  ],
+  "prior_findings": [
+    {
+      "ids": [
+        "PP-F01",
+        "PP-F02",
+        "PP-F03",
+        "PP-F04"
+      ],
+      "status": "SOURCE_CORRECTION_CONFIRMED_RUNTIME_CLOSURE_PENDING_AT_THIS_CYCLE"
+    }
+  ],
+  "residual_risks": [],
+  "limitations": [
+    "Source inspection alone did not close runtime-verifiable findings."
+  ]
+}

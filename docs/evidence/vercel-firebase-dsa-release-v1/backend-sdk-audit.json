@@ -1,0 +1,32 @@
+{
+  "at": "2026-10-14T17:12:51.005720+00:00",
+  "package": "@vercel/sandbox",
+  "selectedVersion": "3.8.0",
+  "registryIntegrity": "sha512-2ib+Dl8WG898OBmtep33UtE6pGbvNA9WClT7NHqQ0tch1Lq1OjQ/gmfjDT32C3HvyPA4YBXoLiJDVWZXURQW8w==",
+  "tarballSha256": "8ae0272fcdfd02b2be7ffa09166d3e3c665b5ee07a47b8109f02567190ba2ce8",
+  "sourceHashes": {
+    "package.json": "a8d5fea391c4574a6c8c0e443a4b68cef7e28f212908da846f948f3b056ec313",
+    "dist/sandbox.cjs": "e84a81d6e775b92444d7f53439fe2d7d788f2d5ab570ddd16591ad5679a7debe",
+    "dist/session.cjs": "f42a734beffe2a191119222b057241cb67d6ad3a7b3ea2edf7ef83097cdf475e",
+    "dist/command.cjs": "2a7e42cb86a3d5c70ac4e07b159c5402b0bce18f04d79c28aa2d77b0f8f66642",
+    "dist/api-client/api-client.cjs": "72222b249900c33534757036c0396c12d9da6837cc6f10842cd377f86473a6e5",
+    "dist/api-client/base-client.cjs": "5717a11e4c094a70d634a9b62222eadc02da34c45dbcfd3620cb27b35d100da8",
+    "dist/api-client/with-retry.cjs": "d80dd28e62c39886c278d7cce0c1df268a96e78835d06706c355ebeae039a8d4",
+    "dist/utils/get-credentials.cjs": "c75bca2c9da4e7d4d5995198824b986377566b338ba735ebe77e317b82d6ab43"
+  },
+  "scriptsExecuted": false,
+  "installedInRepository": false,
+  "sdkRuntimeImport": "NOT_RUN_PENDING_CI_DEPENDENCY",
+  "node22CommonJsExport": "dist/index.cjs; declaration compatibility must be checked after CI integration",
+  "license": "Apache-2.0",
+  "findings": [
+    "BaseClient wraps custom fetch in withRetry default2; CREATE and detachedSTART lack retry0 option",
+    "Command stdin has offset probe and internal retries up to5;512KiBchunks",
+    "Sandbox.withResume may resume and retry commands/file methods on stopped/stopping/snapshotting",
+    "Session methods avoid Sandbox.withResume but deserialization may rebuild ambient clients",
+    "SDKreadFile is POST /session/fs/read with exact path/body; semantically read but cannot authorize arbitrary POST",
+    "SDKSTOP is POST without body; no inferred cost finality"
+  ],
+  "dependencyOwner": "CI; no manifest/lock edit by backend",
+  "paidCalls": 0
+}

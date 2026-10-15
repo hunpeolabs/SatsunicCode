@@ -1,0 +1,5 @@
+# Production index readback — no deployment
+
+Observed2026-10-13: provider lists2composite indexes in(default); none are studioProjectAttempts/projectWork/projectEvidenceCurrent. Current source declares4studioProjectAttempts composites. This is configuration drift/unreleased-source evidence, not proof of a failing query: [Firestore can merge indexes for equality filters](https://firebase.google.com/docs/firestore/query-data/index-overview). getOwnProjectWork filters ownerUid/workId and pageQuery orders by document name. No live protected query/planner was executed; field overrides/auto-index effectiveness remain unverified. Do not deploy/create/remove indexes autonomously. Preserve no-deploy scope; verify provider-supported query/index plan with the approved release candidate later.
+
+Source studioOptions targets us-central1; fresh DB metadata is asia-southeast1. This is a source-versus-database region observation; actual deployed functions/latency/SLO are unknown. Local-loopback timing is not cross-region performance proof. No region/config change proposed under this frontend identity delta.

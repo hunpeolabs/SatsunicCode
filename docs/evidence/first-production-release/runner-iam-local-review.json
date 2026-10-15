@@ -1,0 +1,22 @@
+{
+  "format": "feedcode-runner-iam-local-v1",
+  "observedAt": "2026-10-14T22:39:43.701764+00:00",
+  "status": "SCOPED_PASS",
+  "testsPassed": 11,
+  "mutations": 0,
+  "scope": "Create2accounts3rolesONLY_NO_GRANTS",
+  "findingsFixed": [
+    "ExplicitWIFdisabledfalseguard",
+    "Permission-supportpreflight beforecreation"
+  ],
+  "sourceSha256": "ebf95e125c2101853e597ab0e850cf1e54343b579b7c6ba2485ca360c03ebe69",
+  "testSha256": "35f520cda0bd37a1ff3479d9b3cca9a16b7a480c72b49c222256c04f87134b45",
+  "productionReadiness": "BLOCKED",
+  "reviewCycles": 6,
+  "independentTestsPassed": 11,
+  "actualCreation": "ALL5_LIVE_VERIFIED",
+  "actualPermissionGrants": 0,
+  "bindingsReview": "SCOPED_PASS6TESTS2CYCLES",
+  "bindingSourceSha256": "aa975c6ab68bf75851bf1c614c7e3a6eec562b9a98bb140f306dc041d03112f5",
+  "permissionGrants": "EXACT4POLICIES_LIVE_VERIFIED"
+}

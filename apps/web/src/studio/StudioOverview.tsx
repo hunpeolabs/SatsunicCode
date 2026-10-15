@@ -1,3 +1,4 @@
+import { LoadingState } from "../components/LoadingRegion";
 import type { StudioInput } from "../../../../packages/domain/src/studio";
 import { useEffect, useState, type ReactNode } from "react";
 import { useLanguage } from "../i18n";
@@ -70,7 +71,7 @@ export default function StudioOverview({
           {error}
         </p>
       )}
-      {!data && !error && <p role="status">{w("Đang tải…", "Loading…")}</p>}
+      {!data && !error && <LoadingState label={w("Đang tải…", "Loading…")} />}
       {data && (
         <>
           {!auditOnly && (

@@ -32,7 +32,7 @@ Các symbol và dòng source hiện tại ở [schema-inventory.json](evidence/s
 |---|---|---|---|
 | Guest public SDK | Public projections theo Rules, catalog published | Không | Query bounded tại các list Rules yêu cầu |
 | Learner own SDK | Owner profile/progress/drafts/bookmarks theo Rules | Chỉ owner drafts/bookmarks allowlisted | Owner UID + strict fields + timestamp/revision |
-| Learner callable | Own profile/activity/work/support mediated | Theo handler và activation riêng | Auth nonanonymous, App Check production, gate/pilot phù hợp |
+| Learner callable | Own profile/activity/work/support mediated | Theo handler và activation riêng | Google/Auth + App Check; five profile-progress APIs support approved closed/pilot/public; legacy remains pilot |
 | Editorial staff | Scoped private content qua callable | Soạn/duyệt/publish theo role | studioAccess active/expiry/track; independent authority được kiểm ở handler |
 | Management staff | Scoped private management qua callable | Permission đúng module | studioManagementAccess + current org membership nếu scope org |
 | Project reviewer | Assigned attempt/evidence qua callable | Append review/correction | Không tự-review; current assignment + project-review permission |
@@ -62,7 +62,7 @@ put('14-cloud-operations-contract.md', '''# Cloud và vận hành: contract ki�
 | App Check | browser site-key branch + enforceAppCheck | CONFIGURED | Verify app registration/token admission and enforcement |
 | Risk assessment | RECAPTCHA_MODE and RECAPTCHA_LIVE_ENABLED gates | SOURCE_VERIFIED | Approved policy/project/keys/hosts/IAM + bounded real assessment |
 | Studio/community/learner activation | server-side gates in handlers | SOURCE_VERIFIED | Intended feature flags + pilot authorization; no UID values in SDD |
-| Modal / Gemini | dormant module or unavailable exported flow | DORMANT | Runtime proof/model approval before integration |
+| Vercel Sandbox / Gemini | Vercel SDK 3.8.0 helpers + empty execution registration; Ask unavailable | IMPLEMENTATION_IN_PROGRESS / NOT_READY | Provider-qualified composition/model approval before activation |
 | Secret rotation / IAM least privilege | No live readback | NOT_VERIFIED | Owner provision and evidence, never paste values |
 | Backup/PITR / restore | No fresh provider/drill evidence | NOT_VERIFIED | Verified restore candidate + drill receipts |
 | Monitoring/SLO/DR/cost | Architecture recommendations only | PROPOSED | Choose owners, measured targets and alert/runbook evidence |
@@ -96,7 +96,7 @@ claims=[
 ('H02','Cloud alias names',' .firebaserc'.strip(),r'production'),
 ('H03','Auth session persistence','apps/web/src/firebase.ts',r'export const authReady'),
 ('H04','Top-level account remount','apps/web/src/session.tsx',r'<div key='),
-('H05','Nonlocal enrollment blocks','functions/src/index.ts',r'Staging authorization/readiness'),
+('H05','Legacy enrollment actor admission','functions/src/index.ts',r'return learnerActor\(request\)'),
 ('H06','Execution callable unavailable','functions/src/index.ts',r'export const createRun'),
 ('H07','Ask unavailable','functions/src/index.ts',r'Ask Satsunic has no approved'),
 ('H08','Studio activation','functions/src/studio-core.ts',r'STUDIO_ENABLED'),
@@ -109,10 +109,12 @@ claims=[
 ('H15','Learner pilot gate','functions/src/learner-access.ts',r'LEARNER_PROGRESS_ENABLED'),
 ('H16','Analytics activation','apps/web/src/analytics.ts',r'VITE_FIREBASE_ANALYTICS_REVIEWED'),
 ('H17','Risk live admission','functions/src/recaptcha.ts',r'RECAPTCHA_LIVE_ENABLED'),
-('H18','Modal network off','functions/src/execution/modal.ts',r'blockNetwork: true'),
+('H18','Vercel network policy contract','functions/src/execution/vercel-identity.ts',r'networkPolicy:z.literal\("deny-all"\)'),
+('H26','Vercel SDK 3.8.0 source pin','functions/src/execution/vercel-transport.ts',r'VERCEL_SANDBOX_SDK_VERSION = "3.8.0"'),
+('H27','Execution registration closed','functions/src/dsa-callables.ts',r'buildDsaExecutionRegistration\(\[\]'),
 ('H19','Execution transitions','packages/domain/src/execution-job.ts',r'const transitions'),
-('H20','Source release gate blocks','scripts/release-gate.mjs',r'process.exit\(1\)'),
-('H21','CI local verification',' .github/workflows/verify.yml'.strip(),r'npm run verify:local'),
+('H20','Signed admission release gate','scripts/release-gate.mjs',r'process.exitCode = 1'),
+('H21','CI quality verification',' .github/workflows/release.yml'.strip(),r'npm run typecheck'),
 ('H22','Asset format bound','functions/src/studio-assets.ts',r'bytes.length > 2 \* 1024 \* 1024'),
 ('H25','Practice navigation wrapper','apps/web/src/components/NavigationLink.tsx',r'export function NavigationLink'),
 ('H24','Publication locale override','apps/web/src/studio/components/publication-locale.ts',r'publicationLocale\(params.get'),
@@ -132,7 +134,7 @@ put('15-traceability-decisions.md','# Claim traceability và decision register\n
 | D02 | Sensitive mutations callable; public/owner SDK limited by Rules | OBSERVED | Admin handler authorization phải độc lập Rules |
 | D03 | Private authoring + immutable public version | OBSERVED | Draft edits không mutate live snapshot |
 | D04 | Owner/request/revision/receipt bound mutation | OBSERVED | Lost response retry same identity; revoked access still denies |
-| D05 | Execution/Ask fail closed | OBSERVED | DORMANT module không được vẽ thành active production |
+| D05 | Execution/Ask fail closed | OBSERVED | Empty registration/provider helpers không được vẽ thành qualified active production |
 | D06 | Risk admission khác App Check | OBSERVED | Có App Check không nghĩa risk assessment đã live |
 | D07 | Consent content-free analytics | OBSERVED | No private/raw identifiers or prior-event replay |
 | D08 | Default diagram-design light palette | USER_SELECTED | Supersedes initial mint/dark proposal |

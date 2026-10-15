@@ -1,0 +1,56 @@
+{
+  "scope": "LOCAL_TOOLING_GUARDS_ONLY",
+  "checks": [
+    {
+      "check": "valid owned program",
+      "status": "PASSED"
+    },
+    {
+      "check": "private output created with mode 0600",
+      "status": "PASSED"
+    },
+    {
+      "check": "existing private output cannot be overwritten",
+      "status": "PASSED"
+    },
+    {
+      "check": "missing program rejected",
+      "status": "PASSED"
+    },
+    {
+      "check": "stale revision rejected",
+      "status": "PASSED"
+    },
+    {
+      "check": "duplicate program rejected",
+      "status": "PASSED"
+    },
+    {
+      "check": "duplicate case rejected",
+      "status": "PASSED"
+    },
+    {
+      "check": "compare missing output program rejected",
+      "status": "PASSED"
+    },
+    {
+      "check": "compare stale source rejected",
+      "status": "PASSED"
+    },
+    {
+      "check": "compare duplicate output program rejected",
+      "status": "PASSED"
+    },
+    {
+      "check": "compare missing case rejected",
+      "status": "PASSED"
+    },
+    {
+      "check": "compare duplicate case rejected",
+      "status": "PASSED"
+    }
+  ],
+  "passed": 12,
+  "failed": 0,
+  "sealedRuntime": "NOT_RUN"
+}

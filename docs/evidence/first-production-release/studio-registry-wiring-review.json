@@ -1,0 +1,80 @@
+{
+  "observedAt": "2026-10-14T18:56:43.037137+00:00",
+  "scope": "Bounded registry wiring, handler integration and planner regression; not whole release",
+  "head": "6af34c133f01e566d25f0cd0142cc2e4c3eea3df",
+  "worktree": "Concurrent dirty tree; no commit/reset/revert",
+  "sourceHashes": {
+    "functions/src/studio.ts": "af4885befedab80a4156d975af625e042066bc111dd4ca3e11cb00bb807ec145",
+    "tests/integration/dsa-publication-handler.test.ts": "ef5b5197c0dd732735535c01a16d48fd46c6c25d7c9d50ce80770689460e3f93",
+    "tests/integration/dsa-publication.test.ts": "5a43b5c52bf36a02b80596581fa75a5568467e708983b437fbcf8efec05bd1bc",
+    "functions/src/studio-dsa.ts": "c476b83c6b91b47209070e607189fbd5970dec956f4fa304ad673a537522ad26",
+    "functions/src/execution/public-registry.ts": "a514ab35901aa036a5904269f718b88b618244a2270969ab2a62c37fb7e47989",
+    "functions/src/execution/public-artifacts.generated.json": "a0c3ed6e74b07d1491a49c710275d46e0a216eab35fd4dd728bcff32c2847db5",
+    "content/original/dsa/public-index.generated.json": "26690755adcd482d98d935c97ef106c5fad5f4e3cdbb7d5317d68564fdbf8180",
+    "content/original/dsa/public-archive.generated.json": "1493d0ca6bc4bc29287e703acf83be7b42aa0ef4467ab35ad1215862883ee67c"
+  },
+  "checks": {
+    "integration": {
+      "numPassedTests": 18,
+      "numFailedTests": 0,
+      "numTotalTests": 18,
+      "success": true
+    },
+    "unit": {
+      "numPassedTests": 27,
+      "numFailedTests": 0,
+      "numTotalTests": 27,
+      "success": true
+    }
+  },
+  "typechecks": {
+    "root": "PASSED exit 0",
+    "functions": "PASSED exit 0"
+  },
+  "diffCheck": "PASSED",
+  "reviewCycles": [
+    {
+      "cycle": 1,
+      "finding": "Existing handler omitted registration; old integration test codified unavailable behavior",
+      "status": "FIXED"
+    },
+    {
+      "cycle": 2,
+      "status": "PASSED_SCOPED_SOURCE_AND_EMULATOR",
+      "findings": []
+    }
+  ],
+  "dimensions": {
+    "requirement_match": "PASSED: exact bounded import/third argument plus authorized tests",
+    "security": "PASSED_SCOPED: same identity/grants/AppCheck wrapper, no UID impersonation in application; synthetic CallableRequest only in demo tests",
+    "code_quality": "PASSED: cached validated public registry, no new dependencies or schema",
+    "failure_paths": "PASSED: invalid binding, missing/anonymous identity, wrong role, self review, conflict, revoked replay and existing rollback/concurrent planner regressions",
+    "error_handling": "PASSED: existing DsaPublicationError mapping retained",
+    "production_readiness": "NOT_READY: live deployment, actual Google/AppCheck callables, editorial grants and provider qualification remain separate gates",
+    "trade_offs": "PASSED: reuse validated registry, unchanged transactional planner; cold registry initialization not production benchmarked"
+  },
+  "profiles": [
+    "universal",
+    "typescript-javascript",
+    "database",
+    "concurrency"
+  ],
+  "limitations": [
+    "Repository intelligence DEGRADED: stale indexes; targeted direct source review",
+    "Integration invokes real exported handler with synthetic CallableRequest and real isolated Firestore, not actual Auth/AppCheck middleware",
+    "No paid sandbox or production mutations",
+    "No UI strings changed; product language gate NOT_APPLICABLE",
+    "Runtime report CLI unavailable on PATH; structured report retained directly",
+    "First temporary Vitest config import failed before tests; corrected plain config and executed successfully",
+    "Emulator logged transaction lock timeout during deliberate concurrency regression; SDK retry completed, 18 tests passed without test retries"
+  ],
+  "emulator": {
+    "endpoint": "127.0.0.1:28641",
+    "project": "demo-dsa-publication-handler",
+    "status": "STOPPED and lane released",
+    "sharedDataTouched": false
+  },
+  "usage": "Unavailable",
+  "actualBilledCost": "Unavailable",
+  "memoryCandidates": "None"
+}

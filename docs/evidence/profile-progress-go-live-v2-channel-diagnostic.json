@@ -1,0 +1,16 @@
+{
+  "emulator_pid": 62970,
+  "observed_threads": 4087,
+  "waiting": 4034,
+  "generic_threads": 4031,
+  "sample_stack": "\"Thread-5\" #57 prio=5 os_prio=31 cpu=35.82ms elapsed=49460.57s tid=0x000000085097de00 nid=0xf003 waiting on condition  [0x0000000174ac6000]\n   java.lang.Thread.State: WAITING (parking)\n\tat jdk.internal.misc.Unsafe.park(java.base@17.0.16/Native Method)\n\t- parking to wait for  <0x00000003010e7fc8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)\n\tat java.util.concurrent.locks.LockSupport.park(java.base@17.0.16/LockSupport.java:341)\n\tat java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base@17.0.16/AbstractQueuedSynchronizer.java:506)\n\tat java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base@17.0.16/ForkJoinPool.java:3465)\n\tat java.util.concurrent.ForkJoinPool.managedBlock(java.base@17.0.16/ForkJoinPool.java:3436)\n\tat java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@17.0.16/AbstractQueuedSynchronizer.java:1630)\n\tat com.google.net.webchannel.server.common.ChannelProcessor.run(ChannelProcessor.java:71)",
+  "browser_channel_error": "net::ERR_EMPTY_RESPONSE",
+  "rest_health": 200,
+  "backend_api": "9/9 PASS",
+  "interpretation": "Large accumulated WebChannel thread population suggests local emulator resource exhaustion; native-thread creation failure not captured. Not a proven application or cloud bottleneck.",
+  "upstream_context": {
+    "url": "https://github.com/firebase/firebase-tools/issues/11124",
+    "retrieved": "2026-10-13",
+    "meaning": "Open official repository issue reports retained WebChannel processor threads in emulator1.22; our1.19.8 stack/count resembles it. Different version and no local native-creation error: root cause remains inference."
+  }
+}

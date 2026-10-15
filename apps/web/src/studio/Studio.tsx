@@ -1,3 +1,4 @@
+import { LoadingState } from "../components/LoadingRegion";
 import { ScopeLabelsProvider } from "./components/scope-labels";
 import Brand from "../components/Brand";
 import { brand } from "../brand";
@@ -23,7 +24,8 @@ import { useWords } from "./ui";
 import StudioCatalog from "./StudioCatalog";
 import StudioLibrary from "./StudioLibrary";
 import StudioOverview from "./StudioOverview";
-import StudioEditor from "./StudioEditor";
+import StudioEditorialEntry from "./StudioEditorialEntry";
+import StudioDsaPublishing from "./StudioDsaPublishing";
 import "./studio.css";
 export default function Studio({
   dark,
@@ -164,7 +166,7 @@ export default function Studio({
   )
     return (
       <section className="narrow">
-        <p role="status">{w("Đang mở Studio…", "Opening Studio…")}</p>
+        <LoadingState variant="page" label={w("Đang mở Studio…", "Opening Studio…")} />
       </section>
     );
   if (!user || user.isAnonymous)
@@ -212,6 +214,7 @@ export default function Studio({
             ["content", w("Nội dung", "Content"), !!access],
             ["catalog", w("Thư viện hiện có", "Existing library"), !!access],
             ["review", w("Duyệt & xuất bản", "Review & publish"), !!access],
+            ["dsa-publishing", w("Biên tập DSA", "DSA publishing"), !!access],
             [
               "projects",
               w("Dự án & thực hành", "Projects & labs"),
@@ -302,6 +305,7 @@ export default function Studio({
                     access: w("Đội ngũ", "Team"),
                     audit: w("Nhật ký & vận hành", "Activity & operations"),
                     review: w("Duyệt & xuất bản", "Review & publish"),
+                    "dsa-publishing": w("Biên tập DSA", "DSA publishing"),
                     catalog: w("Thư viện hiện có", "Existing library"),
                   } as Record<string, string>
                 )[view] ?? w("Studio", "Studio"))}
@@ -316,7 +320,7 @@ export default function Studio({
         <ScopeLabelsProvider capabilities={capabilities}>
           <div className="studio-canvas">
             {id && access ? (
-              <StudioEditor
+              <StudioEditorialEntry
                 key={id}
                 id={id}
                 access={access}
@@ -324,6 +328,8 @@ export default function Studio({
                 onDirty={setDirty}
                 onBack={() => navigate("content")}
               />
+            ) : view === "dsa-publishing" && access ? (
+              <StudioDsaPublishing key={user.uid} uid={user.uid} access={access} />
             ) : view === "projects" ? (
               <StudioProjects
                 access={access ?? null}

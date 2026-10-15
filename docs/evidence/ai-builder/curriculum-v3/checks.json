@@ -1,0 +1,59 @@
+{
+  "scope": "Local AI Builder curriculum integration only",
+  "runtime": "Node22.22.2",
+  "intelligence": "Initial READY structural/semantic lookup; final DEGRADED (both stale, CocoIndex health failed). Authorized bounded direct source, immutable hashes, compiler/units/ZIP/browser evidence used; no index refresh or clean global-impact claim.",
+  "compilation": {
+    "status": "PASSED",
+    "root": "typecheck.log: no diagnostics",
+    "functions": "functions-typecheck.log: no diagnostics; no emit",
+    "binding": "Compiler evidence covers unchanged published TypeScript modules; final test-only snapshot/axe additions executed in Playwright. Broader evolving DSA contracts remain outside this task; no whole-current-worktree compiler/release claim."
+  },
+  "unit": {
+    "status": "PASSED",
+    "count": 36,
+    "evidence": "units.log"
+  },
+  "extractedLab": {
+    "status": "PASSED",
+    "count": 58,
+    "evidence": "archive-verification.json"
+  },
+  "starter": {
+    "status": "INTENTIONALLY_RED",
+    "failed": 16,
+    "referencePassed": 20
+  },
+  "browser": {
+    "status": "PASSED",
+    "fullPass": 85,
+    "skipped": 2,
+    "packagingFollowupPass": 3,
+    "evidence": "browser-summary.json",
+    "accountFollowupPass": 18,
+    "warningFollowupPass": 6
+  },
+  "format": {
+    "status": "PASSED",
+    "evidence": "format.log",
+    "eslint": "NOT_APPLICABLE: no scoped ESLint command configured"
+  },
+  "build": {
+    "status": "PASSED",
+    "evidence": "build.log; candidate.json",
+    "artifacts": 85
+  },
+  "security": {
+    "status": "PASSED_SCOPED",
+    "evidence": "zip-extended.log; code-quality-review.md"
+  },
+  "database": {
+    "status": "PASSED_LOCAL",
+    "evidence": "zip-recovery.log; zip-extended.log"
+  },
+  "nativeClientModel": "NOT_RUN",
+  "providerOrProduction": "NOT_VERIFIED",
+  "deployment": "NOT_RUN_USER_EXCLUDED",
+  "memoryCandidates": "None",
+  "tokenUsage": "Unavailable",
+  "billedCost": "Unavailable"
+}

@@ -1,0 +1,46 @@
+{
+  "observedAt": "2026-10-14T20:29:10.743777+00:00",
+  "status": "CONTROLLED_OPERATIONS_RECONCILED_DURABLE_ADMISSION_NOT_APPLIED",
+  "historicalReserve": {
+    "microUsd": 42000000,
+    "kind": "PROPOSED_CONSERVATIVE_ENVELOPE_NOT_DURABLE_HOLD",
+    "includesKnownLegacyGrossMicroUsd": 34,
+    "additionalKnownLegacyAmountToAdd": 0,
+    "existingHistoricHoldCoverage": "NOT_INDEPENDENTLY_VERIFIED_FROM_ALL_LEDGERS",
+    "settlementOrReleasePerformed": false
+  },
+  "controlledOperationJournal": {
+    "scope": "Root CI operator only; not an assertion about all other actors",
+    "vercelEmptyProjectCreated": 1,
+    "paidSandboxCreate": 0,
+    "sandboxStart": 0,
+    "registryUploads": 0,
+    "cloudImageBuilds": 0,
+    "localDockerImagesBuilt": 2,
+    "applicationDeploys": 0,
+    "mainPushes": 0,
+    "financialWrites": 0
+  },
+  "arithmetic": {
+    "combinedLimitMicroUsd": 100000000,
+    "planGrossMicroUsd": 21320000,
+    "inclusiveHistoricalEnvelopeMicroUsd": 42000000,
+    "qualificationAllInMaximumMicroUsd": 10000000,
+    "sumMicroUsd": 73320000,
+    "remainingBeforeOtherCommitmentsMicroUsd": 26680000,
+    "spendableHeadroomMicroUsd": null,
+    "creditsSubtracted": false
+  },
+  "durableControls": "Exact authority/month documents ABSENT; absence is not numeric zero or proof of no external holds",
+  "requiredBeforePaidStart": [
+    "Bind current other-actor starts and existing real commitments once",
+    "Reserve VCR storage, tax and compute inside qualification maximum",
+    "Apply and read back approved durable admission controls before paid start"
+  ],
+  "sourceHashes": {
+    "docs/evidence/vercel-firebase-dsa-release-v1/financial-coverage-audit-cycle3.json": "3d9a47259ff984d1eff7fdbf45aaa0ac8df0b61aac8c13d1beee9a404591b1ee",
+    "docs/evidence/vercel-firebase-dsa-release-v1/legacy-activity-owner-confirmation.json": "9c1ab6aa861f9f255def21368a12db33e8ea651f8d711d17a8befb2aec5a14fa",
+    "docs/evidence/first-production-release/budget-control-readback.json": "fe651c43b3c8841c3c18651b80c6c5436380e45d31b0a40c0e13edcc4bb6d54a",
+    "docs/evidence/first-production-release/vercel-image-build.json": "182f2a19ed8a9b2d6ccaaee8bb6feff24349046a7a6dccbfb363073e05f7025c"
+  }
+}

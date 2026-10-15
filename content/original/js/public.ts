@@ -661,8 +661,8 @@ add(
   "class",
   "TimeLimitedCache",
   "new TimeLimitedCache(); set(key,value,duration); get(key); count()",
-  "set stores value until now+duration and returns whether the key was unexpired immediately before replacement. get returns the stored number or-1 when absent/expired; count returns unexpired keys. Expiration begins at now>=deadline, so duration 0 expires immediately. Replacing a key replaces its deadline; an old expiry must not remove the new entry. Instances are independent, including stored value-1.",
-  "set lưu value đến now+duration, trả liệu khóa còn hạn ngay trước khi thay. get trả số đã lưu hoặc-1 khi thiếu/hết hạn; count đếm khóa còn hạn. Hết hạn từ now>=deadline, nên duration 0 hết hạn ngay. Thay khóa cũng thay hạn; hạn cũ không được xóa mục mới. Các đối tượng độc lập, kể cả khi lưu giá trị-1.",
+  "set stores value until now+duration and returns whether the key was unexpired immediately before replacement. get returns the stored number or -1 when absent/expired; count returns unexpired keys. Expiration begins at now>=deadline, so duration 0 expires immediately. Replacing a key replaces its deadline; an old expiry must not remove the new entry. Instances are independent, including stored value -1.",
+  "set lưu value đến now+duration, trả liệu khóa còn hạn ngay trước khi thay. get trả số đã lưu hoặc -1 khi thiếu/hết hạn; count đếm khóa còn hạn. Hết hạn từ now>=deadline, nên duration 0 hết hạn ngay. Thay khóa cũng thay hạn; hạn cũ không được xóa mục mới. Các đối tượng độc lập, kể cả khi lưu giá trị -1.",
   "Integer keys 0..1000, safe integer values±1000000, durations 0..1000 ms; use the shared virtual current time.",
   "Khóa nguyên 0..1000, giá trị nguyên an toàn±1000000, thời hạn 0..1000 ms; dùng thời gian ảo hiện tại chung.",
   [
@@ -1044,8 +1044,8 @@ add(
   "prototype",
   "installLast",
   "installLast(); Array.prototype.last()",
-  "In a fresh realm, install only Array.prototype.last as nonenumerable/configurable/writable. Return the exact last element of an array, or-1 when empty. Non-array receivers throw TypeError. Falsy values and undefined are real elements, not empty-array sentinels.",
-  "Trong realm mới, chỉ cài Array.prototype.last không liệt kê được/configurable/writable. Trả đúng phần tử cuối của mảng, hoặc-1 khi rỗng. Receiver không phải mảng ném TypeError. Giá trị falsy và undefined là phần tử thật, không phải dấu hiệu mảng rỗng.",
+  "In a fresh realm, install only Array.prototype.last as nonenumerable/configurable/writable. Return the exact last element of an array, or -1 when empty. Non-array receivers throw TypeError. Falsy values and undefined are real elements, not empty-array sentinels.",
+  "Trong realm mới, chỉ cài Array.prototype.last không liệt kê được/configurable/writable. Trả đúng phần tử cuối của mảng, hoặc -1 khi rỗng. Receiver không phải mảng ném TypeError. Giá trị falsy và undefined là phần tử thật, không phải dấu hiệu mảng rỗng.",
   "Only the named prototype property may change; fresh realm per scenario; dense arrays 0..64 elements.",
   "Chỉ thuộc tính prototype được nêu được đổi; realm mới mỗi kịch bản; mảng đặc 0..64 phần tử.",
   [

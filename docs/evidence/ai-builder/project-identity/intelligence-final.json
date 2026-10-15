@@ -1,0 +1,16 @@
+{
+  "mode": "DEGRADED",
+  "ready": false,
+  "codegraph": {
+    "health_check": "Passed",
+    "index_status": "Current",
+    "version": "1.5.0"
+  },
+  "cocoindex": {
+    "CLIHealth": "Failed",
+    "CLIIndex": "Stale",
+    "reason": "Sandbox denied daemon-log open during bootstrap attempt; no daemon actually restarted.",
+    "MCP": "Semantic search refresh=false succeeded after current CodeGraph query."
+  },
+  "fallback": "Critical current source, compiler/unit and real private UI/callable/DB flows verified; no full repository readiness claim."
+}

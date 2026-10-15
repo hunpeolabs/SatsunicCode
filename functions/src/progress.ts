@@ -34,7 +34,7 @@ const periodKey = (zone: string, since: number | null) =>
 export const changeLearningProgress = onCall(
   learnerOptions,
   async (request) => {
-    const uid = learnerActor(request),
+    const uid = learnerActor(request, "profile-progress"),
       parsed = learningRequest.safeParse(request.data);
     if (!parsed.success)
       throw new HttpsError("invalid-argument", "Invalid learning update.");
@@ -211,7 +211,7 @@ export const changeLearningProgress = onCall(
 );
 
 export const getLearningProgress = onCall(learnerOptions, async (request) => {
-  const uid = learnerActor(request),
+  const uid = learnerActor(request, "profile-progress"),
     root = getFirestore().doc(`users/${uid}`);
   if (request.data && Object.keys(request.data).length)
     throw new HttpsError(
@@ -246,7 +246,7 @@ export const getLearningProgress = onCall(learnerOptions, async (request) => {
 });
 
 export const getLearnerDashboard = onCall(learnerOptions, async (request) => {
-  const uid = learnerActor(request),
+  const uid = learnerActor(request, "profile-progress"),
     parsed = learnerDashboardRequest.safeParse(request.data ?? {});
   if (!parsed.success)
     throw new HttpsError("invalid-argument", "Invalid dashboard request.");

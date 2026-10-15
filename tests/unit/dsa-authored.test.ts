@@ -1,3 +1,4 @@
+import { currentPublicRevisions } from "../../content/original/dsa/public-revisions";
 import { mathGeometryKits } from "../../content/private/dsa/math-geometry";
 import mathGeometryInvalid from "../../content/private/dsa/math-geometry-negative-cases.json";
 import { greedyBitKits } from "../../content/private/dsa/greedy-bit";
@@ -503,7 +504,7 @@ describe("Original DSA content: trusted author reference/oracle checks, no stude
     expect(kits.map((k) => k.slug)).toEqual(problems.map((p) => p.slug));
     for (const p of problems) {
       expect(metadata.find((m) => m.slug === p.slug)?.title).toBe(p.title.en);
-      expect(p.revision).toMatch(/^dsa-\d{3}-v1$/);
+      expect(p.revision).toBe(currentPublicRevisions[p.slug]);
       expect(p.gradingAvailable).toBe(false);
       expect(p.authorship).toBe("INDEPENDENT_DRAFT_REVIEW_REQUIRED");
       expect(p.examples.length).toBeGreaterThanOrEqual(3);

@@ -1,0 +1,10 @@
+import { it,expect } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/vitest/dist/index.js';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {generateRegisteredPublicIndex,serializeRegisteredPublicIndex,buildPublicArchiveIndex} from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/content/original/dsa/generate-public-index';
+import {historicalPublicRegistrations} from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/content/original/dsa/public-revisions';
+import {canonicalPublicJson} from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/packages/contracts/src/dsa-public';
+it('generates450 current and11 exact immutable archived bindings from reviewed source',()=>{
+ const current=generateRegisteredPublicIndex();const archive=buildPublicArchiveIndex(historicalPublicRegistrations.map(registration=>({registration,bytes:readFileSync('content/original/dsa/'+registration.sourceFile)})),current);
+ expect(current.entries).toHaveLength(450);expect(archive.entries).toHaveLength(11);
+ writeFileSync('content/original/dsa/public-index.generated.json',serializeRegisteredPublicIndex());writeFileSync('content/original/dsa/public-archive.generated.json',canonicalPublicJson(archive)+'\n');
+});

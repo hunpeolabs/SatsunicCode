@@ -1,0 +1,55 @@
+{
+  "format": "feedcode-r4-diagnostic-review-v1",
+  "recordedAt": "2026-10-14T23:43:13.593469+00:00",
+  "reviewScope": [
+    "functions/src/execution/vercel-qualification-entry.ts",
+    "functions/src/execution/vercel-qualification-diagnostics.ts",
+    "tests/unit/dsa-execution-api.test.ts",
+    "tests/unit/dsa-qualification-diagnostics.test.ts"
+  ],
+  "scopedReview": "PASSED",
+  "aggregateReleaseReview": "BLOCKED",
+  "sourceSealSha256": "2bcb6a9b098c485ec1da03fdafe69625e53d86ccbbf37bb58f86227560b7077a",
+  "sourceInputs": 54,
+  "sourceDrift": [],
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "FIX_REQUIRED",
+      "finding": "Expected root-file read404 must not hide a later server rejection; exclude only404 during RESULT_READ/FAILURE_READ."
+    },
+    {
+      "cycle": 2,
+      "decision": "PASSED_LOCAL_SCOPE",
+      "checks": {
+        "tests": "93/93",
+        "rootNoEmit": "PASSED",
+        "functionsNoEmit": "PASSED",
+        "cjsSyntax": "PASSED"
+      },
+      "reviewed": [
+        "approved scope and explicit source lane release",
+        "fixed bounded diagnostic vocabulary only",
+        "no messages bodies URLs credentials source or session IDs in diagnostic",
+        "first nonOK HTTP survives consumed-fence SDK retry rejection",
+        "START error cleanup and hold invariance",
+        "no command image SDK isolation budget or retry change",
+        "same public API behavior",
+        "sanitized existing evidence output and operator visibility"
+      ]
+    }
+  ],
+  "liveProviderCallsFromBackend": 0,
+  "actualR4Cause": "NOT_DETERMINED",
+  "remaining": [
+    "CI source-sealed next-case review with live budget/headroom and newUUID",
+    "Actual START/cgroup/input/grading/native qualification",
+    "Full correctness negative recovery security performance business UI acceptance",
+    "Production deployment and readback"
+  ],
+  "productionReadiness": "NOT_READY",
+  "memoryCandidates": "None",
+  "agentTokenUsage": "Unavailable",
+  "actualBilledCost": "Unavailable",
+  "governedRuntimeReceipt": "UNAVAILABLE_AI_AGENT_KIT_COMMAND_ABSENT_MANUAL_EVIDENCE_ONLY"
+}

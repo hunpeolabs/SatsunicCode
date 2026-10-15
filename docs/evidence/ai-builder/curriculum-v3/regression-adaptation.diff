@@ -1,0 +1,26 @@
+diff --git a/private/tmp/ai-builder-v3-baseline/tests/e2e/ai-builder.spec.ts b/tests/e2e/ai-builder.spec.ts
+index f2dfc2d..ef1bbe1 100644
+--- a/private/tmp/ai-builder-v3-baseline/tests/e2e/ai-builder.spec.ts
++++ b/tests/e2e/ai-builder.spec.ts
+@@ -1,5 +1,6 @@
+ import { test, expect, type Page } from "@playwright/test";
+ import AxeBuilder from "@axe-core/playwright";
++import { builderVersion } from "../../packages/domain/src/ai-builder-catalog";
+ import { mkdirSync, readFileSync } from "node:fs";
+ const out =
+   process.env.AI_BUILDER_SCREENSHOTS ??
+@@ -333,12 +334,12 @@ for (const locale of ["vi", "en"] as const)
+           await expect(page.locator(".ab-lab-download")).toBeVisible();
+           await expect(page.locator(".ab-lab-download")).toHaveAttribute(
+             "href",
+-            /\/downloads\/ai-builder-lab\.zip\?v=ai-builder-content-v2/,
++            `/downloads/ai-builder-lab.zip?v=${builderVersion}`,
+           );
+           expect(
+             await page.locator(".ab-steps li").count(),
+           ).toBeGreaterThanOrEqual(3);
+-          await expect(page.locator(".ab-panel details")).toHaveCount(2);
++          await expect(page.locator(".ab-panel > details")).toHaveCount(2);
+           await page.locator(".ab-panel summary").first().click();
+           await expect(
+             page.locator(".ab-panel details").first(),

@@ -1,0 +1,72 @@
+{
+  "format": "feedcode-start-hints-review-v1",
+  "recordedAt": "2026-10-15T00:17:00.320818+00:00",
+  "scopedReview": "PASSED",
+  "aggregateReleaseReview": "BLOCKED",
+  "sourceSealSha256": "27d7ece2ddfa62fe22a3a0bbb14635a016f1adb7e811f270e0dfaf3cb5294990",
+  "sourceInputs": 54,
+  "sourceDrift": [],
+  "head": "6af34c133f01e566d25f0cd0142cc2e4c3eea3df",
+  "worktree": "DIRTY_CONCURRENT_PRESERVED",
+  "approvedPlan": "docs/plans/feedcode-vercel-start-diagnostic-delta-v1.md",
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "FIX_REQUIRED",
+      "findings": [
+        "Prior classifier accessed provider properties directly; replace with own-data descriptors and proxy rejection.",
+        "Retain only finite hint enums; generic sudo mention or nested missing command must not become a sudo-missing hint.",
+        "Hint must be labelled untrusted; code hash bounded and namespaced, never hash raw message."
+      ]
+    },
+    {
+      "cycle": 2,
+      "decision": "PASSED_SCOPED_SOURCE_ONLY",
+      "findings": [],
+      "tests": {
+        "passed": 119,
+        "failed": 0,
+        "boundary": "ACTUAL_PINNED_SDK_SYNTHETIC_HTTP_NOT_REAL_PROVIDER"
+      },
+      "checks": {
+        "rootNoEmit": "PASSED",
+        "functionsNoEmit": "PASSED",
+        "cjsSyntax": "PASSED"
+      },
+      "dimensions": [
+        "requirement and approved metadata-only scope",
+        "no raw input retention or secret leakage",
+        "proxy getter prototype array oversize unicode malformed and coercion paths",
+        "bounded regex and hash work",
+        "HTTP400/500/schema200 classification and first-rejection preservation",
+        "START no-input cleanupACK slotFREE fullhold invariance",
+        "no image SDK command budget or production API change",
+        "operator JSON audit and immutable historical evidence preservation"
+      ]
+    }
+  ],
+  "qualityGates": {
+    "compilation": "PASSED",
+    "unitIntegrationSynthetic": "PASSED_119_OF_119",
+    "languageVersion": "TYPESCRIPT_NODE22",
+    "security": "PASSED_BOUNDED_SOURCE_AND_HOSTILE_INPUT_TESTS",
+    "databaseChange": "NOT_APPLICABLE_NO_PERSISTENCE_BEHAVIOR_CHANGE",
+    "apiCompatibility": "PASSED_EXISTING_METADATA_EXTENDED_ONLY",
+    "observability": "PASSED_FIXED_UNTRUSTED_HINTS",
+    "productLanguage": "NOT_APPLICABLE_NO_UI_OR_LEARNER_STRING_CHANGE",
+    "repositoryIntelligence": "DEGRADED_BOUNDED_SOURCE_AND_SDK_READS",
+    "liveQualification": "NOT_RUN_BY_BACKEND_REQUIRED_FOR_RELEASE",
+    "governedRuntimeReceipt": "UNAVAILABLE_COMMAND_NOT_INSTALLED"
+  },
+  "remaining": [
+    "Root/CI intake current immutable source and reviewed diagnostic case if needed",
+    "Establish actual START400 cause before choosing image/command fix",
+    "Real execution grading security recovery business UI and performance qualification",
+    "Production release and readback"
+  ],
+  "backendPaidCalls": 0,
+  "productionReadiness": "NOT_READY",
+  "tokenUsage": "Unavailable",
+  "actualBilledCost": "Unavailable",
+  "memoryCandidates": "None"
+}

@@ -1,0 +1,118 @@
+{
+  "revision": "1.1",
+  "scope": "design proxy",
+  "observations": [
+    {
+      "name": "Component centered and scoped",
+      "status": "PASSED",
+      "evidenceClass": "browser-observed",
+      "detail": {
+        "centerXDelta": 0,
+        "centerYDelta": 0,
+        "contentFilter": "blur(4px)",
+        "outsideTitleFilter": "none",
+        "overlayCount": 1
+      }
+    },
+    {
+      "name": "Page centered",
+      "status": "PASSED",
+      "evidenceClass": "browser-observed",
+      "detail": {
+        "centerXDelta": 0,
+        "centerYDelta": 0,
+        "frameFilter": "blur(4px)"
+      }
+    },
+    {
+      "name": "Repeated component no duplicate",
+      "status": "PASSED",
+      "evidenceClass": "browser-observed",
+      "detail": {
+        "overlays": 1,
+        "contentInert": "",
+        "contentBusy": "true",
+        "loaderParentBusy": null
+      }
+    },
+    {
+      "name": "EN reduced motion",
+      "status": "PASSED",
+      "evidenceClass": "browser-observed",
+      "detail": {
+        "animation": "none",
+        "label": "Loading…",
+        "lang": "en"
+      }
+    },
+    {
+      "name": "Keyboard stop restores component",
+      "status": "PASSED",
+      "evidenceClass": "browser-observed",
+      "detail": {
+        "blur": "none",
+        "inert": null,
+        "busy": null,
+        "overlays": 0
+      }
+    },
+    {
+      "name": "320px EN loader text200",
+      "status": "PASSED",
+      "evidenceClass": "browser-observed",
+      "detail": {
+        "fontSize": "26px",
+        "loaderWidth": 155.546875,
+        "parentWidth": 284,
+        "horizontalOverflow": false,
+        "centerXDelta": 0,
+        "centerYDelta": 0
+      }
+    },
+    {
+      "name": "768px page",
+      "status": "PASSED",
+      "evidenceClass": "browser-observed",
+      "detail": {
+        "fontSize": "26px",
+        "centerXDelta": 0,
+        "centerYDelta": 0
+      }
+    },
+    {
+      "name": "Page stop restores frame",
+      "status": "PASSED",
+      "evidenceClass": "browser-observed",
+      "detail": {
+        "filter": "none",
+        "inert": null,
+        "busy": null
+      }
+    },
+    {
+      "name": "Long wait stays static after reduced-motion on/off",
+      "status": "PASSED",
+      "evidenceClass": "browser-observed",
+      "detail": {
+        "animation": "none",
+        "static": true
+      }
+    }
+  ],
+  "screenshots": [
+    "output/playwright/feedcode-loading-v1-1/component-dark.png",
+    "output/playwright/feedcode-loading-v1-1/page-dark.png",
+    "output/playwright/feedcode-loading-v1-1/component-mobile.png"
+  ],
+  "engines": {
+    "interactive": "Codex IAB; engine not introspected",
+    "savedScreenshots": "installed Playwright Chromium"
+  },
+  "limitations": [
+    "Not an app loading test suite",
+    "Screen reader, OS reduced-motion media emulation, physical-device and blur/GPU cost NOT_RUN",
+    "Firefox/WebKit loader integration NOT_RUN",
+    "200% is loader-text proxy, not full-app zoom certification",
+    "Actual startup/API/error/unknown execution states and production integration NOT_RUN"
+  ]
+}

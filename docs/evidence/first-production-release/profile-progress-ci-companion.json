@@ -1,0 +1,48 @@
+{
+  "observedAt": "2026-10-14T18:04:55.477229+00:00",
+  "scope": "approved five-function CI configuration/inventory/readback companion only",
+  "gate": "PASSED_BOUNDED_LOCAL_SLICE",
+  "releaseConfigTests": {
+    "passed": 138,
+    "failed": 0,
+    "runtime": "Node22",
+    "environment": "isolated dependency/source tree"
+  },
+  "focusedReadbackTests": {
+    "passed": 22,
+    "failed": 0,
+    "provider": "synthetic metadata/archive fixtures only"
+  },
+  "formatter": "PASSED",
+  "workflowSyntax": "PASSED",
+  "independentReview": {
+    "agent": "bounded_review",
+    "decision": "PASSED_BOUNDED_SLICE",
+    "testsIndependentlyRerun": false,
+    "providerCalls": false
+  },
+  "files": [
+    {
+      "path": "scripts/release/profile-progress.mjs",
+      "sha256": "6c1ba8963d76926a535148b82cfacb54124044de6e208d5151ee2b6c267ca595"
+    },
+    {
+      "path": "scripts/release/provider.mjs",
+      "sha256": "f3c9c10fc7026c463885afffa51c4795cfd21ab2dce20d771b9abfb258922693"
+    },
+    {
+      "path": "scripts/release/package.mjs",
+      "sha256": "57a0cca809675e25799fddfb8f4b3acac2d77053b66a520f5e59e602877183f6"
+    },
+    {
+      "path": "tests/release/profile-progress.test.mjs",
+      "sha256": "c162f414a674788b02167ebbcd1be1ee7fadf085fb3947d570cfe8bf56d1925f"
+    },
+    {
+      "path": "tests/release/source-readback.test.mjs",
+      "sha256": "cbaca4cb7d72ef97ee574527c9eb4253f4846f24141548a281d72245f5a6366a"
+    }
+  ],
+  "productionAcceptance": "NOT_RUN",
+  "wholeRelease": "BLOCKED"
+}

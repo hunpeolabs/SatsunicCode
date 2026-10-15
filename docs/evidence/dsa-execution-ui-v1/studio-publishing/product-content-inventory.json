@@ -1,0 +1,223 @@
+{
+  "scope": "BOUND_STUDIO_NEW_STRINGS_PLUS_DSA_NAV_LABEL",
+  "sourceHashes": {
+    "apps/web/src/studio/StudioDsaPublishing.tsx": "8f77f08561d150c44edd03b39eca95a882fafc7c121d526c11a3c714e60ef94e",
+    "apps/web/src/studio/StudioEditorialEntry.tsx": "1fb06fcdd9d7e935e45ef203aeddec69dabbc7918145e7a78e630af1c5ad194f"
+  },
+  "count": 33,
+  "strings": [
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 189,
+      "vi": "Biên tập DSA",
+      "en": "DSA publishing"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 191,
+      "vi": "Nhập manifest đã duyệt để xem đúng phiên bản và tiếp tục quy trình bằng tài khoản của bạn.",
+      "en": "Import the approved manifest to review the exact revision and continue with your own account."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 197,
+      "vi": "Manifest đã duyệt",
+      "en": "Approved manifest"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 230,
+      "vi": "Packet đối soát từ CI",
+      "en": "CI reconciliation packet"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 255,
+      "vi": "Đang kiểm tra…",
+      "en": "Checking…"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 258,
+      "vi": "Không thể xác minh dữ liệu. Bạn có thể kiểm tra lại hoặc nhập đúng manifest đã duyệt.",
+      "en": "Could not verify the data. Check again or import the approved manifest."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 266,
+      "vi": "Server đã xác nhận lệnh, nhưng chưa xác minh được bản công khai. Dừng gói và kiểm tra lại; không gửi lệnh mới thay thế.",
+      "en": "The server acknowledged the command, but public readback is not verified. Pause and check again; do not send a replacement command."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 274,
+      "vi": "Bản ghi",
+      "en": "Record"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 292,
+      "vi": "Kiểm tra trạng thái",
+      "en": "Check status"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 296,
+      "vi": "Tài khoản này không trùng với tác giả hoặc người duyệt trong manifest.",
+      "en": "This account does not match the manifest author or reviewer."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 304,
+      "vi": "Quyền biên tập đã hết hạn.",
+      "en": "Editorial access has expired."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 309,
+      "vi": "Chỉ xem: cần packet đối soát UUID từ CI đã được pin trong bản phát hành trước khi gửi lệnh.",
+      "en": "Read only: a CI UUID reconciliation packet pinned in this release is required before sending commands."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 317,
+      "vi": "Đối soát là trạng thái tại thời điểm đọc; mỗi lệnh vẫn kiểm tra phiên và revision hiện tại.",
+      "en": "Reconciliation is a baseline at read time; every command still checks the current session and revision."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 334,
+      "vi": "Tôi xác nhận dùng gói đã duyệt để lưu và gửi duyệt bằng tài khoản tác giả này.",
+      "en": "I confirm the approved package for save and submit using this author account."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 338,
+      "vi": "Tôi đã xem gói nội dung đã duyệt và xác nhận duyệt, xuất bản bằng tài khoản độc lập này.",
+      "en": "I reviewed the approved content package and confirm approval and publication using this independent account."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 354,
+      "vi": "Bắt đầu / tiếp tục gói",
+      "en": "Start / resume package"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 364,
+      "vi": "Dừng sau lệnh hiện tại",
+      "en": "Pause after current command"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 369,
+      "vi": "lệnh đã xác nhận",
+      "en": "commands acknowledged"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 374,
+      "vi": "Lần xác nhận callable gần nhất",
+      "en": "Latest callable acknowledgement"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 383,
+      "vi": "Có lệnh chưa rõ kết quả. UUID và nội dung đã được giữ nguyên. Không gửi lệnh mới; cần đối soát hoặc gửi lại đúng lệnh bằng đúng tài khoản. Gửi lại có thể thực thi nếu lần trước chưa tới server.",
+      "en": "A command has an unknown outcome. Its UUID and payload are preserved. Do not send a new command; reconcile or resend the exact command with the same account. A resend may execute if the earlier send never reached the server."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 392,
+      "vi": "Xem lệnh chưa rõ kết quả",
+      "en": "Review unresolved command"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 411,
+      "vi": "Gửi lại đúng lệnh chưa rõ kết quả",
+      "en": "Resend exact unresolved command"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 425,
+      "vi": "Đổi ngôn ngữ Studio ở đầu trang để xem đề bài đúng ngôn ngữ của bản ghi.",
+      "en": "Switch the Studio language at the top of the page to preview this record’s problem language."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 431,
+      "vi": "Quyền sử dụng",
+      "en": "Usage rights"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 433,
+      "vi": "Kết quả cần đạt",
+      "en": "Expected outcome"
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 438,
+      "vi": "Có phiên bản công khai; cần xác minh con trỏ và cả hai ngôn ngữ.",
+      "en": "A public revision exists; verify its pointer and both locales."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 443,
+      "vi": "Đã staging; chưa xác minh xuất bản cả hai ngôn ngữ.",
+      "en": "Staged; publication of both locales is not verified."
+    },
+    {
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 447,
+      "vi": "Chưa xác minh xuất bản.",
+      "en": "Publication not verified."
+    },
+    {
+      "file": "apps/web/src/studio/StudioEditorialEntry.tsx",
+      "line": 38,
+      "vi": "Không thể xác minh bản ghi.",
+      "en": "Could not verify this record."
+    },
+    {
+      "file": "apps/web/src/studio/StudioEditorialEntry.tsx",
+      "line": 41,
+      "vi": "Thử lại",
+      "en": "Try again"
+    },
+    {
+      "file": "apps/web/src/studio/StudioEditorialEntry.tsx",
+      "line": 43,
+      "vi": "Quay lại",
+      "en": "Back"
+    },
+    {
+      "file": "apps/web/src/studio/StudioEditorialEntry.tsx",
+      "line": 48,
+      "vi": "Đang xác minh bản ghi…",
+      "en": "Verifying record…"
+    },
+    {
+      "file": "apps/web/src/studio/StudioEditorialEntry.tsx",
+      "line": 54,
+      "vi": "Quay lại",
+      "en": "Back"
+    }
+  ],
+  "nav": {
+    "vi": "Biên tập DSA",
+    "en": "DSA publishing"
+  },
+  "dynamicFields": [
+    "input.title",
+    "input.locale",
+    "input.binding.revision",
+    "input.rights",
+    "input.outcome",
+    "preflight.readTime",
+    "completed/total acknowledged commands",
+    "latest callable milliseconds/seconds",
+    "exact unresolved command JSON public metadata only"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "observedAt": "2026-10-14T20:16:44.614296+00:00",
+  "status": "LEGACY_COVERAGE_ACCEPTED_CURRENT_RESERVATION_ADMISSION_CONDITIONAL",
+  "supersedes": "Earlier unknown additional historical-build premise; prior audits preserved, no ledger settlement",
+  "directHumanEvidence": {
+    "questionId": "call_7618178810c741c59a4b10b3ff98930c",
+    "userMessageId": "01a13c0d-47a8-7d30-91f5-267975619900",
+    "independentlyVerifiedReply": true
+  },
+  "sourceHashes": {
+    "docs/evidence/vercel-firebase-dsa-release-v1/legacy-activity-owner-confirmation.json": "9c1ab6aa861f9f255def21368a12db33e8ea651f8d711d17a8befb2aec5a14fa",
+    "docs/evidence/vercel-firebase-dsa-release-v1/legacy-billing-confirmation.json": "4a056f29898a0fbf7858f1f7e080262ef9bfef5b0fbc7ae824ea01c2e3aac018",
+    "docs/evidence/vercel-firebase-dsa-release-v1/legacy-billing-ui-readback.json": "569ef85a5c08b5786deff506e9b9177e0235293fa95cabf3f62f19f107c6f0c3",
+    "docs/evidence/vercel-firebase-dsa-release-v1/legacy-resource-inventory.json": "2835186e5def3b41802726abbe133fc3a3683f85f611e694f35eedb49442bb2e",
+    "docs/evidence/vercel-firebase-dsa-release-v1/vercel-invoice-breakdown.json": "abbef48c4f623498d25d0413f54aad641e3d65d231f53f3be355fe580a2f254a",
+    "docs/evidence/vercel-firebase-dsa-release-v1/vercel-team-usage.json": "3fb2c76b6e27f670a0bb0ffee49783e3fb685fab2f167e2d80c1b4363294ccd7"
+  },
+  "otherSourceHashes": {
+    "docs/evidence/first-production-release/vercel-image-build.json": "182f2a19ed8a9b2d6ccaaee8bb6feff24349046a7a6dccbfb363073e05f7025c",
+    "docs/evidence/first-production-release/REPORT.md": "79c116db399650c2f24c4854f0dc183ccdf06b548468d70eb08b5c68eed9bfb9",
+    ".ai-agent-kit/runtime/cloud-setup-v1/modal-smoke.json": "bbda4811570fdffeb30a657ed7605c25a2fe477878ebf455f82aadc903aea4f5"
+  },
+  "acceptedLegacyCoverage": {
+    "confirmedGrossMicroUsd": 34,
+    "includedBuildGrossMicroUsd": 12,
+    "includedSmokeGrossMicroUsd": 22,
+    "additionalObservedActivity": 0,
+    "additionalOwnerAttestedActivity": 0,
+    "ongoingVisibleResources": 0,
+    "incrementalUnrecordedLegacyActivityReserveMicroUsd": 0,
+    "zeroReserveMeaning": "No incremental activity reserve is required for the now-complete observed/attested known workload set; this is not zero historical liability, provider final settlement or permission to release existing holds.",
+    "basis": [
+      "Provider confirms34microUSD total including12build+22smoke once",
+      "Controlled journal oneprecutoffsmoke withcleanupACK",
+      "Authenticated24hhistory sole matchingDone sandbox; no postcutoffrows",
+      "Solevisibleenvironment/app; no currentcontainers/endpoints; storageempty",
+      "Directhuman confirmation no additional build/workload by owner/othertools"
+    ],
+    "closure": "Do not keep requiring new image-build history or exact month-end invoice for this covered activity set. Retain unresolved existing holds; new starts require new reservations."
+  },
+  "vercelBuildInterpretation": {
+    "twoImages": "LOCAL_DOCKER_ONLY",
+    "observedPaidCalls": 0,
+    "observedRegistryUploads": 0,
+    "cloudBuildReserveForThoseLocalOperationsMicroUsd": 0,
+    "usageLag": "Reported usage0 can be reconciled with controlled paid-operation journal; onehourlag alone need not block if all intervening starts are absent or conservatively reserved. Final CI journal continuity remains owned byCI."
+  },
+  "conservativeReservationCase": {
+    "status": "CALCULATED_NOT_APPLIED",
+    "source": "CI REPORT.md existing42USDhistoricalreserve, not invented by this audit",
+    "grossPlanMicroUsd": 21320000,
+    "retainHistoricalBucketMicroUsd": 42000000,
+    "knownLegacy34MicroUsdIncludedInBucket": true,
+    "qualificationMaximumGrossMicroUsd": 10000000,
+    "totalReservedIfInclusive": 73320000,
+    "remainingBeforeOtherCommitmentsMicroUsd": 26680000,
+    "mustConfirmBeforeUsing": [
+      "CI confirms42USDretainedbucket includes34microknownlegacy and reflects complete retainedhistoric holds, not an additional amount",
+      "Current otherholds/VCRupload-storage-tax commitments and unseen-startjournal accounted once",
+      "Durable admission config and current sameperiod reservations actually enforce100Mcombined/10Mqualification; mere report arithmetic is not activation"
+    ],
+    "alternativeIf42IsExclusiveUnsettledHolds": {
+      "totalIncludingKnown34MicroUsd": 73320034,
+      "remainingMicroUsd": 26679966
+    },
+    "noDoubleCountingRule": "Use inclusive or exclusive case based on actualledger semantics, neverboth. Do not append22smoke or12build again. Do not subtractcredits or duplicateCSVPro."
+  },
+  "smallestRemainingFinancialGate": "CI bind current realpaid-operation/hold state and any planned VCRstorage/network fees into durable budget beforepaidstart; legacy history no longer an independent blocker. No new userapproval orfinalmonthsettlement requested.",
+  "technicalGates": "Credentials, exactimages, containment and allqualification checks remain independent; financialcoverage does not authorize bypass.",
+  "mutations": {
+    "artifactOnly": true,
+    "ledger": false,
+    "budget": false,
+    "cloud": false,
+    "content": false,
+    "paidCalls": 0
+  },
+  "tokenUsage": "Unavailable",
+  "actualBilledAgentCost": "Unavailable"
+}

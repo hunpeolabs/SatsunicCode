@@ -106,7 +106,7 @@ export const arraysA = [
     "Kiểm tra dãy con",
     t(
       "Input {small,large}. Return whether deleting zero or more letters from large, without reordering, can produce small.",
-      "Đầu vào {small,large}. Trả về liệu có thể xóa một số chữ cái trong large để được small, đồng thời giữ nguyên thứ tự hay không.",
+      "Đầu vào {small,large}. Trả về liệu có thể xóa một số chữ cái trong large (có thể không xóa chữ cái nào) để được small, đồng thời giữ nguyên thứ tự hay không.",
     ),
     t(
       "Both strings use lowercase ASCII letters; lengths are 0..1000.",
@@ -408,7 +408,7 @@ export const arraysA = [
     "find-pivot-index",
     "Chỉ số cân bằng tổng",
     t(
-      "Input {values}. Return the smallest index whose sum strictly to the left equals the sum strictly to the right. The current element is excluded from both sums. Return-1 if no index works.",
+      "Input {values}. Return the smallest index whose sum strictly to the left equals the sum strictly to the right. The current element is excluded from both sums. Return -1 if no index works.",
       "Đầu vào {values}. Trả về chỉ số nhỏ nhất có tổng bên trái bằng tổng bên phải, không tính phần tử tại chỉ số đó. Không có chỉ số phù hợp thì trả về -1.",
     ),
     t(

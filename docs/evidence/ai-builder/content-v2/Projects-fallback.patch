@@ -1,0 +1,117 @@
+--- Projects.tsx before approved fallback delta
++++ Projects.tsx after approved fallback delta
+@@ -53,21 +53,96 @@
+     return this.state.failed ? this.props.fallback : this.props.children;
+   }
+ }
++function builderRetryUrl(): URL | null {
++  if (import.meta.env.DEV)
++    return new URL("./AiBuilderRoadmap.tsx", import.meta.url);
++  // Preserve full-page recovery if the feature stylesheet is missing or failed.
++  let styleReady = false;
++  for (const link of document.querySelectorAll<HTMLLinkElement>(
++    'link[rel="stylesheet"]',
++  )) {
++    const url = new URL(link.href);
++    if (
++      url.origin === window.location.origin &&
++      /^\/assets\/AiBuilderRoadmap-[\w-]+\.css$/.test(url.pathname)
++    ) {
++      if (!link.sheet) return null;
++      styleReady = true;
++    }
++  }
++  if (!styleReady) return null;
++  // Vite's generated feature entry; never take an import URL from user input.
++  for (const link of document.querySelectorAll<HTMLLinkElement>(
++    'link[rel="modulepreload"]',
++  )) {
++    const url = new URL(link.href);
++    if (
++      ["http:", "https:"].includes(url.protocol) &&
++      url.origin === window.location.origin &&
++      !url.username &&
++      !url.password &&
++      /^\/assets\/AiBuilderRoadmap-[\w-]+\.js$/.test(url.pathname)
++    )
++      return url;
++  }
++  return null;
++}
++function BuilderLoadFailure({
++  attempt,
++  onRetry,
++}: {
++  attempt: number;
++  onRetry: (url: URL) => void;
++}) {
++  const { w } = useWords();
++  // Limit module-map entries and keep every retry an explicit user action.
++  const url = attempt < 3 ? builderRetryUrl() : null;
++  return (
++    <section className="narrow" role="alert">
++      <h1>{w("Chưa tải được AI Builder", "Could not load AI Builder")}</h1>
++      <p>
++        {url
++          ? w(
++              "Kiểm tra kết nối rồi thử lại.",
++              "Check your connection and try again.",
++            )
++          : w(
++              "Vẫn chưa tải được. Thử tải lại trang.",
++              "Still unable to load. Try reloading the page.",
++            )}
++      </p>
++      <button
++        type="button"
++        onClick={() => (url ? onRetry(url) : window.location.reload())}
++      >
++        {url
++          ? w("Thử tải lại AI Builder", "Retry AI Builder")
++          : w("Tải lại trang", "Reload page")}
++      </button>
++    </section>
++  );
++}
+ export default function Projects() {
+   const { w } = useWords();
++  const [Roadmap, setRoadmap] = useState(() => AiBuilderRoadmap);
++  const [attempt, setAttempt] = useState(0);
++  function retryBuilder(url: URL) {
++    url.search = "";
++    url.hash = "";
++    url.searchParams.set("ab-retry", crypto.randomUUID());
++    const RetryRoadmap = lazy(
++      (): Promise<typeof import("./AiBuilderRoadmap")> =>
++        import(/* @vite-ignore */ url.href),
++    );
++    setRoadmap(() => RetryRoadmap);
++    setAttempt((value) => value + 1);
++  }
+   return (
+     <>
+       <BuilderBoundary
++        key={attempt}
+         fallback={
+-          <section className="narrow" role="alert">
+-            <h1>
+-              {w("Chưa tải được AI Builder", "Could not load AI Builder")}
+-            </h1>
+-            <p>{w("Thử tải lại trang.", "Try reloading the page.")}</p>
+-            <button type="button" onClick={() => window.location.reload()}>
+-              {w("Tải lại trang", "Reload page")}
+-            </button>
+-          </section>
++          <BuilderLoadFailure attempt={attempt} onRetry={retryBuilder} />
+         }
+       >
+         <Suspense
+@@ -77,7 +152,7 @@
+             </p>
+           }
+         >
+-          <AiBuilderRoadmap />
++          <Roadmap />
+         </Suspense>
+       </BuilderBoundary>
+       <section

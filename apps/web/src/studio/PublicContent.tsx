@@ -1,3 +1,4 @@
+import { LoadingRegion, LoadingState } from "../components/LoadingRegion";
 import { usePublicationLocale } from "./components/publication-locale";
 import Brand from "../components/Brand";
 import { catalogRequest, catalogAccessDenied } from "./catalog-request";
@@ -16,9 +17,10 @@ import {
   startAfter,
   type QueryDocumentSnapshot,
 } from "firebase/firestore";
+import { doc as liteDoc, getDoc as getImmutableDoc } from "firebase/firestore/lite";
 import { useParams } from "react-router-dom";
 import { NavigationLink as Link } from "../components/NavigationLink";
-import { db } from "../firebase";
+import { db, litePublicDb } from "../firebase";
 import { useLanguage, text } from "../i18n";
 import {
   parseStudioPublication,
@@ -29,6 +31,8 @@ import {
   type StudioPublication,
 } from "../../../../packages/domain/src/studio";
 import PublishedChallengeWorkspace from "../features/workspace/PublishedChallengeWorkspace";
+import PublishedDsaReader from "../features/workspace/PublishedDsaReader";
+import { parseDsaPublication } from "../../../../packages/domain/src/studio-dsa";
 import ContentView, { contentPath } from "./ContentView";
 import "./studio.css";
 export function PublishedRoute({
@@ -46,6 +50,8 @@ export function PublishedRoute({
       params.projectSlug ??
       "";
   if (reservedStudioSlugs.has(slug)) return <>{fallback}</>;
+  if (kind === "challenge") return <PublishedDsaReader key={slug} slug={slug}
+    absent={<PublicationReader kind={kind} slug={slug} fallback={fallback}/>}/>;
   return (
     <PublicationReader
       key={`${kind}-${slug}`}
@@ -76,23 +82,33 @@ function PublicationReader({
     [invalid, setInvalid] = useState(false),
     [failed, setFailed] = useState(false),
     [retry, setRetry] = useState(0);
+  const [dsaVersion, setDsaVersion] = useState<{ key: string; slug: string; revision: string }>();
   useEffect(() => {
     let alive = true;
     setValue(undefined);
     setFailed(false);
     setInvalid(false);
+    setDsaVersion(undefined);
     const key =
       versionKey ?? publicationKey({ kind: kind!, slug: slug!, locale: lang });
     if (!/^[a-zA-Z0-9-]{1,200}$/.test(key)) {
       setValue(null);
       return;
     }
-    void getDocFromServer(
-      doc(db, versionKey ? "publicStudioVersions" : "publicStudioContent", key),
-    )
+    // Immutable version reads are server-only REST, without a persistent Listen channel.
+    const read = versionKey
+      ? getImmutableDoc(liteDoc(litePublicDb, "publicStudioVersions", key))
+      : getDocFromServer(doc(db, "publicStudioContent", key));
+    void read
       .then((s) => {
         if (!alive) return;
         try {
+          const raw = s.exists() ? s.data() : undefined;
+          if (versionKey && raw?.input?.format === "studio-dsa-bound-v1") {
+            const published = parseDsaPublication(raw, versionKey);
+            setDsaVersion({key:versionKey,slug:published.input.binding.slug,revision:published.input.binding.revision});
+            return;
+          }
           setValue(
             s.exists()
               ? parseStudioPublication(
@@ -113,6 +129,8 @@ function PublicationReader({
       alive = false;
     };
   }, [kind, slug, versionKey, lang, retry]);
+  if (versionKey && dsaVersion?.key === versionKey) return <PublishedDsaReader
+    key={versionKey} slug={dsaVersion.slug} revision={dsaVersion.revision} versionKey={versionKey}/>;
   if (invalid)
     return (
       <section className="narrow">
@@ -141,7 +159,7 @@ function PublicationReader({
     );
   if (value === undefined)
     return (
-      <p role="status">{t(text("Đang tải nội dung…", "Loading content…"))}</p>
+      <LoadingState variant="page" label={t(text("Đang tải nội dung…", "Loading content…"))} />
     );
   if (!value)
     return (
@@ -315,9 +333,6 @@ export function PublishedCatalogLinks({
       ) : (
         <h2>{t(text("Nội dung mới", "New content"))}</h2>
       )}
-      {embedded && busy && !failed && (
-        <p role="status">{t(text("Đang tải danh sách…", "Loading list…"))}</p>
-      )}
       {embedded && !busy && !failed && !invalid && !items.length && !more && (
         <p role="status">
           {t(
@@ -366,15 +381,17 @@ export function PublishedCatalogLinks({
           </button>
         </p>
       )}
-      <div className="studio-catalog">
-        {items.map((r) => (
-          <Link className="studio-panel" key={r.id} to={contentPath(r.input)}>
-            <strong>{r.input.title}</strong>
-            <p>{r.input.outcome}</p>
-            <small>{r.input.track}</small>
-          </Link>
-        ))}
-      </div>
+      <LoadingRegion loading={busy && !failed} label={text("Đang tải danh sách…", "Loading list…")}>
+        <div className="studio-catalog">
+          {items.map((r) => (
+            <Link className="studio-panel" key={r.id} to={contentPath(r.input)}>
+              <strong>{r.input.title}</strong>
+              <p>{r.input.outcome}</p>
+              <small>{r.input.track}</small>
+            </Link>
+          ))}
+        </div>
+      </LoadingRegion>
       {more && failed !== "more" && (
         <button disabled={busy} onClick={() => void next()}>
           {t(text("Xem thêm", "Show more"))}

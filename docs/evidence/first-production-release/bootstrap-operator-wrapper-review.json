@@ -1,0 +1,37 @@
+{
+  "observedAt": "2026-10-15T01:15:53.615889+00:00",
+  "status": "SCOPED_SOURCE_INDEPENDENT_WRAPPERS_PASS_INTEGRATION_PENDING",
+  "approvalPlanSha256": "79bb90d3ac5cbb31ba7f849433279fa97522b145123fb9b2f6cc74d29e4c8b5b",
+  "approvalReceiptSha256": "b31dca93e9f624814fc4aac0d7fde3598fa20d4dd0d302b40d4645810f0c22f8",
+  "humanEvidence": {
+    "threadId": "01a13ad5-10ac-7082-a3c8-64cbd977d627",
+    "userMessageId": "01a13d17-9785-7230-bdb7-af8d8120ca90",
+    "questionId": "call_d03e3adc42124710b355f4aea93441f8",
+    "verifiedOriginalReply": true
+  },
+  "scripts": {
+    "/private/tmp/first-release-prepare-bootstrap-probe.py": "85b39578a18c6bb2f1aed28f2e7a3046a925d7e72cf2f5e28ce11a686c795bbf",
+    "/private/tmp/first-release-enable-bootstrap-probe.py": "2d02c8c7be3a04deeb15b643ba31d9724522d6770ad2fb7998d2bbff4b1bf119",
+    "/private/tmp/first-release-run-bootstrap-probe.py": "8e0cb9e8aecc7ac8b4d9eb05f121edddfda252fd857568232015b1269e01320e",
+    "/private/tmp/first-release-close-bootstrap-probe.py": "5b41c955e3857b03a703be8ccef8236c442695887f2fa3f24d1e255db2329feb"
+  },
+  "review": "INDEPENDENT_BOUNDED_REVIEW_SCOPED_PASS",
+  "preparationDefault": "INERT_ZERO_CREDENTIAL_READS_ZERO_PROVIDER_CALLS",
+  "priorHoldsMicroUsd": 400000,
+  "newMaximumHoldMicroUsd": 100000,
+  "maximumVMs": 1,
+  "maximumSTARTs": 1,
+  "learnerInput": false,
+  "runtimeProductionChange": false,
+  "paidEntry": "NOT_RUN_PENDING_FROZEN_BACKEND_HANDOFF",
+  "remainingIntegrationChecks": [
+    "Genuine same-realm SDK pin and sealed inputs",
+    "Canonical profile/purpose/schema derivation equality",
+    "Atomic exact-once approval consumption",
+    "Shared monotonic deadlines plus actual request counters",
+    "Fixed root guard and owned cgroup creation-witness cleanup",
+    "No input/learner/QUALIFIED writes",
+    "Exact provider/phase/slot/financial readback after one case"
+  ],
+  "productionReadiness": "NOT_READY"
+}

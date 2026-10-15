@@ -1,0 +1,1876 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/private/tmp/ai-builder-project-identity-runtime/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "identity-browser.cjs",
+      "--grep",
+      "identity "
+    ],
+    "configFile": "/private/tmp/ai-builder-project-identity-runtime/identity-browser.cjs",
+    "rootDir": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/ai-builder-project-identity/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "studio-hardening.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-project-identity/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "studio-hardening.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-project-identity/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "studio-hardening.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/private/tmp/ai-builder-project-identity/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "studio-hardening.spec.ts",
+      "file": "studio-hardening.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "identity long publication keys keep both projects separate through begin save and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10531,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:10:25.108Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-2c735d0b642fbd9856d3",
+          "file": "studio-hardening.spec.ts",
+          "line": 1395,
+          "column": 5
+        },
+        {
+          "title": "identity matching legacy work retains progress submissions and key at320px in English",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1378,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1451:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1451:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:10:36.877Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--87dd3--and-key-at320px-in-English-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--87dd3--and-key-at320px-in-English-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-0adef7d9fdcb2249b65c",
+          "file": "studio-hardening.spec.ts",
+          "line": 1446,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched legacy work remains untouched while selected project starts separately",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1385,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1501:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1501:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:10:38.765Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--69f21-d-project-starts-separately-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--69f21-d-project-starts-separately-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-f8d94d8be3967d34ca1a",
+          "file": "studio-hardening.spec.ts",
+          "line": 1496,
+          "column": 5
+        },
+        {
+          "title": "identity wrong canonical version fails closed without a legacy fallback or editable work",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1002,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1533:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1533:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:10:40.891Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--5ca2e-y-fallback-or-editable-work-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--5ca2e-y-fallback-or-editable-work-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-b77713165138f8a3b391",
+          "file": "studio-hardening.spec.ts",
+          "line": 1529,
+          "column": 5
+        },
+        {
+          "title": "identity canonical lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2523,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:10:42.644Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-919197a7832f1a8e69af",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity legacy lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2500,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:10:45.440Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-c6ea49ffbb9df5afff64",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity late publication lookup cannot replace the selected project",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1344,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1616:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1616:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:10:47.947Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--7ba1c-eplace-the-selected-project-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--7ba1c-eplace-the-selected-project-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-1f4b16a1844536a7f663",
+          "file": "studio-hardening.spec.ts",
+          "line": 1612,
+          "column": 5
+        },
+        {
+          "title": "identity account change ignores the old owner's delayed work and reads only current own work",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1415,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1664:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1664:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:10:49.763Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--81ce7-reads-only-current-own-work-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--81ce7-reads-only-current-own-work-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-79bb8e6b28c6bd010e64",
+          "file": "studio-hardening.spec.ts",
+          "line": 1660,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched refreshed work removes actions and retry restores verified data",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1355,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1730:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1730:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:10:51.921Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--d139d-etry-restores-verified-data-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--d139d-etry-restores-verified-data-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-60b449a793ee9c98a215",
+          "file": "studio-hardening.spec.ts",
+          "line": 1726,
+          "column": 5
+        },
+        {
+          "title": "identity canceled language change keeps the draft without another lookup",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1382,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1769:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1769:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:10:54.035Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--14130-raft-without-another-lookup-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--14130-raft-without-another-lookup-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-36560c778c0d36b483f6",
+          "file": "studio-hardening.spec.ts",
+          "line": 1765,
+          "column": 5
+        },
+        {
+          "title": "identity long publication keys keep both projects separate through begin save and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6338,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:10:56.171Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-7fa4e8c73783561c82d9",
+          "file": "studio-hardening.spec.ts",
+          "line": 1395,
+          "column": 5
+        },
+        {
+          "title": "identity matching legacy work retains progress submissions and key at320px in English",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1577,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1451:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1451:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:04.079Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--87dd3--and-key-at320px-in-English-firefox/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--87dd3--and-key-at320px-in-English-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-c78825349db1caa26bc2",
+          "file": "studio-hardening.spec.ts",
+          "line": 1446,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched legacy work remains untouched while selected project starts separately",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2343,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1501:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1501:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:06.335Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--69f21-d-project-starts-separately-firefox/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--69f21-d-project-starts-separately-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-057b926bfb35079bb2a0",
+          "file": "studio-hardening.spec.ts",
+          "line": 1496,
+          "column": 5
+        },
+        {
+          "title": "identity wrong canonical version fails closed without a legacy fallback or editable work",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2343,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1533:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1533:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:10.074Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--5ca2e-y-fallback-or-editable-work-firefox/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--5ca2e-y-fallback-or-editable-work-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-55b4901a0fe44a3c0436",
+          "file": "studio-hardening.spec.ts",
+          "line": 1529,
+          "column": 5
+        },
+        {
+          "title": "identity canonical lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2634,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:13.818Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-c36c7caf4d02a3811c75",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity legacy lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1868,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:17.184Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-75e0107ff52526ac6217",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity late publication lookup cannot replace the selected project",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1561,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1616:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1616:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:19.058Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--7ba1c-eplace-the-selected-project-firefox/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--7ba1c-eplace-the-selected-project-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-49d0edd3cca539d1d486",
+          "file": "studio-hardening.spec.ts",
+          "line": 1612,
+          "column": 5
+        },
+        {
+          "title": "identity account change ignores the old owner's delayed work and reads only current own work",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2245,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1664:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1664:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:21.258Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--81ce7-reads-only-current-own-work-firefox/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--81ce7-reads-only-current-own-work-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-f182d89ff8efa48b4708",
+          "file": "studio-hardening.spec.ts",
+          "line": 1660,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched refreshed work removes actions and retry restores verified data",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1783,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1730:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1730:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:24.906Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--d139d-etry-restores-verified-data-firefox/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--d139d-etry-restores-verified-data-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-b1ada2d928f2716ed1f4",
+          "file": "studio-hardening.spec.ts",
+          "line": 1726,
+          "column": 5
+        },
+        {
+          "title": "identity canceled language change keeps the draft without another lookup",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1766,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1769:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1769:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:28.067Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--14130-raft-without-another-lookup-firefox/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--14130-raft-without-another-lookup-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-9c4ee1acb09093510d1f",
+          "file": "studio-hardening.spec.ts",
+          "line": 1765,
+          "column": 5
+        },
+        {
+          "title": "identity long publication keys keep both projects separate through begin save and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6936,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:31.252Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-9a0bbe49edf597202253",
+          "file": "studio-hardening.spec.ts",
+          "line": 1395,
+          "column": 5
+        },
+        {
+          "title": "identity matching legacy work retains progress submissions and key at320px in English",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1517,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1451:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1451:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:39.217Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--87dd3--and-key-at320px-in-English-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--87dd3--and-key-at320px-in-English-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-c6743b33561b8987a6ef",
+          "file": "studio-hardening.spec.ts",
+          "line": 1446,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched legacy work remains untouched while selected project starts separately",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1596,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1501:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1501:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:41.210Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--69f21-d-project-starts-separately-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--69f21-d-project-starts-separately-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-600e3f76814e136d3dbb",
+          "file": "studio-hardening.spec.ts",
+          "line": 1496,
+          "column": 5
+        },
+        {
+          "title": "identity wrong canonical version fails closed without a legacy fallback or editable work",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1627,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1533:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1533:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:43.641Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--5ca2e-y-fallback-or-editable-work-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--5ca2e-y-fallback-or-editable-work-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-d464806724808a74feaa",
+          "file": "studio-hardening.spec.ts",
+          "line": 1529,
+          "column": 5
+        },
+        {
+          "title": "identity canonical lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:46.086Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-43468a287f27c6ff392a",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity legacy lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2669,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:49.208Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-767982af8c709f47f77d",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity late publication lookup cannot replace the selected project",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1481,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1616:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1616:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:51.883Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--7ba1c-eplace-the-selected-project-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--7ba1c-eplace-the-selected-project-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-550e12abb857db890328",
+          "file": "studio-hardening.spec.ts",
+          "line": 1612,
+          "column": 5
+        },
+        {
+          "title": "identity account change ignores the old owner's delayed work and reads only current own work",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1682,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1664:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1664:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:53.831Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--81ce7-reads-only-current-own-work-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--81ce7-reads-only-current-own-work-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-8f0d4359a9308f073c5a",
+          "file": "studio-hardening.spec.ts",
+          "line": 1660,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched refreshed work removes actions and retry restores verified data",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1656,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1730:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1730:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:56.437Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--d139d-etry-restores-verified-data-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--d139d-etry-restores-verified-data-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-01c7083b081ab32a24bc",
+          "file": "studio-hardening.spec.ts",
+          "line": 1726,
+          "column": 5
+        },
+        {
+          "title": "identity canceled language change keeps the draft without another lookup",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 20,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1603,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1769:3",
+                    "location": {
+                      "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                      "column": 23,
+                      "line": 1324
+                    },
+                    "snippet": "  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                        "column": 23,
+                        "line": 1324
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  1322 |     },\n  1323 |   );\n> 1324 |   expect(response.ok).toBe(true);\n       |                       ^\n  1325 |   const body = await response.json();\n  1326 |   expect(body.error).toBeUndefined();\n  1327 |   return body.result;\n    at identityCommand (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1324:23)\n    at seedIdentityWork (/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1334:3)\n    at /private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts:1769:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T15:11:58.946Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--14130-raft-without-another-lookup-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-project-identity/browser-artifacts/studio-hardening-identity--14130-raft-without-another-lookup-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e/studio-hardening.spec.ts",
+                    "column": 23,
+                    "line": 1324
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-790428dccf76f6bf5587",
+          "file": "studio-hardening.spec.ts",
+          "line": 1765,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T15:10:24.170Z",
+    "duration": 96771.889,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 21,
+    "flaky": 0
+  }
+}

@@ -16,7 +16,7 @@ const done=(time:number,value:Encoded,state:"fulfilled"|"rejected"="fulfilled"):
 const it=(label:string,value:Encoded,done=false):E=>({tag:"iterator",label,value,done});
 const proto=():E[]=>[{tag:"descriptor",label:"prototype",exists:true,enumerable:false,configurable:true,writable:true},check("only-named-prototype")];
 const table: Record<string,E[]> = Object.create(null) as Record<string,E[]>;
-function put(n:number,o:number,trace:E[]):void { const id=`dsa-${n}-v1/public/${o}`; if(table[id]) throw Error("DUPLICATE_PUBLIC_EXPECTATION"); table[id]=trace; }
+function put(n:number,o:number,trace:E[]):void { const revision=n===434||n===443?2:1; const id=`dsa-${n}-v${revision}/public/${o}`; if(table[id]) throw Error("DUPLICATE_PUBLIC_EXPECTATION"); table[id]=trace; }
 put(421,0,[control("make"),ret("r0",S("Hello World"))]);
 put(421,1,[control("make"),ret("r0",S("Hello World"))]);
 put(421,2,[control("make"),ret("r0",S("Hello World")),ret("r1",S("Hello World"))]);
@@ -128,7 +128,7 @@ const answers:Record<string,Outcome[]>={
  "447/0":[answer(S("shared"))],"447/1":[answer(S("A")),answer(S("B")),answer(S("A")),answer(S("C"))],"447/2":[thrown],
 };
 for(const [id,trace] of Object.entries(table)){
- const match=/^dsa-(\d+)-v1\/public\/(\d)$/.exec(id);if(!match)throw Error("INVALID_EXPECTATION_ID");
+ const match=/^dsa-(\d+)-v[12]\/public\/(\d)$/.exec(id);if(!match)throw Error("INVALID_EXPECTATION_ID");
  const outcomes=answers[`${match[1]}/${match[2]}`]??[];let at=0;const full:E[]=[];
  for(let i=0;i<trace.length;i++){
   const event=trace[i]!;full.push(event);if(event.tag!=="callback")continue;

@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-10-14T20:17:35.042854+00:00",
+  "scope": "CI integration only: exact five existing emulator fields; production branch untouched",
+  "status": "SOURCE_CONSUMER_CONTRACT_PASSED",
+  "files": {
+    "apps/web/src/firebase.ts": "e507a6e33e8d57e0f7234102558ecd282a0f435938eebe2e3903a430dc9983e5",
+    "config/production-config-contract.json": "813901fa324066df8f51c90698f47021dccbd23728adc3043770b06eaeb748d1"
+  },
+  "declaredAdditionalConsumers": {
+    "functions/src/dsa-callables.ts": [
+      "FUNCTIONS_EMULATOR"
+    ],
+    "functions/src/learner-access.ts": [
+      "LEARNER_PROGRESS_ACCESS_MODE"
+    ]
+  },
+  "localFieldsAddedToProductionConfig": false,
+  "wholeEnvAliasRemoved": true,
+  "rootTypecheck": "PASSED",
+  "emulatorHelperTests": 15,
+  "productionConfigDigestRebound": false,
+  "providerDeploy": false
+}

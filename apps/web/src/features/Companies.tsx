@@ -1,6 +1,8 @@
+import { LoadingRegion } from "../components/LoadingRegion";
 import CompanyLogo from "./community/CompanyLogo";
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { LocaleLink as Link } from "../seo/LocaleLink";
 import { useLanguage, text } from "../i18n";
 import type { Company } from "../../../../packages/contracts/src/community";
 import { loadCompanies } from "./community/api";
@@ -110,16 +112,6 @@ export default function Companies() {
             }
             retry={() => void load()}
           />
-          {loading && !companies.length && (
-            <div className="community-directory-loading" role="status">
-              <p className="sr-only">
-                {t(text("Đang tải công ty…", "Loading companies…"))}
-              </p>
-              <span aria-hidden="true" />
-              <span aria-hidden="true" />
-              <span aria-hidden="true" />
-            </div>
-          )}
           {!loading && !error && !shown.length && (
             <div className="community-empty">
               <Icon name="building" />
@@ -148,40 +140,42 @@ export default function Companies() {
               )}
             </div>
           )}
-          <div className="community-company-list">
-            {shown.map((c) => (
-              <Link
-                key={c.id}
-                className="community-company-card"
-                to={`/companies/${c.id}`}
-              >
-                <CompanyLogo path={c.logoPath} name={c.name} company={c} />
-                <div>
-                  <h2>{c.name}</h2>
-                  <p>
-                    {t(companyIndustryLabel(c.industry))} ·{" "}
-                    {c.country === "VN"
-                      ? t(text("Việt Nam", "Vietnam"))
-                      : t(text("Hoa Kỳ", "United States"))}
-                  </p>
-                  <small>
-                    {t(
-                      c.source === "OFFICIAL_DIRECTORY"
-                        ? text(
-                            "Thông tin từ nguồn chính thức",
-                            "Official company information",
-                          )
-                        : text(
-                            "Thông tin từ đề xuất cộng đồng",
-                            "Community-suggested information",
-                          ),
-                    )}
-                  </small>
-                </div>
-                <Icon name="arrow" />
-              </Link>
-            ))}
-          </div>
+          <LoadingRegion loading={loading && !error} label={text("Đang tải công ty…", "Loading companies…")}>
+            <div className="community-company-list">
+              {shown.map((c) => (
+                <Link
+                  key={c.id}
+                  className="community-company-card"
+                  to={`/companies/${c.id}`}
+                >
+                  <CompanyLogo path={c.logoPath} name={c.name} company={c} />
+                  <div>
+                    <h2>{c.name}</h2>
+                    <p>
+                      {t(companyIndustryLabel(c.industry))} ·{" "}
+                      {c.country === "VN"
+                        ? t(text("Việt Nam", "Vietnam"))
+                        : t(text("Hoa Kỳ", "United States"))}
+                    </p>
+                    <small>
+                      {t(
+                        c.source === "OFFICIAL_DIRECTORY"
+                          ? text(
+                              "Thông tin từ nguồn chính thức",
+                              "Official company information",
+                            )
+                          : text(
+                              "Thông tin từ đề xuất cộng đồng",
+                              "Community-suggested information",
+                            ),
+                      )}
+                    </small>
+                  </div>
+                  <Icon name="arrow" />
+                </Link>
+              ))}
+            </div>
+          </LoadingRegion>
           {more && (
             <button
               disabled={loading}

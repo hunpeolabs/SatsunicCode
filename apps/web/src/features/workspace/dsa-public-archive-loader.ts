@@ -8,9 +8,20 @@ import {
 } from "../../../../../content/original/dsa/public-index-contract";
 import type { DsaPublicLoadError, DsaPublicLoadResult } from "./dsa-public-loader";
 
-// No historical source exists yet. Each future value must be a literal import of
-// its immutable public archive JSON, returning m.default. Never interpolate paths.
-export const PUBLIC_ARCHIVE_LOADERS: Partial<Readonly<Record<DsaArchiveChunk, () => Promise<unknown>>>> = Object.freeze({});
+// Literal imports preserve immutable historical bindings without accepting runtime paths.
+export const PUBLIC_ARCHIVE_LOADERS: Partial<Readonly<Record<DsaArchiveChunk, () => Promise<unknown>>>> = Object.freeze({
+  "archive:dsa-005-v1": () => import("../../../../../content/original/dsa/archive/dsa-005-v1.json").then(m => m.default),
+  "archive:dsa-017-v1": () => import("../../../../../content/original/dsa/archive/dsa-017-v1.json").then(m => m.default),
+  "archive:dsa-276-v1": () => import("../../../../../content/original/dsa/archive/dsa-276-v1.json").then(m => m.default),
+  "archive:dsa-280-v1": () => import("../../../../../content/original/dsa/archive/dsa-280-v1.json").then(m => m.default),
+  "archive:dsa-281-v1": () => import("../../../../../content/original/dsa/archive/dsa-281-v1.json").then(m => m.default),
+  "archive:dsa-284-v1": () => import("../../../../../content/original/dsa/archive/dsa-284-v1.json").then(m => m.default),
+  "archive:dsa-291-v1": () => import("../../../../../content/original/dsa/archive/dsa-291-v1.json").then(m => m.default),
+  "archive:dsa-294-v1": () => import("../../../../../content/original/dsa/archive/dsa-294-v1.json").then(m => m.default),
+  "archive:dsa-329-v1": () => import("../../../../../content/original/dsa/archive/dsa-329-v1.json").then(m => m.default),
+  "archive:dsa-434-v1": () => import("../../../../../content/original/dsa/archive/dsa-434-v1.json").then(m => m.default),
+  "archive:dsa-443-v1": () => import("../../../../../content/original/dsa/archive/dsa-443-v1.json").then(m => m.default),
+});
 const sameBinding = (a: DsaReaderBinding, b: DsaReaderBinding) =>
   a.slug === b.slug && a.revision === b.revision && a.interface === b.interface &&
   a.hashFormat === b.hashFormat && a.publicArtifactHash === b.publicArtifactHash;

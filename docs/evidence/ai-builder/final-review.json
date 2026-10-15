@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-v1",
+  "status": "PASSED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Map only; About/experience and List removed; direct Claude Code/Codex choice; original bilingual 01–04, honest 05–14 outlines, legacy projects retained. Four criteria verified.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/candidate.json",
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/product-content-review.md",
+        "docs/evidence/ai-builder/quality-review.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Known stage whitelist, escaped static text, official HTTPS origins, safe external links; no new network AI execution, persistence, dependencies, secret or personal data access. Protected rules/store unchanged.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/candidate.json",
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/product-content-review.md",
+        "docs/evidence/ai-builder/quality-review.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Root compiler, 26 focused units, seven-file formatter and web build pass. Lazy course boundary; typed domain/content; local viewport preserves protected DSA implementation and verified gesture cleanup.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/candidate.json",
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/product-content-review.md",
+        "docs/evidence/ai-builder/quality-review.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Invalid/deep links, no results/recovery, loaded-offline, clipboard rejection/deferred resolution, history navigation, node-drag cancellation, all-stage keyboard reveal and reset pass across three engines.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/candidate.json",
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/product-content-review.md",
+        "docs/evidence/ai-builder/quality-review.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Native dialog cleanup restores overflow/scroll and explicit initiating focus, with guarded next-frame WebKit recovery and cancellation on unmount/new modal. Clipboard feedback invalidates on context changes; no unsafe retry.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/candidate.json",
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/product-content-review.md",
+        "docs/evidence/ai-builder/quality-review.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Assessment passed for local handoff only: production NOT_READY; no deploy authorized or performed. Dirty worktree, post-hoc DISCOVER ledger, no separate reviewer agent, provider/live/private-project and physical-device checks absent.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/candidate.json",
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/product-content-review.md",
+        "docs/evidence/ai-builder/quality-review.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Map-only follows explicit user direction. Feature-local gesture adapter duplicates retained DSA handlers to avoid modifying the protected shared hook, but shares zoom math. 05–14 are outlines; progress is session-only; no runnable Helpdesk, grading or certificates.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/candidate.json",
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/product-content-review.md",
+        "docs/evidence/ai-builder/quality-review.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "AB-contrast",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "accessibility",
+      "location": "AiBuilderRoadmap.css",
+      "summary": "Accent-on-tint initially measured 4.41:1.",
+      "resolution": "Scoped darker token mixture; all 48 final main/dialog axe scans pass.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/browser-results.json"
+      ]
+    },
+    {
+      "id": "AB-copy",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "async-state",
+      "location": "AiBuilderRoadmap.tsx:copyPrompt",
+      "summary": "An old clipboard result could show success for a new context.",
+      "resolution": "Operation IDs invalidate on stage, tool, locale, tab or unmount; delayed-copy regression passes.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/browser-results.json"
+      ]
+    },
+    {
+      "id": "AB-density",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "product-content",
+      "location": "AiBuilderRoadmap + pilot.ts",
+      "summary": "Overview and Vietnamese copy were too verbose.",
+      "resolution": "Remove hero/About/experience/List per latest request; natural concise VI and all eight product principles verified.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/browser-results.json"
+      ]
+    },
+    {
+      "id": "AB-type",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "type-safety",
+      "location": "ai-builder.spec.ts",
+      "summary": "CDP event type was too broad.",
+      "resolution": "Use exact supported touch event union; root compiler passes.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/browser-results.json"
+      ]
+    },
+    {
+      "id": "AB-trigger-focus",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "focus-management",
+      "location": "AiBuilderRoadmap.tsx:open",
+      "summary": "Safari mouse focus was an unreliable opener.",
+      "resolution": "Store initiating event.currentTarget explicitly; focus-restoration browser assertions pass.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/browser-results.json"
+      ]
+    },
+    {
+      "id": "AB-tool-popup",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "visual-design",
+      "location": "AiBuilderRoadmap.tsx:.ab-tools",
+      "summary": "Native Tool popup was offset and inconsistent.",
+      "resolution": "Two equal-column direct buttons, minimum 44px height, named group and pressed state; Claude/Codex prompt switching passes every matrix entry.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/browser-results.json"
+      ]
+    },
+    {
+      "id": "AB-map-focus",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "keyboard-accessibility",
+      "location": "BuilderMap + AiBuilderViewport",
+      "summary": "Optional stage 13 remained fully clipped at 320px after List removal.",
+      "resolution": "Local focus panning reveals every node and preserves 72% zoom; all 14 keyboard stage journeys and reset pass in Chromium/Firefox/WebKit. Shared DSA hook unchanged.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/browser-results.json"
+      ]
+    },
+    {
+      "id": "AB-WebKit-close",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "focus-management",
+      "location": "AiBuilderRoadmap.tsx:dialog cleanup",
+      "summary": "Native history/dialog restoration could overwrite focus after close.",
+      "resolution": "Close only through controlled route cleanup; guarded next-frame recovery avoids overriding deliberate focus/new modal and cancels on unmount. Full final matrix passes.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/browser-results.json"
+      ]
+    },
+    {
+      "id": "AB-formatting-context",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "visual-layout",
+      "location": "AiBuilderRoadmap.css:.ab-map",
+      "summary": "Replacing hidden overflow with clip removed the formatting context and collapsed the child margin, shifting map title and height by 20px.",
+      "resolution": "display:flow-root restores the original formatting context; all 33 affected layout/gesture/keyboard/text scenarios pass on the final CSS candidate.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/browser-results.json"
+      ]
+    },
+    {
+      "id": "AB-focus-pointer",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "pointer-interaction",
+      "location": "AiBuilderRoadmap.tsx:BuilderMap",
+      "summary": "Automatic focus panning could also run on mouse-down and shift a pointer click.",
+      "resolution": "Only focus-visible keyboard focus may auto-pan; all three engines verify pointer focus keeps the viewport fixed, drag cancels modal activation, and the next click opens the stage.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/checks.json",
+        "docs/evidence/ai-builder/browser-results.json"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Filters retain the viewport; map controls and keyboard focus reveal offscreen matches, without auto-fit-to-results.",
+    "Existing >500 kB editor/Firebase build warnings; course is separately lazy loaded.",
+    "WebKit local Firestore stream access-control messages remain annotated; legacy/provider live-data transport not verified.",
+    "The local adapter duplicates protected DSA gesture handlers; later shared-hook changes require explicit coordinated review."
+  ],
+  "limitations": [
+    "Fresh serial review by implementation agent, no separate reviewer agent.",
+    "DEGRADED optional repository indexes; source/compiler/tests used.",
+    "Filters retain the viewport; panning/zoom controls and keyboard focus reveal offscreen matches. There is no automatic fit-to-results.",
+    "No physical hardware, full AT, provider execution, private legacy submission or deployment verification.",
+    "Token usage, actual billing and API-equivalent estimate are Unavailable."
+  ]
+}

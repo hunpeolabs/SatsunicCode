@@ -1,0 +1,126 @@
+{
+  "intelligence": "READY",
+  "unit": {
+    "files": 26,
+    "passed": 265
+  },
+  "roadmapRegression": {
+    "startTime": "2026-10-13T05:51:53.472Z",
+    "duration": 139137.42799999999,
+    "expected": 46,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "recovery": {
+    "startTime": "2026-10-13T06:00:26.962Z",
+    "duration": 22757.708,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "legacyUI": {
+    "startTime": "2026-10-13T05:55:58.977Z",
+    "duration": 12925.315,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "backendAndRules": {
+    "passed": 9,
+    "unselected": 19,
+    "environment": "isolated emulator addresses only"
+  },
+  "lab": {
+    "node": "v22.22.2",
+    "starter": {
+      "exit": 1,
+      "tests": 20,
+      "pass": 4,
+      "fail": 16
+    },
+    "reference": {
+      "exit": 0,
+      "tests": 20,
+      "pass": 20,
+      "fail": 0
+    },
+    "archive": {
+      "file": "mini-helpdesk-starter.zip",
+      "bytes": 12284,
+      "sha256": "584af3bc29b188d2a5156dcf19a2decc8a9cf1feb0451fb724d3aba0a7b43e29",
+      "referenceIncluded": false
+    },
+    "sourceHashes": {
+      "lab/README.md": "975e90b1bb82a5e0122384878f87626df8ffd45fca58a47214bdcb594c326826",
+      "lab/app.mjs": "43a180268b30117cd113213ff642afc1f658caeebbf8652d5dd9431ad12fa24e",
+      "lab/index.html": "cfea44bb574ccdb853c9a6f8493d6410389fbbd1c8eb6930f63af947b88d1db4",
+      "lab/model.mjs": "8c5bf70c0afb80762992fc76ce294c2352a5547fe7b9ccb94d97c5884c3da215",
+      "lab/server.mjs": "4b790a50390e06ca706674ec814575efa5e9956fb2f71ce95f1ca7498d46de53",
+      "lab/style.css": "32758b837510ed58a4d169bc87331c1a4b521c7ddbd27d0f77e862438a72b798",
+      "lab/tests/access.test.mjs": "179b8fb57df390292313c4325cef69746f5f20c52936cb0eefe9081c2bb8c9b5",
+      "lab/tests/build.test.mjs": "b2bfa879d53999966d995f975adc07206224d690cad501d7405502d8629f2249",
+      "lab/tests/operate.test.mjs": "089df3b3a10d4817525b406a08dafe5b25cb9c6d1caa46da70e6542806b7dd19",
+      "lab/tests/quality.test.mjs": "3b3c53545387b2a71b55c71f09b854e2c45e6c46fc0db270e7ddfa469350e61e",
+      "lab/tests/search.test.mjs": "25cfe9b73f5ff847d0eaad014d18fe637045376c5311f1fd38c6cfef09b99253",
+      "lab/tests/tools.test.mjs": "923b3c25ee251498071fd69703d67e73369ebedf74cfb2d9001f53cb313513ab"
+    },
+    "originalArchiveMatchesRebuilt": true
+  },
+  "compiledUI": {
+    "status": "PASSED",
+    "cases": [
+      {
+        "locale": "vi",
+        "width": 1280,
+        "status": "PASSED",
+        "blockedExternalRequests": 10
+      },
+      {
+        "locale": "vi",
+        "width": 320,
+        "status": "PASSED",
+        "blockedExternalRequests": 10
+      },
+      {
+        "locale": "en",
+        "width": 1280,
+        "status": "PASSED",
+        "blockedExternalRequests": 10
+      },
+      {
+        "locale": "en",
+        "width": 320,
+        "status": "PASSED",
+        "blockedExternalRequests": 10
+      }
+    ],
+    "limit": "Built artifact UI/recovery only. External requests blocked; no provider/backend proof."
+  },
+  "commands": [
+    {
+      "name": "frontend-and-tests-typecheck",
+      "exit": 0
+    },
+    {
+      "name": "backend-typecheck",
+      "exit": 0
+    },
+    {
+      "name": "scoped-format",
+      "exit": 0
+    },
+    {
+      "name": "identity-proposal",
+      "exit": 0
+    }
+  ],
+  "sourceChanged": [
+    "apps/web/src/features/Projects.tsx"
+  ],
+  "scopeLimit": "Local and selected-flow evidence; no live business writes or deployment",
+  "finalDecision": "BLOCKED",
+  "productionReadiness": "NOT_READY"
+}

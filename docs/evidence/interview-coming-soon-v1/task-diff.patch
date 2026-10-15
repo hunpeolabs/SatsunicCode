@@ -1,0 +1,101 @@
+diff --git a/tmp/interview-coming-soon-v1/SiteChrome.before.tsx b/apps/web/src/components/SiteChrome.tsx
+index 5893bb6..6f2c115 100644
+--- a/tmp/interview-coming-soon-v1/SiteChrome.before.tsx
++++ b/apps/web/src/components/SiteChrome.tsx
+@@ -7,7 +7,6 @@ import { Link, NavLink, useLocation } from "react-router-dom";
+ import { useLanguage, text } from "../i18n";
+ const links = [
+   ["/roadmaps", text("Lộ trình", "Roadmaps")],
+-  ["/practice", text("Luyện tập", "Practice")],
+   ["/projects", text("AI Builder", "AI Builder")],
+   ["/interview-board", text("Phỏng vấn", "Interviews")],
+ ] as const;
+@@ -24,7 +23,7 @@ export function SiteHeader({
+   const menuTrigger = useRef<HTMLButtonElement>(null);
+   const config = usePublicSiteConfig();
+   const primaryLinks = config
+-    ? config.navigation.map(
++    ? config.navigation.filter((n) => n.path !== "/practice").map(
+         (n) =>
+           [
+             n.path,
+@@ -113,11 +112,9 @@ export function SiteHeader({
+             <span className="nav-symbol" aria-hidden="true">
+               {to === "/roadmaps"
+                 ? "⌘"
+-                : to === "/practice"
+-                  ? "‹/›"
+-                  : to === "/projects"
+-                    ? "◇"
+-                    : "▱"}
++                : to === "/projects"
++                  ? "◇"
++                  : "▱"}
+             </span>
+             {t(label)}
+           </NavLink>
+@@ -283,7 +280,6 @@ export function SiteFooter() {
+           aria-label={t(text("Điều hướng cuối trang", "Footer navigation"))}
+         >
+           <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/roadmaps">{t(text("Lộ trình", "Roadmaps"))}</Link>
+-          <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/practice">{t(text("Luyện tập", "Practice"))}</Link>
+           <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/projects">{t(text("AI Builder", "AI Builder"))}</Link>
+           <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/interview-board">
+             {t(text("Phỏng vấn", "Interviews"))}
+
+diff --git a/tmp/interview-coming-soon-v1/LearnerStudio.before.tsx b/apps/web/src/studio/LearnerStudio.tsx
+index 89baede..5f811a7 100644
+--- a/tmp/interview-coming-soon-v1/LearnerStudio.before.tsx
++++ b/apps/web/src/studio/LearnerStudio.tsx
+@@ -1,7 +1,6 @@
+ import { useState } from "react";
+ import { useSession } from "../session";
+ import { Link, useSearchParams } from "react-router-dom";
+-import type { StudioCapabilities } from "../../../../packages/domain/src/studio-management";
+ import type { StudioPublication } from "../../../../packages/domain/src/studio";
+ import { useWords } from "./ui";
+ import {
+@@ -15,41 +14,11 @@ import {
+ } from "./components/Management";
+ import { useUnsaved } from "./components/useUnsaved";
+ import GoogleAction from "../components/GoogleAction";
+-import StudioInterviews from "./StudioInterviews";
++import ComingSoon from "../components/ComingSoon";
+ import StudioSupport from "./StudioSupport";
+ import { OwnProjectLinks } from "../features/Projects";
+ export function InterviewWorkspace() {
+-  const user = useSession(),
+-    { w } = useWords();
+-  if (!user || user.isAnonymous)
+-    return (
+-      <section className="narrow">
+-        <h1>{w("Tài liệu phỏng vấn", "Interview materials")}</h1>
+-        <Link to="/account">{w("Đăng nhập để mở", "Sign in to continue")}</Link>
+-      </section>
+-    );
+-  return <InterviewGate key={user.uid} />;
+-}
+-function InterviewGate() {
+-  const { w } = useWords(),
+-    r = useResource<StudioCapabilities>("getStudioCapabilities", {});
+-  return (
+-    <section className="narrow studio-public">
+-      <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+-      {r.value?.management ? (
+-        <StudioInterviews management={r.value.management} reader />
+-      ) : (
+-        r.value && (
+-          <p>
+-            {w(
+-              "Bạn chưa có quyền đọc tài liệu phỏng vấn.",
+-              "You do not have access to interview materials.",
+-            )}
+-          </p>
+-        )
+-      )}
+-    </section>
+-  );
++  return <ComingSoon />;
+ }
+ export function RedeemAccess() {
+   const { w } = useWords(),

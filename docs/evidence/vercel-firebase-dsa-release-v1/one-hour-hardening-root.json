@@ -1,0 +1,81 @@
+{
+  "observedAt": "2026-10-15T01:17:21.994784+00:00",
+  "scope": "One-hour hardening interim snapshot; not final candidate",
+  "repositoryIntelligence": "DEGRADED stale index; bounded source and compiler checks",
+  "broadUnit": {
+    "startedAt": "2026-10-15T01:10:22.206214+00:00",
+    "completedAt": "2026-10-15T01:11:08.420198+00:00",
+    "exitCode": 1,
+    "inputCount": 541,
+    "changedInputs": [],
+    "excludedUnsealedBootstrap": true,
+    "snapshotOnlyNotReleaseFreeze": true,
+    "command": [
+      "node_modules/node/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--exclude",
+      "**/dsa-bootstrap-qualification.test.ts",
+      "--maxWorkers=2",
+      "--cache=false",
+      "--reporter=json",
+      "--outputFile=/private/tmp/feedcode-one-hour-root/unit.json"
+    ]
+  },
+  "broadUnitCounts": {
+    "total": 1999,
+    "passed": 1997,
+    "failed": 1,
+    "skipped": 1
+  },
+  "historyRepair": {
+    "sealMismatches": [],
+    "independentPassed": 12,
+    "failed": 0,
+    "testSha256": "984b7d6607e342143afc03364c32670f8d46381b3c10d195faecf1885eb8f698"
+  },
+  "sdkSourceAudit": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "typecheck": "Root and Functions both PASS on da76 source",
+  "productionReadiness": "NOT_READY",
+  "actualProviderProbe": "START_ACK_BUT_COMPLETION_UID_CGROUP_NOT_VERIFIED; STOP_ACK_AND_POSTREADBACK_CLOSED",
+  "memoryCandidates": "None",
+  "updatedAt": "2026-10-15T01:34:12.516567+00:00",
+  "broadPostFix": {
+    "startedAt": "2026-10-15T01:17:56.448505+00:00",
+    "completedAt": "2026-10-15T01:18:32.464084+00:00",
+    "exitCode": 0,
+    "inputCount": 549,
+    "changedInputs": [
+      "functions/runner/qualification-bootstrap-probe.py"
+    ],
+    "bootstrapSealSha256": "feb14432aadae554a154100042af428ffb99ff53bb6acff6515f78de1414c7ef",
+    "sealChanged": true,
+    "counts": {
+      "numTotalTests": 2021,
+      "numPassedTests": 2021,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "success": true
+    },
+    "productionEvidence": false
+  },
+  "finalDiagnosticAffectedTests": {
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "sourceSeal": "da76ac8253bd7c3ea1ce934aee4fa67bab152d7c2b93b72a27930da4958560f5"
+  },
+  "webBuild": {
+    "status": "PASSED_LOCAL_SNAPSHOT",
+    "seconds": 1.73,
+    "isolatedOutput": "/private/tmp/feedcode-one-hour-root/web-build",
+    "sourceInputs": 301,
+    "sourceDrift": [],
+    "warning": "Some minified chunks exceed500kB; no new bundle optimization scope introduced",
+    "productionConfigurationIdentity": "NOT_ESTABLISHED_BY_RAW_LOCAL_BUILD"
+  }
+}

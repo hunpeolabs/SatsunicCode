@@ -24,7 +24,7 @@ if (!endpoint || port > 65535 || port === 8080 ||
 let app: App, db: Firestore, coordinator: ExecutionCoordinator;
 let now: number, authority: BudgetAuthority, allocated: Map<string, DocumentReference>;
 const owner = "coordinator-owner";
-const authorityPath = "executionBudgetAuthority/modal-main";
+const authorityPath = "executionBudgetAuthority/runner-main";
 const monthPath = "executionBudgetMonths/2026-10";
 const policy = { problemRevision: "duplicate-check-v1" as const, language: "python" as const, testRevision: "tests-v1", runtimeRevision: "python-v1" };
 const limits = { concurrent: 2, daily: 4 };

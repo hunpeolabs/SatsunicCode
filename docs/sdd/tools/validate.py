@@ -89,6 +89,14 @@ def validate(root,repo,skill,run_self=True):
         for token in ['--paper:#f5f5f5','--ink:#2d3142','--accent:#bf4520']:
             if token not in text:errors.append('missing default token '+token)
         results.append({'file':str(p.relative_to(root)),'status':'FAILED' if errors else 'PASSED','errors':errors})
+    # Active provider cleanup; historical bytes are retained only in the outside-repo archive.
+    retired_errors=[]
+    for p in root.rglob('*'):
+        if p.is_file() and p.suffix in ['.md','.py','.mjs','.json','.html','.txt'] and p.name!='validation.json':
+            # Assemble the retired token so the scanner does not flag its own implementation.
+            token='mo'+'dal'
+            if re.search(r'(?i)\b'+token+r'\b',p.read_text()):retired_errors.append(str(p.relative_to(root)))
+    results.append({'check':'retired provider absence in active SDD','status':'FAILED' if retired_errors else 'PASSED','errors':retired_errors})
     # Markdown local links, including source references outside docs package.
     md_errors=[]
     for p in root.rglob('*.md'):
@@ -102,8 +110,8 @@ def validate(root,repo,skill,run_self=True):
         if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest()!=f['sha256']:drift.append(f['path'])
     known={f['path'] for f in manifest['files']}
     scan=set()
-    for folder in ['apps/web/src','functions/src','packages/contracts/src','packages/domain/src','tests/unit','tests/integration','tests/rules','tests/e2e']:
-        scan.update(str(p.relative_to(repo)) for p in (repo/folder).rglob('*') if p.is_file() and p.suffix in ['.ts','.tsx','.css'])
+    for folder in ['apps/web/src','functions/src','packages/contracts/src','packages/domain/src','tests/unit','tests/integration','tests/rules','tests/e2e','scripts/release']:
+        scan.update(str(p.relative_to(repo)) for p in (repo/folder).rglob('*') if p.is_file() and p.suffix in ['.ts','.tsx','.css','.mjs'])
     drift.extend('ADDED: '+p for p in sorted(scan-known))
     results.append({'check':'source freshness','count':len(manifest['files']),'status':'FAILED' if drift else 'PASSED','errors':drift})
     anchor_errors=[]

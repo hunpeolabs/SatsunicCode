@@ -1,0 +1,183 @@
+{
+  "task_id": "SATSCODE-RECAPTCHA-RISK-v1",
+  "at_utc": "2026-10-13T19:31:32.514832+00:00",
+  "scope": "Approved S1 LOCAL only",
+  "status": "S1_LOCAL_IMPLEMENTED_AND_VERIFIED",
+  "source": {
+    "apps/web/src/features/community/api.ts": "15dc45ab498ebb027aa5e7778d800f9294e64abda7c84c282a1154c692c6c1aa",
+    "functions/src/community.ts": "2facca9f0ac2b0bcfb3909ae055619cf96f28acc03df7b44704ff18f15fb0f88",
+    "apps/web/src/features/community/shared.tsx": "d658a341f0fcfa7d34bdc09b54d33cd830c744108532660c4eb66d3450180860",
+    "apps/web/src/features/community/Forms.tsx": "47e51f93e1ae97215ce2930be5f19ebb30384cd054e6f156df3ef1422b5d9b5e",
+    "apps/web/src/features/community/CompanyProfile.tsx": "983bba68d741bfd919b254222fb240a3c1115bbc17e4c9e4d6241619a797f9c1",
+    "apps/web/src/features/CompanyDetail.tsx": "7acd34d0a13746dabf005924bd1b0529b82dc39c27766a247b40b841bde8b554",
+    "apps/web/src/security/recaptcha.ts": "3792368ae9d225e50bdcbf4946385884faf402a7371370df7f46ada6f8e934f7",
+    "apps/web/src/security/VerificationHost.tsx": "825fd2ae307973c704fbeebe33538ed2c88ea60da6f46946182bb7b59dbe7d05",
+    "apps/web/src/security/VerificationHost.css": "a073cae6d40313779ea76426cf4141f7bd9fd1a91a8067fca5a2cbd1f62e4e40",
+    "functions/src/recaptcha.ts": "ecf0707f5a1891ba88d5eedd0f0e31644dfd8d9f455f246b2e4281c48004d59d",
+    "functions/src/protection.ts": "0906ca7e815ac3e03a9beaddf4036b7a6890b44cbab60d047246104220fa4231",
+    "packages/contracts/src/protection.ts": "c3714faf22b6c892037755c1b03acc64aec2e9a8996095683d4a43db43e2b2a0",
+    "tests/unit/recaptcha.test.ts": "53e27052ac2fdf144f264d99632e680a21128f9ae7c4d9660318a42a8833748f",
+    "tests/integration/recaptcha.test.ts": "8cc72c785cf2afe1e259e123e0dfae0bc5265c8a1e91ebab48c45c383b3fea2e",
+    "tests/e2e/recaptcha.spec.ts": "898c44cff31e032c51853ed0ad503c0165d34112c113249550778ec42be1e855"
+  },
+  "repository_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "human_s1_sequencing_approval": true,
+  "unit": {
+    "root_focused": 73,
+    "passed": 73,
+    "failed": 0
+  },
+  "backend": {
+    "passed": 13,
+    "kind": "Direct handler + private Firestore/Storage; provider mocked; HTTP callable gateway excluded"
+  },
+  "browser": {
+    "main_current_candidate": {
+      "passed": 48,
+      "engines": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0
+    },
+    "supplemental": {
+      "C1": "PASS content-cycle1",
+      "C2": "PASS content-cycle3",
+      "C3": "PASS content-cycle1",
+      "C4": "PASS content-cycle2"
+    },
+    "blur_diagnostics": "WebKit headed/headless completed; actual native blur NOT_VERIFIED, Chromium rendered blur verified"
+  },
+  "compilation": {
+    "own_root_web_build": "PASS",
+    "own_functions_tmp_build": "PASS",
+    "latest_shared_receipt": "profile-progress-offline-read-v3-checks.json",
+    "latest_shared_inputs_verified": 396,
+    "latest_shared_drift": 0,
+    "global_units_passed": 1286,
+    "web_functions_noemit": "PASS",
+    "tmp_web_build": "PASS"
+  },
+  "provider_calls_this_s1_loop": 0,
+  "reserved_s0_ledger_unchanged": 27,
+  "budget_authority_usd_month": 5,
+  "installed_google_hard_cap": false,
+  "new_cloud_project": false,
+  "production": "NOT_READY; default-off; not deployed or activated",
+  "production_gates": [
+    "Integrated real Google lifecycle: cancel, expiration, errors, App Check coexistence and actual callable HTTP/business flow.",
+    "Native Safari/iOS/mobile and actual rendered blur: WebKit captures (headed and headless) are unblurred despite computed blur(3px); Chromium captured blur is verified. Do not infer native Safari success or a confirmed production CSS defect from capture alone.",
+    "Real assistive technology, Google audio challenge and native 200% zoom.",
+    "Observe-mode calibration of false positives, challenge frequency, latency and provisional threshold before enforcement.",
+    "Global financial admission across satsuniccode/satsunicgo, current shared usage and spend guard proving USD5/month; per-project1000 counter is not a global Google hard cap.",
+    "Production TTL/retention, monitoring, rollout/rollback and owner launch approval."
+  ],
+  "token_usage": "Unavailable",
+  "actual_billed_amount": "Unavailable",
+  "memory_candidates": "None",
+  "evidence": {
+    "root-cpu-results.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/root-cpu-results.json",
+      "sha256": "f39f29d61bfff6dce0b306c2416c5d0e7baa9eb546cf0fef59199927a429daf5"
+    },
+    "root-unit.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/root-unit.json",
+      "sha256": "3d2892068a645389656cc2d486698bd910fb49e16f127b70db808958652d8acc"
+    },
+    "private-integration-cycle2.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/private-integration-cycle2.json",
+      "sha256": "04b986f95e3329312d81b264ece972b9ae626c92f6d3100001e33878f52d78e3"
+    },
+    "private-browser-cycle2-full.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/private-browser-cycle2-full.json",
+      "sha256": "37e66616ba2d669610e8809021e00a93566b6a6185f63cd3a07255346ddc725a"
+    },
+    "content-cycle1.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-cycle1.json",
+      "sha256": "2ff8b25920612fa51c2fc099796ee550cd231b62edb835d870a011ee89f39ba4"
+    },
+    "content-cycle2.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-cycle2.json",
+      "sha256": "b8c653e2a55750156e6506f27518f1db859f481a56e01490d9ff8441ac6dfa97"
+    },
+    "content-cycle3.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-cycle3.json",
+      "sha256": "7f827c96bc24dba088c4e58c51ac3149c38c8ae50866e0fef307dcc9820c0994"
+    },
+    "content-cycle1-cleanup.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-cycle1-cleanup.json",
+      "sha256": "ddf96c4971ff190afd7f88022d72491429cfed64beed52986e98a1296397df3a"
+    },
+    "content-cycle2-cleanup.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-cycle2-cleanup.json",
+      "sha256": "5e8bec84746b4426d336a2ff8192f13c5432d86f756ee88ad0086270940cf9da"
+    },
+    "content-cycle3-cleanup.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-cycle3-cleanup.json",
+      "sha256": "008d4860d463598e2b2439aa577b7fabfadfa036514485ac65ff5a8f79d1e898"
+    },
+    "content-address-label-en.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-address-label-en.json",
+      "sha256": "974345c304e36fb2a73b6469272ef588a95f295df7a1072cd75afa393e25ed84"
+    },
+    "content-address-label-vi.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-address-label-vi.json",
+      "sha256": "520e6c4ac0722c1180c18b0372f472ea91439752147acff4e0f8a1cc99ae22e1"
+    },
+    "blur-diagnostic.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/blur-diagnostic.json",
+      "sha256": "433f3932d38584250cd725103f82d3188f5a13b1e2de0676e258c1714dfacc0c"
+    },
+    "blur-headed-diagnostic.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/blur-headed-diagnostic.json",
+      "sha256": "433f3932d38584250cd725103f82d3188f5a13b1e2de0676e258c1714dfacc0c"
+    },
+    "s1-preintegration-review.json": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/s1-preintegration-review.json",
+      "sha256": "7a4beeee591c40f64e50a0205ed15df3ffd1592bedd1e227496b856f21ff87c9"
+    },
+    "content-report-recovery.png": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-report-recovery.png",
+      "sha256": "13bb220e4ef1e39763a0876a585404bcf158dd2ca333e6560629fa9354392bc0"
+    },
+    "content-salary-unknown.png": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-salary-unknown.png",
+      "sha256": "c1f4a46e9e1ef979ed00aa3e9ddf5821e7e98c657926cf168adbc21fde93f9c4"
+    },
+    "content-cycle2-before-cleanup-C2.png": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-cycle2-before-cleanup-C2.png",
+      "sha256": "eec09e6884259dad065e31aca1b3107c58ba2a406bdeaeab533cb1d43f0c7d41"
+    },
+    "content-company-partial-en.png": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-company-partial-en.png",
+      "sha256": "b3447d8b6fa6eb95428c41c44fa5d5a27320e64247380ff65019bf20cdd9de26"
+    },
+    "content-sdk-error-en.png": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-sdk-error-en.png",
+      "sha256": "e817ab7e5714f08c7ba91a7650e1a0dc2749205fde788147948f28be72dd55dd"
+    },
+    "content-sdk-error-vi.png": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-sdk-error-vi.png",
+      "sha256": "c595171c42d1af1b57e7eaa0aab9f718856ea8b911d3fc740ff85c95f6a34d72"
+    },
+    "content-company-partial-vi.png": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/content-company-partial-vi.png",
+      "sha256": "81a8533dc9b751ec9be991bbb105aecbe6e6986e1e550f8af77c24cc5f4c41f6"
+    },
+    "private-cycle2-recaptcha-risk-v1-s1-chromium-vi-dark.png": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/private-cycle2-recaptcha-risk-v1-s1-chromium-vi-dark.png",
+      "sha256": "f9ebcd61e19925abb0c4d2e7f60bbba658b73dc538ecd048fd7cf2c5666f40c4"
+    },
+    "blur-diagnostic-webkit.png": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/blur-diagnostic-webkit.png",
+      "sha256": "6f3915e47f2944e82ff7bb96d0f9d5ce52fc5f5d10395c881f5f0efc502bb631"
+    },
+    "blur-headed-diagnostic-webkit.png": {
+      "path": "/private/tmp/recaptcha-risk-v1-s1-delta/evidence/blur-headed-diagnostic-webkit.png",
+      "sha256": "6f3915e47f2944e82ff7bb96d0f9d5ce52fc5f5d10395c881f5f0efc502bb631"
+    }
+  }
+}

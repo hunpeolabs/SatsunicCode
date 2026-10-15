@@ -1,3 +1,4 @@
+import { LoadingState } from "../components/LoadingRegion";
 import ProjectFields from "./components/ProjectFields";
 import { useEffect, useState, useRef } from "react";
 import { useLanguage } from "../i18n";
@@ -226,7 +227,7 @@ export default function StudioEditor({
         {error ? (
           <p role="alert">{error}</p>
         ) : (
-          <p role="status">{w("Đang tải…", "Loading…")}</p>
+          <LoadingState label={w("Đang tải…", "Loading…")} />
         )}
         <button disabled={busy} onClick={() => setLoad((x) => x + 1)}>
           {w("Tải lại", "Reload")}
@@ -1226,7 +1227,7 @@ function ContentPicker({
       </div>
       {error && <p role="alert">{error}</p>}
       {!page && !error && (
-        <p role="status">{w("Đang tìm nội dung…", "Finding content…")}</p>
+        <LoadingState label={w("Đang tìm nội dung…", "Finding content…")} />
       )}
       {page && !page.items.length && (
         <p>

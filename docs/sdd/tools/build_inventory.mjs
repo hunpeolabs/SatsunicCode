@@ -9,8 +9,8 @@ function exportsIn(f){const s=read(f),r=new Map();for(const m of s.matchAll(/^ex
 const entry='functions/src/index.ts',s=read(entry),apis=[...exportsIn(entry).values()].map(a=>({...a,entry}));
 for(const m of s.matchAll(/^export\s*\{([^}]+)\}\s*from\s*"([^"]+)"/gm)){const f=path.posix.normalize('functions/src/'+m[2]+'.ts'),es=exportsIn(f);for(const n of m[1].split(',').map(n=>n.trim()).filter(Boolean)){const parts=n.split(/\s+as\s+/);const found=es.get(parts[0]);if(!found)throw Error(`Unresolved entry export ${n} at ${f}`);apis.push({...found,name:parts[1]??parts[0],entry});}}
 if(new Set(apis.map(x=>x.name)).size!==apis.length)throw Error('duplicate API export');
-const blocked=new Set(['enrollRoadmap','getNextActions','createSubmission','createRun','sendAssistantMessage']);
-for(const a of apis)a.status=a.name==='getExecutionCapabilities'?'CAPABILITY_FALSE':blocked.has(a.name)?'NONLOCAL_BLOCKED_OR_UNAVAILABLE':'EXPORTED_WITH_HANDLER_GATES';
+const blocked=new Set(['createSubmission','createRun','sendAssistantMessage']);
+for(const a of apis)a.status=a.name==='getExecutionCapabilities'?'CAPABILITY_FALSE':blocked.has(a.name)?'UNAVAILABLE':a.name==='getPublishedDsaV1'?'EXPORTED_COHERENT_PUBLISHED_READER':['createDsaRunV1','createDsaSubmissionV1','getDsaExecutionCapabilitiesV1'].includes(a.name)?'EXPORTED_RUNTIME_REGISTRATION_CLOSED':a.implementation==='functions/src/dsa-callables.ts'?'EXPORTED_OWNER_GATED_HANDLER':'EXPORTED_WITH_HANDLER_GATES';
 fs.writeFileSync(`${out}/evidence/api-inventory.json`,JSON.stringify(apis,null,2)+'\n');
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(`${d}/${e.name}`):[`${d}/${e.name}`]);
 const refs=[],symbols=[];

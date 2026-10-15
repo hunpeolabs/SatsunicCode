@@ -1,0 +1,158 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      ".ai/local/profile-progress-go-live-v2/focused.config.ts",
+      "--grep",
+      "pending command capacity"
+    ],
+    "configFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/.ai/local/profile-progress-go-live-v2/focused.config.ts",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/profile-progress-v2-focused",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "profile.spec.ts"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/profile-progress-go-live-v2-focused-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "profile.spec.ts",
+      "file": "profile.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "pending command capacity preserves IDs and edits with deliberate browser reload recovery",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21547,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.learner-inline').getByRole('alert')\nExpected substring: \u001b[32m\"T\u001b[7moo many unconfirmed changes. Copy your edits, then reload this page to check saved data.\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"T\u001b[7mhe service is unavailable. Displayed data may be stale. Retry when connected.Retry\u001b[27m\"\u001b[39m\nTimeout: 12000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.learner-inline').getByRole('alert') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.learner-inline').getByRole('alert')\u001b[22m\n\u001b[2m    28 × locator resolved to <div role=\"alert\" class=\"learner-notice\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"The service is unavailable. Displayed data may be stale. Retry when connected.Retry\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.learner-inline').getByRole('alert')\nExpected substring: \u001b[32m\"T\u001b[7moo many unconfirmed changes. Copy your edits, then reload this page to check saved data.\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"T\u001b[7mhe service is unavailable. Displayed data may be stale. Retry when connected.Retry\u001b[27m\"\u001b[39m\nTimeout: 12000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.learner-inline').getByRole('alert') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.learner-inline').getByRole('alert')\u001b[22m\n\u001b[2m    28 × locator resolved to <div role=\"alert\" class=\"learner-notice\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"The service is unavailable. Displayed data may be stale. Retry when connected.Retry\"\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/profile.spec.ts:91:7",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/profile.spec.ts",
+                      "column": 7,
+                      "line": 91
+                    },
+                    "snippet": "  89 |     await expect(\n  90 |       page.locator(\".learner-inline\").getByRole(\"alert\"),\n> 91 |     ).toContainText(message);\n     |       ^\n  92 |     await expect(\n  93 |       page\n  94 |         .locator(\".learner-inline\")"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/profile.spec.ts",
+                        "column": 7,
+                        "line": 91
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.learner-inline').getByRole('alert')\nExpected substring: \u001b[32m\"T\u001b[7moo many unconfirmed changes. Copy your edits, then reload this page to check saved data.\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"T\u001b[7mhe service is unavailable. Displayed data may be stale. Retry when connected.Retry\u001b[27m\"\u001b[39m\nTimeout: 12000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.learner-inline').getByRole('alert') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.learner-inline').getByRole('alert')\u001b[22m\n\u001b[2m    28 × locator resolved to <div role=\"alert\" class=\"learner-notice\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"The service is unavailable. Displayed data may be stale. Retry when connected.Retry\"\u001b[22m\n\n\n  89 |     await expect(\n  90 |       page.locator(\".learner-inline\").getByRole(\"alert\"),\n> 91 |     ).toContainText(message);\n     |       ^\n  92 |     await expect(\n  93 |       page\n  94 |         .locator(\".learner-inline\")\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/profile.spec.ts:91:7"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T14:13:13.614Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/profile-progress-v2-focused/profile-pending-command-ca-f0ec9-ate-browser-reload-recovery-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/profile-progress-v2-focused/profile-pending-command-ca-f0ec9-ate-browser-reload-recovery-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/profile.spec.ts",
+                    "column": 7,
+                    "line": 91
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-aa60263adb4b3498823c",
+          "file": "profile.spec.ts",
+          "line": 27,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T14:13:13.037Z",
+    "duration": 22455.186999999998,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 export function contentPath(
   input: Pick<StudioInput, "kind" | "slug" | "locale">,
 ) {
-  return `/${input.kind === "lesson" ? "learn" : input.kind === "challenge" ? "practice" : ["project", "lab"].includes(input.kind) ? "projects" : "roadmaps"}/${input.slug}?lang=${input.locale}`;
+  return `/${input.kind === "lesson" ? "learn" : input.kind === "challenge" ? "practice" : ["project", "lab"].includes(input.kind) ? "projects" : "roadmaps"}/${input.slug}${input.locale === "vi" ? "?lang=vi" : ""}`;
 }
 /** A shared, text-only safe renderer for author preview and published content. */
 export default function ContentView({

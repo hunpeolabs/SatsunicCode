@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-NATIVE-v1",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/matrix-final.md",
+        "docs/evidence/ai-builder/native-clients-v1/claude-auth-latest.json",
+        "docs/evidence/ai-builder/native-clients-v1/hook-probe.json",
+        "docs/evidence/ai-builder/native-clients-v1/approval-validator.log"
+      ]
+    },
+    "security": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "code_quality": {
+      "status": "FAILED",
+      "summary": "Actionable observed findings required correction before the next cycle.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/regression-final.log",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/core-node22.json",
+        "docs/evidence/ai-builder/native-clients-v1/archive-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/legacy-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/retry-rate-before.json",
+        "docs/evidence/ai-builder/native-clients-v1/retry-rate-after.json",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/l05-override.json",
+        "docs/evidence/ai-builder/native-clients-v1/model-probe.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "error_handling": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "NOT_RUN",
+      "summary": "Historical review cycle; required corrections were open at this source snapshot, with execution evidence retained.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/checks-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/code-quality-review.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "N10",
+      "severity": "LOW",
+      "category": "verification",
+      "location": "tests/e2e/ai-builder-native.spec.ts",
+      "summary": "Browser readback could race ahead of the POST response",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical checkpoint; later fix/verification is retained in findings-final.json. Wait for the actual successful POST response before independent DB readback; isolate each test DB/port/clock.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/regression-final.log",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json"
+      ]
+    },
+    {
+      "id": "N11",
+      "severity": "LOW",
+      "category": "verification",
+      "location": "Native verification runtime",
+      "summary": "Shell PATH used Node25 instead of the documented Node22 runtime",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical checkpoint; later fix/verification is retained in findings-final.json. Canonical Node22.22.2 native/runtime/archive/browser reruns pass; earlier Node25 runs remain supplementary history.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/core-node22.json",
+        "docs/evidence/ai-builder/native-clients-v1/archive-final.json",
+        "docs/evidence/ai-builder/native-clients-v1/legacy-final.json"
+      ]
+    },
+    {
+      "id": "N12",
+      "severity": "MEDIUM",
+      "category": "correctness",
+      "location": "lab/capstone/app.mjs:submit",
+      "summary": "One shared-server Firefox lost-response case ended in generic failure",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical checkpoint; later fix/verification is retained in findings-final.json. Reproduced Firefox final429 with one committed row; retain original unknown key for transient429/5xx, preserving LAB_QUOTA semantics.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/retry-rate-before.json",
+        "docs/evidence/ai-builder/native-clients-v1/retry-rate-after.json",
+        "docs/evidence/ai-builder/native-clients-v1/regression-isolated-final.json"
+      ]
+    },
+    {
+      "id": "N13",
+      "severity": "LOW",
+      "category": "verification",
+      "location": "Native verification harness",
+      "summary": "App-server model configuration was not accepted by the CLI account",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical checkpoint; later fix/verification is retained in findings-final.json. Retain rejected model attempt; actual CLI default probe confirms gpt-6-astra and later calls explicitly bind it.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/native-clients-v1/l05-override.json",
+        "docs/evidence/ai-builder/native-clients-v1/model-probe.json"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "This is historical pre-fix evidence, not a current passing review."
+  ],
+  "limitations": [
+    "Repository intelligence is DEGRADED; both indexes stale, semantic health unavailable. Bounded direct evidence only.",
+    "No real Claude execution, trusted native hook deny/crash/timeout observation, learner study or native assistive-technology study.",
+    "No whole-product/cloud provider, identity, Rules, restore/load/alert-delivery or production release verification.",
+    "Native CLI usage is partial; parent chat and actual billed cost unavailable.",
+    "Historical review cycles are recorded retrospectively from immutable pre-fix/native evidence and do not certify the current source until the final checkpoint."
+  ]
+}

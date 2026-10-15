@@ -1,0 +1,19 @@
+Current verification update: recovery56-file seal SHA256 `76aa61714122e09c784620cad4c5f77d65d869d9245fc1da7b826a548cf53d33`; dependent current smoke54-file seal `27d7ece2ddfa62fe22a3a0bbb14635a016f1adb7e811f270e0dfaf3cb5294990`. Earlier seal mentions below are historical; use current exact bytes for any new operator composition.119/119 combined local tests passed, including all recovery cases; R3 capacity-only recovery has since been executed by CI with separate human approval and money unchanged.
+
+# Stopped qualification capacity recovery — local handoff
+
+Status: LOCAL_TESTED_NOT_EXECUTED. Production release remains NOT_READY.
+
+The operator-only module `functions/src/execution/vercel-qualification-recovery.ts` exports `recoverStoppedVercelQualificationCapacity` and the same-realm `loadPinnedVercelSdk`. It is deliberately not imported by the production callable, worker, or frozen smoke entry. Its smoke dependencies now match the current54-file seal `2bcb6a9b098c485ec1da03fdafe69625e53d86ccbbf37bb58f86227560b7077a`; current recovery56-file seal SHA256 is `de00078cade9cf4bacca215cdbf58f5d8acc889f9d370b8c7bec84a44eb62de4`. Previous55-file recovery seal is historical and must not be used with changed working-tree inputs.
+
+CI remains the sole provider/Google writer. This handoff is not permission to execute a financial correction. Compile the module in an isolated source-sealed bundle with the existing reviewed Vite pattern; use its reexported SDK loader, since opaque SDK authority cannot cross module realms. Revalidate the candidate source and credential producer before any live invocation.
+
+Required arguments: Firestore for satsuniccode, exact source-pinned SDK 3.8.0, original reviewed runner profile and smoke case, explicit project-scoped non-JWT runtime token with current verified metadata, fetch, original reservation UUID, expected actual provider session ID, canonical metadataHash of the original complete reservation and capacity documents. Use the original profile/purpose, not a newly generated profile. Do not print token or private packet.
+
+For R3 the independently observed session is `sbx_tiu09rougzVPpJg09K9yYoBUfATn`; original sandbox name and immutable evidence are in `docs/evidence/first-production-release/first-json-smoke-r3-provider-detail-readback.json`. Confirm the original reservation/capacity hashes through fresh Firestore readback before invocation. No expected hashes are invented here.
+
+The function makes one exact named SDK GET with resume=false, a 15-second transport deadline and 1 MiB response cap. A live stopped observation must bind the exact expected session/name/image digest/region/resources/network policy and original consumed reservation. An opaque internal proof is valid for 15 seconds. One transaction checks original record hashes and slot generation before writing only the slot FREE plus `executionQualificationCapacityRecoveries/<reservation UUID>`. Missing original session record is supported. An existing matching recovery audit returns ALREADY_RELEASED without touching a slot that has since been reallocated.
+
+It does not CREATE, START, input, EXEC, resume, STOP, mint STOP ACK, create an original session receipt, change any ledger/reservation/authority, refund a hold, or mark QUALIFIED. Read failures and association/generation/hash mismatches leave capacity unchanged. Keep the entire 100000 microUSD R3 hold until actual financial reconciliation.
+
+17/17 local tests passed using the real pinned SDK with synthetic HTTP, including capacity planner regression. Both root and Functions TypeScript noEmit passed. Test execution timing is not provider or Run/Submit timing. Live execution, operator composition, deployed Firestore IAM, and production acceptance remain NOT_RUN here. The active R4 trial may use the other free slot; it need not wait for this recovery.

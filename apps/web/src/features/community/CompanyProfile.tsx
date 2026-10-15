@@ -1,3 +1,4 @@
+import { LoadingState } from "../../components/LoadingRegion";
 import {
   useEffect,
   useLayoutEffect,
@@ -560,6 +561,7 @@ export function CompanySuggestion({
               )}
             </p>
           )}
+          {a.busy && !a.error && <LoadingState className="loading-state--compact" />}
           <ErrorNotice error={a.error} />
           <div className="community-form-footer">
             <button

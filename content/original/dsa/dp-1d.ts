@@ -736,7 +736,7 @@ export const dp1d = [
     "stone-game-iii",
     "Người thắng khi lần lượt lấy đá",
     t(
-      'Input {values}. Alice and Bob alternate taking 1,2 or3 remaining values from the left, adding them to their own score. Both play optimally to maximize final score. Return "Alice", "Bob" or "Tie" by the final comparison. Empty input is a tie.',
+      'Input {values}. Alice and Bob alternate taking 1,2 or 3 remaining values from the left, adding them to their own score. Both play optimally to maximize final score. Return "Alice", "Bob" or "Tie" by the final comparison. Empty input is a tie.',
       'Đầu vào {values}. Alice và Bob luân phiên lấy 1,2 hoặc 3 giá trị còn lại bên trái, cộng vào điểm riêng. Cả hai chơi tối ưu để tối đa điểm cuối. Trả "Alice", "Bob" hoặc "Tie" theo so sánh cuối. Mảng rỗng hòa.',
     ),
     t(

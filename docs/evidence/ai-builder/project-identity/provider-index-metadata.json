@@ -1,0 +1,81 @@
+{
+  "observedAt": "2026-10-13T15:58:41.645026+00:00",
+  "mode": "read-only index metadata; no documents read",
+  "projectionCorrection": "Derive collectionGroup from Index resource name; initial projection omitted it.",
+  "status": "OBSERVED",
+  "totalIndexCount": 2,
+  "projectIndexes": [],
+  "sourceDeclaredProjectIndexes": [
+    {
+      "collectionGroup": "studioProjectAttempts",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "ownerUid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "workId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "__name__",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "studioProjectAttempts",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "track",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "__name__",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "studioProjectAttempts",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "track",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "reviewerUid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "__name__",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "studioProjectAttempts",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "reviewerUid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "__name__",
+          "order": "ASCENDING"
+        }
+      ]
+    }
+  ],
+  "sourceIndexFileSHA256": "9c1d015f62486b5f7479ba54395d2e6d5ac2d6d61233e8e6404826aa5037aaf4",
+  "interpretation": "Configuration mismatch observed; no claim that the equality queries necessarily fail. Actual deployed query/runtime and index-merging behavior NOT_VERIFIED.",
+  "officialReference": "https://firebase.google.com/docs/firestore/query-data/index-overview"
+}

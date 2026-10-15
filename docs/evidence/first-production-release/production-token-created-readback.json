@@ -1,0 +1,50 @@
+{
+  "observedAt": "2026-10-14T22:33:50.831791+00:00",
+  "status": "ONE_TOKEN_CREATED_PRIVATE_CAPTURE_CONFIRMED",
+  "provider": "Vercel",
+  "name": "feedcode-sandbox-production-20261014",
+  "requestedTeam": "hunpeolabs",
+  "scopeVisibleInCreatedRow": "feedcode-dsa",
+  "expirationVisibleInCreatedRow": "January 12, 2027",
+  "requestedDurationDays": 90,
+  "createdCount": 1,
+  "tokenValuePrinted": false,
+  "clipboardUsed": false,
+  "privateTransferFile": "/private/tmp/feedcode-vercel-production-credential/token.txt",
+  "fileMode": "0600",
+  "parentMode": "0700",
+  "secretManager": "SEEDED_EXACT_VERSION1_CRC32C_PAYLOAD_READBACK_VERIFIED",
+  "authoritativeApiScopeExpiry": "PENDING_CI_READBACK",
+  "tokenId": "NOT_EXPOSED_IN_VISIBLE_ROW",
+  "screenshot": "production-token-created.jpg",
+  "approvalSha256": "eb6c7dd6bd17d2c728be1e3277ca5cd28a11110465e1e4c5b5f5e050f23c70ee",
+  "independentApiChecks": {
+    "exactProject": {
+      "http": 200,
+      "id": "prj_4AsB83CJcDdimYUe6aqieEoOWoIt",
+      "name": "feedcode-dsa"
+    },
+    "sandboxList": {
+      "http": 200,
+      "version": "v2",
+      "sandboxCount": 0
+    },
+    "currentTokenMetadata": {
+      "http": 404,
+      "issuedUtcExpiry": "NOT_VERIFIED"
+    },
+    "vcrRepositoryList": {
+      "http": 403,
+      "access": "NOT_VERIFIED"
+    }
+  },
+  "independentChecksObservedAt": "2026-10-14T22:36:56.557197+00:00",
+  "operationalExpiry": {
+    "cutoff": "2027-01-11T00:00:00Z",
+    "basis": "PROVIDER_UI_DATE_CONSERVATIVE_OPERATIONAL_CUTOFF",
+    "providerDisplayedDate": "2027-01-12",
+    "actualProviderUtcExpiry": "NOT_VERIFIED",
+    "independentScreenshotReview": "PASS_EXACT_PROJECT_AND_DATE",
+    "extension": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "recordedAt": "2026-10-14T18:56:25.817152+00:00",
+  "head": "6af34c133f01e566d25f0cd0142cc2e4c3eea3df",
+  "scope": "APPROVED_EIGHT_OWNED_FILES_LOCAL_HANDOFF_ONLY",
+  "sourceHashes": {
+    "functions/src/learner-access.ts": "605da517fef542d510d8339f7c863a55cd738da5604420a759f6bdc352b1e0a8",
+    "functions/src/learner-profile.ts": "87e592ff1f7aeaa88dd2183b3edb869fbfb6f77bb267d784c07b4e2279ec3ac0",
+    "functions/src/progress.ts": "9c0526fbe932360585f672d6a7a43b50114914b815d025f51fea7a66c6bfd9c8",
+    "tests/unit/learner-access.test.ts": "0a6d2aac929dd8a184d13ad1b81bf81670a3a18347fe203b59c6fa9c4f035798",
+    "tests/rules/learner-profile.test.ts": "e63050aed693d63a4b739cfa8066fe7c83a94dbe1e75948d1c8b6851e996720a",
+    "tests/e2e/profile.spec.ts": "a1ef02b726644b22a5b99370e16c54afd0a40bc1ea8f5a33cec0093dcac4b117",
+    "tests/e2e/progress.spec.ts": "dbd50741a33721cb012b1aafeace248c111886b228b33d77fa8fdb1c8e0aff6b",
+    "docs/community-progress-operations.md": "a7691bd91c9dfc60fb406a9a8574981445d86f9fe3643f637747733ee8d5f4b3"
+  },
+  "checks": {
+    "browser": {
+      "startTime": "2026-10-14T18:35:26.264Z",
+      "duration": 199213.625,
+      "expected": 51,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "navigation": {
+      "startTime": "2026-10-14T18:40:30.212Z",
+      "duration": 17925.304,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "rules": {
+      "success": true,
+      "numTotalTests": 5,
+      "numPassedTests": 5,
+      "numFailedTests": 0
+    },
+    "integration": {
+      "success": true,
+      "numTotalTests": 9,
+      "numPassedTests": 9,
+      "numFailedTests": 0
+    },
+    "unit": {
+      "success": true,
+      "numTotalTests": 97,
+      "numPassedTests": 97,
+      "numFailedTests": 0
+    },
+    "rootTypecheck": "PASSED pinned Node22 tsc --noEmit; last observed exit0",
+    "scopedFunctionsCompile": "PASSED exact current source to private temp; no shared emit",
+    "diffWhitespace": "PASSED"
+  },
+  "reviewDecision": "BLOCKED",
+  "localDecision": "PASSED",
+  "production": "NOT_READY",
+  "runtime": "RELEASED"
+}

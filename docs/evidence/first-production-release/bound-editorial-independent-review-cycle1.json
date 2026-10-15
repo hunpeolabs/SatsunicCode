@@ -1,0 +1,50 @@
+{
+  "scope": "Independent bounded source review; no application edits, cloud calls or runtime tests by this lane",
+  "observedAt": "2026-10-14T21:06:34.175888+00:00",
+  "decision": "NEEDS_FIX",
+  "productionReadiness": "NOT_VERIFIED",
+  "intelligence": "DEGRADED: stale CodeGraph and CocoIndex; bounded direct source reads",
+  "sourceHashes": {
+    "apps/web/src/studio/dsa-publishing-client.ts": "abc6b34ad012ec2cd322d3e1824221385d9e7dbf85755d8740b1c4dc1c53d367",
+    "apps/web/src/studio/dsa-publishing-preflight.ts": "b7c7bb452e72ed1fb37a9e67d8c9b337d005fc288ad069dc5b3fa402079a4a50",
+    "apps/web/src/studio/dsa-publishing-journal.ts": "c6447f71ff7e22293f040c38bf1137719880bd1d8df335013d5bc83d34ca217b",
+    "apps/web/src/studio/dsa-publishing-session.ts": "3682f78c45ce7f707fda701713f05fc82a828a2e28f3b598d94ac84066690f3e",
+    "apps/web/src/studio/dsa-publishing-readback.ts": "acf1bc0cc7504e37f4b1c7aef7d656422940bd3e28776868208a90e98942f164",
+    "apps/web/src/studio/StudioEditorialEntry.tsx": "1fb06fcdd9d7e935e45ef203aeddec69dabbc7918145e7a78e630af1c5ad194f",
+    "apps/web/src/studio/StudioDsaPublishing.tsx": "30fac8318a92fff46021a34b21febf6cb6c9027e3712bfb175ca64dc3549428d"
+  },
+  "findings": [
+    {
+      "id": "EDITORIAL-READBACK-PAIR-BINDING",
+      "severity": "P2",
+      "file": "apps/web/src/studio/dsa-publishing-readback.ts",
+      "line": 26,
+      "evidence": "parseDsaPair validates slug/revision-derived key; it does not compare full pair binding with verified pointer binding. Other fields can differ while this verifier returns successfully.",
+      "fix": "Require sameDsaBinding(pair.binding,pointer.binding); negative test changing only pair artifact hash/interface."
+    },
+    {
+      "id": "EDITORIAL-RETRY-PROMOTED-READBACK",
+      "severity": "P2",
+      "file": "apps/web/src/studio/StudioDsaPublishing.tsx",
+      "line": 146,
+      "evidence": "Explicit retry persists acknowledgement and timing but does not perform public pair readback; normal batch and later resume perform that check. A recovered PROMOTED response can finish without readback or pending warning. No false Published label observed.",
+      "fix": "Verify exact manifest public pair after retry PROMOTED; preserve ACK journal if readback fails and show acknowledged/readback-pending state. Test lost publish ACK and failing public readback."
+    }
+  ],
+  "verifiedFromSource": [
+    "Command fingerprint uses shared parseDsaMetadata/studioDsaCommand then JSON.stringify, matching server normalization.",
+    "WebLock spans actor and Firebase project; uncertainty journal is persisted before dispatch; retry requires identical UUID and fingerprint.",
+    "Backend remains role/revision/CAS authority; frontend validates base record and full input.",
+    "Preflight requires external pinned byte hash and admitted object identity; production pins remain a separate release gate."
+  ],
+  "limits": [
+    "No new executable tests run by this audit lane.",
+    "Owner-reported actual SDK passes are not independently rerun here.",
+    "No full UI localization/accessibility or production acceptance claimed.",
+    "Source is concurrently edited; hashes delimit this review snapshot."
+  ],
+  "usage": {
+    "tokens": "Unavailable",
+    "cost": "Unavailable"
+  }
+}

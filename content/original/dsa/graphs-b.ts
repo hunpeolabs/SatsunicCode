@@ -43,8 +43,8 @@ export const graphsB = [
       "Đầu vào {grid}, bản đồ vuông với 1 là đất, 0 là nước. Với mỗi ô nước, tính khoảng cách Manhattan tới ô đất gần nhất. Trả khoảng cách lớn nhất trong các kết quả đó. Nếu bản đồ chỉ có nước hoặc chỉ có đất, trả -1. Di chuyển theo bốn hướng.",
     ),
     c(
-      "grid is n×n, 1<=n<=50; cells are0 or1.",
-      "grid có kích thước n×n, 1<=n<=50; ô chỉ chứa0 hoặc1.",
+      "grid is n×n, 1<=n<=50; cells are 0 or 1.",
+      "grid có kích thước n×n, 1<=n<=50; ô chỉ chứa 0 hoặc 1.",
     ),
     [
       {
@@ -222,8 +222,8 @@ export const graphsB = [
       "Đầu vào {grid};0 là đất, 1 là nước. Các ô đất nối theo bốn hướng. Đảo kín là thành phần đất không chứa ô nào ở biên bản đồ. Trả số đảo kín, đếm thành phần thay vì số ô.",
     ),
     c(
-      "Rectangular grid, 1..50 rows and 1..50 columns; cells0 or1.",
-      "Lưới chữ nhật, 1..50 hàng và 1..50 cột; ô chứa0 hoặc1.",
+      "Rectangular grid, 1..50 rows and 1..50 columns; cells 0 or 1.",
+      "Lưới chữ nhật, 1..50 hàng và 1..50 cột; ô chứa 0 hoặc 1.",
     ),
     [
       {
@@ -265,8 +265,8 @@ export const graphsB = [
       "Đầu vào {grid};1 là đất, 0 là nước. Từ đất chỉ được đi sang đất theo bốn hướng. Trả số ô đất không thể đi tới biên, đếm ô thay vì số đảo.",
     ),
     c(
-      "Rectangular grid, 1..50 rows and 1..50 columns; cells0 or1.",
-      "Lưới chữ nhật, 1..50 hàng và 1..50 cột; ô chứa0 hoặc1.",
+      "Rectangular grid, 1..50 rows and 1..50 columns; cells 0 or 1.",
+      "Lưới chữ nhật, 1..50 hàng và 1..50 cột; ô chứa 0 hoặc 1.",
     ),
     [
       {
@@ -400,7 +400,7 @@ export const graphsB = [
     ),
     c(
       "0..100 equations, at most 30 distinct equation variables, 0..100 queries. Variable names match [a-z][a-z0-9]{0, 7}. Input numerators/denominators are 1..1000 and need not be reduced. Output decimal strings are canonical positive integers; denominator>0 and gcd=1. Products may exceed 53-bit integers.",
-      "Có 0..100 phương trình, tối đa30 biến khác nhau trong phương trình, 0..100 truy vấn. Tên biến khớp [a-z][a-z0-9]{0, 7}. Tử/mẫu đầu vào trong 1..1000, không cần tối giản. Chuỗi số đầu ra là số nguyên dương chuẩn; mẫu>0 và gcd=1. Tích có thể vượt số nguyên53 bit.",
+      "Có 0..100 phương trình, tối đa 30 biến khác nhau trong phương trình, 0..100 truy vấn. Tên biến khớp [a-z][a-z0-9]{0, 7}. Tử/mẫu đầu vào trong 1..1000, không cần tối giản. Chuỗi số đầu ra là số nguyên dương chuẩn; mẫu>0 và gcd=1. Tích có thể vượt số nguyên 53 bit.",
     ),
     [
       {
@@ -666,7 +666,7 @@ export const graphsB = [
     "Chi phí nhỏ nhất để nối mọi điểm",
     t(
       "Input {points}, integer coordinate pairs [x,y]. An edge between two point indices costs their Manhattan distance |dx|+|dy|. Return the minimum total cost of connecting all point indices. Coincident points remain separate vertices with zero-cost connections. Zero or one point costs 0.",
-      "Đầu vào {points}, các cặp tọa độ nguyên [x,y]. Cạnh giữa hai chỉ số điểm có chi phí Manhattan |dx|+|dy|. Trả tổng chi phí nhỏ nhất để nối mọi chỉ số điểm. Các điểm trùng tọa độ vẫn là nút riêng, có cạnh chi phí0. Có 0 hoặc1 điểm thì chi phí0.",
+      "Đầu vào {points}, các cặp tọa độ nguyên [x,y]. Cạnh giữa hai chỉ số điểm có chi phí Manhattan |dx|+|dy|. Trả tổng chi phí nhỏ nhất để nối mọi chỉ số điểm. Các điểm trùng tọa độ vẫn là nút riêng, có cạnh chi phí 0. Có 0 hoặc 1 điểm thì chi phí 0.",
     ),
     c(
       "0..150 points; coordinates -1000000..1000000. Result<=596000000.",
@@ -785,7 +785,7 @@ export const graphsB = [
     ),
     c(
       "n×n grid, 1<=n<=25; all elevations are distinct and form a permutation of 0..n²-1.",
-      "Lưới n×n, 1<=n<=25; mọi độ cao khác nhau, tạo hoán vị của0..n²-1.",
+      "Lưới n×n, 1<=n<=25; mọi độ cao khác nhau, tạo hoán vị của 0..n²-1.",
     ),
     [
       {

@@ -1,0 +1,30 @@
+import { it, expect } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/vitest/dist/index.js';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { studioDsaInput, studioDsaCommand } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/packages/domain/src/studio-dsa';
+import { getServerDsaPublicRegistry } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/functions/src/execution/public-registry';
+import { planStudioDsaChange } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/functions/src/studio-dsa';
+const root='/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/';
+const m=JSON.parse(readFileSync(root+'docs/evidence/first-production-release/dsa-editorial-manifest/manifest.json','utf8'));
+it('validates 900 locale inputs, 450 real registry bindings, hashes and 3600 unique commands',()=>{
+ expect(m.records).toHaveLength(900);expect(m.actions).toHaveLength(3600);
+ for(const [path,hash] of Object.entries(m.sourceHashes)) expect(createHash('sha256').update(readFileSync(root+path)).digest('hex')).toBe(hash);
+ const registry=getServerDsaPublicRegistry().registration;
+ for(const record of m.records){const input=studioDsaInput.parse(record.input);const d=registry.get(input.binding);expect(d.title[input.locale].trim()).toBe(input.title);expect(d.difficulty).toBe(input.difficulty);expect(record.rightsStatus).toBe('PENDING_HUMAN_REVIEW');}
+ expect(new Set(m.records.map((r:any)=>r.id)).size).toBe(900);
+ expect(new Set(m.records.map((r:any)=>r.input.binding.revision)).size).toBe(450);
+ expect(new Set(m.actions.map((a:any)=>studioDsaCommand.parse(a.command).requestId)).size).toBe(3600);
+});
+it('simulates all 3600 commands and exact replays through unchanged planner without network or real identity',async()=>{
+ const data=new Map<string,any>();const read={async get(path:string){return data.has(path)?structuredClone(data.get(path)):undefined;}};
+ const registry=getServerDsaPublicRegistry().registration;const start=Date.UTC(2026,9,14,19,20);
+ for(const [i,action] of m.actions.entries()){
+  const isAuthor=action.actorRole==='author-editor';
+  const context={uid:isAuthor?'offline-synthetic-author':'offline-synthetic-reviewer',access:{active:true,roles:isAuthor?['editor']:['reviewer','publisher'],tracks:['dsa'],expiresAtMs:start+86400000},now:start+i*1000,command:action.command};
+  const p=await planStudioDsaChange(read,context,registry);expect(p.result.revision).toBe(action.expectedResultRevision);
+  for(const w of p.writes){if(w.op==='delete')data.delete(w.path);else if(w.op==='increment'){const old=data.get(w.path);data.set(w.path,{...w.value,[w.field]:(old?.[w.field]??0)+w.amount});}else{if(w.op==='create')expect(data.has(w.path)).toBe(false);data.set(w.path,structuredClone(w.value));}}
+  const replay=await planStudioDsaChange(read,context,registry);expect(replay.writes).toEqual([]);expect(replay.result).toEqual(p.result);
+ }
+ for(const r of m.records){expect(data.get('studioContent/'+r.id).revision).toBe(4);expect(data.get('publicStudioVersions/'+r.id+'--4').input).toEqual(r.input);expect(data.get('publicDsaBindings/'+r.input.slug).promotionRevision).toBe(1);}
+ expect([...data.keys()].filter(k=>k.startsWith('studioReceipts/'))).toHaveLength(3600);
+},120000);

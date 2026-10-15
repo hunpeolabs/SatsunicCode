@@ -1,0 +1,89 @@
+{
+  "observedAt": "2026-10-14T18:16:02.016284+00:00",
+  "requestedTeam": {
+    "id": "team_dtLGNjdUdVHnPLE22vOJlugW",
+    "slug": "hunpeolabs"
+  },
+  "browserIntake": {
+    "source": "coordinator observed authenticated browser; not root-independent billing API proof",
+    "plan": "Pro",
+    "active": true,
+    "emptyProjectsObserved": true,
+    "includedCreditUsedUSD": 0,
+    "includedCreditUSD": 20,
+    "onDemandBudgetUSD": 100,
+    "onDemandCurrentUSD": 0,
+    "pauseEnabled": false,
+    "hardCapVerified": false,
+    "combinedFinancialHeadroom": "NOT_VERIFIED",
+    "paidPlatformInvoiceUSD": 21.32,
+    "paidPlatformInvoiceSource": "coordinator invoice UI; allocation/headroom still unverified"
+  },
+  "connector": {
+    "explicitTargetTeamGetStatus": 403,
+    "authenticatedTeamIds": [
+      "team_MiIyybpWcY1PjfXIB8j1NqAp"
+    ],
+    "fallbackToOtherTeam": false
+  },
+  "temporaryCLI": {
+    "version": "64.0.2",
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 8,
+      "high": 24,
+      "critical": 1,
+      "total": 33
+    },
+    "authenticated": false,
+    "rejectedForCredentialUse": true,
+    "globalConfigCreated": false
+  },
+  "officialAuthAlternative": {
+    "package": "@vercel/cli-auth@0.3.10",
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "cjsImport": "PASSED",
+    "client": "official @vercel/sandbox3.8.0 auth client; source identity verified",
+    "deviceStatus": "AUTHENTICATED",
+    "expiresAt": "2026-10-14T18:47:41.319Z",
+    "tokensReceived": 1,
+    "privateDeviceRequestFile": "/private/tmp/first-release-vercel-auth/device-request.json",
+    "humanCompletionRequired": true,
+    "codesOrTokensInEvidence": false,
+    "attempt": 2,
+    "priorAttempt": "EXPIRED_CONFIRMED_BY_PROVIDER; preserved privately",
+    "humanScopeAuthorization": "Direct current-chat reply: \u0111\u00e3 \u1ee7y quy\u1ec1n to Sandbox CLI authorization question; unchanged official client/scope/target",
+    "refreshTokenRetained": false,
+    "localUseExpiresAt": "2026-10-14T19:47:49.555Z",
+    "credentialSavedPrivately": true
+  },
+  "projectProvisioning": "VERIFIED",
+  "paidCalls": 0,
+  "remainingNeeds": [
+    "Current scoped runtime credential mechanism; temporary operator session is not production auth",
+    "Combined historical liabilities/fees21.32/headroom verified before <=10USDqualification",
+    "Immutable qualified image/owning backend composition, catalog/private-bank publication and actual full gates"
+  ],
+  "project": {
+    "id": "prj_4AsB83CJcDdimYUe6aqieEoOWoIt",
+    "name": "feedcode-dsa",
+    "accountId": "team_dtLGNjdUdVHnPLE22vOJlugW",
+    "sandbox": {
+      "region": "sin1"
+    },
+    "gitConnected": false,
+    "framework": null,
+    "deployments": 0,
+    "targets": 0,
+    "publicSource": false
+  },
+  "apiTeamReadback": "OWNER/pro/active; exact team; initial0projects/full inventory"
+}

@@ -1,0 +1,49 @@
+{
+  "config_error": null,
+  "model": "gpt-6.1-sol",
+  "hooks_feature": true,
+  "owned_hooks": [
+    {
+      "key": "/private/tmp/feedcode-native-v1-x6tz7swv/mini-helpdesk/.codex/hooks.json:pre_tool_use:0:0",
+      "eventName": "preToolUse",
+      "handlerType": "command",
+      "command": "node /private/tmp/feedcode-native-v1-x6tz7swv/mini-helpdesk/native-hook.mjs",
+      "async": false,
+      "matcher": "Bash",
+      "timeoutSec": 2,
+      "statusMessage": null,
+      "additionalContextLimit": null,
+      "sourcePath": "/private/tmp/feedcode-native-v1-x6tz7swv/mini-helpdesk/.codex/hooks.json",
+      "source": "project",
+      "pluginId": null,
+      "displayOrder": 0,
+      "enabled": true,
+      "isManaged": false,
+      "currentHash": "sha256:a2e81d61296b98aeddda3a43d185e27fc08035734d1c75a7abefcd3b96a97629",
+      "trustStatus": "untrusted"
+    },
+    {
+      "key": "/<session-flags>/config.toml:pre_tool_use:0:0",
+      "eventName": "preToolUse",
+      "handlerType": "command",
+      "command": "node /private/tmp/feedcode-native-v1-x6tz7swv/mini-helpdesk/native-hook.mjs",
+      "async": false,
+      "matcher": "Bash",
+      "timeoutSec": 2,
+      "statusMessage": null,
+      "additionalContextLimit": null,
+      "sourcePath": "/<session-flags>/config.toml",
+      "source": "sessionFlags",
+      "pluginId": null,
+      "displayOrder": 1,
+      "enabled": true,
+      "isManaged": false,
+      "currentHash": "sha256:a2e81d61296b98aeddda3a43d185e27fc08035734d1c75a7abefcd3b96a97629",
+      "trustStatus": "untrusted"
+    }
+  ],
+  "list_error": null,
+  "result_keys": [
+    "data"
+  ]
+}

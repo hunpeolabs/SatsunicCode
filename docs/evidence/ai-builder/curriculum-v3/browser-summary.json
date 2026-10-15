@@ -1,0 +1,59 @@
+{
+  "full": {
+    "startTime": "2026-10-13T22:28:22.734Z",
+    "duration": 420884.27900000004,
+    "expected": 85,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "downloadFollowup": {
+    "startTime": "2026-10-13T22:37:15.506Z",
+    "duration": 10899.445,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "engines": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "viewports": [
+    320,
+    390,
+    1280,
+    1440
+  ],
+  "locales": [
+    "vi",
+    "en"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "nativeClipboardSkips": 2,
+  "intentionalSkips": "Native clipboard success only on Chromium; manual/failure/late-copy tests remain on all engines.",
+  "freshness": "84 non-ZIP compiled files remain identical to full UI proof. Updated capstone and ZIP reverified by scoped followups.",
+  "externalIo": "All non-local HTTP aborted; no provider calls; no shared emulator reset.",
+  "screenshots": "/private/tmp/ai-builder-v3-screenshots and /private/tmp/ai-builder-v3-regression-screenshots",
+  "browserPlugin": "Absent; frontend-testing-debugging Playwright path",
+  "accountFollowup": {
+    "startTime": "2026-10-13T22:47:25.913Z",
+    "duration": 19507.722,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "warningFollowup": {
+    "startTime": "2026-10-13T22:49:59.326Z",
+    "duration": 9252.234999999999,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

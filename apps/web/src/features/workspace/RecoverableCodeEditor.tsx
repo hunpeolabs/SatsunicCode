@@ -1,3 +1,4 @@
+import { LoadingState } from "../../components/LoadingRegion";
 import { Component, lazy, Suspense, type ReactNode } from "react";
 import { text, useLanguage } from "../../i18n";
 const Monaco = lazy(() => import("../CodeEditor"));
@@ -53,7 +54,8 @@ export default function RecoverableCodeEditor(props: Props) {
       <Suspense
         fallback={
           <>
-            <p role="status">
+            <LoadingState label={text("Đang tải editor…", "Loading editor…")} />
+            <p>
               {t(
                 text(
                   "Đang tải editor. Bạn có thể viết mã trong ô nhập bên dưới.",

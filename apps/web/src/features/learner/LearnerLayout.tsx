@@ -1,3 +1,4 @@
+import { LoadingState } from "../../components/LoadingRegion";
 import { Suspense } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { text, useLanguage } from "../../i18n";
@@ -22,9 +23,7 @@ export default function LearnerLayout() {
       <LearnerNav />
       <Suspense
         fallback={
-          <div className="learner-pending" role="status">
-            {t(text("Đang tải…", "Loading…"))}
-          </div>
+          <LoadingState className="learner-pending" />
         }
       >
         <div className="learner-content" key={pathname}>

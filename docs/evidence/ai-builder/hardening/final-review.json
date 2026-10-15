@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-HARDENING-v1",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "FAILED",
+      "summary": "Audit and scoped recovery fix complete; persisted-key fix, full content integration and production readiness remain unmet.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/review.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Source and isolated auth/ownership/private-SDK/artifact/replay boundaries checked; live configuration separately blocked.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/backend.log",
+        "docs/evidence/ai-builder/hardening/provider-metadata.json"
+      ]
+    },
+    "code_quality": {
+      "status": "FAILED",
+      "summary": "Scoped boundary validated, legacy tail preserved; existing key truncation still violates valid publication identity.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/project-id-collision.json",
+        "docs/evidence/ai-builder/hardening/preservation.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "FAILED",
+      "summary": "Load/offline/lost-response/concurrency/artifact cases checked; valid long-ID selection remains incorrect.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/browser-results.json",
+        "docs/evidence/ai-builder/hardening/legacy-browser-results.json",
+        "docs/evidence/ai-builder/hardening/project-id-collision.json"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Failure isolation/reload, retained draft, exact receipt replay and owned-service cleanup verified.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/recovery-results.json",
+        "docs/evidence/ai-builder/hardening/compiled-browser-results.json",
+        "docs/evidence/ai-builder/hardening/legacy-browser-results.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "FAILED",
+      "summary": "Functions metadata SERVICE_DISABLED, no live protected-call/restore acceptance; backup schedules0/PITRdisabled observed; release script exits1.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/provider-metadata.json",
+        "docs/evidence/ai-builder/hardening/backup-metadata.json",
+        "docs/evidence/ai-builder/hardening/review.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "No unapproved key migration, backend/Rules/dependency/service/deployment change; compatibility plan/prototype ready.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/project-identity-plan.md",
+        "docs/evidence/ai-builder/hardening/product-content-review.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "UI-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "failure-isolation",
+      "location": "apps/web/src/features/Projects.tsx:42",
+      "summary": "Roadmap load failure removed the whole project page via global route fallback.",
+      "resolution": "Local boundary preserves catalog/chrome;12 recovery and4 compiled checks pass.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/recovery-results.json",
+        "docs/evidence/ai-builder/hardening/compiled-browser-results.json",
+        "docs/evidence/ai-builder/hardening/preservation.json"
+      ]
+    },
+    {
+      "id": "DATA-01",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "category": "persisted-identity",
+      "location": "apps/web/src/features/Projects.tsx:185",
+      "summary": "Distinct valid publication IDs sharing first60 characters address one learner work.",
+      "resolution": "Compatible proposal validated; actual key/compatibility change needs reviewed delta approval.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/project-id-collision.json",
+        "docs/evidence/ai-builder/hardening/project-identity-plan.md"
+      ]
+    },
+    {
+      "id": "CONTENT-01",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "category": "requirement-gap",
+      "location": "content/original/ai-builder/pilot.ts",
+      "summary": "App still serves full01-04 only; full14-node/lab draft not integrated.",
+      "resolution": "V2 reviewed plan approval and integration required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/review.md"
+      ]
+    },
+    {
+      "id": "LIVE-01",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "category": "release-readiness",
+      "location": "satsuniccode production Functions metadata",
+      "summary": "Cloud Functions API returns SERVICE_DISABLED; actual callable deployment/config cannot be verified.",
+      "resolution": "Approved activation/configuration/release plan required; no services enabled.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/provider-metadata.json"
+      ]
+    },
+    {
+      "id": "RESTORE-01",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "category": "release-evidence",
+      "location": "satsuniccode/(default) Firestore",
+      "summary": "Backup schedules0/PITRdisabled; manual backups and restore drill unverified.",
+      "resolution": "Owner-approved restore evidence required; no live restore/paid protection change.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/hardening/backup-metadata.json",
+        "docs/evidence/ai-builder/hardening/provider-metadata.json"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Real OAuth/AppCheck/callables, physical devices and screen readers not verified.",
+    "Backend selected9passes/19unselected is not a full provider suite pass.",
+    "Compiled UI blocks external I/O, not live data evidence.",
+    "Dirty concurrent worktree; no commit/deployment."
+  ],
+  "limitations": [
+    "Serial root-author review; no independent human/subagent review claim.",
+    "Runtime evidence ledger created after audit; no fabricated state transitions/approval.",
+    "Production NOT_READY; authority to publish or change persisted identity is not inferred."
+  ]
+}

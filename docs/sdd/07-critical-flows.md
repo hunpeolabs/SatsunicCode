@@ -2,7 +2,7 @@
 
 ### Đọc nội dung và enrollment
 
-Browser đọc public/current pointer và immutable version. Missing projection không biến preview bundled thành published approval. Enrollment callable kiểm learner + published catalog; transaction tạo enrollment nếu chưa có và set activePlan. Nonlocal requireLearner hiện chặn activation; SDD không mô tả là production flow đã sẵn sàng.
+Browser đọc public/current pointer và immutable version. Missing projection không biến preview bundled thành published approval. Enrollment callable kiểm learner + published catalog; transaction tạo enrollment nếu chưa có và set activePlan. requireLearner hiện gọi learnerActor với legacy pilot scope; SDD không mô tả là production flow đã sẵn sàng.
 
 ### Editorial publication
 
@@ -26,7 +26,7 @@ Normal path có thể silent. Khi mode enforced cần assessment envelope, attem
 
 ### Runner và Ask
 
-Public run/submit callable hiện trả unavailable. Module dormant thể hiện intended safe path: bind owner + exact revision/language → reserve quota/money → one dispatch claim → bounded Modal → authenticated receipt/outcome/cost → hidden grader → verified Submit projection. Run không award solve; UNKNOWN không redispatch. Ask exported Genkit flow chưa gọi provider; retrieval/history/assessment/quota/model approval là acceptance gates còn thiếu.
+Legacy run/submit callable hiện unavailable. Sáu DSA V1 exports hiện có reader, capabilities, run, submit, status và cancel; runtime registration rỗng giữ Run/Submit closed. Execution modules đang được tích hợp; registration hiện rỗng nên intended safe path chưa public active:: bind owner + exact revision/language → reserve quota/money → one dispatch claim → bounded provider boundary → authenticated receipt/outcome/cost → hidden grader → verified Submit projection. Run không award solve; UNKNOWN không redispatch. Ask exported Genkit flow chưa gọi provider; retrieval/history/assessment/quota/model approval là acceptance gates còn thiếu.
 
 ---
 Bằng chứng: [Source manifest](evidence/source-manifest.json), [API inventory](evidence/api-inventory.json), [data paths](evidence/data-path-inventory.json). Trạng thái cloud: NOT_VERIFIED; product release: NOT_READY.

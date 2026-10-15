@@ -1,3 +1,4 @@
+import { LoadingState } from "../components/LoadingRegion";
 import ComingSoon from "../components/ComingSoon";
 import { trackAction } from "../analytics";
 import PracticeStatusControl from "./learner/PracticeStatusControl";
@@ -583,9 +584,7 @@ function ReferenceWorkspace({
             ) : (
               <Suspense
                 fallback={
-                  <p>
-                    {t(text("Đang tải trình soạn thảo…", "Loading editor…"))}
-                  </p>
+                  <LoadingState label={t(text("Đang tải trình soạn thảo…", "Loading editor…"))} />
                 }
               >
                 <Editor

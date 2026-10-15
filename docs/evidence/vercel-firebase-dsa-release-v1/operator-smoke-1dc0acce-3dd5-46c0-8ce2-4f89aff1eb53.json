@@ -1,0 +1,46 @@
+{
+  "recordedAt": "2026-10-15T00:20:42.023Z",
+  "packetSha256": "679966c019e38ea66467e6e41c46c59b7f15c437d9790cbe8bf94c7056958c03",
+  "result": {
+    "scope": "REAL_SDK_SOURCE_PROFILE_SMOKE_NOT_FULL_DSA_QUALIFICATION",
+    "case": "json-python",
+    "measurementBoundary": "AFTER_OPERATOR_HOLD_CONSUME_THROUGH_CLEANUP",
+    "passed": false,
+    "cleanup": "ACKNOWLEDGED",
+    "failure": "QUALIFICATION_IO_UNCERTAIN",
+    "failedStage": "START",
+    "observabilityFailed": false,
+    "failureDiagnostic": {
+      "category": "HTTP_ERROR",
+      "httpStatus": 400,
+      "providerCode": "UNRECOGNIZED_REDACTED",
+      "providerCodeHash": "aea61653030f6800a185e160114067ccba8dd590f5c62d5fd952ef1ec485c882",
+      "causeHint": "UNCLASSIFIED",
+      "hintAuthority": "UNTRUSTED_PROVIDER_TEXT_PATTERN_NOT_CONFIRMED_CAUSE"
+    },
+    "firstHttpFailure": {
+      "stage": "START",
+      "diagnostic": {
+        "category": "HTTP_ERROR",
+        "httpStatus": 400,
+        "providerCode": "UNRECOGNIZED_REDACTED",
+        "providerCodeHash": "aea61653030f6800a185e160114067ccba8dd590f5c62d5fd952ef1ec485c882",
+        "causeHint": "UNCLASSIFIED",
+        "hintAuthority": "UNTRUSTED_PROVIDER_TEXT_PATTERN_NOT_CONFIRMED_CAUSE"
+      }
+    },
+    "totalMs": 16993.744291,
+    "totalSeconds": 16.993744291,
+    "phasesMs": {
+      "create": 6492.36575,
+      "start": 880.7695000000003,
+      "stop": 4014.505250000002
+    },
+    "grossHoldMicroUsd": 100000,
+    "money": "RESERVED_NOT_FINAL_COST",
+    "publicQualificationRecordsWritten": 0,
+    "learnerProgressWrites": 0
+  },
+  "providerMode": "ACTUAL_VERIFIED_SCOPE_SDK_CALLS",
+  "credentialValuesWritten": false
+}

@@ -1,0 +1,9 @@
+.dsa-execution-panel { border: 1px solid var(--line, #30403d); border-radius: 8px; padding: 12px; margin-block: 12px; color: var(--ink, #e3efec); background: var(--surface, #15201d); }
+.dsa-execution-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.dsa-execution-actions button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line, #30403d); border-radius: 6px; color: inherit; background: var(--bg, #101815); font: inherit; cursor: pointer; }
+.dsa-execution-actions button:first-child { border-color: var(--accent, #55d6ae); }
+.dsa-execution-actions button:disabled { opacity: .6; cursor: default; }
+.dsa-execution-actions button:focus-visible { outline: 2px solid var(--accent, #55d6ae); outline-offset: 3px; }
+.dsa-execution-panel p { margin: 10px 0 0; overflow-wrap: anywhere; }
+.dsa-execution-duration { color: var(--muted, #a4b8b1); font-size: .875rem; }
+@media (prefers-reduced-motion: reduce) { .dsa-execution-panel * { transition: none; animation: none; } }

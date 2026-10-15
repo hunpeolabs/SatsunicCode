@@ -1,0 +1,35 @@
+{
+  "format": "feedcode-r5-start-investigation-v1",
+  "observedAt": "2026-10-15T00:12:37.368435+00:00",
+  "status": "CAUSE_NOT_DETERMINED",
+  "source": "FROZEN_54_INPUTS_ZERO_DRIFT",
+  "sourceSealSha256": "2bcb6a9b098c485ec1da03fdafe69625e53d86ccbbf37bb58f86227560b7077a",
+  "r5StartStatus": {
+    "http": 400,
+    "providerCode": "UNRECOGNIZED_REDACTED",
+    "evidenceBoundary": "CI_REPORTED_OPERATOR_RESULT"
+  },
+  "independentlyReadEvidence": [
+    "docs/evidence/first-production-release/first-json-smoke-r5-provider-detail-readback.json",
+    "docs/evidence/first-production-release/first-json-smoke-r5-close-readback.json",
+    "docs/evidence/first-production-release/first-json-smoke-r5-financial-readback.json"
+  ],
+  "providerStopped": true,
+  "commandCount": 0,
+  "bothAdmissionFlags": false,
+  "bothGlobalSlots": "FREE",
+  "grossHoldsMicroUsdRetained": 300000,
+  "finalCost": "NOT_RECONCILED",
+  "requestBodyValidation": "MATCHES_PINNED_SDK_3_8_0_SOURCE",
+  "missingSudoAccountHypothesis": "PLAUSIBLE_NOT_PROVEN",
+  "additionalDockerConfigUserRead": "NOT_RUN_SOCKET_PERMISSION_DENIED_NO_RETRY",
+  "impactNote": "docs/plans/feedcode-vercel-start-400-investigation-v1.md",
+  "implementationChanged": false,
+  "paidCallsFromBackend": 0,
+  "scopeReview": "PASSED_BOUNDED_DIAGNOSIS",
+  "releaseReview": "BLOCKED",
+  "remaining": "Exact provider validation cause needed before selecting image or command delta",
+  "memoryCandidates": "None",
+  "agentTokenUsage": "Unavailable",
+  "actualBilledCost": "Unavailable"
+}

@@ -1,3 +1,4 @@
+import { LoadingState } from "../components/LoadingRegion";
 import { useToastNotice } from "../hooks/useToastNotice";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
@@ -222,7 +223,7 @@ function AccountContent({
             </label>
           )}
           {state === "loading" ? (
-            <p role="status">{t(text("Đang tải…", "Loading…"))}</p>
+            <LoadingState label={t(text("Đang tải…", "Loading…"))} />
           ) : state === "error" ? (
             <p role="alert">
               {t(

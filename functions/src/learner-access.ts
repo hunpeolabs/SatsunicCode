@@ -37,21 +37,46 @@ function pilotUids(): string[] | null {
   }
 }
 
-export function learnerActor(request: Pick<CallableRequest, "auth" | "app">) {
+type LearnerAccessScope = "legacy" | "profile-progress";
+
+/** Unset preserves pilot admission; only an exact public value opts in. */
+function profileProgressMode(): "closed" | "pilot" | "public" {
+  const mode = process.env.LEARNER_PROGRESS_ACCESS_MODE;
+  return mode === undefined
+    ? "pilot"
+    : mode === "pilot" || mode === "public"
+      ? mode
+      : "closed";
+}
+
+export function learnerActor(
+  request: Pick<CallableRequest, "auth" | "app">,
+  accessScope: LearnerAccessScope = "legacy",
+) {
   if (!request.auth || !validUid(request.auth.uid))
     throw new HttpsError("unauthenticated", "Sign in first.");
   if (
     (request.auth.token.firebase as { sign_in_provider?: string } | undefined)
-      ?.sign_in_provider === "anonymous"
+      ?.sign_in_provider === "anonymous" ||
+    (!local &&
+      (request.auth.token.firebase as { sign_in_provider?: string } | undefined)
+        ?.sign_in_provider !== "google.com")
   )
     throw new HttpsError("permission-denied", "A learner account is required.");
+  // onCall verifies the token; this also keeps direct handler use fail-closed.
+  if (!local && !request.app)
+    throw new HttpsError("unauthenticated", "App verification required.");
+  if (accessScope !== "legacy" && accessScope !== "profile-progress")
+    throw unavailable();
   if (!local) {
-    // onCall verifies the token; this also keeps direct handler use fail-closed.
-    if (!request.app)
-      throw new HttpsError("unauthenticated", "App verification required.");
+    if (process.env.LEARNER_PROGRESS_ENABLED !== "true") throw unavailable();
+    // Only trusted profile/progress call sites opt in. Other callers stay pilot.
+    const mode =
+      accessScope === "profile-progress" ? profileProgressMode() : "pilot";
+    if (mode === "closed") throw unavailable();
+    if (mode === "public") return request.auth.uid;
     const pilots = pilotUids();
-    if (process.env.LEARNER_PROGRESS_ENABLED !== "true" || !pilots)
-      throw unavailable();
+    if (!pilots) throw unavailable();
     if (!pilots.includes(request.auth.uid))
       throw new HttpsError(
         "permission-denied",

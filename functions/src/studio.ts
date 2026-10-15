@@ -28,6 +28,7 @@ import {
 } from "../../packages/domain/src/studio";
 import { isStudioDsaInput, studioDsaCommand, studioDsaRecord, parseDsaMetadata } from "../../packages/domain/src/studio-dsa";
 import { DsaPublicationError, planStudioDsaChange, dsaTransactionPort, applyDsaChangePlan, studioDsaDetail } from "./studio-dsa";
+import { getServerDsaPublicRegistry } from "./execution/public-registry";
 const local = process.env.FUNCTIONS_EMULATOR === "true";
 const options = {
   region: "us-central1",
@@ -265,7 +266,7 @@ export async function changeStudioContentHandler(
         const known = new Map<string, unknown | undefined>([[ref.path, snapshot.exists ? snapshot.data() : undefined],
           [receiptRef.path, receipt.exists ? receipt.data() : undefined]]);
         const plan = await planStudioDsaChange({ get: path => known.has(path) ? Promise.resolve(known.get(path)) : port.get(path) },
-          { uid, access, command: requestCommand, now: time() });
+          { uid, access, command: requestCommand, now: time() }, getServerDsaPublicRegistry().registration);
         applyDsaChangePlan(tx, db, plan);
         return plan.result;
       } catch (error) {

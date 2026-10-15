@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "task_id": "FEEDCODE-SEO-GEO-AEO-V1",
+  "reviewedAt": "2026-10-14T22:17:41.259825+00:00",
+  "status": "BLOCKED",
+  "sourceAggregateSha256": "b488bb764803f951158deb2c6cb603ae51ed5f5630605d6dd6825aa1e09acf1f",
+  "reviewer": "Implementing agent fresh self-review; no independent reviewer claimed",
+  "dimensions": {
+    "requirement_match": {
+      "status": "BLOCKED",
+      "summary": "Local discovery scope implemented and GSC ownership verified; deployment, provider sitemap/inspection and remaining acceptance evidence are incomplete.",
+      "evidence_refs": [
+        "implementation-checks.json",
+        "source-seal.json",
+        "product-content-review.md",
+        "acceptance-results.json",
+        "release-handoff.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Bounded public read adapter, company publication checks, output allowlist, HTML/JSON escaping, no personalized cookies/cache, bounded requests; focused negative tests passed. No full-project security certification.",
+      "evidence_refs": [
+        "implementation-checks.json",
+        "source-seal.json",
+        "product-content-review.md",
+        "acceptance-results.json",
+        "release-handoff.md"
+      ]
+    },
+    "code_quality": {
+      "status": "BLOCKED",
+      "summary": "Focused102, release65, root and Node22 Functions typechecks pass at recorded snapshots. Broad unit1 and release3 failures remain unclosed in shared candidate; dependency version mismatch not bypassed.",
+      "evidence_refs": [
+        "implementation-checks.json",
+        "source-seal.json",
+        "product-content-review.md",
+        "acceptance-results.json",
+        "release-handoff.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Missing404, malformed/dependency503, withdrawal, request/method bounds, timeout, shell drift, locale cancellation and sitemap pagination verified locally. Race stress remains a limitation.",
+      "evidence_refs": [
+        "implementation-checks.json",
+        "source-seal.json",
+        "product-content-review.md",
+        "acceptance-results.json",
+        "release-handoff.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Safe EN/VI failure document and recovery link; no private diagnostics; abort/timer cleanup; no HTML cache; generic503 runtime log.",
+      "evidence_refs": [
+        "implementation-checks.json",
+        "source-seal.json",
+        "product-content-review.md",
+        "acceptance-results.json",
+        "release-handoff.md"
+      ]
+    },
+    "product_language": {
+      "status": "PASSED",
+      "summary": "Eight principles, platform fit, exact content inventory, EN/VI responsive reading, keyboard focus and error semantics reviewed in product-content-review.md; disclosed proxy and browser limitations apply.",
+      "evidence_refs": [
+        "implementation-checks.json",
+        "source-seal.json",
+        "product-content-review.md",
+        "acceptance-results.json",
+        "release-handoff.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "BLOCKED",
+      "summary": "No final merged candidate, authenticated production build/deploy/readback/rollback proof; current code is local only. GSC domain verified but sitemap and URL inspection pending.",
+      "evidence_refs": [
+        "implementation-checks.json",
+        "source-seal.json",
+        "product-content-review.md",
+        "acceptance-results.json",
+        "release-handoff.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Read-only Firebase renderer, exact shared shell packaging,10000eligible-record inventory cap,100record leaves,60s index cache, no HTML cache. Existing identity, Practice suppression and release admission preserved.",
+      "evidence_refs": [
+        "implementation-checks.json",
+        "source-seal.json",
+        "product-content-review.md",
+        "acceptance-results.json",
+        "release-handoff.md"
+      ]
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "status": "BLOCKED",
+      "evidence": "final-review.json",
+      "findings": "Initial audit F1-F10; preserved without overwrite."
+    },
+    {
+      "cycle": 2,
+      "status": "CHANGES_REQUESTED",
+      "findings": [
+        "Functions CJS import of pilot modules failed compilation",
+        "LanguageProvider outside Router broke existing SSR tests",
+        "Hosting Functions framework intercepted robots.txt",
+        "Emulator serves ignored local shell despite production upload ignore",
+        "DSA workspace rows polluted reading sitemap inventory",
+        "Client locale links and metadata requests needed preservation/timeout bounds",
+        "Build/package needed robots, asset and shell parity guards"
+      ],
+      "fixes": [
+        "Import original curriculum JSON and valid runtime paths",
+        "Optional Router-aware provider wrapper",
+        "Generate static crawler asset with exact-byte verification",
+        "Add local noindex/no-store shell header and document emulator behavior",
+        "Filter reading publication kinds in adapter",
+        "Use LocaleLink and10second metadata abort",
+        "Reject static bypass, missing assets, malformed shells and package drift"
+      ],
+      "verification": "Focused tests,65releasechecks,23realHostingHTTPchecks,frontendbuild and scopedrenderercompile passed."
+    },
+    {
+      "cycle": 3,
+      "status": "CHANGES_REQUESTED",
+      "findings": [
+        "Top-level dependency timeout fallback only used English",
+        "Pagination assertions previously checked cursors without checking all leaf URLs"
+      ],
+      "fixes": [
+        "Reuse shared localized503document/head/recovery",
+        "Check201published company URLs across3leaves, no duplicates or omissions; English inventory reflects absence of translated company records",
+        "Add malformed URL and duplicate lang tests",
+        "Add real cancelable-event regression for unsaved-work language cancellation"
+      ],
+      "verification": "Latest focused102passed; root and Node22Functions typechecks pass; Hosting23passed after renderer edit."
+    },
+    {
+      "cycle": 4,
+      "status": "BLOCKED",
+      "findings": [
+        "No actionable in-scope defect found in executed final checks",
+        "Shared broad-suite failures not closed by this lane",
+        "Production candidate not deployed; provider sitemap/inspection not run",
+        "Concurrent revision stress and complete accessibility/rollback runtime evidence incomplete"
+      ],
+      "fixes": [
+        "Directly approved DNS TXT added and Google ownership verified"
+      ],
+      "verification": "source-seal.json and artifact-seal.json bind handoff; local and provider evidence explicitly separated."
+    }
+  ],
+  "findings": [
+    {
+      "id": "V1-REL-1",
+      "severity": "High",
+      "status": "OPEN",
+      "location": "tests/unit/dsa-public-history.test.ts:56",
+      "evidence": "implementation-checks.json broadUnit; source-seal externalDiagnosticSources",
+      "impact": "Shared candidate test gate failed; do not rewrite historical anchor in SEO lane.",
+      "owner": "DSA owner / CI"
+    },
+    {
+      "id": "V1-REL-2",
+      "severity": "High",
+      "status": "OPEN",
+      "location": "tests/release/build-identity.test.mjs:49; dependency-compat.test.mjs:10,75",
+      "evidence": "installed Firebase CLI14.27.0 vs declared15.33.0; same failures Node22",
+      "impact": "Unreviewed dependency/install state blocks release acceptance.",
+      "owner": "CI"
+    },
+    {
+      "id": "V1-PROD-1",
+      "severity": "High",
+      "status": "OPEN",
+      "location": "feedcode.me production release",
+      "impact": "Local HTML/metadata/sitemap not yet deployed or provider-verified.",
+      "owner": "Authorized release writer"
+    },
+    {
+      "id": "V1-EVIDENCE-1",
+      "severity": "Medium",
+      "status": "OPEN",
+      "location": "acceptance-results.json",
+      "impact": "Remaining partial verification must be closed before whole-task completion."
+    }
+  ],
+  "residual_risks": [
+    "Production Firestore query/index availability and function capacity must be verified during admission/readback.",
+    "Cold starts and current large frontend bundles have no field CWV evidence.",
+    "Sitemap index can be stale for60seconds; HTML reads current state without CDN cache.",
+    "Cross-document publication reads are not a transaction; invalid dependency combinations fail closed.",
+    "Host aliases retain canonical feedcode.me; no new DNS/redirect mutation beyond approved TXT."
+  ],
+  "limitations": [
+    "Repository intelligence DEGRADED with bounded direct-source fallback.",
+    "Shared working tree remains dirty and concurrent; seal is a handoff snapshot, not release freeze.",
+    "Broad-test failure source hashes were captured at handoff, not retroactively asserted at earlier run time.",
+    "Runtime report wrapper emitted no report; manual evidence report used.",
+    "No ranking, indexing, AI citation, security or accessibility guarantee."
+  ]
+}

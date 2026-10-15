@@ -1,0 +1,974 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/playwright/cli.js",
+      "test",
+      "-c",
+      "/private/tmp/projects-data-playwright.cjs"
+    ],
+    "configFile": "/private/tmp/projects-data-playwright.cjs",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/projects-data-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "projects-data.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/private/tmp/projects-data-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "projects-data.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/private/tmp/projects-data-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "projects-data.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/projects-data-v1/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "projects-data.spec.ts",
+      "file": "projects-data.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "vi 1280 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:15:34.532Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-10a3d1a913bb81a70744",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "vi 1280 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1229,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:15:36.799Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-abc4f113a8d05606aab0",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "vi 320 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1301,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:15:38.035Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-199d2d609b79bd274ada",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "vi 320 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:15:39.344Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-ce3e0e6f9535a9e81b15",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "en 1280 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1436,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:15:40.577Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-51d36de94d4f59387cbe",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "en 1280 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:15:42.020Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-c0ed21a6bf0994d66bdc",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "en 320 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:15:42.795Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-dd4090ab9ebc67ce0acc",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "en 320 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:15:44.070Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-e52458017f3ee26dea9c",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "pagination denial retries same page and retains existing rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1351,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:15:44.757Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-0af95ea363c53be1cb88",
+          "file": "projects-data.spec.ts",
+          "line": 191,
+          "column": 1
+        },
+        {
+          "title": "network failure has a deadline and can recover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1956,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:15:46.115Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-d18ada739dbe9034a792",
+          "file": "projects-data.spec.ts",
+          "line": 216,
+          "column": 1
+        },
+        {
+          "title": "switch language while first load is delayed; stale rows never replace new locale",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60907,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/projects-data.spec.ts",
+                        "column": 63,
+                        "line": 245
+                      },
+                      "message": "Error: locator.click: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'EN', exact: true })\u001b[22m\n\n\n  243 |     \"Đang tải danh sách…\",\n  244 |   );\n> 245 |   await page.getByRole(\"button\", { name: \"EN\", exact: true }).click();\n      |                                                               ^\n  246 |   release();\n  247 |   const card = page.locator(\".projects-library-card\").first();\n  248 |   await expect(card.locator(\".studio-panel\")).toHaveCount(20);\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/projects-data.spec.ts:245:63"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:15:48.077Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/projects-data-output/projects-data-switch-langu-2d5d1-ws-never-replace-new-locale-chromium/error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/projects-data-output/projects-data-switch-langu-2d5d1-ws-never-replace-new-locale-chromium/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-9af606f3dbc9fa9a0736",
+          "file": "projects-data.spec.ts",
+          "line": 230,
+          "column": 1
+        },
+        {
+          "title": "vi 1280 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "interrupted",
+                  "duration": 311,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:16:52.176Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-05890a274c33f0816a96",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "vi 1280 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-4c2f6cc021e3e0bbf0f5",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "vi 320 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-b66e094c622c1d531432",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "vi 320 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-64cb603bd92d0fe6c1e9",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "en 1280 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-8d26edbb5926a66fcd87",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "en 1280 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-d7f053a4ec8b16c553e9",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "en 320 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-21bf56401b2e0ed5c9ed",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "en 320 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-99803d8c8452e8766ee7",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "pagination denial retries same page and retains existing rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-be53827564f39e64266c",
+          "file": "projects-data.spec.ts",
+          "line": 191,
+          "column": 1
+        },
+        {
+          "title": "network failure has a deadline and can recover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-0655f415b36f67f24cd6",
+          "file": "projects-data.spec.ts",
+          "line": 216,
+          "column": 1
+        },
+        {
+          "title": "switch language while first load is delayed; stale rows never replace new locale",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-03a132324165d58818a4",
+          "file": "projects-data.spec.ts",
+          "line": 230,
+          "column": 1
+        },
+        {
+          "title": "vi 1280 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-58d4e9f900d3540436a3",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "vi 1280 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-3e1efad4b81f9adef8a9",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "vi 320 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-67cfe42b69950f1a1208",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "vi 320 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-f444e274c76f78430cb5",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "en 1280 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-0bf745cf1602bfac19e7",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "en 1280 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-576ce89e0fd90241c007",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "en 320 actual Firestore: denied -> retry -> rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-be220505b2584e4c86ce",
+          "file": "projects-data.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "en 320 authoritative empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-625f3ffa90c165bacc74",
+          "file": "projects-data.spec.ts",
+          "line": 168,
+          "column": 5
+        },
+        {
+          "title": "pagination denial retries same page and retains existing rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-db9bf57954c28ac2e964",
+          "file": "projects-data.spec.ts",
+          "line": 191,
+          "column": 1
+        },
+        {
+          "title": "network failure has a deadline and can recover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-1830760e53921f37d4aa",
+          "file": "projects-data.spec.ts",
+          "line": 216,
+          "column": 1
+        },
+        {
+          "title": "switch language while first load is delayed; stale rows never replace new locale",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "2350ddab87db0ce8f901-9ce1f740a95bae0faa36",
+          "file": "projects-data.spec.ts",
+          "line": 230,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-14T02:15:32.388Z",
+    "duration": 81456.292,
+    "expected": 10,
+    "skipped": 22,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

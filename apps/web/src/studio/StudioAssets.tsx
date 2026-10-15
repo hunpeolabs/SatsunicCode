@@ -1,3 +1,4 @@
+import { LoadingState } from "../components/LoadingRegion";
 import { useScopeLabels } from "./components/scope-labels";
 import { useState, useRef, useEffect } from "react";
 import type {
@@ -125,6 +126,7 @@ export function AssetUpload({
         <button>{w("Tải lên & kiểm tra", "Upload & verify")}</button>
       </fieldset>
       {error && <p role="alert">{error}</p>}
+      {reading && !a.busy && !error && <LoadingState className="loading-state--compact" />}
       {a.messages}
     </form>
   );

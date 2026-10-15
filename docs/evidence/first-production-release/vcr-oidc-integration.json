@@ -1,0 +1,60 @@
+{
+  "observedAt": "2026-10-14T20:44:39.777697+00:00",
+  "officialAction": {
+    "repository": "vercel/vcr-action",
+    "revision": "6888f841cb0d2255ef9dab40f068cba07234ef47",
+    "v1EqualsMain": true,
+    "bundles": [
+      {
+        "path": "login/dist/main.cjs",
+        "gitBlob": "17c5f2011059ed1bc872a72a9a9e5dc94cc84cd2",
+        "sha256": "66f27935e0ebce87c8d608e4bf8b687d51146cb18848835ef9ee5248fa5fbb40",
+        "bytes": 865340
+      },
+      {
+        "path": "login/dist/post.cjs",
+        "gitBlob": "c08f60b64f662a9deec7a44accf54c85f3d9add4",
+        "sha256": "0b20a530cf2d84403c0e54efbba67c7d3e0a246dd01047749e8e8c13c25ad2d2",
+        "bytes": 2061
+      }
+    ],
+    "runtimeDependencyAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 1,
+      "critical": 0,
+      "total": 1
+    },
+    "blockedDependency": "undici6.28.0",
+    "usedWithCredentials": false
+  },
+  "selectedAlternative": {
+    "source": "scripts/release/vcr-oidc.mjs",
+    "runtime": "Node22.22.2 built-in APIs only",
+    "extraRuntimeDependencies": 0,
+    "localContractTests": 17,
+    "liveOidcExchange": "NOT_RUN",
+    "workflowIntegrated": false,
+    "tokenExported": false,
+    "persistentCiCredential": false,
+    "tlsClient": "node:https; no undici/WebSocket/retry interceptor",
+    "policyId": "pol_91cd3825-85da-4c51-9992-0648a18eb42a",
+    "policyStatus": "CREATED_UI_READBACK_VERIFIED"
+  },
+  "technicalPrerequisites": [
+    "Exact-team/project VCR policy matching repository ID/main/release workflow/production environment",
+    "Live private-repository ACL readback",
+    "Fresh approved durable budget admission and storage gross reservation before any push",
+    "Qualified immutable images and complete required registration coverage"
+  ],
+  "paidOperations": 0,
+  "registryUploads": 0,
+  "applicationDeploys": 0,
+  "sourceHashes": {
+    "scripts/release/vcr-oidc.mjs": "e9cc1133ba345ee1847e4c5aec80fe4e9ff81acb1758120a393579746bb328ed",
+    "tests/release/vcr-oidc.test.mjs": "687a9d381f46f2cf5a40e8ba1b1224f8e514466a3c60e0eeab55847f63b2f0f4",
+    "apps/web/src/studio/dsa-publishing-preflight-pins.ts": "cc45e0d71e5dbd1131a8e53ada69d227b22d6b2a9ef6c718097526c2e9b70bba"
+  },
+  "providerPolicyEvidenceSha256": "90a07787e246e6d993f46dad74ea53f516e65ab5eeb251c174a11687b88c890d"
+}

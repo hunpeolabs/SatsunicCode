@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-CONTENT-v2",
+  "status": "PASSED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Approved all14 original bilingual nodes,42lessons,19primary references and real local exercises delivered. Map-only/two tool buttons, DSA geometry and legacy source boundaries preserved; current full UI checks pass.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-checks.json",
+        "docs/evidence/ai-builder/content-v2/product-content-review.md",
+        "docs/evidence/ai-builder/content-v2/code-quality-review.md",
+        "docs/evidence/ai-builder/content-v2/final-source-readback.json"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Scoped source/archive/server and resource-loader review: same-origin credential-free generated asset allowlist, no user-controlled import URL, bounded manual retries, synthetic local data, protected tests, symlink/ZIP/HTTP checks. All external browser HTTP aborted; no backend/auth/rules/secret changes by this task.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-checks.json",
+        "docs/evidence/ai-builder/content-v2/product-content-review.md",
+        "docs/evidence/ai-builder/content-v2/code-quality-review.md",
+        "docs/evidence/ai-builder/content-v2/final-source-readback.json"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Current complete approved diff reviewed with TypeScript/React/web/Node/concurrency/memory/product profiles; strict rootweb/FnnoEmit,32units,format/std build and source readback pass. All eight product principles and current in-context language evidence pass; indexes limitation disclosed.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-checks.json",
+        "docs/evidence/ai-builder/content-v2/product-content-review.md",
+        "docs/evidence/ai-builder/content-v2/code-quality-review.md",
+        "docs/evidence/ai-builder/content-v2/final-source-readback.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Unavailable JS/CSS, cap/native reload, SPA return, empty/invalid search, offline loaded content, clipboard failure/late results, keyboard/history/focus and ZIPdownload checks pass. Local reference tests cover denial/replay/conflict/unknown/empty; no real backend reliability claim.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-checks.json",
+        "docs/evidence/ai-builder/content-v2/product-content-review.md",
+        "docs/evidence/ai-builder/content-v2/code-quality-review.md",
+        "docs/evidence/ai-builder/content-v2/final-source-readback.json"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "User-safe messages, manual agency, preserved query/catalog, hidden probe cleanup, once-settled CSS load/error/5s timer/handler cleanup, clipboard invalidation and dialog/frame cleanup reviewed and exercised.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-checks.json",
+        "docs/evidence/ai-builder/content-v2/product-content-review.md",
+        "docs/evidence/ai-builder/content-v2/code-quality-review.md",
+        "docs/evidence/ai-builder/content-v2/final-source-readback.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_APPLICABLE",
+      "summary": "Deployment and real provider/auth/database/storage/load validation are outside this approved local task. Teaching model is not production authorization; whole dirty concurrent repository remains NOT_READY.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-checks.json",
+        "docs/evidence/ai-builder/content-v2/product-content-review.md",
+        "docs/evidence/ai-builder/content-v2/code-quality-review.md",
+        "docs/evidence/ai-builder/content-v2/final-source-readback.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Stored25KBZIP trades compression for Node22/25 byte stability. Feature-local generated asset-name/style marker coupling requires review after bundler/base/layout changes. Cached component type preserves local state semantics; no dependency/schema/global UI refactor.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-checks.json",
+        "docs/evidence/ai-builder/content-v2/product-content-review.md",
+        "docs/evidence/ai-builder/content-v2/code-quality-review.md",
+        "docs/evidence/ai-builder/content-v2/final-source-readback.json"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "FOCUS-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "draft-preflight",
+      "location": "docs/design/ai-builder-content-v2/preview.mjs",
+      "summary": "Selected-tool focus pointed at a detached node after rerender.",
+      "resolution": "Focus current selected button; verified on three engines.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/browser-results.json",
+        "docs/design/ai-builder-content-v2/evidence/quality-review.md"
+      ]
+    },
+    {
+      "id": "OPTIONAL-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "draft-preflight",
+      "location": "docs/design/ai-builder-content-v2/curriculum.mjs",
+      "summary": "Node14 command implicitly required optional node13.",
+      "resolution": "Core17 tests now separate from optional3; all nodes verified.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/browser-results.json",
+        "docs/design/ai-builder-content-v2/evidence/quality-review.md"
+      ]
+    },
+    {
+      "id": "LANGUAGE-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "draft-preflight",
+      "location": "docs/design/ai-builder-content-v2/curriculum.mjs",
+      "summary": "Unnecessary VI jargon and incorrect shortened errorRate field in a prompt.",
+      "resolution": "Reworded plain VI, added field glossary and corrected exact field; latest102 browser checks passed.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/browser-results.json",
+        "docs/design/ai-builder-content-v2/evidence/quality-review.md"
+      ]
+    },
+    {
+      "id": "HARNESS-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "draft-preflight",
+      "location": "docs/design/ai-builder-content-v2/temporary browser validation script",
+      "summary": "Text-expansion check injected inline style and was blocked by CSP.",
+      "resolution": "Use existing stylesheet CSSOM; CSP unchanged; fresh cycle clean.",
+      "evidence_refs": [
+        "docs/design/ai-builder-content-v2/evidence/browser-results.json",
+        "docs/design/ai-builder-content-v2/evidence/quality-review.md"
+      ]
+    },
+    {
+      "id": "ZIP-NODE-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "implementation-review",
+      "location": "scripts/build-ai-builder-lab.mjs",
+      "summary": "Node25 --check falsely reported stale because zlib bytes differed from Node22; extracted contents matched source.",
+      "resolution": "Changed to deterministic stored ZIP; Node22 and Node25 checks/tests pass with identical hash.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/node25-unit.log",
+        "docs/evidence/ai-builder/content-v2/lab-results.json"
+      ]
+    },
+    {
+      "id": "PROMPT-CLIENT-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "implementation-review",
+      "location": "content/original/ai-builder/pilot.ts",
+      "summary": "Stage05 base prompt retained the two-client placeholder while its edit scope chose one client.",
+      "resolution": "Resolve both base prompt and scope to the selected guide; tested for both clients.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/unit.log"
+      ]
+    },
+    {
+      "id": "PROMPT-PATH-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "implementation-review",
+      "location": "content/original/ai-builder/pilot.ts",
+      "summary": "Function scope used filename:function notation that could look like a filename.",
+      "resolution": "Render filename (function name) in EN and filename (h\u00e0m name) in VI; tests verify.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/unit.log"
+      ]
+    },
+    {
+      "id": "WEBKIT-RECOVERY-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "compatibility",
+      "location": "apps/web/src/features/Projects.tsx AIBuilder load fallback",
+      "summary": "WebKit modulepreload failed chunk remains poisoned across reload, reproduced with interception and real HTTP503/no-store. Existing fallback is outside approved content-v2 path scope.",
+      "resolution": "Manual same-origin nonce import restores failed chunks; original VI/EN1280/320 recovery and query/catalog checks pass on all three engines.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-targeted-results.json",
+        "docs/evidence/ai-builder/content-v2/cycle7-results.json",
+        "docs/evidence/ai-builder/content-v2/final-fix-preservation.json"
+      ]
+    },
+    {
+      "id": "HARNESS-EXTERNAL-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "validation",
+      "location": "tests/e2e/ai-builder.spec.ts afterEach externalOrigins guard",
+      "summary": "Known proactive Safari FirebaseSDK helper attempts are aborted but counted as completed provider calls. Keep all external HTTP aborted; classify known helper attempts separately, fail unknown origins.",
+      "resolution": "All non-local HTTP remains aborted; exact SDK helper attempts are classified separately, unknown origins still fail. All current afterEach guards pass.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-targeted-results.json",
+        "docs/evidence/ai-builder/content-v2/cycle7-results.json",
+        "docs/evidence/ai-builder/content-v2/final-fix-preservation.json"
+      ]
+    },
+    {
+      "id": "SEARCH-VI-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "localization",
+      "location": "packages/domain/src/ai-builder-catalog.ts normalize",
+      "summary": "Uppercase \u0110 was not normalized before lowercasing, producing inconsistent search results.",
+      "resolution": "Normalize both \u0110/\u0111 before lowercasing; unit and browser search assertions verify.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/unit.log",
+        "docs/evidence/ai-builder/content-v2/browser-results.json"
+      ]
+    },
+    {
+      "id": "WEBKIT-STYLES-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "compatibility",
+      "location": "apps/web/src/features/Projects.tsx builderRetryUrl stylesheet check",
+      "summary": "After CSS failure and recovery, WebKit can retain an empty failed stylesheet. Map is visible but unstyled: .ab-map position static, expected relative.",
+      "resolution": "Actual feature style probe plus bounded nonce CSS reload verified; CSS positionrelative assertion retained and passes on all three engines.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-targeted-results.json",
+        "docs/evidence/ai-builder/content-v2/cycle7-results.json",
+        "docs/evidence/ai-builder/content-v2/final-fix-preservation.json"
+      ]
+    },
+    {
+      "id": "HARNESS-FIREFOX-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "validation",
+      "location": "tests/e2e/ai-builder.spec.ts failed retries request counter",
+      "summary": "First Firefox manual retry sees3total JS requests while test assumes2. Whether duplicate initial preload or retry bug remains unverified; do not weaken assertion before nonce-pattern evidence.",
+      "resolution": "Diagnostic proved two unnonced initial Firefox requests. Published test now checks zero initial manual requests, exact1/2/3 fresh distinct nonces per click and cap; current three-engine targeted/full tests pass.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-targeted-results.json",
+        "docs/evidence/ai-builder/content-v2/cycle7-results.json",
+        "docs/evidence/ai-builder/content-v2/final-fix-preservation.json"
+      ]
+    },
+    {
+      "id": "SPA-RECOVERY-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "compatibility",
+      "location": "apps/web/src/features/Projects.tsx Roadmap state initializer",
+      "summary": "Successful retry only changes the current mount. A new Projects mount selects the original rejected React.lazy object; map disappears on SPA return despite restored service.",
+      "resolution": "Cache only successful component type; all twelve locale/viewport/engine recovery\u2192Home\u2192Back checks now return styled map and preserve query/catalog. Learner state is not persisted.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-targeted-results.json",
+        "docs/evidence/ai-builder/content-v2/cycle7-results.json",
+        "docs/evidence/ai-builder/content-v2/final-fix-preservation.json"
+      ]
+    },
+    {
+      "id": "COUNT-EN-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "localization",
+      "location": "apps/web/src/features/AiBuilderRoadmap.tsx live stage count",
+      "summary": "A single filtered node is announced as1stages, confirmed in rendered DOM.",
+      "resolution": "Complete singular/plural localized messages; current one-node English status reads1stage on all three engines.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/content-v2/cycle7-targeted-results.json",
+        "docs/evidence/ai-builder/content-v2/cycle7-results.json",
+        "docs/evidence/ai-builder/content-v2/final-fix-preservation.json"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Local AI Builder acceptance only; whole repository is dirty/concurrent and no production release is qualified.",
+    "Existing legacy catalog backend data is NOT_VERIFIED; source identity/catalog boundaries are preserved.",
+    "Browser resource recovery assumes current root asset base/generated naming and .ab-map essential position rule; future changes need review."
+  ],
+  "limitations": [
+    "Fresh serial author review; no independent full reviewer, human comprehension study or full accessibility compliance claim. Identity peer independently checked preservation only.",
+    "Physical Safari/iOS/Android, screen readers, speech input/native zoom and real AI/provider/auth/storage/load/deployment tests were not run.",
+    "Two intentional native clipboard permission/read assertions skipped on Firefox/WebKit; failure/late/manual-copy paths run on all engines.",
+    "Published lab UI interaction evidence reuses the byte-identical reviewed proxy, explicitly labeled; archive/model/HTTP checks independently bind current source.",
+    "Final correction intelligence gate DEGRADED due stale indexes; current source/hash/compiler/browser evidence provides bounded scope confidence."
+  ]
+}

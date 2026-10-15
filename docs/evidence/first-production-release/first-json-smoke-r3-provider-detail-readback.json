@@ -1,0 +1,79 @@
+{
+  "observedAt": "2026-10-14T23:05:48.718746+00:00",
+  "http": 200,
+  "topKeys": [
+    "sandbox",
+    "session",
+    "routes",
+    "resumed"
+  ],
+  "sandbox": {
+    "name": "dsa-de3a6a1e7ea074e5327b2863f4683b0ee868508d36c4f5289c479108df2",
+    "currentSessionId": "sbx_tiu09rougzVPpJg09K9yYoBUfATn",
+    "status": "stopped",
+    "persistent": false,
+    "image": "hunpeolabs/feedcode-dsa/feedcode-json@sha256:7e98e6cae604d043340c83bf13fa3a5f400e458a44952b7341fe110e03a0e402"
+  },
+  "session": {
+    "id": "sbx_tiu09rougzVPpJg09K9yYoBUfATn",
+    "startedAt": 1792018984544,
+    "stoppedAt": 1792019044617,
+    "status": "stopped",
+    "vcpus": 1,
+    "memory": 2048,
+    "timeout": 60000,
+    "region": "sin1",
+    "createdAt": 1792018983175,
+    "networkPolicy": {
+      "mode": "deny-all"
+    }
+  },
+  "sandboxKeys": [
+    "name",
+    "currentSessionId",
+    "status",
+    "statusUpdatedAt",
+    "persistent",
+    "region",
+    "failoverRegions",
+    "vcpus",
+    "memory",
+    "runtime",
+    "architecture",
+    "image",
+    "timeout",
+    "networkPolicy",
+    "totalEgressBytes",
+    "totalIngressBytes",
+    "totalActiveCpuDurationMs",
+    "totalDurationMs",
+    "cwd",
+    "createdAt",
+    "updatedAt"
+  ],
+  "sessionKeys": [
+    "id",
+    "runtime",
+    "architecture",
+    "requestedAt",
+    "startedAt",
+    "stoppedAt",
+    "status",
+    "duration",
+    "vcpus",
+    "memory",
+    "timeout",
+    "region",
+    "cwd",
+    "createdAt",
+    "updatedAt",
+    "interactivePort",
+    "networkPolicy",
+    "activeCpuDurationMs",
+    "networkTransfer",
+    "sourceSandboxName",
+    "projectId"
+  ],
+  "mutations": 0,
+  "moneyHoldReleased": false
+}

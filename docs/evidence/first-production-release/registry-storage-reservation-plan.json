@@ -1,0 +1,48 @@
+{
+  "observedAt": "2026-10-14T21:24:03.167695+00:00",
+  "status": "REVIEWED_CONSERVATIVE_SHARED_STORAGE_BOUND_BEFORE_UPLOAD",
+  "project": "satsuniccode",
+  "vcrProject": "prj_4AsB83CJcDdimYUe6aqieEoOWoIt",
+  "exactImageManifestDigests": [
+    "sha256:7e98e6cae604d043340c83bf13fa3a5f400e458a44952b7341fe110e03a0e402",
+    "sha256:1902dff80a6d42fbc645891e9e45795c0ff411bf5b12c6ae66d2cae7682a5b10"
+  ],
+  "compressedBytesSum": 741264125,
+  "uncompressedTarBytesSum": 1766425088,
+  "sharedLayersDoubleCounted": true,
+  "vcrPublishedRateUsdPerGb": "0.10",
+  "vcrCadenceInferred": false,
+  "optionalSnapshotBound": {
+    "rateUsdPerGbMonth": "0.08",
+    "fullMonthsConservativelyReserved": 1,
+    "snapshotCreatedByOperator": false
+  },
+  "registryQuantityMicroUsd": 74127,
+  "conservativeSnapshotMicroUsd": 141315,
+  "invoiceTaxBasisPartsPerThousand": 66,
+  "pretaxBoundMicroUsd": 215442,
+  "taxBoundMicroUsd": 14220,
+  "derivedGrossMicroUsd": 229662,
+  "reservedGrossMicroUsd": 500000,
+  "marginMicroUsd": 270338,
+  "qualificationComputeSubcapMicroUsd": 9500000,
+  "qualificationAllInMicroUsd": 10000000,
+  "combinedCeilingMicroUsd": 100000000,
+  "ledgerMonth": "2026-10",
+  "scope": "Only these2immutable images, current first-release billing allocation; any additional image/period needs new coverage",
+  "sharedStorageChargedOnceNotPerJob": true,
+  "downloadTransfer": "Official Sandbox Network metric states internet downloads free; no exposed ports, deny-all learner egress. Controlled output fees remain per-job bound.",
+  "references": [
+    "https://vercel.com/docs/container-registry/limits-and-pricing",
+    "https://vercel.com/docs/sandbox/pricing"
+  ],
+  "sourceHashes": {
+    "docs/evidence/first-production-release/vercel-oci-image-preflight.json": "e11d955096b2d4a3755e2e910a804df05c5246e49818802ad5ae75a9cf1a1458",
+    "docs/evidence/first-production-release/vercel-registry-setup.json": "aa7cacc030666aabb50b68d7c3294126bd195abb85fa556711ed97128208fbfd",
+    "docs/evidence/vercel-firebase-dsa-release-v1/vercel-sin1-pricing.json": "098c5d17ed9e7d49b64c9fb95da84ca8fab2111d50870d4f2a8fcdf257544331",
+    "docs/evidence/vercel-firebase-dsa-release-v1/vercel-invoice-breakdown.json": "abbef48c4f623498d25d0413f54aad641e3d65d231f53f3be355fe580a2f254a",
+    "docs/evidence/vercel-firebase-dsa-release-v1/vercel-team-usage-r2.json": "9302f1216439186139173630de936e01a4149d241ec5cef50b30906229003884"
+  },
+  "uploadsPerformed": 0,
+  "authorityOrAdmissionEnabled": false
+}

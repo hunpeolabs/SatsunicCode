@@ -1,0 +1,39 @@
+{
+  "observedAt": "2026-10-14T20:31:45.078762+00:00",
+  "status": "LEGACY_ACCEPTED_PROPOSED_ENVELOPE_PENDING_SOURCE_LEDGER_PREFLIGHT",
+  "correction": "42USD is PROPOSED_CONSERVATIVE_ENVELOPE_NOT_DURABLE_HOLD. Earlier conditional retention language must not imply a real42USDledger record exists.",
+  "legacyCoverage": "Accepted;34microUSDknown once; owner attestation closesadditionalactivity premise. No further history/monthend requirement.",
+  "controlledVercelJournal": "Root/CI report0paidstarts/0registryuploads/0cloudbuilds;2localDockerimages are not cloudcharges. Scope and evidence timestamps retained in financial-reserve-semantics.json.",
+  "arithmetic": {
+    "planGrossMicroUsd": 21320000,
+    "proposedInclusiveLegacyEnvelopeMicroUsd": 42000000,
+    "qualificationMaximumGrossMicroUsd": 10000000,
+    "proposedTotalMicroUsd": 73320000,
+    "differenceBeforeOtherCommitmentsMicroUsd": 26680000,
+    "actualDurableHoldAmountMicroUsd": null,
+    "spendableHeadroomMicroUsd": null
+  },
+  "initializationPath": "ExactprimarybatchGet +completeboundedsourcefinancial/dispatchcollections; allabsent/empty atconsistent readTime plus acceptedactivityjournal permits evidence-backed emptyledgerinitialization candidate. CI applies onlyapprovedtransaction withabsence/versionpreconditions andreadback. No hypotheticalfutureobligation blocker.",
+  "subledgerWarning": "Qualification month hold also increments globalmonth; liabilitysummary andqueues/receipts are notadditionalcharges. Preserve discoveredrealholds once.",
+  "operatorPlan": "docs/evidence/first-production-release/financial-ledger-readonly-plan.md",
+  "sourceHashes": {
+    "docs/evidence/first-production-release/financial-reserve-semantics.json": "2570a73146f6bfe247ffcc525fcf3c6495046354c96ce161260bc63a6cb29d94",
+    "docs/evidence/first-production-release/financial-ledger-readonly-plan.md": "c57b761708eab607b96412b70beef441d475b978a883653d52867bff9fe8375d",
+    "docs/evidence/first-production-release/budget-control-readback.json": "fe651c43b3c8841c3c18651b80c6c5436380e45d31b0a40c0e13edcc4bb6d54a",
+    "functions/src/execution/budget.ts": "247f9e82be6ab618decb91f247d944d90a8bad4ce2793e75d9dd5dea98c5a13a",
+    "functions/src/execution/vercel-qualification-budget.ts": "b420943c50601a8b35cf1e06a37811b870c99a7d6e59534ad2bd50184e59ddf4",
+    "functions/src/execution/proofs.ts": "d61828d237afe40a2fe47676cbc83547639f97459990616b2e3e2de97c948346",
+    "functions/src/execution/coordinator.ts": "762c7a251a6f354a6aecce556de85ddc0cc15592cbd380384f046c3dc9c80867",
+    "functions/src/execution/vercel-recovery-store.ts": "aad0d1f6f00f6e32d1dc9ab4e98c145cec9e3a7c529701acde3f03bf1b6e2425",
+    "functions/src/execution/vercel-cleanup-store.ts": "72a1c3616b73957a58f0db0f293fd7fd331c0a58d5ce0ddd8b0299253128ff53"
+  },
+  "productionReadsByThisAudit": 0,
+  "writes": {
+    "artifactOnly": true,
+    "financial": false,
+    "cloud": false,
+    "content": false
+  },
+  "usage": "Unavailable",
+  "actualBilledAgentCost": "Unavailable"
+}

@@ -1,3 +1,4 @@
+import { LoadingState } from "../components/LoadingRegion";
 import { useEffect, useState } from "react";
 import { NavigationLink as Link } from "../components/NavigationLink";
 import { useLanguage } from "../i18n";
@@ -99,7 +100,7 @@ export default function StudioCatalog() {
           </button>
         </p>
       ) : !page ? (
-        <p role="status">{w("Đang tải thư viện…", "Loading library…")}</p>
+        <LoadingState label={w("Đang tải thư viện…", "Loading library…")} />
       ) : (
         <>
           <div className="studio-panel studio-table-wrap">

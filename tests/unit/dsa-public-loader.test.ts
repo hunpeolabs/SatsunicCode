@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 import generated from "../../content/original/dsa/public-index.generated.json";
+import archive from "../../content/original/dsa/public-archive.generated.json";
 import { arraysA } from "../../content/original/dsa/arrays-a";
 import { javascript } from "../../content/original/js/public";
 import {
-  PUBLIC_INDEX_FORMAT, bindingOf, parseDsaDraftIndex,
+  PUBLIC_INDEX_FORMAT, bindingOf, parseDsaDraftIndex, parseDsaPublicArchiveIndex,
   type DsaDraftIndexEntry, type PublicDigest,
 } from "../../content/original/dsa/public-index-contract";
 import {
@@ -22,6 +23,16 @@ const makeLoader = (load: () => Promise<unknown> = vi.fn(async (): Promise<unkno
   resolve: createDsaPublicLoader(indexFor(row), { loaders: { "arrays-a": load }, digest }),
 });
 describe("DSA literal public loader: inert draft data only", () => {
+  it("loads every registered historical binding through the real lazy archive imports", async () => {
+    const rows = parseDsaPublicArchiveIndex(archive).entries;
+    expect(rows.length).toBeGreaterThan(0);
+    for (const entry of rows) {
+      expect(await loadDsaPublicArtifact(bindingOf(entry))).toMatchObject({
+        ok: true, binding: bindingOf(entry), artifact: { revision: entry.revision, slug: entry.slug },
+      });
+      expect((await loadDsaPublicArtifact({ ...bindingOf(entry), publicArtifactHash: "0".repeat(64) })).ok).toBe(false);
+    }
+  });
   it("does not load content on construction and calls only the selected known chunk", async () => {
     const other = vi.fn(async () => []), load = vi.fn(async () => [selected]);
     const resolve = createDsaPublicLoader(generated, { loaders: { "arrays-a": load, "graphs-a": other }, digest });

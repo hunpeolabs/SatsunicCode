@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-10-14T19:02:19.522854+00:00",
+  "status": "APPLIED_READBACK_MATCHED",
+  "source": "Direct human reply to call_1a814ddfab2a4834829abfc41ca1414f",
+  "reply": "Duyệt cấp quyền DSA theo gói này",
+  "project": "satsuniccode",
+  "packet": "docs/evidence/first-production-release/editorial-grant-approval-packet.json",
+  "privatePacketSha256": "c6597329ddffaa71176890bb352d4e4b1295292083506e79c6934181bbc7a486",
+  "roles": [
+    {
+      "actor": "author-editor",
+      "roles": [
+        "editor"
+      ],
+      "tracks": [
+        "dsa"
+      ]
+    },
+    {
+      "actor": "independent-reviewer-publisher",
+      "roles": [
+        "reviewer",
+        "publisher"
+      ],
+      "tracks": [
+        "dsa"
+      ]
+    }
+  ],
+  "expiresAt": "2026-10-21T19:00:14.452Z",
+  "writer": "CI 01a13a2d-2c91-7ce2-8815-d8fcb5ce9d7c",
+  "constraints": [
+    "exact two-create atomic exists=false commit",
+    "recheck identities and exact preconditions",
+    "readback required; ambiguous outcome reconciliation",
+    "conditional updateTime rollback only",
+    "no IAM management or Auth account mutation"
+  ],
+  "readback": "docs/evidence/first-production-release/editorial-grant-readback.json",
+  "readbackSha256": "21d3141ef6177f7cfd3c13f5b8047e175c4b0cd127b60b1341d46cc1803c6afe",
+  "coordinatorVerification": "Exact approved two UID hashes, payloads, expiry and same commit updateTime match sanitized provider readback; no independent API replay"
+}

@@ -1,0 +1,2911 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/private/tmp/ai-builder-content-v2-cycle7-playwright.cjs"
+    ],
+    "configFile": "/private/tmp/ai-builder-content-v2-cycle7-playwright.cjs",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-cycle7-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-cycle7-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-cycle7-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/private/tmp/ai-builder-content-v2-cycle7-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ai-builder.spec.ts",
+      "file": "ai-builder.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1174,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:08.329Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0427401f0787b9ccaca9",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 697,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:09.855Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-222a2a6b35eba271f245",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 771,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:10.559Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cb5ab4d764000ddb4a27",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:11.336Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-39401c8b6aff857cd04c",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "failed retries stay bounded and preserve legacy projects",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2592,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:12.009Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a167cdf452219e54cef4",
+          "file": "ai-builder.spec.ts",
+          "line": 104,
+          "column": 1
+        },
+        {
+          "title": "stylesheet failure reloads before rendering the roadmap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 620,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:14.608Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-7fdf3d93faf23a26877a",
+          "file": "ai-builder.spec.ts",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "title": "vi 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6447,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:15.235Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-131a3187819ec1c8f7a1",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7202,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:21.688Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-924386d5173a79b845b0",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "vi 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6151,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:28.897Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-c765fc347d36635aed63",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "vi 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6202,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:35.055Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ac30b82fe1f37a191dcd",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6440,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:41.264Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-c8e279bfe7c19bb7e105",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6875,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:47.711Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-5a3731c5eccf1bc8b5a6",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6141,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:09:54.592Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0f78eb965ceccf4bc393",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5650,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:00.739Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a3ee7ac2bd2737525892",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1553,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:06.396Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-78cfbc0bbf3285f44db9",
+          "file": "ai-builder.spec.ts",
+          "line": 449,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 877,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:07.954Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0f02f710efe8e95ffadf",
+          "file": "ai-builder.spec.ts",
+          "line": 537,
+          "column": 1
+        },
+        {
+          "title": "download contains the generated starter, not an HTML fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 394,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:08.837Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ce1f5e2216da9d8e5a87",
+          "file": "ai-builder.spec.ts",
+          "line": 602,
+          "column": 1
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 418,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:09.236Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a5ad99b0c1778c4d8a46",
+          "file": "ai-builder.spec.ts",
+          "line": 624,
+          "column": 1
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 956,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:09.660Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1c455031be1c9dd5f2cf",
+          "file": "ai-builder.spec.ts",
+          "line": 642,
+          "column": 1
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 481,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:10.623Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-80ffdd169884bceb9b3e",
+          "file": "ai-builder.spec.ts",
+          "line": 734,
+          "column": 1
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1714,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:11.111Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-5cb90d79ff335c73a0c9",
+          "file": "ai-builder.spec.ts",
+          "line": 763,
+          "column": 1
+        },
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1955,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:13.290Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-627303f204b091acc406",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1142,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:15.903Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cf840eaef286f90f65fa",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1163,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:17.053Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-4fb49eadf5e21aa3547e",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 816,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:18.221Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e4c926f12837acd7ad2c",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "failed retries stay bounded and preserve legacy projects",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2665,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:19.044Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-c805465f3bb553c35609",
+          "file": "ai-builder.spec.ts",
+          "line": 104,
+          "column": 1
+        },
+        {
+          "title": "stylesheet failure reloads before rendering the roadmap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1091,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:21.715Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-53ab81731cebda0cebe4",
+          "file": "ai-builder.spec.ts",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "title": "vi 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7968,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:22.813Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-694a623ebb63e9c13fee",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7885,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:30.787Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a217f8dab657caeebb94",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "vi 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6845,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:38.680Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-acc4ec35fa054b955a8e",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "vi 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7540,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:45.532Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-2985d93aabb9294a9795",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7883,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:10:53.080Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-faf994839b0808ad3a01",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7954,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:00.970Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-7c26c98eb21cab93cc03",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6855,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:08.930Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a5d54b710fedd8449bf9",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6863,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:15.792Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0a5558c17df0dcfef7b7",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1606,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:22.660Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-44d15bf7da9fc2182656",
+          "file": "ai-builder.spec.ts",
+          "line": 449,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1171,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:24.274Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e79affd004ef04de2959",
+          "file": "ai-builder.spec.ts",
+          "line": 537,
+          "column": 1
+        },
+        {
+          "title": "download contains the generated starter, not an HTML fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1252,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:25.451Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1d9045898e2567d11646",
+          "file": "ai-builder.spec.ts",
+          "line": 602,
+          "column": 1
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Clipboard permissions differ by browser",
+                  "location": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "line": 629,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 160,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:26.708Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Clipboard permissions differ by browser",
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "line": 629,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-bcb09eeabe634873c4ca",
+          "file": "ai-builder.spec.ts",
+          "line": 624,
+          "column": 1
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1350,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:26.874Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e44f2eef0ca6a045d13d",
+          "file": "ai-builder.spec.ts",
+          "line": 642,
+          "column": 1
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2218,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:28.230Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-906e4c8e503219d4df5c",
+          "file": "ai-builder.spec.ts",
+          "line": 734,
+          "column": 1
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1799,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:30.454Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "1 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cb3329234acbcac728de",
+          "file": "ai-builder.spec.ts",
+          "line": 763,
+          "column": 1
+        },
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1944,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:32.899Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-6fa9ff0e4ef161551bd6",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1388,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:35.136Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-6e8932a78d61fbeb20ee",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1419,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:36.531Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-05b5a20a23e8268fa04d",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1371,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:37.957Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-68ab03aca002b8a0258e",
+          "file": "ai-builder.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "failed retries stay bounded and preserve legacy projects",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3705,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:39.334Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-9fedb89f16e84454b7ce",
+          "file": "ai-builder.spec.ts",
+          "line": 104,
+          "column": 1
+        },
+        {
+          "title": "stylesheet failure reloads before rendering the roadmap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1294,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:43.047Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-9400d26c8652a013fe35",
+          "file": "ai-builder.spec.ts",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "title": "vi 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:44.348Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1c89a0a285dfce0a19eb",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7340,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:51.163Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-4614b0cfd0a8d217a96f",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "vi 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7556,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:11:58.510Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ccda70c972e979019306",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "vi 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7051,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:06.073Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-3032d174ca21be33f52c",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "6 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6930,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:13.131Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "6 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ee959d1c2f81700c321d",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6836,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:20.069Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a4a5e90363f46138facd",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7661,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:26.910Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-61164a7f9221dcf0b622",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "en 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10158,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:34.580Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "4 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-70bc1603849141f62cc0",
+          "file": "ai-builder.spec.ts",
+          "line": 212,
+          "column": 7
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1988,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:44.749Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "5 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1f593854dc48c162f049",
+          "file": "ai-builder.spec.ts",
+          "line": 449,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1022,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:46.744Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-aea2098019a855439ab3",
+          "file": "ai-builder.spec.ts",
+          "line": 537,
+          "column": 1
+        },
+        {
+          "title": "download contains the generated starter, not an HTML fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 631,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:47.773Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-3d320a5ded90015878d2",
+          "file": "ai-builder.spec.ts",
+          "line": 602,
+          "column": 1
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Clipboard permissions differ by browser",
+                  "location": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "line": 629,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 181,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:48.411Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Clipboard permissions differ by browser",
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "line": 629,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-8f2a8ffe1085f84f4bbd",
+          "file": "ai-builder.spec.ts",
+          "line": 624,
+          "column": 1
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 917,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:48.598Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-fb3914ca2bfcdf387a5e",
+          "file": "ai-builder.spec.ts",
+          "line": 642,
+          "column": 1
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 760,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:49.521Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "3 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-8bd3a0b3ac4829d1fca7",
+          "file": "ai-builder.spec.ts",
+          "line": 734,
+          "column": 1
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "blocked-sdk-network",
+                  "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1979,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T20:12:50.288Z",
+                  "annotations": [
+                    {
+                      "type": "blocked-sdk-network",
+                      "description": "2 Firebase SDK helper/probe requests blocked before external I/O (exact api.js/cleardot.gif paths); no query or payload recorded."
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-d2cce4ad629a28b8e467",
+          "file": "ai-builder.spec.ts",
+          "line": 763,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T20:09:07.720Z",
+    "duration": 224595.377,
+    "expected": 61,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

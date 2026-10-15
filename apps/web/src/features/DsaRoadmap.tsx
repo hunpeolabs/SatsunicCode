@@ -19,6 +19,7 @@ import {
 import { useLanguage, text } from "../i18n";
 import { functions } from "../firebase";
 import { useSession } from "../session";
+import PublishedDsaCatalogLinks from "./workspace/PublishedDsaCatalogLinks";
 export default function DsaRoadmap() {
   const progress = useLearnerData(getLearnerDashboard);
   const { t, locale } = useLanguage();
@@ -405,6 +406,7 @@ export default function DsaRoadmap() {
           </table>
         </div>
       </dialog>
+      <PublishedDsaCatalogLinks />
     </section>
   );
 }

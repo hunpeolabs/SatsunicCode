@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import metadata from "../../content/reference/neetcode-catalog.json";
-import stableIds from "../../content/original/dsa/ids.json";
+import { currentPublicRevisions as stableIds } from "../../content/original/dsa/public-revisions";
 import generated from "../../content/original/dsa/public-index.generated.json";
 import { authoredProblems } from "../../content/original/dsa/authored";
 import { javascript } from "../../content/original/js/public";

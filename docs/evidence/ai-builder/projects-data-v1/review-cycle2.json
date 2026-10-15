@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-PROJECTS-DATA-v1",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "FAILED",
+      "summary": "Frontend recovery complete; real data recovery incomplete.",
+      "evidence_refs": [
+        "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/projects-data-v1/completion.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "No provider writes, permission weakening or shared reset.",
+      "evidence_refs": [
+        "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/projects-data-v1/completion.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Typed bounded helper, generation protection, preserved parser/query and peer work.",
+      "evidence_refs": [
+        "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/projects-data-v1/completion.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "NOT_RUN",
+      "summary": "Denied/network/pagination/stale locale paths executed.",
+      "evidence_refs": [
+        "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/projects-data-v1/completion.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Deadline and disabled pending retry; unknown does not become empty.",
+      "evidence_refs": [
+        "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/projects-data-v1/completion.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "FAILED",
+      "summary": "NOT_READY: shared service500 and actual provider permission denial.",
+      "evidence_refs": [
+        "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/projects-data-v1/completion.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Optional stale indexes degraded; fixture evidence separate from public data.",
+      "evidence_refs": [
+        "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/projects-data-v1/completion.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "DATA-ENV",
+      "severity": "high",
+      "category": "availability",
+      "location": "publicStudioContent / runtime",
+      "summary": "Actual public catalog reads denied; shared emulator500.",
+      "status": "OPEN",
+      "resolution": "Requires provider access configuration investigation and data-preserving shared runtime recovery; no deploy performed.",
+      "evidence_refs": [
+        "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/projects-data-v1/provider-sdk-probe.json",
+        "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/docs/evidence/ai-builder/projects-data-v1/local-probe.json"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Live row count unknown",
+    "No production release certification"
+  ],
+  "limitations": [
+    "Verification scripts corrected after screenshot variable and accessible selector failures; interrupted evidence retained.",
+    "DEGRADED optional indexes; bounded source evidence."
+  ]
+}

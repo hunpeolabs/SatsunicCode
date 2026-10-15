@@ -1,0 +1,41 @@
+.discovery-content {
+  max-width: 76ch;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.discovery-content h1,
+.discovery-content h2,
+.discovery-content h3 {
+  line-height: 1.25;
+  margin-top: 1.6em;
+}
+.discovery-content pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+.discovery-content li {
+  margin: 0.5rem 0;
+}
+.discovery-content a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.discovery-overview {
+  max-width: 80rem;
+  margin: 2rem auto;
+  padding: 1rem;
+  border-top: 1px solid #52645e;
+}
+.discovery-overview > summary {
+  cursor: pointer;
+}
+.discovery-content a:focus-visible,
+.discovery-overview > summary:focus-visible {
+  outline: 2px solid #5ee6ac;
+  outline-offset: 4px;
+}

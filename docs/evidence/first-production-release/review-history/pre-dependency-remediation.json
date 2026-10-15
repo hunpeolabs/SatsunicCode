@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "task_id": "FIRST-PRODUCTION-RELEASE",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "BLOCKED",
+      "summary": "Application deployment cannot start with failed dependency gate, unsigned/unfrozen candidate and unconfigured provider identity. First-release authority retained; major dependency delta pending.",
+      "evidence_refs": [
+        "security-audit-summary.json",
+        "provider-resources.json"
+      ]
+    },
+    "security": {
+      "status": "BLOCKED",
+      "summary": "Own default-bucket/Rules isolation fixes passed bounded review, but required dependency security gate fails.",
+      "evidence_refs": [
+        "security-audit-summary.json",
+        "dependency-proposal-audit.json"
+      ]
+    },
+    "code_quality": {
+      "status": "BLOCKED",
+      "summary": "Bounded release/harness changes passed review, but latest full-workspace typecheck fails in concurrent integration fixture. Source is not frozen.",
+      "evidence_refs": [
+        "typecheck.log"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Bounded read-only review of source/harness changes; not full candidate certification.",
+      "evidence_refs": [
+        "SOURCE-MANIFEST.json"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Bounded read-only review of source/harness changes; not full candidate certification.",
+      "evidence_refs": [
+        "SOURCE-MANIFEST.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "BLOCKED",
+      "summary": "Application deployment cannot start with failed dependency gate, unsigned/unfrozen candidate and unconfigured provider identity. First-release authority retained; major dependency delta pending.",
+      "evidence_refs": [
+        "security-audit-summary.json",
+        "provider-resources.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Bounded read-only review of source/harness changes; not full candidate certification.",
+      "evidence_refs": [
+        "SOURCE-MANIFEST.json"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "high",
+      "location": "package.json/package-lock.json; functions/package-lock.json",
+      "status": "OPEN",
+      "summary": "Required npm audit high gate fails:19high2critical; isolated proposal13high0critical still fails. No exploit reachability certification."
+    },
+    {
+      "id": "F02",
+      "severity": "high",
+      "location": "release candidate and provider bindings",
+      "status": "OPEN",
+      "summary": "Shared source changes concurrently; candidate not frozen/reviewed. OIDC/KMS/deploy identity setup and RTDB provisioning/readback incomplete."
+    },
+    {
+      "id": "F03",
+      "severity": "medium",
+      "status": "OPEN",
+      "location": "tests/integration/dsa-published-e2e-fixture.test.ts:31",
+      "summary": "Latest full-workspace TypeScript failure in concurrent fixture: FOUND/NOT_FOUND union not narrowed before .job access. Shared WIP preserved."
+    }
+  ],
+  "residual_risks": [
+    "Historical baseline/fresh candidate separation and actual postdeploy acceptance incomplete; automatic main not ready"
+  ],
+  "limitations": [
+    "Reviewer did not independently rerun parent tests",
+    "No app deploy/push/secret payload/paid runner call",
+    "Full E2E not run",
+    "Manual report only; governed runtime unavailable",
+    "RTO/RPO unmeasured targets"
+  ]
+}

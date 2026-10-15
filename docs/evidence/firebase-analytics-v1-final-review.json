@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "task_id": "FIREBASE-ANALYTICS-V1",
+  "status": "PASSED",
+  "review_scope": "Approved local implementation; this is not production/provider acceptance",
+  "commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "candidate_manifest_sha256": "a200f8410a31adb8c93af8ec298328e8a59bfda81d5709e815373741d11e9f3d",
+  "reviewer": "implementing agent, fresh second review cycle; no separate reviewer agent used",
+  "cycles": [
+    {
+      "cycle": 1,
+      "status": "REQUIRES_FIXES",
+      "findings": [
+        {
+          "severity": "medium",
+          "location": "AnalyticsController.tsx",
+          "finding": "Repeated hydration could overwrite an in-memory choice when storage is unavailable after auth remount.",
+          "fix": "Hydrate once per page lifetime; retain cross-tab listener.",
+          "verification": "Consent persistence/storage-failure browser tests and source lifecycle review."
+        },
+        {
+          "severity": "medium",
+          "location": "analytics.ts",
+          "finding": "Revocation should disable collection before SDK consent update.",
+          "fix": "Disable collection first on denied/private states.",
+          "verification": "SDK adapter contract test asserts exact call ordering; revocation browser test."
+        },
+        {
+          "severity": "low",
+          "location": "PracticeCatalog.tsx / SiteChrome.tsx",
+          "finding": "Progress navigation was classified as exercise opening; mobile link handler lacked navigation tracking.",
+          "fix": "Use navigation for progress and preserve mobile close handler while adding destination tracking.",
+          "verification": "Six passing browser checks including mobile navigation; task-baseline diff reviewed."
+        },
+        {
+          "severity": "low",
+          "location": "AnalyticsConsent.tsx",
+          "finding": "Close needed focus restoration and storage limitation needed exact until-reload wording.",
+          "fix": "Restore preferences focus and use accurate bilingual copy; disclose cookies.",
+          "verification": "VI desktop axe/focus test; EN storage failure test; current screenshots inspected."
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "status": "PASSED",
+      "findings": [],
+      "verification": "Current scoped diff and execution paths rereviewed after fixes; final source hashes and current tests bound below."
+    }
+  ],
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Approved public/learner click, outcome, sanitized acquisition and optional bilingual consent scope implemented. Source plan and actual task-baseline delta compared. Published workspace has no execution action; no fictitious completion added.",
+      "evidence_refs": [
+        "firebase-analytics-v1-unit.log",
+        "firebase-analytics-v1-typecheck.log",
+        "firebase-analytics-v1-build.log",
+        "firebase-analytics-v1-browser.json",
+        "firebase-analytics-v1-product-content-review.md",
+        "firebase-analytics-v1-candidate.json"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Typed and runtime event/value allowlists; URL templates; campaign/referrer catalog; no user IDs or private content; denied defaults and emulator gate. Privacy/ad SDK settings and revoke-before-consent ordering tested. Backend authorization unchanged.",
+      "evidence_refs": [
+        "firebase-analytics-v1-unit.log",
+        "firebase-analytics-v1-typecheck.log",
+        "firebase-analytics-v1-build.log",
+        "firebase-analytics-v1-browser.json",
+        "firebase-analytics-v1-product-content-review.md",
+        "firebase-analytics-v1-candidate.json"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "React 19 / TS 7 / Firebase 12 / Vite 8 source patterns; async SDK import, singleton state machine, primitive effect dependencies, listener cleanup and isolated errors. Typecheck, 123 unit tests and web build pass. No dependency/schema change.",
+      "evidence_refs": [
+        "firebase-analytics-v1-unit.log",
+        "firebase-analytics-v1-typecheck.log",
+        "firebase-analytics-v1-build.log",
+        "firebase-analytics-v1-browser.json",
+        "firebase-analytics-v1-product-content-review.md",
+        "firebase-analytics-v1-candidate.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Consent missing/denied/revoked, private/unknown routes, cross-tab, unavailable storage, offline choice, unsupported SDK, rejected loader and pending initialization fencing tested. No pre-consent replay; navigation deduplicated.",
+      "evidence_refs": [
+        "firebase-analytics-v1-unit.log",
+        "firebase-analytics-v1-typecheck.log",
+        "firebase-analytics-v1-build.log",
+        "firebase-analytics-v1-browser.json",
+        "firebase-analytics-v1-product-content-review.md",
+        "firebase-analytics-v1-candidate.json"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "SDK failures do not escape action handlers; no raw error payloads; write-confirmed status/bookmark events and no runner completion event. Source-reviewed confirmed-login path excludes restored sessions. Full provider outcomes remain unverified.",
+      "evidence_refs": [
+        "firebase-analytics-v1-unit.log",
+        "firebase-analytics-v1-typecheck.log",
+        "firebase-analytics-v1-build.log",
+        "firebase-analytics-v1-browser.json",
+        "firebase-analytics-v1-product-content-review.md",
+        "firebase-analytics-v1-candidate.json"
+      ]
+    },
+    "product_language": {
+      "status": "PASSED",
+      "summary": "Product Language Gate PASSED for current local EN/VI web surface; eight principles, labels/states, keyboard focus, scoped axe, screenshots and expanded body-text checks recorded.",
+      "evidence_refs": [
+        "firebase-analytics-v1-unit.log",
+        "firebase-analytics-v1-typecheck.log",
+        "firebase-analytics-v1-build.log",
+        "firebase-analytics-v1-browser.json",
+        "firebase-analytics-v1-product-content-review.md",
+        "firebase-analytics-v1-candidate.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Readiness assessment completed: NOT_READY for activation. Measurement ID, provider stream review, authorized deployment and real payload/GA readback are outstanding release gates. No live provider mutation, deployment or production claim.",
+      "evidence_refs": [
+        "firebase-analytics-v1-unit.log",
+        "firebase-analytics-v1-typecheck.log",
+        "firebase-analytics-v1-build.log",
+        "firebase-analytics-v1-browser.json",
+        "firebase-analytics-v1-product-content-review.md",
+        "firebase-analytics-v1-candidate.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Reviewed finite campaign/domain catalogs sacrifice detail for privacy; aggregate analytics is not per-person audit history. Private routes suppress collection; blockers/offline/initialization can lose events. All documented in runbook.",
+      "evidence_refs": [
+        "firebase-analytics-v1-unit.log",
+        "firebase-analytics-v1-typecheck.log",
+        "firebase-analytics-v1-build.log",
+        "firebase-analytics-v1-browser.json",
+        "firebase-analytics-v1-product-content-review.md",
+        "firebase-analytics-v1-candidate.json"
+      ]
+    }
+  },
+  "findings": [],
+  "residual_risks": [
+    "Provider data delivery and geo reports NOT_VERIFIED; collection requires deployment config and reviewed-settings flag.",
+    "Real authenticated login/bookmark/progress analytics outcomes source-reviewed, not provider E2E verified.",
+    "CocoIndex stale/unhealthy; one refresh failed on daemon-log permission. Native source and current CodeGraph call paths used.",
+    "SDK startup is asynchronous; post-consent events can be dropped during navigation/revocation.",
+    "Existing Vite bundle-size warnings; broad optimization is outside scope."
+  ],
+  "limitations": [
+    "Runtime CLI not installed on PATH; no runtime receipts or CLI-rendered report claimed. Standalone evidence report supplied under fail-open report rendering.",
+    "Legacy approval validator requires READY despite repository DEGRADED fallback; actual human approval and exact scope are recorded without inventing READY.",
+    "Chromium EN/VI local checks only; other engines, full manual screen reader, complete E2E/emulator integration and deployed readback not run.",
+    "validate_agent_config.py failed on missing pre-existing root CLAUDE.md. No governance-config change or remediation was in approved scope. This does not establish a passing repository-wide governance gate."
+  ]
+}

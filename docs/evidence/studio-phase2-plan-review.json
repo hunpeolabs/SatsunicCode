@@ -1,0 +1,37 @@
+{
+  "planId": "SATSCODE-STUDIO-P2-v1",
+  "planPath": "docs/plans/studio-phase2.md",
+  "sha256": "74c1c935264e909b839ad5c5488fc789d15399453f7c8ec76c0c629779c5b66e",
+  "reviewType": "plan-readiness-only",
+  "reviewer": "studio_review",
+  "cycles": [
+    {
+      "decision": "CHANGES_REQUESTED",
+      "findings": [
+        "Versioned outcome evidence and supersession policy missing",
+        "Scope-specific admin expiry/quorum/recovery missing",
+        "Project/support assignment lifecycle missing"
+      ]
+    },
+    {
+      "decision": "APPROVED_FOR_HUMAN_PLAN_REVIEW",
+      "fixes": [
+        "Added mandatory criterion policy and immutable supersession",
+        "Added current effective quorum, natural expiry and separate recovery",
+        "Added dispatch, safe triage and scope/revision assignment checks"
+      ]
+    },
+    {
+      "decision": "APPROVED_FOR_HUMAN_PLAN_REVIEW",
+      "findings": [],
+      "note": "Fresh review includes actual scoped dashboard charts and accessible data alternatives"
+    }
+  ],
+  "humanApproval": "PENDING",
+  "implementation": "NOT_STARTED",
+  "phase2Tests": "NOT_RUN",
+  "production": "NOT_READY",
+  "usage": "Unavailable",
+  "cost": "Unavailable",
+  "memoryCandidates": []
+}

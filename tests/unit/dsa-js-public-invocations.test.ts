@@ -14,7 +14,7 @@ import type { AuthorEnvironment } from "../../content/private/js/fixtures";
 const digest = (utf8: Uint8Array): Promise<string> => Promise.resolve(createHash("sha256").update(utf8).digest("hex"));
 const equal = (a: unknown,b: unknown): boolean => JSON.stringify(a)===JSON.stringify(b);
 const row = (n:number,o=0): PublicInvocation => {
-  const found=publicInvocations.find(x=>x.caseId===`dsa-${n}-v1/public/${o}`);
+  const found=publicInvocations.find(x=>x.caseId===`dsa-${n}-v${n===434||n===443?2:1}/public/${o}`);
   if(!found)throw Error("MISSING_TEST_REGISTRATION");return found;
 };
 const kit = (r:PublicInvocation) => {
@@ -39,9 +39,9 @@ describe("native PUBLIC90 exact owned scripts; no candidate source loader",()=>{
       }
     }
     for(const [path,hash] of [
-      ["content/original/js/public.ts","e8059d45bd324503c4f62979ed5b1020a73e32e772b9621894ffa136b33e5db5"],
-      ["content/original/js/schema.ts","748ff985527dcdc6f7a11f44fc8b3cd9ec7bb6dd94a652cdda417ea674bc0200"],
-      ["content/original/dsa/public-index.generated.json","26690755adcd482d98d935c97ef106c5fad5f4e3cdbb7d5317d68564fdbf8180"],
+      ["content/original/js/public.ts","3c00d92ead5d6fb471a44c41182a1ac39cdc89d0e297755a64bd9e13e32b779e"],
+      ["content/original/js/schema.ts","5a6ded83ec766758d454b6be97a8569f53bb372ebb3d9a7b1dbec865cbcf705c"],
+      ["content/original/dsa/public-index.generated.json","b456091793a10f8bee09677ab465d4620dd439d74baeaf653faedc4061e98812"],
     ]) expect(createHash("sha256").update(await readFile(path!)).digest("hex")).toBe(hash);
   });
   for(const r of publicInvocations){

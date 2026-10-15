@@ -1,0 +1,49 @@
+{
+  "observedAt": "2026-10-14T20:31:02.767547+00:00",
+  "scope": "Source-known execution budget stores; server-side aggregate only, no actor/payload enumeration",
+  "financialMutation": false,
+  "documents": [
+    {
+      "path": "executionBudgetAuthority/runner-main",
+      "state": "ABSENT",
+      "http": 404
+    },
+    {
+      "path": "executionBudgetMonths/2026-10",
+      "state": "ABSENT",
+      "http": 404
+    },
+    {
+      "path": "executionAdmissionControl/runner-main",
+      "state": "ABSENT",
+      "http": 404
+    },
+    {
+      "path": "executionLiabilities/runner-main",
+      "state": "ABSENT",
+      "http": 404
+    },
+    {
+      "path": "executionLiabilityAuthority/runner-main",
+      "state": "ABSENT",
+      "http": 404
+    },
+    {
+      "path": "executionQualificationBudgetMonths/2026-10",
+      "state": "ABSENT",
+      "http": 404
+    }
+  ],
+  "aggregates": [
+    {
+      "collection": "executionBudgetDispatches",
+      "status": "READ_VERIFIED",
+      "documentCount": 0
+    },
+    {
+      "collection": "executionQualificationReservations",
+      "status": "READ_VERIFIED",
+      "documentCount": 0
+    }
+  ]
+}

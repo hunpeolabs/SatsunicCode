@@ -1,0 +1,90 @@
+{
+  "capturedAt": "2026-10-13T00:59:22.166399+00:00",
+  "head": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "files": {
+    "apps/web/src/App.tsx": "cd8ae05c71103f96065765a868e8dc23ecd3040969c3d64ab367e488698144f8",
+    "apps/web/src/features/ReferenceProblem.tsx": "f121a71962292e1887a79f976f6a64895e484e852d5192f38f211142c002cab3",
+    "apps/web/src/features/Practice.tsx": "2944aba38c9f5e5deca640fe24a3c7a47772cdbe6632edfa5df4852c27c4191c",
+    "apps/web/src/features/DsaRoadmap.tsx": "9fb5fb4b578fb991b2c90f8ba8aa801a3a64917f65cde6ccbff92bb40550eeed",
+    "apps/web/src/features/PracticeCatalog.tsx": "ab73f0338f9569efb8fc4f7d18dbf5bce89fca33ea27b5858aa9c29e2ca991eb",
+    "apps/web/src/features/Progress.tsx": "a2755bccc4730def1bc39dc6cd4b565324050891dd8b3e74e0baba6134922bd3",
+    "apps/web/src/features/workspace/CloudDraftControls.tsx": "f602d67712e0b22405daf139ab87c5b9b607e40e9d5df234d835b424f29b95ee",
+    "apps/web/src/features/workspace/useLocalDraft.ts": "1670acb03c394a8a5f8071cf59044a4bd5dbb19e5539da3f8bc24548fc777a14",
+    "functions/src/index.ts": "39d4312cf1163fb6bc1b94dfb4a5ff8f39540b6ba64c102b632f3e45e65a459e",
+    "functions/src/progress.ts": "24624b43bf5d2bcb2bf7773fc198728e792f71230f8d01218c03b6d0879ee734",
+    "functions/src/studio.ts": "25b73f003329359d89689f9d3f67048ff34777d4dfba0da3e84971ce1bd41df7",
+    "functions/src/studio-core.ts": "8beabaf0e3f075e8e27622976e0a1dd0e4e01f54554d53ddb76afaffeaed810f",
+    "packages/domain/src/execution.ts": "146cc434ab70d3c24ee4f542757014e97af5a12511ceb615aababf3180f37f95",
+    "packages/domain/src/dsa-catalog.ts": "cb3c727e8ddd5329dc734c168fd3438f88b5801bad2cdd80ea8b0f22f57a08b8",
+    "packages/domain/src/studio.ts": "25e7519b6dc55e8204314409c9ccdd5d157ab7ccedfd4bd97193e093382935ef",
+    "packages/contracts/src/index.ts": "37c980dd649e6295a8293d09bf1f4055af64fb0954c8633e61fd9944095ac2ca",
+    "firestore.rules": "96be46a219c2f375eaa9511d8463c73a3c5c1df2f8eeb9f5c5487e7253db23d6",
+    "firestore.indexes.json": "98c42d996d42634a25cb26d9c86c30b65fedbe0b619c03ad3a03d0bf3af626ff",
+    "scripts/release-gate.mjs": "f23566738a53fa66d3e5f1c4a89f1154bed40e35ee21bd148981e028948bfe3d",
+    "content/reference/neetcode-catalog.json": "bc7c1b54372c886b7eb3129ffba5e3534dec7068abc6b30d23d8e9bf401a0195"
+  },
+  "preexistingDirtyPathCount": 176,
+  "taskId": "SATSCODE-DSA-HARDEN-v1",
+  "evidenceBoundary": "LOCAL_SOURCE_AND_UNIT_ONLY; no implementation, live provider or production qualification",
+  "checks": [
+    {
+      "command": "python3 .ai/scripts/check-repository-intelligence.py",
+      "result": "DEGRADED initially; READY after one successful refresh; CodeGraph/CocoIndex health passed"
+    },
+    {
+      "command": "python3 .ai/scripts/refresh-repository-index.py --timeout 45",
+      "exitCode": 0,
+      "result": "Indexes refreshed at baseline HEAD"
+    },
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "result": "Root TypeScript and Functions typecheck passed"
+    },
+    {
+      "command": "npm test -- tests/unit/dsa-reference.test.ts tests/unit/reference.test.ts tests/unit/domain.test.ts tests/unit/progress.test.ts tests/unit/workspace-drafts.test.ts tests/unit/graph-viewport.test.ts tests/unit/studio.test.ts tests/unit/studio-ui.test.ts",
+      "exitCode": 0,
+      "testFilesPassed": 8,
+      "testsPassed": 28,
+      "result": "Unit and trusted author tests only, not sandbox or E2E evidence"
+    },
+    {
+      "command": "node scripts/release-gate.mjs",
+      "exitCode": 1,
+      "result": "NOT_READY: live Gemini, approved runner, multi-user Firebase collaboration, required content, privacy review, restore drill and complete acceptance remain unverified"
+    },
+    {
+      "command": "lsof -nP -iTCP:5173 -iTCP:8080 -iTCP:9099 -iTCP:5001 -sTCP:LISTEN",
+      "exitCode": 1,
+      "result": "No listeners observed at checked time; no runtime was started or reset"
+    },
+    {
+      "command": "command -v ai-agent-kit",
+      "exitCode": 1,
+      "result": "Runtime CLI unavailable on PATH; no runtime ledger receipts claimed"
+    }
+  ],
+  "scenarioCounts": {
+    "total": 120,
+    "byPriority": {
+      "P0": 92,
+      "P1": 28
+    },
+    "byType": {
+      "HAPPY": 36,
+      "BAD": 60,
+      "RECOVERY": 24
+    },
+    "byStatus": {
+      "NOT_RUN": 120
+    }
+  },
+  "sourceDriftSinceCapture": [],
+  "reportTime": "2026-10-13T01:07:49.530292+00:00",
+  "finalIntelligenceGate": {
+    "result": "DEGRADED",
+    "codegraph": "Stale; health Passed",
+    "cocoindex": "Stale; health Passed",
+    "reason": "New planning/evidence and concurrent documents since refresh; direct-source candidate checks remain matched"
+  }
+}

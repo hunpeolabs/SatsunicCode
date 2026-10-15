@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-10-14T18:56:43.037137+00:00",
+  "sdkVersion": "1.13.6",
+  "source": "node_modules/@firebase/auth/dist/esm/index-4NFEPWkC.js",
+  "sourceSha256": "b3b14296a0a3977747010ce82d14edb51fc25bd055e0dc042f889c3cadc2c742",
+  "findings": [
+    "getAuth includes browserPopupRedirectResolver (11262)",
+    "proactive resolver initialization (2716), Safari/mobile/iOS getter (10833)",
+    "configured gapi bootstrap URL (11314), script loader (10456)",
+    "auth iframe routes to configured emulator; GAPI still public"
+  ],
+  "decision": "Exact HTTPS apis.google.com GET script bootstrap exception is justified; capture subordinate paths and redirects, no wildcard hosts or API exception",
+  "remaining": "Latest inspected browser run still contained getStudioSession and Firestore Listen access-control errors; UI owner investigating. Not a browser PASS or production Google-login proof.",
+  "mutations": "None by reviewer",
+  "productionReadiness": "NOT_READY"
+}

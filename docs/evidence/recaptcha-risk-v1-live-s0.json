@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-RECAPTCHA-RISK-v1",
+  "checkpoint": "S0 bounded desktop provider probe",
+  "at_utc": "2026-10-13T05:00:00.074586+00:00",
+  "project": "satsuniccode",
+  "other_declared_allowance_consumer": "satsunicgo",
+  "status": "PARTIAL_PASS",
+  "full_s0": "NOT_READY",
+  "environment": "task-owned loopback4399; existing production project, no production business writes",
+  "budget": {
+    "ceiling_usd_month": 5,
+    "reservation_limit": 40,
+    "reservations_used": 27,
+    "reservation_weight": {
+      "score_or_policy": 1,
+      "appcheck": 4
+    },
+    "automatic_retries": false,
+    "appcheck_auto_refresh": false,
+    "continuous_production_admission": false,
+    "billing_amount": "Unavailable",
+    "replay_or_failed_reservations_refunded": false
+  },
+  "provider_configuration": {
+    "recaptcha_api": "ENABLED_VERIFIED",
+    "appcheck_api": "ENABLED_VERIFIED",
+    "keys": {
+      "SCORE": 2,
+      "POLICY_BASED_CHALLENGE": 1,
+      "domains": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "allow_all_domains": false,
+      "testing_score_override": false
+    },
+    "appcheck_sitekey_patch": "EXPLICIT_HUMAN_APPROVAL_COMPLETED_READBACK_MATCH",
+    "ttl_seconds": 3600,
+    "risk_enforcement_auth_iam_changed": false,
+    "new_projects": 0
+  },
+  "executed": {
+    "score": "VALID_ACTION_HOST_SCORE_0.9",
+    "replay": "DUPE_REJECTED",
+    "wrong_expected_action": "VALID_TOKEN_REJECTED_BY_PROBE",
+    "policy_no_challenge": "NOCAPTCHA_ACCEPTED",
+    "policy_human_challenge": "PASSED_ACCEPTED",
+    "native_form_restore": "draft retained, focus restored, businessCloseEvents0",
+    "appcheck_policy_first": "Admin SDK signature/project audience/issuer/exact app PASS; subsequent policy NOCAPTCHA PASS; one enterprise.js tag",
+    "appcheck_first": "Admin SDK signature/project audience/issuer/exact app PASS; subsequent policy NOCAPTCHA PASS; two enterprise.js tags",
+    "sdk_reenabled_button": "before reservation, click ignored by application guard"
+  },
+  "review_fixes": [
+    {
+      "issue": "policy creation with projectId returned billing precondition; canonical project number accepted after delay",
+      "correction": "use verified canonical project number; no claim sole cause proven"
+    },
+    {
+      "issue": "App Check probe verifier expected old result shape",
+      "correction": "match installed Admin SDK VerifyAppCheckTokenResponse.appId; retain issuer/audience/signature checks; canonical number bound to verified project",
+      "negative_prior_results_preserved": true
+    },
+    {
+      "issue": "Verifier subprocess TimeoutExpired was not caught by safe error branch",
+      "correction": "Catch the explicit timeout, retain reservation, return safe failure; focused timeout guard test passes."
+    },
+    {
+      "issue": "Shared-usage cutoff added one slot even for AppCheck4",
+      "correction": "Pass full reservation weight to usage guard; boundary fixture proves weight1 accepted and weight4 denied at997 units."
+    },
+    {
+      "issue": "SCORE operator page retained historical blue palette",
+      "correction": "Current Feedcode palette/title, static render inspected with no provider dispatch."
+    }
+  ],
+  "events": [
+    {
+      "at_utc": "2026-10-13T04:18:45.973838+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 524,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:18:45.974440+00:00",
+      "kind": "startup",
+      "status": "READY",
+      "key_metadata_sha256": "e443bbe9b2c9068ddb029592f25cf5edcde938850bc06d3c59828ba303a5eb45"
+    },
+    {
+      "at_utc": "2026-10-13T04:20:10.224002+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 525,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:20:10.225420+00:00",
+      "kind": "score",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:20:11.755903+00:00",
+      "kind": "score",
+      "status": "RECEIVED",
+      "providerValid": true,
+      "expectedActionMatches": true,
+      "hostnameAllowed": true,
+      "acceptedByProbe": true,
+      "invalidReason": "INVALID_REASON_UNSPECIFIED",
+      "score": 0.9,
+      "challenge": "CHALLENGE_UNSPECIFIED",
+      "reservationsUsed": 1,
+      "businessWrites": 0
+    },
+    {
+      "at_utc": "2026-10-13T04:20:40.942251+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 525,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:20:41.008219+00:00",
+      "kind": "replay",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:20:41.522055+00:00",
+      "kind": "replay",
+      "status": "RECEIVED",
+      "providerValid": false,
+      "expectedActionMatches": false,
+      "hostnameAllowed": false,
+      "acceptedByProbe": false,
+      "invalidReason": "DUPE",
+      "score": 0,
+      "challenge": "CHALLENGE_UNSPECIFIED",
+      "reservationsUsed": 2,
+      "businessWrites": 0
+    },
+    {
+      "at_utc": "2026-10-13T04:21:29.931932+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 526,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:21:29.933241+00:00",
+      "kind": "wrong-action",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:21:30.585581+00:00",
+      "kind": "wrong-action",
+      "status": "RECEIVED",
+      "providerValid": true,
+      "expectedActionMatches": false,
+      "hostnameAllowed": true,
+      "acceptedByProbe": false,
+      "invalidReason": "INVALID_REASON_UNSPECIFIED",
+      "score": 0.9,
+      "challenge": "CHALLENGE_UNSPECIFIED",
+      "reservationsUsed": 3,
+      "businessWrites": 0
+    },
+    {
+      "at_utc": "2026-10-13T04:26:59.698343+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 531,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:26:59.699156+00:00",
+      "kind": "startup",
+      "status": "READY",
+      "key_metadata_sha256": "e443bbe9b2c9068ddb029592f25cf5edcde938850bc06d3c59828ba303a5eb45"
+    },
+    {
+      "at_utc": "2026-10-13T04:27:56.525796+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 531,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:27:56.527610+00:00",
+      "kind": "policy-no",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:28:52.317055+00:00",
+      "kind": "policy-no",
+      "status": "RECEIVED",
+      "providerValid": true,
+      "expectedActionMatches": true,
+      "hostnameAllowed": true,
+      "acceptedByProbe": true,
+      "invalidReason": "INVALID_REASON_UNSPECIFIED",
+      "score": 0.9,
+      "challenge": "NOCAPTCHA",
+      "reservationsUsed": 4,
+      "businessWrites": 0
+    },
+    {
+      "at_utc": "2026-10-13T04:30:14.431843+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 533,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:30:14.433951+00:00",
+      "kind": "policy-force",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:32:07.030725+00:00",
+      "kind": "policy-force",
+      "status": "RECEIVED",
+      "providerValid": true,
+      "expectedActionMatches": true,
+      "hostnameAllowed": true,
+      "acceptedByProbe": true,
+      "invalidReason": "INVALID_REASON_UNSPECIFIED",
+      "score": 0.9,
+      "challenge": "PASSED",
+      "reservationsUsed": 5,
+      "businessWrites": 0
+    },
+    {
+      "at_utc": "2026-10-13T04:42:19.561653+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 535,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:42:19.562730+00:00",
+      "kind": "startup",
+      "status": "READY",
+      "key_metadata_sha256": "e443bbe9b2c9068ddb029592f25cf5edcde938850bc06d3c59828ba303a5eb45"
+    },
+    {
+      "at_utc": "2026-10-13T04:44:44.838316+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 536,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:44:44.839603+00:00",
+      "kind": "appcheck",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:44:46.638312+00:00",
+      "kind": "probe",
+      "status": "STOPPED"
+    },
+    {
+      "at_utc": "2026-10-13T04:47:12.311302+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 537,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:47:12.312921+00:00",
+      "kind": "appcheck",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:47:14.174095+00:00",
+      "kind": "probe",
+      "status": "STOPPED"
+    },
+    {
+      "at_utc": "2026-10-13T04:49:25.766723+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 538,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:49:25.767799+00:00",
+      "kind": "appcheck",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:49:26.242875+00:00",
+      "kind": "probe",
+      "status": "STOPPED"
+    },
+    {
+      "at_utc": "2026-10-13T04:50:22.675832+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 538,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:50:22.677434+00:00",
+      "kind": "appcheck",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:50:23.159880+00:00",
+      "kind": "appcheck",
+      "status": "SERVER_VERIFIED",
+      "audIncludesExpectedProjectNumber": true,
+      "issuerMatches": true,
+      "appIdMatches": true,
+      "signatureVerified": true
+    },
+    {
+      "at_utc": "2026-10-13T04:52:34.652286+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 538,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:52:34.652981+00:00",
+      "kind": "policy-no",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:52:35.500944+00:00",
+      "kind": "policy-no",
+      "status": "RECEIVED",
+      "providerValid": true,
+      "expectedActionMatches": true,
+      "hostnameAllowed": true,
+      "acceptedByProbe": true,
+      "invalidReason": "INVALID_REASON_UNSPECIFIED",
+      "score": 0.9,
+      "challenge": "NOCAPTCHA",
+      "reservationsUsed": 22,
+      "businessWrites": 0
+    },
+    {
+      "at_utc": "2026-10-13T04:53:42.266673+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 539,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:53:42.268111+00:00",
+      "kind": "appcheck",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:53:44.605256+00:00",
+      "kind": "appcheck",
+      "status": "SERVER_VERIFIED",
+      "audIncludesExpectedProjectNumber": true,
+      "issuerMatches": true,
+      "appIdMatches": true,
+      "signatureVerified": true
+    },
+    {
+      "at_utc": "2026-10-13T04:57:06.238362+00:00",
+      "kind": "usage-readback",
+      "status": "ADMITTED",
+      "observed_all_api_requests": 540,
+      "telemetry_not_billing_cap": true
+    },
+    {
+      "at_utc": "2026-10-13T04:57:06.243903+00:00",
+      "kind": "policy-no",
+      "status": "RESERVED"
+    },
+    {
+      "at_utc": "2026-10-13T04:57:07.027305+00:00",
+      "kind": "policy-no",
+      "status": "RECEIVED",
+      "providerValid": true,
+      "expectedActionMatches": true,
+      "hostnameAllowed": true,
+      "acceptedByProbe": true,
+      "invalidReason": "INVALID_REASON_UNSPECIFIED",
+      "score": 0.9,
+      "challenge": "NOCAPTCHA",
+      "reservationsUsed": 27,
+      "businessWrites": 0
+    }
+  ],
+  "not_run": [
+    "real Safari/iOS",
+    "VoiceOver/NVDA",
+    "real audio completion",
+    "native200percent zoom",
+    "real mobile provider layout",
+    "logout/account switch/late callback races",
+    "AppCheck gateway protected callable acceptance/rejection",
+    "production attached-service identity and IAM",
+    "calibration/user study and p95 latency",
+    "continuous shared-allowance spending controls",
+    "S1 app/backend integration"
+  ],
+  "evidence_files": [
+    "docs/evidence/recaptcha-risk-v1-s0-passed.jpg",
+    "docs/evidence/recaptcha-risk-v1-s0-appcheck-first.jpg",
+    "docs/evidence/recaptcha-risk-v1-s0-score-style.jpg"
+  ],
+  "source_hashes": {
+    "docs/design/recaptcha-risk-v1-s0.html": "335c18b29b4c405d2bd3424e10d07939db57726576d030c5cf65c01771ef7074",
+    "docs/design/recaptcha-risk-v1-s0-policy.html": "bfe37ebd8a5cf9553d8d6441956204033337fb65fe3d9dfa42d552cc9249508a",
+    "docs/design/recaptcha-risk-v1-s0-appcheck.js": "467ea5af60b3ac6559b4b39b4f723d91417c3eb8ad5f254b8ba5b1063c019b01",
+    "docs/design/recaptcha-risk-v1-s0-guards.py": "1cfc69162ecf3031910f877f27e1017b1a6e0d01bafb1df3301dc5d9ae957d08",
+    "docs/design/recaptcha-risk-v1-s0-server.py": "fa13ad1aa6116ee7d0482c323485b50ff479fb0cd68b8e58cc772ca0ad3faba0",
+    "docs/design/recaptcha-risk-v1-s0-verifier.cjs": "8e3eef5c5daa2f64de6ea6adec6f02add4216b42a121aa96fff2c67fa7065e59"
+  },
+  "temporary_harness_sha256": "95a72a76ba313296a8d5964a819fdf640dded58da1277d40ff45fabdb3cfde26",
+  "temporary_verifier_sha256": "65f8d8186fd81a4614c2343ddc644fcff2affbbcf79428754d3aa9eab8011e5d",
+  "post_test_readback": {
+    "at_utc": "2026-10-13T05:01:47.850060+00:00",
+    "projects": [
+      {
+        "project": "satsuniccode",
+        "all_api_requests": 29,
+        "method_series": [
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.CreateAssessment",
+            "requests": 1
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.CreateAssessment",
+            "requests": 2
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.CreateAssessment",
+            "requests": 7
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.CreateKey",
+            "requests": 3
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.CreateKey",
+            "requests": 2
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.ListKeys",
+            "requests": 1
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.ListKeys",
+            "requests": 3
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.ListKeys",
+            "requests": 10
+          }
+        ],
+        "pagination_complete": true,
+        "telemetry_not_billing_cap": true
+      },
+      {
+        "project": "satsunicgo",
+        "all_api_requests": 513,
+        "method_series": [
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.CreateAssessment",
+            "requests": 250
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.CreateAssessment",
+            "requests": 248
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.CreateKey",
+            "requests": 1
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.CreateKey",
+            "requests": 2
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.CreateKey",
+            "requests": 1
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.GetMetrics",
+            "requests": 4
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.ListKeys",
+            "requests": 5
+          },
+          {
+            "method": "google.cloud.recaptchaenterprise.v1.RecaptchaEnterpriseService.ListKeys",
+            "requests": 2
+          }
+        ],
+        "pagination_complete": true,
+        "telemetry_not_billing_cap": true
+      }
+    ],
+    "aggregate_observed_all_api_requests": 542,
+    "billing_readback": {
+      "exit": 0,
+      "billingEnabled": true,
+      "selected_account_matches": true
+    }
+  },
+  "source_binding_note": "Provider observations span iterative harness revisions. Temporary hashes retain historical probe references; current retained source hashes below are reviewed copies, not proof every prior event ran identical bytes. SCORE styling and guard timeout/full AppCheck-weight fixes occurred after the final live calls; only local fixture/syntax/render checks followed.",
+  "local_guard_validation": {
+    "status": "PASSED",
+    "tests": 10,
+    "failed": 0,
+    "provider_io": "STUBBED",
+    "live_ledger": "UNTOUCHED",
+    "resource_warnings": "ERROR",
+    "command": "python3 -B -W error::ResourceWarning docs/design/recaptcha-risk-v1-s0-guards.py",
+    "last_duration_seconds": 0.543,
+    "coverage": [
+      "Origin/Host/nonce",
+      "unknown action",
+      "40-slot limit and AppCheck4 weight",
+      "unavailable allowance",
+      "shared usage cutoff counts full AppCheck weight",
+      "uncertain provider does not refund/retry",
+      "verifier subprocess timeout does not refund/retry",
+      "last-slot contention serialized by single HTTP server"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+--- a/apps/web/src/features/Account.tsx
++++ b/apps/web/src/features/Account.tsx
+@@ -6,7 +6,7 @@
+   query,
+   limit,
+   orderBy,
+-  getDocs,
++  getDocsFromServer,
+   startAfter,
+   where,
+   type QueryDocumentSnapshot,
+@@ -79,7 +79,7 @@
+     if (append) setPaging(true);
+     else setState("loading");
+     try {
+-      const snapshot = await getDocs(
++      const snapshot = await getDocsFromServer(
+         query(
+           collection(
+             db,

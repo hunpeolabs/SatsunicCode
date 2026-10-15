@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-PROFILE-PROGRESS-v1",
+  "reviewer": "independent assurance_plan",
+  "cycle": 4,
+  "status": "BLOCKED",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "candidate_sha256": "bd3fc3c336c683f869bd1200c36593b0dacb03348e77219596b44c0c9565c00c",
+  "review_scope": "Approved root-owned profile/progress and navigation delta; peer branding/DSA/AI Builder WIP is not independently approved by this review.",
+  "intelligence": {
+    "status": "READY",
+    "codegraph": "Current/healthy",
+    "cocoindex": "Current/healthy",
+    "indexed_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+    "refresh": "One successful refresh after a full root source/evidence/report freeze; 939 files, 17 reprocessed, zero errors.",
+    "query_order": [
+      "CodeGraph changed-symbol/caller impact",
+      "CocoIndex related inventory/content/test evidence"
+    ],
+    "note": "Earlier DEGRADED checkpoints remain historical; this final-cycle review began at READY."
+  },
+  "dimensions": {
+    "requirement_match": {
+      "status": "BLOCKED",
+      "summary": "Approved private profile/progress and navigation flows match scope, but the required narrow 200% text presentation still obscures the primary sign-in action.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-v1-candidate.json",
+        "docs/plans/profile-progress-v1-approval.md",
+        "docs/plans/profile-progress-v1-navigation-approval.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Owner-derived identity, strict input, denied direct writes/receipt access, UID remounts, response fences and self-report/grading separation remain intact within local evidence.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-v1-integration.log",
+        "docs/evidence/profile-progress-v1-rules.log",
+        "firestore.rules",
+        "apps/web/src/features/learner/api.ts"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Complete scoped execution paths/diff reviewed; strict web/Functions compile, 114 units and both builds pass. Additive contracts/adapters preserve unrelated WIP and bounded work.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-v1-typecheck.log",
+        "docs/evidence/profile-progress-v1-unit.log",
+        "docs/evidence/profile-progress-v1-build.log",
+        "docs/evidence/profile-progress-v1-candidate.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Current three-engine tests cover lost acknowledgements, exact-command retry, CAS, held/failed latest reads, UID replacement, partial/stale data, history refresh races, unsaved navigation and uncertain close.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-v1-browser-results.json",
+        "docs/evidence/profile-progress-v1-integration.log"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Conflict recovery remains locked until accepted data; unknown retries preserve command identity; unavailable sections remain unknown; safe structured logs avoid private payloads.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-v1-browser-results.json",
+        "apps/web/src/features/learner/useLearnerData.ts",
+        "apps/web/src/features/learner/ProfileForm.tsx",
+        "docs/community-progress-operations.md"
+      ]
+    },
+    "product_language": {
+      "status": "BLOCKED",
+      "summary": "Current inventory, all-eight-principle mapping and actual UI evidence are present, but rendered text200 evidence contradicts Flexibility/Craft acceptance: the fixed assistant covers the Google action.",
+      "evidence_refs": [
+        "docs/design/profile-progress-v1-app-content-review.md",
+        "docs/design/profile-progress-v1-app-content-inventory.json",
+        "docs/evidence/profile-progress-v1-text200-vi-light.png"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Local release boundary, additive index/Rules deployment needs, safe rollout/rollback and unresolved cloud/provider/retention controls are truthfully documented. Production remains NOT_READY; no release is authorized or claimed.",
+      "evidence_refs": [
+        "docs/community-progress-operations.md",
+        "docs/evidence/profile-progress-v1-implementation-status.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Bounded 84-day/20-event reads, 50-row rendering, manual refresh, first-new-state days, timezone periods and local-only motion evidence are explicit; no cloud billing or universal smoothness claim is made.",
+      "evidence_refs": [
+        "docs/community-progress-operations.md",
+        "docs/design/profile-progress-v1-navigation-review.md",
+        "docs/evidence/profile-progress-v1-navigation-chromium.json"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "PP-F06",
+      "severity": "MEDIUM",
+      "location": "apps/web/src/App.tsx:253 — floating Assistant integration with the learner Google action; related styles.css:3801 and Assistant.module.css:93",
+      "problem": "At 390px with 200% text expansion the fixed assistant launcher covers the right side of the Google sign-in button and its label.",
+      "production_impact": "Learners using enlarged text cannot see the complete primary sign-in action and part of its pointer target is occupied by a different action.",
+      "evidence": "Current actual-app screenshot docs/evidence/profile-progress-v1-text200-vi-light.png: launcher approximately x310–366/y768–824 overlaps CTA x40–352/y767–832. The 45 passing cases assert overflow/visibility but not target overlap.",
+      "recommended_correction": "Make the learner CTA and existing floating launcher coexist under narrow/text-expanded layouts without covering action text or target, preserve their behavior, then add a target-overlap assertion and rerun affected browser/product-language evidence.",
+      "status_at_cycle": "OPEN"
+    }
+  ],
+  "fixed_findings": [
+    {
+      "id": "PP-F01",
+      "status": "FIXED_AND_VERIFIED",
+      "correction": "Key the entire private AccountContent state boundary by authenticated UID and retain asynchronous ownership fences.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-v1-browser-results.json"
+      ]
+    },
+    {
+      "id": "PP-F02",
+      "status": "FIXED_AND_VERIFIED",
+      "correction": "Invalidate outstanding pages by a history generation and reset paging/cursor when an accepted head arrives; verify all 35 records remain reachable.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-v1-browser-results.json"
+      ]
+    },
+    {
+      "id": "PP-F03",
+      "status": "FIXED_AND_VERIFIED",
+      "correction": "Use receipt → profile → item → quota → aggregates consistently, and derive command time after the quota read in each transaction attempt.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-v1-browser-results.json",
+        "docs/evidence/profile-progress-v1-integration.log"
+      ]
+    },
+    {
+      "id": "PP-F04",
+      "status": "FIXED_AND_VERIFIED",
+      "correction": "Use Load latest for conflicts; suppress command Retry for terminal input/auth/access failures while preserving exact-command retry for uncertain outcomes.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-v1-browser-results.json"
+      ]
+    },
+    {
+      "id": "PP-F05",
+      "status": "FIXED_AND_VERIFIED",
+      "correction": "Return an accepted-read boolean from reload; retain pending intent/reload-required locks until acceptance. Keep profile conflict as explicit state until a latest profile response is accepted.",
+      "evidence_refs": [
+        "docs/evidence/profile-progress-v1-browser-results.json"
+      ]
+    }
+  ],
+  "verification": {
+    "candidate": {
+      "scope_files": 37,
+      "shared_dependency_snapshots": 17,
+      "evidence_files": 19,
+      "mismatches": 0
+    },
+    "inventory": {
+      "localized_entries": 228,
+      "source_hashes": 19,
+      "mismatches": 0
+    },
+    "typecheck": "PASSED",
+    "unit": "22 files / 114 tests PASSED",
+    "build": "web and Functions PASSED",
+    "callables": "6/6 PASSED",
+    "rules": "1/1 PASSED in isolated namespace",
+    "browser": "45/45 PASSED; 15 per engine; zero skipped/unexpected/flaky/retries; actual screenshot review found PP-F06"
+  },
+  "quality_profiles": [
+    "universal",
+    "typescript-javascript",
+    "web-app",
+    "frontend-html-css",
+    "api",
+    "database",
+    "concurrency",
+    "product-content",
+    "visual-design",
+    "animation-motion"
+  ],
+  "traceability": {
+    "approved_plan": "MATCHED",
+    "docs_specs_operations": "REVIEWED; current content pass must be withdrawn until PP-F06 closes",
+    "diagrams": "No architecture topology change requiring a new diagram; data/transaction flow documented",
+    "pr_mr": "NOT_APPLICABLE; local-only scope, no PR/MR created",
+    "jira": "NOT_APPLICABLE; no verified issue key or authorized update",
+    "demo": "Actual app screenshots, 45-case browser JSON and three navigation metrics/trace pairs verified"
+  },
+  "production_status": "NOT_READY",
+  "visual_evidence_note": "PP-F06 records this reviewer's direct observation of the named text200 screenshot before the correction. Root regenerated that screenshot path after the fix; the current image is closure evidence, not a preserved copy of the failing state. The at-time bounding boxes and finding remain recorded above; the reviewer did not archive the prior image bytes.",
+  "residual_risks": [
+    "Live Google OAuth, production App Check/readiness, deployed Rules/indexes and provider readback remain unverified.",
+    "Retention/storage/read-abuse budgets and alert thresholds require production-owner decisions.",
+    "Physical devices, native assistive technology and frame-rate guarantees are NOT_RUN.",
+    "Existing shared/editor build-size warnings remain outside the approved refactoring scope."
+  ],
+  "limitations": [
+    "Tests were executed by root; this independent reviewer inspected current logs/results, source, hashes and rendered screenshots without starting concurrent browser suites.",
+    "Runtime CLI unavailable; these files are explicit manual review records, not fabricated runtime receipts.",
+    "No root source change was made by the reviewer."
+  ]
+}

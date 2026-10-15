@@ -1,0 +1,714 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/private/tmp/ai-builder-project-identity-runtime/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "identity-browser.cjs",
+      "--grep",
+      "identity ",
+      "--list"
+    ],
+    "configFile": "/private/tmp/ai-builder-project-identity-runtime/identity-browser.cjs",
+    "rootDir": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/ai-builder-project-identity/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "studio-hardening.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-project-identity/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "studio-hardening.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-project-identity/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/private/tmp/ai-builder-project-identity-runtime/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "studio-hardening.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/private/tmp/ai-builder-project-identity/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "studio-hardening.spec.ts",
+      "file": "studio-hardening.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "identity long publication keys keep both projects separate through begin save and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-2c735d0b642fbd9856d3",
+          "file": "studio-hardening.spec.ts",
+          "line": 1395,
+          "column": 5
+        },
+        {
+          "title": "identity matching legacy work retains progress submissions and key at320px in English",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-0adef7d9fdcb2249b65c",
+          "file": "studio-hardening.spec.ts",
+          "line": 1446,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched legacy work remains untouched while selected project starts separately",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-f8d94d8be3967d34ca1a",
+          "file": "studio-hardening.spec.ts",
+          "line": 1496,
+          "column": 5
+        },
+        {
+          "title": "identity wrong canonical version fails closed without a legacy fallback or editable work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-b77713165138f8a3b391",
+          "file": "studio-hardening.spec.ts",
+          "line": 1529,
+          "column": 5
+        },
+        {
+          "title": "identity canonical lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-919197a7832f1a8e69af",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity legacy lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-c6ea49ffbb9df5afff64",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity late publication lookup cannot replace the selected project",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-1f4b16a1844536a7f663",
+          "file": "studio-hardening.spec.ts",
+          "line": 1612,
+          "column": 5
+        },
+        {
+          "title": "identity account change ignores the old owner's delayed work and reads only current own work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-79bb8e6b28c6bd010e64",
+          "file": "studio-hardening.spec.ts",
+          "line": 1660,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched refreshed work removes actions and retry restores verified data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-60b449a793ee9c98a215",
+          "file": "studio-hardening.spec.ts",
+          "line": 1726,
+          "column": 5
+        },
+        {
+          "title": "identity canceled language change keeps the draft without another lookup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-36560c778c0d36b483f6",
+          "file": "studio-hardening.spec.ts",
+          "line": 1765,
+          "column": 5
+        },
+        {
+          "title": "identity long publication keys keep both projects separate through begin save and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-7fa4e8c73783561c82d9",
+          "file": "studio-hardening.spec.ts",
+          "line": 1395,
+          "column": 5
+        },
+        {
+          "title": "identity matching legacy work retains progress submissions and key at320px in English",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-c78825349db1caa26bc2",
+          "file": "studio-hardening.spec.ts",
+          "line": 1446,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched legacy work remains untouched while selected project starts separately",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-057b926bfb35079bb2a0",
+          "file": "studio-hardening.spec.ts",
+          "line": 1496,
+          "column": 5
+        },
+        {
+          "title": "identity wrong canonical version fails closed without a legacy fallback or editable work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-55b4901a0fe44a3c0436",
+          "file": "studio-hardening.spec.ts",
+          "line": 1529,
+          "column": 5
+        },
+        {
+          "title": "identity canonical lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-c36c7caf4d02a3811c75",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity legacy lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-75e0107ff52526ac6217",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity late publication lookup cannot replace the selected project",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-49d0edd3cca539d1d486",
+          "file": "studio-hardening.spec.ts",
+          "line": 1612,
+          "column": 5
+        },
+        {
+          "title": "identity account change ignores the old owner's delayed work and reads only current own work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-f182d89ff8efa48b4708",
+          "file": "studio-hardening.spec.ts",
+          "line": 1660,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched refreshed work removes actions and retry restores verified data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-b1ada2d928f2716ed1f4",
+          "file": "studio-hardening.spec.ts",
+          "line": 1726,
+          "column": 5
+        },
+        {
+          "title": "identity canceled language change keeps the draft without another lookup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-9c4ee1acb09093510d1f",
+          "file": "studio-hardening.spec.ts",
+          "line": 1765,
+          "column": 5
+        },
+        {
+          "title": "identity long publication keys keep both projects separate through begin save and reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-9a0bbe49edf597202253",
+          "file": "studio-hardening.spec.ts",
+          "line": 1395,
+          "column": 5
+        },
+        {
+          "title": "identity matching legacy work retains progress submissions and key at320px in English",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-c6743b33561b8987a6ef",
+          "file": "studio-hardening.spec.ts",
+          "line": 1446,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched legacy work remains untouched while selected project starts separately",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-600e3f76814e136d3dbb",
+          "file": "studio-hardening.spec.ts",
+          "line": 1496,
+          "column": 5
+        },
+        {
+          "title": "identity wrong canonical version fails closed without a legacy fallback or editable work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-d464806724808a74feaa",
+          "file": "studio-hardening.spec.ts",
+          "line": 1529,
+          "column": 5
+        },
+        {
+          "title": "identity canonical lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-43468a287f27c6ff392a",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity legacy lookup failure offers keyboard retry without creating work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-767982af8c709f47f77d",
+          "file": "studio-hardening.spec.ts",
+          "line": 1558,
+          "column": 7
+        },
+        {
+          "title": "identity late publication lookup cannot replace the selected project",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-550e12abb857db890328",
+          "file": "studio-hardening.spec.ts",
+          "line": 1612,
+          "column": 5
+        },
+        {
+          "title": "identity account change ignores the old owner's delayed work and reads only current own work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-8f0d4359a9308f073c5a",
+          "file": "studio-hardening.spec.ts",
+          "line": 1660,
+          "column": 5
+        },
+        {
+          "title": "identity mismatched refreshed work removes actions and retry restores verified data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-01c7083b081ab32a24bc",
+          "file": "studio-hardening.spec.ts",
+          "line": 1726,
+          "column": 5
+        },
+        {
+          "title": "identity canceled language change keeps the draft without another lookup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3af69ea5d49b39db1caa-790428dccf76f6bf5587",
+          "file": "studio-hardening.spec.ts",
+          "line": 1765,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T15:07:28.110Z",
+    "duration": 460.099,
+    "expected": 0,
+    "skipped": 30,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

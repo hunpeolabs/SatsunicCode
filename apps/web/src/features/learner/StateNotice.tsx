@@ -1,3 +1,4 @@
+import { LoadingState } from "../../components/LoadingRegion";
 import { text, useLanguage } from "../../i18n";
 import {
   learnerError,
@@ -16,7 +17,7 @@ export function StateNotice({
   const { t, locale } = useLanguage();
   return (
     <>
-      {loading && <p role="status">{t(text("Đang đồng bộ…", "Syncing…"))}</p>}
+      {loading && !error && <LoadingState className="loading-state--compact" label={text("Đang đồng bộ…", "Syncing…")} />}
       {!!error && (
         <div className="learner-notice" role="alert">
           <p>{learnerError(error, locale === "vi")}</p>

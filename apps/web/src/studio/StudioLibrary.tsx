@@ -1,3 +1,4 @@
+import { LoadingRegion, LoadingState } from "../components/LoadingRegion";
 import { useEffect, useState, useRef } from "react";
 import { useLanguage } from "../i18n";
 import { Field, kinds, statuses, useWords } from "./ui";
@@ -183,73 +184,75 @@ export default function StudioLibrary({
           )}
         </div>
       )}
-      {busy && (
-        <p role="status">{w("Đang tải nội dung…", "Loading content…")}</p>
+      {busy && !page && !error && (
+        <LoadingState label={w("Đang tải nội dung…", "Loading content…")} />
       )}
       {page && (
         <>
-          <div className="studio-panel studio-table-wrap">
-            <table className="studio-table">
-              <thead>
-                <tr>
-                  <th>{w("Tên nội dung", "Title")}</th>
-                  <th>{w("Loại / track", "Type / track")}</th>
-                  <th>{w("Trạng thái", "Status")}</th>
-                  <th>{w("Cập nhật", "Updated")}</th>
-                  <th>{w("Thao tác", "Action")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {items.map((r) => (
-                  <tr key={r.id}>
-                    <td data-label={w("Tên nội dung", "Title")}>
-                      <strong>
-                        {r.title || w("Chưa đặt tên", "Untitled")}
-                      </strong>
-                      <small>{r.locale.toUpperCase()}</small>
-                    </td>
-                    <td data-label={w("Loại / track", "Type / track")}>
-                      {t(kinds[r.kind])}
-                      <small>{r.track}</small>
-                    </td>
-                    <td data-label={w("Trạng thái", "Status")}>
-                      <span className={`studio-badge ${r.status}`}>
-                        {t(statuses[r.status])}
-                      </span>
-                      {r.liveRevision && (
-                        <small>
-                          {w("Có bản công khai", "Has a public version")}
-                        </small>
-                      )}
-                    </td>
-                    <td data-label={w("Cập nhật", "Updated")}>
-                      {new Date(r.changedAtMs).toLocaleDateString(
-                        en ? "en-US" : "vi-VN",
-                      )}
-                    </td>
-                    <td data-label={w("Thao tác", "Action")}>
-                      <button onClick={() => onOpen(r.id)}>
-                        {r.status === "review"
-                          ? w("Xem & duyệt", "Review")
-                          : w("Mở nội dung", "Open")}
-                      </button>
-                    </td>
+          <LoadingRegion loading={busy && !error}>
+            <div className="studio-panel studio-table-wrap">
+              <table className="studio-table">
+                <thead>
+                  <tr>
+                    <th>{w("Tên nội dung", "Title")}</th>
+                    <th>{w("Loại / track", "Type / track")}</th>
+                    <th>{w("Trạng thái", "Status")}</th>
+                    <th>{w("Cập nhật", "Updated")}</th>
+                    <th>{w("Thao tác", "Action")}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            {!items.length && (
-              <div className="studio-empty">
-                <h2>{w("Chưa có nội dung phù hợp", "No matching content")}</h2>
-                <p>
-                  {w(
-                    "Đổi bộ lọc hoặc tạo nội dung mới.",
-                    "Change filters or create new content.",
-                  )}
-                </p>
-              </div>
-            )}
-          </div>
+                </thead>
+                <tbody>
+                  {items.map((r) => (
+                    <tr key={r.id}>
+                      <td data-label={w("Tên nội dung", "Title")}>
+                        <strong>
+                          {r.title || w("Chưa đặt tên", "Untitled")}
+                        </strong>
+                        <small>{r.locale.toUpperCase()}</small>
+                      </td>
+                      <td data-label={w("Loại / track", "Type / track")}>
+                        {t(kinds[r.kind])}
+                        <small>{r.track}</small>
+                      </td>
+                      <td data-label={w("Trạng thái", "Status")}>
+                        <span className={`studio-badge ${r.status}`}>
+                          {t(statuses[r.status])}
+                        </span>
+                        {r.liveRevision && (
+                          <small>
+                            {w("Có bản công khai", "Has a public version")}
+                          </small>
+                        )}
+                      </td>
+                      <td data-label={w("Cập nhật", "Updated")}>
+                        {new Date(r.changedAtMs).toLocaleDateString(
+                          en ? "en-US" : "vi-VN",
+                        )}
+                      </td>
+                      <td data-label={w("Thao tác", "Action")}>
+                        <button onClick={() => onOpen(r.id)}>
+                          {r.status === "review"
+                            ? w("Xem & duyệt", "Review")
+                            : w("Mở nội dung", "Open")}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {!items.length && (
+                <div className="studio-empty">
+                  <h2>{w("Chưa có nội dung phù hợp", "No matching content")}</h2>
+                  <p>
+                    {w(
+                      "Đổi bộ lọc hoặc tạo nội dung mới.",
+                      "Change filters or create new content.",
+                    )}
+                  </p>
+                </div>
+              )}
+            </div>
+          </LoadingRegion>
           <div className="studio-pagination">
             <span>
               {w(

@@ -8,7 +8,7 @@ chapters={
 ### Cách đọc bằng chứng
 
 - **SOURCE_VERIFIED**: có source/config và đường gọi được kiểm tra; không có nghĩa đã deploy.
-- **DORMANT**: có module nhưng chưa nối vào callable đang export hoặc còn chặn kích hoạt.
+- **DORMANT / IMPLEMENTATION_IN_PROGRESS**: module hoặc callable source đã có nhưng registration/composition/qualification còn chặn kích hoạt.
 - **CONFIGURED**: khai báo trong repo; trạng thái cloud thực tế **NOT_VERIFIED**.
 - **PROPOSED**: khuyến nghị để vận hành; chưa là cam kết hay hạ tầng hiện hữu.
 
@@ -42,7 +42,7 @@ SPA React/Vite chạy trên browser, Firebase Hosting phân phối `apps/web/dis
 | Studio editorial | studio.ts, domain/studio.ts | Soạn, duyệt, xuất bản bản công khai bất biến |
 | Studio management | studio-*.ts | Project review, support, assets, imports, team, site, audit |
 | Ask | index.ts, gemini-provider.ts | Export streaming callable đang ném unavailable; provider tách riêng |
-| Execution | execution/* | Coordinator/ledger/proof/Modal; dormant với public callable |
+| Execution | execution/*, dsa-callables.ts | Versioned handlers + empty registration; Vercel 3.8.0 implementation in progress, public activation NOT_READY |
 
 ### Đường dữ liệu
 
@@ -62,7 +62,7 @@ Các biểu đồ tách context, deployment, component, trust boundary và lifec
 | RTDB | database.rules.json | Cấu hình có nhưng read/write đều false; không vẽ collaboration đang chạy |
 | App Check | web/firebase.ts + handlers | reCAPTCHA Enterprise provider khi có site key; callable production enforceAppCheck |
 | GA4 | analytics.ts | Production + hợp lệ G-ID + reviewed flag + consent + route allowlist |
-| Modal | execution/modal.ts | Adapter dormant; không có public execution activation |
+| Vercel Sandbox | execution/vercel-sdk.ts, vercel-transport.ts | SDK 3.8.0 declared/pinned; identity/START/capacity helpers có source; qualified composition chưa hoạt động |
 | Gemini/Genkit | gemini-provider.ts + index.ts | Provider source tồn tại; exported flow unavailable |
 
 Không tìm thấy Terraform/Kubernetes/VPC/load balancer tự quản trong phạm vi khảo sát. Không tự thêm subnet, Cloud SQL, Redis, Pub/Sub hay cluster vào as-is.
@@ -73,7 +73,7 @@ Auth 9099; Firestore 8080; RTDB 9000; Storage 9199; Functions 5001, bind 127.0.0
 
 ### Feature activation
 
-`STUDIO_ENABLED`, `COMMUNITY_PROGRESS_ENABLED`, `LEARNER_PROGRESS_ENABLED` + pilot UID list là server-side gates; `RECAPTCHA_MODE` có off/observe/enforce. Browser VITE flags được đóng gói build; thay env cloud không tự thay static bundle. App Check token và risk assessment nghiệp vụ là hai kiểm soát khác nhau.
+`STUDIO_ENABLED`, `COMMUNITY_PROGRESS_ENABLED`, `LEARNER_PROGRESS_ENABLED` là server-side gates; riêng năm Profile/My Progress APIs dùng LEARNER_PROGRESS_ACCESS_MODE closed/pilot/public, Google Auth + App Check; legacy caller vẫn pilot; `RECAPTCHA_MODE` có off/observe/enforce. Browser VITE flags được đóng gói build; thay env cloud không tự thay static bundle. App Check token và risk assessment nghiệp vụ là hai kiểm soát khác nhau.
 
 ### Cloud inventory cần bổ sung trước go-live
 
@@ -100,7 +100,7 @@ AI Builder đi qua track/content hiện có; không tự bịa route `/ai-builde
 
 ### State và dữ liệu
 
-Firebase session là nguồn actor; SessionProvider remount subtree theo UID để clear state khi đổi account. Public reader dùng lang=vi/en hợp lệ trong query để chọn phiên bản nội dung, fallback về UI locale qua usePublicationLocale; catalog list vẫn dùng UI locale trong query. Đây là lựa chọn ngôn ngữ nội dung, không phải quyền truy cập. Domain state không được đồng nhất với trạng thái giao diện. Public projection đọc trực tiếp có Rules; Studio API dùng httpsCallable wrapper. Error code mapping giữ trường hợp unauthenticated, permission-denied, aborted, already-exists, unavailable, resource-exhausted và not-found.
+Firebase session là nguồn actor; SessionProvider remount subtree theo UID để clear state khi đổi account. Public reader dùng lang=vi/en hợp lệ trong query để chọn phiên bản nội dung, fallback về UI locale qua usePublicationLocale; catalog list vẫn dùng UI locale trong query. Đây là lựa chọn ngôn ngữ nội dung, không phải quyền truy cập. Domain state không được đồng nhất với trạng thái giao diện. Generic public projection đọc trực tiếp có Rules; DSA V1 published reader dùng getPublishedDsaV1 coherent transaction/registry và versioned callable port. Studio API dùng httpsCallable wrapper. Có local reader code không chứng minh actual direct-route Firebase/BrowserRouter E2E đã pass. Error code mapping giữ trường hợp unauthenticated, permission-denied, aborted, already-exists, unavailable, resource-exhausted và not-found.
 
 ### Editor và recovery
 
@@ -129,9 +129,9 @@ Danh sách endpoint xuất từ **entrypoint thật** ở [api-inventory.json](e
 
 | API family | Backend source | Policy chính |
 |---|---|---|
-| Enrollment/next actions | index.ts | requireLearner còn reject nonlocal; published catalog required |
+| Enrollment/next actions | index.ts | requireLearner delegating learnerActor legacy pilot scope; published catalog required |
 | Community/logo | community.ts | account, moderator riêng, activation, bounded input/rate/protection |
-| Learning/profile | progress.ts, learner-profile.ts | learnerActor, pilot gate, own UID, request receipt |
+| Learning/profile | progress.ts, learner-profile.ts | learnerActor, scoped closed/pilot/public mode, own UID, request receipt |
 | Editorial | studio.ts | studioAccess roles + tracks, current revision/dependencies |
 | Management | studio-core.ts + studio-*.ts | scoped management permission, current org membership |
 | Assets | studio-assets.ts | authorize trước/sau I/O, bytes/hash, quota |
@@ -176,7 +176,7 @@ Owner companyUploads read; companyLogos public get chỉ khi metadata published 
 `firestore.indexes.json` là nguồn composite indexes; chưa xác minh index build trên cloud. Backup/PITR/retention/TTL/restore thực tế chưa xác minh. Đề xuất owner định nghĩa riêng retention cho audit, receipts, draft, PII và artifacts; không tự xóa dữ liệu. Migration tương lai cần old/new readers và rollback cho schemaVersion.'''),
 '07-critical-flows.md':('Luồng nghiệp vụ chi tiết', '''### Đọc nội dung và enrollment
 
-Browser đọc public/current pointer và immutable version. Missing projection không biến preview bundled thành published approval. Enrollment callable kiểm learner + published catalog; transaction tạo enrollment nếu chưa có và set activePlan. Nonlocal requireLearner hiện chặn activation; SDD không mô tả là production flow đã sẵn sàng.
+Browser đọc public/current pointer và immutable version. Missing projection không biến preview bundled thành published approval. Enrollment callable kiểm learner + published catalog; transaction tạo enrollment nếu chưa có và set activePlan. requireLearner hiện gọi learnerActor với legacy pilot scope; SDD không mô tả là production flow đã sẵn sàng.
 
 ### Editorial publication
 
@@ -200,7 +200,7 @@ Normal path có thể silent. Khi mode enforced cần assessment envelope, attem
 
 ### Runner và Ask
 
-Public run/submit callable hiện trả unavailable. Module dormant thể hiện intended safe path: bind owner + exact revision/language → reserve quota/money → one dispatch claim → bounded Modal → authenticated receipt/outcome/cost → hidden grader → verified Submit projection. Run không award solve; UNKNOWN không redispatch. Ask exported Genkit flow chưa gọi provider; retrieval/history/assessment/quota/model approval là acceptance gates còn thiếu.'''),
+Legacy run/submit callable hiện unavailable. Sáu DSA V1 exports hiện có reader, capabilities, run, submit, status và cancel; runtime registration rỗng giữ Run/Submit closed. Execution modules đang được tích hợp; registration hiện rỗng nên intended safe path chưa public active:: bind owner + exact revision/language → reserve quota/money → one dispatch claim → bounded provider boundary → authenticated receipt/outcome/cost → hidden grader → verified Submit projection. Run không award solve; UNKNOWN không redispatch. Ask exported Genkit flow chưa gọi provider; retrieval/history/assessment/quota/model approval là acceptance gates còn thiếu.'''),
 '08-security-design.md':('Security và trust boundaries', '''| Boundary | Enforcement hiện có | Giới hạn |
 |---|---|---|
 | Browser → Auth | Firebase session, anonymous checks | Auth provider/authorized domains live chưa kiểm |
@@ -217,39 +217,49 @@ IDOR: actor từ auth, tài nguyên kiểm scope/current membership. Replay: pay
 
 ### Secret handling
 
-Chỉ tài liệu hóa tên config và cơ chế inject. Không đọc/ghi credential values, raw assessment token, code người học, private salary hay PII vào log/diagram. Modal adapter chặn ambient config và mute SDK diagnostics; không chứng minh production identity đã provision.
+Chỉ tài liệu hóa tên config và cơ chế inject. Không đọc/ghi credential values, raw assessment token, code người học, private salary hay PII vào log/diagram. Vercel SDK loader không tự lấy credential; captured transport và owning fences là kiểm soát source riêng. Không chứng minh production identity đã provision hay sandbox qualified.
 
 ### Residual risks / owner action
 
 Cloud IAM least privilege, secret rotation, abuse alert, data residency/retention, backup restore và third-party assessment policy cần owner xác nhận. Tài liệu này là architecture review, không phải penetration test, compliance certification hoặc exhaustive security scan.'''),
-'09-execution-ai.md':('Execution và AI subsystem', '''### Execution boundary
+'09-execution-ai.md':('Execution và AI subsystem', '''### Current execution boundary
 
-`functions/src/index.ts` export capability false và run/submit unavailable. `execution/controller.ts`, coordinator, ledger, budget, proofs, graders, ownership và Modal adapter là code module có thể test riêng; chưa là đường learner production. Không vẽ kết nối active từ public run sang Modal.
+Migration plan FEEDCODE-VERCEL-FIREBASE-DSA-RELEASE-v1 đã được human approved. Firebase giữ Hosting/Auth/App Check/Firestore/Storage và Functions; Vercel Sandbox là hướng runtime DSA. Không chuyển Hosting/DNS và không triển khai AI Builder Workspace trong scope này.
 
-### Dormant design contract
+`index.ts` vẫn giữ legacy getExecutionCapabilities=false, createRun/createSubmission unavailable. Đồng thời nó reexport sáu DSA V1 handlers từ dsa-callables.ts: published reader, capabilities, run, submit, status, cancel. `buildDsaExecutionRegistration([], ...)` là composition hiện tại: runtime registration rỗng. Có callable export không nghĩa public execution activated. Public activation/provider qualification: **NOT_READY**.
 
-Owner/request/payload/exact binding được ledger giữ. Quota và money reservation đi trước dispatch; dispatch permit chỉ tiêu thụ một lần. Provider receipt, outcome và final cost là chứng cứ riêng. Proof verification, retained artifact, hidden-fixture grading và final cost settlement không thay thế lẫn nhau. EVALUATED/FAILED_INFRA/CANCELLED là terminal absorbing states; UNKNOWN cần reconcile.
+### Implemented source versus composition
 
-`execution-job.ts` là nguồn transition đầy đủ. Diagram lifecycle chỉ vẽ nhánh chính; ledger trong tài liệu ghi các nhánh direct finalization để tránh hiểu sơ đồ là transition specification hoàn chỉnh. Pre-dispatch PREPARED có thể CANCELLED; post-dispatch cancel intent không tạo terminal cancellation hay release tiền.
+| Module | Source-observed responsibility | Evidence boundary |
+|---|---|---|
+| vercel-sdk.ts + source pin JSON | Verify declared @vercel/sandbox 3.8.0 package/source, Node22 and explicit loader | Không tự inject credential hoặc compose worker |
+| vercel-transport.ts | Captured transport; exact scope/URL/method/body identity; consume request sequence before I/O; deadline/response bounds; reject retry/resume/foreign scope | Không thay money/dispatch authority |
+| vercel-identity.ts | Firebase/team/project-bound target + immutable runtime profile hashes | Schema/digest không phải VM/memory/isolation qualification |
+| vercel-start.ts | Pure START state fence PREPARED→CONSUMED→ACKNOWLEDGED/UNKNOWN; short expiry and exact receipt/command binding | Owning transaction phải verify association; helper không gọi SDK |
+| vercel-capacity.ts | Pure two-slot planning bound provider scope and attempt; release only via exact cleanup proof | Caller phải atomically read/write both slots + fences; TTL alone không release |
+| coordinator/budget/proofs | Owner/request/revision, runner-main authority, Vercel target/profile binding và qualification hashes có source | Migration work in progress; schema/hash matching hoặc unchanged historical tests không phải live Vercel proof |
+| dsa-callables.ts | Versioned admission + published-reader transaction; empty execution registration | Active local code is not a deployed provider inventory |
 
-### Modal adapter policy từ source
+### Runtime policy contract, not live sandbox claims
 
-SDK pin 0.11.0; endpoint official cố định; no ambient config; transport retries 0 và bounded deadline. Sandbox gVisor, CPU 1, RAM 512 MiB, timeout 60s, idle 15s, fixed `/opt/satscode/entrypoint`; blockNetwork true, private network/OIDC/snapshot off. Output mặc định bound 65536 bytes. Đây là params trong source, không xác nhận sandbox image/runtime đã qualified.
+Current Vercel runner profile schema binds immutable image digest, entrypoint/harness/protocol/resource/start hashes, region, vCPU1, nonpersistent, deny-all network, empty ports/mounts, session timeout60s and learnerMemoryBytes536870912. **Learner memory value is a policy contract, not provider VM allocation or a verified enforcement mechanism.** No gVisor-specific implementation is claimed for this runtime. Exact live image/account/team/project, CREATE/START/INPUT/STOP fences and provider receipts must be qualified before admission.
 
-### Unknown recovery
+### Unknown and cost recovery
 
-Exact provider ID readback có lease và giới hạn page/deadline trong controller. Không dùng lease để tạo job mới. Component receipt/outcome/final cost có pending status độc lập. UNKNOWN vẫn giữ uncertainty/reservation đến chứng cứ có thẩm quyền. Không ghi số tiền/provider support data riêng tư vào SDD.
+Owner/request/exact revision/language remain bound; one money/dispatch fence precedes external mutation. Current backend budget/admission/liability authority uses provider-neutral runner-main namespace. Historical uncertain liabilities are not erased or transferred into new-provider successes by project cleanup. Receipt/outcome/final cost are independent proofs; UNKNOWN does not redispatch, release money or free capacity merely because TTL elapsed. Run/self-report/infrastructure failure cannot award verified solve.
 
-### AI
+### AI boundary
 
-Genkit + googleAI provider source tách khỏi exported fail-closed assistant flow. Có SDK dependency không nghĩa live Gemini. Trước activation cần approved model/project, server credential binding, per-user/global budgets, idempotency, cancellation, assessment, retrieval authorization, content/history retention và provider error/stream recovery acceptance. AI Builder curriculum không tự là inference pipeline.
+Exported Ask Genkit flow is still unavailable, isolated provider source is not a live model path. AI Builder curriculum can exist without an agent workspace. New workspace runtime, RAG, project-agent orchestration and commercial packaging are deferred; no new AI Workspace implementation is asserted.
 
-### Required tests trước activation
+### Qualification and release still required
 
-Exact binding spoof, owner isolation, duplicate dispatch, changed payload, provider timeout, malformed receipt, mismatched artifact, hidden grader tampering, cost unknown, lease expiry, cancellation race, native language semantics, no-network containment và maximum resource/output limits. Local mocks không chứng minh provider isolation.'''),
+Exact source/artifact freeze; approved target and dependency/readback; SDK retry/source-pin tests; authenticated provider CREATE/START/INPUT/read/STOP evidence; unknown-create/command/input/cost/cleanup recovery; all advertised problem×revision×language×interface tuples; resource/security parity; owner/Auth/App Check/versioned UI E2E; live release readback/rollback. This SDD lane runs only document checks. It does not run paid probes or turn label changes/historical fixtures into provider results.'''),
 '10-operations-release.md':('Vận hành, CI/CD và reliability', '''### CI hiện có
 
-`.github/workflows/verify.yml`: Node 22 + Java 17, npm ci, verify:local, Rules emulator tests, Chromium install, emulator fixture seed + E2E, artifact upload. Job release-readiness chạy `scripts/release-gate.mjs`, script hiện intentional exit 1 / NOT_READY. Workflow này không chứa production deploy step.
+`.github/workflows/release.yml` là current workflow: policy/verification, candidate preparation, explicit closed-bootstrap qualification và ordered deploy/provider readback stages. It uses Node22.22.2 and pinned actions. prepare, qualify-bootstrap and deploy-bootstrap have separate authorization/evidence boundaries; qualified closed bootstrap is not full DSA acceptance.
+
+`scripts/release-gate.mjs` now verifies candidate and signed admission, writes admission evidence, and reports SIGNED_READINESS_PASSED or PREPARED_NOT_RELEASED; catch emits NOT_READY and exitCode1. It is not an unconditional intentional-failure stub anymore. A script/source declaration is not a executed CI pass, deployed Functions/Rules or provider qualification. No deployment action is performed in this documentation lane.
 
 ### Release candidate đề xuất
 
@@ -284,7 +294,7 @@ maxInstances 2 là option ở các callable groups khảo sát, không phải ca
 | Client access boundaries | Rules files | tests/rules |
 | UX/session/localization | apps/web/src | tests/e2e + browser screenshots |
 | Execution proof/budget | functions/src/execution | DSA unit/integration suites; provider lane riêng |
-| Production readiness | release-gate.mjs | gate intentional NOT_READY + provider/readback evidence |
+| Production readiness | release-gate.mjs | signed candidate/admission gate + provider/readback evidence |
 
 Không chạy lại toàn bộ app tests cho thay đổi tài liệu. Chỉ kiểm artifact/links/schema/diagram rendering cho package này. Các suite kể trên là mapping, không phải kết quả mới.
 
@@ -304,10 +314,10 @@ Re-run source manifest comparison sau mọi thay đổi concurrent. File mới/h
 for name,(title,body) in chapters.items(): write(name,'# '+title+'\n\n'+body+'\n\n---\nBằng chứng: [Source manifest](evidence/source-manifest.json), [API inventory](evidence/api-inventory.json), [data paths](evidence/data-path-inventory.json). Trạng thái cloud: NOT_VERIFIED; product release: NOT_READY.')
 # Safe source inventory only; exclude evidence/private/generated content and env files.
 paths=[]
-for base in ['apps/web/src','functions/src','packages/contracts/src','packages/domain/src','tests/unit','tests/integration','tests/rules','tests/e2e']:
+for base in ['apps/web/src','functions/src','packages/contracts/src','packages/domain/src','tests/unit','tests/integration','tests/rules','tests/e2e','scripts/release']:
  for p in (root/base).rglob('*'):
-  if p.is_file() and p.suffix in ['.ts','.tsx','.css']: paths.append(p)
-for f in ['package.json','apps/web/package.json','functions/package.json','firebase.json','.firebaserc','firestore.rules','firestore.indexes.json','storage.rules','database.rules.json','.github/workflows/verify.yml','scripts/release-gate.mjs']:
+  if p.is_file() and p.suffix in ['.ts','.tsx','.css','.mjs']: paths.append(p)
+for f in ['package.json','apps/web/package.json','functions/package.json','firebase.json','.firebaserc','firestore.rules','firestore.indexes.json','storage.rules','database.rules.json','.github/workflows/release.yml','scripts/release-gate.mjs','scripts/production-config.mjs','config/production-config-contract.json','functions/src/execution/vercel-sdk-pin.generated.json']:
  paths.append(root/f)
 manifest={'captured_at_utc':subprocess.check_output(['date','-u','+%Y-%m-%dT%H:%M:%SZ'],text=True).strip(),'commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'scope':'working tree, source/config/test files; no secrets or private content','files':[{'path':str(p.relative_to(root)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(set(paths))]}
 write('evidence/source-manifest.json',json.dumps(manifest,indent=2))

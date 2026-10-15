@@ -48,7 +48,7 @@ function job(ownerUid = `money-${crypto.randomUUID()}`) {
   track(`executionBudgetDispatches/${budgetDispatchId(j)}`);
   return j;
 }
-const authorityPath = "executionBudgetAuthority/modal-main";
+const authorityPath = "executionBudgetAuthority/runner-main";
 const monthPath = "executionBudgetMonths/2026-10";
 beforeEach(async () => {
   now = Date.UTC(2026, 9, 12, 12);
@@ -270,7 +270,7 @@ describe("Transactional monthly money ledger; demo only, no provider or student 
     const r = await ledger.reserve(job(), 100);
     await ledger.claim(r.dispatchId);
     await ledger.markUnknown(r.dispatchId);
-    // Internal trusted call with a synthetic proof hash; this is not a real Modal reconciliation.
+    // Internal trusted call with a synthetic proof hash; this is not a real provider reconciliation.
     const proof = {
       kind: "NOT_CREATED_FINAL" as const,
       evidenceHash: "f".repeat(64),

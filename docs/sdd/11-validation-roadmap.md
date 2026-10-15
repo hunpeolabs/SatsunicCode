@@ -9,7 +9,7 @@
 | Client access boundaries | Rules files | tests/rules |
 | UX/session/localization | apps/web/src | tests/e2e + browser screenshots |
 | Execution proof/budget | functions/src/execution | DSA unit/integration suites; provider lane riêng |
-| Production readiness | release-gate.mjs | gate intentional NOT_READY + provider/readback evidence |
+| Production readiness | release-gate.mjs | signed candidate/admission gate + provider/readback evidence |
 
 Không chạy lại toàn bộ app tests cho thay đổi tài liệu. Chỉ kiểm artifact/links/schema/diagram rendering cho package này. Các suite kể trên là mapping, không phải kết quả mới.
 

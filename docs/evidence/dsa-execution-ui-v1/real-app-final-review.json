@@ -1,0 +1,104 @@
+{
+  "at": "2026-10-14T20:02:52.985915+00:00",
+  "scope": "Owned current UI and copied local backend snapshot only",
+  "decision": "PASSED",
+  "sourceHashes": {
+    "apps/web/src/features/workspace/DsaExecutionPanel.tsx": "d44c3f5a2cde860addc9fe421ea86dda428f81dcef6882539881ceb92ef14fc9",
+    "apps/web/src/features/workspace/dsa-execution-session.ts": "97dde5d0888eb275e4bcbab37932068586c29658941c773e4920f8f8af348459",
+    "apps/web/src/features/workspace/dsa-execution-errors.ts": "85980d985d2a93a9d0eb7a7755ee90b7baf14639dcb63e7db22d8707ad3bae73",
+    "apps/web/src/features/workspace/dsa-callable-port.ts": "ae2b7017b7cf823a0d34fc2eb5574007d6ffa8d8dba4a2ea33af12eb17231f1a",
+    "apps/web/src/features/workspace/dsa-published-model.ts": "d34ec1c5a0a2f596ed998965da12652d6fe1d6337ccc4b5c497555fecaba2365",
+    "apps/web/src/features/workspace/PublishedDsaReader.tsx": "c8d7d784ae073c76429bac1a5731a2a2221b0c4688d167889825d94510915c92",
+    "apps/web/src/features/workspace/PublishedDsaWorkspace.tsx": "af59d6a08a930b836ec63987bf58a2305463701500de94d5be6930a7ed159dbc",
+    "apps/web/src/features/workspace/PublishedDsaCatalogLinks.tsx": "528b39c02a24541efb11833ee07f4dfc056ad8e1fd1c598ce8262687545417d4",
+    "apps/web/src/features/workspace/dsa-published-catalog.ts": "05acd72ca4d4a9aab6231e5b188a1dd02f36fa7d3e10d99763a06e77d171db82",
+    "apps/web/src/features/workspace/dsa-execution.css": "652b0ab3ceaeba1d2343fa35212509a9852fd97aa93f04aff252b5a011f042c3",
+    "apps/web/src/features/DsaRoadmap.tsx": "be756e0c00d17d2d41d7e3d7ceaf8f146ffb6f04d459a26f26c8285900e59a9c",
+    "apps/web/src/firebase.ts": "3c58f391d5404523ddb1cb0a62407112ec1585f15c94231d22f8c8908689f0ea",
+    "apps/web/src/firebase-emulator-config.ts": "e749427f61d4d15d0dffd121fb40beae60c691065e22d16e34891845c6716c57",
+    "apps/web/src/studio/PublicContent.tsx": "f28c3228e1f34c2301141c71d303dba73840aae493911473eeffb8fc95ee1421",
+    "apps/web/src/studio/PublicSiteConfig.tsx": "8ccc06783d5d25164cc680d265ec82c166b1cd003e4f5b26c4d384464b933522",
+    "tests/e2e/dsa-real-app.spec.ts": "054a9d961d5a4f65e717816b6579e267ca1d3d3957ef38b5ef32735311e48676",
+    "tests/e2e/dsa-editorial-render.spec.ts": "8421c868a87c8fe11ea724422146e2613aaa578f044d446b55554db84482ea27",
+    "tests/e2e/dsa-published-sdk-runtime.cjs": "eeb02926f267d26ad98387bf497477b988c3940860c1c316ddfa9e50e14be641",
+    "tests/unit/dsa-published-catalog.test.ts": "9a47e106090e9f9ac7c724c26b910104997f2b3767508bb18b3e23a0f5519c80",
+    "tests/unit/firebase-emulator-config.test.ts": "2858a2f22a6ddf6f7ae4ceafe06d4c31e153a34811db231aeea0968d1d129f12"
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "BLOCKED",
+      "finding": "WebKit persistent fullSDK Listen on immutable version read",
+      "fix": "same-app Lite immutable version read",
+      "proof": "actualApp retained0pageerror/CORS assertions"
+    },
+    {
+      "cycle": 2,
+      "decision": "BLOCKED",
+      "finding": "Actual getAuth Safari public GAPI bootstrap differs generatedfixture",
+      "fix": "narrow observed HTTPSGETscript exception; realAuth unchanged; Firebase independent SDK review",
+      "proof": "actualApp12PASS records script paths; allAPIloopback"
+    },
+    {
+      "cycle": 3,
+      "decision": "BLOCKED",
+      "finding": "Root publicSiteConfig fullSDK Listen plus absent staffsession fixture404",
+      "fix": "transferred singleton Lite read hunk; staff callable fixture alwaysdenied properprotocol, not realstaffhandler proof",
+      "proof": "serverfresh/missing/malformed/faultinjecteddenial3engine tests"
+    },
+    {
+      "cycle": 4,
+      "decision": "BLOCKED",
+      "finding": "cold1s demo readiness expires beforeRun",
+      "fix": "atmost3 explicit availability UI refreshes; no clock override/job replay/TTL change",
+      "proof": "exact2jobPOSTs eachactualApp owner test"
+    },
+    {
+      "cycle": 5,
+      "decision": "BLOCKED",
+      "finding": "backend source drift and incomplete snapshotpublicreference dependency",
+      "fix": "copied/hashverified backendbundle+actualApp/publicreference snapshot; shareddrift separate, finalcandidate later",
+      "proof": "47backend/309app immutable inputs unchanged;12browserPASS"
+    },
+    {
+      "cycle": 6,
+      "decision": "BLOCKED",
+      "finding": "JSONstring Monaco path invalidscheme",
+      "fix": "valid opaque feedcode-dsa URI owner/revision/hash/language",
+      "proof": "actualMonaco visible in3engine configtests, no editor path failure"
+    },
+    {
+      "cycle": 7,
+      "decision": "BLOCKED",
+      "finding": "editorial constraints include generator suffix beyond editedsource text",
+      "fix": "compare fullsealed registeredfield and exacteditedsubstring, strictfive-field loader binding",
+      "proof": "16fieldsx2viewports exact text PASS"
+    },
+    {
+      "cycle": 8,
+      "decision": "PASSED",
+      "finding": "No known blocker in executed scoped local UI checks",
+      "proof": "50unit/rootnoEmit/12actualApp/2editorialrender; fresh snapshot/hashes/content review"
+    }
+  ],
+  "dimensions": {
+    "requirements": "PASSED scopedactualApp/discovery/recovery/Monaco/content",
+    "securityPrivacy": "PASSED strictDTO/context/owner/hash/noautopost/loopbackAPI; denialfixture and transportfault explicitlysynthetic",
+    "qualityCorrectness": "PASSED sourcechecks+50unit+rootnoEmit",
+    "failureHandling": "PASSED testedunknown/recovery/auth/storage and currentconfigfallbacks",
+    "cleanup": "PASSED allownportsclosed, copiedsnapshotreceiptverified",
+    "productLanguage": "PASSED scoped ENVI/keyboard/390px200%/Axe/exact16contentfields; physical/speechNOT_RUN residual",
+    "production": "NOT_APPLICABLE to scoped UI closure; fullreleaseNOT_READY",
+    "tradeoffs": "PASSED copiedsnapshotdrift and sharedtoolchain caveat recorded; publicGAPI bootstrap expected, notproductionGoogle proof"
+  },
+  "remaining": [
+    "Realprovider/budget/containment/productionAuth/readback",
+    "Final combinedcandidate after backend/CI freeze",
+    "Studio errorstate contrast observed byProfile outside thisslice NOT_VERIFIED; nowaiver"
+  ],
+  "runtimeLedger": "CLI unavailable; evidence file rendering used",
+  "tokenUsage": "UNAVAILABLE",
+  "actualBilledCost": "UNAVAILABLE",
+  "paidProviderCalls": 0,
+  "memoryCandidates": "None"
+}

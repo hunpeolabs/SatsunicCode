@@ -1,4 +1,5 @@
-import { Link, useResolvedPath, type LinkProps } from "react-router-dom";
+import { LocaleLink as Link } from "../seo/LocaleLink";
+import { useResolvedPath, type LinkProps } from "react-router-dom";
 
 /** Practice stays directly addressable, but is no longer a navigation destination. */
 export function isPracticePath(pathname: string): boolean {

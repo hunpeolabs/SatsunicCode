@@ -4,14 +4,31 @@ import { z } from "zod/v3";
 import { executionBindingSchema } from "../../../packages/contracts/src/execution";
 import type { ExecutionJob } from "../../../packages/domain/src/execution-job";
 import { coordinationOwnerSchema, requireAtomicOwnership, requireStandaloneOwnership, type ExecutionOwnership } from "./ownership";
+import { vercelTargetSchema, vercelProviderScopeHash } from "./vercel-identity";
 
 // Gross USD, integer millionths. Credits are not treated as extra budget.
 const money = z.number().int().min(0).max(1_000_000_000_000);
 const time = z.number().int().positive().max(Number.MAX_SAFE_INTEGER);
 const digest = z.string().regex(/^[a-f0-9]{64}$/);
 const owner = z.string().regex(/^[a-zA-Z0-9_-]{1,128}$/);
-const receiptId = z.string().regex(/^sb-[a-zA-Z0-9_-]{8,100}$/);
+const receiptId = z.string().regex(/^[a-zA-Z0-9_-]{1,128}$/);
 const billingMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
+const combinedAuthoritySchema = z.object({
+  format: z.literal("combined-runner-budget-v1"),
+  target: vercelTargetSchema,
+  providerScopeHash: digest,
+  limitMicroUsd: z.literal(100_000_000),
+  qualificationLimitMicroUsd: money.max(10_000_000),
+  // Gross obligations, including tax. Included credits do not create headroom.
+  planExpenseMicroUsd: money,
+  planExpenseEvidenceHash: digest,
+  legacyCarryMicroUsd: money,
+  legacyCarryEvidenceHash: digest,
+  legacyCarryState: z.literal("RESERVED_UNRECONCILED"),
+  legacyCoverage: z.literal("BOUNDED_COMPLETE"),
+  otherExternalExposureMicroUsd: money,
+  externalExposureEvidenceHash: digest,
+}).strict();
 const authoritySchema = z
   .object({
     workspace: z.literal("hunpeo97"),
@@ -21,14 +38,32 @@ const authoritySchema = z
     billingMonth,
     verifiedAtMs: time,
     expiresAtMs: time,
-    totalUsageLimitMicroUsd: money.max(80_000_000),
-    netSpendLimitMicroUsd: money.max(80_000_000),
-    ledgerLimitMicroUsd: money.max(80_000_000),
+    totalUsageLimitMicroUsd: money.max(100_000_000),
+    netSpendLimitMicroUsd: money.max(100_000_000),
+    ledgerLimitMicroUsd: money.max(100_000_000),
     // Conservatively include untracked/shared-provider usage; never subtract credits.
     untrackedUsageMicroUsd: money,
+    combined: combinedAuthoritySchema.optional(),
   })
-  .strict();
+  .strict().superRefine((a, ctx) => {
+    if (!a.combined) {
+      if (Math.max(a.totalUsageLimitMicroUsd, a.netSpendLimitMicroUsd, a.ledgerLimitMicroUsd) > 80_000_000)
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: "COMBINED_AUTHORITY_REQUIRED" });
+      return;
+    }
+    const external = a.combined.planExpenseMicroUsd + a.combined.legacyCarryMicroUsd + a.combined.otherExternalExposureMicroUsd;
+    if (!Number.isSafeInteger(external) || external !== a.untrackedUsageMicroUsd)
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "COMBINED_EXTERNAL_OBLIGATION_MISMATCH" });
+    if (a.combined.providerScopeHash !== vercelProviderScopeHash(a.combined.target))
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "COMBINED_PROVIDER_SCOPE_MISMATCH" });
+  });
 export type BudgetAuthority = z.infer<typeof authoritySchema>;
+export function requireBudgetProviderScope(authority: BudgetAuthority, scopeHash: string | undefined) {
+  if (scopeHash !== undefined && authority.combined?.providerScopeHash !== scopeHash)
+    throw Error("BUDGET_PROVIDER_SCOPE_MISMATCH");
+  if (scopeHash === undefined && authority.combined !== undefined)
+    throw Error("BUDGET_PROVIDER_SCOPE_MISMATCH");
+}
 const monthSchema = z
   .object({
     month: billingMonth,
@@ -63,6 +98,7 @@ const reservationSchema = z
     changedAtMs: time,
     authorityRevision: digest,
     providerId: receiptId.optional(),
+    providerScopeHash: digest.optional(),
     finalCostMicroUsd: money.optional(),
     settlementEvidenceHash: digest.optional(),
     settlementKind: z.enum(["CREATED_FINAL", "NOT_CREATED_FINAL"]).optional(),
@@ -87,6 +123,7 @@ const reservationSchema = z
       r.state === "RECEIPTED" ||
       (settled && r.settlementKind === "CREATED_FINAL");
     if (
+      (r.providerId !== undefined && r.providerScopeHash === undefined && !/^sb-[a-zA-Z0-9_-]{8,100}$/.test(r.providerId)) ||
       !validDate ||
       r.changedAtMs < r.createdAtMs ||
       (validDate &&
@@ -109,11 +146,13 @@ export function reservationFingerprint(r: ExecutionOwnership & {
   month: string;
   createdAtMs: number;
   amountMicroUsd: number;
+  providerScopeHash?:string;
 }) {
   const coordinationOwner = coordinationOwnerSchema.parse(r.coordinationOwner);
   const identity = [r.payloadHash, r.binding, r.month, r.createdAtMs, r.amountMicroUsd];
   // Preserve exact legacy five-element bytes; new ownership is bound only when present.
   if (coordinationOwner !== undefined) identity.push(coordinationOwner);
+  if(r.providerScopeHash!==undefined)identity.push(digest.parse(r.providerScopeHash));
   return hash(
     JSON.stringify(identity),
   );
@@ -252,7 +291,7 @@ export class ExecutionMoneyLedger {
     return this.db.doc(`executionBudgetMonths/${month}`);
   }
   private authorityRef() {
-    return this.db.doc("executionBudgetAuthority/modal-main");
+    return this.db.doc("executionBudgetAuthority/runner-main");
   }
   async reserve(job: ExecutionJob, amountMicroUsd: number) {
     requireStandaloneOwnership(job);

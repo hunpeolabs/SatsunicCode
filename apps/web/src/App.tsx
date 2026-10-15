@@ -1,8 +1,12 @@
+import SeoHead from "./components/SeoHead";
+import DiscoveryGuide, { DiscoveryOverview } from "./seo/DiscoveryContent";
+import { LoadingRegion, LoadingState } from "./components/LoadingRegion";
 import AnalyticsController from "./components/AnalyticsController";
 import AnalyticsConsent from "./components/AnalyticsConsent";
 import { ToastProvider } from "./hooks/useToastNotice";
 import OneTapController from "./components/OneTapController";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy as reactLazy, Suspense, useEffect, useState } from "react";
+import { createRouteLoading, useRouteLoading } from "./components/route-loading";
 import {
   createBrowserRouter,
   RouterProvider,
@@ -20,6 +24,9 @@ import Assistant from "./features/Assistant";
 import LearnerLayout from "./features/learner/LearnerLayout";
 import { SessionProvider } from "./session";
 import { LanguageProvider, useLanguage, text } from "./i18n";
+const routeChunks = createRouteLoading();
+const lazy: typeof reactLazy = (load) =>
+  reactLazy(() => routeChunks.load(router.state.location.pathname, load));
 const Companies = lazy(() => import("./features/Companies")),
   CompanyDetail = lazy(() => import("./features/CompanyDetail")),
   Salaries = lazy(() => import("./features/Salaries")),
@@ -84,6 +91,7 @@ function Pending({ type }: { type: string }) {
   );
 }
 function Shell() {
+  const routePending = useRouteLoading(router, routeChunks);
   const { t } = useLanguage();
   const [dark, setDark] = useState(() => {
     try {
@@ -94,26 +102,6 @@ function Shell() {
     }
   });
   const location = useLocation();
-  useEffect(() => {
-    if (!(
-      location.pathname.startsWith("/account") ||
-      location.pathname === "/progress" ||
-      location.pathname === "/settings"
-    ))
-      return;
-    const existing = document.querySelector<HTMLMetaElement>(
-        'meta[name="robots"]',
-      ),
-      before = existing?.content;
-    const meta = existing ?? document.createElement("meta");
-    meta.name = "robots";
-    meta.content = "noindex, nofollow";
-    if (!existing) document.head.append(meta);
-    return () => {
-      if (existing) meta.content = before ?? "";
-      else meta.remove();
-    };
-  }, [location.pathname]);
   const isStudio =
     location.pathname.startsWith("/studio") || location.pathname === "/admin";
   const isCodeWorkspace = !!matchPath(
@@ -148,110 +136,114 @@ function Shell() {
       {!isCodeWorkspace && !isStudio && (
         <SiteHeader dark={dark} onTheme={() => setDark((x) => !x)} />
       )}
-      <main id="main">
-        <Suspense
-          fallback={<p role="status">{t(text("Đang tải…", "Loading…"))}</p>}
-        >
-          <div
-            key={isLearnerRoute ? "learner" : location.pathname}
-            className={isLearnerRoute ? "learner-route" : "page-transition"}
-            data-workspace={isCodeWorkspace || undefined}
+      <LoadingRegion loading={routePending} variant="page">
+        <main id="main">
+          <Suspense
+            fallback={<LoadingState variant="page" label={t(text("Đang tải…", "Loading…"))} />}
           >
-            <Routes>
-              <Route path="/" element={<Homepage />} />
-              <Route
-                path="/roadmaps"
-                element={
-                  <>
-                    <DsaRoadmap />
-                    <PublishedCatalogLinks kind="roadmap" />
-                  </>
-                }
-              />
-              <Route path="/roadmaps/dsa" element={<DsaRoadmap />} />
-              <Route
-                path="/roadmaps/:trackSlug"
-                element={
-                  <PublishedRoute kind="roadmap" fallback={<Roadmap />} />
-                }
-              />
-              <Route
-                path="/practice"
-                element={
-                  <>
-                    <Practice />
-                    <PublishedCatalogLinks kind="challenge" />
-                  </>
-                }
-              />
-              <Route
-                path="/practice/:challengeSlug"
-                element={
-                  <PublishedRoute kind="challenge" fallback={<Practice />} />
-                }
-              />
-              <Route
-                path="/learn/:lessonSlug"
-                element={<PublishedRoute kind="lesson" fallback={<Lesson />} />}
-              />
-              <Route
-                path="/published/:versionKey"
-                element={<PublishedVersion />}
-              />
-              <Route
-                path="/studio"
-                element={
-                  <Studio dark={dark} onTheme={() => setDark((x) => !x)} />
-                }
-              />
-              <Route element={<LearnerLayout />}>
+            <div
+              key={isLearnerRoute ? "learner" : location.pathname}
+              className={isLearnerRoute ? "learner-route" : "page-transition"}
+              data-workspace={isCodeWorkspace || undefined}
+            >
+              <Routes>
+                <Route path="/" element={<Homepage />} />
                 <Route
-                  path="/settings"
+                  path="/roadmaps"
                   element={
-                    <Account dark={dark} onTheme={() => setDark((x) => !x)} />
+                    <>
+                      <DsaRoadmap />
+                      <PublishedCatalogLinks kind="roadmap" />
+                    </>
+                  }
+                />
+                <Route path="/roadmaps/dsa" element={<DsaRoadmap />} />
+                <Route
+                  path="/roadmaps/:trackSlug"
+                  element={
+                    <PublishedRoute kind="roadmap" fallback={<Roadmap />} />
                   }
                 />
                 <Route
-                  path="/account/*"
+                  path="/practice"
                   element={
-                    <Account dark={dark} onTheme={() => setDark((x) => !x)} />
+                    <>
+                      <Practice />
+                      <PublishedCatalogLinks kind="challenge" />
+                    </>
                   }
                 />
-                <Route path="/progress" element={<Progress />} />
-              </Route>
-              <Route path="/projects" element={<Projects />} />
-              <Route
-                path="/projects/:projectSlug"
-                element={<ProjectDetail />}
-              />
-              <Route path="/interview-board" element={<InterviewWorkspace />} />
-              <Route path="/org" element={<InterviewWorkspace />} />
-              <Route
-                path="/admin"
-                element={
-                  <Studio dark={dark} onTheme={() => setDark((x) => !x)} />
-                }
-              />
-              <Route path="/account/access" element={<RedeemAccess />} />
-              <Route path="/companies" element={<Companies />} />
-              <Route path="/companies/:companyId" element={<CompanyDetail />} />
-              <Route path="/salaries" element={<Salaries />} />
-              <Route
-                path="/community/contributions"
-                element={<CommunityContributions />}
-              />
-              <Route
-                path="/community/moderation"
-                element={<CommunityModeration />}
-              />
-              {[].map((x) => (
-                <Route key={x} path={`/${x}`} element={<Pending type={x} />} />
-              ))}
-              <Route path="*" element={<Pending type="404" />} />
-            </Routes>
-          </div>
-        </Suspense>
-      </main>
+                <Route
+                  path="/practice/:challengeSlug"
+                  element={
+                    <PublishedRoute kind="challenge" fallback={<Practice />} />
+                  }
+                />
+                <Route
+                  path="/learn/:lessonSlug"
+                  element={<PublishedRoute kind="lesson" fallback={<Lesson />} />}
+                />
+                <Route
+                  path="/published/:versionKey"
+                  element={<PublishedVersion />}
+                />
+                <Route
+                  path="/studio"
+                  element={
+                    <Studio dark={dark} onTheme={() => setDark((x) => !x)} />
+                  }
+                />
+                <Route element={<LearnerLayout />}>
+                  <Route
+                    path="/settings"
+                    element={
+                      <Account dark={dark} onTheme={() => setDark((x) => !x)} />
+                    }
+                  />
+                  <Route
+                    path="/account/*"
+                    element={
+                      <Account dark={dark} onTheme={() => setDark((x) => !x)} />
+                    }
+                  />
+                  <Route path="/progress" element={<Progress />} />
+                </Route>
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/guides/ai-builder/:stage" element={<DiscoveryGuide />} />
+                <Route
+                  path="/projects/:projectSlug"
+                  element={<ProjectDetail />}
+                />
+                <Route path="/interview-board" element={<InterviewWorkspace />} />
+                <Route path="/org" element={<InterviewWorkspace />} />
+                <Route
+                  path="/admin"
+                  element={
+                    <Studio dark={dark} onTheme={() => setDark((x) => !x)} />
+                  }
+                />
+                <Route path="/account/access" element={<RedeemAccess />} />
+                <Route path="/companies" element={<Companies />} />
+                <Route path="/companies/:companyId" element={<CompanyDetail />} />
+                <Route path="/salaries" element={<Salaries />} />
+                <Route
+                  path="/community/contributions"
+                  element={<CommunityContributions />}
+                />
+                <Route
+                  path="/community/moderation"
+                  element={<CommunityModeration />}
+                />
+                {[].map((x) => (
+                  <Route key={x} path={`/${x}`} element={<Pending type={x} />} />
+                ))}
+                <Route path="*" element={<Pending type="404" />} />
+              </Routes>
+              <DiscoveryOverview />
+            </div>
+          </Suspense>
+        </main>
+      </LoadingRegion>
       {!isCodeWorkspace && !isStudio && <SiteFooter />}
       {!isStudio && <AnalyticsConsent />}
       {!isCodeWorkspace && !isStudio && (
@@ -288,7 +280,7 @@ const router = createBrowserRouter([
       <LanguageProvider>
         <ToastProvider>
           <SessionProvider>
-            <Shell />
+            <SeoHead><Shell /></SeoHead>
           </SessionProvider>
         </ToastProvider>
       </LanguageProvider>

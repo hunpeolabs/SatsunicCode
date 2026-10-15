@@ -99,7 +99,7 @@ function checkedRecord(raw: unknown, expectedId: string): StudioDsaRecord {
 }
 function descriptor(input: StudioDsaInput, registration: DsaRegistrationPort): void {
   const value = registration.get(input.binding);
-  if (!sameDsaBinding(value.binding, input.binding) || value.title[input.locale] !== input.title || value.difficulty !== input.difficulty)
+  if (!sameDsaBinding(value.binding, input.binding) || value.title[input.locale].trim() !== input.title || value.difficulty !== input.difficulty)
     fail("ARTIFACT_METADATA_MISMATCH");
 }
 function complete(input: StudioDsaInput): void {

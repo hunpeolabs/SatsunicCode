@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-STUDIO-V2-PHASE1",
+  "status": "PASSED",
+  "scope": "Approved local phase1 only",
+  "reviewed_at": "2026-10-10T14:24:12.775284+00:00",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "candidate_sha256": "7c18dff0d834155c9df11f7651687bcb248b77c132b96c020947dc2f9d2b2589",
+  "reviewer": "Independent read-only studio_review agent; root verified evidence binding",
+  "repository_intelligence": {
+    "status": "READY",
+    "codegraph": "Current/healthy",
+    "cocoindex": "Current/healthy",
+    "verified_before_final_review": true
+  },
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Approved revised phase1 implemented; wider navbar governance remains phase2/3.",
+      "evidence_refs": [
+        "docs/evidence/studio-phase1-candidate.json",
+        "docs/design/studio-phase1-completion.md",
+        "docs/design/studio-phase1-content-review.md",
+        "docs/design/studio-phase1-architecture.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Current grant/track/role/expiry per request and transaction; no self-review/self-publish; private SDK access denied.",
+      "evidence_refs": [
+        "docs/evidence/studio-phase1-candidate.json",
+        "docs/design/studio-phase1-completion.md",
+        "docs/design/studio-phase1-content-review.md",
+        "docs/design/studio-phase1-architecture.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Shared schema/renderer/API types, bounded reads, strict TS, split UI modules; current26 source hashes verified.",
+      "evidence_refs": [
+        "docs/evidence/studio-phase1-candidate.json",
+        "docs/design/studio-phase1-completion.md",
+        "docs/design/studio-phase1-content-review.md",
+        "docs/design/studio-phase1-architecture.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Exact-request replay, optimistic conflicts, quota, expired/revoked grants, stale linked preview, missing dependencies, >500 unknown and history pagination verified.",
+      "evidence_refs": [
+        "docs/evidence/studio-phase1-candidate.json",
+        "docs/design/studio-phase1-completion.md",
+        "docs/design/studio-phase1-content-review.md",
+        "docs/design/studio-phase1-architecture.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Safe mapped errors, inline step focus, edits retained, router blocker, retries, error boundary and durable success readback.",
+      "evidence_refs": [
+        "docs/evidence/studio-phase1-candidate.json",
+        "docs/design/studio-phase1-completion.md",
+        "docs/design/studio-phase1-content-review.md",
+        "docs/design/studio-phase1-architecture.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Readiness assessment PASSED; production result NOT_READY. No deploy/activation/grants/provider proof. Activation/readback/rollback documented.",
+      "evidence_refs": [
+        "docs/evidence/studio-phase1-candidate.json",
+        "docs/design/studio-phase1-completion.md",
+        "docs/design/studio-phase1-content-review.md",
+        "docs/design/studio-phase1-architecture.md"
+      ]
+    },
+    "product_language": {
+      "status": "PASSED",
+      "summary": "Inventory plus rendered VI/EN desktop/mobile, keyboard and eight Human Interface principles reviewed; local scope PASSED.",
+      "evidence_refs": [
+        "docs/evidence/studio-phase1-candidate.json",
+        "docs/design/studio-phase1-completion.md",
+        "docs/design/studio-phase1-content-review.md",
+        "docs/design/studio-phase1-architecture.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Plain text/self-practice, readonly source metadata, bounded overview, later-phase administration explicit; missing broader tests/provider proof not overstated.",
+      "evidence_refs": [
+        "docs/evidence/studio-phase1-candidate.json",
+        "docs/design/studio-phase1-completion.md",
+        "docs/design/studio-phase1-content-review.md",
+        "docs/design/studio-phase1-architecture.md"
+      ]
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "status": "FIXES_REQUIRED",
+      "findings": [
+        "uncertain create duplicate risk",
+        "dirty Back loss",
+        "client-side review pagination",
+        "missing related links"
+      ],
+      "resolution": "exact create command retry, router blocker, server queue query, shared pinned links; checked integration/browser"
+    },
+    {
+      "cycle": 2,
+      "status": "FIXES_REQUIRED",
+      "findings": [
+        "auth failure hidden by loading",
+        "history limited20",
+        "preview omitted linked versions",
+        "public challenge navigation"
+      ],
+      "resolution": "auth ordering+SSR, history cursor+integration, resolved pinned preview, reader nav+browser"
+    },
+    {
+      "cycle": 3,
+      "status": "FIXES_REQUIRED",
+      "findings": [
+        "UI/schema per-node and total-link limits inconsistent"
+      ],
+      "resolution": "shared10/20 limits; boundary unit tests and picker verification"
+    },
+    {
+      "cycle": 4,
+      "status": "FIXES_REQUIRED",
+      "findings": [
+        "stale compiled import provenance",
+        "published picker using draft title"
+      ],
+      "resolution": "build/signature/full metadata readback; independent publishedTitle/index key and selected pinned labels; integration18"
+    },
+    {
+      "cycle": 5,
+      "status": "SOURCE_PASSED",
+      "findings": [],
+      "limitations": [
+        "Formal evidence review waited for READY intelligence gate"
+      ]
+    },
+    {
+      "cycle": 6,
+      "status": "PASSED",
+      "findings": [],
+      "evidence": [
+        "26 candidate hashes match",
+        "60 unit/18 integration/2 rules",
+        "typecheck/build",
+        "current screenshots/content review",
+        "READY intelligence"
+      ]
+    }
+  ],
+  "findings": [],
+  "production_status": "NOT_READY",
+  "residual_risks": [
+    "Target deploy/indexes/grants/App Check attestation and target acceptance unverified",
+    "Inherited public SPA metadata; per-article SEO not verified",
+    "Large existing Monaco/Firebase build chunks; no field performance measurement",
+    "Overview bounded to500 and source catalog metadata readonly"
+  ],
+  "limitations": [
+    "Tablet/axe/screen-reader/full Playwright suite NOT_RUN",
+    "Broader storage/database rules suite NOT_RUN",
+    "ai-agent-kit CLI absent; no runtime ledger receipt fabricated",
+    "Token usage and actual/API-equivalent cost unavailable",
+    "No PR/Jira/production action"
+  ],
+  "evidence_hashes": {
+    "docs/design/studio-phase1-content-review.md": "aadc4bd4f7fd48949e9877f8acbfd8e5e52a8d50ed3dd91193e6adb7ade12db5",
+    "docs/design/studio-phase1-content-inventory.json": "b2c15f2c5131affeadec9d481ad47822952b0c159f1eb8ed908591cf5a02c207",
+    "docs/design/studio-phase1-completion.md": "63f5a6deaadcfc212e95daad0224412a299d48823a4df69e18c623a5f0104476",
+    "docs/evidence/studio-phase1-browser.json": "be26bf1e30cb13341b8052b7eec92147359eace23d497557dd0fbc0525faf05e",
+    "docs/evidence/studio-phase1-local-checks.log": "851e97c6ee939218f5351347e3ce2e6798d1fb00b50bbbc3a382ede46809875d",
+    "docs/evidence/studio-phase1-integration.log": "9fdec481164b47e29f6882156ba29e8693e3269d0f589b0743bd15bfefa96338",
+    "docs/evidence/studio-phase1-rules.log": "fbb140fbc6df12ebe244650d286b87ff54262d7546c5be707599865f6a8af043"
+  }
+}

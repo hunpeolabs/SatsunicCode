@@ -41,7 +41,7 @@ export async function learnerQuota(tx: Transaction, uid: string) {
   return { ref, value: { minute, count: count + 1 }, now };
 }
 export const getLearnerProfile = onCall(learnerOptions, async (request) => {
-  const uid = learnerActor(request);
+  const uid = learnerActor(request, "profile-progress");
   if (request.data && Object.keys(request.data).length)
     throw new HttpsError(
       "invalid-argument",
@@ -55,7 +55,7 @@ export const getLearnerProfile = onCall(learnerOptions, async (request) => {
   );
 });
 export const changeLearnerProfile = onCall(learnerOptions, async (request) => {
-  const uid = learnerActor(request),
+  const uid = learnerActor(request, "profile-progress"),
     parsed = changeLearnerProfileRequest.safeParse(request.data);
   if (!parsed.success)
     throw new HttpsError("invalid-argument", "Invalid learning profile.");

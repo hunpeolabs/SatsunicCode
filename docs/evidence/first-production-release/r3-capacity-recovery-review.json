@@ -1,0 +1,44 @@
+{
+  "observedAt": "2026-10-14T23:47:28.901994+00:00",
+  "status": "CAPACITY_ONLY_RECOVERY_EXECUTED_READBACK_VERIFIED",
+  "sourceSealSha256": "de00078cade9cf4bacca215cdbf58f5d8acc889f9d370b8c7bec84a44eb62de4",
+  "operatorWrapperSha256": "991b7c441964be95e64ccb3fc7acd323970b2cb33209c8d9202fc2379bc69b16",
+  "reviewCycles": [
+    {
+      "cycle": 1,
+      "finding": "Intent needed durable file and directory fsync before mutation",
+      "decision": "FIX_REQUIRED"
+    },
+    {
+      "cycle": 2,
+      "decision": "SCOPED_PASS",
+      "fix": "Exclusive NOFOLLOW intent file fsync and directory fsync before recovery"
+    }
+  ],
+  "localChecks": {
+    "defaultInert": "ZERO_READS_ZERO_WRITES",
+    "bundle": "PASS_25_SEALED_INPUTS",
+    "sourceFiles": 56,
+    "syntax": "PASS"
+  },
+  "actualExecution": "EXPLICIT_HUMAN_APPROVAL_RECEIVED_EXECUTED",
+  "reason": "Automatic review requires specific production correction authorization; broad release approval insufficient.",
+  "requestedAction": {
+    "reservationId": "0113e83e-e811-4b18-acd4-ae12b2178c35",
+    "providerRead": "Exact original sandbox GET resume=false, stopped identity/resources/digest checked",
+    "writes": [
+      "executionGlobalSlots/658c1db1f4d0215cfdd826df7ed40f54e74dbf2c985ec5b36eabef218d854c28--0 state FREE with original binding/generation and stopped proof",
+      "executionQualificationCapacityRecoveries/0113e83e-e811-4b18-acd4-ae12b2178c35 audit create"
+    ],
+    "money": "Both 100000 microUSD holds, monthly/qualification budget hashes unchanged",
+    "authority": "Both flags remain FALSE; unchanged hashes verified",
+    "providerMutation": "NONE",
+    "deployment": "NONE"
+  },
+  "risk": "Incorrect identity/generation could free an occupied slot; source verifies exact stopped session and transaction binding/generation, unknown outcomes stop without retry.",
+  "qualification": "NOT_ESTABLISHED",
+  "productionReadiness": "NOT_READY",
+  "memoryCandidates": "None",
+  "approvalText": "Approved recovery R3: x\u00e1c minh sandbox \u0111\u00e3 d\u1eebng, gi\u1ea3i ph\u00f3ng slot0 v\u00e0 ghi audit, gi\u1eef nguy\u00ean 0,20 USD d\u1ef1 ph\u00f2ng v\u00e0 hai c\u1edd admission \u0111\u00f3ng. Xong ti\u1ebfp t\u1ee5c g\u1ee1 blocker \u0111\u1ec3 first release production.",
+  "readback": "r3-capacity-recovery-readback.json"
+}

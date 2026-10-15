@@ -1,0 +1,30 @@
+{
+  "routePatterns": [
+    "/",
+    "/roadmaps",
+    "/roadmaps/dsa",
+    "/roadmaps/:trackSlug",
+    "/practice",
+    "/practice/:challengeSlug",
+    "/learn/:lessonSlug",
+    "/published/:versionKey",
+    "/studio",
+    "/settings",
+    "/account/*",
+    "/progress",
+    "/projects",
+    "/projects/:projectSlug",
+    "/interview-board",
+    "/org",
+    "/admin",
+    "/account/access",
+    "/companies",
+    "/companies/:companyId",
+    "/salaries",
+    "/community/contributions",
+    "/community/moderation",
+    "*"
+  ],
+  "source": "apps/web/src/App.tsx",
+  "dynamicInstances": "NOT_ENUMERATED: requires public published-content snapshot; no production data export performed"
+}

@@ -1,0 +1,5976 @@
+{
+  "format": "feedcode-native-public-bank-registry-v1",
+  "banks": [
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "create-hello-world-function",
+        "revision": "dsa-421-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "059bfd02a79d50168eb7ba272c67eed058be7af140eadc6e6fcda9a41e71b3e8"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "b76830f5c5de8103080e0c571cdf8ac266c3ae10371bfd03051eff37f6cfdd53",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "Hello World"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "create-hello-world-function",
+        "revision": "dsa-421-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "059bfd02a79d50168eb7ba272c67eed058be7af140eadc6e6fcda9a41e71b3e8"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "0aa29360c8d66abcbcc591cc64e8015473cb70dd12dd8c2347e2bfcce239f11b",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "Hello World"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "create-hello-world-function",
+        "revision": "dsa-421-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "059bfd02a79d50168eb7ba272c67eed058be7af140eadc6e6fcda9a41e71b3e8"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "efb6052899ffb65cc30bc910deb84ae8a0d85d66bfca2e2a32c7def97238cf90",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "Hello World"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "Hello World"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "counter",
+        "revision": "dsa-422-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3481238d332e4a98f13c523f44bfeadd4a0d581df97ecee9631ee19d638aa95e"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "22d87830eb72c02a6b52b7fd50f0434db7b4915220bd387d8cddc772781310a3",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": -3
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": -2
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r2",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": -1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "counter",
+        "revision": "dsa-422-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3481238d332e4a98f13c523f44bfeadd4a0d581df97ecee9631ee19d638aa95e"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "4dcabcb2e6405c57b085056497f26424972f3eeb0aa8ec8bca3969f5adc1b972",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make-a",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "control",
+              "label": "make-b",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 8
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 9
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r2",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "counter",
+        "revision": "dsa-422-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3481238d332e4a98f13c523f44bfeadd4a0d581df97ecee9631ee19d638aa95e"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "2d4d2edf70143ca6edcbca78e25243c1e84caeb166b4331d7d4bc4e769c20819",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "counter-ii",
+        "revision": "dsa-423-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "80dd11e07cdea7b7a6ccf47d5ece3b06e2eb3cef86389ba6a386747c8f9fcde1"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "821654ded85407734ac0f49af6f3d96863221f3a83e496a5b69c65de2e54bc4a",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 6
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 5
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r2",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "counter-ii",
+        "revision": "dsa-423-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "80dd11e07cdea7b7a6ccf47d5ece3b06e2eb3cef86389ba6a386747c8f9fcde1"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "6e3e99c8b103a6a12bc92980e2a18dd7d4a2ab7ad445b8e800df919b5dd2390b",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": -3
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": -2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "counter-ii",
+        "revision": "dsa-423-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "80dd11e07cdea7b7a6ccf47d5ece3b06e2eb3cef86389ba6a386747c8f9fcde1"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "4e4b5492bccf489d429e7960a610d0339740c8d16a018226b6dee595f8617688",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 7
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 7
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "apply-transform-over-each-element-in-array",
+        "revision": "dsa-424-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "f67f9b63a6d541ea750b6171c5f0ac341f24ed9397588723b1038ea34706027a"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "9f35b33384b307b1c0a00bcf9905d63563dc68a215750f199596fcb92c7c706c",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 3
+                },
+                {
+                  "kind": "scalar",
+                  "value": 0
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 3
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 5
+                },
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ],
+              "ordinal": 1,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 4
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "scalar",
+                    "value": 3
+                  },
+                  {
+                    "kind": "scalar",
+                    "value": 4
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "apply-transform-over-each-element-in-array",
+        "revision": "dsa-424-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "f67f9b63a6d541ea750b6171c5f0ac341f24ed9397588723b1038ea34706027a"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "34643d2ad214bf0a8ef9e4e05bd212b7198e1fe3ed28c94666e716ea76392e61",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": []
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "apply-transform-over-each-element-in-array",
+        "revision": "dsa-424-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "f67f9b63a6d541ea750b6171c5f0ac341f24ed9397588723b1038ea34706027a"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "858e56fb3cfaf3169e0212a2a607de5fe3159d8493226663ef2b1cce672422bf",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 7
+                },
+                {
+                  "kind": "scalar",
+                  "value": 0
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "ref",
+                "handle": "box"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "ref",
+                    "handle": "box"
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "filter-elements-from-array",
+        "revision": "dsa-425-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0c34ad856365d9eeb6036f40f0c66d3bb1a2ca7d0e73fbb50d79a0625ea8a0a4"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "f0bbad80a98be53bdd0cb0dbba7f2a6b4377561c16120b2cb14785b07207443d",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 4
+                },
+                {
+                  "kind": "scalar",
+                  "value": 0
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 0
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 7
+                },
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ],
+              "ordinal": 1,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 1
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 9
+                },
+                {
+                  "kind": "scalar",
+                  "value": 2
+                }
+              ],
+              "ordinal": 2,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 2,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 0
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "scalar",
+                    "value": 7
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "filter-elements-from-array",
+        "revision": "dsa-425-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0c34ad856365d9eeb6036f40f0c66d3bb1a2ca7d0e73fbb50d79a0625ea8a0a4"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "7450bb85b25ff89e3e2a0993517ff86a1ddc8ae20040968353395e827a8e1fdb",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 1
+                },
+                {
+                  "kind": "scalar",
+                  "value": 0
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "array",
+                "items": []
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 2
+                },
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ],
+              "ordinal": 1,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "array",
+                "items": []
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "scalar",
+                    "value": 1
+                  },
+                  {
+                    "kind": "scalar",
+                    "value": 2
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "filter-elements-from-array",
+        "revision": "dsa-425-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0c34ad856365d9eeb6036f40f0c66d3bb1a2ca7d0e73fbb50d79a0625ea8a0a4"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "9493a247a2793ffacfa97aa833115859b6e1030d04191a424c3196908c3ffb11",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 1
+                },
+                {
+                  "kind": "scalar",
+                  "value": 0
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 2
+                },
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ],
+              "ordinal": 1,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": []
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-reduce-transformation",
+        "revision": "dsa-426-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "738f5df5f9c2af19566151fa9e871e5e8ad069a54af536a2f74790e497059ee7"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "0057ea8c65fb15ba873923df72f01b61d139ed05227bd60590d2ba9d385230fb",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 10
+                },
+                {
+                  "kind": "scalar",
+                  "value": 2
+                },
+                {
+                  "kind": "scalar",
+                  "value": 0
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 12
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 12
+                },
+                {
+                  "kind": "scalar",
+                  "value": 4
+                },
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ],
+              "ordinal": 1,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 17
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 17
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-reduce-transformation",
+        "revision": "dsa-426-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "738f5df5f9c2af19566151fa9e871e5e8ad069a54af536a2f74790e497059ee7"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "0772f916465d77faae0d5f562451e41635528e8f823585df77bff015f2f124ed",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "ref",
+                "handle": "seed"
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-reduce-transformation",
+        "revision": "dsa-426-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "738f5df5f9c2af19566151fa9e871e5e8ad069a54af536a2f74790e497059ee7"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "fd4697c38a93346b30a4fe98ac4928a324e29781caa8f8deb044005d766ac26d",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 1
+                },
+                {
+                  "kind": "scalar",
+                  "value": 3
+                },
+                {
+                  "kind": "scalar",
+                  "value": 0
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 3
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 3
+                },
+                {
+                  "kind": "scalar",
+                  "value": 5
+                },
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ],
+              "ordinal": 1,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 15
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 15
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "function-composition",
+        "revision": "dsa-427-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "aec35aa3ddbaa264eff729a7f65c659927f93f279e4039c3d3b4f9cafa8b7007"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "876f7b6fa4f558f8afe4885cd7d117d4457a98a53c5114bd7abd5305b875c40f",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "double",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 4
+                }
+              ],
+              "ordinal": 0,
+              "time": 0
+            },
+            {
+              "tag": "callback-result",
+              "label": "double",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 8
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "add",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 8
+                }
+              ],
+              "ordinal": 0,
+              "time": 0
+            },
+            {
+              "tag": "callback-result",
+              "label": "add",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 11
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 11
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "function-composition",
+        "revision": "dsa-427-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "aec35aa3ddbaa264eff729a7f65c659927f93f279e4039c3d3b4f9cafa8b7007"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "7de2ddd6f190dd67dc649367069f41cdf897489bc2213efbaa4a498d08f04a57",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "ref",
+                "handle": "box"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "function-composition",
+        "revision": "dsa-427-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "aec35aa3ddbaa264eff729a7f65c659927f93f279e4039c3d3b4f9cafa8b7007"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "9ae6287b89f56038ad65d543b09436e9b64f9d7cb0906ac5cc804f76403c040e",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": -6
+                }
+              ],
+              "ordinal": 0,
+              "time": 0
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 6
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "allow-one-function-call",
+        "revision": "dsa-428-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8d29c6a0c275577e4b4ba3039f6142fa153a949cba01d51c1ed65920fedd4173"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "5ea200faa3650cdd550692918852aba85334894dc5845b106897f20fb7bfb4d8",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 2
+                },
+                {
+                  "kind": "scalar",
+                  "value": 6
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 8
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 8
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "allow-one-function-call",
+        "revision": "dsa-428-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8d29c6a0c275577e4b4ba3039f6142fa153a949cba01d51c1ed65920fedd4173"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "b378ea7af182729d8a5ac7dad96fc56d7a143ddc35a2fdfe572084e099ad27a4",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "throw",
+              "value": {
+                "kind": "ref",
+                "handle": "e"
+              }
+            },
+            {
+              "tag": "throw",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "ref",
+                "handle": "e"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "allow-one-function-call",
+        "revision": "dsa-428-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8d29c6a0c275577e4b4ba3039f6142fa153a949cba01d51c1ed65920fedd4173"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "4f460577157de6ac31306903156e7a5ca7660095d0e0c5e79199d399ed5acc23",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "memoize",
+        "revision": "dsa-429-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3689114b94a0880c68972af79bcdea58228c3aecd46a7f97b67f5d04d9fd8d02"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "6de6864e4d2b0eea7b5b9719304be17e25c12eaed8d23400fc6a5eed4d8b2595",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": "number"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "number"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": "1"
+                }
+              ],
+              "ordinal": 1,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": "string"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "string"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r2",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "number"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "memoize",
+        "revision": "dsa-429-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3689114b94a0880c68972af79bcdea58228c3aecd46a7f97b67f5d04d9fd8d02"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "7855640db4c5398591d32ebf45e1c7935dc09fce2b725bd819f81176d30cde93",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 3
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "object",
+                "entries": [
+                  [
+                    "n",
+                    {
+                      "kind": "scalar",
+                      "value": 3
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "object",
+                "entries": [
+                  [
+                    "n",
+                    {
+                      "kind": "scalar",
+                      "value": 3
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "ref",
+                "handle": "a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "memoize",
+        "revision": "dsa-429-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "3689114b94a0880c68972af79bcdea58228c3aecd46a7f97b67f5d04d9fd8d02"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "96dabacf0e75743d0311aaf9d1ea86ecc979dcbf74d826715d6bf14b689cab67",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": null
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "throw",
+              "value": {
+                "kind": "ref",
+                "handle": "e"
+              }
+            },
+            {
+              "tag": "throw",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "ref",
+                "handle": "e"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": null
+                }
+              ],
+              "ordinal": 1,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 0,
+              "outcome": "throw",
+              "value": {
+                "kind": "ref",
+                "handle": "e"
+              }
+            },
+            {
+              "tag": "throw",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "ref",
+                "handle": "e"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "curry",
+        "revision": "dsa-430-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "58d4fac1c6a10d48dfd1f61b35d96edd9da775bdbb1068f349a7d0896abe7442"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "fd7754b2139ffebe72c4f47b4f435991391a8dc4e1efcbf1b38db30a6a3b471c",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "control",
+              "label": "prefix",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 2
+                },
+                {
+                  "kind": "scalar",
+                  "value": 4
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 6
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 6
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 2
+                },
+                {
+                  "kind": "scalar",
+                  "value": 7
+                }
+              ],
+              "ordinal": 1,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 9
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 9
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "curry",
+        "revision": "dsa-430-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "58d4fac1c6a10d48dfd1f61b35d96edd9da775bdbb1068f349a7d0896abe7442"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "8d76c0ca5f2cc63843a47bdcf2add626fa644ffb52b63a7b37e508e59a13ab6c",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 0
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "curry",
+        "revision": "dsa-430-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "58d4fac1c6a10d48dfd1f61b35d96edd9da775bdbb1068f349a7d0896abe7442"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "da49a6dfa8899027f46e0a45ac4f87f08176f3a9f1a814ee6091a207da29cf18",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "control",
+              "label": "empty-a",
+              "phase": "call",
+              "kind": "callable"
+            },
+            {
+              "tag": "control",
+              "label": "prefix",
+              "phase": "call",
+              "kind": "callable"
+            },
+            {
+              "tag": "control",
+              "label": "empty-b",
+              "phase": "call",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 3
+                },
+                {
+                  "kind": "scalar",
+                  "value": 5
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": 8
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "sleep",
+        "revision": "dsa-431-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "73bcef2c0e3ad8556e526a58c90f6455aa7bfbb82d4d6bfe2aa1d72feb49223e"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "5012252838966afd9d22a81f5ab523c2bf72f1c93c95f5a7d0df0bb8bf139ac4",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "p",
+              "phase": "setup",
+              "kind": "promise"
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "pending",
+              "time": 0
+            },
+            {
+              "tag": "check",
+              "label": "pending-at3",
+              "value": true
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "fulfilled",
+              "time": 4,
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "sleep",
+        "revision": "dsa-431-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "73bcef2c0e3ad8556e526a58c90f6455aa7bfbb82d4d6bfe2aa1d72feb49223e"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "b7289581c83524110356c8c1e1543c8206c2135d8906aaa2c57460e6731f2f15",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "p",
+              "phase": "setup",
+              "kind": "promise"
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "pending",
+              "time": 0
+            },
+            {
+              "tag": "check",
+              "label": "initial-pending",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "microtask-pending",
+              "value": true
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "fulfilled",
+              "time": 0,
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "sleep",
+        "revision": "dsa-431-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "73bcef2c0e3ad8556e526a58c90f6455aa7bfbb82d4d6bfe2aa1d72feb49223e"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "2c49d953f01e35d6b7fee975c57a79e29c1f3eff92b0c8f384bb7fd16d002ee6",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "p",
+              "phase": "setup",
+              "kind": "promise"
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "pending",
+              "time": 0
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "fulfilled",
+              "time": 8,
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "promise-time-limit",
+        "revision": "dsa-432-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "5b9707075b1f9726a6704b9e164ec69fc38b4abbf4666b40725e1667af88e6e0"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "3ceb5da47a307eaab7a8706b7d8fdb58caa57787d65348315a3e6a257642c999",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "promise"
+            },
+            {
+              "tag": "control",
+              "label": "p",
+              "phase": "call",
+              "kind": "promise"
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "pending",
+              "time": 0
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "fulfilled",
+              "time": 4,
+              "value": {
+                "kind": "scalar",
+                "value": 7
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "promise-time-limit",
+        "revision": "dsa-432-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "5b9707075b1f9726a6704b9e164ec69fc38b4abbf4666b40725e1667af88e6e0"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "963ec5c08ccc6bf8221e68c1715f71ef5b4a05f25e06595acb455467364317be",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "promise"
+            },
+            {
+              "tag": "control",
+              "label": "p",
+              "phase": "call",
+              "kind": "promise"
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "pending",
+              "time": 0
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "rejected",
+              "time": 5,
+              "value": {
+                "kind": "scalar",
+                "value": "Time Limit Exceeded"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "promise-time-limit",
+        "revision": "dsa-432-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "5b9707075b1f9726a6704b9e164ec69fc38b4abbf4666b40725e1667af88e6e0"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "45d5865dd53d0f61d1c76a68e00012769dcaa2f1fec470cded0f78da8d7fb9cd",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "promise"
+            },
+            {
+              "tag": "control",
+              "label": "p",
+              "phase": "call",
+              "kind": "promise"
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "pending",
+              "time": 0
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "fulfilled",
+              "time": 0,
+              "value": {
+                "kind": "scalar",
+                "value": 9
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "promise-pool",
+        "revision": "dsa-433-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "e24aee9da6ac05e6592fa919876ff19305e00fd0d4b7749eb6c0e2e0588cc53c"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "f4e372c79c41ec08c876e69d1817bae77dc5138ca103e04a346f5cc89248c2a2",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "callback",
+              "label": "t0",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "t0",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "promise"
+            },
+            {
+              "tag": "callback",
+              "label": "t1",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "t1",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "promise"
+            },
+            {
+              "tag": "control",
+              "label": "p",
+              "phase": "call",
+              "kind": "promise"
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "pending",
+              "time": 0
+            },
+            {
+              "tag": "callback",
+              "label": "t2",
+              "args": [],
+              "ordinal": 0,
+              "time": 3,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "t2",
+              "ordinal": 0,
+              "time": 3,
+              "outcome": "promise"
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "fulfilled",
+              "time": 9,
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "scalar",
+                    "value": 10
+                  },
+                  {
+                    "kind": "scalar",
+                    "value": 11
+                  },
+                  {
+                    "kind": "scalar",
+                    "value": 12
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "promise-pool",
+        "revision": "dsa-433-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "e24aee9da6ac05e6592fa919876ff19305e00fd0d4b7749eb6c0e2e0588cc53c"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "2f78d1d21856d7a3f92f6125955f255e4755daadbe32ca14f5593def7d3457aa",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "callback",
+              "label": "t0",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "t0",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "promise"
+            },
+            {
+              "tag": "callback",
+              "label": "t1",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "t1",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "promise"
+            },
+            {
+              "tag": "control",
+              "label": "p",
+              "phase": "call",
+              "kind": "promise"
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "pending",
+              "time": 0
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "rejected",
+              "time": 2,
+              "value": {
+                "kind": "ref",
+                "handle": "e"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "promise-pool",
+        "revision": "dsa-433-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "e24aee9da6ac05e6592fa919876ff19305e00fd0d4b7749eb6c0e2e0588cc53c"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "eb36663be9951b291efdd3f96d6650e5c5301fbf1135a7f00fcc05302247b429",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "p",
+              "phase": "call",
+              "kind": "promise"
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "pending",
+              "time": 0
+            },
+            {
+              "tag": "promise",
+              "label": "p",
+              "state": "fulfilled",
+              "time": 0,
+              "value": {
+                "kind": "array",
+                "items": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "cache-with-time-limit",
+        "revision": "dsa-434-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a69d2776dc712753f5e3284f12a762e93cc6a695e92905af2cede063a5087e31"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "93513454eb4989283c55a192e7496db65168073c77034d655fe4246aa0e293fa",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "new-c",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": false
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 8
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r2",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": -1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "cache-with-time-limit",
+        "revision": "dsa-434-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a69d2776dc712753f5e3284f12a762e93cc6a695e92905af2cede063a5087e31"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "780cffea44e76c00c3c53c0901c497081a3050851396b558fcb0e9e2ed50269d",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "new-c",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": false
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "cache-with-time-limit",
+        "revision": "dsa-434-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a69d2776dc712753f5e3284f12a762e93cc6a695e92905af2cede063a5087e31"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "8f00ffffa635f9556a2d371f401ecfb4c32261fb6baf6f5599cc062ee969392f",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "new-c",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "return",
+              "label": "initial-set",
+              "phase": "setup",
+              "value": {
+                "kind": "scalar",
+                "value": false
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "debounce",
+        "revision": "dsa-435-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "d30e12ae1b906babae1288a8296788d4ef802b1be734ee23170747a8e185a257"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "fbc691d8be17ea363c282f374bb719838d11c19a728e590d2801404a96e36155",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 2
+                }
+              ],
+              "ordinal": 0,
+              "time": 7,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 7,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "debounce",
+        "revision": "dsa-435-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "d30e12ae1b906babae1288a8296788d4ef802b1be734ee23170747a8e185a257"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "752fb65f7dd26dc4d80b1cad7580b55d28dba1f4d1aff23093c4da45e9d8149e",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 3,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 3,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 1,
+              "time": 6,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 6,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "debounce",
+        "revision": "dsa-435-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "d30e12ae1b906babae1288a8296788d4ef802b1be734ee23170747a8e185a257"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "2064818eed8f778c3dec2be7f5fabcb65cd55beaeb72415c8d7e287e3c880fab",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "check",
+              "label": "initial-zero",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "microtask-zero",
+              "value": true
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "throttle",
+        "revision": "dsa-436-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "852f45d618d02c53739e2ccc968e031c4599d9738d48d288147977e27cba94c1"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "7f1eade0187ce92f0eb456bb53990af78bf938b442c49e30d3636363412e83ef",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r2",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 3
+                }
+              ],
+              "ordinal": 1,
+              "time": 5,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 5,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "throttle",
+        "revision": "dsa-436-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "852f45d618d02c53739e2ccc968e031c4599d9738d48d288147977e27cba94c1"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "266b2eb869836d6d5a7ae358855eda477543e86d46a4ae37fbd01c269c3a6a47",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 1,
+              "time": 4,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 4,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r2",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 2,
+              "time": 8,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 2,
+              "time": 8,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "throttle",
+        "revision": "dsa-436-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "852f45d618d02c53739e2ccc968e031c4599d9738d48d288147977e27cba94c1"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "00c7e6796bc5ff193c169225058140e0a909097856c16fe8e2258b02b71a46a9",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "callable"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 1,
+              "time": 7,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 7,
+              "outcome": "return",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "json-deep-equal",
+        "revision": "dsa-437-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "6b479c786ca5d1d663aeedc10c0379329502634bac7b8c75aaa4a0c354deb4d2"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "f8f814c03a58d5e4bb6c024d2ba949a4327d465acc5273b695e855ff7c13502f",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": true
+              }
+            },
+            {
+              "tag": "check",
+              "label": "left-unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "right-unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "json-deep-equal",
+        "revision": "dsa-437-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "6b479c786ca5d1d663aeedc10c0379329502634bac7b8c75aaa4a0c354deb4d2"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "04cca919fa4d7bae92aaa4e56cc6bac74fc94a122f6534c1f51f61fccb900e9b",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": false
+              }
+            },
+            {
+              "tag": "check",
+              "label": "left-unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "right-unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "json-deep-equal",
+        "revision": "dsa-437-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "6b479c786ca5d1d663aeedc10c0379329502634bac7b8c75aaa4a0c354deb4d2"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "d673aeb5f3cea61d9e28e25d03e8f8ec0673e38f607247756f3244d400528f20",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": false
+              }
+            },
+            {
+              "tag": "check",
+              "label": "left-unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "right-unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "convert-object-to-json-string",
+        "revision": "dsa-438-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "4ae0ce4df53fdf84be32f98cc2fba3043f723c24350cd12f90c0eb7a36fc34ae"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "7ee1dbc6f3ffa3d9bec0eb8855e5870fe1abc9873a308a6017367fba90d969cd",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "{\"z\":2,\"a\":1}"
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "convert-object-to-json-string",
+        "revision": "dsa-438-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "4ae0ce4df53fdf84be32f98cc2fba3043f723c24350cd12f90c0eb7a36fc34ae"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "bcd61fd9ed6ab36042721b5fb23f96f666dabdfba462788306aa31be779b2524",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "[false,null,3]"
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "convert-object-to-json-string",
+        "revision": "dsa-438-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "4ae0ce4df53fdf84be32f98cc2fba3043f723c24350cd12f90c0eb7a36fc34ae"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "4f48fccdf54ea6328e5b84597ca7bd095c000f65ee4786c2b67e27dec20efb72",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "\"\\n\""
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-of-objects-to-matrix",
+        "revision": "dsa-439-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9fe0fad491c87854e78387ec89eb978c0b70f0ab4dc33968a18b562407f5f5e0"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "b54bf0e603e90ae47f3279043935743185e0fdb9d4b8fc86568d02610284c2aa",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "scalar",
+                        "value": "Z.x"
+                      },
+                      {
+                        "kind": "scalar",
+                        "value": "_"
+                      },
+                      {
+                        "kind": "scalar",
+                        "value": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "scalar",
+                        "value": 4
+                      },
+                      {
+                        "kind": "scalar",
+                        "value": 2
+                      },
+                      {
+                        "kind": "scalar",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "scalar",
+                        "value": ""
+                      },
+                      {
+                        "kind": "scalar",
+                        "value": ""
+                      },
+                      {
+                        "kind": "scalar",
+                        "value": 3
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-of-objects-to-matrix",
+        "revision": "dsa-439-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9fe0fad491c87854e78387ec89eb978c0b70f0ab4dc33968a18b562407f5f5e0"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "3713844c3b21a1d764d6b6c887363e8d1edc7f187eb48581123fd378ee08c556",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "array",
+                    "items": []
+                  },
+                  {
+                    "kind": "array",
+                    "items": []
+                  },
+                  {
+                    "kind": "array",
+                    "items": []
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-of-objects-to-matrix",
+        "revision": "dsa-439-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9fe0fad491c87854e78387ec89eb978c0b70f0ab4dc33968a18b562407f5f5e0"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "0ec8841e9606842617a653703975c168b6c1bc454d296a00ea8cbd74dd4869ed",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "scalar",
+                        "value": "a"
+                      },
+                      {
+                        "kind": "scalar",
+                        "value": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "scalar",
+                        "value": ""
+                      },
+                      {
+                        "kind": "scalar",
+                        "value": ""
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "scalar",
+                        "value": ""
+                      },
+                      {
+                        "kind": "scalar",
+                        "value": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "differences-between-two-objects",
+        "revision": "dsa-440-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "245b3b0ab9f821eca11750125b0045b32a6a6b008be5969e92e8e54bb5e5d62f"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "209ea54c70636af1dd7e80b9652290d7bf8db70a820575afb689f328a195fb62",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "object",
+                "entries": [
+                  [
+                    "a",
+                    {
+                      "kind": "array",
+                      "items": [
+                        {
+                          "kind": "scalar",
+                          "value": 2
+                        },
+                        {
+                          "kind": "scalar",
+                          "value": 7
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "left-unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "right-unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "differences-between-two-objects",
+        "revision": "dsa-440-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "245b3b0ab9f821eca11750125b0045b32a6a6b008be5969e92e8e54bb5e5d62f"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "20a45bd27e9dbd205ff990bb69ba18f04365eeab0db8d18d2e59b8ddab018c6b",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "object",
+                "entries": [
+                  [
+                    "1",
+                    {
+                      "kind": "array",
+                      "items": [
+                        {
+                          "kind": "scalar",
+                          "value": 2
+                        },
+                        {
+                          "kind": "scalar",
+                          "value": 4
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "left-unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "right-unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "differences-between-two-objects",
+        "revision": "dsa-440-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "245b3b0ab9f821eca11750125b0045b32a6a6b008be5969e92e8e54bb5e5d62f"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "d7b399f16892e213aff19cfa65076fe13c3437f5cb30721ce5c6593dce727db5",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "scalar",
+                    "value": null
+                  },
+                  {
+                    "kind": "array",
+                    "items": []
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "left-unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "right-unchanged",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "chunk-array",
+        "revision": "dsa-441-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "ac659dcba51ee00bb84e8cce1a0fb101ebd5af9b996bd0c301f51315ac54823f"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "c3b36bc669b0f548b67bfb666a516d6cc418d7d97e4242b5510c60ba5f419c58",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "scalar",
+                        "value": 2
+                      },
+                      {
+                        "kind": "scalar",
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "scalar",
+                        "value": 6
+                      },
+                      {
+                        "kind": "scalar",
+                        "value": 8
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "scalar",
+                        "value": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "chunk-array",
+        "revision": "dsa-441-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "ac659dcba51ee00bb84e8cce1a0fb101ebd5af9b996bd0c301f51315ac54823f"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "188fda81ce77f32b46c456801651bccfc7ec8b5365e0d6c1a0e855fa1f3cb9ad",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": []
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "chunk-array",
+        "revision": "dsa-441-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "ac659dcba51ee00bb84e8cce1a0fb101ebd5af9b996bd0c301f51315ac54823f"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "5c7daf82dcf86fef72acd1c27f43bf6360a222e4daa5bce8b22cf73cb1870bd8",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "array",
+                    "items": [
+                      {
+                        "kind": "ref",
+                        "handle": "box"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "flatten-deeply-nested-array",
+        "revision": "dsa-442-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9eb6f7738a97f6706925682e2563757a7e5426af76d715911f5375419f2dc1a8"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "542f508140c45b33feb335a5fb20bffa513cbded9b7efa1cb8c27605acc672d6",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "scalar",
+                    "value": 1
+                  },
+                  {
+                    "kind": "scalar",
+                    "value": 2
+                  },
+                  {
+                    "kind": "ref",
+                    "handle": "inner"
+                  },
+                  {
+                    "kind": "scalar",
+                    "value": 4
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "flatten-deeply-nested-array",
+        "revision": "dsa-442-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9eb6f7738a97f6706925682e2563757a7e5426af76d715911f5375419f2dc1a8"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "05a95e2baa16fa6e5055c05c3d601712510b09f0672ad18b962528ca9784d9ee",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "ref",
+                    "handle": "i0"
+                  },
+                  {
+                    "kind": "ref",
+                    "handle": "i1"
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "flatten-deeply-nested-array",
+        "revision": "dsa-442-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "9eb6f7738a97f6706925682e2563757a7e5426af76d715911f5375419f2dc1a8"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "64e1d5ef18222461190064404ebadea2df160ae7b8109e0a9d8181786abe0725",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "ref",
+                    "handle": "box"
+                  },
+                  {
+                    "kind": "scalar",
+                    "value": 2
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "fresh",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-prototype-last",
+        "revision": "dsa-443-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8072c1d7e424479cc2b76bd769ed7263d05d740ba621489675abe33fbe81329e"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "ef3dcf5e9a874a6067b7c6cb07b29fa8befe40390285bc1b299dca25c5bb108b",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "install",
+              "phase": "setup",
+              "kind": "discard"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 0
+              }
+            },
+            {
+              "tag": "descriptor",
+              "label": "prototype",
+              "exists": true,
+              "enumerable": false,
+              "configurable": true,
+              "writable": true
+            },
+            {
+              "tag": "check",
+              "label": "only-named-prototype",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-prototype-last",
+        "revision": "dsa-443-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8072c1d7e424479cc2b76bd769ed7263d05d740ba621489675abe33fbe81329e"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "cd9137fe4d4600d3facc258014fcc2d2d351a84a956b5a7d4dcd3d58acb056d0",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "install",
+              "phase": "setup",
+              "kind": "discard"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": -1
+              }
+            },
+            {
+              "tag": "descriptor",
+              "label": "prototype",
+              "exists": true,
+              "enumerable": false,
+              "configurable": true,
+              "writable": true
+            },
+            {
+              "tag": "check",
+              "label": "only-named-prototype",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-prototype-last",
+        "revision": "dsa-443-v2",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "8072c1d7e424479cc2b76bd769ed7263d05d740ba621489675abe33fbe81329e"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "edb7844c5227358ef6e63057c0645040ca62b67e575330f7f924b5907e7b82d5",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "install",
+              "phase": "setup",
+              "kind": "discard"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "descriptor",
+              "label": "prototype",
+              "exists": true,
+              "enumerable": false,
+              "configurable": true,
+              "writable": true
+            },
+            {
+              "tag": "check",
+              "label": "only-named-prototype",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "group-by",
+        "revision": "dsa-444-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "97cb4137010a3a4ca5c53558cb04fc133d8ec1d0a64c8e67a9198fb792a9d27d"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "267d8ff1195a43dd8d4782e035d70a32620db98c1557e6c9e4d088ff89531f26",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "install",
+              "phase": "setup",
+              "kind": "discard"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 2
+                },
+                {
+                  "kind": "scalar",
+                  "value": 0
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": "0"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 3
+                },
+                {
+                  "kind": "scalar",
+                  "value": 1
+                }
+              ],
+              "ordinal": 1,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 1,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": "1"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 4
+                },
+                {
+                  "kind": "scalar",
+                  "value": 2
+                }
+              ],
+              "ordinal": 2,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 2,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": "0"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "object",
+                "entries": [
+                  [
+                    "0",
+                    {
+                      "kind": "array",
+                      "items": [
+                        {
+                          "kind": "scalar",
+                          "value": 2
+                        },
+                        {
+                          "kind": "scalar",
+                          "value": 4
+                        }
+                      ]
+                    }
+                  ],
+                  [
+                    "1",
+                    {
+                      "kind": "array",
+                      "items": [
+                        {
+                          "kind": "scalar",
+                          "value": 3
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "null-proto",
+              "value": true
+            },
+            {
+              "tag": "descriptor",
+              "label": "prototype",
+              "exists": true,
+              "enumerable": false,
+              "configurable": true,
+              "writable": true
+            },
+            {
+              "tag": "check",
+              "label": "only-named-prototype",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "group-by",
+        "revision": "dsa-444-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "97cb4137010a3a4ca5c53558cb04fc133d8ec1d0a64c8e67a9198fb792a9d27d"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "181ed5d056d5d73be8efea270f9e98d5e7f6fd46ac6f40bc660b62ac4bd5b27b",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "install",
+              "phase": "setup",
+              "kind": "discard"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "ref",
+                  "handle": "box"
+                },
+                {
+                  "kind": "scalar",
+                  "value": 0
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": "__proto__"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "object",
+                "entries": [
+                  [
+                    "__proto__",
+                    {
+                      "kind": "array",
+                      "items": [
+                        {
+                          "kind": "ref",
+                          "handle": "box"
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "null-proto",
+              "value": true
+            },
+            {
+              "tag": "descriptor",
+              "label": "prototype",
+              "exists": true,
+              "enumerable": false,
+              "configurable": true,
+              "writable": true
+            },
+            {
+              "tag": "check",
+              "label": "only-named-prototype",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "group-by",
+        "revision": "dsa-444-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "97cb4137010a3a4ca5c53558cb04fc133d8ec1d0a64c8e67a9198fb792a9d27d"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "a83a05c2df6e8dddb55a07ed9bc8490b4943e254880a889a1cd225ccb61159ef",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "install",
+              "phase": "setup",
+              "kind": "discard"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "object",
+                "entries": []
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "check",
+              "label": "null-proto",
+              "value": true
+            },
+            {
+              "tag": "descriptor",
+              "label": "prototype",
+              "exists": true,
+              "enumerable": false,
+              "configurable": true,
+              "writable": true
+            },
+            {
+              "tag": "check",
+              "label": "only-named-prototype",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "check-if-object-instance-of-class",
+        "revision": "dsa-445-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "897f3ab561b2a9cc641a0251057401c06d66ed3c0418cc1be3056601b234b09f"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "7828e931e6dfd46692152d030b10d0816bac8f11bad5b3379945a97e3d1fa148",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "check-if-object-instance-of-class",
+        "revision": "dsa-445-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "897f3ab561b2a9cc641a0251057401c06d66ed3c0418cc1be3056601b234b09f"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "bed909e9f273bc448349bf3d25eeea03f4572b0ce7f0c33feda469765c61a633",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "check-if-object-instance-of-class",
+        "revision": "dsa-445-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "897f3ab561b2a9cc641a0251057401c06d66ed3c0418cc1be3056601b234b09f"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "bcf6afeedc43413f148cdaf54a858c2037ff3d4e9576ba3a942c764778db52e0",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "call-function-with-custom-context",
+        "revision": "dsa-446-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "966828734ba2ceb5ded7df54fcb214d0d066b71955e4bed21411ee88d8114865"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "4871d3de6badbd0c7981d95e34c95d5fc298da8f9b586f05db53687ba1386758",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "install",
+              "phase": "setup",
+              "kind": "discard"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "ref",
+                "handle": "box"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "ref",
+                "handle": "box"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "ref",
+                "handle": "box"
+              }
+            },
+            {
+              "tag": "check",
+              "label": "unchanged",
+              "value": true
+            },
+            {
+              "tag": "descriptor",
+              "label": "prototype",
+              "exists": true,
+              "enumerable": false,
+              "configurable": true,
+              "writable": true
+            },
+            {
+              "tag": "check",
+              "label": "only-named-prototype",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "call-function-with-custom-context",
+        "revision": "dsa-446-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "966828734ba2ceb5ded7df54fcb214d0d066b71955e4bed21411ee88d8114865"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "bb78587bbc49c16410db5dbf6a2b8ec2c095545934b59bf0d08d38fa405b52b1",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "install",
+              "phase": "setup",
+              "kind": "discard"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "scalar",
+                "value": null
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": null
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": null
+              }
+            },
+            {
+              "tag": "descriptor",
+              "label": "prototype",
+              "exists": true,
+              "enumerable": false,
+              "configurable": true,
+              "writable": true
+            },
+            {
+              "tag": "check",
+              "label": "only-named-prototype",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "call-function-with-custom-context",
+        "revision": "dsa-446-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "966828734ba2ceb5ded7df54fcb214d0d066b71955e4bed21411ee88d8114865"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "bec38f1c15286d21ae3150d22f51f372ffbe90221cee714f6af7d0bb43302bac",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "install",
+              "phase": "setup",
+              "kind": "discard"
+            },
+            {
+              "tag": "callback",
+              "label": "fn",
+              "args": [
+                {
+                  "kind": "scalar",
+                  "value": 1
+                },
+                {
+                  "kind": "scalar",
+                  "value": 2
+                }
+              ],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "scalar",
+                "value": 7
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "fn",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "throw",
+              "value": {
+                "kind": "ref",
+                "handle": "e"
+              }
+            },
+            {
+              "tag": "throw",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "ref",
+                "handle": "e"
+              }
+            },
+            {
+              "tag": "descriptor",
+              "label": "prototype",
+              "exists": true,
+              "enumerable": false,
+              "configurable": true,
+              "writable": true
+            },
+            {
+              "tag": "check",
+              "label": "only-named-prototype",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "event-emitter",
+        "revision": "dsa-447-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "fd7da391af81949c62e5e2a02c68dbfa7d7f69b405596932e42301f5671bc049"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "cd27e87cc42bb55e8b89867fc9f668c0ed4826cb3c04ee738b6686c26dc2037f",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "new-em",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "control",
+              "label": "subscription-a",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "control",
+              "label": "subscription-b",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "check",
+              "label": "distinct-subscriptions",
+              "value": true
+            },
+            {
+              "tag": "control",
+              "label": "remove",
+              "phase": "call",
+              "kind": "discard"
+            },
+            {
+              "tag": "callback",
+              "label": "listener-a",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "listener-a",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": "shared"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "scalar",
+                    "value": "shared"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "event-emitter",
+        "revision": "dsa-447-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "fd7da391af81949c62e5e2a02c68dbfa7d7f69b405596932e42301f5671bc049"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "21c60e5542d344ce972008c393400c3fc20ff25d69f99de9142210637f383db6",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "new-em",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "control",
+              "label": "subscription-a",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "control",
+              "label": "subscription-b",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "check",
+              "label": "distinct-subscriptions",
+              "value": true
+            },
+            {
+              "tag": "callback",
+              "label": "listener-a",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "control",
+              "label": "added-c",
+              "phase": "call",
+              "kind": "object"
+            },
+            {
+              "tag": "callback-result",
+              "label": "listener-a",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": "A"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "listener-b",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "listener-b",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": "B"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "scalar",
+                    "value": "A"
+                  },
+                  {
+                    "kind": "scalar",
+                    "value": "B"
+                  }
+                ]
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "listener-a",
+              "args": [],
+              "ordinal": 1,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "listener-a",
+              "ordinal": 1,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": "A"
+              }
+            },
+            {
+              "tag": "callback",
+              "label": "listener-c",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "listener-c",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "return",
+              "value": {
+                "kind": "scalar",
+                "value": "C"
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "array",
+                "items": [
+                  {
+                    "kind": "scalar",
+                    "value": "A"
+                  },
+                  {
+                    "kind": "scalar",
+                    "value": "C"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "event-emitter",
+        "revision": "dsa-447-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "fd7da391af81949c62e5e2a02c68dbfa7d7f69b405596932e42301f5671bc049"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "7dabd537c0c68254671b61770a45a39f67774397f94dbc325b0e5598648bbe88",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "new-em",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "control",
+              "label": "subscription-a",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "control",
+              "label": "subscription-b",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "check",
+              "label": "distinct-subscriptions",
+              "value": true
+            },
+            {
+              "tag": "callback",
+              "label": "listener-a",
+              "args": [],
+              "ordinal": 0,
+              "time": 0,
+              "receiver": {
+                "kind": "undefined"
+              }
+            },
+            {
+              "tag": "callback-result",
+              "label": "listener-a",
+              "ordinal": 0,
+              "time": 0,
+              "outcome": "throw",
+              "value": {
+                "kind": "ref",
+                "handle": "e"
+              }
+            },
+            {
+              "tag": "throw",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "ref",
+                "handle": "e"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-wrapper",
+        "revision": "dsa-448-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a5910796864935d6e68caad40ad4360b40ec6aa705591887ba939d3f0a4a2406"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "4f8ec10080a0275f586f931682f454716815f30dfdd9522ad9efa5f514fcc94e",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "new-a",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 5
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "[2,-1,4]"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-wrapper",
+        "revision": "dsa-448-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a5910796864935d6e68caad40ad4360b40ec6aa705591887ba939d3f0a4a2406"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "541685a3ca7731bed7b784a3c354def7d38f73ad743edd8e99ed66f3136541af",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "new-a",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 0
+              }
+            },
+            {
+              "tag": "return",
+              "label": "r1",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": "[]"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "array-wrapper",
+        "revision": "dsa-448-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "a5910796864935d6e68caad40ad4360b40ec6aa705591887ba939d3f0a4a2406"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "ed38e15722cf888966cab4183479aec08016a14f9f0a61d4b823a434046fa9f9",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "new-a",
+              "phase": "setup",
+              "kind": "object"
+            },
+            {
+              "tag": "return",
+              "label": "r0",
+              "phase": "call",
+              "value": {
+                "kind": "scalar",
+                "value": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "generate-fibonacci-sequence",
+        "revision": "dsa-449-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0df009afcf926028a61a948528ce85169a51a496ae86fb4ce0112a2020c55fb9"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "bfba97fdbd7f84bb75f227079f5ee7b9f61efc143cc1e3cbd92cad0550ffd3be",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "iterator"
+            },
+            {
+              "tag": "iterator",
+              "label": "r0",
+              "value": {
+                "kind": "scalar",
+                "value": 0
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r1",
+              "value": {
+                "kind": "scalar",
+                "value": 1
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r2",
+              "value": {
+                "kind": "scalar",
+                "value": 1
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r3",
+              "value": {
+                "kind": "scalar",
+                "value": 2
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r4",
+              "value": {
+                "kind": "scalar",
+                "value": 3
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r5",
+              "value": {
+                "kind": "scalar",
+                "value": 5
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r6",
+              "value": {
+                "kind": "scalar",
+                "value": 8
+              },
+              "done": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "generate-fibonacci-sequence",
+        "revision": "dsa-449-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0df009afcf926028a61a948528ce85169a51a496ae86fb4ce0112a2020c55fb9"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "87a13336a9507259b3714ae500d6e6d5dd4ae15a81e76d0d86a09ae7f1ce966b",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make-a",
+              "phase": "setup",
+              "kind": "iterator"
+            },
+            {
+              "tag": "control",
+              "label": "make-b",
+              "phase": "setup",
+              "kind": "iterator"
+            },
+            {
+              "tag": "iterator",
+              "label": "r0",
+              "value": {
+                "kind": "scalar",
+                "value": 0
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r1",
+              "value": {
+                "kind": "scalar",
+                "value": 1
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r2",
+              "value": {
+                "kind": "scalar",
+                "value": 0
+              },
+              "done": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "generate-fibonacci-sequence",
+        "revision": "dsa-449-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "0df009afcf926028a61a948528ce85169a51a496ae86fb4ce0112a2020c55fb9"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "5f948f4815107cff496909ccdef7a01a697291e9126bde8ebbc0311507dc96fa",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "iterator"
+            },
+            {
+              "tag": "iterator",
+              "label": "r0",
+              "value": {
+                "kind": "scalar",
+                "value": "stop"
+              },
+              "done": true
+            },
+            {
+              "tag": "iterator",
+              "label": "r1",
+              "value": {
+                "kind": "undefined"
+              },
+              "done": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "nested-array-generator",
+        "revision": "dsa-450-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "953ea4dc237e7316d80fbf4cbf53a19f3a1a0736518c81e9d75ce74434a5c7f6"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 0,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "3f5e36ad9ee9ca56fe55403a280f313276c4149e5950ed543426792b960ead97",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "iterator"
+            },
+            {
+              "tag": "iterator",
+              "label": "r0",
+              "value": {
+                "kind": "scalar",
+                "value": 1
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r1",
+              "value": {
+                "kind": "scalar",
+                "value": 2
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r2",
+              "value": {
+                "kind": "scalar",
+                "value": 3
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r3",
+              "value": {
+                "kind": "scalar",
+                "value": 4
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r4",
+              "value": {
+                "kind": "undefined"
+              },
+              "done": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "nested-array-generator",
+        "revision": "dsa-450-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "953ea4dc237e7316d80fbf4cbf53a19f3a1a0736518c81e9d75ce74434a5c7f6"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 1,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "21cca52170337b706e757475223ada058bf2a731c94d26c02023ecf22a54ee70",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "iterator"
+            },
+            {
+              "tag": "iterator",
+              "label": "r0",
+              "value": {
+                "kind": "scalar",
+                "value": 1
+              },
+              "done": false
+            },
+            {
+              "tag": "iterator",
+              "label": "r1",
+              "value": {
+                "kind": "scalar",
+                "value": 9
+              },
+              "done": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "dsa-native-bank-v1",
+      "binding": {
+        "slug": "nested-array-generator",
+        "revision": "dsa-450-v1",
+        "interface": "js-semantics-v1",
+        "hashFormat": "dsa-public-artifact-v1",
+        "publicArtifactHash": "953ea4dc237e7316d80fbf4cbf53a19f3a1a0736518c81e9d75ce74434a5c7f6"
+      },
+      "mode": "run",
+      "publicExampleOrdinal": 2,
+      "comparison": "native-trace-v1",
+      "comparisonRevision": "native-comparison-v1",
+      "programHash": "5432a8797449ef3975e015d2007975df6b5a1ce6fc3483b2efa4ad57ff80d30d",
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "expected": [
+            {
+              "tag": "control",
+              "label": "make",
+              "phase": "setup",
+              "kind": "iterator"
+            },
+            {
+              "tag": "iterator",
+              "label": "r0",
+              "value": {
+                "kind": "undefined"
+              },
+              "done": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

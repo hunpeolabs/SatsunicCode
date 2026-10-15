@@ -1,0 +1,114 @@
+{
+  "format": "feedcode-bootstrap-probe-review-v1",
+  "recordedAt": "2026-10-15T01:23:43.742411+00:00",
+  "sourceSealHash": "da76ac8253bd7c3ea1ce934aee4fa67bab152d7c2b93b72a27930da4958560f5",
+  "sourceInputs": 30,
+  "sourceDrift": [],
+  "scopedReview": "PASSED_LOCAL_SOURCE_ONLY",
+  "aggregateReleaseReview": "BLOCKED",
+  "humanApprovalSha256": "b31dca93e9f624814fc4aac0d7fde3598fa20d4dd0d302b40d4645810f0c22f8",
+  "planSha256": "79bb90d3ac5cbb31ba7f849433279fa97522b145123fb9b2f6cc74d29e4c8b5b",
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "FIX_REQUIRED",
+      "findings": [
+        "Canonical profile helper used by derive and session record; no raw JSON-order hash.",
+        "Added explicit membership/controller booleans and fixed cgroup failure categories.",
+        "Partial cgroup cleanup requires fd creation witness and exact dev/inode; EEXIST/foreign inode untouched.",
+        "Use narrow .d.ts raw-asset typing instead of error suppression; sixth type-only file.",
+        "Add real transport timer/AbortSignal hanging GET test, not only late-response tick."
+      ]
+    },
+    {
+      "cycle": 2,
+      "decision": "PASSED_LOCAL_SOURCE_ONLY",
+      "findings": [],
+      "tests": {
+        "typescriptSdkSynthetic": {
+          "passed": 76,
+          "failed": 0
+        },
+        "pythonOwnedMetadata": {
+          "passed": 13,
+          "failed": 0
+        }
+      },
+      "checks": {
+        "rootNoEmit": "PASSED",
+        "functionsNoEmit": "PASSED",
+        "cliSyntax": "PASSED",
+        "cliSafeDefault": "PASSED_NO_IO",
+        "actualCliDeriveCanonicalIdentity": "PASSED_NO_IO"
+      },
+      "reviewed": [
+        "direct human approved one-case scope",
+        "exact one-use pinned approval fence and prior held amount guard",
+        "fixed owned ASCII source and immutable diagnostic profile/command/purpose",
+        "root/credential guard and no learner/input/child/network in probe",
+        "bounded package/cgroup metadata only",
+        "exact partial empty cgroup cleanup and fail closed uncertain ownership",
+        "one CREATE/START/STOP and no hidden retry transport",
+        "4 actual command GET/file bounds and absolute read cutoff",
+        "SDK response echo cap131072 versus root result4096",
+        "nonce command/profile source association and strict UID/result schema",
+        "STOP ACK capacity-only release and full hold retention",
+        "no production imports/image/SDK/command change",
+        "sanitized operator evidence prechecks and no raw errors/source/token"
+      ]
+    },
+    {
+      "cycle": 3,
+      "decision": "FIX_REQUIRED",
+      "finding": "Final CI audit requires verified command binding hashes in sanitized result, not only expected profile in private packet."
+    },
+    {
+      "cycle": 4,
+      "decision": "PASSED_LOCAL_SOURCE_ONLY",
+      "findingFixed": "Result retains profileHash/purposeHash/commandBodyHash and last successfully verified selected commandReceiptHash; no args/source/raw response or extra IO.",
+      "currentAffectedTests": {
+        "passed": 22,
+        "failed": 0
+      },
+      "rootNoEmit": "PASSED",
+      "functionsNoEmit": "PASSED",
+      "previous76TestSeal": "25527de9a5b789ac1acf659e585801c05a9c0286c8c89f2e20196b4cd9c08586",
+      "unchangedPythonTests": 13
+    },
+    {
+      "cycle": 5,
+      "decision": "FIX_REQUIRED",
+      "finding": "GET counter must normalize omitted/lowercase method accepted by transport; uppercase-only check can undercount."
+    },
+    {
+      "cycle": 6,
+      "decision": "PASSED_LOCAL_SOURCE_ONLY",
+      "findingFixed": "Single run-wide actual IO counter normalizes method before network, shared across routes, failed IO counted; one-shot transport still denies SDK resends.",
+      "tests": {
+        "freshAffectedSdkAndCounterPassed": 24,
+        "failed": 0
+      },
+      "rootNoEmit": "PASSED",
+      "functionsNoEmit": "PASSED",
+      "networkProof": "Omitted/lowercase/uppercase GET through actual pinned transport, four underlying calls, fifth denied across new routes, no counter reset."
+    }
+  ],
+  "newCollection": {
+    "path": "executionQualificationBootstrapApprovals/<fixedHumanReceiptSha256>",
+    "purpose": "create-only one-use diagnostic approval fence, before budget reserve/CREATE",
+    "binding": [
+      "caseId",
+      "purposeHash",
+      "sourceSealHash",
+      "profileHash"
+    ],
+    "replay": "REFUSE_ALL_INVOCATIONS_ONCE_EXISTS",
+    "financialCorrection": false
+  },
+  "note": "Sequential in-memory transactions and synthetic HTTP do not establish live Firestore/provider behavior; CI must review exact frozen copy and actual headroom before the one approved job.",
+  "productionReadiness": "NOT_READY",
+  "backendPaidCalls": 0,
+  "agentTokenUsage": "Unavailable",
+  "actualBilledCost": "Unavailable",
+  "memoryCandidates": "None"
+}

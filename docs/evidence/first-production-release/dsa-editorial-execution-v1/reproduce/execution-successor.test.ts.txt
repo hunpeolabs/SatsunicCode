@@ -1,0 +1,48 @@
+import { it, expect } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/vitest/dist/index.js';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { studioDsaInput, studioDsaCommand } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/packages/domain/src/studio-dsa';
+import { getServerDsaPublicRegistry } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/functions/src/execution/public-registry';
+import { planStudioDsaChange } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/functions/src/studio-dsa';
+const root='/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/';
+const m=JSON.parse(readFileSync(root+'docs/evidence/first-production-release/dsa-editorial-execution-v1/manifest.json','utf8'));
+it('validates 900 locale inputs, 450 real registry bindings, hashes and 3600 unique commands',()=>{
+ expect(m.records).toHaveLength(900);expect(m.actions).toHaveLength(3600);
+ for(const [path,hash] of Object.entries(m.sourceHashes)) expect(createHash('sha256').update(readFileSync(root+path)).digest('hex')).toBe(hash);
+ const registry=getServerDsaPublicRegistry().registration;
+ for(const record of m.records){const input=studioDsaInput.parse(record.input);const d=registry.get(input.binding);expect(d.title[input.locale].trim()).toBe(input.title);expect(d.difficulty).toBe(input.difficulty);expect(record.rightsStatus).toBe('HUMAN_APPROVED_FOR_PUBLICATION');}
+ expect(new Set(m.records.map((r:any)=>r.id)).size).toBe(900);
+ expect(new Set(m.records.map((r:any)=>r.input.binding.revision)).size).toBe(450);
+ expect(new Set(m.actions.map((a:any)=>studioDsaCommand.parse(a.command).requestId)).size).toBe(3600);
+});
+it('simulates all 3600 commands and exact replays through unchanged planner without network or real identity',async()=>{
+ const data=new Map<string,any>();const read={async get(path:string){return data.has(path)?structuredClone(data.get(path)):undefined;}};
+ const registry=getServerDsaPublicRegistry().registration;const start=Date.UTC(2026,9,14,19,20);
+ for(const [i,action] of m.actions.entries()){
+  const isAuthor=action.actorRole==='author-editor';
+  const context={uid:isAuthor?'offline-synthetic-author':'offline-synthetic-reviewer',access:{active:true,roles:isAuthor?['editor']:['reviewer','publisher'],tracks:['dsa'],expiresAtMs:start+86400000},now:start+i*1000,command:action.command};
+  const p=await planStudioDsaChange(read,context,registry);expect(p.result.revision).toBe(action.expectedResultRevision);
+  for(const w of p.writes){if(w.op==='delete')data.delete(w.path);else if(w.op==='increment'){const old=data.get(w.path);data.set(w.path,{...w.value,[w.field]:(old?.[w.field]??0)+w.amount});}else{if(w.op==='create')expect(data.has(w.path)).toBe(false);data.set(w.path,structuredClone(w.value));}}
+  const replay=await planStudioDsaChange(read,context,registry);expect(replay.writes).toEqual([]);expect(replay.result).toEqual(p.result);
+ }
+ for(const r of m.records){expect(data.get('studioContent/'+r.id).revision).toBe(4);expect(data.get('publicStudioVersions/'+r.id+'--4').input).toEqual(r.input);expect(data.get('publicDsaBindings/'+r.input.slug).promotionRevision).toBe(1);}
+ expect([...data.keys()].filter(k=>k.startsWith('studioReceipts/'))).toHaveLength(3600);
+},120000);
+
+it('preserves reviewed input semantics, identities, source closure and closed evidence while rotating input-bound request IDs',()=>{
+ const old=JSON.parse(readFileSync(root+'docs/evidence/first-production-release/dsa-editorial-manifest/manifest.json','utf8'));
+ const seal=JSON.parse(readFileSync(root+'docs/evidence/first-production-release/dsa-editorial-manifest/source-seal.json','utf8'));
+ const closed=JSON.parse(readFileSync(root+'docs/evidence/first-production-release/dsa-editorial-manifest/review-packet-hashes.json','utf8'));
+ expect(createHash('sha256').update(readFileSync(root+'docs/evidence/first-production-release/dsa-editorial-manifest/manifest.json')).digest('hex')).toBe('a1768d0519cca4c5fdd2210a05535e8f02dfcbdfeff1578ad55bc5a5fc0f371b');
+ for(const [p,h] of Object.entries(seal.files))expect(createHash('sha256').update(readFileSync(root+p)).digest('hex')).toBe(h);
+ for(const [p,h] of Object.entries(closed))expect(createHash('sha256').update(readFileSync(root+'docs/evidence/first-production-release/dsa-editorial-manifest/'+p)).digest('hex')).toBe(h);
+ expect(m.actorMapping).toEqual(old.actorMapping);expect(m.sourceHashes).toEqual(old.sourceHashes);
+ for(let i=0;i<900;i++){
+  const a=m.records[i],b=old.records[i];expect(a.id).toBe(b.id);expect(a.source).toEqual(b.source);expect(a.dependencyDecision).toEqual(b.dependencyDecision);
+  expect({...a.input,rights:b.input.rights}).toEqual(b.input);expect(a.input.rights).not.toBe(b.input.rights);
+ }
+ for(let i=0;i<3600;i++){
+  const a=m.actions[i],b=old.actions[i];expect(a.actorRole).toBe(b.actorRole);expect(a.sequence).toBe(b.sequence);expect(a.expectedResultRevision).toBe(b.expectedResultRevision);expect(a.command.requestId).not.toBe(b.command.requestId);
+  const restored={...a.command,requestId:b.command.requestId};if(a.command.action==='save')restored.input={...a.command.input,rights:b.command.input.rights};expect(restored).toEqual(b.command);
+ }
+});

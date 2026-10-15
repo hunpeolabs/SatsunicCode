@@ -22,7 +22,7 @@ AI Builder đi qua track/content hiện có; không tự bịa route `/ai-builde
 
 ### State và dữ liệu
 
-Firebase session là nguồn actor; SessionProvider remount subtree theo UID để clear state khi đổi account. Public reader dùng lang=vi/en hợp lệ trong query để chọn phiên bản nội dung, fallback về UI locale qua usePublicationLocale; catalog list vẫn dùng UI locale trong query. Đây là lựa chọn ngôn ngữ nội dung, không phải quyền truy cập. Domain state không được đồng nhất với trạng thái giao diện. Public projection đọc trực tiếp có Rules; Studio API dùng httpsCallable wrapper. Error code mapping giữ trường hợp unauthenticated, permission-denied, aborted, already-exists, unavailable, resource-exhausted và not-found.
+Firebase session là nguồn actor; SessionProvider remount subtree theo UID để clear state khi đổi account. Public reader dùng lang=vi/en hợp lệ trong query để chọn phiên bản nội dung, fallback về UI locale qua usePublicationLocale; catalog list vẫn dùng UI locale trong query. Đây là lựa chọn ngôn ngữ nội dung, không phải quyền truy cập. Domain state không được đồng nhất với trạng thái giao diện. Generic public projection đọc trực tiếp có Rules; DSA V1 published reader dùng getPublishedDsaV1 coherent transaction/registry và versioned callable port. Studio API dùng httpsCallable wrapper. Có local reader code không chứng minh actual direct-route Firebase/BrowserRouter E2E đã pass. Error code mapping giữ trường hợp unauthenticated, permission-denied, aborted, already-exists, unavailable, resource-exhausted và not-found.
 
 ### Editor và recovery
 

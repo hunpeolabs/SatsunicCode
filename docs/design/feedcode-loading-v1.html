@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Feedcode — loading theo container</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f2f7f5;
+        --muted: #a8bdb5;
+        --line: #2b403b;
+        --surface: #111e20;
+        --bg: #0c1517;
+        --accent: #65e7c2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          13px/1.5 Inter,
+          ui-sans-serif,
+          system-ui,
+          sans-serif;
+      }
+      iframe {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      iframe.page-loading {
+        filter: blur(4px);
+      }
+      .loading-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        background: color-mix(in srgb, var(--bg) 26%, transparent);
+        pointer-events: none;
+      }
+      .loading-capsule {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px 22px;
+        min-width: 126px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink);
+        font:
+          500 var(--fc-demo-load-font, 13px)/1.5 Inter,
+          ui-sans-serif,
+          system-ui,
+          sans-serif;
+      }
+      .loading-track {
+        width: 64px;
+        height: 2px;
+        overflow: hidden;
+        border-radius: 2px;
+        background: color-mix(in srgb, var(--accent) 18%, transparent);
+      }
+      .loading-track::after {
+        content: "";
+        display: block;
+        width: 24px;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--accent);
+        animation: feedcode-load 1300ms ease-in-out infinite;
+      }
+      @keyframes feedcode-load {
+        from {
+          transform: translateX(-24px);
+        }
+        to {
+          transform: translateX(64px);
+        }
+      }
+      .quiet .loading-track::after {
+        animation: none;
+        transform: translateX(20px);
+      }
+      .controls {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: max-content;
+        max-width: calc(100% - 24px);
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      .controls strong {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--muted);
+        padding: 0 8px;
+      }
+      button {
+        font: inherit;
+        min-height: 44px;
+        padding: 9px 12px;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button:hover {
+        background: color-mix(in srgb, var(--accent) 8%, transparent);
+      }
+      button[aria-pressed="true"] {
+        border-color: var(--line);
+        color: var(--accent);
+      }
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 600px) {
+        .controls {
+          bottom: 12px;
+        }
+        .controls strong {
+          width: 100%;
+          text-align: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loading-track::after {
+          animation: none;
+          transform: translateX(20px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <iframe src="/" title="Website Feedcode hiện có"></iframe>
+    <div id="page-layer" class="loading-layer" hidden>
+      <div class="loading-capsule" role="status">
+        <span class="loading-track" aria-hidden="true"></span
+        ><span class="loading-label">Đang tải…</span>
+      </div>
+    </div>
+    <nav class="controls" aria-label="Mô phỏng loading">
+      <strong id="preview-label">Mẫu loading</strong
+      ><button id="page" aria-pressed="false">Page</button
+      ><button id="component" aria-pressed="false">Component</button
+      ><button id="stop">Dừng</button
+      ><button id="reduced" aria-pressed="false">Giảm chuyển động</button
+      ><button id="locale" aria-label="Xem bản tiếng Anh">EN</button>
+    </nav>
+    <p class="sr-only" id="preview-state" role="status"></p>
+    <script>
+      // Design proxy only: no application source, request or preference changes.
+      const frame = document.querySelector("iframe"),
+        pageLayer = document.getElementById("page-layer"),
+        stateLabel = document.getElementById("preview-state"),
+        params = new URLSearchParams(location.search);
+      let locale = params.get("lang") === "en" ? "en" : "vi",
+        desiredScope = params.get("scope") === "page" ? "page" : "component";
+      let activeScope = "",
+        currentTarget,
+        childState = [],
+        componentLayer,
+        observer,
+        quietTimer;
+      let reduced = params.get("motion") === "reduce",
+        longWait = false,
+        notice = "waiting";
+      const strings = {
+        vi: {
+          title: "Feedcode — loading theo container",
+          loading: "Đang tải…",
+          preview: "Mẫu loading",
+          stop: "Dừng",
+          stopLabel: "Dừng mô phỏng",
+          reduced: "Giảm chuyển động",
+          locale: "Xem bản tiếng Anh",
+          frame: "Website Feedcode hiện có",
+          controls: "Mô phỏng loading",
+          waiting: "Chờ giao diện hiện có để xem mẫu loading.",
+          unavailable: "Chưa có component mẫu trên trang này.",
+        },
+        en: {
+          title: "Feedcode — container loading preview",
+          loading: "Loading…",
+          preview: "Loading preview",
+          stop: "Stop",
+          stopLabel: "Stop preview",
+          reduced: "Reduced motion",
+          locale: "View Vietnamese version",
+          frame: "Existing Feedcode website",
+          controls: "Loading preview controls",
+          waiting: "Waiting for the existing interface to preview loading.",
+          unavailable: "The preview component is not present on this page.",
+        },
+      };
+      const componentCss = `
+.fc-preview-loading-parent {position:relative;isolation:isolate}
+.fc-preview-loading-content {filter:blur(4px);pointer-events:none}
+.fc-preview-loading-layer {position:absolute;inset:0;z-index:5;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--bg) 26%,transparent);pointer-events:none}
+.fc-preview-loading-capsule {display:flex;align-items:center;flex-direction:column;gap:12px;padding:18px 22px;min-width:126px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:500 var(--fc-demo-load-font,13px)/1.5 Inter,ui-sans-serif,system-ui,sans-serif}
+.fc-preview-loading-track {width:64px;height:2px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.fc-preview-loading-track::after {content:"";display:block;width:24px;height:100%;border-radius:inherit;background:var(--accent);animation:fc-preview-load 1300ms ease-in-out infinite}
+@keyframes fc-preview-load {from {transform:translateX(-24px)} to {transform:translateX(64px)}}
+.fc-preview-quiet .fc-preview-loading-track::after {animation:none;transform:translateX(20px)}
+@media(prefers-reduced-motion:reduce) {.fc-preview-loading-track::after {animation:none;transform:translateX(20px)}}`;
+      function translate() {
+        const w = strings[locale];
+        document.documentElement.lang = locale;
+        document.title = w.title;
+        frame.title = w.frame;
+        document
+          .querySelector(".controls")
+          .setAttribute("aria-label", w.controls);
+        document.getElementById("preview-label").textContent = w.preview;
+        document.getElementById("stop").textContent = w.stop;
+        document.getElementById("stop").setAttribute("aria-label", w.stopLabel);
+        document.getElementById("reduced").textContent = w.reduced;
+        document.getElementById("locale").textContent =
+          locale === "vi" ? "EN" : "VI";
+        document.getElementById("locale").setAttribute("aria-label", w.locale);
+        document.querySelector(".loading-label").textContent = w.loading;
+        componentLayer
+          ?.querySelector(".fc-preview-loading-label")
+          ?.replaceChildren(w.loading);
+        if (componentLayer) componentLayer.lang = locale;
+        stateLabel.textContent = notice ? w[notice] : "";
+      }
+      function restoreComponent() {
+        componentLayer?.remove();
+        componentLayer = undefined;
+        if (currentTarget) {
+          currentTarget.classList.remove("fc-preview-loading-parent");
+        }
+        for (const { node, inert, busy } of childState) {
+          node.classList.remove("fc-preview-loading-content");
+          node.inert = inert;
+          if (busy === null) node.removeAttribute("aria-busy");
+          else node.setAttribute("aria-busy", busy);
+        }
+        childState = [];
+        currentTarget = undefined;
+      }
+      function reset() {
+        clearTimeout(quietTimer);
+        longWait = false;
+        notice = "";
+        pageLayer.hidden = true;
+        frame.classList.remove("page-loading");
+        frame.inert = false;
+        frame.removeAttribute("aria-busy");
+        restoreComponent();
+        activeScope = "";
+        document.getElementById("page").setAttribute("aria-pressed", "false");
+        document
+          .getElementById("component")
+          .setAttribute("aria-pressed", "false");
+        stateLabel.textContent = "";
+      }
+      function syncTheme() {
+        const body = frame.contentDocument?.body;
+        if (!body) return;
+        const css = getComputedStyle(body);
+        for (const key of ["ink", "muted", "line", "surface", "bg", "accent"])
+          document.documentElement.style.setProperty(
+            "--" + key,
+            css.getPropertyValue("--" + key),
+          );
+        document.documentElement.style.colorScheme =
+          body.dataset.theme === "light" ? "light" : "dark";
+      }
+      function motion(quiet = reduced || document.hidden || longWait) {
+        pageLayer.classList.toggle("quiet", quiet);
+        componentLayer?.classList.toggle("fc-preview-quiet", quiet);
+        document
+          .getElementById("reduced")
+          .setAttribute("aria-pressed", String(reduced));
+      }
+      function apply() {
+        const doc = frame.contentDocument;
+        syncTheme();
+        if (!desiredScope || !doc?.querySelector(".app")) return;
+        if (
+          activeScope === desiredScope &&
+          (activeScope === "page" || currentTarget?.isConnected)
+        )
+          return;
+        reset();
+        if (desiredScope === "page") {
+          frame.classList.add("page-loading");
+          frame.inert = true;
+          frame.setAttribute("aria-busy", "true");
+          pageLayer.hidden = false;
+        } else {
+          const target = doc.querySelector(".path-picker");
+          if (!target) {
+            notice = "unavailable";
+            stateLabel.textContent = strings[locale].unavailable;
+            return;
+          }
+          currentTarget = target;
+          target.classList.add("fc-preview-loading-parent");
+          childState = Array.from(target.children).map((node) => ({
+            node,
+            inert: node.inert,
+            busy: node.getAttribute("aria-busy"),
+          }));
+          childState.forEach(({ node }) => {
+            node.classList.add("fc-preview-loading-content");
+            node.inert = true;
+            node.setAttribute("aria-busy", "true");
+          });
+          componentLayer = doc.createElement("div");
+          componentLayer.className = "fc-preview-loading-layer";
+          componentLayer.lang = locale;
+          const capsule = doc.createElement("div");
+          capsule.className = "fc-preview-loading-capsule";
+          capsule.setAttribute("role", "status");
+          const track = doc.createElement("span");
+          track.className = "fc-preview-loading-track";
+          track.setAttribute("aria-hidden", "true");
+          const label = doc.createElement("span");
+          label.className = "fc-preview-loading-label";
+          label.textContent = strings[locale].loading;
+          capsule.append(track, label);
+          componentLayer.append(capsule);
+          target.append(componentLayer);
+        }
+        activeScope = desiredScope;
+        document
+          .getElementById(activeScope)
+          .setAttribute("aria-pressed", "true");
+        motion();
+        quietTimer = setTimeout(() => {
+          longWait = true;
+          motion();
+        }, 5000);
+      }
+      function mount() {
+        observer?.disconnect();
+        reset();
+        const doc = frame.contentDocument;
+        if (!doc?.body) return;
+        doc.documentElement.style.setProperty(
+          "--fc-demo-load-font",
+          params.get("text") === "200" ? "26px" : "13px",
+        );
+        if (!doc.getElementById("fc-preview-loading-style")) {
+          const style = doc.createElement("style");
+          style.id = "fc-preview-loading-style";
+          style.textContent = componentCss;
+          doc.head.append(style);
+        }
+        observer = new MutationObserver(() => {
+          if (activeScope === "component" && !currentTarget?.isConnected) {
+            desiredScope = "";
+            reset();
+          } else apply();
+        });
+        observer.observe(doc.body, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["data-theme"],
+        });
+        apply();
+      }
+      document.getElementById("page").onclick = () => {
+        desiredScope = "page";
+        apply();
+      };
+      document.getElementById("component").onclick = () => {
+        desiredScope = "component";
+        apply();
+      };
+      document.getElementById("stop").onclick = () => {
+        desiredScope = "";
+        reset();
+      };
+      document.getElementById("reduced").onclick = () => {
+        reduced = !reduced;
+        motion();
+      };
+      document.getElementById("locale").onclick = () => {
+        locale = locale === "vi" ? "en" : "vi";
+        translate();
+      };
+      document.addEventListener("visibilitychange", () => motion());
+      frame.addEventListener("load", mount);
+      window.addEventListener("pagehide", () => {
+        observer?.disconnect();
+        reset();
+      });
+      window.addEventListener("pageshow", () => {
+        if (frame.contentDocument?.querySelector(".app")) mount();
+      });
+      document.documentElement.style.setProperty(
+        "--fc-demo-load-font",
+        params.get("text") === "200" ? "26px" : "13px",
+      );
+      translate();
+      stateLabel.textContent = strings[locale].waiting;
+    </script>
+  </body>
+</html>

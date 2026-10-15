@@ -1,3 +1,4 @@
+import { LoadingState } from "../../components/LoadingRegion";
 import { Suspense, useState } from "react";
 import { Link } from "react-router-dom";
 import type { StudioPublication } from "../../../../../packages/domain/src/studio";
@@ -119,9 +120,7 @@ function VersionEditor({
       ) : (
         <Suspense
           fallback={
-            <p role="status">
-              {t(text("Đang tải trình soạn thảo…", "Loading editor…"))}
-            </p>
+            <LoadingState label={t(text("Đang tải trình soạn thảo…", "Loading editor…"))} />
           }
         >
           <Editor

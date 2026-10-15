@@ -1,0 +1,188 @@
+--- /private/tmp/projects-data-before.tsx	2026-10-13 21:10:48
++++ apps/web/src/studio/PublicContent.tsx	2026-10-13 21:18:16
+@@ -1,5 +1,6 @@
+ import { usePublicationLocale } from "./components/publication-locale";
+ import Brand from "../components/Brand";
++import { catalogRequest, catalogAccessDenied } from "./catalog-request";
+ import { ProjectWorkPanel } from "../features/Projects";
+ import { RoadmapProgress } from "./LearnerStudio";
+ import { useEffect, useRef, useState, type ReactNode } from "react";
+@@ -193,32 +194,42 @@
+   const { t, locale } = useLanguage(),
+     [items, setItems] = useState<StudioPublication[]>([]),
+     [invalid, setInvalid] = useState(false),
+-    [failed, setFailed] = useState(false),
+-    [busy, setBusy] = useState(false),
++    [failed, setFailed] = useState<"initial" | "more" | null>(null),
++    [denied, setDenied] = useState(false),
++    [busy, setBusy] = useState(true),
+     [cursor, setCursor] = useState<QueryDocumentSnapshot | null>(null),
+     [more, setMore] = useState(false),
+     [retry, setRetry] = useState(0);
+   const generation = useRef(0);
++  const queryIdentity = useRef(`${kind}:${locale}`);
+   useEffect(() => {
+     let alive = true;
+     generation.current++;
+-    setFailed(false);
++    if (queryIdentity.current !== `${kind}:${locale}`) {
++      queryIdentity.current = `${kind}:${locale}`;
++      setFailed(null);
++      setDenied(false);
++    }
+     setInvalid(false);
+     setBusy(true);
+     setItems([]);
+     setCursor(null);
+     setMore(false);
+-    void getDocsFromServer(
+-      query(
+-        collection(db, "publicStudioContent"),
+-        where("kind", "==", kind),
+-        where("locale", "==", locale),
+-        orderBy("__name__"),
+-        limit(21),
++    void catalogRequest(
++      getDocsFromServer(
++        query(
++          collection(db, "publicStudioContent"),
++          where("kind", "==", kind),
++          where("locale", "==", locale),
++          orderBy("__name__"),
++          limit(21),
++        ),
+       ),
+     )
+       .then((s) => {
+         if (alive) {
++          setFailed(null);
++          setDenied(false);
+           const page = s.docs.slice(0, 20);
+           const parsed = parseStudioPublicationPage(
+             page.map((d) => ({ id: d.id, data: d.data() })),
+@@ -231,8 +242,11 @@
+           setMore(s.size > 20);
+         }
+       })
+-      .catch(() => {
+-        if (alive) setFailed(true);
++      .catch((error: unknown) => {
++        if (alive) {
++          setFailed("initial");
++          setDenied(catalogAccessDenied(error));
++        }
+       })
+       .finally(() => {
+         if (alive) setBusy(false);
+@@ -246,19 +260,22 @@
+     if (!cursor || busy) return;
+     const currentGeneration = generation.current;
+     setBusy(true);
+-    setFailed(false);
+     try {
+-      const s = await getDocsFromServer(
+-        query(
+-          collection(db, "publicStudioContent"),
+-          where("kind", "==", kind),
+-          where("locale", "==", locale),
+-          orderBy("__name__"),
+-          startAfter(cursor),
+-          limit(21),
++      const s = await catalogRequest(
++        getDocsFromServer(
++          query(
++            collection(db, "publicStudioContent"),
++            where("kind", "==", kind),
++            where("locale", "==", locale),
++            orderBy("__name__"),
++            startAfter(cursor),
++            limit(21),
++          ),
+         ),
+       );
+       if (currentGeneration !== generation.current) return;
++      setFailed(null);
++      setDenied(false);
+       const page = s.docs.slice(0, 20);
+       const parsed = parseStudioPublicationPage(
+         page.map((d) => ({ id: d.id, data: d.data() })),
+@@ -269,13 +286,16 @@
+       setInvalid((previous) => previous || parsed.invalid);
+       setCursor(page.at(-1) ?? null);
+       setMore(s.size > 20);
+-    } catch {
+-      if (currentGeneration === generation.current) setFailed(true);
++    } catch (error: unknown) {
++      if (currentGeneration === generation.current) {
++        setFailed("more");
++        setDenied(catalogAccessDenied(error));
++      }
+     } finally {
+       if (currentGeneration === generation.current) setBusy(false);
+     }
+   }
+-  if (!items.length && !failed && !invalid && !more) return null;
++  if (!embedded && !items.length && !failed && !invalid && !more) return null;
+   return (
+     <section
+       className={
+@@ -295,6 +315,21 @@
+       ) : (
+         <h2>{t(text("Nội dung mới", "New content"))}</h2>
+       )}
++      {embedded && busy && !failed && (
++        <p role="status">{t(text("Đang tải danh sách…", "Loading list…"))}</p>
++      )}
++      {embedded && !busy && !failed && !invalid && !items.length && !more && (
++        <p role="status">
++          {t(
++            kind === "project"
++              ? text("Chưa có dự án được đăng.", "No projects published yet.")
++              : text(
++                  "Chưa có bài thực hành được đăng.",
++                  "No labs published yet.",
++                ),
++          )}
++        </p>
++      )}
+       {invalid && (
+         <p role="status">
+           {t(
+@@ -310,15 +345,24 @@
+           {t(
+             text(
+               embedded
+-                ? "Chưa tải được danh sách."
++                ? denied
++                  ? "Danh sách hiện chưa truy cập được."
++                  : "Chưa tải được danh sách."
+                 : "Chưa tải được nội dung mới.",
+               embedded
+-                ? "Could not load this list."
++                ? denied
++                  ? "This list is currently unavailable."
++                  : "Could not load this list."
+                 : "New content could not be loaded.",
+             ),
+           )}{" "}
+-          <button onClick={() => setRetry((x) => x + 1)}>
+-            {t(text("Thử lại", "Retry"))}
++          <button
++            disabled={busy}
++            onClick={() =>
++              failed === "more" ? void next() : setRetry((x) => x + 1)
++            }
++          >
++            {t(busy ? text("Đang tải…", "Loading…") : text("Thử lại", "Retry"))}
+           </button>
+         </p>
+       )}
+@@ -331,7 +375,7 @@
+           </Link>
+         ))}
+       </div>
+-      {more && (
++      {more && failed !== "more" && (
+         <button disabled={busy} onClick={() => void next()}>
+           {t(text("Xem thêm", "Show more"))}
+         </button>

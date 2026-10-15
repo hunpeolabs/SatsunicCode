@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-COMING-SOON-REUSE-v2",
+  "status": "PASSED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "All four approved groups use shared compact ComingSoon; default Interviews unchanged. 88 rendered checks plus three browser IO fixture checks passed.",
+      "evidence_refs": [
+        "docs/evidence/coming-soon-reuse-v2/candidate.json",
+        "docs/evidence/coming-soon-reuse-v2/browser.json",
+        "docs/evidence/coming-soon-reuse-v2/publication.json",
+        "docs/design/coming-soon-reuse-v2-content-review.md",
+        "docs/plans/coming-soon-reuse-v2-completion.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "No server permission, API, schema, tracking, dependency or sensitive-data changes; no unsafe DOM sink introduced.",
+      "evidence_refs": [
+        "docs/evidence/coming-soon-reuse-v2/candidate.json",
+        "docs/evidence/coming-soon-reuse-v2/browser.json",
+        "docs/evidence/coming-soon-reuse-v2/publication.json",
+        "docs/design/coming-soon-reuse-v2-content-review.md",
+        "docs/plans/coming-soon-reuse-v2-completion.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Strict compiler/build pass; optional panel variant uses h2 and theme tokens; unconditional hooks preserved; six-file task delta reviewed.",
+      "evidence_refs": [
+        "docs/evidence/coming-soon-reuse-v2/candidate.json",
+        "docs/evidence/coming-soon-reuse-v2/browser.json",
+        "docs/evidence/coming-soon-reuse-v2/publication.json",
+        "docs/design/coming-soon-reuse-v2-content-review.md",
+        "docs/plans/coming-soon-reuse-v2-completion.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Published valid/missing/error paths verified through browser-only IO fixtures; DSA no-results, question/editor/authored solution and submission sign-in remain real states.",
+      "evidence_refs": [
+        "docs/evidence/coming-soon-reuse-v2/candidate.json",
+        "docs/evidence/coming-soon-reuse-v2/browser.json",
+        "docs/evidence/coming-soon-reuse-v2/publication.json",
+        "docs/design/coming-soon-reuse-v2-content-review.md",
+        "docs/plans/coming-soon-reuse-v2-completion.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Existing retry/login/error controls retained. No new request, timer, listener, mutation or cleanup obligation.",
+      "evidence_refs": [
+        "docs/evidence/coming-soon-reuse-v2/candidate.json",
+        "docs/evidence/coming-soon-reuse-v2/browser.json",
+        "docs/evidence/coming-soon-reuse-v2/publication.json",
+        "docs/design/coming-soon-reuse-v2-content-review.md",
+        "docs/plans/coming-soon-reuse-v2-completion.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Reviewed local readiness, rollback and limits. Production NOT_VERIFIED; no deploy requested. DEGRADED optional indexes and READY-only validator mismatch disclosed.",
+      "evidence_refs": [
+        "docs/evidence/coming-soon-reuse-v2/candidate.json",
+        "docs/evidence/coming-soon-reuse-v2/browser.json",
+        "docs/evidence/coming-soon-reuse-v2/publication.json",
+        "docs/design/coming-soon-reuse-v2-content-review.md",
+        "docs/plans/coming-soon-reuse-v2-completion.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Only static unfinished branches replaced; selectors and track identity retained. Real OAuth, other engines and production provider readback are outside local evidence.",
+      "evidence_refs": [
+        "docs/evidence/coming-soon-reuse-v2/candidate.json",
+        "docs/evidence/coming-soon-reuse-v2/browser.json",
+        "docs/evidence/coming-soon-reuse-v2/publication.json",
+        "docs/design/coming-soon-reuse-v2-content-review.md",
+        "docs/plans/coming-soon-reuse-v2-completion.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "visual-design",
+      "location": "apps/web/src/components/ComingSoon.module.css:panel title",
+      "summary": "Reference h2 inherited 32px top margin, creating excess space in compact panels during visual verification.",
+      "resolution": "Add panel-scoped margin zero; all eight reference-panel combinations assert computed zero margin and screenshots were rechecked.",
+      "evidence_refs": [
+        "docs/evidence/coming-soon-reuse-v2/browser.json",
+        "docs/design/coming-soon-reuse-v2-content-review.md"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Existing shared dirty worktree and bundle-size warning remain.",
+    "Browser publication tests use synthetic IO responses; production and real OAuth are unverified."
+  ],
+  "limitations": [
+    "Optional repository indexes remain DEGRADED; current source/build/browser evidence used.",
+    "Static approval validator only accepts READY, contrary to permitted degraded workflow; explicit user approval recorded.",
+    "Scoped self-review; no authenticated independent production review."
+  ]
+}

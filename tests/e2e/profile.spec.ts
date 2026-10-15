@@ -482,7 +482,9 @@ test("profile save, validation, cancel, safe text, focus and a second isolated s
       /* @vite-ignore */ String("/src/firebase.ts")
     );
     const { signInWithEmailAndPassword } = await import(
-      /* @vite-ignore */ String("/node_modules/.vite/deps/firebase_auth.js")
+      /* @vite-ignore */ String(
+        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/firebase/auth/dist/esm/index.esm.js",
+      )
     );
     await authReady;
     await signInWithEmailAndPassword(
@@ -540,6 +542,13 @@ test("profile lost acknowledgement retries the original command, preserves edits
   expect(ids.length).toBe(2);
   expect(ids[0]).toBe(ids[1]);
   await page.unroute("**/us-central1/changeLearnerProfile");
+  // Await the acknowledged reload and scheduled native-dialog focus restoration.
+  await expect(
+    page.getByRole("heading", { name: "Acknowledged once", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Edit profile", exact: true }),
+  ).toBeFocused();
   await page.getByRole("button", { name: "Edit profile", exact: true }).click();
   await page.getByLabel("Target role").fill("Keep this input");
   await page.evaluate(async () => {
@@ -658,7 +667,9 @@ test("account switch discards delayed private data and dirty edits guard navigat
       /* @vite-ignore */ String("/src/firebase.ts")
     );
     const { signOut } = await import(
-      /* @vite-ignore */ String("/node_modules/.vite/deps/firebase_auth.js")
+      /* @vite-ignore */ String(
+        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/firebase/auth/dist/esm/index.esm.js",
+      )
     );
     await signOut(auth);
   });

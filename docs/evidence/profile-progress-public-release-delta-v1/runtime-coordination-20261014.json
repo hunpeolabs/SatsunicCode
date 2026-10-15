@@ -1,0 +1,65 @@
+{
+  "observedAtUTC": "2026-10-14T23:37:37.965593+00:00",
+  "status": "RELEASED",
+  "coordinationAuthority": {
+    "sourceThreadId": "01a1386c-0d32-7761-9a1b-290a9690d0bb",
+    "humanMessageId": "01a13cc5-58a5-7693-ad44-59f8316efe8b",
+    "humanAnswer": "Cho phép đồng bộ chat Profile",
+    "verifiedBy": "read_thread actual userMessage; coordination only"
+  },
+  "activeLane": "NONE",
+  "filesBeingEdited": [],
+  "ownedPersistentProcessIds": [],
+  "previousToolSessions": [
+    25240,
+    59645
+  ],
+  "previousSessionsAreOsPids": false,
+  "previousShutdownEvidence": "runtime-release.json",
+  "listenersObserved": [],
+  "ports": {
+    "28601": "FREE_BIND_VERIFIED",
+    "28611": "FREE_BIND_VERIFIED",
+    "28612": "FREE_BIND_VERIFIED",
+    "28613": "FREE_BIND_VERIFIED",
+    "28614": "FREE_BIND_VERIFIED",
+    "28615": "FREE_BIND_VERIFIED",
+    "28616": "FREE_BIND_VERIFIED",
+    "28617": "FREE_BIND_VERIFIED",
+    "28618": "FREE_BIND_VERIFIED",
+    "28701": "FREE_BIND_VERIFIED",
+    "28711": "FREE_BIND_VERIFIED",
+    "28712": "FREE_BIND_VERIFIED",
+    "28713": "FREE_BIND_VERIFIED",
+    "28714": "FREE_BIND_VERIFIED",
+    "28715": "FREE_BIND_VERIFIED",
+    "28716": "FREE_BIND_VERIFIED",
+    "28717": "FREE_BIND_VERIFIED",
+    "28718": "FREE_BIND_VERIFIED"
+  },
+  "portReservationHeld": false,
+  "profileSourceHashDrift": [],
+  "pythonSourceSnapshotHashDrift": [],
+  "proposedNextSlot": {
+    "mode": "ISOLATED_FRESH_DEMO_IF_LOCAL_QA_NEEDED",
+    "frontend": 28701,
+    "auth": 28711,
+    "functions": 28712,
+    "firestore": 28713,
+    "uiReservedDisabled": 28714,
+    "hub": 28715,
+    "logging": 28716,
+    "firestoreWebsocket": 28717,
+    "storageOptional": 28718,
+    "status": "PROPOSED_NOT_STARTED_NOT_RESERVED",
+    "conditions": [
+      "Recheck source hashes and ports immediately before start",
+      "Own a fresh private temporary demo allocation and declare actual OS PIDs",
+      "Do not restart reset or reseed any other lane",
+      "Record stopped PIDs and bind-verified port release on completion"
+    ]
+  },
+  "cloudAcceptance": "PREPARED_NOT_RUN_WAIT_EXACT_CI_CANDIDATE; Google/AppCheck A/B must serialize with any other browser owner",
+  "productionActions": 0,
+  "runtimeStartedOrStoppedThisSync": false
+}

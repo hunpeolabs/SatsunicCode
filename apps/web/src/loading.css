@@ -1,0 +1,122 @@
+.loading-region[data-loading="true"] {
+  position: relative;
+  isolation: isolate;
+  min-height: var(--loading-region-min-height, 140px);
+}
+
+.loading-region[data-loading="true"][data-loading-variant="component"]
+  > :not(.loading-region__overlay) {
+  filter: blur(4px);
+}
+
+.loading-state {
+  min-height: 140px;
+  width: 100%;
+}
+
+.loading-state--compact {
+  --loading-region-min-height: 108px;
+  min-height: 108px;
+}
+
+/* Waiting surfaces have no prior content: let expanded localized copy size
+   their own region instead of overflowing an absolutely positioned overlay. */
+.loading-state > .loading-region__overlay[data-loading-scope="component"] {
+  position: relative;
+  min-height: var(--loading-region-min-height, 140px);
+}
+
+.loading-region__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--surface, #111e20) 26%, transparent);
+  border-radius: inherit;
+}
+
+.loading-region__overlay[data-loading-scope="page"] {
+  position: fixed;
+  z-index: 80;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  border-radius: 0;
+}
+
+.loading-capsule {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 126px;
+  max-width: min(320px, 100%);
+  padding: 18px 22px;
+  border: 1px solid var(--line, #263f3b);
+  border-radius: 12px;
+  background: var(--surface, #111e20);
+  color: var(--ink, #e6f3ef);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.loading-capsule__track {
+  display: block;
+  width: 64px;
+  height: 2px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent, #65e7c2) 20%, transparent);
+}
+
+.loading-capsule__track > span {
+  display: block;
+  width: 24px;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent, #65e7c2);
+  animation: feedcode-loading-sweep 1300ms ease-in-out infinite;
+}
+
+.loading-region__overlay[data-loading-quiet="true"]
+  .loading-capsule__track
+  > span {
+  animation: none;
+  transform: translateX(20px);
+}
+
+@keyframes feedcode-loading-sweep {
+  0% {
+    transform: translateX(-24px);
+  }
+  100% {
+    transform: translateX(64px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-capsule__track > span {
+    animation: none;
+    transform: translateX(20px);
+  }
+}
+
+body[data-theme="light"] .loading-bootstrap {
+  --surface: #fff;
+  --ink: #172d28;
+  --line: #dce8e3;
+  --accent: #08765d;
+  background: #f2f7f5;
+}
+
+.loading-bootstrap {
+  min-height: 100dvh;
+  background: #0c1517;
+  font-family: system-ui, sans-serif;
+}

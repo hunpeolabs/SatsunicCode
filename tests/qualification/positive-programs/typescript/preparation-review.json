@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "task_id": "DSA-CORRECTNESS-POSITIVE-TYPESCRIPT",
+  "status": "PASSED",
+  "scope": "STATIC_PREPARATION_ONLY",
+  "reviewedAt": "2026-10-14T22:34:28.343059+00:00",
+  "sourceManifestSha256": "8c56862747995d57366609a3bb96debe76488237165af874cef4ff5791c0a342",
+  "compileReportSha256": "36b57a122f75055bd6177e0261a60a7df9231877c79076dd1e8be317a936d7f9",
+  "dimensions": {
+    "requirement_match": "PASSED_420_CURRENT_JSON_PROGRAMS",
+    "security": "PASSED_STATIC_IMPORT_CAPABILITY_AND_PATH_BOUNDARIES",
+    "code_quality": "PASSED_NODE_SYNTAX_AND_DETERMINISTIC_GENERATION",
+    "failure_paths": "PASSED_FAIL_CLOSED_ON_MISSING_HELPER_TUPLE_HASH_OR_SOURCE_DRIFT",
+    "production_readiness": "NOT_READY_RUNTIME_AND_PROVIDER_NOT_RUN",
+    "trade_offs": "TS_RUNTIME_FIXTURES_NOT_APPLICATION_TYPE_SAFETY"
+  },
+  "correctness": "UNVERIFIED_NO_HOST_LEARNER_EXECUTION",
+  "runtimeWrapper": "NOT_RUN",
+  "sealedOci": "NOT_RUN",
+  "provider": "NOT_RUN",
+  "missing": 0,
+  "unsupported": 0,
+  "frozenUiDrift": [],
+  "findings": [],
+  "tokenUsage": "Unavailable",
+  "actualBilledCost": "Unavailable",
+  "paidJobs": 0,
+  "memoryCandidates": "None"
+}

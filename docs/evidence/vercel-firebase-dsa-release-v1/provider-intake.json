@@ -1,0 +1,50 @@
+{
+  "observedAt": "2026-10-14T17:56:23.684001+00:00",
+  "browserLogin": "SUCCESS_GOOGLE_AND_USER_2FA",
+  "team": {
+    "slug": "hunpeolabs",
+    "id": "team_dtLGNjdUdVHnPLE22vOJlugW",
+    "plan": "Pro",
+    "status": "Active",
+    "periodStart": "2026-10-14",
+    "periodEnd": "2026-11-14"
+  },
+  "billingUi": {
+    "includedCreditUsedUsd": 0,
+    "includedCreditTotalUsd": 20,
+    "onDemandSpendUsd": 0,
+    "onDemandAlertBudgetUsd": 100,
+    "pauseEnabled": false,
+    "webhookEnabled": false,
+    "hardCapVerified": false
+  },
+  "connector": {
+    "priorTeam": "team_MiIyybpWcY1PjfXIB8j1NqAp",
+    "currentTeamRead": "403_SCOPE_NOT_AUTHORIZED",
+    "currentTeamProjectsRead": "403_SCOPE_NOT_AUTHORIZED",
+    "cliOnPath": false
+  },
+  "qualification": "NOT_RUN",
+  "resourceChanges": 0,
+  "paidCalls": 0,
+  "limitations": [
+    "Current plan base fees/taxes and final combined headroom still require reconciliation",
+    "Historic unresolved liabilities remain reserved externally",
+    "Browser sign-in is not an SDK credential",
+    "No team/project identity may be inferred across connector and browser scopes",
+    "Prior-provider UI showed gross42/net12 caps and rounded0 usage historically; precise cost/global liability headroom NOT_VERIFIED. This is not an authoritative worst-case settlement."
+  ],
+  "screenshot": "vercel-login-billing.jpg",
+  "projectInventory": {
+    "source": "Authenticated team Projects page",
+    "observed": "Deploy your first project",
+    "visibleProjects": 0
+  },
+  "invoiceSummary": {
+    "source": "Authenticated team Invoices list",
+    "date": "2026-10-14",
+    "paidPlatformTotalUsd": 21.32,
+    "otherDisplayedPaidInvoiceTotalUsd": 0,
+    "lineItemAllocationVerified": false
+  }
+}

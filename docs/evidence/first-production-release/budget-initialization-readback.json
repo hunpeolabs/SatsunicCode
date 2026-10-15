@@ -1,0 +1,61 @@
+{
+  "observedAt": "2026-10-14T20:35:13.650434+00:00",
+  "status": "DISABLED_CONTROLS_CREATED_READBACK_VERIFIED",
+  "atomicCommitTime": "2026-10-14T20:35:10.732475Z",
+  "documents": [
+    {
+      "document": "executionAdmissionControl/runner-main",
+      "updateTime": "2026-10-14T20:35:10.732475Z",
+      "payloadHash": "33df96aa7682b0aff7defaf076807edbbc0974319bea4ee8e99b6b62e1510b79"
+    },
+    {
+      "document": "executionBudgetAuthority/runner-main",
+      "updateTime": "2026-10-14T20:35:10.732475Z",
+      "payloadHash": "aeb9ade99fe8f31cf39d9b0423979eba90eecfdec2a8b2a119bc7e0f1ca903c5"
+    },
+    {
+      "document": "executionBudgetMonths/2026-10",
+      "updateTime": "2026-10-14T20:35:10.732475Z",
+      "payloadHash": "b99635b69b42a3ad7f91f4982dba23c3a55c353d28510c1bd66cc970f588ca35"
+    },
+    {
+      "document": "executionLiabilities/runner-main",
+      "updateTime": "2026-10-14T20:35:10.732475Z",
+      "payloadHash": "39987cc13aef6167c949869b32509f2f462f1d29e23e701ede47322a9b1f313b"
+    },
+    {
+      "document": "executionLiabilityAuthority/runner-main",
+      "updateTime": "2026-10-14T20:35:10.732475Z",
+      "payloadHash": "9d1769fde313c268d68d4eef7953964e668c6749ee25363991b501beecc8d65c"
+    },
+    {
+      "document": "executionQualificationBudgetMonths/2026-10",
+      "updateTime": "2026-10-14T20:35:10.732475Z",
+      "payloadHash": "37141fcc3565f500bd4f0f6989d242f069d85ff480aed48f80e18b1877efa429"
+    }
+  ],
+  "freshTransactionZeroCountCollections": [
+    "executionBudgetMonths",
+    "executionBudgetDispatches",
+    "executionQualificationBudgetMonths",
+    "executionQualificationReservations",
+    "executionDispatchQueue",
+    "executionAttempts",
+    "executionVercelReceipts",
+    "executionVercelStarts",
+    "executionVercelCapacityBindings",
+    "executionGlobalSlots"
+  ],
+  "authorityEnabled": false,
+  "admissionEnabled": false,
+  "legacyReserveMicroUsd": 42000000,
+  "knownLegacy34Included": true,
+  "qualificationLimitMicroUsd": 10000000,
+  "combinedLimitMicroUsd": 100000000,
+  "existingFinancialRecordsModified": false,
+  "financialSettlement": false,
+  "holdRelease": false,
+  "paidStarts": 0,
+  "registryUploads": 0,
+  "applicationDeploys": 0
+}

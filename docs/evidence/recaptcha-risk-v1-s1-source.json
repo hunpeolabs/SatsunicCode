@@ -1,0 +1,154 @@
+{
+  "task_id": "SATSCODE-RECAPTCHA-RISK-v1",
+  "at_utc": "2026-10-13T18:20:16.033031+00:00",
+  "status": "ROOT_WIRED_VALIDATED_S1_LOCAL",
+  "repository_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "files": {
+    "apps/web/src/features/community/api.ts": {
+      "before_sha256": "3d77af5fef020e40a7c5b78c825de38e8aecaed1d3231709026da2c65fc39914",
+      "after_sha256": "15dc45ab498ebb027aa5e7778d800f9294e64abda7c84c282a1154c692c6c1aa"
+    },
+    "functions/src/community.ts": {
+      "before_sha256": "e1e0d69d152f6b13025d183df07e5a110c43f85755760bd1defe3931f09b8daa",
+      "after_sha256": "2facca9f0ac2b0bcfb3909ae055619cf96f28acc03df7b44704ff18f15fb0f88"
+    },
+    "apps/web/src/features/community/shared.tsx": {
+      "before_sha256": "36fb3b12c9a0898c47b2ad7cd6c17acd1fbc84fdfc7a9c0940a863afcdca0d7d",
+      "after_sha256": "d658a341f0fcfa7d34bdc09b54d33cd830c744108532660c4eb66d3450180860"
+    },
+    "apps/web/src/features/community/Forms.tsx": {
+      "before_sha256": "9125eddc14bbba9c91c8850d231e05469444aeb0c768f062895628eee383ca89",
+      "after_sha256": "47e51f93e1ae97215ce2930be5f19ebb30384cd054e6f156df3ef1422b5d9b5e"
+    },
+    "apps/web/src/features/community/CompanyProfile.tsx": {
+      "before_sha256": "50da64a72965c1fcddd09f0d3a084a4010090bf998043f868adbaa4392bcc99a",
+      "after_sha256": "983bba68d741bfd919b254222fb240a3c1115bbc17e4c9e4d6241619a797f9c1"
+    },
+    "apps/web/src/features/CompanyDetail.tsx": {
+      "before_sha256": "c9dd3e923f556e0d31410bf0ba721876e7df896e4ff361559b4965d164cc86c6",
+      "after_sha256": "7acd34d0a13746dabf005924bd1b0529b82dc39c27766a247b40b841bde8b554"
+    },
+    "apps/web/src/security/recaptcha.ts": {
+      "before_sha256": "9f5175c64ab5aa20f205db26db2698bc65b192f1c83ee9a7be01a5f437b18ba1",
+      "after_sha256": "3792368ae9d225e50bdcbf4946385884faf402a7371370df7f46ada6f8e934f7"
+    },
+    "apps/web/src/security/VerificationHost.tsx": {
+      "before_sha256": "83cc1b60e84ccc5ca3779c3a8272422b923de7b2bc61a0c67f00020a950d9764",
+      "after_sha256": "825fd2ae307973c704fbeebe33538ed2c88ea60da6f46946182bb7b59dbe7d05"
+    },
+    "apps/web/src/security/VerificationHost.css": {
+      "before_sha256": "1fc9b423bf048deac3de2ba272dd462ef2c3cb6811987e8afee04bdf1c173b50",
+      "after_sha256": "a073cae6d40313779ea76426cf4141f7bd9fd1a91a8067fca5a2cbd1f62e4e40"
+    },
+    "functions/src/recaptcha.ts": {
+      "before_sha256": "ffce46949613b5507df53042c44ecd5b1ec4b090840e17943a6086d26df2d3a1",
+      "after_sha256": "ecf0707f5a1891ba88d5eedd0f0e31644dfd8d9f455f246b2e4281c48004d59d"
+    },
+    "functions/src/protection.ts": {
+      "before_sha256": "cebb454178ed45dde50ec16411adfab5ed454c85171bbc1968fd151d99c7df6b",
+      "after_sha256": "0906ca7e815ac3e03a9beaddf4036b7a6890b44cbab60d047246104220fa4231"
+    },
+    "packages/contracts/src/protection.ts": {
+      "before_sha256": "5ef1a4bf0d05d30f66ba972216f225b010eeb3977bfa200ca162636c183a11d6",
+      "after_sha256": "c3714faf22b6c892037755c1b03acc64aec2e9a8996095683d4a43db43e2b2a0"
+    },
+    "tests/unit/recaptcha.test.ts": {
+      "before_sha256": "9a1cad1ddbcdce56b1046df6bb4630e7b86eeefa57eaf86443e1e02159e2be5d",
+      "after_sha256": "53e27052ac2fdf144f264d99632e680a21128f9ae7c4d9660318a42a8833748f"
+    },
+    "tests/integration/recaptcha.test.ts": {
+      "before_sha256": "cf12febeed7a2a88e73a56186f45fdefdb6fbc1b8e0cf53254e94cb672552ed9",
+      "after_sha256": "8cc72c785cf2afe1e259e123e0dfae0bc5265c8a1e91ebab48c45c383b3fea2e"
+    },
+    "tests/e2e/recaptcha.spec.ts": {
+      "before_sha256": "162c0269d1f7be8d818badc5134336ed8aaa82cc28b7c3edabf12c0a76af5275",
+      "after_sha256": "898c44cff31e032c51853ed0ad503c0165d34112c113249550778ec42be1e855"
+    }
+  },
+  "support_files": {
+    ".ai/local/recaptcha-risk-v1/browser.config.ts": "d667d975fdf76e621bc016dae7e7ec33fd83d0fef4c3146bc136a6fa246001aa",
+    ".ai/local/recaptcha-risk-v1/integration.config.ts": "d3dd5c57e2fbaa6e694fa30489941d482b166fb2afddebdebd5b9b62cdea41ec",
+    ".ai/local/recaptcha-risk-v1/ui-controls.ts": "b023488a02c35dbbd6dec5537ccab6a361637f991f3f89c2613057bf4049c786",
+    ".ai/local/recaptcha-risk-v1/ui.html": "e3fdbbb5e5f9067c4f346bd976162facd894ef42cba11e366b6997929a050a26",
+    ".ai/local/recaptcha-risk-v1/start-ui.mjs": "30028696e26c5bdccdddaa40d5d6b34cd6b386d4495dbd3a570131b63b2e77af",
+    ".ai/local/recaptcha-risk-v1/unit.config.ts": "9336f9d01327eb7abd88b917000dfa79db250bc366f3b33f95515f409fa32329",
+    ".ai/local/recaptcha-risk-v1/ui.tsx": "e4029a91975566a0e0cfef118481b17a97bc73863bd090ec4dbc0e5575a3a21a"
+  },
+  "critical_peer_before": {
+    "apps/web/src/App.tsx": "034cd6cbac313c9ee2b4fe5c562587f5e8494dd19f8119282059191283f76953",
+    "apps/web/src/firebase.ts": "1229765de9ccea4e1a2f6d65379a2b2f934549418de217354ee5aa36cbde3b47",
+    "apps/web/src/session.tsx": "73aa0672efed7a1caf27bd47d891e88f0a2437fcd6fc8f093a4f9a4662cf6e5b",
+    "apps/web/src/features/Account.tsx": "d8926d5d53cf3396e8a9e8a788d2d7a87e1441935eaeee05bc720e49a7e96ca8",
+    "apps/web/src/features/Progress.tsx": "76307d8f258d417cda78b4c4b0d5d86659fb98905a421d9bd650798c303b4cdf",
+    "apps/web/src/features/learner/api.ts": "6b4121a00c0d26a38a23e2f034b7620517b02a8c54ea3dafd375bf88828a4d75",
+    "apps/web/src/styles.css": "e287ae59a1544734ecf99f7dd31cc6deeed5ff6994955f546d1336e42626ad36",
+    "apps/web/src/components/SiteChrome.tsx": "26332e3916ed903bd3774dc7e7d93fa39621110fe4d49cbd4e8a6a45756fa26d",
+    "functions/src/progress.ts": "c9679c6a6b3652d4a920f203c87c43591f19701a2f48093ea3479e3ce26a9c53",
+    "functions/src/learner-access.ts": "1ca73ed667ce7d8fa4316d0e9120dcb5f25826013c5c0219b90d64815c4b1484",
+    "functions/src/learner-profile.ts": "ad5d42e28c95b016d1c5191cb85a5946413a9ff9721eb955e2b8b2a02db045ef",
+    "functions/src/index.ts": "767f37fb5bd2181fdd9838ddfe5c18ac497aabcf1b59cec02e3662e03e89eca0",
+    "packages/contracts/src/index.ts": "094ac3106f397facbbaf01488fdaca43c9aaa65970b6ed5e19c174e52c6148db",
+    "firestore.rules": "01c54bb0e51d3b692f0731f13fa1267b3ad5d2df42aac900af591cc8b15a51b3",
+    "storage.rules": "fadbe3c289b59d975640b57e5b39b215c42cad0986fcc5162668ec2c567f371b",
+    "firebase.json": "cc26412a20d0338f9b39f1803c45eefecfcbec3374852a3ce65f201c2055d2b9",
+    "package.json": "d5ccdeb308eb9e9d42fb1580180ae70ad28c94def66def10a3b89ccd98a85396",
+    "functions/package.json": "573c4809e1dfa1a433e6137a49e8a06c5d437df3e412016792201f9ae1fca379",
+    "package-lock.json": "50cb043600f742c2502b5b2bf76e5574dd5cff339d7ba6f1419a7bb625c4b840"
+  },
+  "critical_peer_after": {
+    "apps/web/src/App.tsx": "034cd6cbac313c9ee2b4fe5c562587f5e8494dd19f8119282059191283f76953",
+    "apps/web/src/firebase.ts": "1229765de9ccea4e1a2f6d65379a2b2f934549418de217354ee5aa36cbde3b47",
+    "apps/web/src/session.tsx": "73aa0672efed7a1caf27bd47d891e88f0a2437fcd6fc8f093a4f9a4662cf6e5b",
+    "apps/web/src/features/Account.tsx": "d8926d5d53cf3396e8a9e8a788d2d7a87e1441935eaeee05bc720e49a7e96ca8",
+    "apps/web/src/features/Progress.tsx": "76307d8f258d417cda78b4c4b0d5d86659fb98905a421d9bd650798c303b4cdf",
+    "apps/web/src/features/learner/api.ts": "6b4121a00c0d26a38a23e2f034b7620517b02a8c54ea3dafd375bf88828a4d75",
+    "apps/web/src/styles.css": "e287ae59a1544734ecf99f7dd31cc6deeed5ff6994955f546d1336e42626ad36",
+    "apps/web/src/components/SiteChrome.tsx": "26332e3916ed903bd3774dc7e7d93fa39621110fe4d49cbd4e8a6a45756fa26d",
+    "functions/src/progress.ts": "c9679c6a6b3652d4a920f203c87c43591f19701a2f48093ea3479e3ce26a9c53",
+    "functions/src/learner-access.ts": "1ca73ed667ce7d8fa4316d0e9120dcb5f25826013c5c0219b90d64815c4b1484",
+    "functions/src/learner-profile.ts": "ad5d42e28c95b016d1c5191cb85a5946413a9ff9721eb955e2b8b2a02db045ef",
+    "functions/src/index.ts": "767f37fb5bd2181fdd9838ddfe5c18ac497aabcf1b59cec02e3662e03e89eca0",
+    "packages/contracts/src/index.ts": "094ac3106f397facbbaf01488fdaca43c9aaa65970b6ed5e19c174e52c6148db",
+    "firestore.rules": "01c54bb0e51d3b692f0731f13fa1267b3ad5d2df42aac900af591cc8b15a51b3",
+    "storage.rules": "fadbe3c289b59d975640b57e5b39b215c42cad0986fcc5162668ec2c567f371b",
+    "firebase.json": "cc26412a20d0338f9b39f1803c45eefecfcbec3374852a3ce65f201c2055d2b9",
+    "package.json": "d5ccdeb308eb9e9d42fb1580180ae70ad28c94def66def10a3b89ccd98a85396",
+    "functions/package.json": "573c4809e1dfa1a433e6137a49e8a06c5d437df3e412016792201f9ae1fca379",
+    "package-lock.json": "50cb043600f742c2502b5b2bf76e5574dd5cff339d7ba6f1419a7bb625c4b840"
+  },
+  "critical_peer_drift": [],
+  "approval_validator": "PASSED_ALL15",
+  "intelligence_mode": "DEGRADED; one bounded refresh attempted; direct source/hash plus private runtime evidence used. No fake READY.",
+  "default_off": {
+    "frontend": true,
+    "backend_mode": true,
+    "live_assessment": true,
+    "env_keys_configs_touched": false
+  },
+  "private_evidence": "73 unit,13 direct handler,9focused,48component passed before copy; producer15 byte-identical to tested candidate. Not root PASS.",
+  "root_checks": "NOT_RUN; separate CPU lease required",
+  "product_content_gate": "PENDING supplemental in-context evidence and fresh applied-source review",
+  "production": "NOT_READY",
+  "new_cloud_project": false,
+  "live_google_calls_this_wiring": 0,
+  "deployment": false,
+  "final_review": "docs/evidence/recaptcha-risk-v1-s1-review.json",
+  "current_source_sha256": {
+    "apps/web/src/features/community/api.ts": "15dc45ab498ebb027aa5e7778d800f9294e64abda7c84c282a1154c692c6c1aa",
+    "functions/src/community.ts": "2facca9f0ac2b0bcfb3909ae055619cf96f28acc03df7b44704ff18f15fb0f88",
+    "apps/web/src/features/community/shared.tsx": "d658a341f0fcfa7d34bdc09b54d33cd830c744108532660c4eb66d3450180860",
+    "apps/web/src/features/community/Forms.tsx": "47e51f93e1ae97215ce2930be5f19ebb30384cd054e6f156df3ef1422b5d9b5e",
+    "apps/web/src/features/community/CompanyProfile.tsx": "983bba68d741bfd919b254222fb240a3c1115bbc17e4c9e4d6241619a797f9c1",
+    "apps/web/src/features/CompanyDetail.tsx": "7acd34d0a13746dabf005924bd1b0529b82dc39c27766a247b40b841bde8b554",
+    "apps/web/src/security/recaptcha.ts": "3792368ae9d225e50bdcbf4946385884faf402a7371370df7f46ada6f8e934f7",
+    "apps/web/src/security/VerificationHost.tsx": "825fd2ae307973c704fbeebe33538ed2c88ea60da6f46946182bb7b59dbe7d05",
+    "apps/web/src/security/VerificationHost.css": "a073cae6d40313779ea76426cf4141f7bd9fd1a91a8067fca5a2cbd1f62e4e40",
+    "functions/src/recaptcha.ts": "ecf0707f5a1891ba88d5eedd0f0e31644dfd8d9f455f246b2e4281c48004d59d",
+    "functions/src/protection.ts": "0906ca7e815ac3e03a9beaddf4036b7a6890b44cbab60d047246104220fa4231",
+    "packages/contracts/src/protection.ts": "c3714faf22b6c892037755c1b03acc64aec2e9a8996095683d4a43db43e2b2a0",
+    "tests/unit/recaptcha.test.ts": "53e27052ac2fdf144f264d99632e680a21128f9ae7c4d9660318a42a8833748f",
+    "tests/integration/recaptcha.test.ts": "8cc72c785cf2afe1e259e123e0dfae0bc5265c8a1e91ebab48c45c383b3fea2e",
+    "tests/e2e/recaptcha.spec.ts": "898c44cff31e032c51853ed0ad503c0165d34112c113249550778ec42be1e855"
+  },
+  "verified_at_utc": "2026-10-13T19:54:26.913949+00:00"
+}

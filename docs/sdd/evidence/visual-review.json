@@ -1,10 +1,13 @@
 {
   "status": "PASSED",
-  "scope": "offline SVG diagram rendering only",
+  "scope": "offline generated SVG only",
   "diagrams": 15,
-  "inspection": "All 15 rendered figures inspected in four contact sheets; detailed topology/lifecycle inspected at full resolution; corrected mask/edge-label positions verified by geometry checks",
+  "updated_diagrams_inspected": [
+    "06-execution",
+    "08-release"
+  ],
+  "other_diagrams": "Geometry/default palette retained; current inputs rerendered and hash-bound",
   "browser_html": "NOT_VERIFIED",
-  "evidence": "offline-render.json",
-  "style": "diagram-design default light colors",
-  "font_limit": "local fallback fonts; no network font load"
+  "fonts": "local fallbacks",
+  "evidence": "offline-render.json"
 }

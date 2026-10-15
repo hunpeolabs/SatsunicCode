@@ -1,0 +1,46 @@
+{
+  "format": "feedcode-bootstrap-precreate-recovery-review-v1",
+  "recordedAt": "2026-10-15T01:56:27.989831+00:00",
+  "scopedReview": "PASSED_LOCAL_SOURCE_ONLY",
+  "productionReadiness": "NOT_READY",
+  "sourceSealHash": "feb701790cdd0881d050f26e3034e493cc6341c03d9e3bd59d81765e0e2bb7da",
+  "sourceInputs": 30,
+  "sourceDrift": [],
+  "approvedScope": "Exact same40a case, b687receipt, unspent oneVM authority, immutableoriginalguard, no reset/newUUID/extraVM",
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "CONFIRMED_OPERATOR_BINDING_DEFECT",
+      "finding": "Loweredcombinedsubcap invalidated externalReservationEvidenceHash, actual requirePaidAdmission rejects before reserve writes."
+    },
+    {
+      "cycle": 2,
+      "decision": "PASSED_LOCAL_RECOVERY_SOURCE",
+      "testsPassed": 44,
+      "testsFailed": 0,
+      "rootNoEmit": "PASSED",
+      "functionsNoEmit": "PASSED",
+      "cliSyntax": "PASSED",
+      "deriveActualCli": "PASSED_NO_IO",
+      "reviewed": [
+        "exactfixedcase/receipt/originalsource/profile/purpose/guardhash",
+        "oldapprovalimmutable, distinctcreateonlyrecovery singleton",
+        "reservation/capacity/session/START/INPUT/STOP allabsent",
+        "actual paid admission + provider scope/revision + pureadmit + strictfreshcost before recoveryguard",
+        "stalehash rejects with zero writes, corrected coverage admits",
+        "foreign/stale/nonempty/secondresume reject",
+        "sameUUID reserveconsume/newsourcepurpose exactlyoneCREATE/START/noINPUT/STOP",
+        "originalfailedresult preserved viafixednewfilename",
+        "USD5allincap/fullpriorhold/new100000hold invariants"
+      ]
+    }
+  ],
+  "recoveryCollection": "executionQualificationBootstrapRecoveries/<exactb687receiptSHA>",
+  "caseId": "40a690f5-309b-49ce-bccd-eb68ad52c57e",
+  "originalSourceSealHash": "201856005390921d940d1b9f48fbad11dd1a14a0ca45a9db9f6502c1a9cb9bdc",
+  "backendProviderCalls": 0,
+  "backendCloudWrites": 0,
+  "tokenUsage": "Unavailable",
+  "actualBilledCost": "Unavailable",
+  "memoryCandidates": "None"
+}

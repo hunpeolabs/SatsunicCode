@@ -1,0 +1,161 @@
+{
+  "task_id": "FEEDCODE-BRAND-001",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "environment": "local existing web5173; dedicated browser contexts; shared runtime owner preserved",
+  "source_hashes": {
+    "apps/web/src/brand.ts": "42747c30853c15be293c7915b8b6ed1bdeb130e2814488f1b2d239272be432dc",
+    "apps/web/src/components/Brand.tsx": "f86daf6007345f87bd97c8f85bf99713292b57e8cab6e4a47c6c3c9344fe2837",
+    "apps/web/src/components/SiteChrome.tsx": "fc69e35a615ad2f636bd467bcf3d97cbe0a949b18d6b7dc11550d54051878178",
+    "apps/web/src/features/Assistant.tsx": "22c5567fda274a7c6603529658888234c0c13db09e37263e2c154c02a6e05629",
+    "apps/web/src/features/DsaRoadmap.tsx": "4d45c6269c1f34e642b0d6d19c5e1ff4bebb1c5b480524ff7058354107a5c862",
+    "apps/web/src/features/PracticeCatalog.tsx": "adc5cf8a1875457458d9402fcd0d2d9744778b26b53271b65529bc8ce23e6aa4",
+    "apps/web/src/features/ReferenceProblem.tsx": "36331fb0e4c514e2360faa5f4b81fa49c9b1192afc64cf42c561b1de6deabf64",
+    "apps/web/src/studio/Studio.tsx": "ca0941605f8f6d61939417e455d6ceb7d6fcc76f66919ace3ae3ec1c8e08b124",
+    "apps/web/src/studio/PublicContent.tsx": "e7beb23ae703b65e7c8e3309bf8b84c703b656fb54232d981cd41932b260cec4",
+    "apps/web/src/styles.css": "415585b506859bb733a9ea9688cebac860e7b2823a67d287160bd3b2dfdcdf85",
+    "apps/web/src/studio/studio.css": "516dad77a58b707f9d4547d10955c60d5b503a8499e2de17628e451d9820aa6e",
+    "apps/web/src/features/Assistant.module.css": "e5fc19ae0490a7415308712e9a0cb07efc164f1edc728d6a06baa576cc136fa6",
+    "apps/web/src/features/community/community.css": "5989c7d35bc941c05e298458f3f661d263065b038bb30574bd0963f67698034f",
+    "apps/web/src/App.tsx": "48939614521cf875aa352c02b8b2f4ae869d5b225dc415763fb56e2fffce2b72",
+    "apps/web/index.html": "9cdc9a8f9fb6f3c626c839afd07714ccc7b84c696b29f7b1bf20a956d5ab9fc2",
+    "tests/e2e/assistant-routes.spec.ts": "56635a3512d932a8f90e9cc5204d9d40d79ed6663763cfc68b03b3604aaece29",
+    "tests/e2e/assistant-adaptation.spec.ts": "f58420dc5b7785d772a38e2bb02f9d86bff1a9b14a629b4aee77e34c9c9de6d1",
+    "tests/e2e/feedcode-brand.spec.ts": "3726c0d97b0ce2ead60631b5c3fa42e54f4a7737ed4e916458e2b07ec8d044bc",
+    "README.md": "940743bd0989b518004d0f29cf0f08afae67b1103ea69d52d8a601f3c299b3af"
+  },
+  "approval": {
+    "status": "PASSED",
+    "paths_validated": 19,
+    "record": "docs/plans/feedcode-brand-v1-approval.md"
+  },
+  "repository_intelligence": {
+    "initial": "READY",
+    "latest": "DEGRADED",
+    "reason": "Healthy indexes stale during concurrent changes; bounded source checks used"
+  },
+  "results": [
+    {
+      "check": "typecheck",
+      "command": "npm run typecheck",
+      "status": "PASSED",
+      "scope": "root web and Functions"
+    },
+    {
+      "check": "frontend_build",
+      "command": "npm run build -w apps/web",
+      "status": "PASSED",
+      "warning": "Existing vendor/editor chunks exceed 500 kB; no dependencies added"
+    },
+    {
+      "check": "units",
+      "command": "npm test",
+      "status": "PASSED",
+      "files": 20,
+      "tests": 98
+    },
+    {
+      "check": "chromium",
+      "status": "PASSED",
+      "tests": 24,
+      "report": "chromium-results.json",
+      "stats": {
+        "startTime": "2026-10-13T02:10:23.681Z",
+        "duration": 62576.303,
+        "expected": 24,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    {
+      "check": "firefox",
+      "status": "PASSED",
+      "tests": 8,
+      "scope": "home VI/EN light/dark 390/1440; axe and screenshots"
+    },
+    {
+      "check": "webkit",
+      "status": "PASSED",
+      "tests": 8,
+      "scope": "home VI/EN light/dark 390/1440; axe and screenshots"
+    },
+    {
+      "check": "axe",
+      "status": "PASSED",
+      "scans": 59,
+      "violations": 0,
+      "scope": "12 Chromium home + 28 Chromium routes + 3 assistant dialogs + 8 Firefox home + 8 WebKit home"
+    },
+    {
+      "check": "asset_validation",
+      "status": "PASSED",
+      "assets": 20,
+      "report": "asset-checks.json"
+    },
+    {
+      "check": "metadata_contract",
+      "status": "PASSED",
+      "command": "python3 -B .ai/scripts/validate_seo_geo_contract.py docs/evidence/feedcode-brand-v1/metadata-contract.json"
+    },
+    {
+      "check": "formatter",
+      "status": "PASSED",
+      "scope": "owned TSX/index/new and assistant tests"
+    },
+    {
+      "check": "diff_whitespace",
+      "status": "PASSED",
+      "command": "git diff --check (scoped paths)"
+    },
+    {
+      "check": "reflow_focus",
+      "status": "PASSED",
+      "observed": {
+        "viewport": 720,
+        "scrollWidth": 720,
+        "htmlBackground": "rgb(12, 21, 23)",
+        "focusOutline": "solid rgb(101, 231, 194)"
+      },
+      "limitation": "CSS reflow equivalent; native browser zoom not operated"
+    },
+    {
+      "check": "in_app_browser",
+      "status": "PASSED",
+      "observed": "Existing tab moved from design5416 to application5173; Feedcode title/home link/assistant visible"
+    },
+    {
+      "check": "production_domain_provider",
+      "status": "NOT_RUN",
+      "reason": "Separate release/domain authority and verification required"
+    }
+  ],
+  "test_cycles": [
+    {
+      "cycle": 1,
+      "result": "20 Chromium tests passed; rendered review then found residual violet/root-canvas mismatch"
+    },
+    {
+      "cycle": 2,
+      "result": "22/24 Chromium tests passed; two contrast samples captured the existing route fade mid-animation"
+    },
+    {
+      "cycle": 3,
+      "result": "Waited for route animations, all 4 route matrix tests passed; settled text color verified #52685f"
+    },
+    {
+      "cycle": 4,
+      "result": "24/24 Chromium and 8/8 Firefox + 8/8 WebKit passed; final output paths isolated"
+    },
+    {
+      "environment_attempt": "Sandboxed final Chromium attempt could not reach shared local webServer; zero tests ran. Retried with approved escalation, existing5173 returned200; 24 passed. Runtime was not restarted."
+    }
+  ],
+  "usage": {
+    "provider_tokens": "Unavailable",
+    "api_equivalent_cost": "Unavailable",
+    "actual_billed_cost": "Unavailable"
+  },
+  "runtime_ledger_receipt": "Unavailable: CLI not installed; direct evidence files only",
+  "memory_candidates": "None",
+  "production_readiness": "NOT_READY"
+}

@@ -1,0 +1,92 @@
+{
+  "observedAt": "2026-10-14T20:12:58.525294+00:00",
+  "status": "BOTH_LOCAL_IMAGES_BUILT_BYTES_VERIFIED_NOT_PROVIDER_QUALIFIED",
+  "target": {
+    "provider": "vercel-sandbox",
+    "firebaseProject": "satsuniccode",
+    "teamId": "team_dtLGNjdUdVHnPLE22vOJlugW",
+    "projectId": "prj_4AsB83CJcDdimYUe6aqieEoOWoIt"
+  },
+  "images": [
+    {
+      "startedAt": "2026-10-14T20:06:51.632185+00:00",
+      "status": "LOCAL_BUILT_NOT_QUALIFIED",
+      "imageTag": "feedcode-json-candidate:0207070f80ea-r2",
+      "providerPaidCalls": 0,
+      "registryUploads": 0,
+      "exitCode": 0,
+      "finishedAt": "2026-10-14T20:06:53.938982+00:00",
+      "localImageConfigId": "sha256:653cc23de43f8b504b487e8b169c5de878dcdb84ae95f5e77689a57e90490f21",
+      "dockerfileSha256": "18add68cb937516f7db99a05978ba38a39153072736f20cd3cbf1b2969e2e9af",
+      "registryDigest": null
+    },
+    {
+      "startedAt": "2026-10-14T20:05:41.215527+00:00",
+      "status": "LOCAL_BUILT_NOT_QUALIFIED",
+      "imageTag": "feedcode-native-candidate:4086a37cd14e",
+      "providerPaidCalls": 0,
+      "registryUploads": 0,
+      "exitCode": 0,
+      "finishedAt": "2026-10-14T20:08:28.472829+00:00",
+      "localImageConfigId": "sha256:f09f9fbd891a8422046bdc53792b2375b6740ffbfd0be9a77de8623a16cc5da6",
+      "dockerfileSha256": "e84d49752dbf08238c745bcd30cf26fbfabe4ec0a61e6d7cb861be5fbbd5de99",
+      "registryDigest": null
+    }
+  ],
+  "inputFiles": 25,
+  "sourceInputsSha256": "fb85069eae30fd57cf82265b23802b05f5460e3b76bc655395e50290b9f627e5",
+  "sourceDriftAtBuild": [],
+  "probes": [
+    {
+      "kind": "json",
+      "result": {
+        "assetsVerified": 6,
+        "runtimes": [
+          "java",
+          "javascript",
+          "python",
+          "typescript"
+        ],
+        "nativePackage": null,
+        "nativeProfile": null
+      },
+      "status": "LOCAL_IMAGE_BYTES_VERIFIED_NOT_PROVIDER_QUALIFIED"
+    },
+    {
+      "kind": "native",
+      "result": {
+        "assetsVerified": 15,
+        "runtimes": [
+          "java",
+          "javascript",
+          "python",
+          "typescript"
+        ],
+        "nativePackage": "155.0.8059.39-1~deb12u1",
+        "nativeProfile": {
+          "clockHash": "b48b338befc4af5ce7a66cbe680b57bcfdb482514106bbc75960e0defb0ee225",
+          "observerHash": "1e2af0983bd05e20ff44d6545f1349f413d03422ab8fc5b45f8c87f21226fded",
+          "schemaHash": "55c6a562ff0445331fd34e87c4fad51e494d3b63a27b37dfa8f672201db34331"
+        }
+      },
+      "status": "LOCAL_IMAGE_BYTES_VERIFIED_NOT_PROVIDER_QUALIFIED"
+    }
+  ],
+  "rendererReview": {
+    "cycle1": "P2 native asset/path binding and context semantics",
+    "fix": "Reject root/entry symlinks, bind exact asset inventory before/after copy, restore argv/file/stdin context",
+    "cycle2": "SCOPED_PASS",
+    "testsPassed": 7
+  },
+  "providerPaidCalls": 0,
+  "registryUploads": 0,
+  "applicationDeployment": false,
+  "localConfigIdIsNotRegistryDigest": true,
+  "remaining": [
+    "Private VCR authorization/OIDC policy and scoped upload",
+    "Registry digest/ACL readback and gross storage cost reservation",
+    "Exact runtime credential/interface composition",
+    "Live qualification across required registration inventory",
+    "Complete financial coverage and preserved holds"
+  ]
+}

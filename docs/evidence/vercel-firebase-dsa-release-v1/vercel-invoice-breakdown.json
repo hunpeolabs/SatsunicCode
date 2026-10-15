@@ -1,0 +1,34 @@
+{
+  "observedAt": "2026-10-14T19:19:08.977009+00:00",
+  "source": "Authenticated Vercel invoice detail browser read",
+  "teamId": "team_dtLGNjdUdVHnPLE22vOJlugW",
+  "teamSlug": "hunpeolabs",
+  "invoiceDate": "2026-10-14",
+  "invoicePeriodLabel": "October 2026",
+  "status": "Paid",
+  "lineItems": [
+    {
+      "product": "Pro",
+      "quantity": 1,
+      "amountMicroUsd": 20000000
+    },
+    {
+      "product": "Flat Rate CDN 1M",
+      "quantity": 1,
+      "amountMicroUsd": 0
+    }
+  ],
+  "subtotalMicroUsd": 20000000,
+  "taxMicroUsd": 1320000,
+  "totalMicroUsd": 21320000,
+  "paidMicroUsd": 21320000,
+  "dueMicroUsd": 0,
+  "proofPath": "docs/evidence/vercel-firebase-dsa-release-v1/vercel-invoice-breakdown.jpg",
+  "proofSha256": "e48b87eed095ece96ba0d05d7730ba35241f678b1bc0e2b89d95486ff502c1fc",
+  "limitations": [
+    "Invoice confirms plan expense, not current usage exposure or available combined headroom",
+    "No provider billing API replay",
+    "No new payment purchase or subscription change"
+  ],
+  "proofMimeType": "image/jpeg"
+}

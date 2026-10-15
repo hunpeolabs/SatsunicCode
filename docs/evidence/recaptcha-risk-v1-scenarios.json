@@ -1,0 +1,2824 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-RECAPTCHA-RISK-v1",
+  "scope": "Hardening catalog: synthetic design tests versus unimplemented app/provider/operations acceptance",
+  "authored_on": "2026-10-12 America/Chicago",
+  "source_contracts": [
+    "docs/plans/recaptcha-risk-v1.md",
+    "docs/plans/recaptcha-risk-v1-approval.md",
+    "docs/evidence/recaptcha-risk-v1-s0-readiness.md"
+  ],
+  "constraints": {
+    "new_project": false,
+    "existing_project": "satsuniccode",
+    "recaptcha_ceiling_usd_month": 5,
+    "local_port": 4399,
+    "no_google_in_proxy": true,
+    "no_production_business_writes": true
+  },
+  "execution_policy": "An authored case is NOT_RUN until its exact layer has current executable/manual evidence. RP passes never satisfy RB/RL/RO. Browser engines are emulations, not physical Safari/iOS certification.",
+  "coverage": {
+    "authored": 112,
+    "by_layer": {
+      "prototype": 37,
+      "backend_contract": 48,
+      "live_provider": 17,
+      "operations": 10
+    },
+    "by_case_type": {
+      "happy": 20,
+      "negative": 68,
+      "boundary": 24
+    },
+    "execution": {
+      "PASSED_PROXY_ONLY": 37,
+      "NOT_RUN_FULL_APP_PROVIDER_OPERATIONS": 75
+    },
+    "partial_live_evidence": "docs/evidence/recaptcha-risk-v1-live-s0.json"
+  },
+  "fixtures": {
+    "backend": "Valid strict Zod business command; UID A/B with permissions; stable requestId/uploadId; fake clock; assessment adapter; counters for provider calls, quota, grants, receipts, domain writes and storage bytes; reset only named disposable namespace.",
+    "live": "No live test is authorized by this catalog. Use a supported provider probe and bounded calls only after S0/budget authority and policy prerequisites pass."
+  },
+  "scenarios": [
+    {
+      "id": "RP01",
+      "layer": "prototype",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Ít rủi ro không mở popup",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn normal rồi bấm Gửi."
+      ],
+      "expected": [
+        "Không có modal; chỉ hiển thị kết quả đang chờ duyệt được mô phỏng."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP01"
+    },
+    {
+      "id": "RP02",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Đóng challenge không bỏ qua xác minh",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn challenge, Quay lại rồi Gửi."
+      ],
+      "expected": [
+        "Challenge xuất hiện lại, outcome rỗng."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP02"
+    },
+    {
+      "id": "RP03",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Hủy khi đang xác minh",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn checking, Quay lại rồi Gửi."
+      ],
+      "expected": [
+        "Phải xác minh lại; không báo đã gửi."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP03"
+    },
+    {
+      "id": "RP04",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Giữ nguyên nội dung và xác nhận",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Nhập hai trường với xuống dòng/ký tự đặc biệt; bỏ checkbox; mở rồi đóng challenge."
+      ],
+      "expected": [
+        "Giữ chính xác nội dung và checkbox chưa chọn; không báo thành công."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP04"
+    },
+    {
+      "id": "RP05",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Kiểm tra kết quả không tự tạo thành công",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn unknown rồi Kiểm tra kết quả."
+      ],
+      "expected": [
+        "Chuyển recovering, còn popup; không tự suy diễn receipt thành công."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP05"
+    },
+    {
+      "id": "RP06",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Hủy kết quả chưa rõ không gửi mới",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn unknown (RP06) hoặc verifying (RP07), Quay lại rồi bấm CTA tra kết quả."
+      ],
+      "expected": [
+        "CTA Kiểm tra kết quả bắt đầu recovering bằng một lần bấm; không gửi contribution mới và outcome rỗng."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP06"
+    },
+    {
+      "id": "RP07",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Hủy khi đang ghi phải phục hồi kết quả",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn unknown (RP06) hoặc verifying (RP07), Quay lại rồi bấm CTA tra kết quả."
+      ],
+      "expected": [
+        "CTA Kiểm tra kết quả bắt đầu recovering bằng một lần bấm; không gửi contribution mới và outcome rỗng."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP07"
+    },
+    {
+      "id": "RP08",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Đóng không xóa giới hạn gửi",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn limited, Quay lại rồi Gửi."
+      ],
+      "expected": [
+        "Vẫn limited, không Retry hay success."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP08"
+    },
+    {
+      "id": "RP09",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Đóng không xóa mất mạng",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn offline, Quay lại rồi Gửi."
+      ],
+      "expected": [
+        "Vẫn offline, không Retry hay success."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP09"
+    },
+    {
+      "id": "RP10",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Lỗi kết nối chỉ thử lại xác minh",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn error rồi Thử lại."
+      ],
+      "expected": [
+        "Trở lại challenge; không ghi nhận contribution."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP10"
+    },
+    {
+      "id": "RP11",
+      "layer": "prototype",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Hết hạn cần xác minh lại",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn expired rồi Xác minh lại."
+      ],
+      "expected": [
+        "Trở lại challenge; không báo đã gửi."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP11"
+    },
+    {
+      "id": "RP12",
+      "layer": "prototype",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Bắt đầu xác minh chưa phải đã gửi",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn challenge rồi Xác minh và gửi."
+      ],
+      "expected": [
+        "Checking với spinner; ẩn primary; outcome rỗng."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP12"
+    },
+    {
+      "id": "RP13",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Chưa đọc chính sách không gửi",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Bỏ checkbox; kiểm tra disabled; chọn lại."
+      ],
+      "expected": [
+        "Send disabled khi chưa chọn; enabled khi chọn."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP13"
+    },
+    {
+      "id": "RP14",
+      "layer": "prototype",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Bàn phím và focus khi hủy",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Mở challenge; Tab (Option-Tab trên macOS WebKit) đến X; Escape; Enter tại Send."
+      ],
+      "expected": [
+        "Focus đúng X rồi Send; mở challenge lại, không bypass."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP14"
+    },
+    {
+      "id": "RP15",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Markup nhập vào luôn là văn bản",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Nhập chuỗi img/onerror; đổi error và EN; đóng popup."
+      ],
+      "expected": [
+        "Giữ literal trong hai trường; không tạo img node."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP15"
+    },
+    {
+      "id": "RP16",
+      "layer": "prototype",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Đổi ngôn ngữ/giao diện giữ form",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Nhập draft, đánh dấu node, mở challenge, đổi EN/dark rồi đóng."
+      ],
+      "expected": [
+        "Không remount form; giá trị và node witness còn; lang=en."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP16"
+    },
+    {
+      "id": "RP17",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Prototype không gọi provider",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chặn/ghi nhận mọi request ngoài localhost; reload và bấm Verify; kiểm tra link."
+      ],
+      "expected": [
+        "Không external request; Privacy/Terms đúng Google, noopener noreferrer."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP17"
+    },
+    {
+      "id": "RP18",
+      "layer": "prototype",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Tôn trọng reduced motion",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Emulate reduced-motion; chọn checking."
+      ],
+      "expected": [
+        "Computed animationName của spinner là none."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP18"
+    },
+    {
+      "id": "RP19",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Pending không có gửi/thử lại",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Lần lượt checking/verifying/recovering."
+      ],
+      "expected": [
+        "Primary ẩn, status hiện, Quay lại còn dùng được."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP19"
+    },
+    {
+      "id": "RP20",
+      "layer": "prototype",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Popup vừa màn hình ngang thấp",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Viewport 480x320; mở challenge; đo iframe/dialog và bấm Quay lại."
+      ],
+      "expected": [
+        "Popup trong vùng thấy được; CTA quay lại tiếp cận được."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP20"
+    },
+    {
+      "id": "RP21",
+      "layer": "prototype",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Axe cho mọi trạng thái modal",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chạy axe include #preview/dialog ở chín modal states."
+      ],
+      "expected": [
+        "0 violations trong scope; ghi incomplete, không suy ra WCAG/screen reader."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP21"
+    },
+    {
+      "id": "RP22",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Ẩn nút đang focus vẫn giữ focus hữu ích",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Click Verify từ challenge."
+      ],
+      "expected": [
+        "Pending heading nhận focus; không rơi vào body."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP22"
+    },
+    {
+      "id": "RP23",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Nhiều lần đóng không mất draft",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Nhập draft; đóng/gửi lại 12 lần rồi đóng."
+      ],
+      "expected": [
+        "Draft nguyên vẹn; đúng một dialog node."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP23"
+    },
+    {
+      "id": "RP24",
+      "layer": "prototype",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Kết quả phục hồi cần receipt giả lập rõ ràng",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Chọn unknown; Kiểm tra; reviewer chọn success ở toolbar."
+      ],
+      "expected": [
+        "Chỉ selector success mô phỏng receipt mới cho outcome; không có backend assertion."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP24"
+    },
+    {
+      "id": "RP25",
+      "layer": "prototype",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Responsive hai ngôn ngữ hai giao diện",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "4 widths 360/390/768/1280 x VI/EN x light/dark x 11 states."
+      ],
+      "expected": [
+        "176 combinations mỗi engine: không overflow, modal trong viewport, close label đúng locale."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP25"
+    },
+    {
+      "id": "RP26",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Kích hoạt nút ẩn không vượt hạn chế",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Gọi DOM click Verify trong limited/offline/checking/verifying/recovering."
+      ],
+      "expected": [
+        "State không đổi và outcome rỗng; chỉ phòng vệ prototype, không là server security."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP26"
+    },
+    {
+      "id": "RP27",
+      "layer": "prototype",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Send disabled vẫn có nơi trả focus",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Bỏ checkbox; mở challenge; Quay lại."
+      ],
+      "expected": [
+        "Focus trả checkbox thay vì nút Send disabled."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP27"
+    },
+    {
+      "id": "RP28",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Đổi locale/theme không tự chọn checkbox",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Bỏ checkbox; đổi dark và EN."
+      ],
+      "expected": [
+        "Checkbox còn bỏ chọn; Send disabled."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP28"
+    },
+    {
+      "id": "RP29",
+      "layer": "prototype",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Reload khởi tạo minh họa nhất quán",
+      "preconditions": [
+        "Standalone HTML design proxy on task-owned localhost:4399; synthetic toolbar states; no backend or Google."
+      ],
+      "steps": [
+        "Từ normal reload trang."
+      ],
+      "expected": [
+        "Challenge khởi tạo nhất quán; không hứa draft bền sau reload."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP29"
+    },
+    {
+      "id": "RB01",
+      "layer": "backend_contract",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Score hợp lệ ít rủi ro",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes.",
+        "Use a valid create-review command; awaiting-moderation result is review-specific."
+      ],
+      "steps": [
+        "Gửi command hợp lệ cùng token score hợp lệ và requestId mới."
+      ],
+      "expected": [
+        "Một assessment và một domain commit; receipt PENDING_MODERATION; không challenge UI."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB02",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Score rủi ro cao",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Mock assessment hợp lệ dưới threshold; gửi command."
+      ],
+      "expected": [
+        "CHALLENGE_REQUIRED typed với attempt bound; zero contribution/storage side effects."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB03",
+      "layer": "backend_contract",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Resume PASSED đúng intent",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Tạo attempt hợp lệ; resume bằng token mới PASSED và cùng command/requestId."
+      ],
+      "expected": [
+        "Consume grant một lần cùng transaction; receipt nghiệp vụ xác nhận một lần."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB04",
+      "layer": "backend_contract",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "NOCAPTCHA hợp lệ không ép puzzle",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Resume token valid, NOCAPTCHA, score đạt resume policy, không hard abuse signal."
+      ],
+      "expected": [
+        "Cho commit theo policy; không dùng score cũ để bắt giải vô hạn."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB05",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Verdict FAILED",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Resume với verdict FAILED."
+      ],
+      "expected": [
+        "Fail closed; không domain write/grant sử dụng được."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB06",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Verdict không biết",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Trả enum lạ, thiếu trường hoặc casing khác fixture API."
+      ],
+      "expected": [
+        "Fail closed; log outcome hữu hạn, không mặc định passed."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB07",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Gọi trực tiếp thiếu token",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Trong enforce, gọi callable với command hợp lệ nhưng không protection token."
+      ],
+      "expected": [
+        "Từ chối; không domain write hay provider call không cần thiết."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB08",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Token giả/invalid",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Assessment tokenProperties.valid=false hoặc invalidReason."
+      ],
+      "expected": [
+        "Từ chối; không dùng score/verdict để bỏ qua invalid token."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB09",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Sai key/project",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Dùng token của key khác mục đích hoặc project khác."
+      ],
+      "expected": [
+        "Từ chối; không chấp nhận token App Check thay token action."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB10",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Sai hostname",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Assessment hostname ngoài allowlist."
+      ],
+      "expected": [
+        "Từ chối kể cả score tốt/PASSED."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB11",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Sai action",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Token review dùng cho salary/logo; browser khai expectedAction khác."
+      ],
+      "expected": [
+        "Action lấy từ server mapping; từ chối mismatch."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB12",
+      "layer": "backend_contract",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Token hai phút",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Fake clock kiểm tra ngay trước và sau hạn token Google; không dùng thời gian client."
+      ],
+      "expected": [
+        "Token hết hạn bị từ chối; xác minh lại; không cache theo session."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB13",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Replay token",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Dùng lại cùng token cho hai assessment/intent."
+      ],
+      "expected": [
+        "Single-use invalid/reused bị từ chối; receipt đã commit khớp được phục hồi trước I/O."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB14",
+      "layer": "backend_contract",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Attempt hết TTL",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Fake server time quanh TTL đề xuất 5 phút, kể cả document chưa TTL-cleanup."
+      ],
+      "expected": [
+        "Hết hạn theo server bị từ chối; không tin sự tồn tại của document."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB15",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Đổi UID/đăng xuất",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Tạo attempt UID A; resume UID B hoặc mất auth."
+      ],
+      "expected": [
+        "Không dùng attempt của A; không lộ receipt/nội dung của A."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB16",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Đổi payload",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Tạo attempt rồi sửa một field hợp lệ trong command."
+      ],
+      "expected": [
+        "Fingerprint mismatch; không dùng grant cũ; không âm thầm gửi bản khác."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB17",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Revision cũ",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Tạo attempt revision n rồi resume revision n+1."
+      ],
+      "expected": [
+        "Không chấp nhận attempt cũ; giữ draft và tạo intent mới có kiểm soát."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB18",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Sai environment/policy version",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Resume attempt của environment hoặc policy revision khác."
+      ],
+      "expected": [
+        "Từ chối; không chia sẻ bảo vệ giữa môi trường/chính sách."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB19",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Envelope strict",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Thêm field lạ ở protection và domain; thiếu stage/attemptId cần thiết."
+      ],
+      "expected": [
+        "Tách đúng security envelope; domain Zod strict vẫn từ chối field lạ."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB20",
+      "layer": "backend_contract",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Receipt cũ giữ fingerprint",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Dùng fixture Zod output + JSON.stringify hiện tại; đổi token/attempt nhưng command giữ nguyên."
+      ],
+      "expected": [
+        "Fingerprint cũ khớp; không canonicalization mới hoặc tính token vào business digest."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB21",
+      "layer": "backend_contract",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Receipt đã commit không assessment lại",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Auth/ownership hợp lệ; gửi lại cùng requestId và fingerprint của receipt."
+      ],
+      "expected": [
+        "Trả đúng result hiện có; provider calls=0, không quota/domain increment."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB22",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Cùng requestId khác command",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Replay requestId đã dùng với fingerprint khác."
+      ],
+      "expected": [
+        "Conflict; không overwrite receipt hoặc trả result của command khác."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB23",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Hai resume cạnh tranh",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Barrier cho hai instance resume cùng attempt/requestId; ép retry transaction."
+      ],
+      "expected": [
+        "Một domain commit, quota increment và grant consume; bên còn lại receipt hoặc safe conflict."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB24",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Commit xong mất response",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Inject lỗi transport sau commit; retry bằng cùng requestId."
+      ],
+      "expected": [
+        "Đọc/replay receipt; không requestId mới, không double write/assessment."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB25",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Thiếu auth/anonymous",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Gọi protected action không principal hợp lệ, trước bất kỳ provider I/O."
+      ],
+      "expected": [
+        "Từ chối trước I/O; không attempt, domain write hoặc PII leakage."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB26",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "App Check lỗi ở gateway",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Integration request App Check thiếu/invalid với enforcement hiện có."
+      ],
+      "expected": [
+        "Handler không chạy; action popup không cứu gateway; không tắt App Check."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB27",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Quyền chủ sở hữu/moderator",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Resume PASSED nhưng mất quyền resource/moderation giữa hai lần."
+      ],
+      "expected": [
+        "Recheck current auth/claims/ownership; CAPTCHA không cấp quyền nghiệp vụ."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB28",
+      "layer": "backend_contract",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Quota nghiệp vụ hiện có",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Boundary 29/30 nonmoderate và 119/120 moderate trong giờ; reset server hour."
+      ],
+      "expected": [
+        "Giữ limit 30/120; quota reject trước assessment; không dùng challenge để vượt quota."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB29",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Limiter nhiều instance",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Burst cùng UID và nhiều UID trên nhiều instances, fake server time."
+      ],
+      "expected": [
+        "UID và project limiter atomic trước I/O; bounded calls, không process-memory limiter."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB30",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Provider ngoài transaction",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Ép Firestore transaction retry/conflict sau assessment."
+      ],
+      "expected": [
+        "Provider call không chạy lại theo transaction retry; token single-use không bị tiêu hai lần."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB31",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Provider timeout trong enforce",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Assessment timeout/abort/5xx; bounded retry."
+      ],
+      "expected": [
+        "Fail closed và giữ draft/intent; zero domain writes; không score giả."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB32",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Provider outage trong observe",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Assessment timeout khi mode observe và baseline command hợp lệ."
+      ],
+      "expected": [
+        "Telemetry unavailable; baseline auth/AppCheck/quota giữ nguyên; không gán score thấp/zero."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB33",
+      "layer": "backend_contract",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Client cũ theo rollout",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Gọi payload cũ ở observe và enforce; kiểm tra frontend capability trước bật enforce."
+      ],
+      "expected": [
+        "Observe tương thích baseline; enforce có lỗi typed/rollout rõ, không bypass im lặng."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB34",
+      "layer": "backend_contract",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Luồng ngoài scope không CAPTCHA",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Duyệt public, gõ/Next/preview/drafts, withdraw/bookmark/progress/coding."
+      ],
+      "expected": [
+        "Không thêm token/popup/provider I/O vào các luồng ngoài action v1."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB35",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Payload/token quá lớn",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Gửi malformed envelope, token quá dài và payload vượt schema bounds."
+      ],
+      "expected": [
+        "Reject trước provider I/O; log không chứa raw input."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB36",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Dữ liệu nghiệp vụ invalid",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Gửi field thiếu, year ngoài domain bounds, invalid rating/salary với token giả lập tốt."
+      ],
+      "expected": [
+        "Domain validation hiện có trước paid I/O; không vì CAPTCHA mà chấp nhận dữ liệu sai."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB37",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Moderation và publish hiện có",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Dùng receipt replay sau thay đổi quyền; gọi action moderate."
+      ],
+      "expected": [
+        "Auth/claims vẫn được kiểm tra; moderation/publish ngoài v1 CAPTCHA và side effects giữ nguyên."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB38",
+      "layer": "backend_contract",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Upload retry READY",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Dùng stable uploadId/digest hợp lệ; retry upload đã READY."
+      ],
+      "expected": [
+        "Reuse kết quả; không reupload/recharge hoặc đổi namespace sang requestId contribution."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB39",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Challenge trước storage save",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Logo bị step-up trước savePrivateLogo."
+      ],
+      "expected": [
+        "Zero bytes/storage side effects trước authorization hợp lệ."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB40",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Đổi bytes cùng uploadId",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Upload attempt digest A; retry bytes B với cùng uploadId."
+      ],
+      "expected": [
+        "Conflict; không ghi đè artifact bằng grant A."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB41",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Upload race DELETED",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Đặt upload DELETED trong lúc upload/finalize; inject cleanup error."
+      ],
+      "expected": [
+        "Không hồi sinh READY; cleanup/reconciliation rõ, không xóa artifact không thuộc intent."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB42",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Logo/profile token khác action",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Dùng token upload cho profile submit và ngược lại."
+      ],
+      "expected": [
+        "Từ chối action mismatch; không shared captchaPassed flag."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB43",
+      "layer": "backend_contract",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Giữ upload qua challenge profile",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Logo READY; profile final submit cần challenge rồi retry."
+      ],
+      "expected": [
+        "Giữ uploadId và draft; không upload lại vì challenge action khác."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB44",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Rollback atomic grant/receipt",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Inject failure trong transaction sau các writes trước commit."
+      ],
+      "expected": [
+        "Grant, receipt, quota, domain cùng rollback; retry có thể phục hồi đúng một lần."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB45",
+      "layer": "backend_contract",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Quota logo hiện có",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Boundary 9/10 logo uploads trong server hour."
+      ],
+      "expected": [
+        "Giữ 10/giờ; quota reject trước provider/storage side effects."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB46",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Availability hiện có",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Tắt COMMUNITY_PROGRESS_ENABLED trên nonlocal; gọi protected command."
+      ],
+      "expected": [
+        "Unavailable trước assessment; không bỏ qua availability vì có PASSED."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB47",
+      "layer": "backend_contract",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Redact log/metrics",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Capture logger cho tất cả lỗi/response; dùng marker token, salary, email, UID."
+      ],
+      "expected": [
+        "Không raw token/payload/PII/UID labels; outcome/action/stage hữu hạn."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RB48",
+      "layer": "backend_contract",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Reservation chi phí chia sẻ",
+      "preconditions": [
+        "Future approved implementation; emulator/unit adapters with valid authenticated business fixtures; fake provider/clock/counters. No production writes."
+      ],
+      "steps": [
+        "Mô phỏng headroom chưa biết/cạn, App Check refresh và concurrent action allocations."
+      ],
+      "expected": [
+        "Assessment path inactive khi không chứng minh được allowance và ceiling USD5; không dùng budget alert như hard cap."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL01",
+      "layer": "live_provider",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Hai SDK cùng tồn tại",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Trên probe được duyệt, tải App Check và action/policy SDK theo cả hai thứ tự; submit."
+      ],
+      "expected": [
+        "Loader singleton; cả attestation và action token hợp lệ; không overwrite globals."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only.",
+        "partial_evidence_ref": "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "partial_scope": "Both loader orders executed on desktop IAB; remount/concurrency/error cases incomplete.",
+        "full_case_completed": false
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL02",
+      "layer": "live_provider",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Hoàn thành Google challenge thật",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Người kiểm thử hoàn thành visual/audio khi Google cung cấp trên desktop/mobile."
+      ],
+      "expected": [
+        "Có token và assessment thực; popup/blur không che puzzle hay cản thao tác."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only.",
+        "partial_evidence_ref": "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "partial_scope": "Human completed real visual challenge and backend returned PASSED; audio/AT/device variants incomplete.",
+        "full_case_completed": false
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL03",
+      "layer": "live_provider",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Verdict API thực tế",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Đối chiếu fixtures SDK/REST version được pin với PASSED/FAILED/NOCAPTCHA."
+      ],
+      "expected": [
+        "Adapter theo đúng enum thực tế; invalid/unknown bị reject."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only.",
+        "partial_evidence_ref": "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "partial_scope": "Real PASSED/NOCAPTCHA observed; remaining enum/failure variants incomplete.",
+        "full_case_completed": false
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL04",
+      "layer": "live_provider",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "App Check production gateway",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Probe với attestation hợp lệ và invalid từ test surface đã duyệt."
+      ],
+      "expected": [
+        "Đăng ký SCORE key đúng app; enforcement giữ nguyên; invalid không vào handler."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL05",
+      "layer": "live_provider",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Domain và loại key",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Đối chiếu allowlist chính xác với origins được duyệt; thử wrong-origin/key type."
+      ],
+      "expected": [
+        "Đúng SCORE/POLICY_BASED_CHALLENGE, project, hostname; wrong origin không accepted."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only.",
+        "partial_evidence_ref": "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "partial_scope": "Three localhost-only purpose-specific keys read back; other-host negative case and production allowlist not run.",
+        "full_case_completed": false
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL06",
+      "layer": "live_provider",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Đăng nhập Google tại chỗ",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Trong form có draft, đăng nhập/logout/login bằng luồng app hiện tại."
+      ],
+      "expected": [
+        "Giữ route và draft theo contract; auth khác UID hủy attempt; không đổi luồng login."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL07",
+      "layer": "live_provider",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Thiết bị/assistive tech thật",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Safari iOS vật lý, VoiceOver/NVDA, keyboard, audio và native zoom 200%."
+      ],
+      "expected": [
+        "Hoàn thành và hủy được challenge; focus/status/draft đúng; không suy từ axe."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL08",
+      "layer": "live_provider",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Locale Google thật",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Chọn VI/EN ở app rồi kích hoạt Google integration thực."
+      ],
+      "expected": [
+        "Shell và provider locale phù hợp nơi API hỗ trợ; không dịch giả iframe."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only.",
+        "partial_evidence_ref": "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "partial_scope": "Google VI observed only; EN real-provider case not run.",
+        "full_case_completed": false
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL09",
+      "layer": "live_provider",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "False positive trên người thật",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Đo cohort VPN/shared-IP/privacy/browser/keyboard với consent và sampling được duyệt."
+      ],
+      "expected": [
+        "Đo silent-pass target >=98% và abandonment; không coi một score là kết luận bot hay hứa đạt trước đo."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL10",
+      "layer": "live_provider",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "CDN/mạng provider lỗi",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Chặn CDN hoặc giả lập offline/timeout trên probe, sau đó phục hồi."
+      ],
+      "expected": [
+        "Giữ draft, retry đúng intent; enforce không ghi, observe theo policy; không loop."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL11",
+      "layer": "live_provider",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Thiếu score khác score thấp",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Quan sát token/assessment hợp lệ có score và lỗi không có assessment."
+      ],
+      "expected": [
+        "Unavailable được phân biệt; không biến error thành score=0 hoặc success."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL12",
+      "layer": "live_provider",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Billing đúng project hiện có",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Ngay trước live S0 probe, readback lại project satsuniccode và account người dùng chọn; không tạo project."
+      ],
+      "expected": [
+        "Billing target khớp suffix B5E799; credential/account đầy đủ không vào repo."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only.",
+        "previous_evidence": "Earlier billing link/readback passed in recaptcha-risk-v1-s0-readiness.md; this fresh pre-probe check has not run.",
+        "partial_evidence_ref": "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "partial_scope": "BillingEnabledTrue/exact selected account readback; no continuously activated production path.",
+        "full_case_completed": false
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL13",
+      "layer": "live_provider",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Hạn miễn phí chia sẻ",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Readback usage/allowance tổ chức bao gồm App Check/site/project khác và trễ usage."
+      ],
+      "expected": [
+        "Chứng minh conservative headroom trước live probe; unknown không bằng còn miễn phí."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only.",
+        "partial_evidence_ref": "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "partial_scope": "Declared two consumers read; bounded27/40test reservations and observed counts below cutoff; no continuous/global hard cap.",
+        "full_case_completed": false
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL14",
+      "layer": "live_provider",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Calibration threshold",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Quan sát score challenge/pass trên traffic probe được duyệt."
+      ],
+      "expected": [
+        "Threshold là policy có owner/revision; không bật always-challenge=1 hay guarantee never-challenge."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL15",
+      "layer": "live_provider",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Latency và bundle thực",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Đo warm/cold riêng, p95 submit và initial public route bundle."
+      ],
+      "expected": [
+        "Warm target phần tăng <=700ms được đo; cold riêng; SDK không chặn public render."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL16",
+      "layer": "live_provider",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Callback đến muộn",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Đóng popup/unmount/logout lúc Google đang chạy; callback/response đến sau."
+      ],
+      "expected": [
+        "Không submit sau cancel, không success sai UID; pending commit phải phục hồi receipt."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RL17",
+      "layer": "live_provider",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Host overlay thật",
+      "preconditions": [
+        "S0 unblocked first; existing satsuniccode project only; admissible USD5 controls and approved isolated probe/identities; no customer traffic."
+      ],
+      "steps": [
+        "Mở Google overlay khi native dialog hoạt động, Escape/internal suspend/close."
+      ],
+      "expected": [
+        "Không top-layer/inert/aria-hidden/focus trap cản iframe; không di chuyển/query DOM riêng Google."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only.",
+        "partial_evidence_ref": "docs/evidence/recaptcha-risk-v1-live-s0.json",
+        "partial_scope": "Desktop real puzzle and native form restore with preserved draft/focus; AT/mobile/cancel races incomplete.",
+        "full_case_completed": false
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RO01",
+      "layer": "operations",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Service identity tối thiểu",
+      "preconditions": [
+        "Implemented candidate and approved isolated fixtures/config access; read-only production checks unless specifically authorized."
+      ],
+      "steps": [
+        "Review attached service account và permissions cho createAssessment; browser config."
+      ],
+      "expected": [
+        "Không credential file/secret trong browser/repo; chỉ quyền cần thiết, không broad grant."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RO02",
+      "layer": "operations",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Ngưỡng giá USD8 vượt ceiling USD5",
+      "preconditions": [
+        "Implemented candidate and approved isolated fixtures/config access; read-only production checks unless specifically authorized."
+      ],
+      "steps": [
+        "Đối chiếu pricing hiện hành và shared allowance trước bật path."
+      ],
+      "expected": [
+        "Không active assessment nếu có thể vượt ceiling; alert không được mô tả là hard cap."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RO03",
+      "layer": "operations",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Rollout và rollback",
+      "preconditions": [
+        "Implemented candidate and approved isolated fixtures/config access; read-only production checks unless specifically authorized."
+      ],
+      "steps": [
+        "Rehearse observe -> frontend capability -> pilot -> enforce; rollback candidate."
+      ],
+      "expected": [
+        "Giữ receipts/attempt semantics và App Check cũ; có stop switch, không xóa business data."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RO04",
+      "layer": "operations",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Abuse/DoS chi phí",
+      "preconditions": [
+        "Implemented candidate and approved isolated fixtures/config access; read-only production checks unless specifically authorized."
+      ],
+      "steps": [
+        "Load bounded fixtures nhiều UID/requestId và retries, không provider thật."
+      ],
+      "expected": [
+        "Limiter chặn trước I/O và có visibility; không unlimited per-user pass hoặc fail-open enforce."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RO05",
+      "layer": "operations",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Rules collections riêng",
+      "preconditions": [
+        "Implemented candidate and approved isolated fixtures/config access; read-only production checks unless specifically authorized."
+      ],
+      "steps": [
+        "Emulator kiểm tra anonymous/owner/other trực tiếp với attempt/grant/receipt controls; fake time."
+      ],
+      "expected": [
+        "Private protection collections không client-writable/readable ngoài contract; TTL không là auth gate."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RO06",
+      "layer": "operations",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Privacy signals",
+      "preconditions": [
+        "Implemented candidate and approved isolated fixtures/config access; read-only production checks unless specifically authorized."
+      ],
+      "steps": [
+        "Inspect assessment body và trusted request metadata; spoof forwarded headers."
+      ],
+      "expected": [
+        "Không salary/review/sourcecode/email; signals tối thiểu, source đáng tin, retention/notice có owner."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RO07",
+      "layer": "operations",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Observability hữu hạn",
+      "preconditions": [
+        "Implemented candidate and approved isolated fixtures/config access; read-only production checks unless specifically authorized."
+      ],
+      "steps": [
+        "Inspect counters cho action/stage/outcome và timeout/unknown/spend-limit alerts."
+      ],
+      "expected": [
+        "Không token/PII/high-cardinality label; unavailable riêng; rollout có số liệu đủ dừng."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RO08",
+      "layer": "operations",
+      "case_type": "negative",
+      "priority": "P0",
+      "title": "Môi trường và đồng thời",
+      "preconditions": [
+        "Implemented candidate and approved isolated fixtures/config access; read-only production checks unless specifically authorized."
+      ],
+      "steps": [
+        "Verify runtime owner, ports, fixture namespace và target trước bất kỳ mutable suite."
+      ],
+      "expected": [
+        "Không reset/reseed shared runtime; không dùng production customer data làm test; không project mới."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RO09",
+      "layer": "operations",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Dependency/bundle",
+      "preconditions": [
+        "Implemented candidate and approved isolated fixtures/config access; read-only production checks unless specifically authorized."
+      ],
+      "steps": [
+        "Review official SDK lockfile diff, security compatibility và public initial JS."
+      ],
+      "expected": [
+        "Chỉ dependency cần thiết sau S0; không unrelated upgrade, SDK singleton/lazy hợp lý."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RO10",
+      "layer": "operations",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Journey nghiệp vụ đầy đủ",
+      "preconditions": [
+        "Implemented candidate and approved isolated fixtures/config access; read-only production checks unless specifically authorized."
+      ],
+      "steps": [
+        "E2E review/salary/report/company/logo bằng identities và fixtures được duyệt."
+      ],
+      "expected": [
+        "Đúng moderation/domain receipt, quota/ownership, recovery và lịch sử; Google pass không thay domain success."
+      ],
+      "execution": {
+        "status": "NOT_RUN",
+        "reason": "Application integration not implemented; S0/provider/budget gates incomplete. Authored expectation only."
+      },
+      "test_ref": null
+    },
+    {
+      "id": "RP30",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Tiêu đề đúng lỗi, không bắt xác minh cho lỗi mạng",
+      "preconditions": [
+        "Standalone design proxy, localhost:4399; synthetic states; no backend/Google."
+      ],
+      "steps": [
+        "Chọn offline/limited/error/expired/unknown lần lượt ở VI và EN."
+      ],
+      "expected": [
+        "Heading mô tả đúng trạng thái; không dùng cùng tiêu đề xác minh cho mọi lỗi."
+      ],
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP30",
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      }
+    },
+    {
+      "id": "RP31",
+      "layer": "prototype",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Một lần bấm để tra kết quả chưa rõ",
+      "preconditions": [
+        "Standalone design proxy, localhost:4399; synthetic states; no backend/Google."
+      ],
+      "steps": [
+        "Chọn unknown/verifying, Quay lại rồi bấm CTA Kiểm tra kết quả đúng một lần."
+      ],
+      "expected": [
+        "Chuyển recovering; không hiện thêm nút yêu cầu bấm lần hai; không contribution acknowledgement."
+      ],
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP31",
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      }
+    },
+    {
+      "id": "RP32",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Sau hủy không tự mở lại khi tiếp tục nhập",
+      "preconditions": [
+        "Standalone design proxy, localhost:4399; synthetic states; no backend/Google."
+      ],
+      "steps": [
+        "Đóng challenge; gõ, đổi checkbox/locale/theme; chỉ cuối cùng mới chủ động gửi."
+      ],
+      "expected": [
+        "Không popup khi passive events; draft nguyên; challenge chỉ trở lại sau gửi rõ ràng."
+      ],
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP32",
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      }
+    },
+    {
+      "id": "RP33",
+      "layer": "prototype",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Đọc/nhập ít rủi ro không bị gián đoạn",
+      "preconditions": [
+        "Standalone design proxy, localhost:4399; synthetic states; no backend/Google."
+      ],
+      "steps": [
+        "Normal: gõ title/body, đổi EN/dark, đọc lại form."
+      ],
+      "expected": [
+        "Không modal, không success tự phát, CTA đúng Send review."
+      ],
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP33",
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      }
+    },
+    {
+      "id": "RP34",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Bấm lặp không restart pending",
+      "preconditions": [
+        "Standalone design proxy, localhost:4399; synthetic states; no backend/Google."
+      ],
+      "steps": [
+        "Chọn challenge hoặc unknown; bắt đầu xử lý; kích hoạt Verify ẩn bốn lần."
+      ],
+      "expected": [
+        "State checking/recovering giữ nguyên, một modal, outcome rỗng; không suy ra provider-call dedupe."
+      ],
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP34",
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      }
+    },
+    {
+      "id": "RP35",
+      "layer": "prototype",
+      "case_type": "happy",
+      "priority": "P1",
+      "title": "Recovery qua locale vẫn giữ draft",
+      "preconditions": [
+        "Standalone design proxy, localhost:4399; synthetic states; no backend/Google."
+      ],
+      "steps": [
+        "Nhập draft nhiều dòng; unknown -> Back -> EN -> Check result một lần."
+      ],
+      "expected": [
+        "Recovering, không challenge/provider slot, giữ exact draft, không success."
+      ],
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP35",
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      }
+    },
+    {
+      "id": "RP36",
+      "layer": "prototype",
+      "case_type": "negative",
+      "priority": "P1",
+      "title": "Tra kết quả cũ không ép xác nhận contribution mới",
+      "preconditions": [
+        "Standalone design proxy, localhost:4399; synthetic states; no backend/Google."
+      ],
+      "steps": [
+        "Bỏ checkbox; unknown -> Back -> Check result; sau đó reviewer chọn normal."
+      ],
+      "expected": [
+        "Check result vẫn enabled/focus và chỉ recovering; checkbox còn bỏ chọn. New Send vẫn disabled."
+      ],
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP36",
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      }
+    },
+    {
+      "id": "RP37",
+      "layer": "prototype",
+      "case_type": "boundary",
+      "priority": "P1",
+      "title": "Style Feedcode hiện tại, light/dark và VI/EN",
+      "preconditions": [
+        "Standalone synthetic design proxy; current Feedcode source tokens verified; no Google SDK in design proxy."
+      ],
+      "steps": [
+        "Chọn từng locale VI/EN và theme light/dark.",
+        "Mở trạng thái challenge; kiểm tra brand, nền, bo góc và màu nút/foreground."
+      ],
+      "expected": [
+        "Brand Feedcode; palette theo current --fc-* tokens; radius14px.",
+        "Dark primary dùng mint với foreground dark, không chữ trắng trên mint.",
+        "Không thay đổi submit/challenge/recovery behavior."
+      ],
+      "execution": {
+        "status": "PASSED",
+        "scope": "synthetic_design_proxy_only",
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "report": "docs/evidence/recaptcha-risk-v1-hardening-tests.json"
+      },
+      "test_ref": "tests/design/recaptcha-risk-v1.spec.ts::RP37"
+    }
+  ],
+  "experience_gates": [
+    {
+      "id": "UX01",
+      "invariant": "No verification interruption while reading/typing or outside scoped submit actions.",
+      "proxy_refs": [
+        "RP01",
+        "RP33"
+      ],
+      "implementation_refs": [
+        "RB34",
+        "RL06",
+        "RL15"
+      ],
+      "implementation_status": "NOT_RUN",
+      "proxy_status": "PASSED",
+      "proxy_scope": "Only the explicitly listed synthetic cases; no inference to the complete implementation gate."
+    },
+    {
+      "id": "UX02",
+      "invariant": "Server-risk step-up only; network/auth/quota do not become bot verdicts.",
+      "proxy_refs": [
+        "RP30"
+      ],
+      "implementation_refs": [
+        "RB02",
+        "RB25",
+        "RB26",
+        "RB28",
+        "RB31",
+        "RB32",
+        "RB46"
+      ],
+      "implementation_status": "NOT_RUN",
+      "proxy_status": "PASSED",
+      "proxy_scope": "Only the explicitly listed synthetic cases; no inference to the complete implementation gate."
+    },
+    {
+      "id": "UX03",
+      "invariant": "Cancel retains draft/route and never sends/reopens after passive events or late callbacks.",
+      "proxy_refs": [
+        "RP02",
+        "RP04",
+        "RP14",
+        "RP32"
+      ],
+      "implementation_refs": [
+        "RL16"
+      ],
+      "implementation_status": "NOT_RUN",
+      "proxy_status": "PASSED",
+      "proxy_scope": "Only the explicitly listed synthetic cases; no inference to the complete implementation gate."
+    },
+    {
+      "id": "UX04",
+      "invariant": "No repeated puzzle for same valid resumed intent or committed receipt; no permanent user pass.",
+      "proxy_refs": [],
+      "implementation_refs": [
+        "RB03",
+        "RB04",
+        "RB21",
+        "RB23",
+        "RB24"
+      ],
+      "implementation_status": "NOT_RUN",
+      "proxy_status": "NOT_APPLICABLE",
+      "proxy_scope": "Only the explicitly listed synthetic cases; no inference to the complete implementation gate."
+    },
+    {
+      "id": "UX05",
+      "invariant": "One explicit check-result action, no new contribution/acknowledgement requirement.",
+      "proxy_refs": [
+        "RP05",
+        "RP06",
+        "RP07",
+        "RP24",
+        "RP31",
+        "RP35",
+        "RP36"
+      ],
+      "implementation_refs": [
+        "RB24"
+      ],
+      "implementation_status": "NOT_RUN",
+      "proxy_status": "PASSED",
+      "proxy_scope": "Only the explicitly listed synthetic cases; no inference to the complete implementation gate."
+    },
+    {
+      "id": "UX06",
+      "invariant": "Silent assessment stays inline; pending is bounded/recoverable without duplicate work.",
+      "proxy_refs": [
+        "RP12",
+        "RP19",
+        "RP34"
+      ],
+      "implementation_refs": [
+        "RB30",
+        "RB31",
+        "RL10",
+        "RL15"
+      ],
+      "unverified_proxy_limits": [
+        "No real timer/provider; timeout and silent assessment routing not implemented."
+      ],
+      "implementation_status": "NOT_RUN",
+      "proxy_status": "PASSED",
+      "proxy_scope": "Only the explicitly listed synthetic cases; no inference to the complete implementation gate."
+    },
+    {
+      "id": "UX07",
+      "invariant": "State-specific error and only useful recovery; prechallenge service errors inline.",
+      "proxy_refs": [
+        "RP08",
+        "RP09",
+        "RP10",
+        "RP11",
+        "RP30"
+      ],
+      "implementation_refs": [
+        "RB25",
+        "RB28",
+        "RB31"
+      ],
+      "unverified_proxy_limits": [
+        "Production inline routing not implemented; toolbar can illustrate modal states."
+      ],
+      "implementation_status": "NOT_RUN",
+      "proxy_status": "PASSED",
+      "proxy_scope": "Only the explicitly listed synthetic cases; no inference to the complete implementation gate."
+    },
+    {
+      "id": "UX08",
+      "invariant": "Calibrate real-human false positives; no challenge-every-time threshold or VPN/IP-only decision.",
+      "proxy_refs": [],
+      "implementation_refs": [
+        "RL09",
+        "RL14"
+      ],
+      "implementation_status": "NOT_RUN",
+      "proxy_status": "NOT_APPLICABLE",
+      "proxy_scope": "Only the explicitly listed synthetic cases; no inference to the complete implementation gate."
+    },
+    {
+      "id": "UX09",
+      "invariant": "Readable and operable mobile/locale/theme/input/AT/audio/zoom; provider iframe is not obstructed.",
+      "proxy_refs": [
+        "RP14",
+        "RP18",
+        "RP20",
+        "RP21",
+        "RP25"
+      ],
+      "implementation_refs": [
+        "RL02",
+        "RL07",
+        "RL17"
+      ],
+      "implementation_status": "NOT_RUN",
+      "proxy_status": "PASSED",
+      "proxy_scope": "Only the explicitly listed synthetic cases; no inference to the complete implementation gate."
+    },
+    {
+      "id": "UX10",
+      "invariant": "Measure silent-pass, latency, abandonment, repeat challenge and timeout before rollout.",
+      "proxy_refs": [],
+      "implementation_refs": [
+        "RL09",
+        "RL15",
+        "RO03",
+        "RO07"
+      ],
+      "implementation_status": "NOT_RUN",
+      "proxy_status": "NOT_APPLICABLE",
+      "proxy_scope": "Only the explicitly listed synthetic cases; no inference to the complete implementation gate."
+    }
+  ],
+  "experience_review_ref": "docs/evidence/recaptcha-risk-v1-ux-review.md"
+}

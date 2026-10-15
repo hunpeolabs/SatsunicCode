@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Feedcode — duyệt loading bar</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f2f7f5;
+        --muted: #a8bdb5;
+        --line: #2b403b;
+        --surface: #111e20;
+        --bg: #0c1517;
+        --accent: #65e7c2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.5 Inter,
+          ui-sans-serif,
+          system-ui,
+          sans-serif;
+      }
+      iframe {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        min-height: 44px;
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: transparent;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      button[aria-pressed="true"] {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .loading-bar {
+        height: 3px;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--accent) 13%, transparent);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 120ms ease-out;
+      }
+      .loading-bar.active {
+        opacity: 1;
+      }
+      .loading-bar::after {
+        content: "";
+        display: block;
+        width: 32%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent) 24%,
+          var(--accent) 76%,
+          transparent
+        );
+        transform: translateX(-110%);
+        animation: loading-sweep 1500ms linear infinite;
+        animation-play-state: paused;
+      }
+      .loading-bar.active::after {
+        animation-play-state: running;
+      }
+      .loading-bar.quiet::after {
+        animation: none;
+        transform: translateX(106%);
+      }
+      #page-bar {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 80;
+      }
+      #page-bar.light {
+        --accent: #08765d;
+      }
+      .inline-bar {
+        height: 4px;
+        border-radius: 2px;
+        margin-top: 14px;
+      }
+      @keyframes loading-sweep {
+        from {
+          transform: translateX(-110%);
+        }
+        to {
+          transform: translateX(420%);
+        }
+      }
+      .review {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        width: 376px;
+        max-width: calc(100% - 32px);
+        max-height: calc(100dvh - 112px);
+        overflow: auto;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        box-shadow: 0 12px 36px #0003;
+        z-index: 90;
+      }
+      .review-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .eyebrow {
+        margin: 0 0 4px;
+        font:
+          11px/1.6 ui-monospace,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        line-height: 1.3;
+        font-weight: 550;
+        letter-spacing: -0.5px;
+      }
+      .close {
+        flex: none;
+        padding: 0;
+        width: 44px;
+        font-size: 22px;
+      }
+      .note {
+        margin: 12px 0 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .controls button {
+        padding: 8px 4px;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      .state {
+        min-height: 24px;
+        margin: 14px 0 16px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .sample {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .sample.light {
+        --ink: #0c1517;
+        --muted: #52685f;
+        --line: #d4e0da;
+        --surface: #fff;
+        --accent: #08765d;
+        color: var(--ink);
+        background: var(--surface);
+        margin-top: 10px;
+      }
+      .sample-label {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .sample-label strong {
+        font-size: 13px;
+        font-weight: 550;
+      }
+      .sample p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .sample .loading-bar {
+        opacity: 1;
+      }
+      .sample .loading-bar::after {
+        animation-play-state: running;
+      }
+      .settings {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      .settings button {
+        min-width: 44px;
+        padding: 8px 11px;
+        font-size: 12px;
+      }
+      .settings label {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+        color: var(--muted);
+        min-height: 44px;
+      }
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--accent);
+      }
+      .restore {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 90;
+        background: var(--surface);
+        border-radius: 12px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body.reduced .loading-bar {
+        transition: none;
+      }
+      body.reduced .loading-bar::after {
+        animation: none;
+        transform: translateX(106%);
+      }
+      body.text-large .review button,
+      body.text-large .sample p,
+      body.text-large .settings label {
+        font-size: 24px;
+      }
+      body.text-large .note,
+      body.text-large .state,
+      body.text-large .sample strong {
+        font-size: 26px;
+      }
+      body.text-large h1 {
+        font-size: 36px;
+      }
+      body.text-large .eyebrow {
+        font-size: 22px;
+      }
+      body.text-large .review-head > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      body.text-large .controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      body.text-large .settings {
+        flex-wrap: wrap;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loading-bar {
+          transition: none;
+        }
+        .loading-bar::after {
+          animation: none !important;
+          transform: translateX(106%);
+        }
+      }
+      @media (max-width: 600px) {
+        .review {
+          right: 16px;
+          bottom: 16px;
+          padding: 16px;
+          border-radius: 12px;
+        }
+        h1 {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <iframe src="/" title="Website Feedcode hiện có"></iframe>
+    <div
+      id="page-bar"
+      class="loading-bar"
+      role="progressbar"
+      aria-label="Đang tải trang…"
+      aria-hidden="true"
+    ></div>
+    <aside class="review" aria-labelledby="review-title">
+      <div class="review-head">
+        <div>
+          <p class="eyebrow">Feedcode / Design preview</p>
+          <h1 id="review-title">Một nhịp tải, xuyên suốt.</h1>
+        </div>
+        <button class="close" aria-label="Thu gọn bản xem trước" id="collapse">
+          ×
+        </button>
+      </div>
+      <p class="note" id="note">
+        Mô phỏng trên website hiện có. Thanh trên cùng cho tải trang; thanh
+        trong khu vực thao tác cho dữ liệu, lưu và chạy mã.
+      </p>
+      <div class="controls" aria-label="Mô phỏng trạng thái tải">
+        <button id="route">Tải trang</button><button id="fast">Tải nhanh</button
+        ><button id="long">Chờ lâu</button>
+        <button id="overlap">Tải nối tiếp</button
+        ><button id="finish">Hoàn tất</button><button id="fail">Lỗi</button>
+      </div>
+      <p class="state" id="state" role="status" aria-live="polite">
+        Chọn trạng thái để xem thanh trên cùng.
+      </p>
+      <div class="sample" aria-label="Mẫu tải trong khu vực thao tác, nền tối">
+        <div class="sample-label">
+          <strong id="sample-title">Run / Submit</strong
+          ><span aria-hidden="true">↗</span>
+        </div>
+        <p id="sample-copy">Đã gửi yêu cầu. Đang chờ kết quả.</p>
+        <div class="loading-bar inline-bar" aria-hidden="true"></div>
+      </div>
+      <div class="sample light" aria-label="Mẫu tải dữ liệu, nền sáng">
+        <div class="sample-label">
+          <strong id="light-title">Nội dung</strong
+          ><span aria-hidden="true">↗</span>
+        </div>
+        <p id="light-copy">Đang tải nội dung…</p>
+        <div class="loading-bar inline-bar" aria-hidden="true"></div>
+      </div>
+      <div class="settings">
+        <label
+          ><input type="checkbox" id="reduced" /><span id="reduced-label"
+            >Giảm chuyển động</span
+          ></label
+        >
+        <button id="locale" aria-label="Xem bản tiếng Anh">EN</button>
+      </div>
+    </aside>
+    <button id="restore" class="restore" hidden>Xem thiết kế loading</button>
+    <script>
+      // Design-only simulation: never wraps network requests or changes the app.
+      const byId = (id) => document.getElementById(id);
+      const bar = byId("page-bar");
+      const pending = new Set();
+      const timers = new Set();
+      let revealTimer,
+        quietTimer,
+        sequence = 0,
+        locale = "vi",
+        state = "idle";
+      const sampleTimer = setTimeout(
+        () =>
+          document
+            .querySelectorAll(".sample .loading-bar")
+            .forEach((sample) => sample.classList.add("quiet")),
+        5000,
+      );
+      const words = {
+        vi: {
+          title: "Một nhịp tải, xuyên suốt.",
+          note: "Mô phỏng trên website hiện có. Thanh trên cùng cho tải trang; thanh trong khu vực thao tác cho dữ liệu, lưu và chạy mã.",
+          route: "Tải trang",
+          fast: "Tải nhanh",
+          long: "Chờ lâu",
+          overlap: "Tải nối tiếp",
+          finish: "Hoàn tất",
+          fail: "Lỗi",
+          reduced: "Giảm chuyển động",
+          idle: "Chọn trạng thái để xem thanh trên cùng.",
+          loading: "Đang tải trang…",
+          waiting: "Vẫn đang tải trang…",
+          done: "Mô phỏng tải đã kết thúc.",
+          quick: "Tải nhanh: thanh không nháy.",
+          error:
+            "Mô phỏng lỗi: thanh dừng, thông báo lỗi nằm tại nơi phát sinh.",
+          titleLight: "Nội dung",
+          copyLight: "Đang tải nội dung…",
+          copy: "Đã gửi yêu cầu. Đang chờ kết quả.",
+          collapse: "Thu gọn bản xem trước",
+          restore: "Xem thiết kế loading",
+          locale: "Xem bản tiếng Anh",
+          controls: "Mô phỏng trạng thái tải",
+          darkSample: "Mẫu tải trong khu vực thao tác, nền tối",
+          lightSample: "Mẫu tải dữ liệu, nền sáng",
+          frame: "Website Feedcode hiện có",
+        },
+        en: {
+          title: "One loading rhythm. Everywhere.",
+          note: "Preview on the existing website. The top bar is for page loads; inline bars are for data, saves and code execution.",
+          route: "Page load",
+          fast: "Fast load",
+          long: "Long wait",
+          overlap: "Two loads",
+          finish: "Finish",
+          fail: "Error",
+          reduced: "Reduced motion",
+          idle: "Choose a state to preview the top bar.",
+          loading: "Loading page…",
+          waiting: "Still loading the page…",
+          done: "Load simulation finished.",
+          quick: "Fast load: the bar does not flash.",
+          error:
+            "Error simulation: the bar stops; the error stays where it occurred.",
+          titleLight: "Content",
+          copyLight: "Loading content…",
+          copy: "Request sent. Waiting for the result.",
+          collapse: "Collapse preview",
+          restore: "Preview loading design",
+          locale: "View Vietnamese version",
+          controls: "Simulate loading states",
+          darkSample: "Inline loading sample, dark theme",
+          lightSample: "Data loading sample, light theme",
+          frame: "Existing Feedcode website",
+        },
+      };
+      function renderText() {
+        const w = words[locale];
+        document.documentElement.lang = locale;
+        byId("review-title").textContent = w.title;
+        byId("note").textContent = w.note;
+        ["route", "fast", "long", "overlap", "finish", "fail"].forEach(
+          (id) => (byId(id).textContent = w[id]),
+        );
+        byId("state").textContent = w[state];
+        byId("sample-copy").textContent = w.copy;
+        byId("light-title").textContent = w.titleLight;
+        byId("light-copy").textContent = w.copyLight;
+        byId("reduced-label").textContent = w.reduced;
+        byId("collapse").setAttribute("aria-label", w.collapse);
+        byId("restore").textContent = w.restore;
+        byId("locale").textContent = locale === "vi" ? "EN" : "VI";
+        byId("locale").setAttribute("aria-label", w.locale);
+        bar.setAttribute("aria-label", w.loading);
+        document
+          .querySelector(".controls")
+          .setAttribute("aria-label", w.controls);
+        document
+          .querySelector(".sample")
+          .setAttribute("aria-label", w.darkSample);
+        document
+          .querySelector(".sample.light")
+          .setAttribute("aria-label", w.lightSample);
+        document.querySelector("iframe").title = w.frame;
+      }
+      function setState(next) {
+        state = next;
+        byId("state").textContent = words[locale][state];
+      }
+      function schedule(fn, delay) {
+        const id = setTimeout(() => {
+          timers.delete(id);
+          fn();
+        }, delay);
+        timers.add(id);
+        return id;
+      }
+      function stop(message = "done") {
+        pending.clear();
+        timers.forEach(clearTimeout);
+        timers.clear();
+        revealTimer = quietTimer = undefined;
+        bar.classList.remove("active", "quiet");
+        bar.setAttribute("aria-hidden", "true");
+        setState(message);
+      }
+      function begin() {
+        const id = ++sequence;
+        if (!pending.size) {
+          bar.classList.remove("quiet");
+          revealTimer = schedule(() => {
+            if (!pending.size) return;
+            bar.classList.add("active");
+            bar.setAttribute("aria-hidden", "false");
+            setState("loading");
+          }, 160);
+          quietTimer = schedule(() => {
+            if (!pending.size) return;
+            bar.classList.add("quiet");
+            setState("waiting");
+          }, 5000);
+        }
+        pending.add(id);
+        return () => {
+          if (!pending.delete(id) || pending.size) return;
+          stop();
+        };
+      }
+      byId("route").onclick = () => {
+        stop("idle");
+        const end = begin();
+        schedule(end, 2400);
+      };
+      byId("fast").onclick = () => {
+        stop("idle");
+        const end = begin();
+        schedule(() => {
+          end();
+          setState("quick");
+        }, 70);
+      };
+      byId("long").onclick = () => {
+        stop("idle");
+        begin();
+      };
+      byId("overlap").onclick = () => {
+        stop("idle");
+        const first = begin();
+        schedule(() => {
+          const second = begin();
+          schedule(first, 500);
+          schedule(second, 2600);
+        }, 900);
+      };
+      byId("finish").onclick = () => stop();
+      byId("fail").onclick = () => stop("error");
+      byId("reduced").onchange = (event) =>
+        document.body.classList.toggle("reduced", event.target.checked);
+      byId("locale").onclick = () => {
+        locale = locale === "vi" ? "en" : "vi";
+        renderText();
+      };
+      byId("collapse").onclick = () => {
+        document.querySelector(".review").hidden = true;
+        byId("restore").hidden = false;
+        byId("restore").focus();
+      };
+      byId("restore").onclick = () => {
+        byId("restore").hidden = true;
+        document.querySelector(".review").hidden = false;
+        byId("collapse").focus();
+      };
+      // Observe only the rendered theme; never change app preferences or state.
+      let themeObserver;
+      function observeTheme() {
+        themeObserver?.disconnect();
+        const appBody = document.querySelector("iframe").contentDocument?.body;
+        if (!appBody) return;
+        const syncTheme = () =>
+          bar.classList.toggle("light", appBody.dataset.theme === "light");
+        syncTheme();
+        themeObserver = new MutationObserver(syncTheme);
+        themeObserver.observe(appBody, {
+          attributes: true,
+          attributeFilter: ["data-theme"],
+        });
+      }
+      document.querySelector("iframe").addEventListener("load", observeTheme);
+      window.addEventListener("pageshow", observeTheme);
+      document.addEventListener("visibilitychange", () =>
+        document.body.classList.toggle(
+          "reduced",
+          document.hidden || byId("reduced").checked,
+        ),
+      );
+      window.addEventListener("pagehide", () => {
+        stop("idle");
+        clearTimeout(sampleTimer);
+        document
+          .querySelectorAll(".sample .loading-bar")
+          .forEach((sample) => sample.classList.add("quiet"));
+        themeObserver?.disconnect();
+      });
+      const previewParams = new URLSearchParams(location.search);
+      document.body.classList.toggle(
+        "text-large",
+        previewParams.get("text") === "200",
+      );
+      if (previewParams.get("lang") === "en") {
+        locale = "en";
+        renderText();
+      }
+      if (previewParams.get("state") === "loading") begin();
+    </script>
+  </body>
+</html>

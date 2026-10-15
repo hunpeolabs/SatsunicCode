@@ -1,0 +1,90 @@
+{
+  "excel-sheet-column-title": {
+    "helpers": "",
+    "body": "long n=num(d.get(\"number\"));StringBuilder s=new StringBuilder();while(n>0){n--;s.append((char)('A'+n%26));n/=26;}return s.reverse().toString();"
+  },
+  "greatest-common-divisor-of-strings": {
+    "helpers": "",
+    "body": "String a=str(d.get(\"a\")),b=str(d.get(\"b\"));if(!(a+b).equals(b+a))return \"\";int x=a.length(),y=b.length();while(y!=0){int t=x%y;x=y;y=t;}return a.substring(0,x);"
+  },
+  "count-odd-numbers-in-an-interval-range": {
+    "helpers": "",
+    "body": "return Math.floorDiv(num(d.get(\"high\"))+1,2)-Math.floorDiv(num(d.get(\"low\")),2);"
+  },
+  "matrix-diagonal-sum": {
+    "helpers": "static long[][] grid(Object raw){List<Object> rows=list(raw);long[][] a=new long[rows.size()][];for(int i=0;i<a.length;i++){Object r=rows.get(i);if(r instanceof String){a[i]=new long[str(r).length()];for(int j=0;j<a[i].length;j++)a[i][j]=str(r).charAt(j)-'0';}else a[i]=arr(r);}return a;}\nstatic List<Object> matrix(long[][] a){List<Object> out=new ArrayList<>();for(long[] r:a)out.add(boxed(r));return out;}\nstatic List<Integer> near(int at,int R,int C,boolean eight){List<Integer> out=new ArrayList<>();int r=at/C,c=at%C;for(int dr=-1;dr<=1;dr++)for(int dc=-1;dc<=1;dc++){if(dr==0&&dc==0||!eight&&Math.abs(dr)+Math.abs(dc)!=1)continue;int nr=r+dr,nc=c+dc;if(nr>=0&&nc>=0&&nr<R&&nc<C)out.add(nr*C+nc);}return out;}\nstatic List<List<Integer>> components(long[][] a){List<List<Integer>> out=new ArrayList<>();int R=a.length,C=R==0?0:a[0].length;boolean[] seen=new boolean[R*C];for(int at=0;at<R*C;at++)if(a[at/C][at%C]==1&&!seen[at]){List<Integer> q=new ArrayList<>();q.add(at);seen[at]=true;for(int i=0;i<q.size();i++)for(int v:near(q.get(i),R,C,false))if(!seen[v]&&a[v/C][v%C]==1){seen[v]=true;q.add(v);}out.add(q);}return out;}\n",
+    "body": "long[][] a=grid(d.get(\"matrix\"));long sum=0;for(int i=0;i<a.length;i++){sum+=a[i][i];if(i!=a.length-1-i)sum+=a[i][a.length-1-i];}return sum;"
+  },
+  "max-points-on-a-line": {
+    "helpers": "static java.math.BigInteger bi(long x){return java.math.BigInteger.valueOf(x);}",
+    "body": "List<Object> raw=list(d.get(\"points\"));long[][] a=new long[raw.size()][];for(int i=0;i<a.length;i++)a[i]=arr(raw.get(i));int best=0;for(int i=0;i<a.length;i++){Map<String,Integer> counts=new HashMap<>();int same=1,group=0;for(int j=0;j<a.length;j++)if(i!=j){java.math.BigInteger dx=bi(a[j][0]).subtract(bi(a[i][0])),dy=bi(a[j][1]).subtract(bi(a[i][1]));if(dx.signum()==0&&dy.signum()==0){same++;continue;}java.math.BigInteger gcd=dx.gcd(dy);dx=dx.divide(gcd);dy=dy.divide(gcd);if(dx.signum()<0||dx.signum()==0&&dy.signum()<0){dx=dx.negate();dy=dy.negate();}String key=dx+\",\"+dy;int c=counts.getOrDefault(key,0)+1;counts.put(key,c);group=Math.max(group,c);}best=Math.max(best,same+group);}return best;"
+  },
+  "rotate-image": {
+    "helpers": "static long[][] grid(Object raw){List<Object> rows=list(raw);long[][] a=new long[rows.size()][];for(int i=0;i<a.length;i++){Object r=rows.get(i);if(r instanceof String){a[i]=new long[str(r).length()];for(int j=0;j<a[i].length;j++)a[i][j]=str(r).charAt(j)-'0';}else a[i]=arr(r);}return a;}\nstatic List<Object> matrix(long[][] a){List<Object> out=new ArrayList<>();for(long[] r:a)out.add(boxed(r));return out;}\nstatic List<Integer> near(int at,int R,int C,boolean eight){List<Integer> out=new ArrayList<>();int r=at/C,c=at%C;for(int dr=-1;dr<=1;dr++)for(int dc=-1;dc<=1;dc++){if(dr==0&&dc==0||!eight&&Math.abs(dr)+Math.abs(dc)!=1)continue;int nr=r+dr,nc=c+dc;if(nr>=0&&nc>=0&&nr<R&&nc<C)out.add(nr*C+nc);}return out;}\nstatic List<List<Integer>> components(long[][] a){List<List<Integer>> out=new ArrayList<>();int R=a.length,C=R==0?0:a[0].length;boolean[] seen=new boolean[R*C];for(int at=0;at<R*C;at++)if(a[at/C][at%C]==1&&!seen[at]){List<Integer> q=new ArrayList<>();q.add(at);seen[at]=true;for(int i=0;i<q.size();i++)for(int v:near(q.get(i),R,C,false))if(!seen[v]&&a[v/C][v%C]==1){seen[v]=true;q.add(v);}out.add(q);}return out;}\n",
+    "body": "long[][] a=grid(d.get(\"matrix\"));for(int r=0;r<a.length;r++)for(int c=r+1;c<a.length;c++){long t=a[r][c];a[r][c]=a[c][r];a[c][r]=t;}for(long[] row:a)for(int l=0,r=row.length-1;l<r;l++,r--){long t=row[l];row[l]=row[r];row[r]=t;}return matrix(a);"
+  },
+  "spiral-matrix": {
+    "helpers": "static long[][] grid(Object raw){List<Object> rows=list(raw);long[][] a=new long[rows.size()][];for(int i=0;i<a.length;i++){Object r=rows.get(i);if(r instanceof String){a[i]=new long[str(r).length()];for(int j=0;j<a[i].length;j++)a[i][j]=str(r).charAt(j)-'0';}else a[i]=arr(r);}return a;}\nstatic List<Object> matrix(long[][] a){List<Object> out=new ArrayList<>();for(long[] r:a)out.add(boxed(r));return out;}\nstatic List<Integer> near(int at,int R,int C,boolean eight){List<Integer> out=new ArrayList<>();int r=at/C,c=at%C;for(int dr=-1;dr<=1;dr++)for(int dc=-1;dc<=1;dc++){if(dr==0&&dc==0||!eight&&Math.abs(dr)+Math.abs(dc)!=1)continue;int nr=r+dr,nc=c+dc;if(nr>=0&&nc>=0&&nr<R&&nc<C)out.add(nr*C+nc);}return out;}\nstatic List<List<Integer>> components(long[][] a){List<List<Integer>> out=new ArrayList<>();int R=a.length,C=R==0?0:a[0].length;boolean[] seen=new boolean[R*C];for(int at=0;at<R*C;at++)if(a[at/C][at%C]==1&&!seen[at]){List<Integer> q=new ArrayList<>();q.add(at);seen[at]=true;for(int i=0;i<q.size();i++)for(int v:near(q.get(i),R,C,false))if(!seen[v]&&a[v/C][v%C]==1){seen[v]=true;q.add(v);}out.add(q);}return out;}\n",
+    "body": "long[][] a=grid(d.get(\"matrix\"));int top=0,bottom=a.length-1,left=0,right=a.length==0?-1:a[0].length-1;List<Object> out=new ArrayList<>();while(top<=bottom&&left<=right){for(int c=left;c<=right;c++)out.add(a[top][c]);top++;for(int r=top;r<=bottom;r++)out.add(a[r][right]);right--;if(top<=bottom){for(int c=right;c>=left;c--)out.add(a[bottom][c]);bottom--;}if(left<=right){for(int r=bottom;r>=top;r--)out.add(a[r][left]);left++;}}return out;"
+  },
+  "spiral-matrix-ii": {
+    "helpers": "static long[][] grid(Object raw){List<Object> rows=list(raw);long[][] a=new long[rows.size()][];for(int i=0;i<a.length;i++){Object r=rows.get(i);if(r instanceof String){a[i]=new long[str(r).length()];for(int j=0;j<a[i].length;j++)a[i][j]=str(r).charAt(j)-'0';}else a[i]=arr(r);}return a;}\nstatic List<Object> matrix(long[][] a){List<Object> out=new ArrayList<>();for(long[] r:a)out.add(boxed(r));return out;}\nstatic List<Integer> near(int at,int R,int C,boolean eight){List<Integer> out=new ArrayList<>();int r=at/C,c=at%C;for(int dr=-1;dr<=1;dr++)for(int dc=-1;dc<=1;dc++){if(dr==0&&dc==0||!eight&&Math.abs(dr)+Math.abs(dc)!=1)continue;int nr=r+dr,nc=c+dc;if(nr>=0&&nc>=0&&nr<R&&nc<C)out.add(nr*C+nc);}return out;}\nstatic List<List<Integer>> components(long[][] a){List<List<Integer>> out=new ArrayList<>();int R=a.length,C=R==0?0:a[0].length;boolean[] seen=new boolean[R*C];for(int at=0;at<R*C;at++)if(a[at/C][at%C]==1&&!seen[at]){List<Integer> q=new ArrayList<>();q.add(at);seen[at]=true;for(int i=0;i<q.size();i++)for(int v:near(q.get(i),R,C,false))if(!seen[v]&&a[v/C][v%C]==1){seen[v]=true;q.add(v);}out.add(q);}return out;}\n",
+    "body": "int n=(int)num(d.get(\"size\")),top=0,bottom=n-1,left=0,right=n-1;long value=1;long[][] a=new long[n][n];while(top<=bottom&&left<=right){for(int c=left;c<=right;c++)a[top][c]=value++;top++;for(int r=top;r<=bottom;r++)a[r][right]=value++;right--;if(top<=bottom){for(int c=right;c>=left;c--)a[bottom][c]=value++;bottom--;}if(left<=right){for(int r=bottom;r>=top;r--)a[r][left]=value++;left++;}}return matrix(a);"
+  },
+  "set-matrix-zeroes": {
+    "helpers": "static long[][] grid(Object raw){List<Object> rows=list(raw);long[][] a=new long[rows.size()][];for(int i=0;i<a.length;i++){Object r=rows.get(i);if(r instanceof String){a[i]=new long[str(r).length()];for(int j=0;j<a[i].length;j++)a[i][j]=str(r).charAt(j)-'0';}else a[i]=arr(r);}return a;}\nstatic List<Object> matrix(long[][] a){List<Object> out=new ArrayList<>();for(long[] r:a)out.add(boxed(r));return out;}\nstatic List<Integer> near(int at,int R,int C,boolean eight){List<Integer> out=new ArrayList<>();int r=at/C,c=at%C;for(int dr=-1;dr<=1;dr++)for(int dc=-1;dc<=1;dc++){if(dr==0&&dc==0||!eight&&Math.abs(dr)+Math.abs(dc)!=1)continue;int nr=r+dr,nc=c+dc;if(nr>=0&&nc>=0&&nr<R&&nc<C)out.add(nr*C+nc);}return out;}\nstatic List<List<Integer>> components(long[][] a){List<List<Integer>> out=new ArrayList<>();int R=a.length,C=R==0?0:a[0].length;boolean[] seen=new boolean[R*C];for(int at=0;at<R*C;at++)if(a[at/C][at%C]==1&&!seen[at]){List<Integer> q=new ArrayList<>();q.add(at);seen[at]=true;for(int i=0;i<q.size();i++)for(int v:near(q.get(i),R,C,false))if(!seen[v]&&a[v/C][v%C]==1){seen[v]=true;q.add(v);}out.add(q);}return out;}\n",
+    "body": "long[][] a=grid(d.get(\"matrix\"));int R=a.length,C=R==0?0:a[0].length;boolean[] rows=new boolean[R],cols=new boolean[C];for(int r=0;r<R;r++)for(int c=0;c<C;c++)if(a[r][c]==0){rows[r]=true;cols[c]=true;}for(int r=0;r<R;r++)for(int c=0;c<C;c++)if(rows[r]||cols[c])a[r][c]=0;return matrix(a);"
+  },
+  "happy-number": {
+    "helpers": "",
+    "body": "long n=num(d.get(\"number\"));Set<Long> seen=new HashSet<>();while(n!=1&&seen.add(n)){long next=0;while(n>0){long digit=n%10;next+=digit*digit;n/=10;}n=next;}return n==1;"
+  },
+  "plus-one": {
+    "helpers": "",
+    "body": "long[] a=arr(d.get(\"digits\"));long carry=1;for(int i=a.length-1;i>=0&&carry>0;i--){long x=a[i]+carry;a[i]=x%10;carry=x/10;}List<Object> out=boxed(a);if(carry>0)out.add(0,carry);return out;"
+  },
+  "palindrome-number": {
+    "helpers": "",
+    "body": "long n=num(d.get(\"number\"));if(n<0||n!=0&&n%10==0)return false;long reversed=0;while(n>reversed){reversed=reversed*10+n%10;n/=10;}return n==reversed||n==reversed/10;"
+  },
+  "ugly-number": {
+    "helpers": "",
+    "body": "long n=num(d.get(\"number\"));if(n<=0)return false;for(int divisor:new int[]{2,3,5})while(n%divisor==0)n/=divisor;return n==1;"
+  },
+  "shift-2d-grid": {
+    "helpers": "static long[][] grid(Object raw){List<Object> rows=list(raw);long[][] a=new long[rows.size()][];for(int i=0;i<a.length;i++){Object r=rows.get(i);if(r instanceof String){a[i]=new long[str(r).length()];for(int j=0;j<a[i].length;j++)a[i][j]=str(r).charAt(j)-'0';}else a[i]=arr(r);}return a;}\nstatic List<Object> matrix(long[][] a){List<Object> out=new ArrayList<>();for(long[] r:a)out.add(boxed(r));return out;}\nstatic List<Integer> near(int at,int R,int C,boolean eight){List<Integer> out=new ArrayList<>();int r=at/C,c=at%C;for(int dr=-1;dr<=1;dr++)for(int dc=-1;dc<=1;dc++){if(dr==0&&dc==0||!eight&&Math.abs(dr)+Math.abs(dc)!=1)continue;int nr=r+dr,nc=c+dc;if(nr>=0&&nc>=0&&nr<R&&nc<C)out.add(nr*C+nc);}return out;}\nstatic List<List<Integer>> components(long[][] a){List<List<Integer>> out=new ArrayList<>();int R=a.length,C=R==0?0:a[0].length;boolean[] seen=new boolean[R*C];for(int at=0;at<R*C;at++)if(a[at/C][at%C]==1&&!seen[at]){List<Integer> q=new ArrayList<>();q.add(at);seen[at]=true;for(int i=0;i<q.size();i++)for(int v:near(q.get(i),R,C,false))if(!seen[v]&&a[v/C][v%C]==1){seen[v]=true;q.add(v);}out.add(q);}return out;}\n",
+    "body": "long[][] a=grid(d.get(\"grid\"));int R=a.length,C=R==0?0:a[0].length,total=R*C;if(total==0)return matrix(a);long[][] out=new long[R][C];long shift=num(d.get(\"shift\"))%total;for(int at=0;at<total;at++){int dest=(int)((at+shift)%total);out[dest/C][dest%C]=a[at/C][at%C];}return matrix(out);"
+  },
+  "roman-to-integer": {
+    "helpers": "",
+    "body": "String s=str(d.get(\"roman\")),symbols=\"IVXLCDM\";int[] vals={1,5,10,50,100,500,1000};long sum=0;for(int i=0;i<s.length();i++){int value=vals[symbols.indexOf(s.charAt(i))];sum+=i+1<s.length()&&value<vals[symbols.indexOf(s.charAt(i+1))]?-value:value;}return sum;"
+  },
+  "integer-to-roman": {
+    "helpers": "",
+    "body": "long n=num(d.get(\"number\"));int[] vals={1000,900,500,400,100,90,50,40,10,9,5,4,1};String[] syms={\"M\",\"CM\",\"D\",\"CD\",\"C\",\"XC\",\"L\",\"XL\",\"X\",\"IX\",\"V\",\"IV\",\"I\"};StringBuilder s=new StringBuilder();for(int i=0;i<vals.length;i++)while(n>=vals[i]){s.append(syms[i]);n-=vals[i];}return s.toString();"
+  },
+  "powx-n": {
+    "helpers": "static java.math.BigInteger bi(long x){return java.math.BigInteger.valueOf(x);}",
+    "body": "java.math.BigInteger n=bi(num(d.get(\"numerator\"))),den=bi(num(d.get(\"denominator\"))),g=n.gcd(den);int exp=(int)num(d.get(\"exponent\"));n=n.divide(g).pow(Math.abs(exp));den=den.divide(g).pow(Math.abs(exp));if(exp<0){java.math.BigInteger t=n;n=den;den=t;}if(den.signum()<0){n=n.negate();den=den.negate();}g=n.gcd(den);return Map.of(\"numerator\",n.divide(g).toString(),\"denominator\",den.divide(g).toString());"
+  },
+  "multiply-strings": {
+    "helpers": "",
+    "body": "String a=str(d.get(\"a\")),b=str(d.get(\"b\"));int[] digits=new int[a.length()+b.length()];for(int i=a.length()-1;i>=0;i--)for(int j=b.length()-1;j>=0;j--){int at=i+j+1,value=digits[at]+(a.charAt(i)-'0')*(b.charAt(j)-'0');digits[at]=value%10;digits[at-1]+=value/10;}StringBuilder out=new StringBuilder();for(int x:digits)if(x!=0||out.length()>0)out.append(x);return out.length()==0?\"0\":out.toString();"
+  },
+  "detect-squares": {
+    "helpers": "",
+    "body": "Map<String,Long> counts=new HashMap<>();Map<String,long[]> points=new HashMap<>();List<Object> out=new ArrayList<>();for(Object raw:list(d.get(\"operations\"))){Map<String,Object> o=obj(raw);long[] p=arr(o.get(\"point\"));long x=p[0],y=p[1];String key=x+\",\"+y;if(str(o.get(\"op\")).equals(\"add\")){counts.merge(key,1L,Long::sum);points.put(key,p);out.add(null);}else{long total=0;for(var e:points.entrySet()){long px=e.getValue()[0],py=e.getValue()[1];if(px!=x&&Math.abs(px-x)==Math.abs(py-y))total+=counts.get(e.getKey())*counts.getOrDefault(x+\",\"+py,0L)*counts.getOrDefault(px+\",\"+y,0L);}out.add(total);}}return out;"
+  },
+  "robot-bounded-in-circle": {
+    "helpers": "",
+    "body": "int[][] dirs={{0,1},{1,0},{0,-1},{-1,0}};long x=0,y=0;int dir=0;for(char c:str(d.get(\"instructions\")).toCharArray())if(c=='L')dir=(dir+3)%4;else if(c=='R')dir=(dir+1)%4;else{x+=dirs[dir][0];y+=dirs[dir][1];}return x==0&&y==0||dir!=0;"
+  },
+  "zigzag-conversion": {
+    "helpers": "",
+    "body": "String s=str(d.get(\"text\"));int n=(int)num(d.get(\"rows\"));if(n==1||n>=s.length())return s;StringBuilder[] buckets=new StringBuilder[n];for(int i=0;i<n;i++)buckets[i]=new StringBuilder();int row=0,dir=1;for(char c:s.toCharArray()){buckets[row].append(c);if(row==0)dir=1;else if(row==n-1)dir=-1;row+=dir;}StringBuilder out=new StringBuilder();for(StringBuilder b:buckets)out.append(b);return out.toString();"
+  },
+  "find-missing-observations": {
+    "helpers": "",
+    "body": "long[] rolls=arr(d.get(\"rolls\"));int missing=(int)num(d.get(\"missing\"));List<Object> out=new ArrayList<>();if(missing==0)return out;long total=num(d.get(\"mean\"))*(rolls.length+missing);for(long x:rolls)total-=x;if(total<missing||total>6L*missing)return out;long base=total/missing,extra=total%missing;for(int i=0;i<missing;i++)out.add(base+(i<extra?1:0));return out;"
+  }
+}

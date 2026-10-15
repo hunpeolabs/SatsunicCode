@@ -1,0 +1,29 @@
+{
+  "observedAt": "2026-10-15T01:05:41.298171+00:00",
+  "status": "APPROVED_IMPLEMENTATION_AND_ONE_DIAGNOSTIC_CASE",
+  "source": "Direct human reply in root thread",
+  "questionId": "call_d03e3adc42124710b355f4aea93441f8",
+  "answer": "Duy\u1ec7t tri\u1ec3n khai v\u00e0 ch\u1ea1y 1 ph\u00e9p ki\u1ec3m tra nh\u01b0 tr\u00ean",
+  "plan": "docs/plans/vercel-bootstrap-identity-probe-delta-v1.md",
+  "planSha256": "79bb90d3ac5cbb31ba7f849433279fa97522b145123fb9b2f6cc74d29e4c8b5b",
+  "scope": {
+    "maxFreshVMs": 1,
+    "maxNewHoldMicroUsd": 100000,
+    "priorHoldsRetainedMicroUsd": 400000,
+    "monthlyLimitMicroUsd": 100000000,
+    "qualificationLimitMicroUsd": 10000000,
+    "fixedSudoFalseProbe": true,
+    "rootGuardRequired": true,
+    "emptyOwnedCgroupCreateConfigureReadbackRemove": true,
+    "cgroupMemoryBytes": 536870912,
+    "learnerExecution": false,
+    "productionRunnerChange": false,
+    "sameImageAndSdk": true,
+    "stopRequired": true
+  },
+  "conditions": [
+    "Scoped tests/review pass",
+    "Exact frozen source and current financial headroom verified",
+    "No automatic second control or opaque retry"
+  ]
+}

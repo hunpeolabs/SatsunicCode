@@ -1,0 +1,23 @@
+{
+  "status": "FINAL_INTEGRATION_SCOPED_PASS",
+  "reviewer": "/root/bounded_review",
+  "rootSourceReview": "../vercel-firebase-dsa-release-v1/bootstrap-precreate-recovery-root-review.json",
+  "sourceSealHash": "feb701790cdd0881d050f26e3034e493cc6341c03d9e3bd59d81765e0e2bb7da",
+  "caseId": "40a690f5-309b-49ce-bccd-eb68ad52c57e",
+  "sourceDrift": [],
+  "originalGuard": "IMMUTABLE",
+  "recoveryGuard": "APPEND_ONLY_SINGLETON_AFTER_ADMISSION_VALIDATION",
+  "priorHoldMicroUsd": 500000,
+  "maximumNewHoldMicroUsd": 100000,
+  "qualificationAllInLimitMicroUsd": 5000000,
+  "computeSubcapMicroUsd": 4500000,
+  "wrappers": {
+    "/private/tmp/first-release-prepare-bootstrap-precreate-recovery.py": "53959a2f17ebe1c40674a0cb22ed10422b4ecfbabd361bdd21edc1c36f8d1d1d",
+    "/private/tmp/first-release-enable-bootstrap-precreate-recovery.py": "9333383eea57f6b9dbad6d96157d9309ac40644d90ecfc68f9056d5aef7e8408",
+    "/private/tmp/first-release-run-bootstrap-precreate-recovery.py": "d5add37941038de0da1a2b0a17478194d3326b3ca44d9e978e3993ba0b663d4b",
+    "/private/tmp/first-release-close-bootstrap-precreate-recovery.py": "8f92eaf0851cef5f5e0b141ee683fb71f0c3def52d8e77f66c91c067f2d040d1",
+    "/private/tmp/first-release-readback-bootstrap-precreate-recovery.py": "2dad82b65efb874d07bd3d8a58fd4684ab52d21bc7d2c1276d3b504187d4eee3",
+    "/private/tmp/first-release-validate-planned-admission.cjs": "ba0373d082f81db4b5a8a1725b5165a1475c209d67e8c017fdd3890145eafd88"
+  },
+  "actualOutcome": "NOT_YET_VERIFIED"
+}

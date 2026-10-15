@@ -13,7 +13,7 @@
 | RTDB | database.rules.json | Cấu hình có nhưng read/write đều false; không vẽ collaboration đang chạy |
 | App Check | web/firebase.ts + handlers | reCAPTCHA Enterprise provider khi có site key; callable production enforceAppCheck |
 | GA4 | analytics.ts | Production + hợp lệ G-ID + reviewed flag + consent + route allowlist |
-| Modal | execution/modal.ts | Adapter dormant; không có public execution activation |
+| Vercel Sandbox | execution/vercel-sdk.ts, vercel-transport.ts | SDK 3.8.0 declared/pinned; identity/START/capacity helpers có source; qualified composition chưa hoạt động |
 | Gemini/Genkit | gemini-provider.ts + index.ts | Provider source tồn tại; exported flow unavailable |
 
 Không tìm thấy Terraform/Kubernetes/VPC/load balancer tự quản trong phạm vi khảo sát. Không tự thêm subnet, Cloud SQL, Redis, Pub/Sub hay cluster vào as-is.
@@ -24,7 +24,7 @@ Auth 9099; Firestore 8080; RTDB 9000; Storage 9199; Functions 5001, bind 127.0.0
 
 ### Feature activation
 
-`STUDIO_ENABLED`, `COMMUNITY_PROGRESS_ENABLED`, `LEARNER_PROGRESS_ENABLED` + pilot UID list là server-side gates; `RECAPTCHA_MODE` có off/observe/enforce. Browser VITE flags được đóng gói build; thay env cloud không tự thay static bundle. App Check token và risk assessment nghiệp vụ là hai kiểm soát khác nhau.
+`STUDIO_ENABLED`, `COMMUNITY_PROGRESS_ENABLED`, `LEARNER_PROGRESS_ENABLED` là server-side gates; riêng năm Profile/My Progress APIs dùng LEARNER_PROGRESS_ACCESS_MODE closed/pilot/public, Google Auth + App Check; legacy caller vẫn pilot; `RECAPTCHA_MODE` có off/observe/enforce. Browser VITE flags được đóng gói build; thay env cloud không tự thay static bundle. App Check token và risk assessment nghiệp vụ là hai kiểm soát khác nhau.
 
 ### Cloud inventory cần bổ sung trước go-live
 

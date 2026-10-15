@@ -1,0 +1,79 @@
+{
+  "environment": "Chrome through CUA; Firebase Hosting emulator; Node22; public learning routes; no authenticated mutation",
+  "observations": [
+    {
+      "page": "/guides/ai-builder/foundations?lang=vi",
+      "viewport": "390x844",
+      "lang": "vi",
+      "h1": "Hiểu AI agent",
+      "canonical": "https://feedcode.me/guides/ai-builder/foundations?lang=vi",
+      "scrollWidth": 390,
+      "result": "PASSED"
+    },
+    {
+      "action": "VI to EN using language button",
+      "page": "/guides/ai-builder/foundations",
+      "h1": "Understand AI agents",
+      "canonicalCount": 1,
+      "canonical": "https://feedcode.me/guides/ai-builder/foundations",
+      "hreflang": [
+        "en",
+        "vi",
+        "x-default"
+      ],
+      "schemaScripts": 1,
+      "result": "PASSED"
+    },
+    {
+      "action": "Guide back link",
+      "page": "/projects?lang=vi",
+      "languagePreserved": true,
+      "mapPreserved": true,
+      "result": "PASSED"
+    },
+    {
+      "page": "/account",
+      "canonicalCount": 0,
+      "robots": "noindex, nofollow",
+      "schemaScripts": 0,
+      "signInBoundaryVisible": true,
+      "result": "PASSED"
+    },
+    {
+      "action": "Account to public Roadmaps via header",
+      "page": "/roadmaps?lang=vi",
+      "canonicalCount": 1,
+      "canonical": "https://feedcode.me/roadmaps?lang=vi",
+      "robots": "index, follow, max-image-preview:large",
+      "schemaScripts": 1,
+      "result": "PASSED"
+    },
+    {
+      "action": "Analytics rejected via existing consent control",
+      "result": "PASSED"
+    },
+    {
+      "page": "/guides/ai-builder/missing",
+      "h1": "Page not found",
+      "robots": "noindex, nofollow",
+      "canonicalCount": 0,
+      "result": "PASSED"
+    },
+    {
+      "page": "/guides/ai-builder/foundations",
+      "viewport": "1280x900",
+      "keyboard": "Tab from roadmap return link focuses Shape the idea; solid 2px focus outline",
+      "result": "PASSED"
+    }
+  ],
+  "limitations": [
+    "No production user/account mutation or authentication-provider proof.",
+    "Other browser engines and real mobile devices not verified in this lane.",
+    "No field Core Web Vitals or accessibility certification."
+  ],
+  "screenshots": [
+    "guide-vi-mobile.jpg",
+    "guide-en-desktop.jpg"
+  ],
+  "viewportReset": true
+}

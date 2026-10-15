@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-10-14T22:16:46.111092+00:00",
+  "status": "READ_ONLY_CAPABILITY_REVIEW_NO_NEW_CREDENTIAL",
+  "sources": [
+    "https://vercel.com/docs/sandbox/concepts/authentication",
+    "https://vercel.com/docs/rest-api#creating-an-access-token",
+    "https://vercel.com/hunpeolabs/~/settings/build-and-deployment",
+    "https://vercel.com/account/settings/tokens"
+  ],
+  "observations": {
+    "sandboxDocs": "Non-Vercel hosting and external CI use an access token with team access, teamId and projectId. Automatic OIDC token management is documented for code running on Vercel.",
+    "customOidcPolicyUi": "Custom issuer with aud/sub constraints is available, but the inspected access choices are read:vcr and read-write:vcr. No Sandbox scope is exposed in this policy form.",
+    "accessTokenUi": "CORRECTION after selecting hunpeolabs: a second selector exposes All Projects or feedcode-dsa. Selected only feedcode-dsa; expiry7Days. Current draft shows project scope and expiry10/21/26. Prior first-level-only inspection was incomplete.",
+    "mutation": "Draft name, project scope and expiry prepared; Create has not been pressed. No credential created or exported."
+  },
+  "conclusions": [
+    "Existing VCR workflow policy is not evidence of Sandbox runtime authentication.",
+    "The token form supports selecting the specific Feedcode project. After approved creation, verify issued metadata and actual Sandbox access; do not call the token Sandbox-only.",
+    "GCP-to-Sandbox federation is NOT_VERIFIED by these sources.",
+    "CI owns the concrete finite-expiry credential, secret destination, runtime principal, rotation and revocation proposal. Any new security-sensitive grant requires its exact scope to be approved."
+  ],
+  "screenshot": "vercel-oidc-capabilities.jpg",
+  "productionReadiness": "NOT_READY",
+  "approvalScreenshot": "../first-production-release/production-token-approval.jpg"
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "studio.ts registry import and third planner argument; new handler integration test only",
+  "approval": "Existing human full DSA completion approval; coordinator selected Path A; backend explicitly ACKed bounded ownership",
+  "intelligence": "DEGRADED: stale indexes; bounded direct source verification",
+  "cause": "changeStudioContentHandler omits registration and therefore bound writes fail REGISTRATION_UNAVAILABLE",
+  "implementation": [
+    "Import existing getServerDsaPublicRegistry",
+    "Pass .registration into existing bound planner",
+    "Test actual handler with real generated registry on dedicated loopback demo Firestore"
+  ],
+  "preserve": [
+    "identity and AppCheck wrapper",
+    "grants and independent review",
+    "transactions and receipts",
+    "generic import rejection",
+    "no production writes or deployment"
+  ],
+  "risk": "Medium: enables intended publication write path; existing controls unchanged",
+  "validation": [
+    "registered algorithm/native save and paired promotion",
+    "forged binding and role rejection with no writes",
+    "author self review blocked",
+    "same request replay and conflict",
+    "revoked access rejects replay",
+    "existing generic/planner regression"
+  ],
+  "beforeSha256": "b367ee52e9ed3b3516cdbd665419276d9a8f7e2a6f84ab4026f39d6fd208c5f6",
+  "remaining": [
+    "actual signed-in editorial principals",
+    "production Auth/AppCheck and deployment proof"
+  ]
+}

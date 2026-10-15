@@ -1,5 +1,5 @@
 import metadata from "../../reference/neetcode-catalog.json";
-import stableIds from "./ids.json";
+import { currentPublicRevisions as stableIds } from "./public-revisions";
 import type { Text } from "../../../packages/domain/src/catalog";
 import type { JsonComparisonPolicy } from "../../../packages/domain/src/execution-comparison";
 

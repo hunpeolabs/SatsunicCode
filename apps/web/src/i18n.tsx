@@ -1,3 +1,8 @@
+import { useLocation, useNavigate, useInRouterContext } from "react-router-dom";
+import {
+  isPrivatePath,
+  localeOf,
+} from "../../../packages/domain/src/discovery/policy";
 import {
   createContext,
   useContext,
@@ -6,26 +11,48 @@ import {
   type ReactNode,
 } from "react";
 import type { Locale, Text } from "../../../packages/domain/src/catalog";
+import { readStoredLocale } from "./locale-preference";
 const Context = createContext<{
   locale: Locale;
   toggle: () => void;
   t: (value: Text) => string;
 }>({ locale: "en", toggle: () => {}, t: (x) => x.en });
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>(() => {
-    try {
-      return localStorage.getItem("satsuniccode.locale") === "vi" ? "vi" : "en";
-    } catch {
-      return "en";
-    }
-  });
+  return useInRouterContext() ? (
+    <RoutedLanguageProvider>{children}</RoutedLanguageProvider>
+  ) : (
+    <LanguageState>{children}</LanguageState>
+  );
+}
+function RoutedLanguageProvider({ children }: { children: ReactNode }) {
+  const location = useLocation(),
+    navigate = useNavigate();
+  return (
+    <LanguageState location={location} navigate={navigate}>
+      {children}
+    </LanguageState>
+  );
+}
+function LanguageState({
+  children,
+  location,
+  navigate,
+}: {
+  children: ReactNode;
+  location?: { pathname: string; search: string; hash: string };
+  navigate?: ReturnType<typeof useNavigate>;
+}) {
+  const [preference, setPreference] = useState<Locale>(readStoredLocale);
+  const query = new URLSearchParams(location?.search);
+  const explicit = query.get("lang");
+  const locale =
+    explicit === "vi" || explicit === "en"
+      ? explicit
+      : !location || isPrivatePath(location.pathname)
+        ? preference
+        : localeOf(location.search);
   useEffect(() => {
     document.documentElement.lang = locale;
-    try {
-      localStorage.setItem("satsuniccode.locale", locale);
-    } catch {
-      /* Storage may be unavailable. */
-    }
   }, [locale]);
   return (
     <Context.Provider
@@ -37,8 +64,24 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
             window.dispatchEvent(
               new Event("language:before-change", { cancelable: true }),
             )
-          )
-            setLocale((x) => (x === "vi" ? "en" : "vi"));
+          ) {
+            const next = locale === "vi" ? "en" : "vi";
+            setPreference(next);
+            try {
+              localStorage.setItem("satsuniccode.locale", next);
+            } catch {
+              /* Preference remains in memory. */
+            }
+            if (!location || !navigate) return;
+            const params = new URLSearchParams(location.search);
+            if (next === "vi") params.set("lang", "vi");
+            else params.delete("lang");
+            navigate({
+              pathname: location.pathname,
+              search: params.toString(),
+              hash: location.hash,
+            });
+          }
         },
       }}
     >

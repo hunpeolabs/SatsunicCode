@@ -1,0 +1,53 @@
+{
+  "project": "satsuniccode",
+  "steps": {
+    "metadata-role": {
+      "status": "VERIFIED",
+      "permissions": [
+        "cloudfunctions.functions.get",
+        "cloudfunctions.functions.list",
+        "datastore.databases.getMetadata",
+        "firebase.projects.get",
+        "firebaseauth.configs.get",
+        "firebasedatabase.instances.get",
+        "firebasedatabase.instances.list",
+        "firebasehosting.sites.get",
+        "firebaserules.releases.get",
+        "firebaserules.rulesets.get",
+        "firebasestorage.defaultBucket.get",
+        "resourcemanager.projects.get",
+        "serviceusage.services.get",
+        "serviceusage.services.list",
+        "serviceusage.services.use",
+        "storage.buckets.get"
+      ]
+    },
+    "qualifier-metadata": {
+      "status": "VERIFIED"
+    },
+    "signer-quota": {
+      "status": "VERIFIED"
+    },
+    "signer-key": {
+      "status": "VERIFIED"
+    },
+    "release-qualifier-federation": {
+      "status": "VERIFIED"
+    },
+    "release-signer-federation": {
+      "status": "VERIFIED"
+    },
+    "release-deployer-federation": {
+      "status": "VERIFIED"
+    }
+  },
+  "applicationDeployments": 0,
+  "secretPayloadReads": 0,
+  "updatedAt": "2026-10-14T16:54:19.153525+00:00",
+  "defaultBuildIdentity": {
+    "roles": [
+      "roles/editor"
+    ],
+    "ownerOrEditor": true
+  }
+}

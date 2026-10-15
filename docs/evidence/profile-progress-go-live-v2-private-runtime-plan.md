@@ -1,0 +1,13 @@
+# Finite private validation runtime
+
+Authority: approved batch A emulator/browser checks; no app/config source edits, no production. Existing8080/62970 and root2338/23838/DSA5197 remain untouched. Start only after coordinator returns identity21 private gap.
+
+Ports checked free: Firestore18180 (own demo-satsuniccode), Auth19098, Functions15008, Storage19198, hub14408, logging14508, Vite5188; reserve via coordinator before start. All loopback. Exact current root Rules copied to private config, no shared Rules reload. Copy exact compiled functions/lib +package.json to /private/tmp/profile-progress-v2-private/functions, symlink existing node_modules, bind all compiled hashes. No emit/source change.
+
+Vite harness extends actual apps/web/vite.config.ts in emulator mode, root actual apps/web. A task-only pre-transform applies ONLY four literal emulator port bindings in exact-hash firebase.ts:9099→19098,8080→18180,5001→15008,9199→19198. Assert each exact source literal occurs once and reject non-emulator mode/any unexpected source hash. Same application code/SDK/Routing/auth/persistence/guard behavior; transformed module is captured and its hash/patch recorded. This is controlled test endpoint relocation, not an application feature/config change, and never built/deployed. Original firebase.ts bytes unchanged.
+
+Task-only copies of four exact E2E specs retain every test/assertion, changing only progress.spec.ts three explicit localhost8080 guards→18180 and absolute domain-catalog import resolution. Original fixture @fs paths still resolve same module through Vite harness. Browser baseURL changes to5188, workers1/retries0. Record before/after source/copy hashes and exact diff; call this private equivalent-source validation, never proof shared8080 recovered. Reuse demo project; all identities pp-* synthetic in own new data only. Seed public dsaReferences REFERENCE_ONLY fixtures as required by original suites, no shared/live records. No skip/retry/assertion weakening.
+
+Run finite transport smoke first, then API9 using copied integration test with same emulator-host binding and own namespace, then current57 three-engine matrix once. Source/client/shared hashes must stay fixed. If failure, preserve diagnosis and fix only approved scope before next cycle; no open-ended rerun-to-green. Review receives harness changes and transport limitation explicitly.
+
+Cleanup: after bound evidence and independent review, stop only own Vite/emulator sessions gracefully; verify all own ports released. Private synthetic fixture data/logs in tmp only; no export/reseed/kill shared runtime. Root source imports/test config unchanged except already documented shared-layout wait-for-intended-href test synchronization.

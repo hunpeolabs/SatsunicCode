@@ -1,0 +1,37 @@
+{
+  "recordedAt": "2026-10-15T01:27:00.302Z",
+  "packetSha256": "812219baa0cd405b7fe1dbadf04edf4c10fdd98b0afff7c4ae42be579f0d34d3",
+  "sourceSealHash": "da76ac8253bd7c3ea1ce934aee4fa67bab152d7c2b93b72a27930da4958560f5",
+  "result": {
+    "scope": "QUALIFICATION_BOOTSTRAP_PROBE_NOT_DSA_OR_PRODUCTION",
+    "passed": false,
+    "cleanup": "ACKNOWLEDGED",
+    "exitClass": "UNKNOWN",
+    "observabilityFailed": false,
+    "profileHash": "214e9171408e5acc528e420ef7102aedc95cf10a229a90bbbec237a1f4b123a7",
+    "purposeHash": "fc1ef4c55b589fa6bdead2a33e6212e460aa055605e74100adbed5c305a7d0e6",
+    "commandBodyHash": "3033c6fe0642bad1ec1596f820d1c1147d0da7933323ea8b4d62fac70fe99883",
+    "verifiedCommandReceiptHash": "680b3908b2e1a42cb7c229e94744ba65cfc92e14bad5eeab1a62760a065f8cbb",
+    "failureDiagnostic": {
+      "category": "IO_UNCLASSIFIED"
+    },
+    "lastStage": "STOP",
+    "failedStage": "COMMAND_READ",
+    "commandGets": 4,
+    "fileReads": 0,
+    "totalMs": 17661.598417,
+    "totalSeconds": 17.661598417,
+    "phasesMs": {
+      "create": 5075.006625,
+      "start": 843.407416,
+      "commandRead": 1152.429333,
+      "stop": 4252.107
+    },
+    "money": "RESERVED_NOT_FINAL_COST",
+    "grossHoldMicroUsd": 100000,
+    "publicQualificationRecordsWritten": 0,
+    "learnerProgressWrites": 0,
+    "inputDeliveries": 0
+  },
+  "credentialValuesWritten": false
+}

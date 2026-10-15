@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-CURRICULUM-v3",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "security": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "code_quality": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "error_handling": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "NOT_RUN",
+      "summary": "Historical cycle: local correction and final source-bound verification still required.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/baseline.json"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "V3-01",
+      "severity": "HIGH",
+      "category": "code_quality",
+      "location": "content/original/ai-builder/lab/capstone/store.mjs",
+      "summary": "Owner-filtered list omitted the bound owner, hiding committed rows.",
+      "status": "FIXED",
+      "resolution": "Bind owner; verify commit/list/readback/restart and concurrent connections.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/local-labs-initial.log",
+        "docs/evidence/ai-builder/curriculum-v3/archive-verification.json"
+      ]
+    },
+    {
+      "id": "V3-02",
+      "severity": "HIGH",
+      "category": "code_quality",
+      "location": "content/original/ai-builder/lab/workshops/bundle/hooks/hooks.json",
+      "summary": "Hook command referred outside its packaged root.",
+      "status": "FIXED",
+      "resolution": "Make the bundle self-contained; validate registration and missing script.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/archive-verification.json",
+        "docs/evidence/ai-builder/curriculum-v3/code-quality-review.md"
+      ]
+    },
+    {
+      "id": "V3-03",
+      "severity": "MEDIUM",
+      "category": "failure_paths",
+      "location": "content/original/ai-builder/lab/capstone/server.mjs",
+      "summary": "Root ticket payload and malformed encoded IDs needed explicit validation.",
+      "status": "FIXED",
+      "resolution": "Reject malformed input with 400 before writes; keep safe errors.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/zip-extended.log"
+      ]
+    },
+    {
+      "id": "V3-04",
+      "severity": "MEDIUM",
+      "category": "error_handling",
+      "location": "content/original/ai-builder/lab/capstone/app.mjs",
+      "summary": "Expired sessions needed an actionable sign-in path; quota needed a truthful recovery message.",
+      "status": "FIXED",
+      "resolution": "Expose sign-in and preserve drafts; explain fresh-DB consequence at quota.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/browser-summary.json",
+        "docs/evidence/ai-builder/curriculum-v3/zip-extended.log"
+      ]
+    },
+    {
+      "id": "V3-05",
+      "severity": "MEDIUM",
+      "category": "requirement_match",
+      "location": "content/original/ai-builder/curriculum.json",
+      "summary": "Generic rubrics and loosely paired bilingual steps/expectations did not provide complete node-specific assessment.",
+      "status": "FIXED",
+      "resolution": "Write aligned VI/EN steps, transfer cases, exact instruction-discovery conditions and specific rubrics for all nineteen workshops.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/content-inventory.json",
+        "docs/evidence/ai-builder/curriculum-v3/coverage.json"
+      ]
+    },
+    {
+      "id": "V3-06",
+      "severity": "LOW",
+      "category": "code_quality",
+      "location": "content/original/ai-builder/lab/capstone/app.mjs",
+      "summary": "Language selector accessible name was not localized.",
+      "status": "FIXED",
+      "resolution": "Localize the accessible name in the current language and check rendered semantics.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/browser-summary.json",
+        "docs/evidence/ai-builder/curriculum-v3/product-content-review.md"
+      ]
+    },
+    {
+      "id": "V3-07",
+      "severity": "MEDIUM",
+      "category": "security",
+      "location": "content/original/ai-builder/lab/workshops/contracts.mjs",
+      "summary": "Output bounds and script-presence validation were missing from local contract checks.",
+      "status": "FIXED",
+      "resolution": "Bound output to 64 KiB, require script registration/readback and retain no fabricated pass.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/zip-extended.log"
+      ]
+    },
+    {
+      "id": "V3-08",
+      "severity": "MEDIUM",
+      "category": "failure_paths",
+      "location": "content/original/ai-builder/lab/workshops/mcp.mjs",
+      "summary": "UTF-8 transport fragments needed decoder handling.",
+      "status": "FIXED",
+      "resolution": "Use a UTF-8 StringDecoder; bound stdin and keep malformed/disconnect errors explicit.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/zip-extended.log"
+      ]
+    },
+    {
+      "id": "V3-09",
+      "severity": "LOW",
+      "category": "code_quality",
+      "location": "apps/web/src/features/AiBuilderRoadmap.tsx",
+      "summary": "Source aliases duplicated URLs; generic publisher labels obscured provenance.",
+      "status": "FIXED",
+      "resolution": "Deduplicate by URL, name actual publishers and distinguish community attribution.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/browser-summary.json",
+        "docs/evidence/ai-builder/curriculum-v3/content-inventory.json"
+      ]
+    },
+    {
+      "id": "V3-10",
+      "severity": "MEDIUM",
+      "category": "code_quality",
+      "location": "tests/e2e/ai-builder.spec.ts",
+      "summary": "Old v2 version and descendant-details-count assertions rejected approved v3 behavior.",
+      "status": "FIXED",
+      "resolution": "Adapt exactly the two obsolete expectations; retain every original case and other assertion.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/browser-cycle3-interrupted.log",
+        "docs/evidence/ai-builder/curriculum-v3/regression-adaptation.diff",
+        "docs/evidence/ai-builder/curriculum-v3/preservation.json"
+      ]
+    },
+    {
+      "id": "V3-11",
+      "severity": "MEDIUM",
+      "category": "failure_paths",
+      "location": "content/original/ai-builder/lab/capstone/store.mjs",
+      "summary": "Failure cleanup attempted a second close on an already closed DB.",
+      "status": "FIXED",
+      "resolution": "Make close idempotent and exercise DB dependency failure/cleanup.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/local-labs-fix2.log",
+        "docs/evidence/ai-builder/curriculum-v3/zip-extended.log"
+      ]
+    },
+    {
+      "id": "V3-12",
+      "severity": "LOW",
+      "category": "code_quality",
+      "location": "tests/e2e/ai-builder-v3.spec.ts",
+      "summary": "Playwright native ESM runner could not import the JSON fixture through pilot without attributes.",
+      "status": "FIXED",
+      "resolution": "Read the canonical fixture as data in the test, then run current compiler and browser tests.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/browser-summary.json",
+        "docs/evidence/ai-builder/curriculum-v3/typecheck.log"
+      ]
+    },
+    {
+      "id": "V3-13",
+      "severity": "MEDIUM",
+      "category": "code_quality",
+      "location": "content/original/ai-builder/lab/workshops/mcp.mjs",
+      "summary": "Pinned MCP server rejected a well-formed alternate client protocol instead of responding with its supported version.",
+      "status": "FIXED",
+      "resolution": "Negotiate the supported version, validate initialization metadata and add a real-stdio fallback/malformed test.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/zip-extended.log",
+        "docs/evidence/ai-builder/curriculum-v3/mcp-spec-review.md"
+      ]
+    },
+    {
+      "id": "V3-14",
+      "severity": "HIGH",
+      "category": "security",
+      "location": "content/original/ai-builder/lab/capstone/app.mjs",
+      "summary": "After session expiry, switching identities could retain the previous draft or old ticket cards if the new read failed.",
+      "status": "OPEN",
+      "resolution": "Required correction at this historical cycle, not yet verified: Remember draft owner; warn before switching; clear old draft/key/list before the new read. Verify same-account preservation and VI/EN cross-account/read-failure cases.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/curriculum-v3/account-browser.log",
+        "docs/evidence/ai-builder/curriculum-v3/warning-browser.log",
+        "docs/evidence/ai-builder/curriculum-v3/product-content-review.md"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Native client/model behavior and whole-product production readiness are outside local contract proof."
+  ],
+  "limitations": [
+    "Serial root author review; cycle 5 found the account-state boundary and required current browser/axe verification."
+  ]
+}

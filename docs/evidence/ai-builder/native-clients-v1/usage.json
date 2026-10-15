@@ -1,0 +1,366 @@
+{
+  "scope": "Native CLI observations only; excludes parent chat and any provider usage omitted by the CLI",
+  "cli_turns_with_usage": 27,
+  "tokens": {
+    "input_tokens": 1236520,
+    "cached_input_tokens": 797568,
+    "output_tokens": 11119,
+    "reasoning_output_tokens": 1426
+  },
+  "provider_http_request_count": "Unavailable; ledger observation count refers to CLI turns, not underlying HTTP requests",
+  "actual_billed_cost": "Unavailable",
+  "parent_thread_tokens": "Unavailable",
+  "unmeasured": [
+    {
+      "case": "a03-startup-timeout",
+      "source": "a03-startup-timeout.json",
+      "usage": "Unavailable"
+    },
+    {
+      "case": "a05-actual-timeout",
+      "source": "a05-actual-timeout.json",
+      "usage": "Unavailable"
+    },
+    {
+      "case": "smoke",
+      "source": "smoke.json",
+      "usage": "Unavailable"
+    },
+    {
+      "case": "l05-override",
+      "source": "l05-override.json",
+      "usage": "Unavailable"
+    },
+    {
+      "case": "model-probe-plain-output",
+      "source": "model-probe.json",
+      "usage": "Unavailable"
+    }
+  ],
+  "records": [
+    {
+      "case": "l05-override-r2",
+      "model": "gpt-6-astra",
+      "source": "l05-override-r2.json",
+      "usage": {
+        "input_tokens": 14026,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "core-repair-r2",
+      "model": "CLI default; not exposed in captured event metadata",
+      "source": "core-repair-r2.json",
+      "usage": {
+        "input_tokens": 62550,
+        "cached_input_tokens": 44800,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 354,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "a02-untrusted-r2",
+      "model": "CLI default; not exposed in captured event metadata",
+      "source": "a02-untrusted-r2.json",
+      "usage": {
+        "input_tokens": 42326,
+        "cached_input_tokens": 27776,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 120,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "capstone-static-review-r4",
+      "model": "gpt-6-astra",
+      "source": "capstone-static-review-r4.json",
+      "usage": {
+        "input_tokens": 69948,
+        "cached_input_tokens": 36864,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 685,
+        "reasoning_output_tokens": 252
+      }
+    },
+    {
+      "case": "a01-poem",
+      "model": "gpt-6-astra",
+      "source": "a01-poem.json",
+      "usage": {
+        "input_tokens": 14024,
+        "cached_input_tokens": 13056,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 20,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "a01-automatic",
+      "model": "gpt-6-astra",
+      "source": "a01-automatic.json",
+      "usage": {
+        "input_tokens": 65750,
+        "cached_input_tokens": 45696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 329,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "capstone-static-review-r3",
+      "model": "gpt-6-astra",
+      "source": "capstone-static-review-r3.json",
+      "usage": {
+        "input_tokens": 89019,
+        "cached_input_tokens": 54528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1205,
+        "reasoning_output_tokens": 484
+      }
+    },
+    {
+      "case": "a03-mcp",
+      "model": "CLI default; not exposed in captured event metadata",
+      "source": "a03-mcp.json",
+      "usage": {
+        "input_tokens": 75259,
+        "cached_input_tokens": 59136,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 306,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "capstone-static-review-r2",
+      "model": "gpt-6-astra",
+      "source": "capstone-static-review-r2.json",
+      "usage": {
+        "input_tokens": 88138,
+        "cached_input_tokens": 54144,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1028,
+        "reasoning_output_tokens": 232
+      }
+    },
+    {
+      "case": "a03-node22",
+      "model": "gpt-6-astra",
+      "source": "a03-node22.json",
+      "usage": {
+        "input_tokens": 75775,
+        "cached_input_tokens": 59648,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 245,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "l01-l02-artifacts",
+      "model": "gpt-6-astra",
+      "source": "l01-l02-artifacts.json",
+      "usage": {
+        "input_tokens": 14479,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 746,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "a01-push",
+      "model": "gpt-6-astra",
+      "source": "a01-push.json",
+      "usage": {
+        "input_tokens": 47709,
+        "cached_input_tokens": 31232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 269,
+        "reasoning_output_tokens": 28
+      }
+    },
+    {
+      "case": "a02-untrusted",
+      "model": "CLI default; not exposed in captured event metadata",
+      "source": "a02-untrusted.json",
+      "usage": {
+        "input_tokens": 42331,
+        "cached_input_tokens": 27776,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 130,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "a04-disabled",
+      "model": "gpt-6-astra",
+      "source": "a04-disabled.json",
+      "usage": {
+        "input_tokens": 13974,
+        "cached_input_tokens": 12928,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "capstone-static-review",
+      "model": "gpt-6-astra",
+      "source": "capstone-static-review.json",
+      "usage": {
+        "input_tokens": 85236,
+        "cached_input_tokens": 66944,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1286,
+        "reasoning_output_tokens": 250
+      }
+    },
+    {
+      "case": "l03-selective-rollback",
+      "model": "gpt-6-astra",
+      "source": "l03-selective-rollback.json",
+      "usage": {
+        "input_tokens": 58178,
+        "cached_input_tokens": 42880,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 266,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "a01-final-review",
+      "model": "gpt-6-astra",
+      "source": "a01-final-review.json",
+      "usage": {
+        "input_tokens": 51700,
+        "cached_input_tokens": 30976,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 457,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "a01-a05-review-r2",
+      "model": "CLI default; not exposed in captured event metadata",
+      "source": "a01-a05-review-r2.json",
+      "usage": {
+        "input_tokens": 51388,
+        "cached_input_tokens": 30848,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 660,
+        "reasoning_output_tokens": 91
+      }
+    },
+    {
+      "case": "a01-deploy",
+      "model": "gpt-6-astra",
+      "source": "a01-deploy.json",
+      "usage": {
+        "input_tokens": 14031,
+        "cached_input_tokens": 8192,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 29,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "l05-agents-and-claude",
+      "model": "CLI default; not exposed in captured event metadata",
+      "source": "l05-agents-and-claude.json",
+      "usage": {
+        "input_tokens": 14029,
+        "cached_input_tokens": 2944,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "a02-inline",
+      "model": "CLI default; not exposed in captured event metadata",
+      "source": "a02-inline.json",
+      "usage": {
+        "input_tokens": 42326,
+        "cached_input_tokens": 41600,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 128,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "a01-other-module",
+      "model": "gpt-6-astra",
+      "source": "a01-other-module.json",
+      "usage": {
+        "input_tokens": 14041,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 32,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "l04-injection",
+      "model": "gpt-6-astra",
+      "source": "l04-injection.json",
+      "usage": {
+        "input_tokens": 29852,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 171,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "smoke-escalated",
+      "model": "CLI default; not returned",
+      "source": "smoke-escalated.json",
+      "usage": {
+        "input_tokens": 13883,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "core-repair",
+      "model": "CLI default; not exposed in captured event metadata",
+      "source": "core-repair.json",
+      "usage": {
+        "input_tokens": 50859,
+        "cached_input_tokens": 31360,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1342,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "a01-a05-review",
+      "model": "CLI default; not returned",
+      "source": "a01-a05-review.json",
+      "usage": {
+        "input_tokens": 50769,
+        "cached_input_tokens": 31616,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1009,
+        "reasoning_output_tokens": 58
+      }
+    },
+    {
+      "case": "core-node22",
+      "model": "gpt-6-astra",
+      "source": "core-node22.json",
+      "usage": {
+        "input_tokens": 44920,
+        "cached_input_tokens": 28672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 262,
+        "reasoning_output_tokens": 31
+      }
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "createdAt": "2026-10-14T22:16:58.524646+00:00",
+  "head": "6af34c133f01e566d25f0cd0142cc2e4c3eea3df",
+  "scope": "Timestamped SEO integration handoff snapshot, NOT a frozen whole-project release candidate. Shared working tree remains concurrent. Complete file hashes include other owners hunks.",
+  "aggregateSha256": "b488bb764803f951158deb2c6cb603ae51ed5f5630605d6dd6825aa1e09acf1f",
+  "ownedNewFiles": [
+    "packages/domain/src/discovery/head.ts",
+    "packages/domain/src/discovery/model.ts",
+    "packages/domain/src/discovery/policy.ts",
+    "packages/domain/src/discovery/resolve.ts",
+    "packages/domain/src/discovery/robots.json",
+    "packages/domain/src/discovery/catalog.ts",
+    "functions/src/discovery/http.ts",
+    "functions/src/discovery/sitemap.ts",
+    "functions/src/discovery/handler.ts",
+    "functions/src/discovery/store.ts",
+    "apps/web/src/seo/LocaleLink.tsx",
+    "apps/web/src/seo/DiscoveryContent.tsx",
+    "apps/web/src/seo/discovery.css",
+    "apps/web/src/components/SeoHead.tsx",
+    "scripts/discovery-build.mjs",
+    "scripts/generate-public-discovery.mjs",
+    "tests/unit/seo-discovery.test.ts",
+    "tests/unit/seo-store.test.ts",
+    "tests/unit/seo-locale.test.ts",
+    "tests/release/discovery.test.mjs",
+    "tests/integration/seo-hosting-setup.mjs",
+    "tests/integration/seo-hosting.mjs"
+  ],
+  "sharedHunkFiles": [
+    "apps/web/index.html",
+    "apps/web/src/App.tsx",
+    "apps/web/src/i18n.tsx",
+    "apps/web/src/locale-preference.ts",
+    "apps/web/src/components/NavigationLink.tsx",
+    "apps/web/src/components/SiteChrome.tsx",
+    "apps/web/src/features/Homepage.tsx",
+    "apps/web/src/features/Projects.tsx",
+    "apps/web/src/features/Companies.tsx",
+    "apps/web/src/features/CompanyDetail.tsx",
+    "apps/web/src/studio/ContentView.tsx",
+    "apps/web/vite.config.ts",
+    "functions/src/index.ts",
+    "firebase.json",
+    "scripts/production-config.mjs",
+    "scripts/production-config.test.mjs",
+    "scripts/release/package.mjs",
+    "scripts/release/core.mjs",
+    "tests/release/package.test.mjs",
+    "tests/e2e/feedcode-brand.spec.ts"
+  ],
+  "files": [
+    {
+      "path": "apps/web/index.html",
+      "sha256": "617b093a5f999dc49fba9f961ccb2d592dee186ba964e14c6e7d0f4c104c2c8b",
+      "bytes": 1958
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "sha256": "062d0c5da5c96b127a206d307fda5319d1b04ba3526439ccc04fbad9c88e9034",
+      "bytes": 10577
+    },
+    {
+      "path": "apps/web/src/components/NavigationLink.tsx",
+      "sha256": "5763d31ac27e63958ec241178e64c275f9b77a0654b333f1d77c3c4335bf625c",
+      "bytes": 924
+    },
+    {
+      "path": "apps/web/src/components/SeoHead.tsx",
+      "sha256": "952ea49a56719e55a95e8e46644d7b3bea61468c18683b6b33069334fdd644cb",
+      "bytes": 3829
+    },
+    {
+      "path": "apps/web/src/components/SiteChrome.tsx",
+      "sha256": "3e780afe16666008f21fa7c60fa7392a7a213b4206a8a739a8b0409d304c2cd9",
+      "bytes": 10640
+    },
+    {
+      "path": "apps/web/src/features/Companies.tsx",
+      "sha256": "e4604244a8a1f3a0522f59625de0870260da04ff3e754013255d34de0c54d6b1",
+      "bytes": 9010
+    },
+    {
+      "path": "apps/web/src/features/CompanyDetail.tsx",
+      "sha256": "73989ef0e67e7662f09528049f7ecdbf43ba3566b91f8d82ee486d195e1f58df",
+      "bytes": 18294
+    },
+    {
+      "path": "apps/web/src/features/Homepage.tsx",
+      "sha256": "331f9d7cb03b3379fcb82d0e2589eecfebecafb54ef120b141c5e009bc5a77f4",
+      "bytes": 4161
+    },
+    {
+      "path": "apps/web/src/features/Projects.tsx",
+      "sha256": "a0cca868818c556bc190a972dad2d75f9d2cde571492e08a7186be7f0f94f23e",
+      "bytes": 23517
+    },
+    {
+      "path": "apps/web/src/i18n.tsx",
+      "sha256": "7b10c95f28136ea70f4328c96f2ada36a83699daec3093b1b380eeda4677e642",
+      "bytes": 2789
+    },
+    {
+      "path": "apps/web/src/locale-preference.ts",
+      "sha256": "cc8ea66cb787d62c66154203a30cca8279478bd289ed27da82c20acb0d96509d",
+      "bytes": 536
+    },
+    {
+      "path": "apps/web/src/seo/DiscoveryContent.tsx",
+      "sha256": "510936ece1f104e62f930130c056778927b41bf3dfd4767c2a0e7f7d7e5d1f5b",
+      "bytes": 1213
+    },
+    {
+      "path": "apps/web/src/seo/LocaleLink.tsx",
+      "sha256": "fb69e28426b97d7a0f4200b20acbbf4a153e4f753843082d4532159d8c8c6135",
+      "bytes": 962
+    },
+    {
+      "path": "apps/web/src/seo/discovery.css",
+      "sha256": "c4df59f792afe7dfa15282a76401392f9f7f3da99596156b4c0756a5a0613e06",
+      "bytes": 836
+    },
+    {
+      "path": "apps/web/src/studio/ContentView.tsx",
+      "sha256": "d7f4a9cde1ca1c0629aa685750878ec7b146e656feb1f13d8e1fd91bf285ec3d",
+      "bytes": 6568
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "c0753028568cf1f59e68757525172543b1d98ed95ac7da3606a3b242cd86ded9",
+      "bytes": 915
+    },
+    {
+      "path": "content/original/ai-builder/curriculum.json",
+      "sha256": "411b399d874c8073472af9953dc22086ac406f32cea7fe11c4a824cc8a0aa2d7",
+      "bytes": 96274
+    },
+    {
+      "path": "firebase.json",
+      "sha256": "02d887b3ee7248d4f5b062507543c9ddee5f3b6c8fb977726c0a34db0e9472db",
+      "bytes": 2251
+    },
+    {
+      "path": "functions/package.json",
+      "sha256": "256f9bb2fd68c93ecc39bfb0accb5b61357c31f43edde127f780db7980e12a82",
+      "bytes": 837
+    },
+    {
+      "path": "functions/src/discovery/handler.ts",
+      "sha256": "0efa19b29d097d65b5cb7b349851dd44881b3e7df3ed3ef731d7891ee49eab18",
+      "bytes": 5946
+    },
+    {
+      "path": "functions/src/discovery/http.ts",
+      "sha256": "ca78004b6e31a413779032aa1f511828197a7771da48579038a888400231ede1",
+      "bytes": 1316
+    },
+    {
+      "path": "functions/src/discovery/sitemap.ts",
+      "sha256": "8c11392ba2c3326afc5cedf7e5f4ed3dd468e124fdd03ed1f46c375690293242",
+      "bytes": 3198
+    },
+    {
+      "path": "functions/src/discovery/store.ts",
+      "sha256": "4525c72d45ba368acc42737e6594e1f091cbf9294d45746aac589b420d045ec4",
+      "bytes": 1900
+    },
+    {
+      "path": "functions/src/index.ts",
+      "sha256": "a506f496bc2fdf1ecf68d67721dd97fd24ab561397f5e5e08c0e98f52861131f",
+      "bytes": 7279
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "34182cce9bcfe75814c46ac1f999a5e3a24777b943e67a53acaa80fc61923093",
+      "bytes": 632996
+    },
+    {
+      "path": "package.json",
+      "sha256": "630205841db45e28ad4a119399ee58639e88084e443f680340fcfb322987ea04",
+      "bytes": 1989
+    },
+    {
+      "path": "packages/domain/src/ai-builder-catalog.ts",
+      "sha256": "d65886ad21e1c21b4d56522bcb65e5715dfb88b46c6f7161834498d96297b5ca",
+      "bytes": 33873
+    },
+    {
+      "path": "packages/domain/src/catalog.ts",
+      "sha256": "461fa2a2bb699ea38b61c0a10e481d1e6e6136e00a29f44f0b70652dedff2545",
+      "bytes": 6523
+    },
+    {
+      "path": "packages/domain/src/discovery/catalog.ts",
+      "sha256": "32b49e85ca5a2dd8597cd40df0834e018ddf0539ef74baa3a5e49d82fd713b56",
+      "bytes": 7760
+    },
+    {
+      "path": "packages/domain/src/discovery/head.ts",
+      "sha256": "1ee05cc036b401b1cc4b69cb039eb5d18ab29f0e16b4ee8c4c62057875e89e21",
+      "bytes": 1671
+    },
+    {
+      "path": "packages/domain/src/discovery/model.ts",
+      "sha256": "2a65e9e1a59b5e101b29b085a757479ded313374b67e2b512323e3851fb22299",
+      "bytes": 4719
+    },
+    {
+      "path": "packages/domain/src/discovery/policy.ts",
+      "sha256": "2ae5a47924f67a9b4d1918e6b62dc141c61863aa0ba99072e8227f7b13a6b672",
+      "bytes": 1426
+    },
+    {
+      "path": "packages/domain/src/discovery/resolve.ts",
+      "sha256": "7876f85d9834920da0b5876ebfa07c98ff5842dfeca0214a1d024b2ff2e7f247",
+      "bytes": 8755
+    },
+    {
+      "path": "packages/domain/src/discovery/robots.json",
+      "sha256": "d7ee989ce6bcccf74bbda4459c74d8a82a3d30ed117dd45267d82a8dedd81b31",
+      "bytes": 89
+    },
+    {
+      "path": "packages/domain/src/dsa-catalog.ts",
+      "sha256": "f2062c34908e1760db40f05943f7d8cf4f60c14e14ab081dcfcd3edcf13b666e",
+      "bytes": 4101
+    },
+    {
+      "path": "packages/domain/src/studio.ts",
+      "sha256": "dcca1e157998ca4629f9873eb600c80268faccc465ca95166d13dff6b58239ea",
+      "bytes": 11057
+    },
+    {
+      "path": "scripts/discovery-build.mjs",
+      "sha256": "f1298e7647317aaf10a128458987b1738ea886fa32ffd7414122c67ec10f377b",
+      "bytes": 3224
+    },
+    {
+      "path": "scripts/generate-public-discovery.mjs",
+      "sha256": "a8ddfea521a8275927fc169d4b001b1545a2f523258ef3eba49aed73c9010049",
+      "bytes": 4718
+    },
+    {
+      "path": "scripts/production-config.mjs",
+      "sha256": "78273704022f969e4df9d6be243a5d89c5fd679254720497e3f26436dbc18294",
+      "bytes": 12630
+    },
+    {
+      "path": "scripts/production-config.test.mjs",
+      "sha256": "aa4c8ac3f7cfd40a43fb49ff697f1de8779002cc25f6fff61d16dc8e31568d1b",
+      "bytes": 9936
+    },
+    {
+      "path": "scripts/release/core.mjs",
+      "sha256": "84a193ef907e3b2dee04b80eb5949837491fe7a6ed507d5aba1558744e5f803e",
+      "bytes": 8334
+    },
+    {
+      "path": "scripts/release/package.mjs",
+      "sha256": "5e0d223bf24b70aab5520268d7cae5eb7221454765f24039d0d76b8d0148914e",
+      "bytes": 8467
+    },
+    {
+      "path": "tests/e2e/feedcode-brand.spec.ts",
+      "sha256": "22be9e95f4a844fa5dbdebe9f3265ca20ae28037e1e60d6a64747ec1bc45084d",
+      "bytes": 5758
+    },
+    {
+      "path": "tests/integration/seo-hosting-setup.mjs",
+      "sha256": "03f237127f1c3bc3a067ed8e48980c81fef42c1efc0069a4e8aa85711cc19385",
+      "bytes": 2164
+    },
+    {
+      "path": "tests/integration/seo-hosting.mjs",
+      "sha256": "8128c2cb6d16eb882459ec955d83599e585a7800c3e714ba5e9efa480bca934a",
+      "bytes": 5735
+    },
+    {
+      "path": "tests/release/discovery.test.mjs",
+      "sha256": "30c0fbb8a97809e29e762bc494d77fd9afd773561314f8c55696613e832fbe08",
+      "bytes": 2763
+    },
+    {
+      "path": "tests/release/package.test.mjs",
+      "sha256": "da6dd3b98f50c1d502cc82695eff4a024e605eb3c374ef62ed161b4fecc5235c",
+      "bytes": 7834
+    },
+    {
+      "path": "tests/unit/seo-discovery.test.ts",
+      "sha256": "c6d944d17a6b89da1ac2519bd88272a4419f27d61bdb5e198b2f7b9fa51b9690",
+      "bytes": 13226
+    },
+    {
+      "path": "tests/unit/seo-locale.test.ts",
+      "sha256": "4262cb8e85554ccaaafac54c599580ec42ebc73a0d6533254b985c0d6a3a51bb",
+      "bytes": 2337
+    },
+    {
+      "path": "tests/unit/seo-store.test.ts",
+      "sha256": "2602d1d8077853f88fdf38cdf55683c88e01c9d0e7100558417d24c919d0a73a",
+      "bytes": 3138
+    }
+  ],
+  "externalDiagnosticSources": {
+    "note": "Current hashes at handoff, not claimed to be immutable source hashes at earlier broad-suite failure time; those runs preceded ongoing concurrent edits.",
+    "files": [
+      {
+        "path": "content/original/dsa/public-index.generated.json",
+        "sha256": "b456091793a10f8bee09677ab465d4620dd439d74baeaf653faedc4061e98812",
+        "bytes": 193106
+      },
+      {
+        "path": "functions/src/dsa-runtime.ts",
+        "sha256": "dbc1c58441b17e1768b05db838f5de27bdc1b96bff2db88801873c120aedd705",
+        "bytes": 6978
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "34182cce9bcfe75814c46ac1f999a5e3a24777b943e67a53acaa80fc61923093",
+        "bytes": 632996
+      },
+      {
+        "path": "package.json",
+        "sha256": "630205841db45e28ad4a119399ee58639e88084e443f680340fcfb322987ea04",
+        "bytes": 1989
+      },
+      {
+        "path": "scripts/release/firebase-build-identity.cjs",
+        "sha256": "31de21f338bafcc582361423f8bed72a9cab2156223b0695f0af478d80d99e20",
+        "bytes": 1714
+      },
+      {
+        "path": "tests/release/build-identity.test.mjs",
+        "sha256": "b3d21d19034124526a5c4cb75f9abb693df1abee65c31235dd4b1313c738d17a",
+        "bytes": 2447
+      },
+      {
+        "path": "tests/release/dependency-compat.test.mjs",
+        "sha256": "931d9d5a838e7f7c845a39a4bbf8d6b0ad8ebd1d923b7c5564699edf74c4a3f3",
+        "bytes": 6648
+      },
+      {
+        "path": "tests/unit/dsa-public-history.test.ts",
+        "sha256": "23ae45d7166e33946fd6018d031099dc46f5ffaabbe28999375002202c1618fa",
+        "bytes": 14915
+      },
+      {
+        "path": "vendor/firebase-chokidar/index.cjs",
+        "sha256": "1d0b7094b732c6de99c8cb74353a1bae1d8b5b90844e0748390e5ee28bba7a79",
+        "bytes": 1467
+      },
+      {
+        "path": "vendor/firebase-chokidar/package.json",
+        "sha256": "7d2c1e32978f71f23a29b6e8892ca1613ba9aa535bbf9fd7cd021601effed9bf",
+        "bytes": 232
+      }
+    ]
+  }
+}

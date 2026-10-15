@@ -1,0 +1,2839 @@
+{
+  "config": {
+    "argv": [
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/node/bin/node",
+      "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "/private/tmp/ai-builder-content-v2-playwright.cjs"
+    ],
+    "configFile": "/private/tmp/ai-builder-content-v2-playwright.cjs",
+    "rootDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/private/tmp/ai-builder-content-v2-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "ai-builder.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/private/tmp/ai-builder-content-v2-browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ai-builder.spec.ts",
+      "file": "ai-builder.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:23:38.057Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0427401f0787b9ccaca9",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1118,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:23:40.551Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-222a2a6b35eba271f245",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1156,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:23:41.675Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cb5ab4d764000ddb4a27",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1156,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:23:42.838Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-39401c8b6aff857cd04c",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "vi 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8071,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:23:44.002Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-131a3187819ec1c8f7a1",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7476,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:23:52.090Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-924386d5173a79b845b0",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "vi 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5737,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:23:59.578Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-c765fc347d36635aed63",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "vi 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6517,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:05.324Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ac30b82fe1f37a191dcd",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6087,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:11.849Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-c8e279bfe7c19bb7e105",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7569,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:17.943Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-5a3731c5eccf1bc8b5a6",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6244,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:25.520Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0f78eb965ceccf4bc393",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6113,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:31.773Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a3ee7ac2bd2737525892",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1552,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:37.892Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-78cfbc0bbf3285f44db9",
+          "file": "ai-builder.spec.ts",
+          "line": 313,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 855,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:39.450Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0f02f710efe8e95ffadf",
+          "file": "ai-builder.spec.ts",
+          "line": 401,
+          "column": 1
+        },
+        {
+          "title": "download contains the generated starter, not an HTML fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 415,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:40.311Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ce1f5e2216da9d8e5a87",
+          "file": "ai-builder.spec.ts",
+          "line": 463,
+          "column": 1
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 425,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:40.733Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a5ad99b0c1778c4d8a46",
+          "file": "ai-builder.spec.ts",
+          "line": 485,
+          "column": 1
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 913,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:41.166Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1c455031be1c9dd5f2cf",
+          "file": "ai-builder.spec.ts",
+          "line": 503,
+          "column": 1
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 489,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:42.088Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-80ffdd169884bceb9b3e",
+          "file": "ai-builder.spec.ts",
+          "line": 595,
+          "column": 1
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1827,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:42.584Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-5cb90d79ff335c73a0c9",
+          "file": "ai-builder.spec.ts",
+          "line": 624,
+          "column": 1
+        },
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2614,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:44.893Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-627303f204b091acc406",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1541,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:48.783Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cf840eaef286f90f65fa",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1298,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:50.332Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-4fb49eadf5e21aa3547e",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1551,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:51.637Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e4c926f12837acd7ad2c",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "vi 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8186,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:24:53.195Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-694a623ebb63e9c13fee",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8265,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:25:01.388Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a217f8dab657caeebb94",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "vi 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7005,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:25:09.660Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-acc4ec35fa054b955a8e",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "vi 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8969,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:25:16.673Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-2985d93aabb9294a9795",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 1440 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8364,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:25:25.648Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-faf994839b0808ad3a01",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 1440 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8758,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:25:34.019Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-7c26c98eb21cab93cc03",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 390 light: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7477,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:25:42.783Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a5d54b710fedd8449bf9",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 390 dark: fourteen stages and responsive states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7122,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:25:50.269Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-0a5558c17df0dcfef7b7",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1717,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:25:57.399Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-44d15bf7da9fc2182656",
+          "file": "ai-builder.spec.ts",
+          "line": 313,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1246,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:25:59.124Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e79affd004ef04de2959",
+          "file": "ai-builder.spec.ts",
+          "line": 401,
+          "column": 1
+        },
+        {
+          "title": "download contains the generated starter, not an HTML fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 828,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:26:00.381Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1d9045898e2567d11646",
+          "file": "ai-builder.spec.ts",
+          "line": 463,
+          "column": 1
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Clipboard permissions differ by browser",
+                  "location": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "line": 490,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 186,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:26:01.216Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Clipboard permissions differ by browser",
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "line": 490,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-bcb09eeabe634873c4ca",
+          "file": "ai-builder.spec.ts",
+          "line": 485,
+          "column": 1
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1030,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:26:01.409Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-e44f2eef0ca6a045d13d",
+          "file": "ai-builder.spec.ts",
+          "line": 503,
+          "column": 1
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 753,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:26:02.445Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-906e4c8e503219d4df5c",
+          "file": "ai-builder.spec.ts",
+          "line": 595,
+          "column": 1
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1321,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:26:03.205Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-cb3329234acbcac728de",
+          "file": "ai-builder.spec.ts",
+          "line": 624,
+          "column": 1
+        },
+        {
+          "title": "vi 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14162,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:68:45",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 45,
+                      "line": 68
+                    },
+                    "snippet": "  66 |         })\n  67 |         .click();\n> 68 |       await expect(page.locator(\".ab-map\")).toBeVisible();\n     |                                             ^\n  69 |       await expect(page.locator(\"#existing-projects-title\")).toBeVisible();\n  70 |       await expect(page).toHaveURL(/keep=1/);\n  71 |     });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 45,
+                        "line": 68
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n\n\n  66 |         })\n  67 |         .click();\n> 68 |       await expect(page.locator(\".ab-map\")).toBeVisible();\n     |                                             ^\n  69 |       await expect(page.locator(\"#existing-projects-title\")).toBeVisible();\n  70 |       await expect(page).toHaveURL(/keep=1/);\n  71 |     });\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:68:45"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:26:05.267Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-1280-roadmap-c110b-acy-projects-and-can-reload-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-1280-roadmap-c110b-acy-projects-and-can-reload-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 45,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-6fa9ff0e4ef161551bd6",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "vi 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12659,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:68:45",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 45,
+                      "line": 68
+                    },
+                    "snippet": "  66 |         })\n  67 |         .click();\n> 68 |       await expect(page.locator(\".ab-map\")).toBeVisible();\n     |                                             ^\n  69 |       await expect(page.locator(\"#existing-projects-title\")).toBeVisible();\n  70 |       await expect(page).toHaveURL(/keep=1/);\n  71 |     });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 45,
+                        "line": 68
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n\n\n  66 |         })\n  67 |         .click();\n> 68 |       await expect(page.locator(\".ab-map\")).toBeVisible();\n     |                                             ^\n  69 |       await expect(page.locator(\"#existing-projects-title\")).toBeVisible();\n  70 |       await expect(page).toHaveURL(/keep=1/);\n  71 |     });\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:68:45"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:26:20.933Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-320-roadmap--9f48b-acy-projects-and-can-reload-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-320-roadmap--9f48b-acy-projects-and-can-reload-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 45,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-6e8932a78d61fbeb20ee",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "en 1280: roadmap load failure keeps legacy projects and can reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12701,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:68:45",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 45,
+                      "line": 68
+                    },
+                    "snippet": "  66 |         })\n  67 |         .click();\n> 68 |       await expect(page.locator(\".ab-map\")).toBeVisible();\n     |                                             ^\n  69 |       await expect(page.locator(\"#existing-projects-title\")).toBeVisible();\n  70 |       await expect(page).toHaveURL(/keep=1/);\n  71 |     });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 45,
+                        "line": 68
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n\n\n  66 |         })\n  67 |         .click();\n> 68 |       await expect(page.locator(\".ab-map\")).toBeVisible();\n     |                                             ^\n  69 |       await expect(page.locator(\"#existing-projects-title\")).toBeVisible();\n  70 |       await expect(page).toHaveURL(/keep=1/);\n  71 |     });\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:68:45"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:26:34.294Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-1280-roadmap-3cca0-acy-projects-and-can-reload-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-1280-roadmap-3cca0-acy-projects-and-can-reload-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 45,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-05b5a20a23e8268fa04d",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "en 320: roadmap load failure keeps legacy projects and can reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13440,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:68:45",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 45,
+                      "line": 68
+                    },
+                    "snippet": "  66 |         })\n  67 |         .click();\n> 68 |       await expect(page.locator(\".ab-map\")).toBeVisible();\n     |                                             ^\n  69 |       await expect(page.locator(\"#existing-projects-title\")).toBeVisible();\n  70 |       await expect(page).toHaveURL(/keep=1/);\n  71 |     });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 45,
+                        "line": 68
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.ab-map')\nExpected: visible\nTimeout: 12000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.ab-map') with timeout 12000ms\u001b[22m\n\u001b[2m  - waiting for locator('.ab-map')\u001b[22m\n\n\n  66 |         })\n  67 |         .click();\n> 68 |       await expect(page.locator(\".ab-map\")).toBeVisible();\n     |                                             ^\n  69 |       await expect(page.locator(\"#existing-projects-title\")).toBeVisible();\n  70 |       await expect(page).toHaveURL(/keep=1/);\n  71 |     });\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:68:45"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:26:47.776Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-320-roadmap--a7b0c-acy-projects-and-can-reload-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-320-roadmap--a7b0c-acy-projects-and-can-reload-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 45,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-68ab03aca002b8a0258e",
+          "file": "ai-builder.spec.ts",
+          "line": 30,
+          "column": 5
+        },
+        {
+          "title": "vi 1440 light: fourteen stages and responsive states",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10101,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:27:02.037Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-1440-light-f-a4e9c-tages-and-responsive-states-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-1440-light-f-a4e9c-tages-and-responsive-states-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1c89a0a285dfce0a19eb",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "vi 1440 dark: fourteen stages and responsive states",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7425,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:27:13.089Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-1440-dark-fo-65abf-tages-and-responsive-states-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-1440-dark-fo-65abf-tages-and-responsive-states-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-4614b0cfd0a8d217a96f",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "vi 390 light: fourteen stages and responsive states",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8186,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:27:21.360Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-390-light-fo-dea09-tages-and-responsive-states-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-390-light-fo-dea09-tages-and-responsive-states-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ccda70c972e979019306",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "vi 390 dark: fourteen stages and responsive states",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7292,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:27:30.217Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-390-dark-fourteen-stages-and-responsive-states-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-vi-390-dark-fourteen-stages-and-responsive-states-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-3032d174ca21be33f52c",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 1440 light: fourteen stages and responsive states",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6874,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:27:38.155Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-1440-light-f-edf8c-tages-and-responsive-states-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-1440-light-f-edf8c-tages-and-responsive-states-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-ee959d1c2f81700c321d",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 1440 dark: fourteen stages and responsive states",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7605,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:27:45.679Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-1440-dark-fo-6be21-tages-and-responsive-states-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-1440-dark-fo-6be21-tages-and-responsive-states-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-a4a5e90363f46138facd",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 390 light: fourteen stages and responsive states",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7396,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:27:53.934Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-390-light-fo-484ee-tages-and-responsive-states-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-390-light-fo-484ee-tages-and-responsive-states-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-61164a7f9221dcf0b622",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "en 390 dark: fourteen stages and responsive states",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "local-emulator-transport",
+                  "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7946,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:28:02.122Z",
+                  "annotations": [
+                    {
+                      "type": "local-emulator-transport",
+                      "description": "2 WebKit Firestore Listen stream access-control errors; roadmap behavior passed. Legacy live-data transport is not verified by this test."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-390-dark-fourteen-stages-and-responsive-states-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-en-390-dark-fourteen-stages-and-responsive-states-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-70bc1603849141f62cc0",
+          "file": "ai-builder.spec.ts",
+          "line": 76,
+          "column": 7
+        },
+        {
+          "title": "deep links, history, tab keyboard, clipboard failure, offline and text expansion",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2654,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:28:10.710Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-deep-links-hist-26621--offline-and-text-expansion-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-deep-links-hist-26621--offline-and-text-expansion-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-1f593854dc48c162f049",
+          "file": "ai-builder.spec.ts",
+          "line": 313,
+          "column": 1
+        },
+        {
+          "title": "map zoom, pan, keyboard and filter preserve the return context",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1842,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:28:14.007Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-map-zoom-pan-ke-826ae-preserve-the-return-context-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-map-zoom-pan-ke-826ae-preserve-the-return-context-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-aea2098019a855439ab3",
+          "file": "ai-builder.spec.ts",
+          "line": 401,
+          "column": 1
+        },
+        {
+          "title": "download contains the generated starter, not an HTML fallback",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 808,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:28:16.483Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-download-contai-b1c20-tarter-not-an-HTML-fallback-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-download-contai-b1c20-tarter-not-an-HTML-fallback-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-3d320a5ded90015878d2",
+          "file": "ai-builder.spec.ts",
+          "line": 463,
+          "column": 1
+        },
+        {
+          "title": "clipboard success in Chromium",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Clipboard permissions differ by browser",
+                  "location": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "line": 490,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 415,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:28:17.956Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Clipboard permissions differ by browser",
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "line": 490,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-8f2a8ffe1085f84f4bbd",
+          "file": "ai-builder.spec.ts",
+          "line": 485,
+          "column": 1
+        },
+        {
+          "title": "DSA gestures: wheel zoom, node drag cancellation and touch pinch",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 895,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:28:18.596Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-DSA-gestures-wh-ca681-ancellation-and-touch-pinch-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-DSA-gestures-wh-ca681-ancellation-and-touch-pinch-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-fb3914ca2bfcdf387a5e",
+          "file": "ai-builder.spec.ts",
+          "line": 503,
+          "column": 1
+        },
+        {
+          "title": "pending copy does not report success for another stage",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 855,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:28:19.916Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-pending-copy-do-ecc17-t-success-for-another-stage-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-pending-copy-do-ecc17-t-success-for-another-stage-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-8bd3a0b3ac4829d1fca7",
+          "file": "ai-builder.spec.ts",
+          "line": 595,
+          "column": 1
+        },
+        {
+          "title": "map-only keyboard journey reveals all 14 stages at 320px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2051,
+                  "error": {
+                    "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5",
+                    "location": {
+                      "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                      "column": 5,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                        "column": 5,
+                        "line": 26
+                      },
+                      "message": "Error: Local UI checks must not call external providers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"https://apis.google.com\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     externalOrigins.get(page),\n  25 |     \"Local UI checks must not call external providers\",\n> 26 |   ).toEqual([]);\n     |     ^\n  27 | });\n  28 | for (const locale of [\"vi\", \"en\"] as const)\n  29 |   for (const width of [1280, 320])\n    at /Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T13:28:21.406Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-map-only-keyboa-c67b0-eals-all-14-stages-at-320px-webkit/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/private/tmp/ai-builder-content-v2-e2e/ai-builder-map-only-keyboa-c67b0-eals-all-14-stages-at-320px-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/ai-builder.spec.ts",
+                    "column": 5,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "724f4d8cf1d0f24ddf47-d2cce4ad629a28b8e467",
+          "file": "ai-builder.spec.ts",
+          "line": 624,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T13:23:37.344Z",
+    "duration": 286280.001,
+    "expected": 37,
+    "skipped": 2,
+    "unexpected": 18,
+    "flaky": 0
+  }
+}

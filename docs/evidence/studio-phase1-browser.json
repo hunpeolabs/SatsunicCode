@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-10",
+  "environment": "LOCAL_EMULATOR",
+  "url": "http://127.0.0.1:5173/studio",
+  "method": "CUA browser UI, synthetic accounts; DOM/accessibility observations and screenshots",
+  "flows": [
+    {"kind":"lesson","id":"fa772f08-f62d-4b78-b09c-fdd0e22fbb3c","url":"/learn/hieu-do-phuc-tap-studio?lang=vi","result":"create, save, reload, submit, different reviewer approve, publisher publish, public read verified"},
+    {"kind":"challenge","id":"8f23b917-3464-4842-8152-41113d29181e","url":"/practice/tong-hai-phan-tu-studio?lang=vi","result":"example, constraints, starter, related immutable lesson; separate review/publish and public read verified"},
+    {"kind":"roadmap","id":"1c5b6acd-862a-4bff-b2af-873c1bc357ff","url":"/roadmaps/web-foundations-studio?lang=vi","result":"web-developer track, two nodes with prerequisite and published content; save/reload/submit/approve/publish verified; restore public5 to draft6, public5 unchanged"}
+  ],
+  "checks": ["blank step blocks Next, inline errors, focus title", "dirty Back cancelled preserves title", "keyboard Tab focus moves Overview to Content; Enter navigates", "source catalog original attribution and empty prefix search", "public immutable dependency paths", "legacy /roadmaps/dsa graph", "legacy /practice/peak-requests workspace", "legacy /learn/request-window article", "chart disclosure exposes exact daily UTC values"],
+  "viewports": [{"width":1280,"height":720,"verified":true},{"width":390,"height":844,"verified":true,"documentScrollWidth":390}],
+  "locales": ["vi","en"],
+  "themes": ["light","dark"],
+  "not_run": ["tablet-specific viewport", "axe", "screen reader", "full Playwright suite", "real App Check attestation", "production deployment/readback"],
+  "note": "Dashboard figures include accumulated synthetic integration fixtures, not business/production metrics. Browser-created roadmap links synthetic published test lessons to exercise version pinning. Temporary viewport API did not alter existing tabs consistently; only measured dimensions are claimed."
+}

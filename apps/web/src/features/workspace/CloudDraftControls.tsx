@@ -1,3 +1,4 @@
+import { LoadingState } from "../../components/LoadingRegion";
 import { useEffect, useRef, useState } from "react";
 import {
   doc,
@@ -200,16 +201,16 @@ function OwnerDraft({
           {t(text("Kiểm tra bản mới", "Check latest draft"))}
         </button>
       )}
-      <span
+      {status === "loading" || status === "saving" ? <LoadingState label={text(...labels[status])} className="loading-state--compact" /> : <span
         role="status"
         className={
-          compact && ["ready", "loading"].includes(status)
+          compact && status === "ready"
             ? "sr-only"
             : undefined
         }
       >
         {t(text(...labels[status]))}
-      </span>
+      </span>}
     </div>
   );
 }

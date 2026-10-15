@@ -4,6 +4,7 @@ const fixtures = vi.hoisted(() => ({
   callable: vi.fn(),
   read: vi.fn(),
   write: vi.fn(),
+  transaction: vi.fn(),
 }));
 vi.mock("firebase-admin/firestore", async (original) => ({
   ...(await original<typeof import("firebase-admin/firestore")>()),
@@ -16,8 +17,7 @@ vi.mock("firebase-admin/firestore", async (original) => ({
       update: (data: unknown, precondition: unknown) =>
         fixtures.write({ path }, data, precondition),
     }),
-    runTransaction: (work: (tx: unknown) => unknown) =>
-      work({ get: fixtures.read, set: fixtures.write }),
+    runTransaction: fixtures.transaction,
   }),
 }));
 vi.mock("../../apps/web/src/firebase", () => ({
@@ -33,11 +33,16 @@ beforeEach(() => {
   vi.stubEnv("FUNCTIONS_EMULATOR", "false");
   vi.stubEnv("COMMUNITY_PROGRESS_ENABLED", "false");
   vi.stubEnv("LEARNER_PROGRESS_ENABLED", "false");
+  vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", undefined);
   vi.stubEnv("LEARNER_PROGRESS_PILOT_UIDS", "");
   vi.stubGlobal("window", { dispatchEvent: vi.fn() });
   fixtures.callable.mockReset();
   fixtures.read.mockReset();
   fixtures.write.mockReset();
+  fixtures.transaction.mockReset().mockImplementation(
+    (work: (tx: unknown) => unknown) =>
+      work({ get: fixtures.read, set: fixtures.write }),
+  );
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -72,6 +77,9 @@ describe("separate fail-closed learner admission", () => {
         details: { reason: "LEARNER_NOT_ENABLED" },
       }),
     );
+    for (const provider of ["password", "custom", "", "github.com"]) {
+      expect(() => learnerActor(request("unit-owner", provider))).toThrow(expect.objectContaining({ code: "permission-denied" }));
+    }
     expect(fixtures.read).not.toHaveBeenCalled();
   });
   it.each([
@@ -151,6 +159,288 @@ describe("separate fail-closed learner admission", () => {
       learnerActor(request("unit-owner", "anonymous", false)),
     ).toThrow();
   });
+});
+
+describe("scoped profile/progress public admission", () => {
+  const pilots = '["unit-owner"]';
+  it.each([
+    [undefined, "public", pilots, "other", "failed-precondition"],
+    ["false", "public", pilots, "other", "failed-precondition"],
+    ["TRUE", "public", pilots, "other", "failed-precondition"],
+    [" true", "public", pilots, "other", "failed-precondition"],
+    ["", "public", pilots, "other", "failed-precondition"],
+    ["true", "closed", pilots, "unit-owner", "failed-precondition"],
+    ["true", "closed", "not-json", "other", "failed-precondition"],
+    ["true", "pilot", pilots, "unit-owner", "admitted"],
+    ["true", "pilot", pilots, "other", "permission-denied"],
+    ["true", "pilot", "", "unit-owner", "failed-precondition"],
+    ["true", "pilot", "not-json", "unit-owner", "failed-precondition"],
+    ["true", undefined, pilots, "unit-owner", "admitted"],
+    ["true", undefined, pilots, "other", "permission-denied"],
+    ["true", undefined, "", "unit-owner", "failed-precondition"],
+    ["true", "public", pilots, "unit-owner", "admitted"],
+    ["true", "public", pilots, "other", "admitted"],
+    ["true", "public", undefined, "other", "admitted"],
+    ["true", "public", "not-json", "other", "admitted"],
+    ["true", "public", " ".repeat(1025), "other", "admitted"],
+  ])(
+    "resolves enabled=%s mode=%s pilots=%s actor=%s as %s",
+    async (enabled, mode, list, uid, outcome) => {
+      vi.stubEnv("LEARNER_PROGRESS_ENABLED", enabled);
+      vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", mode);
+      vi.stubEnv("LEARNER_PROGRESS_PILOT_UIDS", list);
+      const { learnerActor } =
+        await import("../../functions/src/learner-access");
+      const admit = () => learnerActor(request(uid), "profile-progress");
+      if (outcome === "admitted") expect(admit()).toBe(uid);
+      else
+        expect(admit).toThrow(
+          expect.objectContaining({
+            code: outcome,
+            details: { reason: "LEARNER_NOT_ENABLED" },
+          }),
+        );
+      expect(fixtures.read).not.toHaveBeenCalled();
+      expect(fixtures.write).not.toHaveBeenCalled();
+    },
+  );
+  it.each(["", "PUBLIC", "Public", " public", "public ", "public\n", "all"])(
+    "fails closed for noncanonical mode %j even for a pilot member",
+    async (mode) => {
+      enable();
+      vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", mode);
+      const { learnerActor } =
+        await import("../../functions/src/learner-access");
+      expect(() => learnerActor(request(), "profile-progress")).toThrow(
+        expect.objectContaining({
+          code: "failed-precondition",
+          details: { reason: "LEARNER_NOT_ENABLED" },
+        }),
+      );
+      expect(fixtures.read).not.toHaveBeenCalled();
+      expect(fixtures.write).not.toHaveBeenCalled();
+    },
+  );
+  it.each([undefined, "closed", "pilot", "public", "invalid"])(
+    "keeps legacy admission pilot-only regardless of scoped mode %s",
+    async (mode) => {
+      enable();
+      vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", mode);
+      const { learnerActor } =
+        await import("../../functions/src/learner-access");
+      expect(learnerActor(request())).toBe("unit-owner");
+      expect(learnerActor(request(), "legacy")).toBe("unit-owner");
+      for (const scope of [undefined, "legacy"] as const)
+        expect(() => learnerActor(request("other"), scope)).toThrow(
+          expect.objectContaining({ code: "permission-denied" }),
+        );
+      vi.stubEnv("LEARNER_PROGRESS_PILOT_UIDS", "not-json");
+      expect(() => learnerActor(request())).toThrow(
+        expect.objectContaining({ code: "failed-precondition" }),
+      );
+      vi.stubEnv("LEARNER_PROGRESS_PILOT_UIDS", pilots);
+      vi.stubEnv("LEARNER_PROGRESS_ENABLED", "false");
+      expect(() => learnerActor(request())).toThrow(
+        expect.objectContaining({ code: "failed-precondition" }),
+      );
+    },
+  );
+  it.each(["anonymous", "password", "custom", "github.com", "", undefined])(
+    "public rejects provider %s before persistence",
+    async (provider) => {
+      enable();
+      vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", "public");
+      const { learnerActor } =
+        await import("../../functions/src/learner-access");
+      const input = request("other");
+      (input.auth!.token.firebase as { sign_in_provider?: string })
+        .sign_in_provider = provider;
+      expect(() => learnerActor(input, "profile-progress")).toThrow(
+        expect.objectContaining({ code: "permission-denied" }),
+      );
+      expect(fixtures.read).not.toHaveBeenCalled();
+      expect(fixtures.write).not.toHaveBeenCalled();
+    },
+  );
+  it.each(["", " padded", "slash/uid", "a".repeat(129), "\u0000uid"])(
+    "public rejects invalid UID %j",
+    async (uid) => {
+      enable();
+      vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", "public");
+      const { learnerActor } =
+        await import("../../functions/src/learner-access");
+      expect(() => learnerActor(request(uid), "profile-progress")).toThrow(
+        expect.objectContaining({ code: "unauthenticated" }),
+      );
+      expect(fixtures.read).not.toHaveBeenCalled();
+      expect(fixtures.write).not.toHaveBeenCalled();
+    },
+  );
+  it("requires auth and attestation in public and ignores a forged body scope", async () => {
+    enable();
+    vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", "public");
+    const { learnerActor, learnerOptions } =
+      await import("../../functions/src/learner-access");
+    expect(learnerOptions).toMatchObject({
+      enforceAppCheck: true,
+      region: "us-central1",
+      maxInstances: 2,
+    });
+    expect(() => learnerActor({}, "profile-progress")).toThrow(
+      expect.objectContaining({ code: "unauthenticated" }),
+    );
+    expect(() =>
+      learnerActor(request("other", "google.com", false), "profile-progress"),
+    ).toThrow(expect.objectContaining({ code: "unauthenticated" }));
+    const forged = {
+      ...request("other"),
+      data: { uid: "unit-owner", accessScope: "profile-progress" },
+    } as ReturnType<typeof request>;
+    expect(() => learnerActor(forged)).toThrow(
+      expect.objectContaining({ code: "permission-denied" }),
+    );
+    expect(learnerActor(forged, "profile-progress")).toBe("other");
+    const { actor } = await import("../../functions/src/community");
+    expect(() => actor(forged as Parameters<typeof actor>[0])).toThrow(
+      expect.objectContaining({ code: "unavailable" }),
+    );
+    expect(fixtures.read).not.toHaveBeenCalled();
+    expect(fixtures.write).not.toHaveBeenCalled();
+  });
+  it.each(["", "public", null, false, {}, ["profile-progress"]])(
+    "rejects invalid trusted scope %j even with public enabled",
+    async (scope) => {
+      enable();
+      vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", "public");
+      const { learnerActor } =
+        await import("../../functions/src/learner-access");
+      expect(() =>
+        learnerActor(
+          request(),
+          scope as Parameters<typeof learnerActor>[1],
+        ),
+      ).toThrow(expect.objectContaining({ code: "failed-precondition" }));
+    },
+  );
+  it("keeps emulator auth and default admission while scoped mode is closed", async () => {
+    vi.stubEnv("FUNCTIONS_EMULATOR", "true");
+    vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", "closed");
+    const { learnerActor, learnerOptions } =
+      await import("../../functions/src/learner-access");
+    expect(learnerOptions.enforceAppCheck).toBe(false);
+    for (const scope of ["legacy", "profile-progress"] as const) {
+      expect(learnerActor(request("other", "password", false), scope)).toBe(
+        "other",
+      );
+      expect(() =>
+        learnerActor(request("other", "anonymous", false), scope),
+      ).toThrow(expect.objectContaining({ code: "permission-denied" }));
+    }
+  });
+
+  const endpoints = [
+    "getLearnerProfile",
+    "changeLearnerProfile",
+    "getLearningProgress",
+    "getLearnerDashboard",
+    "changeLearningProgress",
+  ] as const;
+  async function callable(name: (typeof endpoints)[number]) {
+    return {
+      ...(await import("../../functions/src/learner-profile")),
+      ...(await import("../../functions/src/progress")),
+    }[name];
+  }
+  function data(name: (typeof endpoints)[number]) {
+    const requestId = "20000000-0000-4000-8000-000000000001";
+    if (name === "changeLearnerProfile")
+      return {
+        requestId,
+        expectedRevision: 0,
+        input: {
+          displayName: "Synthetic learner",
+          bio: "",
+          targetRole: "",
+          weeklyDayGoal: null,
+          timezone: "UTC",
+        },
+      };
+    if (name === "changeLearningProgress")
+      return {
+        requestId,
+        action: "practice",
+        catalogVersion: "dsa-v1",
+        slug: "contains-duplicate",
+        status: "LEARNING",
+        expectedRevision: 0,
+      };
+    return {};
+  }
+  it.each(endpoints)(
+    "%s admits a public outsider through its real handler before persistence",
+    async (name) => {
+      enable();
+      vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", "public");
+      const endpoint = await callable(name);
+      const boundaryFailure = new Error("Synthetic persistence boundary");
+      fixtures.read.mockRejectedValue(boundaryFailure);
+      fixtures.transaction.mockRejectedValue(boundaryFailure);
+      const run = endpoint.run({
+        ...request("other"),
+        data: data(name),
+      } as Parameters<typeof endpoint.run>[0]);
+      if (name.startsWith("get")) {
+        await expect(run).rejects.toMatchObject({ code: "unavailable" });
+        expect(fixtures.read).toHaveBeenCalledOnce();
+        expect(fixtures.transaction).not.toHaveBeenCalled();
+      } else {
+        await expect(run).rejects.toBe(boundaryFailure);
+        expect(fixtures.transaction).toHaveBeenCalledOnce();
+      }
+      expect(fixtures.write).not.toHaveBeenCalled();
+    },
+  );
+  it.each(endpoints)(
+    "%s closes its real handler before persistence",
+    async (name) => {
+      enable();
+      vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", "closed");
+      const endpoint = await callable(name);
+      await expect(
+        endpoint.run({
+          ...request(),
+          data: data(name),
+        } as Parameters<typeof endpoint.run>[0]),
+      ).rejects.toMatchObject({
+        code: "failed-precondition",
+        details: { reason: "LEARNER_NOT_ENABLED" },
+      });
+      expect(fixtures.read).not.toHaveBeenCalled();
+      expect(fixtures.transaction).not.toHaveBeenCalled();
+      expect(fixtures.write).not.toHaveBeenCalled();
+    },
+  );
+  it.each(endpoints)(
+    "%s rejects body UID/scope selectors before persistence in public",
+    async (name) => {
+      enable();
+      vi.stubEnv("LEARNER_PROGRESS_ACCESS_MODE", "public");
+      const endpoint = await callable(name);
+      await expect(
+        endpoint.run({
+          ...request("other"),
+          data: {
+            ...data(name),
+            uid: "unit-owner",
+            accessScope: "profile-progress",
+          },
+        } as Parameters<typeof endpoint.run>[0]),
+      ).rejects.toMatchObject({ code: "invalid-argument" });
+      expect(fixtures.read).not.toHaveBeenCalled();
+      expect(fixtures.transaction).not.toHaveBeenCalled();
+      expect(fixtures.write).not.toHaveBeenCalled();
+    },
+  );
 });
 
 describe("bounded read admission", () => {

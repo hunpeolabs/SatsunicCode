@@ -1,3 +1,4 @@
+import { LoadingState } from "../components/LoadingRegion";
 import { useActionNotice } from "../hooks/useToastNotice";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -384,9 +385,9 @@ export default function Assistant({ collapsed = false, routeKey = "/" }: { colla
               ),
             )}
           </p>
-          <p role={transient ? undefined : "status"} aria-live={transient ? "off" : "polite"} className={styles.status}>
+          {busy ? <LoadingState className="loading-state--compact" /> : <p role={transient ? undefined : "status"} aria-live={transient ? "off" : "polite"} className={styles.status}>
             {status}
-          </p>
+          </p>}
         </div>
         <div className={styles.bottom}>{composer(true)}</div>
       </dialog>

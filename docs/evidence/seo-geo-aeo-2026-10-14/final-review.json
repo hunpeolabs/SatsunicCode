@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "task_id": "FEEDCODE-SEO-GEO-AEO-V1",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "BLOCKED",
+      "summary": "Audit and local plan prepared; requested end-to-end remediation, verified Search Console and release acceptance remain incomplete.",
+      "evidence_refs": [
+        "docs/plans/feedcode-seo-geo-aeo-v1.md",
+        "docs/evidence/seo-geo-aeo-2026-10-14/source-manifest.json"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Bounded discovery/privacy review only; private shells lack early noindex. No demonstrated unauthorized data exposure; full security audit NOT_RUN.",
+      "evidence_refs": [
+        "docs/plans/feedcode-seo-geo-aeo-v1.md",
+        "docs/evidence/seo-geo-aeo-2026-10-14/source-manifest.json"
+      ]
+    },
+    "code_quality": {
+      "status": "BLOCKED",
+      "summary": "Frontend build and 20 focused tests pass; repository TypeScript check fails at functions/src/execution/vercel-sdk-session.ts:166. SEO metadata/rendering contract missing.",
+      "evidence_refs": [
+        "docs/plans/feedcode-seo-geo-aeo-v1.md",
+        "docs/evidence/seo-geo-aeo-2026-10-14/source-manifest.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "BLOCKED",
+      "summary": "Unknown route returns SPA success under current Hosting config; error/unpublished states lack coherent index policy.",
+      "evidence_refs": [
+        "docs/plans/feedcode-seo-geo-aeo-v1.md",
+        "docs/evidence/seo-geo-aeo-2026-10-14/source-manifest.json"
+      ]
+    },
+    "error_handling": {
+      "status": "BLOCKED",
+      "summary": "Publication loader has retry/invalid/missing handling, but HTTP/index-state semantics need approved implementation.",
+      "evidence_refs": [
+        "docs/plans/feedcode-seo-geo-aeo-v1.md",
+        "docs/evidence/seo-geo-aeo-2026-10-14/source-manifest.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "BLOCKED",
+      "summary": "NOT_READY: high findings open, implementation not approved, DNS verification pending, no valid live sitemap.",
+      "evidence_refs": [
+        "docs/plans/feedcode-seo-geo-aeo-v1.md",
+        "docs/evidence/seo-geo-aeo-2026-10-14/source-manifest.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Retain Firebase and current app; public prerender versus dynamic publication/status handling must be validated. No ranking/citation guarantee.",
+      "evidence_refs": [
+        "docs/plans/feedcode-seo-geo-aeo-v1.md",
+        "docs/evidence/seo-geo-aeo-2026-10-14/source-manifest.json"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "status": "OPEN",
+      "resolution": "Pending approved implementation or DNS owner verification; see plan"
+    },
+    {
+      "id": "F2",
+      "status": "OPEN",
+      "resolution": "Pending approved implementation or DNS owner verification; see plan"
+    },
+    {
+      "id": "F3",
+      "status": "OPEN",
+      "resolution": "Pending approved implementation or DNS owner verification; see plan"
+    },
+    {
+      "id": "F4",
+      "status": "OPEN",
+      "resolution": "Pending approved implementation or DNS owner verification; see plan"
+    },
+    {
+      "id": "F5",
+      "status": "OPEN",
+      "resolution": "Pending approved implementation or DNS owner verification; see plan"
+    },
+    {
+      "id": "F6",
+      "status": "OPEN",
+      "resolution": "Pending approved implementation or DNS owner verification; see plan"
+    },
+    {
+      "id": "F7",
+      "status": "OPEN",
+      "resolution": "Pending approved implementation or DNS owner verification; see plan"
+    },
+    {
+      "id": "F8",
+      "status": "OPEN",
+      "resolution": "Pending approved implementation or DNS owner verification; see plan"
+    },
+    {
+      "id": "F9",
+      "status": "OPEN",
+      "resolution": "Pending approved implementation or DNS owner verification; see plan"
+    },
+    {
+      "id": "F10",
+      "status": "OPEN",
+      "resolution": "Resolve TS18048 in current runner workstream and rerun typecheck; no runner edits in this audit."
+    }
+  ],
+  "residual_risks": [],
+  "limitations": [
+    "One review cycle; no fixes were implemented, so no passing implementation cycle exists.",
+    "This audit does not certify all repository content, security or production behavior.",
+    "Repository intelligence remains DEGRADED after one refresh.",
+    "Runtime CLI unavailable on PATH; no runtime receipt was fabricated."
+  ]
+}

@@ -1,0 +1,150 @@
+--- Projects.tsx cycle4
++++ Projects.tsx cycle5
+@@ -40,7 +40,12 @@
+ import { AssetUpload } from "../studio/StudioAssets";
+ import { call, studioError, studioReadError } from "../studio/api";
+ import "../studio/studio.css";
+-const AiBuilderRoadmap = lazy(() => import("./AiBuilderRoadmap"));
++const AiBuilderRoadmap = lazy(async () => {
++  const module = await import("./AiBuilderRoadmap");
++  if (!import.meta.env.DEV && !builderStylesReady())
++    throw new Error("AI Builder stylesheet unavailable");
++  return module;
++});
+ class BuilderBoundary extends Component<
+   { children: ReactNode; fallback: ReactNode },
+   { failed: boolean }
+@@ -53,39 +58,87 @@
+     return this.state.failed ? this.props.fallback : this.props.children;
+   }
+ }
++function builderAssetUrl(href: string, kind: "js" | "css"): URL | null {
++  let url: URL;
++  try {
++    url = new URL(href);
++  } catch {
++    return null;
++  }
++  const extension = /^\/assets\/AiBuilderRoadmap-[\w-]+\.(js|css)$/.exec(
++    url.pathname,
++  )?.[1];
++  return ["http:", "https:"].includes(url.protocol) &&
++    url.origin === window.location.origin &&
++    !url.username &&
++    !url.password &&
++    extension === kind
++    ? url
++    : null;
++}
+ function builderRetryUrl(): URL | null {
+   if (import.meta.env.DEV)
+     return new URL("./AiBuilderRoadmap.tsx", import.meta.url);
+-  // Preserve full-page recovery if the feature stylesheet is missing or failed.
+-  let styleReady = false;
+-  for (const link of document.querySelectorAll<HTMLLinkElement>(
+-    'link[rel="stylesheet"]',
+-  )) {
+-    const url = new URL(link.href);
+-    if (
+-      url.origin === window.location.origin &&
+-      /^\/assets\/AiBuilderRoadmap-[\w-]+\.css$/.test(url.pathname)
+-    ) {
+-      if (!link.sheet) return null;
+-      styleReady = true;
+-    }
+-  }
+-  if (!styleReady) return null;
+-  // Vite's generated feature entry; never take an import URL from user input.
+   for (const link of document.querySelectorAll<HTMLLinkElement>(
+     'link[rel="modulepreload"]',
+   )) {
+-    const url = new URL(link.href);
+-    if (
+-      ["http:", "https:"].includes(url.protocol) &&
+-      url.origin === window.location.origin &&
+-      !url.username &&
+-      !url.password &&
+-      /^\/assets\/AiBuilderRoadmap-[\w-]+\.js$/.test(url.pathname)
+-    )
+-      return url;
++    const url = builderAssetUrl(link.href, "js");
++    if (url) return url;
+   }
+   return null;
++}
++function builderStylesReady(): boolean {
++  // Test the actual feature rule; WebKit can retain an empty failed stylesheet.
++  const probe = document.createElement("div");
++  probe.hidden = true;
++  probe.className = "ai-builder";
++  probe.setAttribute("aria-hidden", "true");
++  const map = document.createElement("div");
++  map.className = "ab-map";
++  probe.appendChild(map);
++  document.body.appendChild(probe);
++  try {
++    return getComputedStyle(map).position === "relative";
++  } finally {
++    probe.remove();
++  }
++}
++function reloadBuilderStyles(nonce: string): Promise<void> {
++  const link = Array.from(
++    document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'),
++  ).find((candidate) => builderAssetUrl(candidate.href, "css"));
++  if (!link)
++    return Promise.reject(new Error("AI Builder stylesheet unavailable"));
++  const url = builderAssetUrl(link.href, "css")!;
++  url.search = "";
++  url.hash = "";
++  url.searchParams.set("ab-retry", nonce);
++  return new Promise<void>((resolve, reject) => {
++    const fresh = link.cloneNode(false) as HTMLLinkElement;
++    fresh.href = url.href;
++    let settled = false;
++    const timer = window.setTimeout(() => finish(false), 5000);
++    function finish(ok: boolean) {
++      if (settled) return;
++      settled = true;
++      window.clearTimeout(timer);
++      fresh.onload = fresh.onerror = null;
++      if (ok) {
++        link!.remove();
++        resolve();
++      } else {
++        fresh.remove();
++        reject(new Error("Could not reload AI Builder stylesheet"));
++      }
++    }
++    fresh.onload = () => finish(true);
++    fresh.onerror = () => finish(false);
++    try {
++      document.head.appendChild(fresh);
++    } catch {
++      finish(false);
++    }
++  });
+ }
+ function BuilderLoadFailure({
+   attempt,
+@@ -129,10 +182,17 @@
+   function retryBuilder(url: URL) {
+     url.search = "";
+     url.hash = "";
+-    url.searchParams.set("ab-retry", crypto.randomUUID());
++    const nonce = crypto.randomUUID();
++    url.searchParams.set("ab-retry", nonce);
+     const RetryRoadmap = lazy(
+-      (): Promise<typeof import("./AiBuilderRoadmap")> =>
+-        import(/* @vite-ignore */ url.href),
++      async (): Promise<typeof import("./AiBuilderRoadmap")> => {
++        if (!import.meta.env.DEV && !builderStylesReady())
++          await reloadBuilderStyles(nonce);
++        const module = await import(/* @vite-ignore */ url.href);
++        if (!import.meta.env.DEV && !builderStylesReady())
++          throw new Error("AI Builder stylesheet unavailable");
++        return module;
++      },
+     );
+     setRoadmap(() => RetryRoadmap);
+     setAttempt((value) => value + 1);

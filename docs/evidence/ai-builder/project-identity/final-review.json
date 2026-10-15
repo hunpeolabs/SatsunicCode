@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "task_id": "AI-BUILDER-PROJECT-IDENTITY-v1",
+  "status": "PASSED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Reviewed compatible identity plan implemented; short keys unchanged, long IDs separated, matching legacy work retained, no deployment or unrelated ownership changes.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/approval.md",
+        "docs/evidence/ai-builder/project-identity/ui-summary.json",
+        "docs/evidence/ai-builder/project-identity/preservation.json"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Server UID/auth/AppCheck/Rules and callable payloads unchanged; only authoritative not-found means absent, wrong version fails closed and stale old-owner response is ignored.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/backend.log",
+        "docs/evidence/ai-builder/project-identity/ui-summary.json"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Validated bounded IDs/safe revisions, async native WebCrypto, bounded1\u20132 resolution reads with prefetched detail reuse; compiler/unit evidence and current CodeGraph/source reviewed. Sandbox CLI CocoIndex degradation documented; no full-repo clean gate claim.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/intelligence-final.json",
+        "docs/evidence/ai-builder/project-identity/root-unit-settled.log",
+        "docs/evidence/ai-builder/project-identity/shared-current-unit-readback.json"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "Invalid inputs/crypto failure/read errors, mismatched canonical/legacy/version, late account/publication responses, canceled draft, offline/lost response and history were exercised within the selected scope.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/ui-summary.json",
+        "docs/evidence/ai-builder/project-identity/root-unit-settled.log"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Retry repeats verification without inferred writes; mismatched refreshed work hides actions while retaining dirty-state baseline; native status/alert/keyboard and owned-process cleanup verified.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/product-content-review.md",
+        "docs/evidence/ai-builder/project-identity/ports-cleanup-cycle3.json"
+      ]
+    },
+    "production_readiness": {
+      "status": "NOT_APPLICABLE",
+      "summary": "This approved delta authorizes local compatible correction and validation, not provider activation/deployment/migration. Full AI Builder/product production release remains NOT_READY; live callables/AppCheck/restore/index-query and physical-device proof are not certified.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/completion.md",
+        "docs/evidence/ai-builder/project-identity/provider-metadata-current.json",
+        "docs/evidence/ai-builder/project-identity/provider-index-metadata.json"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "HTTPS/localhost WebCrypto required for long IDs; matching legacy work stays in place. No bulk migration/merge. Partial rollback and old-client/historical misfiled-work limits disclosed.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/release-notes.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "DATA-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "persisted-identity",
+      "location": "Projects.tsx/ProjectWorkPanel",
+      "summary": "Different valid publication IDs sharing first60 addressed one own-work key.",
+      "resolution": "Full-ID/revision hash for long IDs; canonical-first exact legacy version reuse, normal keys preserved.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/ui-summary.json",
+        "docs/evidence/ai-builder/project-identity/root-unit-settled.log"
+      ]
+    },
+    {
+      "id": "READ-IDENTITY-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "failure-path",
+      "location": "Projects.tsx/OwnProject",
+      "summary": "A mismatched refreshed response could leave previous actions editable.",
+      "resolution": "identityFailed hides work/actions before rejection, retains verified detail internally for unsaved comparison; Retry restores verified work.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/ui-summary.json"
+      ]
+    },
+    {
+      "id": "READ-LOCALE-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "async-lifecycle",
+      "location": "Projects.tsx/LongProjectWork",
+      "summary": "Identity resolution depended on UI locale instead of publication identity.",
+      "resolution": "Use publication ID/revision/retry only; localize raw read error at render; key by UID/publication and ignore stale results.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/ui-summary.json"
+      ]
+    },
+    {
+      "id": "READ-COPY-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "product-language",
+      "location": "Projects.tsx/OwnProject",
+      "summary": "Write-uncertainty wording and suffix not-found detection were used for a read.",
+      "resolution": "Use existing studioReadError; exact functions/not-found only; no loading announcement alongside error.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/product-content-review.md"
+      ]
+    },
+    {
+      "id": "TEST-SELECT-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "harness",
+      "location": "private Playwright command",
+      "summary": "Anchored filter selected0tests.",
+      "resolution": "Preserved zero-test report; verified full-title list30/21/3 before actual execution.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/browser-selection-error.log",
+        "docs/evidence/ai-builder/project-identity/ui-summary.json"
+      ]
+    },
+    {
+      "id": "TEST-UUID-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "category": "harness",
+      "location": "studio-hardening.spec.ts/seedIdentityWork",
+      "summary": "21initial failures stopped at seed because requestId was not UUID.",
+      "resolution": "Use native randomUUID in3fixture writes; no backend validation weakening; affected cases rerun and passed.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/identity-cycle1-results.json",
+        "docs/evidence/ai-builder/project-identity/identity-cycle2-results.json",
+        "docs/evidence/ai-builder/project-identity/identity-cycle3-results.json"
+      ]
+    },
+    {
+      "id": "TEST-LOCALE-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "harness",
+      "location": "studio-hardening.spec.ts/locale case",
+      "summary": "Visible EN was used as accessible-name selector; actual control name is \u0110\u1ed5i ng\u00f4n ng\u1eef.",
+      "resolution": "Changed one selector to existing accessible name; all business assertions retained; only3affected cases rerun and passed.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/identity-cycle2-results.json",
+        "docs/evidence/ai-builder/project-identity/identity-cycle3-results.json"
+      ]
+    },
+    {
+      "id": "HARNESS-PORT-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "category": "resource-lifecycle",
+      "location": "private emulator orchestration",
+      "summary": "Pipeline initially continued after an auxiliary-port preflight failure; Firebase auto-selected free ports, no peer was stopped.",
+      "resolution": "Stopped only own processes before UI; switched private config to supported dedicated auxiliary ports with gated preflight; final3passed and all owned ports freed.",
+      "evidence_refs": [
+        "docs/evidence/ai-builder/project-identity/ports-preflight-cycle3-corrected.json",
+        "docs/evidence/ai-builder/project-identity/ports-cleanup-cycle3.json"
+      ]
+    }
+  ],
+  "residual_risks": [
+    "Full product production NOT_READY; management APIs disabled in fresh readback, protected endpoint/configuration and restore unverified.",
+    "Index source/provider drift does not prove equality-query failure; index merging/runtime plan not verified.",
+    "Already-open old clients retain the truncation bug; historically misfiled work is not auto-repaired.",
+    "Physical mobile/real screen readers/nativezoom/full light-theme matrix not run.",
+    "Existing global header visible EN/accessibility-name consistency and legacy fake-history key warning are outside the identity delta; no whole-site AA/console-health claim."
+  ],
+  "limitations": [
+    "Serial author review, no independent reviewer claim.",
+    "Review history/runtime ledger recorded after work as an evidence ledger; no fabricated workflow state transitions.",
+    "Current source-bound local scope only; concurrent DSA/content/reCAPTCHA changes have separate owners and readiness.",
+    "Ordinary sandbox CLI intelligence probe could not open CocoIndex daemon log; MCP semantic search and CodeGraph/source evidence worked, bounded verification used."
+  ]
+}

@@ -1,0 +1,680 @@
+{
+  "task_id": "SATSCODE-STUDIO-P2-CROSS-BROWSER-v1",
+  "source_digest": "2be7bb83daa26c5e7af84d22e823406e2d5a574186da2681c69e424312fc2169",
+  "initial_source_digest": "e76ef4af6afdb5be146d2fb72cafb8ba85862c96d2397ba71f086012308fcf9d",
+  "initial_full_run": {
+    "stats": {
+      "startTime": "2026-10-10T17:31:57.717Z",
+      "duration": 274819.316,
+      "expected": 29,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "content transitions with stable shell and reduced motion",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3593
+          }
+        ]
+      },
+      {
+        "title": "content transitions with stable shell and reduced motion",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2876
+          }
+        ]
+      },
+      {
+        "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 7483
+          }
+        ]
+      },
+      {
+        "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5773
+          }
+        ]
+      },
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5160
+          }
+        ]
+      },
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 34242
+          }
+        ]
+      },
+      {
+        "title": "project language change protects canceled draft and permits explicit discard",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3150
+          }
+        ]
+      },
+      {
+        "title": "project offline before write then retry keeps exact intent and one durable revision",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 1969
+          }
+        ]
+      },
+      {
+        "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2232
+          }
+        ]
+      },
+      {
+        "title": "roadmap pending and uncertain progress cannot be edited; lost response is idempotent",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3016
+          }
+        ]
+      },
+      {
+        "title": "import locks source/file/step during validation and uncertainty",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3679
+          }
+        ]
+      },
+      {
+        "title": "editor confirmed save with failed detail read offers compare without replaying write",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5491
+          }
+        ]
+      },
+      {
+        "title": "slug project cancel protects draft when translated publication is absent",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2763
+          }
+        ]
+      },
+      {
+        "title": "project upload and submission cannot overlap or lose an artifact",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3755
+          }
+        ]
+      },
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2426
+          }
+        ]
+      },
+      {
+        "title": "file-only project draft survives canceled slug language change",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2503
+          }
+        ]
+      },
+      {
+        "title": "editor lost save response locks input and retries the original confirmed intent once",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 2734
+          }
+        ]
+      },
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "webkit",
+        "status": "unexpected",
+        "runs": [
+          {
+            "status": "failed",
+            "durationMs": 34657
+          }
+        ]
+      },
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 71225
+          }
+        ]
+      },
+      {
+        "title": "project language change protects canceled draft and permits explicit discard",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 8079
+          }
+        ]
+      },
+      {
+        "title": "project offline before write then retry keeps exact intent and one durable revision",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3410
+          }
+        ]
+      },
+      {
+        "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3402
+          }
+        ]
+      },
+      {
+        "title": "roadmap pending and uncertain progress cannot be edited; lost response is idempotent",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 4500
+          }
+        ]
+      },
+      {
+        "title": "import locks source/file/step during validation and uncertainty",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5083
+          }
+        ]
+      },
+      {
+        "title": "editor confirmed save with failed detail read offers compare without replaying write",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 8389
+          }
+        ]
+      },
+      {
+        "title": "slug project cancel protects draft when translated publication is absent",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3344
+          }
+        ]
+      },
+      {
+        "title": "project upload and submission cannot overlap or lose an artifact",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 4315
+          }
+        ]
+      },
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 3771
+          }
+        ]
+      },
+      {
+        "title": "file-only project draft survives canceled slug language change",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5462
+          }
+        ]
+      },
+      {
+        "title": "editor lost save response locks input and retries the original confirmed intent once",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5048
+          }
+        ]
+      }
+    ]
+  },
+  "interrupted_full_repeat": {
+    "stats": {
+      "startTime": "2026-10-10T17:38:08.322Z",
+      "duration": 360369.94200000004,
+      "expected": 5,
+      "skipped": 24,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "content transitions with stable shell and reduced motion",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 7298
+          }
+        ]
+      },
+      {
+        "title": "content transitions with stable shell and reduced motion",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 62904
+          }
+        ]
+      },
+      {
+        "title": "shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 42902
+          }
+        ]
+      },
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "project": "firefox",
+        "status": "unexpected",
+        "runs": [
+          {
+            "status": "timedOut",
+            "durationMs": 181999
+          }
+        ]
+      },
+      {
+        "title": "project language change protects canceled draft and permits explicit discard",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 13492
+          }
+        ]
+      },
+      {
+        "title": "project offline before write then retry keeps exact intent and one durable revision",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 5566
+          }
+        ]
+      },
+      {
+        "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+        "project": "firefox",
+        "status": "skipped",
+        "runs": [
+          {
+            "status": "interrupted",
+            "durationMs": 10574
+          }
+        ]
+      },
+      {
+        "title": "roadmap pending and uncertain progress cannot be edited; lost response is idempotent",
+        "project": "firefox",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "import locks source/file/step during validation and uncertainty",
+        "project": "firefox",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "editor confirmed save with failed detail read offers compare without replaying write",
+        "project": "firefox",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "slug project cancel protects draft when translated publication is absent",
+        "project": "firefox",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "project upload and submission cannot overlap or lose an artifact",
+        "project": "firefox",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "firefox",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "file-only project draft survives canceled slug language change",
+        "project": "firefox",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "editor lost save response locks input and retries the original confirmed intent once",
+        "project": "firefox",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "project language change protects canceled draft and permits explicit discard",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "project offline before write then retry keeps exact intent and one durable revision",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "project committed write with lost response retries receipt without duplicate revision or input edits",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "roadmap pending and uncertain progress cannot be edited; lost response is idempotent",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "import locks source/file/step during validation and uncertainty",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "editor confirmed save with failed detail read offers compare without replaying write",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "slug project cancel protects draft when translated publication is absent",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "project upload and submission cannot overlap or lose an artifact",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "project history pagination retains unsaved milestone selection",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "file-only project draft survives canceled slug language change",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      },
+      {
+        "title": "editor lost save response locks input and retries the original confirmed intent once",
+        "project": "webkit",
+        "status": "skipped",
+        "runs": []
+      }
+    ]
+  },
+  "current_webkit_mobile": {
+    "stats": {
+      "startTime": "2026-10-10T17:44:19.735Z",
+      "duration": 10822.449,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "webkit",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 6806
+          }
+        ]
+      }
+    ]
+  },
+  "current_chromium_mobile": {
+    "stats": {
+      "startTime": "2026-10-10T17:39:08.782Z",
+      "duration": 33719.489,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "mobile deep link, breakpoint, all destinations, keyboard and semantic table",
+        "project": "",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 10786
+          }
+        ]
+      }
+    ]
+  },
+  "current_firefox_axe": {
+    "stats": {
+      "startTime": "2026-10-10T17:44:49.778Z",
+      "duration": 179347.089,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "axe WCAG AA on Studio modules and learner readers, VI/EN light/dark",
+        "project": "firefox",
+        "status": "expected",
+        "runs": [
+          {
+            "status": "passed",
+            "durationMs": 169370
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "firefox_initial": {
+      "passed": 15,
+      "total": 15
+    },
+    "webkit_initial": {
+      "passed": 14,
+      "total": 15
+    },
+    "webkit_corrected_case": {
+      "passed": 1,
+      "total": 1
+    },
+    "final_single_full_30_run": "NOT_COMPLETED; repeat had timeout and was interrupted; targeted failures rechecked successfully",
+    "axe_scans_per_engine": 43,
+    "axe_total_scans": 86,
+    "axe_rules_excluded": false,
+    "application_source_changed": false
+  },
+  "voiceover": {
+    "platform": "macOS26.6.2",
+    "installed": true,
+    "toggle_on_verified": true,
+    "original_off_restored": true,
+    "caption_preference_already_enabled": true,
+    "applescript_control_enabled": false,
+    "local_synthetic_studio_ax_observed": true,
+    "spoken_caption_output": "NOT_VERIFIED: VoiceOver panel access timed out",
+    "rotor_workflow": "NOT_RUN",
+    "overall_screen_reader_acceptance": "NOT_VERIFIED"
+  },
+  "typecheck": "PASSED",
+  "formatting": "PASSED",
+  "diff_check": "PASSED",
+  "prior_application_tests": "Previous70unit/50integration/17rules/build evidence preserved; not rerun for test-only key correction",
+  "harness_config": "const { defineConfig } = require('/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/@playwright/test');\nmodule.exports = defineConfig({\n testDir: '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e',\n testMatch: ['studio-hardening.spec.ts','page-transition.spec.ts','shared-layout.spec.ts'],\n workers: 1,\n timeout: 180000,\n expect: { timeout: 30000 },\n use: { baseURL: 'http://127.0.0.1:5173', headless: true, screenshot:'only-on-failure' },\n projects: [ {name:'firefox',use:{browserName:'firefox'}}, {name:'webkit',use:{browserName:'webkit'}} ],\n outputDir:'/private/tmp/studio-cross-browser-results',\n reporter:[['list'],['json',{outputFile:'/private/tmp/studio-cross-browser-results.json'}]]\n});\n",
+  "production": "NOT_READY / NOT_VERIFIED; no deployment"
+}

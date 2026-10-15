@@ -1,0 +1,11 @@
+import { it, expect } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/vitest/dist/index.js';
+import { readFileSync,writeFileSync,mkdirSync,existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { serializePublicArchiveArtifact } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/content/original/dsa/generate-public-index';
+import { artifactHashInput } from '/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/packages/contracts/src/dsa-public';
+it('freezes exact original canonical artifact bytes through existing archive serializer',()=>{
+ const old=JSON.parse(readFileSync('/private/tmp/feedcode-publication-handler-check/editorial-before-artifacts.json','utf8'));
+ mkdirSync('content/original/dsa/archive',{recursive:true});
+ for(const a of old.artifacts){const b=old.bindings.find((b:any)=>b.revision===a.revision);expect(createHash('sha256').update(artifactHashInput(a)).digest('hex')).toBe(b.publicArtifactHash);const path='content/original/dsa/archive/'+a.revision+'.json';const bytes=serializePublicArchiveArtifact(a);if(existsSync(path))expect(readFileSync(path,'utf8')).toBe(bytes);else writeFileSync(path,bytes);}
+ expect(old.artifacts).toHaveLength(11);
+});

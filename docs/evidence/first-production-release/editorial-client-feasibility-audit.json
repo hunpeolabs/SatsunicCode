@@ -1,0 +1,57 @@
+{
+  "observedAt": "2026-10-14T20:15:18.667356+00:00",
+  "status": "PATH_A_AUTHENTICATED_BOUND_CLIENT_GAP_CONFIRMED",
+  "manifestSha256": "b363ee40649dfbe99eec1fc1b924cc3348e9eb846bc367ccc69faca9d04549de",
+  "sourceHashes": {
+    "apps/web/src/studio/api.ts": "112bc04658fb34c4ce8df92d604a79f6807bed6b7de8d55e7dba516228b3a50c",
+    "apps/web/src/studio/StudioEditor.tsx": "77400608ada5e7a00ac787bfee4cb3d9cff4ab54584d33609910089908b9f90d",
+    "apps/web/src/studio/PublicContent.tsx": "f28c3228e1f34c2301141c71d303dba73840aae493911473eeffb8fc95ee1421",
+    "apps/web/src/features/workspace/PublishedDsaReader.tsx": "c8d7d784ae073c76429bac1a5731a2a2221b0c4688d167889825d94510915c92",
+    "functions/src/studio.ts": "af4885befedab80a4156d975af625e042066bc111dd4ca3e11cb00bb807ec145",
+    "packages/domain/src/studio.ts": "dcca1e157998ca4629f9873eb600c80268faccc465ca95166d13dff6b58239ea",
+    "packages/domain/src/studio-dsa.ts": "eb0d62a051aa2ab0fac9e82ba3ad3930794f5b261b4bded7f8a1c6fb15c5343e"
+  },
+  "correctionToPriorPlan": "Existing callable/UI in publication-feasibility-delta.md described a backend-supported route without verifying that shipped UI accepts boundDSA metadata. That frontend feasibility assumption was too broad.",
+  "observations": [
+    {
+      "path": "apps/web/src/studio/api.ts",
+      "finding": "Generic Firebase callable transport exists with studioAppCheckConfigured gate, but StudioChange.input is legacyStudioInput and commandtype lacks expectedPromotionRevision; detail typed legacyrecord."
+    },
+    {
+      "path": "apps/web/src/studio/StudioEditor.tsx:183",
+      "finding": "Current save/check path validates legacy studioInput and validatePublication; boundDSA authoring/review/admission adapter not found in boundedStudio source search."
+    },
+    {
+      "path": "functions/src/studio.ts:242",
+      "finding": "Backend accepts strictstudioDsaCommand and uses realrequestidentity/grants; bound importer authorize callback deliberately rejected."
+    },
+    {
+      "path": "apps/web/src/studio/PublicContent.tsx:106",
+      "finding": "Bound immutable publicversion branch selects PublishedDsaReader, not legacyContentView. PublicContentView rights assumption does not prove normal boundDSA rights rendering."
+    }
+  ],
+  "executableEvidence": {
+    "testFile": "editorial-client-gap.test.ts.txt",
+    "results": "editorial-client-gap-test-results.json",
+    "testPasses": 1,
+    "processExitCode": 0,
+    "boundInputsAccepted": 900,
+    "sameInputsRejectedByLegacyEditorSchema": 900,
+    "networkCalls": 0
+  },
+  "harnessClarification": "Existing manifest harness directly invokes real planner with synthetic offline identities. It is neither an authenticated production SDK harness nor a production test hook. No realpublicationclient has been implemented by this lane.",
+  "smallestNextDesign": [
+    "UIowner confirms typed boundDSA editor/review and current pairpromotion/detail support",
+    "Define manifest admission/provenance, realAuthAppCheck distinctactor sessions, durable stableUUID/reconciliation and paced sequentialcommands through existingcallable",
+    "Preserve backendrole/independence/revision/pairguards; no newAPI, service delegation, syntheticidentity or tokenminting implied",
+    "Validate realclient flow in isolated acceptance before actualproductionpublication"
+  ],
+  "noMutation": [
+    "Application source",
+    "Metadata v2 or predecessors",
+    "Cloud and production data",
+    "Auth or grant state"
+  ],
+  "productionReady": false,
+  "remainingAuthority": "Coordinator to bind minimal client implementation impact/ownership under approved fullDSA scope; no service-delegation authority from this audit"
+}

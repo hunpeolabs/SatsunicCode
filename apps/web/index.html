@@ -18,7 +18,7 @@
     />
     <meta
       property="og:image"
-      content="https://satsuniccode.web.app/brand/feedcode/feedcode-social-1200x630.png"
+      content="https://feedcode.me/brand/feedcode/feedcode-social-1200x630.png"
     />
     <meta property="og:image:alt" content="Feedcode by HunpeoLabs" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -35,9 +35,20 @@
       href="/brand/feedcode/apple-touch-icon.png"
     />
     <title>Feedcode by HunpeoLabs</title>
+    <link rel="stylesheet" href="/src/loading.css" />
   </head>
   <body>
-    <div id="root"></div>
+    <!--discovery-root-start-->
+    <div id="root">
+      <div class="loading-bootstrap loading-region__overlay" data-loading-scope="page" data-loading-bootstrap>
+        <div class="loading-capsule" role="status">
+          <span class="loading-capsule__track" aria-hidden="true"><span></span></span>
+          <span data-loading-label></span>
+        </div>
+      </div>
+    </div>
+    <!--discovery-root-end-->
+    <script src="/loading-bootstrap.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,0 +1,28 @@
+{
+  "cocoindex": {
+    "configuration": "Project .cocoindex_code present; MCP configured",
+    "details": "status and search succeeded",
+    "health_check": "Passed",
+    "index_status": "Current",
+    "install_method": "uv tool install --upgrade \"cocoindex-code[full]\"",
+    "installation": "Installed",
+    "source": "https://github.com/cocoindex-io/cocoindex-code",
+    "version": "Usage: ccc [OPTIONS] COMMAND [ARGS]..."
+  },
+  "codegraph": {
+    "configuration": "Project .codegraph present; MCP configured",
+    "details": "status and query succeeded",
+    "health_check": "Passed",
+    "index_status": "Current",
+    "install_method": "npx @colbymchenry/codegraph or npm install -g @colbymchenry/codegraph",
+    "installation": "Installed",
+    "source": "https://github.com/colbymchenry/codegraph",
+    "version": "1.5.0"
+  },
+  "manual_commands": [
+    "python .ai/scripts/index-repository.py",
+    "python .ai/scripts/check-repository-intelligence.py"
+  ],
+  "mode": "READY",
+  "ready": true
+}

@@ -1,0 +1,30 @@
+{
+  "decision": "SCOPED_PASS_NOT_FULL_QUALIFICATION",
+  "sourceSealSha256": "27d7ece2ddfa62fe22a3a0bbb14635a016f1adb7e811f270e0dfaf3cb5294990",
+  "caseId": "1dc0acce-3dd5-46c0-8ce2-4f89aff1eb53",
+  "priorHoldMicroUsd": 300000,
+  "newFloorMicroUsd": 100000,
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "FIX_REQUIRED",
+      "finding": "Close helper reported unobserved ledger/capacity facts"
+    },
+    {
+      "cycle": 2,
+      "decision": "SCOPED_PASS",
+      "fix": "Only verified flagsfalse reported; mandatory separate ledger/provider/capacity readback"
+    }
+  ],
+  "scriptHashes": {
+    "/private/tmp/first-release-prepare-json-smoke-r6.py": "8fb0b0426103e69b2d57feefff50aa08db1fa19cb363ab4a6250766294031fbd",
+    "/private/tmp/first-release-enable-json-smoke-r6.py": "9e78e73b17ff96cace6cd3d543b18a6155cdd05e487067758c33fd8731f1f5b0",
+    "/private/tmp/first-release-run-json-smoke-r6.py": "ff892405056a018dd63a8ec8d9057acd3d693a107e6b020b4891bbaafce00661",
+    "/private/tmp/first-release-close-smoke-r6.py": "9f28e0f2f5316cb2f2fb4d0f11b83dffafe7021ad9388f14520c631656bafe8f"
+  },
+  "diagnosticHintAuthority": "UNTRUSTED_PROVIDER_TEXT_PATTERN_NOT_CONFIRMED_CAUSE",
+  "oldR3FinancialRecords": "EXACT_RECOVERY_HASH_MATCH_REQUIRED",
+  "oldSlotBindings": "R4_SLOT1_R5_SLOT0_FREE_LATEST_GENERATIONS",
+  "publicActivation": false,
+  "deployment": false
+}

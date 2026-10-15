@@ -1,0 +1,24 @@
+{
+  "format": "feedcode-local-image-prerequisite-probe-v1",
+  "observedAt": "2026-10-14T23:41:13.517548+00:00",
+  "imageConfigId": "sha256:653cc23de43f8b504b487e8b169c5de878dcdb84ae95f5e77689a57e90490f21",
+  "boundary": "LOCAL_FIXED_OWNED_METADATA_ONLY_NOT_RUNNER_OR_PROVIDER",
+  "sudoUsrBin": false,
+  "sudoBin": false,
+  "ubuntuUserPresent": false,
+  "supervisorPresent": true,
+  "pythonPresent": true,
+  "network": "none",
+  "readOnly": true,
+  "hostMounts": 0,
+  "capabilities": "ALL_DROPPED",
+  "newPrivileges": false,
+  "sourceChanged": false,
+  "providerCalls": 0,
+  "learnerCodeExecuted": false,
+  "hypothesis": "Missing image sudo/user prerequisite may reject START; original HTTP cause NOT_VERIFIED",
+  "officialReferences": [
+    "https://github.com/vercel/sandbox/blob/main/README.md",
+    "https://vercel.com/docs/sandbox/concepts/images"
+  ]
+}

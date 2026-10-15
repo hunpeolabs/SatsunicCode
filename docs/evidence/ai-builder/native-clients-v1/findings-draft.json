@@ -1,0 +1,92 @@
+[
+  {
+    "id": "N01",
+    "summary": "Skill denied the file-read commands needed by Codex CLI",
+    "status": "FIXED",
+    "evidence": "a01-final-review.json"
+  },
+  {
+    "id": "N02",
+    "summary": "Contextual sigma lowercase lost an exact substring",
+    "status": "FIXED",
+    "evidence": "core-node22.json"
+  },
+  {
+    "id": "N03",
+    "summary": "Confirmed save followed by failed refresh locked the form",
+    "status": "FIXED",
+    "evidence": "regression-after.json"
+  },
+  {
+    "id": "N04",
+    "summary": "A stale tab could submit under a different cookie owner",
+    "status": "FIXED",
+    "evidence": "capstone-after.log"
+  },
+  {
+    "id": "N05",
+    "summary": "Initial session discovery raced with interactive login",
+    "status": "FIXED",
+    "evidence": "regression-after.json"
+  },
+  {
+    "id": "N06",
+    "summary": "Backup count/checksum could describe live data newer than the file",
+    "status": "FIXED",
+    "evidence": "capstone-node22.log"
+  },
+  {
+    "id": "N07",
+    "summary": "Confirmed receipt followed by failed refresh showed an incorrect failure",
+    "status": "FIXED_PENDING_FINAL_VERIFICATION",
+    "evidence": "receipt-before.log"
+  },
+  {
+    "id": "N08",
+    "summary": "Malformed and duplicate release checks threw or escaped rejection",
+    "status": "FIXED_PENDING_FINAL_VERIFICATION",
+    "evidence": "release-after.log"
+  },
+  {
+    "id": "N09",
+    "summary": "Sparse release-check arrays skipped validation then threw",
+    "status": "FIXED_PENDING_FINAL_VERIFICATION",
+    "evidence": "release-sparse-before.log"
+  },
+  {
+    "id": "N10",
+    "summary": "Browser readback could race ahead of the POST response",
+    "status": "FIXED_PENDING_FINAL_VERIFICATION",
+    "evidence": "regression-final.json"
+  },
+  {
+    "id": "N11",
+    "summary": "Shell PATH used Node25 instead of the documented Node22 runtime",
+    "status": "PARTIALLY_FIXED",
+    "evidence": "core-node22.json"
+  },
+  {
+    "id": "N12",
+    "summary": "One shared-server Firefox lost-response case ended in generic failure",
+    "status": "UNDER_REPRODUCTION",
+    "evidence": "regression-final.json"
+  },
+  {
+    "id": "N13",
+    "summary": "App-server model configuration was not accepted by the CLI account",
+    "status": "FIXED",
+    "evidence": "model-probe.json"
+  },
+  {
+    "id": "N14",
+    "summary": "Native hook is registered but untrusted, so no enforcement was observed",
+    "status": "BLOCKED_USER_TRUST",
+    "evidence": "hook-probe.json"
+  },
+  {
+    "id": "N15",
+    "summary": "Claude Code cannot authenticate a real request yet",
+    "status": "BLOCKED_AUTH",
+    "evidence": "claude-smoke.json"
+  }
+]

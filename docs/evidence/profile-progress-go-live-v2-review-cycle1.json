@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "task_id": "SATSCODE-PROFILE-PROGRESS-GOLIVE-v2",
+  "cycle": 1,
+  "status": "BLOCKED",
+  "scope": "Independent intake for read-only audit/plan only; no protected implementation, no release",
+  "reviewer": "/root/assurance_plan",
+  "recorded_by": "root, preserving returned independent intake result",
+  "reviewed_at_utc": "2026-10-13T04:30:55.119326+00:00",
+  "base_commit": "d72dfb0605416752da8590206e33a932a673e9c0",
+  "repository_intelligence": {
+    "initial": "DEGRADED, healthy/stale",
+    "queries": "Root CodeGraph structural then CocoIndex semantic; critical source read; independent queries/review NOT_RUN",
+    "recovery": "Initial non-escalated refresh failed on existing daemon.log permission. Escalated refresh exit0; final escalated gate DEGRADED, both healthy/stale. No app/provider mutation.",
+    "independent_prerequisite": "Direct reviewer instruction requires READY before review; not relaxed"
+  },
+  "independent_report": "BLOCKED — independent audit NOT_RUN. The gate reports healthy but stale CodeGraph/CocoIndex indexes at d72dfb0. My direct reviewer instruction requires READY before review; I respected the assignment prohibition on refreshing indexes. All eight dimensions NOT_RUN. I have no independently verified candidate findings or plan corrections to report. No files/runtime/browser/provider/live data changed. A frozen READY snapshot is required before CodeGraph → CocoIndex → source review. This grants no implementation or go-live approval.",
+  "candidate_files": {
+    "docs/plans/profile-progress-go-live-v2.md": "76db2a021bf11a3d99119e2fcbb8e250f81b94ab7c4d9c6bee982304eb5be514",
+    "docs/evidence/profile-progress-go-live-v2-provider.json": "a8eba05a82893b873f9854474b0adf2d0bd16791d910e261225c929d7590b65f",
+    "docs/evidence/profile-progress-go-live-v2-audit.json": "324c46d206755820f2d3fd7aa96e972d9689fb08f20f94cf9b526c30ffdd5074",
+    "docs/evidence/profile-progress-go-live-v2-completion.md": "e9d9fe585f8f42c66019268159e5afc5159a4182ea98f19e865ba303a2c52edb"
+  },
+  "source_snapshot_by_root_not_independently_reviewed": {
+    "apps/web/src/firebase.ts": "1229765de9ccea4e1a2f6d65379a2b2f934549418de217354ee5aa36cbde3b47",
+    "apps/web/src/session.tsx": "73aa0672efed7a1caf27bd47d891e88f0a2437fcd6fc8f093a4f9a4662cf6e5b",
+    "apps/web/src/google-one-tap.ts": "4a4f82d3febaf97f3c2acad9dbe145d443595f21fc21414a72afa21cf1d2d558",
+    "apps/web/src/components/OneTapController.tsx": "9e12945d91ec374c75f2ad172463e6d0ecd2dfcecf20f56ecb933075764e6a7d",
+    "apps/web/src/components/GoogleAction.tsx": "e5b01ef77e968089278f73ed79cea000da4f54f49afcee8eebbaa3e530c0cab8",
+    "apps/web/src/features/learner/api.ts": "bf30f6c4697b588fec25e157a4600f5a6d36ef2a87bf8c34177c3f6a6925bb00",
+    "apps/web/src/features/learner/StateNotice.tsx": "5b099c4791db88ae532781a1d45770aa866c9ae923963c6fa5b5c35d614c3df1",
+    "functions/src/community.ts": "e1e0d69d152f6b13025d183df07e5a110c43f85755760bd1defe3931f09b8daa",
+    "functions/src/learner-profile.ts": "dbdcf53690415e9a9cd17de906800ceedd6bfc784fbd4d2206cb16a625429f96",
+    "functions/src/progress.ts": "fe64d0d136b401ed96081baf62e04c3bdb1437d45307b95ddf873e1a7c32fbfd",
+    "functions/src/index.ts": "767f37fb5bd2181fdd9838ddfe5c18ac497aabcf1b59cec02e3662e03e89eca0",
+    "firestore.rules": "ab1cc7a98ef30a232883a35c0ec4425ac3bf0dcb54c4a31423b916d9f287f950",
+    "firestore.indexes.json": "9c1d015f62486b5f7479ba54395d2e6d5ac2d6d61233e8e6404826aa5037aaf4"
+  },
+  "dimensions": {
+    "requirement_match": {
+      "status": "NOT_RUN",
+      "summary": "Independent review held at READY prerequisite; root observations are not an independent review."
+    },
+    "security": {
+      "status": "NOT_RUN",
+      "summary": "Independent review held at READY prerequisite; root observations are not an independent review."
+    },
+    "code_quality": {
+      "status": "NOT_RUN",
+      "summary": "Independent review held at READY prerequisite; root observations are not an independent review."
+    },
+    "failure_paths": {
+      "status": "NOT_RUN",
+      "summary": "Independent review held at READY prerequisite; root observations are not an independent review."
+    },
+    "error_handling": {
+      "status": "NOT_RUN",
+      "summary": "Independent review held at READY prerequisite; root observations are not an independent review."
+    },
+    "product_language": {
+      "status": "NOT_RUN",
+      "summary": "Independent review held at READY prerequisite; root observations are not an independent review."
+    },
+    "production_readiness": {
+      "status": "NOT_RUN",
+      "summary": "Independent review held at READY prerequisite; root observations are not an independent review."
+    },
+    "trade_offs": {
+      "status": "NOT_RUN",
+      "summary": "Independent review held at READY prerequisite; root observations are not an independent review."
+    }
+  },
+  "findings": [],
+  "root_observations_ref": "docs/evidence/profile-progress-go-live-v2-completion.md",
+  "real_auth": "PASSED bounded normal-Chrome human-selected sign-in and navigation restore; no PII/token saved",
+  "real_learner_e2e": "FAILED / NOT_FULFILLED: oldhost Progress alert and no v1 profileeditor",
+  "approval_status": "batchA PENDING reviewed-delta human approval; batchB held for exact release/config/cost/QA authority",
+  "production_status": "NOT_READY",
+  "limitations": [
+    "Functions inventory failed/NOT_VERIFIED; do not infer zero.",
+    "No new protected source, infrastructure, Rules or provider config change by root.",
+    "No new local suite executed during concurrent backend lane; historical v1 proof remains snapshot-bound.",
+    "Google chooser screenshot auto-review rejected for private email data; no bypass, no capture.",
+    "Current broad candidate cannot inherit v1 local or historicalHosting release authority.",
+    "No live profile/practice writes, logout/two-account/physical-device/rollback acceptance performed."
+  ],
+  "token_usage": "Unavailable",
+  "actual_billed_cost": "Unavailable",
+  "api_equivalent_cost": "Unavailable",
+  "memory_candidates": []
+}

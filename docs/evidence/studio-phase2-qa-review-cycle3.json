@@ -1,0 +1,24 @@
+{
+  "task_id": "SATSCODE-STUDIO-P2-QA-v1",
+  "review_cycle": 3,
+  "status": "CHANGES_REQUIRED",
+  "reviewer": "studio_review",
+  "source_digest": "e08e644c25d43327d38b1bd5ab1173fbe04b0b89b508ffb4e8b9617d8a6239dd",
+  "finding": {
+    "id": "QA-03",
+    "severity": "Medium",
+    "files": [
+      "apps/web/src/features/Projects.tsx",
+      "apps/web/src/studio/StudioAssets.tsx"
+    ],
+    "evidence": "OwnProject dirty expression omitted uploader file, rights and pending state. No other edits -> locale unmount could lose file draft.",
+    "required_fix": "Expose uploader dirty state to parent and include in useUnsaved; add file-only slug Cancel regression."
+  },
+  "verified": [
+    "READY",
+    "174 hashes match",
+    "11/11 E2E",
+    "2/2 regression"
+  ],
+  "production_readiness": "NOT_READY"
+}

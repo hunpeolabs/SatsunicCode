@@ -26,7 +26,7 @@ Các symbol và dòng source hiện tại ở [schema-inventory.json](evidence/s
 |---|---|---|---|
 | Guest public SDK | Public projections theo Rules, catalog published | Không | Query bounded tại các list Rules yêu cầu |
 | Learner own SDK | Owner profile/progress/drafts/bookmarks theo Rules | Chỉ owner drafts/bookmarks allowlisted | Owner UID + strict fields + timestamp/revision |
-| Learner callable | Own profile/activity/work/support mediated | Theo handler và activation riêng | Auth nonanonymous, App Check production, gate/pilot phù hợp |
+| Learner callable | Own profile/activity/work/support mediated | Theo handler và activation riêng | Google/Auth + App Check; five profile-progress APIs support approved closed/pilot/public; legacy remains pilot |
 | Editorial staff | Scoped private content qua callable | Soạn/duyệt/publish theo role | studioAccess active/expiry/track; independent authority được kiểm ở handler |
 | Management staff | Scoped private management qua callable | Permission đúng module | studioManagementAccess + current org membership nếu scope org |
 | Project reviewer | Assigned attempt/evidence qua callable | Append review/correction | Không tự-review; current assignment + project-review permission |

@@ -1,0 +1,64 @@
+{
+  "observedAt": "2026-10-14T19:43:05.334351+00:00",
+  "authorization": {
+    "questionId": "call_2044e44d0c204d65b5b6daefbaa84bd9",
+    "answer": "Cho ph\u00e9p \u0111\u0103ng nh\u1eadp \u0111\u1ec3 \u0111\u1ecdc billing",
+    "scope": "Existing-account sign-in and read-only billing reconciliation"
+  },
+  "status": "AUTHENTICATED_UI_READBACK",
+  "workspaceMatched": true,
+  "billingCycle": "2026-10",
+  "plan": "Starter",
+  "includedComputeCreditsUsd": 30,
+  "totalUsageDisplayed": "$0.00",
+  "roundingWarning": "Display is rounded; do not interpret as zero liability. Existing provider confirmation records 34 microUSD through 13:00Z.",
+  "environmentsFilter": "All",
+  "environmentPickerEntries": [
+    "main"
+  ],
+  "usageBreakdown": {
+    "deployedAppsShown": 1,
+    "knownQualificationAppMatched": true,
+    "sandboxesDisplayed": "$0.00",
+    "imageBuildDisplayed": "$0.00",
+    "networkEgress": "0 B",
+    "notebooks": "No data for this period",
+    "ephemeralApps": "No data for this period"
+  },
+  "knownAppReadback": {
+    "liveContainers": 0,
+    "liveSandboxes": 0,
+    "sandboxesCreatedLast24Hours": 1
+  },
+  "storageReadback": {
+    "environment": "main",
+    "observed": "Storage onboarding empty state after load; no resource rows displayed",
+    "notClaimed": "No provider API inventory or authoritative storage liability settlement"
+  },
+  "limitsObserved": {
+    "usageLimitUsd": 5,
+    "spendLimitUsd": 3,
+    "stopCondition": "Estimated monthly charges exceed limit and credits exhausted",
+    "exception": "Volume storage charges continue"
+  },
+  "privateProofs": [
+    {
+      "path": "/private/tmp/feedcode-retired-runner-20261014/billing-overview-authenticated.jpg",
+      "sha256": "1e6eba9ba46ee8c98d978c1d30868c55ab16fd13828f4e2fe74fc1fcfe6f8e1a"
+    },
+    {
+      "path": "/private/tmp/feedcode-retired-runner-20261014/billing-usage-authenticated.jpg",
+      "sha256": "94b4a358749cd340b74f93115347bf687d9bb215304ac338d2bd1b135e2ac206"
+    },
+    {
+      "path": "/private/tmp/feedcode-retired-runner-20261014/billing-storage-empty.jpg",
+      "sha256": "2bbf1043d0b1d6c2dc8d07223ab523b0af7ceb077993feb2dc7356838db0a930"
+    }
+  ],
+  "limitations": [
+    "No CSV exported: page offers CLI report command; existing CLI authentication unavailable. No credential created.",
+    "Rounded UI does not establish exact current-day charges or delayed-charge upper bound.",
+    "Observed limits are estimates with storage exception; no strict complete financial ceiling inferred.",
+    "No budget authority, billing settlement, workloads, plan change, or resource deletion performed."
+  ]
+}

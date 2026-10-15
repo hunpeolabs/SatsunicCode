@@ -1,0 +1,26 @@
+{
+  "ownedSourceMatches": true,
+  "artifactMatches": true,
+  "peerSourceDrift": {
+    "packages/contracts/src/execution.ts": {
+      "candidate": "ca00880ed4af970c183b828cb3acc3fe6ea2b0b059c430566eed3969c095ed56",
+      "current": "273740680a4b56f0f5fb66885264945b051eb2efa667da2b39b3b0e002a51d3a"
+    },
+    "packages/contracts/src/index.ts": {
+      "candidate": "094ac3106f397facbbaf01488fdaca43c9aaa65970b6ed5e19c174e52c6148db",
+      "current": "283982be7e1e0aba78daed65d9ff096ed1f052a1ad488e30491eaf7ec8ba9685"
+    }
+  },
+  "scopeBoundary": "Owned 74-file source and frozen local preview verified. Peer DSA execution-contract changes after build are not reviewed or certified by this task. Published AI Builder imports no runtime execution contract (Text/Stage imports are type-only). Do not infer whole-current-worktree or production qualification.",
+  "historicalPeerSourceDrift": {
+    "packages/contracts/src/execution.ts": {
+      "compiledInput": "ca00880ed4af970c183b828cb3acc3fe6ea2b0b059c430566eed3969c095ed56",
+      "currentPeerSource": "273740680a4b56f0f5fb66885264945b051eb2efa667da2b39b3b0e002a51d3a"
+    },
+    "packages/contracts/src/index.ts": {
+      "compiledInput": "094ac3106f397facbbaf01488fdaca43c9aaa65970b6ed5e19c174e52c6148db",
+      "currentPeerSource": "283982be7e1e0aba78daed65d9ff096ed1f052a1ad488e30491eaf7ec8ba9685"
+    }
+  },
+  "candidateSha256": "736ba2670db3a9a0a7753ffb286643a9cb62c7352d76f1d8248acd47f623cb00"
+}

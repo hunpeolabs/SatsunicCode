@@ -1,0 +1,23 @@
+{
+  "title": "SatsunicCode release metadata",
+  "description": "Control-plane prerequisite/readback only; no entities, objects, Auth user data, secrets or mutation permissions.",
+  "stage": "GA",
+  "includedPermissions": [
+    "cloudfunctions.functions.get",
+    "cloudfunctions.functions.list",
+    "datastore.databases.getMetadata",
+    "firebase.projects.get",
+    "firebaseauth.configs.get",
+    "firebasedatabase.instances.get",
+    "firebasedatabase.instances.list",
+    "firebasehosting.sites.get",
+    "firebaserules.releases.get",
+    "firebaserules.rulesets.get",
+    "firebasestorage.defaultBucket.get",
+    "resourcemanager.projects.get",
+    "serviceusage.services.get",
+    "serviceusage.services.list",
+    "serviceusage.services.use",
+    "storage.buckets.get"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "observedAt": "2026-10-14T21:02:52.006250+00:00",
+  "source": "https://vercel.com/docs/sandbox/pricing#regional-pricing",
+  "method": "Authenticated browser public docs selector; selected Singapore (sin1), visible table readback",
+  "region": "sin1",
+  "currency": "USD",
+  "rates": {
+    "activeCpuPerHour": 0.16,
+    "memoryPerGbHour": 0.0266,
+    "transferPerGb": 0.16,
+    "driveStoragePerGbMonth": 0.0543,
+    "driveReadsPerGb": 0.0017,
+    "driveWritesPerGb": 0.0044,
+    "creationPerMillion": 0.6,
+    "snapshotPerGbMonth": 0.08
+  },
+  "memoryMinimumBillingMinutes": 1,
+  "calculation": {
+    "kind": "INFERRED_COMPUTE_PLUS_CREATION_ONLY_NOT_FINAL_COST_OR_COMPLETE_HOLD",
+    "vcpus": 1,
+    "memoryGb": 2,
+    "seconds": 60,
+    "cpuUtilization": 1,
+    "pretaxUsd": 0.003553933333333333
+  },
+  "excludes": [
+    "Tax",
+    "Registry/image storage and lifecycle",
+    "Additional lifecycle billing beyond assumed60seconds",
+    "Any other service charges"
+  ],
+  "snapshot": {
+    "path": "docs/evidence/vercel-firebase-dsa-release-v1/vercel-sin1-pricing.jpg",
+    "sha256": "37f85e9466a3e15cf1e34d26780cea6049f694f1c356fae7c16bd5e0f3e1974a"
+  },
+  "paidCalls": 0
+}

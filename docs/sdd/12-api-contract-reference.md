@@ -1,15 +1,15 @@
 # API và state reference từ source
 
-Inventory declarations hiện tại: 67 callable entry exports; đây không phải danh sách deployed functions. Các tên reexport đều resolve đến khai báo onCall/onCallGenkit. `options` là expression trong source, không phải cloud readback. Line anchors dùng ký hiệu source `#L`; local editor có thể cần mở file tại dòng tương ứng.
+Inventory declarations hiện tại: 73 callable entry exports; đây không phải danh sách deployed functions. Các tên reexport đều resolve đến khai báo onCall/onCallGenkit. `options` là expression trong source, không phải cloud readback. Line anchors dùng ký hiệu source `#L`; local editor có thể cần mở file tại dòng tương ứng.
 
 | Callable | Source | Admission options | Source status |
 |---|---|---|---|
-| enrollRoadmap | [functions/src/index.ts:38](../../functions/src/index.ts#L38) | `opts` | NONLOCAL_BLOCKED_OR_UNAVAILABLE |
-| getNextActions | [functions/src/index.ts:88](../../functions/src/index.ts#L88) | `opts` | NONLOCAL_BLOCKED_OR_UNAVAILABLE |
-| createSubmission | [functions/src/index.ts:95](../../functions/src/index.ts#L95) | `opts` | NONLOCAL_BLOCKED_OR_UNAVAILABLE |
-| sendAssistantMessage | [functions/src/index.ts:128](../../functions/src/index.ts#L128) | `{ ...opts, authPolicy: (auth) => !!auth }` | NONLOCAL_BLOCKED_OR_UNAVAILABLE |
-| getExecutionCapabilities | [functions/src/index.ts:134](../../functions/src/index.ts#L134) | `opts` | CAPABILITY_FALSE |
-| createRun | [functions/src/index.ts:141](../../functions/src/index.ts#L141) | `opts` | NONLOCAL_BLOCKED_OR_UNAVAILABLE |
+| enrollRoadmap | [functions/src/index.ts:30](../../functions/src/index.ts#L30) | `opts` | EXPORTED_WITH_HANDLER_GATES |
+| getNextActions | [functions/src/index.ts:80](../../functions/src/index.ts#L80) | `opts` | EXPORTED_WITH_HANDLER_GATES |
+| createSubmission | [functions/src/index.ts:88](../../functions/src/index.ts#L88) | `opts` | UNAVAILABLE |
+| sendAssistantMessage | [functions/src/index.ts:121](../../functions/src/index.ts#L121) | `{ ...opts, authPolicy: (auth) => !!auth }` | UNAVAILABLE |
+| getExecutionCapabilities | [functions/src/index.ts:127](../../functions/src/index.ts#L127) | `opts` | CAPABILITY_FALSE |
+| createRun | [functions/src/index.ts:134](../../functions/src/index.ts#L134) | `opts` | UNAVAILABLE |
 | uploadCompanyLogo | [functions/src/community.ts:844](../../functions/src/community.ts#L844) | `communityOptions` | EXPORTED_WITH_HANDLER_GATES |
 | discardCompanyLogo | [functions/src/community.ts:937](../../functions/src/community.ts#L937) | `communityOptions` | EXPORTED_WITH_HANDLER_GATES |
 | changeCommunity | [functions/src/community.ts:708](../../functions/src/community.ts#L708) | `communityOptions` | EXPORTED_WITH_HANDLER_GATES |
@@ -71,6 +71,12 @@ Inventory declarations hiện tại: 67 callable entry exports; đây không ph�
 | getLearnerProfile | [functions/src/learner-profile.ts:43](../../functions/src/learner-profile.ts#L43) | `learnerOptions` | EXPORTED_WITH_HANDLER_GATES |
 | changeLearnerProfile | [functions/src/learner-profile.ts:57](../../functions/src/learner-profile.ts#L57) | `learnerOptions` | EXPORTED_WITH_HANDLER_GATES |
 | getLearnerDashboard | [functions/src/progress.ts:248](../../functions/src/progress.ts#L248) | `learnerOptions` | EXPORTED_WITH_HANDLER_GATES |
+| getPublishedDsaV1 | [functions/src/dsa-callables.ts:44](../../functions/src/dsa-callables.ts#L44) | `options` | EXPORTED_COHERENT_PUBLISHED_READER |
+| getDsaExecutionCapabilitiesV1 | [functions/src/dsa-callables.ts:45](../../functions/src/dsa-callables.ts#L45) | `options` | EXPORTED_RUNTIME_REGISTRATION_CLOSED |
+| createDsaRunV1 | [functions/src/dsa-callables.ts:46](../../functions/src/dsa-callables.ts#L46) | `options` | EXPORTED_RUNTIME_REGISTRATION_CLOSED |
+| createDsaSubmissionV1 | [functions/src/dsa-callables.ts:47](../../functions/src/dsa-callables.ts#L47) | `options` | EXPORTED_RUNTIME_REGISTRATION_CLOSED |
+| getDsaExecutionJobV1 | [functions/src/dsa-callables.ts:48](../../functions/src/dsa-callables.ts#L48) | `options` | EXPORTED_OWNER_GATED_HANDLER |
+| cancelDsaExecutionV1 | [functions/src/dsa-callables.ts:49](../../functions/src/dsa-callables.ts#L49) | `options` | EXPORTED_OWNER_GATED_HANDLER |
 
 ## Full legal execution transitions
 

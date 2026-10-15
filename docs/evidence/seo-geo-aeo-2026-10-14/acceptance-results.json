@@ -1,0 +1,598 @@
+{
+  "createdAt": "2026-10-14T22:17:41.259825+00:00",
+  "weighting": "Equal unit weights; no partial credit. Whole-task readiness also requires shared release gates.",
+  "passedWeight": 46,
+  "totalWeight": 52,
+  "progressPercent": 88.5,
+  "criteria": [
+    {
+      "criterion": "Every App route pattern maps to one policy",
+      "group": "route_coverage",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "implementation-contract.json",
+        "tests/unit/seo-discovery.test.ts"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Unknown path versus known private route",
+      "group": "route_coverage",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "implementation-contract.json",
+        "tests/unit/seo-discovery.test.ts"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Malformed percent encoding and encoded slash",
+      "group": "route_coverage",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "implementation-contract.json",
+        "tests/unit/seo-discovery.test.ts"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Trailing slash and legacy alias handling",
+      "group": "route_coverage",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "implementation-contract.json",
+        "tests/unit/seo-discovery.test.ts"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "English primary URL without preference",
+      "group": "locale",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-locale.test.ts",
+        "browser-verification.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Vietnamese explicit URL overrides saved English",
+      "group": "locale",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-locale.test.ts",
+        "browser-verification.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "English explicit URL overrides saved Vietnamese",
+      "group": "locale",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-locale.test.ts",
+        "browser-verification.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Invalid/duplicate lang parameter",
+      "group": "locale",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-locale.test.ts",
+        "browser-verification.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Reciprocal alternates only for actual translated records",
+      "group": "locale",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-locale.test.ts",
+        "browser-verification.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Unsaved-work language cancellation preserved",
+      "group": "locale",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-locale.test.ts",
+        "browser-verification.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Raw and rendered title/description/canonical/content match",
+      "group": "html_parity",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "browser-verification.json",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "One canonical after client navigation",
+      "group": "html_parity",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "browser-verification.json",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Private-to-public noindex cleanup",
+      "group": "html_parity",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "browser-verification.json",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Public-to-private noindex admission",
+      "group": "html_parity",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "browser-verification.json",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "No agent-specific content or crawler-only text",
+      "group": "html_parity",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "browser-verification.json",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Published current revision",
+      "group": "publication",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Authoritative absence",
+      "group": "publication",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Unpublished company blocked",
+      "group": "publication",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Malformed publication envelope",
+      "group": "publication",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Withdrawn record",
+      "group": "publication",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Concurrent revision change",
+      "group": "publication",
+      "weight": 1,
+      "status": "PARTIAL",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Sequential publish/revise/withdraw verified; race stress and cross-document atomic snapshot NOT_RUN."
+    },
+    {
+      "criterion": "Dependency timeout returns 503",
+      "group": "publication",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Paginated sitemap has no omissions or duplicate URLs",
+      "group": "publication",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Lastmod uses authoritative dates",
+      "group": "publication",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Historic versions not guessed as current",
+      "group": "publication",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "No user/private/draft/moderation/test-bank collection reads",
+      "group": "security",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-store.test.ts",
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Company public-state rechecked in Admin adapter",
+      "group": "security",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-store.test.ts",
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Only allowlisted output fields",
+      "group": "security",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-store.test.ts",
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "HTML and JSON-LD script injection",
+      "group": "security",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-store.test.ts",
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "URL scheme and origin validation",
+      "group": "security",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-store.test.ts",
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Query bounds and response-size bounds",
+      "group": "security",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-store.test.ts",
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "No personalized data or session state in CDN response",
+      "group": "security",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-store.test.ts",
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "GET/HEAD only; writes rejected",
+      "group": "security",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "tests/unit/seo-store.test.ts",
+        "tests/unit/seo-discovery.test.ts",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Original AI Builder lessons discoverable without dialog interaction",
+      "group": "content",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "product-content-review.md",
+        "browser-verification.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Source references and qualifications visible",
+      "group": "content",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "product-content-review.md",
+        "browser-verification.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "No invented rating/author/certification claims",
+      "group": "content",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "product-content-review.md",
+        "browser-verification.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Practice navigation suppression preserved",
+      "group": "content",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "product-content-review.md",
+        "browser-verification.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Loading/empty/error/unavailable meanings preserved",
+      "group": "content",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "product-content-review.md",
+        "browser-verification.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Matching renderer/shell/asset candidate hashes",
+      "group": "release",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "artifact-seal.json",
+        "scoped-release-tests.log",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Asset integrity and MIME types",
+      "group": "release",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "artifact-seal.json",
+        "scoped-release-tests.log",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Robots is actual plain text",
+      "group": "release",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "artifact-seal.json",
+        "scoped-release-tests.log",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Sitemap is actual XML",
+      "group": "release",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "artifact-seal.json",
+        "scoped-release-tests.log",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Real 404 under Hosting",
+      "group": "release",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "artifact-seal.json",
+        "scoped-release-tests.log",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Rollback-compatible function and assets",
+      "group": "release",
+      "weight": 1,
+      "status": "PARTIAL",
+      "evidence": [
+        "artifact-seal.json",
+        "scoped-release-tests.log",
+        "hosting-integration.json"
+      ],
+      "note": "Package compatibility tests preserve legacy rollback payload; production rollback rehearsal NOT_RUN."
+    },
+    {
+      "criterion": "Private and error responses no-store",
+      "group": "release",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "artifact-seal.json",
+        "scoped-release-tests.log",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "Desktop/mobile EN/VI keyboard and accessibility",
+      "group": "release",
+      "weight": 1,
+      "status": "PARTIAL",
+      "evidence": [
+        "artifact-seal.json",
+        "scoped-release-tests.log",
+        "hosting-integration.json"
+      ],
+      "note": "Chrome390/1280, keyboard focus and AX structure verified; 200% zoom, full screen reader and other engines NOT_RUN."
+    },
+    {
+      "criterion": "Existing admission and provider checks remain required",
+      "group": "release",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "artifact-seal.json",
+        "scoped-release-tests.log",
+        "hosting-integration.json"
+      ],
+      "note": "Verified in scoped local evidence; no production inference."
+    },
+    {
+      "criterion": "DNS TXT ownership verified",
+      "group": "external",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "search-console-result.json"
+      ],
+      "note": "Exact approved TXT saved and public DNS read back; Google Ownership verified receipt."
+    },
+    {
+      "criterion": "Sitemap Google readback",
+      "group": "external",
+      "weight": 1,
+      "status": "NOT_RUN",
+      "evidence": [
+        "search-console-result.json"
+      ],
+      "note": "Depends on deployment of the current discovery candidate; provider submission/inspection cannot certify unreleased code."
+    },
+    {
+      "criterion": "Representative public and private URL Inspection",
+      "group": "external",
+      "weight": 1,
+      "status": "NOT_RUN",
+      "evidence": [
+        "search-console-result.json"
+      ],
+      "note": "Depends on deployment of the current discovery candidate; provider submission/inspection cannot certify unreleased code."
+    },
+    {
+      "criterion": "Google-selected canonical reported separately",
+      "group": "external",
+      "weight": 1,
+      "status": "NOT_RUN",
+      "evidence": [
+        "search-console-result.json"
+      ],
+      "note": "Depends on deployment of the current discovery candidate; provider submission/inspection cannot certify unreleased code."
+    },
+    {
+      "criterion": "Indexing/field-CWV observation window disclosed",
+      "group": "external",
+      "weight": 1,
+      "status": "PASSED",
+      "evidence": [
+        "search-console-result.json"
+      ],
+      "note": "Google processing data; field performance/indexing not measured. Disclosure is complete, outcomes unknown."
+    }
+  ]
+}

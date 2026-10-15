@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-10-14T18:59:52.288251+00:00",
+  "target": {
+    "provider": "vercel-sandbox",
+    "firebaseProject": "satsuniccode",
+    "teamId": "team_dtLGNjdUdVHnPLE22vOJlugW",
+    "projectId": "prj_4AsB83CJcDdimYUe6aqieEoOWoIt"
+  },
+  "providerScopeHash": "658c1db1f4d0215cfdd826df7ed40f54e74dbf2c985ec5b36eabef218d854c28",
+  "region": "sin1",
+  "readbackEvidenceHashes": {
+    "docs/evidence/first-production-release/vercel-api-team-readback.json": "39184374852d130b3908c1c6516207f6cad48da0c80e4411278158ee3e494a0f",
+    "docs/evidence/first-production-release/vercel-project-setup.json": "741642bca8d1da2df213428d533489d1fad40125913c41260fc03d61ef469c32"
+  },
+  "verification": "SANITIZED_CI_READBACK_INSPECTED_NOT_LIVE_RERUN",
+  "authorityActivated": false,
+  "paidCalls": 0,
+  "qualification": "NOT_RUN",
+  "credentialInterfaceRequirements": [
+    "Explicit in-memory credential handle issued by CI for exact team/project; no token in files/evidence/logs/messages",
+    "No ambient CLI/OIDC credential fallback or SDK deserialize",
+    "Use pinned SDK3.8.0 and captured custom fetch for every Session/Command handle",
+    "Same credential identity and exact scope through CREATE/START/input/read/stop; read-only recovery cannot resume",
+    "CI must provide secret runtime provisioning and credential expiry/revocation metadata separately; project creation is not credential proof"
+  ]
+}

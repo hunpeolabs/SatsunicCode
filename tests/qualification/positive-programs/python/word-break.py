@@ -1,0 +1,16 @@
+"""word-break dsa-309-v1; algorithmic Python json-solve-v1."""
+def word_parts(text, words):
+    dictionary = set(words)
+    dp = [-1] * (len(text) + 1)
+    dp[0] = 0
+    for end in range(1, len(text) + 1):
+        for start in range(end):
+            if dp[start] >= 0 and text[start:end] in dictionary:
+                dp[end] = max(dp[end], dp[start] + 1)
+    return dp[-1]
+
+def solve_word_break(data):
+    return word_parts(data['text'], data['words']) >= 0
+
+def solve(data):
+    return solve_word_break(data)

@@ -2,7 +2,9 @@
 
 ### CI hiện có
 
-`.github/workflows/verify.yml`: Node 22 + Java 17, npm ci, verify:local, Rules emulator tests, Chromium install, emulator fixture seed + E2E, artifact upload. Job release-readiness chạy `scripts/release-gate.mjs`, script hiện intentional exit 1 / NOT_READY. Workflow này không chứa production deploy step.
+`.github/workflows/release.yml` là current workflow: policy/verification, candidate preparation, explicit closed-bootstrap qualification và ordered deploy/provider readback stages. It uses Node22.22.2 and pinned actions. prepare, qualify-bootstrap and deploy-bootstrap have separate authorization/evidence boundaries; qualified closed bootstrap is not full DSA acceptance.
+
+`scripts/release-gate.mjs` now verifies candidate and signed admission, writes admission evidence, and reports SIGNED_READINESS_PASSED or PREPARED_NOT_RELEASED; catch emits NOT_READY and exitCode1. It is not an unconditional intentional-failure stub anymore. A script/source declaration is not a executed CI pass, deployed Functions/Rules or provider qualification. No deployment action is performed in this documentation lane.
 
 ### Release candidate đề xuất
 

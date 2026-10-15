@@ -1,0 +1,97 @@
+{
+  "project": "satsuniccode",
+  "resources": {
+    "kms_keyring": {
+      "status": "VERIFIED",
+      "name": "projects/satsuniccode/locations/asia-southeast1/keyRings/production-release",
+      "metadata": {
+        "createTime": "2026-10-14T16:15:16.916138073Z",
+        "name": "projects/satsuniccode/locations/asia-southeast1/keyRings/production-release"
+      }
+    },
+    "kms_key": {
+      "status": "VERIFIED",
+      "name": "projects/satsuniccode/locations/asia-southeast1/keyRings/production-release/cryptoKeys/readiness",
+      "metadata": {
+        "createTime": "2026-10-14T16:15:22.538024532Z",
+        "destroyScheduledDuration": "2592000s",
+        "name": "projects/satsuniccode/locations/asia-southeast1/keyRings/production-release/cryptoKeys/readiness",
+        "purpose": "ASYMMETRIC_SIGN",
+        "versionTemplate": {
+          "algorithm": "RSA_SIGN_PKCS1_3072_SHA256",
+          "protectionLevel": "SOFTWARE"
+        }
+      }
+    },
+    "wif_pool": {
+      "status": "VERIFIED",
+      "name": "projects/295420145391/locations/global/workloadIdentityPools/satsuniccode-production",
+      "metadata": {
+        "displayName": "SatsunicCode production release",
+        "name": "projects/295420145391/locations/global/workloadIdentityPools/satsuniccode-production",
+        "state": "ACTIVE"
+      }
+    },
+    "wif_provider": {
+      "status": "VERIFIED",
+      "name": "projects/295420145391/locations/global/workloadIdentityPools/satsuniccode-production/providers/github",
+      "metadata": {
+        "attributeCondition": "assertion.repository_id=='1403508327' && assertion.repository=='phamhungptithcm/SatsunicCode' && assertion.ref=='refs/heads/main' && assertion.workflow_ref=='phamhungptithcm/SatsunicCode/.github/workflows/release.yml@refs/heads/main' && assertion.sub=='repo:phamhungptithcm/SatsunicCode:environment:production'",
+        "attributeMapping": {
+          "attribute.ref": "assertion.ref",
+          "attribute.repository": "assertion.repository",
+          "attribute.repository_id": "assertion.repository_id",
+          "attribute.workflow_ref": "assertion.workflow_ref",
+          "google.subject": "assertion.sub"
+        },
+        "name": "projects/295420145391/locations/global/workloadIdentityPools/satsuniccode-production/providers/github",
+        "oidc": {
+          "issuerUri": "https://token.actions.githubusercontent.com"
+        },
+        "state": "ACTIVE"
+      }
+    },
+    "release-qualifier": {
+      "status": "VERIFIED",
+      "name": "projects/satsuniccode/serviceAccounts/release-qualifier@satsuniccode.iam.gserviceaccount.com",
+      "metadata": {
+        "displayName": "SatsunicCode release-qualifier",
+        "email": "release-qualifier@satsuniccode.iam.gserviceaccount.com",
+        "etag": "MDEwMjE5MjA=",
+        "name": "projects/satsuniccode/serviceAccounts/release-qualifier@satsuniccode.iam.gserviceaccount.com",
+        "oauth2ClientId": "108366044418199938398",
+        "projectId": "satsuniccode",
+        "uniqueId": "108366044418199938398"
+      }
+    },
+    "release-signer": {
+      "status": "VERIFIED",
+      "name": "projects/satsuniccode/serviceAccounts/release-signer@satsuniccode.iam.gserviceaccount.com",
+      "metadata": {
+        "displayName": "SatsunicCode release-signer",
+        "email": "release-signer@satsuniccode.iam.gserviceaccount.com",
+        "etag": "MDEwMjE5MjA=",
+        "name": "projects/satsuniccode/serviceAccounts/release-signer@satsuniccode.iam.gserviceaccount.com",
+        "oauth2ClientId": "115590359151236479589",
+        "projectId": "satsuniccode",
+        "uniqueId": "115590359151236479589"
+      }
+    },
+    "release-deployer": {
+      "status": "VERIFIED",
+      "name": "projects/satsuniccode/serviceAccounts/release-deployer@satsuniccode.iam.gserviceaccount.com",
+      "metadata": {
+        "displayName": "SatsunicCode release-deployer",
+        "email": "release-deployer@satsuniccode.iam.gserviceaccount.com",
+        "etag": "MDEwMjE5MjA=",
+        "name": "projects/satsuniccode/serviceAccounts/release-deployer@satsuniccode.iam.gserviceaccount.com",
+        "oauth2ClientId": "112205316982567326385",
+        "projectId": "satsuniccode",
+        "uniqueId": "112205316982567326385"
+      }
+    }
+  },
+  "secretPayloadReads": 0,
+  "applicationDeployments": 0,
+  "updatedAt": "2026-10-14T16:15:36.864599+00:00"
+}

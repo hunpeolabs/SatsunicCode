@@ -1,4 +1,4 @@
-# Feedcode / SatsunicCode — System Design Document v2
+# Feedcode / SatsunicCode — System Design Document — migration snapshot 2026-10-14
 
 Bộ SDD được harden từ source/config hiện tại, dùng **màu mặc định sáng của diagram-design**. Mở [bản đọc trực quan](index.html); tải bundle trong output ở repo root. Cloud deployed inventory NOT_VERIFIED; product NOT_READY.
 
@@ -19,6 +19,7 @@ Bộ SDD được harden từ source/config hiện tại, dùng **màu mặc đ�
 13. [Schema, authority và dữ liệu chi tiết](13-schema-authority-reference.md)
 14. [Cloud và vận hành: contract kiểm chứng](14-cloud-operations-contract.md)
 15. [Claim traceability và decision register](15-traceability-decisions.md)
+16. [Migration Vercel + Firebase: current SDD boundary](16-migration-status.md)
 
 ## Rebuild và verification
 
