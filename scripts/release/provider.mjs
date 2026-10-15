@@ -20,7 +20,67 @@ const auth = new GoogleAuth({
   ],
 });
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-export async function request(
+export function assertQualificationReadOnly(
+  method = "GET",
+  body,
+  env = process.env,
+) {
+  if (env.RELEASE_STAGE === "qualify-bootstrap")
+    assert(
+      method === "GET" && body === undefined,
+      "QUALIFICATION_NON_GET_FORBIDDEN",
+    );
+}
+export async function qualificationReadIdentity(
+  env = process.env,
+  clientPort = () => auth.getClient(),
+) {
+  assert(
+    env.RELEASE_STAGE === "qualify-bootstrap" &&
+      [
+        "release-deployer@satsuniccode.iam.gserviceaccount.com",
+        "release-qualifier@satsuniccode.iam.gserviceaccount.com",
+      ].includes(env.RELEASE_QUALIFICATION_READER),
+    "QUALIFICATION_READER_REQUIRED",
+  );
+  const client = await clientPort();
+  assert(
+    client.getServiceAccountEmail?.() === env.RELEASE_QUALIFICATION_READER,
+    "QUALIFICATION_READER_IDENTITY_MISMATCH",
+  );
+  return env.RELEASE_QUALIFICATION_READER;
+}
+export async function request(url, options = {}) {
+  assertQualificationReadOnly(options.method ?? "GET", options.body);
+  if (process.env.RELEASE_STAGE === "qualify-bootstrap")
+    await qualificationReadIdentity();
+  return providerTransport(url, options);
+}
+export async function managedSigningRequest(url, options = {}) {
+  assert(
+    /^https:\/\/cloudkms\.googleapis\.com\/v1\/projects\/satsuniccode\/locations\/asia-southeast1\/keyRings\/production-release\/cryptoKeys\/readiness\/cryptoKeyVersions\/[1-9][0-9]*:asymmetricSign$/.test(
+      url,
+    ) &&
+      options.method === "POST" &&
+      canonical(Object.keys(options).sort()) ===
+        canonical(["body", "method"]) &&
+      canonical(Object.keys(options.body ?? {}).sort()) ===
+        canonical(["digest", "digestCrc32c"]) &&
+      canonical(Object.keys(options.body?.digest ?? {})) ===
+        canonical(["sha256"]) &&
+      /^[A-Za-z0-9+/]{43}=$/.test(options.body.digest.sha256) &&
+      /^[0-9]{1,10}$/.test(String(options.body.digestCrc32c)),
+    "MANAGED_SIGNING_REQUEST_INVALID",
+  );
+  const client = await auth.getClient();
+  assert(
+    client.getServiceAccountEmail?.() ===
+      "release-signer@satsuniccode.iam.gserviceaccount.com",
+    "MANAGED_SIGNER_IDENTITY_REQUIRED",
+  );
+  return providerTransport(url, options);
+}
+async function providerTransport(
   url,
   { method = "GET", body, binary = false, maxBytes = 32 * 1024 * 1024 } = {},
 ) {

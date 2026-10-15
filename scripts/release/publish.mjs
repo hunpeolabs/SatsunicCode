@@ -1,3 +1,4 @@
+import { renderReleaseNotes } from "./release-notes.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -55,7 +56,13 @@ try {
   const notes = path.join(dir, "release-notes.md");
   await writeFile(
     notes,
-    `Production candidate: ${verification.revision}\n\nPayload SHA-256: ${verification.payloadHash}\n\nComponents: Hosting, Functions, Firestore indexes and Rules, Storage Rules, Realtime Database Rules, qualified Vercel Sandbox receipt and configuration readback.\n\nProvider readback, browser smoke and signed postdeploy authenticated acceptance passed for this candidate. See the bound acceptance record for qualification scope.\n`,
+    renderReleaseNotes({
+      repository: policy.repository,
+      revision: verification.revision,
+      payloadHash: verification.payloadHash,
+      runId: process.env.GITHUB_RUN_ID,
+      previousHosting: journal.preflight?.previousHosting,
+    }),
   );
   const gh = (args) =>
     execFileSync("gh", args, {

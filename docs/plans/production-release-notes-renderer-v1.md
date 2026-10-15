@@ -1,0 +1,7 @@
+# Professional notes for every verified release
+
+Direct user requirement: create a Git tag and professional release notes for each release. The automatic publisher already creates an exact `production-<commit>` tag and GitHub Release after full signed acceptance. Keep that authority, tag naming, idempotency and failure handling unchanged.
+
+Extract a pure notes renderer that accepts already validated release metadata. Render a concise overview, included components, verification scope, operations/recovery and links to the exact commit/workflow and payload digest. Do not infer product changes from unreviewed commit messages, claim unavailable test counts, print secrets/provider bodies/customer data, or describe closed bootstrap as full authenticated/DSA acceptance. Validate repository/revision/run/digest values before constructing links. Keep the publisher's existing closed-bootstrap denial and full-acceptance guards intact.
+
+Add focused rendering/input validation tests and rerun existing publisher/workflow contracts. Include this in the next necessary reviewed RTDB read successor, avoiding an extra release candidate solely for notes. First successful closed bootstrap uses a separately reviewed `v0.1.0` note explicitly describing its closed scope, created only after exact provider readback and production smoke. No tag or release may be created for a failed attempt or unverified commit.

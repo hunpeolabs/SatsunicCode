@@ -70,6 +70,15 @@ export function validateBootstrapBindings(value, manifest, now = Date.now()) {
       value.recovery.previousBackend === null,
     "BOOTSTRAP_RECOVERY_PLAN_REQUIRED",
   );
+  if (value.readIdentity !== undefined || value.readOperation !== undefined)
+    assert(
+      value.readOperation === "GET_ONLY" &&
+        value.readIdentity ===
+          (value.bootstrapContinuation
+            ? "release-deployer@satsuniccode.iam.gserviceaccount.com"
+            : "release-qualifier@satsuniccode.iam.gserviceaccount.com"),
+      "BOOTSTRAP_READ_IDENTITY_INVALID",
+    );
   if (value.bootstrapContinuation)
     validateRecoveryBinding(value.bootstrapContinuation, manifest, now);
   return value;

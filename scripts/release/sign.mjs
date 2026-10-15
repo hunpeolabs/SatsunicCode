@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { loadPolicy, validatePolicy } from "./policy.mjs";
 import { createKmsEnvelope } from "./kms.mjs";
-import { request } from "./provider.mjs";
+import { managedSigningRequest } from "./provider.mjs";
 import { assert, saveJson, evidenceDir, safeCode } from "./core.mjs";
 export function crc32c(bytes) {
   let crc = 0xffffffff;
@@ -18,7 +18,7 @@ export function crc32c(bytes) {
 export async function managedSignature(
   message,
   keyVersion,
-  requestPort = request,
+  requestPort = managedSigningRequest,
 ) {
   const digest = createHash("sha256").update(message).digest();
   const result = await requestPort(

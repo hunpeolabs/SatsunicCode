@@ -1,9 +1,12 @@
 import {
   reconcileBootstrapRecovery,
+  loadRecoveryRecord,
+  validateRecoveryRecord,
   recoveryReadPhase,
   validateRecoveryBinding,
   requireReconciledRecovery,
 } from "./bootstrap-recovery.mjs";
+import { appendFile } from "node:fs/promises";
 import { readPriorJournal } from "./recovery-journal.mjs";
 import { githubRead } from "./github-read.mjs";
 import { fileURLToPath } from "node:url";
@@ -14,6 +17,7 @@ import {
   currentHosting,
   ruleRelease,
   verifyIndexes,
+  qualificationReadIdentity,
 } from "./provider.mjs";
 import { loadPolicy, validatePolicy, policyDigest } from "./policy.mjs";
 import { preparedAssessment } from "./evidence.mjs";
@@ -60,6 +64,7 @@ export async function readBootstrapPrerequisites(
     ruleRelease,
     verifyIndexes,
     readPriorJournal,
+    qualificationReadIdentity,
   },
   manifest = null,
   sourceRoot = process.cwd(),
@@ -189,6 +194,9 @@ export async function readBootstrapPrerequisites(
     billingEnabled: true,
     functionCount: functions.length,
     bootstrapContinuation,
+    ...(ports.qualificationReadIdentity
+      ? { readIdentity: await ports.qualificationReadIdentity() }
+      : {}),
     dataProtectionVerified: true,
     googleEnabled: true,
     requiredServices: CLOSED_SERVICES,
@@ -197,16 +205,12 @@ export async function readBootstrapPrerequisites(
     paidCalls: 0,
   };
 }
-export async function issueBootstrap(
+export function validateBootstrapApproval(
   manifest,
   policy,
   context,
   inputs,
-  providerSnapshot,
   qualityJob,
-  sourceHash,
-  closedRuntime,
-  now = Date.now(),
 ) {
   validatePolicy(policy);
   assert(
@@ -236,6 +240,50 @@ export async function issueBootstrap(
       qualityJob.run_attempt === context.runAttempt,
     "CURRENT_QUALITY_JOB_REQUIRED",
   );
+  return true;
+}
+export async function precheckBootstrapQualification({
+  manifest,
+  policy,
+  context,
+  inputs,
+  quality,
+  sourceHash,
+  closedRuntime,
+  root = process.cwd(),
+}) {
+  validateBootstrapApproval(manifest, policy, context, inputs, quality);
+  assert(
+    sourceHash === manifest.productionSourceHash && closedRuntime,
+    "BOOTSTRAP_SOURCE_RUNTIME_PRECHECK_REQUIRED",
+  );
+  const recovery = await loadRecoveryRecord(root);
+  if (recovery) validateRecoveryRecord(recovery, manifest);
+  return {
+    recovery: !!recovery,
+    reader: recovery
+      ? "release-deployer@satsuniccode.iam.gserviceaccount.com"
+      : "release-qualifier@satsuniccode.iam.gserviceaccount.com",
+  };
+}
+export function validateQualificationReader(precheck, env = process.env) {
+  assert(
+    env.RELEASE_QUALIFICATION_READER === precheck.reader,
+    "BOOTSTRAP_READER_SELECTION_MISMATCH",
+  );
+}
+export async function issueBootstrap(
+  manifest,
+  policy,
+  context,
+  inputs,
+  providerSnapshot,
+  qualityJob,
+  sourceHash,
+  closedRuntime,
+  now = Date.now(),
+) {
+  validateBootstrapApproval(manifest, policy, context, inputs, qualityJob);
   assert(
     sourceHash === manifest.productionSourceHash &&
       closedRuntime &&
@@ -283,6 +331,12 @@ export async function issueBootstrap(
     issuedAt: assessment.issuedAt,
     expiresAt: assessment.expiresAt,
     runner: null,
+    ...(providerSnapshot.readIdentity
+      ? {
+          readIdentity: providerSnapshot.readIdentity,
+          readOperation: "GET_ONLY",
+        }
+      : {}),
     maxPaidCalls: 0,
     credentialAccessApproved: false,
     activation: "closed",
@@ -408,29 +462,53 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       closedRuntime = await verifyClosedBootstrapRuntime(
         process.env.RELEASE_DIR,
       );
-    const snapshot = await readBootstrapPrerequisites(undefined, manifest);
-    const result = await issueBootstrap(
+    const inputs = {
+      stage: process.env.RELEASE_STAGE,
+      approveClosedBootstrap: process.env.RELEASE_APPROVE_CLOSED_BOOTSTRAP,
+      approvedRevision: process.env.RELEASE_APPROVED_REVISION,
+      approvedPayloadHash: process.env.RELEASE_APPROVED_PAYLOAD,
+    };
+    const precheck = await precheckBootstrapQualification({
       manifest,
       policy,
       context,
-      {
-        stage: process.env.RELEASE_STAGE,
-        approveClosedBootstrap: process.env.RELEASE_APPROVE_CLOSED_BOOTSTRAP,
-        approvedRevision: process.env.RELEASE_APPROVED_REVISION,
-        approvedPayloadHash: process.env.RELEASE_APPROVED_PAYLOAD,
-      },
-      snapshot,
+      inputs,
       quality,
       sourceHash,
       closedRuntime,
+    });
+    assert(
+      process.argv[2] === undefined || process.argv[2] === "precheck",
+      "BOOTSTRAP_COMMAND_INVALID",
     );
-    const dir = path.join(evidenceDir(), "bootstrap-proof");
-    await saveJson(path.join(dir, "admission.json"), result.admission);
-    await saveJson(path.join(dir, "assessment.json"), result.assessment);
-    await saveJson(path.join(dir, "runtime-bindings.json"), result.bindings);
-    console.log(
-      "CLOSED_BOOTSTRAP_PREDEPLOY_PROOF_PRODUCED_FULL_ACCEPTANCE_NOT_RUN",
-    );
+    if (process.argv[2] === "precheck") {
+      assert(process.env.GITHUB_OUTPUT, "BOOTSTRAP_PRECHECK_OUTPUT_REQUIRED");
+      await appendFile(
+        process.env.GITHUB_OUTPUT,
+        `reader=${precheck.reader}\nrecovery=${precheck.recovery ? "true" : "false"}\n`,
+      );
+      console.log("BOOTSTRAP_NO_CLOUD_PREAUTH_CHECK_PASSED");
+    } else {
+      validateQualificationReader(precheck);
+      const snapshot = await readBootstrapPrerequisites(undefined, manifest);
+      const result = await issueBootstrap(
+        manifest,
+        policy,
+        context,
+        inputs,
+        snapshot,
+        quality,
+        sourceHash,
+        closedRuntime,
+      );
+      const dir = path.join(evidenceDir(), "bootstrap-proof");
+      await saveJson(path.join(dir, "admission.json"), result.admission);
+      await saveJson(path.join(dir, "assessment.json"), result.assessment);
+      await saveJson(path.join(dir, "runtime-bindings.json"), result.bindings);
+      console.log(
+        "CLOSED_BOOTSTRAP_PREDEPLOY_PROOF_PRODUCED_FULL_ACCEPTANCE_NOT_RUN",
+      );
+    }
   } catch (error) {
     console.error(safeCode(error));
     process.exitCode = 1;

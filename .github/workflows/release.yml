@@ -382,14 +382,20 @@ jobs:
           artifact-ids: ${{ needs.candidate.outputs.artifact-id }}
           path: ${{ env.RELEASE_DIR }}
           merge-multiple: true
-      - name: Read-only provider qualification identity
+      - name: Validate exact approval and source before cloud credentials
+        id: qualification-inputs
+        run: node scripts/release/issue-bootstrap.mjs precheck
+      - name: Scoped prerequisite reads with approved identity
         uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
         with:
           project_id: satsuniccode
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ vars.GCP_QUALIFICATION_SERVICE_ACCOUNT }}
+          service_account: ${{ steps.qualification-inputs.outputs.recovery == 'true' && vars.GCP_DEPLOY_SERVICE_ACCOUNT || vars.GCP_QUALIFICATION_SERVICE_ACCOUNT }}
           create_credentials_file: true
-      - run: node scripts/release/issue-bootstrap.mjs
+      - name: Read prerequisites and issue closed bootstrap proof
+        env:
+          RELEASE_QUALIFICATION_READER: ${{ steps.qualification-inputs.outputs.reader }}
+        run: node scripts/release/issue-bootstrap.mjs
       - name: Managed signing identity
         if: needs.policy.outputs.provenance == 'kms'
         uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
