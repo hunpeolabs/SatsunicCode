@@ -1,7 +1,8 @@
+import { repoViteRoot } from "./fixtures/repo-paths";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 // Development-only fixture exercises the real provider/component without Firebase writes.
-test.beforeEach(async ({ page }) => { await page.goto("/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/toast/index.html"); });
+test.beforeEach(async ({ page }) => { await page.goto(repoViteRoot + "/tests/e2e/fixtures/toast/index.html"); });
 test("kinds, single replacement, repeated messages and manual dismissal", async ({ page }) => {
   for (const kind of ["info", "success", "error", "warning"]) {
     await page.getByRole("button", { name: kind, exact: true }).click();

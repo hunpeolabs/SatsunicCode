@@ -1,11 +1,12 @@
 // Reproducible owned demo SDK harness. Never deploy this runtime or seed production.
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto'),{spawn}=require('node:child_process');
 const repo=path.resolve(__dirname,'../..'),node=path.join(repo,'node_modules/node/bin/node');
+const {createAllocation,assertAllocation}=require('../release/e2e/runtime.cjs');
 const projectId='demo-dsa-ui-sdk',host='127.0.0.1:28613';
 const command=process.argv[2],allocation=process.argv[3];
 async function main(){
  if(command==='prepare'){
-  const directory=fs.mkdtempSync('/private/tmp/feedcode-dsa-sdk-'),functionsDir=path.join(directory,'functions');fs.mkdirSync(functionsDir);
+  const directory=createAllocation('published'),functionsDir=path.join(directory,'functions');fs.mkdirSync(functionsDir);
   fs.symlinkSync(path.join(repo,'node_modules'),path.join(functionsDir,'node_modules'),'dir');
   const sha=bytes=>createHash('sha256').update(bytes).digest('hex'),sourceHashes={};
   const capture=file=>{const clean=file.split('?')[0];if(clean.startsWith(repo+path.sep)&&!clean.includes('/node_modules/')&&fs.existsSync(clean)&&fs.statSync(clean).isFile())sourceHashes[path.relative(repo,clean)]=sha(fs.readFileSync(clean));};
@@ -45,7 +46,7 @@ return result;});
 `);
   console.log(directory);return;
  }
- if(!allocation||!/^\/private\/tmp\/feedcode-dsa-sdk-[A-Za-z0-9_-]+$/.test(allocation)||fs.realpathSync(allocation)!==allocation)throw Error('OWNED_ALLOCATION_REQUIRED');
+ assertAllocation(allocation,'published');
  if(command==='start'){
   const child=spawn(node,[path.join(repo,'node_modules/firebase-tools/lib/bin/firebase.js'),'emulators:start','--only','auth,functions,firestore','--project',projectId,'--config',path.join(allocation,'firebase.json')],{cwd:allocation,stdio:'inherit',env:{...process.env,PATH:path.dirname(node)+path.delimiter+process.env.PATH,GOOGLE_APPLICATION_CREDENTIALS:'/dev/null'}});
   for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>child.kill(signal));child.on('exit',code=>{process.exitCode=code??1;});return;

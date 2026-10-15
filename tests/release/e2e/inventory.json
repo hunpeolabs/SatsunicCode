@@ -1,0 +1,80 @@
+{
+  "format": "feedcode-e2e-lanes-v1",
+  "lanes": {
+    "general": {
+      "specs": [
+        "account-v10.spec.ts",
+        "ai-builder-v3.spec.ts",
+        "ai-builder.spec.ts",
+        "analytics.spec.ts",
+        "assistant-adaptation.spec.ts",
+        "assistant-routes.spec.ts",
+        "community.spec.ts",
+        "dsa-hardening.spec.ts",
+        "dsa-selector.spec.ts",
+        "feedcode-brand.spec.ts",
+        "google-one-tap-configured.spec.ts",
+        "graph-gestures.spec.ts",
+        "learning.spec.ts",
+        "loading-region.spec.ts",
+        "mobile-navigation.spec.ts",
+        "page-transition.spec.ts",
+        "profile.spec.ts",
+        "progress.spec.ts",
+        "recaptcha.spec.ts",
+        "shared-layout.spec.ts",
+        "sidebar-outside.spec.ts",
+        "studio-hardening.spec.ts",
+        "toast-parity.spec.ts",
+        "workspace-controls.spec.ts",
+        "workspace-session.spec.ts",
+        "workspace.spec.ts"
+      ],
+      "browsers": ["chromium"]
+    },
+    "execution-panel": {
+      "specs": ["dsa-execution-panel.spec.ts"],
+      "browsers": ["chromium", "firefox", "webkit"]
+    },
+    "published-sdk": {
+      "specs": ["dsa-published-sdk.spec.ts"],
+      "browsers": ["chromium", "firefox", "webkit"]
+    },
+    "real-app": {
+      "specs": ["dsa-real-app.spec.ts"],
+      "browsers": ["chromium", "firefox", "webkit"]
+    },
+    "editorial-render": {
+      "specs": ["dsa-editorial-render.spec.ts"],
+      "browsers": ["chromium", "firefox", "webkit"]
+    },
+    "studio-publishing": {
+      "specs": ["dsa-studio-publishing.spec.ts"],
+      "browsers": ["chromium", "firefox", "webkit"]
+    },
+    "projects-data": {
+      "specs": ["projects-data.spec.ts"],
+      "browsers": ["chromium", "firefox", "webkit"]
+    },
+    "authored-workspace": {
+      "specs": ["dsa-authored-workspace.spec.ts"],
+      "browsers": ["chromium", "firefox", "webkit"]
+    },
+    "rights-render": {
+      "specs": ["dsa-rights-render.spec.ts"],
+      "browsers": ["chromium", "firefox", "webkit"]
+    },
+    "native-observers": {
+      "specs": [
+        "dsa-native-observer.spec.ts",
+        "dsa-native-private-observer.spec.ts",
+        "dsa-native-private-negative.spec.ts"
+      ],
+      "browsers": ["chromium"]
+    },
+    "ai-native": {
+      "specs": ["ai-builder-native.spec.ts"],
+      "browsers": ["firefox"]
+    }
+  }
+}

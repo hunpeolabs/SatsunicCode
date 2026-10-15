@@ -1,3 +1,5 @@
+import {createRequire as createRuntimeRequire} from "node:module";
+const {artifactFile}=createRuntimeRequire(import.meta.url)("../release/e2e/runtime.cjs");
 /** Fixed source-owned reference modules and independent author expectations only; no learner loading. */
 import {test,expect,type CDPSession} from '@playwright/test';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -42,7 +44,7 @@ for(const language of ['javascript','typescript'])for(const bank of banks.banks)
   });
 test.afterAll(()=>{
   const sorted=timings.map(x=>x.durationMs).sort((a,b)=>a-b);
-  writeFileSync(fileURLToPath(new URL('../../docs/evidence/vercel-firebase-dsa-release-v1/native-engine-private-owned-timings.json',import.meta.url)),JSON.stringify({
+  writeFileSync(artifactFile(fileURLToPath(new URL('../../docs/evidence/vercel-firebase-dsa-release-v1/native-engine-private-owned-timings.json',import.meta.url))),JSON.stringify({
     environment:'LOCAL_OWNED_CHROMIUM',scope:'source-owned private drivers with owned reference modules only',cases:timings,
     observerHash:createHash('sha256').update(source).digest('hex'),p50Ms:sorted[Math.ceil(sorted.length*.5)-1]??null,p95Ms:sorted[Math.ceil(sorted.length*.95)-1]??null,
     learnerExecution:false,vercelQualification:'NOT_RUN',productionRunSubmitLatency:'NOT_MEASURED'},null,2)+'\n');

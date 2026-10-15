@@ -1,3 +1,6 @@
+import {tmpdir} from "node:os";
+import { createRequire as createRuntimeRequire } from "node:module";
+const { assertAllocation, artifactDirectory } = createRuntimeRequire(import.meta.url)("../release/e2e/runtime.cjs");
 /** Read-only public-content rendering; no publication/provider/auth authority. */
 import {test,expect} from '@playwright/test';
 import {createServer,type ViteDevServer} from 'vite';
@@ -7,8 +10,9 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 const root=fileURLToPath(new URL('../../',import.meta.url)),runtime=process.env.DSA_PUBLISHED_SDK_RUNTIME;
-if(process.env.DSA_EDITORIAL_RUN!=='1'||!runtime?.startsWith('/private/tmp/feedcode-dsa-sdk-'))throw Error('Owned sealed snapshot required');
-const snapshot=join(runtime!,'app-source-snapshot'),origin='http://127.0.0.1:28614',evidence=join(root,'docs/evidence/dsa-execution-ui-v1/editorial');
+if (process.env.DSA_EDITORIAL_RUN !== "1") throw Error("OWNED_DEMO_OPT_IN_REQUIRED");
+assertAllocation(runtime, "published");
+const snapshot=join(runtime!,'app-source-snapshot'),origin='http://127.0.0.1:28614',evidence=artifactDirectory(join(root,'docs/evidence/dsa-execution-ui-v1/editorial'));
 let server:ViteDevServer,fixture:string;
 let changes:{slug:string;field:string;locale:'en'|'vi';appliedSourceAfter:string;registeredText:string}[];
 test.beforeAll(async()=>{
@@ -20,7 +24,7 @@ test.beforeAll(async()=>{
  changes=changes.map(c=>{const a=registry.artifacts.find((a:{slug:string})=>a.slug===c.slug);expect(a[c.field][c.locale]).toContain(c.appliedSourceAfter);return {...c,registeredText:a[c.field][c.locale]};});
  const index=JSON.parse(await readFile(join(snapshot,'content/original/dsa/public-index.generated.json'),'utf8'));
  const bindings=Object.fromEntries(index.entries.filter((r:{slug:string})=>changes.some(c=>c.slug===r.slug)).map((r:{slug:string;revision:string;interface:string;hashFormat:string;publicArtifactHash:string})=>[r.slug,{slug:r.slug,revision:r.revision,interface:r.interface,hashFormat:r.hashFormat,publicArtifactHash:r.publicArtifactHash}]));
- fixture=await mkdtemp('/private/tmp/feedcode-editorial-');await symlink(join(root,'node_modules'),join(fixture,'node_modules'),'dir');await mkdir(evidence,{recursive:true});
+ fixture=await mkdtemp(join(tmpdir(),'feedcode-editorial-'));await symlink(join(root,'node_modules'),join(fixture,'node_modules'),'dir');await mkdir(evidence,{recursive:true});
  await writeFile(join(fixture,'index.html'),'<html><body><div id="root"></div><script type="module" src="/entry.jsx"></script></body></html>');
  await writeFile(join(fixture,'entry.jsx'),`
 import React,{useEffect,useState} from 'react';import{createRoot}from'react-dom/client';

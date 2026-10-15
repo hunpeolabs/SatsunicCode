@@ -29,7 +29,6 @@ const test = base.extend<{ origin: string; clock: { now: number } }>({
     }
   },
 });
-const shots = "/private/tmp/feedcode-native-v1-screenshots";
 test("Firefox retry hitting a rate limit keeps the committed request unknown", async ({
   page,
   origin,
@@ -131,12 +130,18 @@ for (const [locale, width] of [
       await expect(page.locator("#title")).toBeEnabled();
       await expect(page.locator("#title")).toHaveValue("");
       await page.screenshot({
-        path: `${shots}/saved-refresh-error-${locale}-${width}-${info.project.name}.png`,
+        path: test
+          .info()
+          .outputPath(
+            `saved-refresh-error-${locale}-${width}-${info.project.name}.png`,
+          ),
       });
       await page.locator("#refresh").click();
       await expect(page.locator("#tickets")).toContainText(title);
       await page.screenshot({
-        path: `${shots}/refresh-${locale}-${width}-${info.project.name}.png`,
+        path: test
+          .info()
+          .outputPath(`refresh-${locale}-${width}-${info.project.name}.png`),
       });
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       expect(
@@ -167,7 +172,11 @@ for (const [locale, width] of [
       await expect(page.locator("#submit")).toBeEnabled();
       await expect(page.locator("#title")).toHaveValue("");
       await page.screenshot({
-        path: `${shots}/receipt-refresh-error-${locale}-${width}-${info.project.name}.png`,
+        path: test
+          .info()
+          .outputPath(
+            `receipt-refresh-error-${locale}-${width}-${info.project.name}.png`,
+          ),
       });
       await page.unroute("**/api/tickets");
       await page.locator("#refresh").click();
@@ -204,7 +213,11 @@ for (const [locale, width] of [
       );
       await expect(page.locator("#title")).toHaveValue(title);
       await page.screenshot({
-        path: `${shots}/session-change-${locale}-${width}-${info.project.name}.png`,
+        path: test
+          .info()
+          .outputPath(
+            `session-change-${locale}-${width}-${info.project.name}.png`,
+          ),
       });
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       await page.locator("#signin").click();
@@ -246,7 +259,11 @@ for (const [locale, width] of [
       await expect(page.locator("#workspace")).toBeVisible();
       await expect(page.locator("#identity")).toContainText("mai");
       await page.screenshot({
-        path: `${shots}/initialization-${locale}-${width}-${info.project.name}.png`,
+        path: test
+          .info()
+          .outputPath(
+            `initialization-${locale}-${width}-${info.project.name}.png`,
+          ),
       });
     });
   });
@@ -280,7 +297,7 @@ test("POST deadline retains an unknown request until receipt readback", async ({
     await expect(page.locator("#title")).toHaveValue(title);
     await expect(page.locator("#submit")).toBeDisabled();
     await page.screenshot({
-      path: `${shots}/post-timeout-${info.project.name}.png`,
+      path: test.info().outputPath(`post-timeout-${info.project.name}.png`),
     });
     await page.locator("#reconcile").click();
     await expect(page.locator("#status")).toContainText("Đã lưu phiếu");

@@ -1,3 +1,5 @@
+import { createRequire as createRuntimeRequire } from "node:module";
+const { assertAllocation, artifactDirectory } = createRuntimeRequire(import.meta.url)("../release/e2e/runtime.cjs");
 /** Actual App/Studio/SDK + real onCall exports, synthetic isolated demo actors/pins only. */
 import { test, expect } from "@playwright/test";
 import { createServer, type ViteDevServer } from "vite";
@@ -8,17 +10,14 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 const root = process.cwd(),
   runtime = process.env.DSA_EDITORIAL_SDK_RUNTIME;
-if (
-  !runtime?.startsWith("/private/tmp/feedcode-editorial-sdk-") ||
-  process.env.DSA_EDITORIAL_SDK_RUN !== "1"
-)
-  throw Error("OWNED_EDITORIAL_DEMO_REQUIRED");
+if (process.env.DSA_EDITORIAL_SDK_RUN !== "1") throw Error("OWNED_EDITORIAL_DEMO_REQUIRED");
+assertAllocation(runtime, "editorial");
 const origin = "http://127.0.0.1:28714",
-  evidence = join(
+  evidence = artifactDirectory(join(
     root,
     "docs/evidence/dsa-execution-ui-v1/studio-publishing",
     process.env.DSA_EDITORIAL_BROWSER ?? "chromium",
-  );
+  ));
 let server: ViteDevServer;
 test.describe.configure({ mode: "serial" });
 test.beforeEach(async ({ page }) => {

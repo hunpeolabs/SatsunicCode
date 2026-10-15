@@ -1,3 +1,5 @@
+import { createRequire as createRuntimeRequire } from "node:module";
+const { assertAllocation, artifactDirectory } = createRuntimeRequire(import.meta.url)("../release/e2e/runtime.cjs");
 /** Actual main.tsx/App/createBrowserRouter/firebase.ts; local inert backend only. */
 import { test, expect } from "@playwright/test";
 import { createServer, type ViteDevServer } from "vite";
@@ -10,9 +12,9 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const runtime = process.env.DSA_PUBLISHED_SDK_RUNTIME;
-if (process.env.DSA_REAL_APP_RUN !== "1" || !runtime?.startsWith("/private/tmp/feedcode-dsa-sdk-"))
-  throw new Error("Dedicated real-app demo runtime required");
-const origin = "http://127.0.0.1:28614", evidence = join(root,"docs/evidence/dsa-execution-ui-v1/real-app");
+if (process.env.DSA_REAL_APP_RUN !== "1") throw Error("OWNED_DEMO_OPT_IN_REQUIRED");
+assertAllocation(runtime, "published");
+const origin = "http://127.0.0.1:28614", evidence=artifactDirectory(join(root,"docs/evidence/dsa-execution-ui-v1/real-app"));
 let server: ViteDevServer;
 test.describe.configure({mode:"serial"});test.use({serviceWorkers:"block"});
 test.beforeAll(async () => {

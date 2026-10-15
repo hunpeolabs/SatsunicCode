@@ -1,3 +1,5 @@
+import {createRequire as createRuntimeRequire} from "node:module";
+const {artifactFile}=createRuntimeRequire(import.meta.url)("../release/e2e/runtime.cjs");
 /** Owned fixtures only. This host browser is not Linux/Vercel qualification and accepts no learner input. */
 import {test,expect,type CDPSession} from '@playwright/test';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -54,5 +56,5 @@ test.afterAll(()=>{
     cases:timings,sourceHash:createHash('sha256').update(observerSource).digest('hex'),
     p50Ms:samples[Math.ceil(samples.length*.5)-1]??null,p95Ms:samples[Math.ceil(samples.length*.95)-1]??null,
     learnerExecution:false,vercelQualification:'NOT_RUN',productionRunSubmitLatency:'NOT_MEASURED'};
-  writeFileSync(fileURLToPath(new URL('../../docs/evidence/vercel-firebase-dsa-release-v1/native-engine-owned-browser-timings.json',import.meta.url)),JSON.stringify(report,null,2)+'\n');
+  writeFileSync(artifactFile(fileURLToPath(new URL('../../docs/evidence/vercel-firebase-dsa-release-v1/native-engine-owned-browser-timings.json',import.meta.url))),JSON.stringify(report,null,2)+'\n');
 });

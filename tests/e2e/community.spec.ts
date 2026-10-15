@@ -1,3 +1,4 @@
+import { repoViteRoot } from "./fixtures/repo-paths";
 import { logoPng } from "../helpers/logo";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -42,18 +43,24 @@ async function createCompany(page: Page, vi = false, name = "New UI company") {
     .click();
 }
 async function identity(page: Page, name: string) {
-  return page.evaluate(async (email) => {
-    const fixture = await import(
-      /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
-      )
-    );
-    await fixture.createSyntheticIdentity(email);
-    const { auth } = await import(
-      /* @vite-ignore */ String("/src/firebase.ts")
-    );
-    return auth.currentUser.uid;
-  }, `community-${stamp}-${name}@example.test`);
+  return page.evaluate(
+    async ({ repoRoot, argument: email }) => {
+      const fixture = await import(
+        /* @vite-ignore */ String(
+          repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
+        )
+      );
+      await fixture.createSyntheticIdentity(email);
+      const { auth } = await import(
+        /* @vite-ignore */ String("/src/firebase.ts")
+      );
+      return auth.currentUser.uid;
+    },
+    {
+      repoRoot: repoViteRoot,
+      argument: `community-${stamp}-${name}@example.test`,
+    },
+  );
 }
 async function approve(page: Page, match: string) {
   await page.goto("/community/moderation");

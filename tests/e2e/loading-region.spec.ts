@@ -1,3 +1,4 @@
+import { webBuildDirectory } from "./fixtures/repo-paths";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { resolve } from "node:path";
@@ -270,7 +271,7 @@ test("built startup is independently localized while the production entry is hel
   const hold = new Promise<void>((resolve) => {
     release = resolve;
   });
-  const dist = "/private/tmp/feedcode-loading-web-dist";
+  const dist = webBuildDirectory;
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== "http://127.0.0.1:5173") return route.abort();

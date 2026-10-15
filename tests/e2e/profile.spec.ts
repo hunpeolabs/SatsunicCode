@@ -1,3 +1,4 @@
+import { repoViteRoot } from "./fixtures/repo-paths";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -11,14 +12,17 @@ test.beforeEach(async ({ page }) => {
 
 async function identity(page: Page, email: string) {
   await page.goto("/account");
-  await page.evaluate(async (email) => {
-    const fixture = await import(
-      /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
-      )
-    );
-    await fixture.createSyntheticIdentity(email);
-  }, email);
+  await page.evaluate(
+    async ({ repoRoot, argument: email }) => {
+      const fixture = await import(
+        /* @vite-ignore */ String(
+          repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
+        )
+      );
+      await fixture.createSyntheticIdentity(email);
+    },
+    { repoRoot: repoViteRoot, argument: email },
+  );
   await expect(
     page.getByRole("button", { name: "Edit profile", exact: true }),
   ).toBeVisible();
@@ -50,7 +54,7 @@ test("pending command capacity preserves IDs and edits with deliberate browser r
     await page.goto("/practice/contains-duplicate");
     const select = page.locator(".learner-inline select");
     await expect(select).toBeVisible();
-    const failed = await page.evaluate(async () => {
+    const failed = await page.evaluate(async (repoRoot) => {
       const api = await import(
         // Use the existing re-export so Vite resolves the same HMR-versioned
         // learner module used by rendered controls, rather than a second map.
@@ -58,7 +62,7 @@ test("pending command capacity preserves IDs and edits with deliberate browser r
       );
       const catalog = await import(
         /* @vite-ignore */ String(
-          "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/packages/domain/src/dsa-catalog.ts",
+          repoRoot + "/packages/domain/src/dsa-catalog.ts",
         )
       );
       // Settle navigation's logical command before filling all 50 slots.
@@ -82,7 +86,7 @@ test("pending command capacity preserves IDs and edits with deliberate browser r
           result.status === "rejected" &&
           result.reason.code === "functions/unavailable",
       ).length;
-    });
+    }, repoViteRoot);
     expect(failed).toBe(50);
     await select.selectOption("PRACTICED");
     const message = vi
@@ -477,22 +481,25 @@ test("profile save, validation, cancel, safe text, focus and a second isolated s
   const context = await browser.newContext(),
     other = await context.newPage();
   await other.goto("/account");
-  await other.evaluate(async (email) => {
-    const { auth, authReady } = await import(
-      /* @vite-ignore */ String("/src/firebase.ts")
-    );
-    const { signInWithEmailAndPassword } = await import(
-      /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/firebase/auth/dist/esm/index.esm.js",
-      )
-    );
-    await authReady;
-    await signInWithEmailAndPassword(
-      auth,
-      email,
-      "synthetic-emulator-only-123",
-    );
-  }, email);
+  await other.evaluate(
+    async ({ repoRoot, argument: email }) => {
+      const { auth, authReady } = await import(
+        /* @vite-ignore */ String("/src/firebase.ts")
+      );
+      const { signInWithEmailAndPassword } = await import(
+        /* @vite-ignore */ String(
+          repoRoot + "/node_modules/firebase/auth/dist/esm/index.esm.js",
+        )
+      );
+      await authReady;
+      await signInWithEmailAndPassword(
+        auth,
+        email,
+        "synthetic-emulator-only-123",
+      );
+    },
+    { repoRoot: repoViteRoot, argument: email },
+  );
   await expect(
     other.getByRole("heading", { name: "Synthetic learner" }),
   ).toBeVisible();
@@ -662,33 +669,33 @@ test("account switch discards delayed private data and dirty edits guard navigat
   );
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await started;
-  await page.evaluate(async () => {
+  await page.evaluate(async (repoRoot) => {
     const { auth } = await import(
       /* @vite-ignore */ String("/src/firebase.ts")
     );
     const { signOut } = await import(
       /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/node_modules/firebase/auth/dist/esm/index.esm.js",
+        repoRoot + "/node_modules/firebase/auth/dist/esm/index.esm.js",
       )
     );
     await signOut(auth);
-  });
+  }, repoViteRoot);
   await expect(
     page.getByRole("heading", { name: "Only account A" }),
   ).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Continue with Google", exact: true }),
   ).toBeVisible();
-  await page.evaluate(async () => {
+  await page.evaluate(async (repoRoot) => {
     const fixture = await import(
       /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
+        repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
       )
     );
     await fixture.createSyntheticIdentity(
       `pp-switch-b-${Date.now()}@example.test`,
     );
-  });
+  }, repoViteRoot);
   await expect(
     page.getByRole("button", { name: "Edit profile", exact: true }),
   ).toBeVisible();

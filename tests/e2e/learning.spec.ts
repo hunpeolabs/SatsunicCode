@@ -1,3 +1,4 @@
+import { repoViteRoot } from "./fixtures/repo-paths";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const stamp = Date.now();
@@ -12,14 +13,17 @@ async function syntheticIdentity(
   page: import("@playwright/test").Page,
   email: string,
 ) {
-  await page.evaluate(async (email) => {
-    const fixture = await import(
-      /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
-      )
-    );
-    await fixture.createSyntheticIdentity(email);
-  }, email);
+  await page.evaluate(
+    async ({ repoRoot, argument: email }) => {
+      const fixture = await import(
+        /* @vite-ignore */ String(
+          repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
+        )
+      );
+      await fixture.createSyntheticIdentity(email);
+    },
+    { repoRoot: repoViteRoot, argument: email },
+  );
 }
 test("homepage track destinations, composer draft/minimize, locale and responsive keyboard", async ({
   page,
@@ -47,7 +51,9 @@ test("homepage track destinations, composer draft/minimize, locale and responsiv
     "Giải thích sliding window",
   );
   await page.getByRole("button", { name: "Gửi câu hỏi" }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText("chưa có câu trả lời hoặc lịch sử được lưu");
+  await expect(page.locator(".satsunic-toast-content p")).toContainText(
+    "chưa có câu trả lời hoặc lịch sử được lưu",
+  );
   await page.keyboard.press("Escape");
   await expect(page.getByLabel("Hỏi Ask Satsunic")).toBeFocused();
   await page.getByRole("button", { name: "Đổi ngôn ngữ" }).click();
@@ -84,12 +90,18 @@ test("Synthetic emulator identity (not Google OAuth) → enrollment → next act
 }) => {
   await page.goto("/settings");
   await syntheticIdentity(page, `learner-${stamp}@example.test`);
-  await expect(page.getByRole("button", { name: "Tài khoản Google", exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Tài khoản Google", exact: true }),
+  ).toBeVisible();
   await page.goto("/roadmaps/dsa");
   await page.getByRole("button", { name: "Theo học DSA" }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText("Đã lưu lộ trình DSA");
+  await expect(page.locator(".satsunic-toast-content p")).toContainText(
+    "Đã lưu lộ trình DSA",
+  );
   await page.getByRole("button", { name: "Theo học DSA" }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText("Đã lưu lộ trình DSA");
+  await expect(page.locator(".satsunic-toast-content p")).toContainText(
+    "Đã lưu lộ trình DSA",
+  );
   await page.goto("/progress");
   await page.getByRole("link", { name: "Tiếp tục học" }).click();
   await expect(page).toHaveURL(/peak-requests/);
@@ -97,7 +109,9 @@ test("Synthetic emulator identity (not Google OAuth) → enrollment → next act
     .getByLabel("Mã của bạn", { exact: true })
     .fill("// private draft A\nfunction peakRequests(){ return 123; }");
   await page.getByRole("button", { name: "Lưu bản nháp" }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText("Đã đồng bộ");
+  await expect(page.locator(".satsunic-toast-content p")).toContainText(
+    "Đã đồng bộ",
+  );
   await page.reload();
   await expect(page.getByLabel("Mã của bạn", { exact: true })).toContainText(
     "private draft A",
@@ -120,14 +134,18 @@ test("Synthetic emulator identity (not Google OAuth) → enrollment → next act
   const b = await other.newPage();
   await b.goto("/settings");
   await syntheticIdentity(b, `other-${stamp}@example.test`);
-  await expect(b.getByRole("button", { name: "Tài khoản Google", exact: true })).toBeVisible();
+  await expect(
+    b.getByRole("button", { name: "Tài khoản Google", exact: true }),
+  ).toBeVisible();
   await b.goto("/practice/peak-requests");
   await expect(b.getByLabel("Mã của bạn", { exact: true })).not.toContainText(
     "private draft A",
   );
   await other.close();
   await page.goto("/settings");
-  await page.getByRole("button", { name: "Tài khoản Google", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Tài khoản Google", exact: true })
+    .click();
   await page.getByRole("menuitem", { name: "Đăng xuất", exact: true }).click();
   await page.goto("/practice/peak-requests");
   await expect(
@@ -180,7 +198,9 @@ test("DSA full reference graph, topic drawer, sets and workspace tabs", async ({
     "Đăng nhập để xem bài nộp",
   );
   await page.getByRole("button", { name: "Chạy", exact: true }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText("chưa được chạy");
+  await expect(page.locator(".satsunic-toast-content p")).toContainText(
+    "chưa được chạy",
+  );
   await page.getByRole("tab", { name: "Đề bài", exact: true }).click();
   await page.screenshot({
     path: "docs/evidence/reference-workspace.png",
@@ -189,7 +209,9 @@ test("DSA full reference graph, topic drawer, sets and workspace tabs", async ({
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.goto("/practice");
   await page.getByLabel("Tìm bài tập").fill("không có bài này");
-  await expect(page.getByRole("status").first()).toContainText("Không có bài tập khớp");
+  await expect(page.getByRole("status").first()).toContainText(
+    "Không có bài tập khớp",
+  );
   await page.getByLabel("Tìm bài tập").fill("");
   await expect(
     page.getByRole("link", { name: "Đỉnh lưu lượng yêu cầu" }),
@@ -283,7 +305,9 @@ test("clean navigation, footer credit and Google-only availability", async ({
   await expect(
     page.locator("input[type=email],input[type=password]"),
   ).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Sign in", exact: true }),
+  ).toHaveCount(0);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({
     path: "docs/evidence/google-one-tap-availability.png",

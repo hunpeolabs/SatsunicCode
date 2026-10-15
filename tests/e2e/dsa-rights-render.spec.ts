@@ -1,3 +1,6 @@
+import {createRequire as createRuntimeRequire} from "node:module";
+const {artifactDirectory}=createRuntimeRequire(import.meta.url)("../release/e2e/runtime.cjs");
+import {tmpdir} from "node:os";
 /** Shared ContentView rights preview projection, not modern publication/actor proof. */
 import {test,expect} from '@playwright/test';
 import {createServer,type ViteDevServer} from 'vite';
@@ -8,7 +11,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 const root=fileURLToPath(new URL('../../',import.meta.url)),port=28614,origin=`http://127.0.0.1:${port}`;
-const evidence=join(root,'docs/evidence/dsa-execution-ui-v1/rights');
+const evidence=artifactDirectory(join(root,'docs/evidence/dsa-execution-ui-v1/rights'));
 const expected={en:'Rights to use and publish this content have been confirmed.',vi:'Đã xác nhận quyền sử dụng và xuất bản nội dung.'};
 const manifestPath='docs/evidence/first-production-release/dsa-editorial-execution-v2/manifest.json';
 const wanted='b363ee40649dfbe99eec1fc1b924cc3348e9eb846bc367ccc69faca9d04549de';
@@ -20,7 +23,7 @@ test.beforeAll(async()=>{
  const p=JSON.parse(await readFile(join(root,'docs/evidence/first-production-release/dsa-editorial-execution-v1/manifest.json'),'utf8'));
  expect(m.records.map((r:{source:unknown})=>r.source)).toEqual(p.records.map((r:{source:unknown})=>r.source));
  const previews=Object.fromEntries(['en','vi'].map(locale=>{const input=m.records.find((r:{input:{locale:string}})=>r.input.locale===locale).input;return [locale,{...input,body:'Owned metadata preview projection.',examples:[],constraints:'',starters:[],relatedIds:[]}];}));
- fixture=await mkdtemp('/private/tmp/feedcode-rights-');await symlink(join(root,'node_modules'),join(fixture,'node_modules'),'dir');await mkdir(evidence,{recursive:true});
+ fixture=await mkdtemp(join(tmpdir(),'feedcode-rights-'));await symlink(join(root,'node_modules'),join(fixture,'node_modules'),'dir');await mkdir(evidence,{recursive:true});
  await writeFile(join(fixture,'index.html'),'<html><body><div id="root"></div><script type="module" src="/entry.jsx"></script></body></html>');
  await writeFile(join(fixture,'entry.jsx'),`
 import React from'react';import{createRoot}from'react-dom/client';import{MemoryRouter}from'react-router-dom';

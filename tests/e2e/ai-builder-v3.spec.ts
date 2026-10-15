@@ -11,7 +11,6 @@ const { workshops: builderWorkshops } = JSON.parse(
     "utf8",
   ),
 ) as typeof import("../../content/original/ai-builder/curriculum.json");
-const screenshotDir = "/private/tmp/ai-builder-v3-screenshots";
 test.beforeEach(async ({ page }) => {
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
@@ -51,7 +50,9 @@ for (const [locale, width, theme] of [
     ).toHaveCount(0);
     await expect(page.locator("#existing-projects-title")).toBeVisible();
     await page.screenshot({
-      path: `${screenshotDir}/map-${locale}-${width}-${info.project.name}.png`,
+      path: test
+        .info()
+        .outputPath(`map-${locale}-${width}-${info.project.name}.png`),
     });
     for (const stage of builderStages) {
       await page.goto("/projects?stage=" + stage.id);
@@ -97,7 +98,9 @@ for (const [locale, width, theme] of [
       );
       if (stage.id === "quality") {
         await page.screenshot({
-          path: `${screenshotDir}/practice-${locale}-${width}-${info.project.name}.png`,
+          path: test
+            .info()
+            .outputPath(`practice-${locale}-${width}-${info.project.name}.png`),
         });
         const a11y = await new AxeBuilder({ page })
           .include(".ab-dialog")
@@ -213,7 +216,9 @@ for (const [locale, width] of [
       .getAttribute("data-id");
     await page.locator("#language").selectOption(locale);
     await page.screenshot({
-      path: `${screenshotDir}/capstone-${locale}-${width}-${info.project.name}.png`,
+      path: test
+        .info()
+        .outputPath(`capstone-${locale}-${width}-${info.project.name}.png`),
     });
     const a11y = await new AxeBuilder({ page }).analyze();
     expect(a11y.violations).toEqual([]);
@@ -299,7 +304,9 @@ for (const locale of ["vi", "en"] as const)
       locale === "vi" ? "bản nháp" : "draft",
     );
     await page.screenshot({
-      path: `${screenshotDir}/account-warning-${locale}-${info.project.name}.png`,
+      path: test
+        .info()
+        .outputPath(`account-warning-${locale}-${info.project.name}.png`),
     });
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.route("**/api/tickets", (route) =>

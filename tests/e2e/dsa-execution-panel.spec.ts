@@ -1,3 +1,5 @@
+import {createRequire as createRuntimeRequire} from "node:module";
+const {artifactDirectory}=createRuntimeRequire(import.meta.url)("../release/e2e/runtime.cjs");
 import {test,expect,type Page,type TestInfo} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {createServer,type ViteDevServer} from 'vite';
@@ -22,7 +24,7 @@ const root=fileURLToPath(new URL('../../',import.meta.url)),port=Number(process.
 if(process.env.DSA_EXECUTION_UI_RUN!=='1'||!Number.isInteger(port)||port<28000||port>29999)throw Error('Allocated isolated UI runtime required');
 test.describe.configure({mode:'serial'});test.use({serviceWorkers:'block'});
 let server:ViteDevServer,fixture:string;const origin=`http://127.0.0.1:${port}`;
-const evidence=join(root,'docs/evidence/dsa-execution-ui-v1/ui-panel');
+const evidence=artifactDirectory(join(root,'docs/evidence/dsa-execution-ui-v1/ui-panel'));
 test.beforeAll(async()=>{
   fixture=await mkdtemp(join(tmpdir(),'feedcode-execution-ui-'));await mkdir(evidence,{recursive:true});
   await writeFile(join(fixture,'index.html'),'<html lang="en"><head><title>Owned UI fixture</title></head><body><div id="root"></div><script type="module" src="/entry.jsx"></script></body></html>');

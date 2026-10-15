@@ -1,3 +1,4 @@
+import { repoViteRoot } from "./fixtures/repo-paths";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { initializeApp, getApps } from "firebase-admin/app";
@@ -14,14 +15,17 @@ test.beforeEach(async ({ page }) => {
 
 async function identity(page: Page, email: string) {
   await page.goto("/progress");
-  await page.evaluate(async (email) => {
-    const fixture = await import(
-      /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
-      )
-    );
-    await fixture.createSyntheticIdentity(email);
-  }, email);
+  await page.evaluate(
+    async ({ repoRoot, argument: email }) => {
+      const fixture = await import(
+        /* @vite-ignore */ String(
+          repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
+        )
+      );
+      await fixture.createSyntheticIdentity(email);
+    },
+    { repoRoot: repoViteRoot, argument: email },
+  );
   await expect(
     page.getByRole("heading", { name: "Problem progress" }),
   ).toBeVisible();
@@ -183,9 +187,13 @@ test("saved pagination reaches starred matches beyond first page", async ({
   ).toBeVisible();
   await page.getByRole("button", { name: "Load more", exact: true }).click();
   await expect(
-    page.locator(".account-data-row").getByText(dsaProblems[0]!.title, { exact: true }),
+    page
+      .locator(".account-data-row")
+      .getByText(dsaProblems[0]!.title, { exact: true }),
   ).toBeVisible();
-  await expect(page.locator('.account-data-row a[href^="/practice"]')).toHaveCount(0);
+  await expect(
+    page.locator('.account-data-row a[href^="/practice"]'),
+  ).toHaveCount(0);
   await expect(
     page.getByText("60 items loaded", { exact: true }),
   ).toBeVisible();
@@ -305,16 +313,16 @@ for (const section of ["saved", "submissions"] as const) {
       await expect(content).toHaveCSS("opacity", "1");
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     }
-    await page.evaluate(async () => {
+    await page.evaluate(async (repoRoot) => {
       const fixture = await import(
         /* @vite-ignore */ String(
-          "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
+          repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
         )
       );
       await fixture.createSyntheticIdentity(
         `pp-offline-empty-${Date.now()}@example.test`,
       );
-    });
+    }, repoViteRoot);
     const account = page.locator(".learner-account");
     await expect(
       account.getByText(
@@ -396,21 +404,25 @@ test("direct account replacement remounts private saved lists", async ({
   });
   await page.goto("/account/saved");
   await expect(
-    page.locator(".account-data-row").getByText("Contains Duplicate", { exact: true }),
+    page
+      .locator(".account-data-row")
+      .getByText("Contains Duplicate", { exact: true }),
   ).toBeVisible();
   const old = await page.locator(".learner-account").elementHandle();
-  await page.evaluate(async () => {
+  await page.evaluate(async (repoRoot) => {
     const fixture = await import(
       /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
+        repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
       )
     );
     await fixture.createSyntheticIdentity(
       `pp-list-b-${Date.now()}@example.test`,
     );
-  });
+  }, repoViteRoot);
   await expect(
-    page.locator(".account-data-row").getByText("Contains Duplicate", { exact: true }),
+    page
+      .locator(".account-data-row")
+      .getByText("Contains Duplicate", { exact: true }),
   ).toHaveCount(0);
   expect(
     await page
@@ -507,7 +519,9 @@ test("history refresh fences a delayed earlier page without skipping records", a
         .locator(".learner-history")
         .getByText(dsaProblems[i]!.title, { exact: true }),
     ).toBeVisible();
-  await expect(page.locator('.learner-history a[href^="/practice"]')).toHaveCount(0);
+  await expect(
+    page.locator('.learner-history a[href^="/practice"]'),
+  ).toHaveCount(0);
 });
 
 test("status conflicts load latest and uncertain practice retry keeps its command", async ({

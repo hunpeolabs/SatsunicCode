@@ -22,7 +22,6 @@ const db = getFirestore(admin),
   stamp = `qa-${Date.now()}`;
 let authorToken: string;
 let uid: string, project: StudioPublication, roadmap: StudioPublication;
-const evidence = "/private/tmp";
 const navItems = [
   "Tổng quan",
   "Nội dung",
@@ -253,7 +252,7 @@ test("mobile deep link, breakpoint, all destinations, keyboard and semantic tabl
   await page.getByRole("button", { name: "Nhật ký", exact: true }).click();
   await expect(page.getByRole("columnheader").first()).toBeAttached();
   await page.screenshot({
-    path: `${evidence}/studio-qa-mobile-playwright.png`,
+    path: test.info().outputPath(`studio-qa-mobile-playwright.png`),
     fullPage: false,
   });
 });
@@ -545,7 +544,7 @@ test("editor confirmed save with failed detail read offers compare without repla
     page.getByText("Chưa lưu thay đổi", { exact: true }),
   ).toHaveCount(0);
   await page.screenshot({
-    path: `${evidence}/studio-qa-editor-recovery.png`,
+    path: test.info().outputPath(`studio-qa-editor-recovery.png`),
     fullPage: true,
   });
   await expect(
@@ -1070,7 +1069,7 @@ test("team access uses four steps, validates and preserves canceled navigation",
     ).violations,
   ).toEqual([]);
   await page.screenshot({
-    path: "/private/tmp/studio-opt/team-mobile.png",
+    path: test.info().outputPath("studio-opt-team-mobile.png"),
     fullPage: true,
   });
   page.once("dialog", (d) => d.dismiss());
@@ -1488,7 +1487,7 @@ test("identity matching legacy work retains progress submissions and key at320px
     ),
   ).toBe(false);
   await page.screenshot({
-    path: `${evidence}/project-identity-legacy-en-320.png`,
+    path: test.info().outputPath(`project-identity-legacy-en-320.png`),
     fullPage: true,
   });
 });
@@ -1593,7 +1592,7 @@ for (const lookup of ["canonical", "legacy"] as const) {
     expect(writes).toBe(0);
     await page.getByRole("alert").scrollIntoViewIfNeeded();
     await page.screenshot({
-      path: `${evidence}/project-identity-${lookup}-error-vi.png`,
+      path: test.info().outputPath(`project-identity-${lookup}-error-vi.png`),
     });
     fail = false;
     const retry = page.getByRole("button", { name: "Thử lại", exact: true });
@@ -1604,7 +1603,7 @@ for (const lookup of ["canonical", "legacy"] as const) {
     ).toBeVisible();
     expect(writes).toBe(0);
     await page.screenshot({
-      path: `${evidence}/project-identity-${lookup}-retry-vi.png`,
+      path: test.info().outputPath(`project-identity-${lookup}-retry-vi.png`),
     });
   });
 }

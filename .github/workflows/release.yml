@@ -34,6 +34,7 @@ permissions:
   contents: read
 
 env:
+  E2E_WORKFLOW_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
   RELEASE_DIR: .ai-agent-kit/runtime/cicd-full-release-v1/candidate
   RELEASE_EVIDENCE_DIR: .ai-agent-kit/runtime/cicd-full-release-v1/evidence
   FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
@@ -62,6 +63,11 @@ jobs:
     name: Required quality checks
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    outputs:
+      e2e-matrix: ${{ steps.e2e-matrix.outputs.matrix }}
+      e2e-build-id: ${{ steps.e2e-build.outputs.artifact-id }}
+      e2e-build-digest: ${{ steps.e2e-build.outputs.artifact-digest }}
+      e2e-manifest-sha256: ${{ steps.e2e-seal.outputs.manifest-sha256 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -91,7 +97,11 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run typecheck
       - run: npm test -- --config tests/release/vitest.config.mjs
-      - run: npm run build
+      - name: Build exact demo E2E inputs
+        env:
+          VITE_FIREBASE_ENV: emulator
+          VITE_FIREBASE_EMULATOR_PROJECT_ID: demo-satsuniccode
+        run: npm run build
       - name: Isolated Rules security checks
         env:
           FIRESTORE_TEST_PORT: "18309"
@@ -100,9 +110,26 @@ jobs:
           DSA_PUBLICATION_EMULATOR_HOST: "127.0.0.1:18309"
           DSA_PUBLICATION_DEMO_PROJECT: demo-dsa-publication-release
         run: npx --no-install firebase emulators:exec --config firebase.rules-ci.json --project demo-satsuniccode --only auth,firestore,database,storage 'vitest run --config vitest.rules.config.ts'
-      - run: npx --no-install playwright install --with-deps chromium
-      - name: Isolated emulator E2E
-        run: npx --no-install firebase emulators:exec --project demo-satsuniccode --only auth,firestore,database,storage,functions 'GCLOUD_PROJECT=demo-satsuniccode FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 npm run seed && npm run test:e2e'
+      - name: Validate complete portable E2E inventory and contracts
+        run: |
+          node tests/release/e2e/inventory.cjs --preflight
+          node --test tests/release/e2e/contracts.test.cjs
+      - id: e2e-matrix
+        run: echo "matrix=$(node scripts/release/e2e-ci.mjs matrix)" >> "$GITHUB_OUTPUT"
+      - id: e2e-seal
+        name: Seal actual web and complete Functions build closure
+        run: E2E_NPM_VERSION="$(npm --version)" node scripts/release/e2e-ci.mjs seal-build
+      - id: e2e-build
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e2e-build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .e2e-ci-build.json
+            apps/web/dist
+            functions/lib
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
       - name: Preserve current-run test evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -115,9 +142,114 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  e2e:
+    name: E2E ${{ matrix.lane }} / ${{ matrix.browser }}
+    needs: [verify]
+    if: needs.verify.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.verify.outputs.e2e-matrix) }}
+    env:
+      E2E_BUILD_ARTIFACT_ID: ${{ needs.verify.outputs.e2e-build-id }}
+      E2E_BUILD_ARTIFACT_DIGEST: ${{ needs.verify.outputs.e2e-build-digest }}
+      E2E_BUILD_MANIFEST_SHA256: ${{ needs.verify.outputs.e2e-manifest-sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.22.2"
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install pinned npm in an isolated runner prefix
+        shell: bash
+        run: |
+          test "$(node --version)" = "v22.22.2"
+          npm_prefix="$(mktemp -d "$RUNNER_TEMP/feedcode-npm-11.12.1.XXXXXX")"
+          npm install --global --prefix "$npm_prefix" npm@11.12.1
+          test "$("$npm_prefix/bin/npm" --version)" = "11.12.1"
+          printf '%s\n' "$npm_prefix/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.verify.outputs.e2e-build-id }}
+          path: .
+      - name: Install required engine
+        env:
+          E2E_BROWSER: ${{ matrix.browser }}
+        run: npx --no-install playwright install --with-deps "$E2E_BROWSER"
+      - name: Run owned lane with verified current build provenance
+        env:
+          E2E_LANE: ${{ matrix.lane }}
+          E2E_BROWSER: ${{ matrix.browser }}
+        run: node scripts/release/e2e-ci.mjs run .e2e-ci/reports "$E2E_LANE" "$E2E_BROWSER"
+      - name: Preserve required pair evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e2e-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}-${{ matrix.browser }}
+          path: .e2e-ci/reports
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  e2e-aggregate:
+    name: Required complete E2E evidence
+    needs: [verify, e2e]
+    if: always() && needs.verify.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    env:
+      E2E_BUILD_ARTIFACT_ID: ${{ needs.verify.outputs.e2e-build-id }}
+      E2E_BUILD_ARTIFACT_DIGEST: ${{ needs.verify.outputs.e2e-build-digest }}
+      E2E_BUILD_MANIFEST_SHA256: ${{ needs.verify.outputs.e2e-manifest-sha256 }}
+      E2E_MATRIX_RESULT: ${{ needs.e2e.result }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.22.2"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.verify.outputs.e2e-build-id }}
+          path: .
+      - name: Resolve exact current-run pair artifact IDs and digests
+        id: artifacts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/release/e2e-ci.mjs index .e2e-ci/metadata
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.artifacts.outputs.artifact-ids }}
+          merge-multiple: true
+          path: .e2e-ci/reports
+      - name: Require all27 pairs and current build/run/attempt evidence
+        run: node scripts/release/e2e-ci.mjs aggregate .e2e-ci/reports
+      - name: Preserve aggregation diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e2e-aggregate-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .e2e-ci
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
   candidate:
     name: Build immutable production candidate
-    needs: [verify, policy]
+    needs: [verify, e2e-aggregate, policy]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 15

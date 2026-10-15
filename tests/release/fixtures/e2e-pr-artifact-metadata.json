@@ -1,0 +1,31 @@
+{
+  "evidence": "SELECTED_LIVE_READONLY_GITHUB_API_METADATA",
+  "repository": "phamhungptithcm/SatsunicCode",
+  "run": {
+    "id": 38559451426,
+    "event": "pull_request",
+    "head_sha": "bed5a12b776b7834f41ad1a6c010c654b8d98aee",
+    "pull_requests": [
+      {
+        "number": 1,
+        "head": { "sha": "bed5a12b776b7834f41ad1a6c010c654b8d98aee" },
+        "base": { "sha": "d72dfb0605416752da8590206e33a932a673e9c0" }
+      }
+    ]
+  },
+  "artifact": {
+    "id": 11892028188,
+    "name": "local-evidence",
+    "digest": "sha256:d22a5b9cf74c78c2c12d12125ea561db5bef91280edaec2a8ecc33efedd1627d",
+    "expired": false,
+    "workflow_run": {
+      "head_branch": "hunpeolabs/production-environment-v1-20261014",
+      "head_repository_id": 1403508327,
+      "head_sha": "bed5a12b776b7834f41ad1a6c010c654b8d98aee",
+      "id": 38559451426,
+      "repository_id": 1403508327
+    }
+  },
+  "limits": "Historical metadata verifies API source-head identity only; not current E2E acceptance. Merge checkout SHA semantics verified against official GitHub pull_request event documentation.",
+  "source": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request"
+}

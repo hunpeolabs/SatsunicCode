@@ -1,3 +1,7 @@
+import { createRequire as createRuntimeRequire } from "node:module";
+const { artifactDirectory } = createRuntimeRequire(import.meta.url)(
+  "../release/e2e/runtime.cjs",
+);
 import { test, expect, type Page } from "@playwright/test";
 import { initializeApp, deleteApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
@@ -14,14 +18,20 @@ const host = "127.0.0.1:18084";
 if (process.env.FIRESTORE_EMULATOR_HOST !== host)
   throw Error("Dedicated emulator 18084 required");
 const project = "demo-projects-data-v1";
+const emptyProjectId = "demo-projects-data-empty",
+  emptyOrigin = "http://127.0.0.1:5345";
+if (process.env.FEEDCODE_PROJECTS_EMPTY_ORIGIN !== emptyOrigin)
+  throw Error("Dedicated empty demo app 5345 required");
 const app = initializeApp({ projectId: project }, "projects-data-v1");
 const db = getFirestore(app);
 const rules = readFileSync("firestore.rules", "utf8");
-const out = "docs/evidence/ai-builder/projects-data-v1";
+const out = artifactDirectory("docs/evidence/ai-builder/projects-data-v1");
 mkdirSync(out, { recursive: true });
-async function setRules(content: string) {
+async function setRules(content: string, namespace = project) {
+  if (![project, emptyProjectId].includes(namespace))
+    throw Error("Dedicated demo Rules only");
   const r = await fetch(
-    `http://${host}/emulator/v1/projects/${project}:securityRules`,
+    `http://${host}/emulator/v1/projects/${namespace}:securityRules`,
     {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -34,6 +44,7 @@ async function setRules(content: string) {
 }
 test.beforeAll(async () => {
   await setRules(rules);
+  await setRules(rules, emptyProjectId);
   const batch = db.batch();
   for (const locale of ["vi", "en"] as const)
     for (const kind of ["project", "lab"] as const)
@@ -95,19 +106,8 @@ async function setup(page: Page, locale = "en", width = 1280, empty = false) {
     localStorage.setItem("satsuniccode.locale", locale);
     localStorage.setItem("satsuniccode.theme", "dark");
   }, locale);
-  await page.route("**/src/firebase.ts", async (route) => {
-    const r = await route.fetch();
-    let body = await r.text();
-    body = body
-      .replace(
-        '"demo-satsuniccode"',
-        JSON.stringify(empty ? "demo-projects-data-empty" : project),
-      )
-      .replace('"127.0.0.1", 8080', '"127.0.0.1", 18084');
-    await route.fulfill({ response: r, body });
-  });
   await page.route(/https:\/\/.*/, (r) => r.abort());
-  await page.goto("/projects");
+  await page.goto(`${empty ? emptyOrigin : ""}/projects?lang=${locale}`);
 }
 for (const locale of ["vi", "en"])
   for (const width of [1280, 320]) {
@@ -141,7 +141,9 @@ for (const locale of ["vi", "en"])
       await expect(cards.first()).not.toContainText(
         locale === "vi" ? "Chưa tải" : "Could not load",
       );
-      await page.locator("#existing-projects").evaluate(e => e.scrollIntoView({block: "start"}));
+      await page
+        .locator("#existing-projects")
+        .evaluate((e) => e.scrollIntoView({ block: "start" }));
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -161,9 +163,33 @@ for (const locale of ["vi", "en"])
         })
         .click();
       await expect(cards.first().locator(".studio-panel")).toHaveCount(21);
+      const expectedLinks = Array.from(
+        { length: 21 },
+        (_, i) =>
+          `/projects/layout-${String(i + 1).padStart(2, "0")}${locale === "vi" ? "?lang=vi" : ""}`,
+      );
       expect(
-        await cards.first().locator("a").first().getAttribute("href"),
-      ).toContain(`lang=${locale}`);
+        await cards
+          .first()
+          .locator("a")
+          .evaluateAll((es) => es.map((e) => e.getAttribute("href"))),
+      ).toEqual(expectedLinks);
+      await cards.first().locator("a").first().click();
+      await expect(page).toHaveURL(`http://127.0.0.1:5344${expectedLinks[0]}`);
+      const heading = page.getByRole("heading", {
+        level: 1,
+        name: `${locale === "vi" ? "Thực hành" : "Practice"} project 1`,
+        exact: true,
+      });
+      await expect(heading).toBeVisible();
+      await expect(heading).toHaveAttribute("lang", locale);
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await expect(
+        page.locator(".studio-content-view > div.studio-prose"),
+      ).toHaveText("Synthetic local exercise.");
+      await expect(page.locator(".studio-outcome")).toHaveText(
+        "Check a saved result.",
+      );
     });
     test(`${locale} ${width} authoritative empty`, async ({
       page,
@@ -247,11 +273,26 @@ test("switch language while first load is delayed; stale rows never replace new 
   const card = page.locator(".projects-library-card").first();
   await expect(card.locator(".studio-panel")).toHaveCount(20);
   await expect(card.locator(".studio-panel").first()).toContainText("Practice");
+  const expectedLinks = Array.from(
+    { length: 20 },
+    (_, i) => `/projects/layout-${String(i + 1).padStart(2, "0")}`,
+  );
   expect(
-    (
-      await card
-        .locator("a")
-        .evaluateAll((es) => es.map((e) => e.getAttribute("href")))
-    ).every((h) => h?.includes("lang=en")),
-  ).toBe(true);
+    await card
+      .locator("a")
+      .evaluateAll((es) => es.map((e) => e.getAttribute("href"))),
+  ).toEqual(expectedLinks);
+  await card.locator("a").first().click();
+  await expect(page).toHaveURL("http://127.0.0.1:5344/projects/layout-01");
+  const heading = page.getByRole("heading", {
+    level: 1,
+    name: "Practice project 1",
+    exact: true,
+  });
+  await expect(heading).toBeVisible();
+  await expect(heading).toHaveAttribute("lang", "en");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(
+    page.locator(".studio-content-view > div.studio-prose"),
+  ).toHaveText("Synthetic local exercise.");
 });

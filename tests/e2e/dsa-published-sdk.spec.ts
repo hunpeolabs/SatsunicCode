@@ -1,3 +1,5 @@
+import { createRequire as createRuntimeRequire } from "node:module";
+const { assertAllocation, artifactDirectory } = createRuntimeRequire(import.meta.url)("../release/e2e/runtime.cjs");
 /** Actual browser Firebase SDK/Auth/onCall/Firestore demo; provider is explicitly inert. */
 import { test, expect } from '@playwright/test';
 import { createServer, type ViteDevServer } from 'vite';
@@ -13,7 +15,8 @@ import { createHash } from 'node:crypto';
 import { parseDsaPublicArtifact, hashPublicArtifact } from '../../packages/contracts/src/dsa-public';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const runtime=process.env.DSA_PUBLISHED_SDK_RUNTIME;
-if(process.env.DSA_PUBLISHED_SDK_RUN!=='1'||!runtime?.startsWith('/private/tmp/feedcode-dsa-sdk-'))throw Error('Owned SDK emulator allocation required');
+if (process.env.DSA_PUBLISHED_SDK_RUN !== "1") throw Error("OWNED_DEMO_OPT_IN_REQUIRED");
+assertAllocation(runtime, "published");
 const origin='http://127.0.0.1:28614';let server:ViteDevServer,fixture:string;
 test.describe.configure({mode:'serial'});test.use({serviceWorkers:'block'});
 test.beforeAll(async()=>{
@@ -57,7 +60,8 @@ function App(){const user=useSession();return <main className="app dark"><h1>Own
 <button onClick={()=>signOut(auth)}>End owned demo session</button><p data-testid="owner-state">{user?'Authenticated demo owner':'Guest'}</p>
 <Link to="/published/api-en--1">Owned exact version</Link>
 <Routes><Route path="/native-review" element={<NativeReview/>}/><Route path="/practice/:challengeSlug" element={<PublishedRoute kind="challenge" fallback={<p>Legacy fixture fallback</p>}/>}/><Route path="/published/:versionKey" element={<PublishedVersion/>}/></Routes></main>;}
-createRoot(document.getElementById('root')).render(<MemoryRouter initialEntries={[location.search==='?native-review'?'/native-review':'/practice/synthetic-dsa']}><LanguageProvider><ToastProvider><SessionProvider><App/></SessionProvider></ToastProvider></LanguageProvider></MemoryRouter>);
+const ownedQuery=new URLSearchParams(location.search),ownedLocale=ownedQuery.get('lang')==='vi'?'vi':'en';
+createRoot(document.getElementById('root')).render(<MemoryRouter initialEntries={[(ownedQuery.has('native-review')?'/native-review':'/practice/synthetic-dsa')+'?lang='+ownedLocale]}><LanguageProvider><ToastProvider><SessionProvider><App/></SessionProvider></ToastProvider></LanguageProvider></MemoryRouter>);
 `);
  server=await createServer({root:fixture,publicDir:join(root,'apps/web/public'),configFile:false,plugins:[react()],cacheDir:join(fixture,'cache'),
   resolve:{alias:[{find:/^(?:.*\/)?firebase(?:\.ts)?$/,replacement:join(fixture,'firebase.ts')},{find:'react',replacement:join(root,'node_modules/react')},{find:'react-dom',replacement:join(root,'node_modules/react-dom')}]},
@@ -110,7 +114,7 @@ test('published reader, authenticated Run/Submit and trusted progress across act
  expect((await progress.get()).data()).toEqual(verifiedProgress);
  expect((await db.doc(`users/${owner}/submissions/${ids[2]}`).get()).data()?.verdict).toBe('WRONG_ANSWER');
  await db.terminate();
- const evidence=join(root,'docs/evidence/dsa-execution-ui-v1/published-sdk');await mkdir(evidence,{recursive:true});
+ const evidence=artifactDirectory(join(root,'docs/evidence/dsa-execution-ui-v1/published-sdk'));await mkdir(evidence,{recursive:true});
  await writeFile(join(evidence,`${info.project.name}-sdk-timings.json`),JSON.stringify({scope:'LOCAL_SDK_AUTH_FUNCTIONS_FIRESTORE_SYNTHETIC_PROVIDER',unit:'milliseconds',providerLatency:'NOT_MEASURED',sourceExecution:false,timings},null,2)+'\n');
  await page.screenshot({path:join(evidence,`${info.project.name}-wrong-submit.png`),fullPage:true});
  phase='exact-version';await page.getByRole('link',{name:'Owned exact version',exact:true}).click();
@@ -124,7 +128,7 @@ test('published reader, authenticated Run/Submit and trusted progress across act
 test('published Vietnamese mobile workspace wraps expanded text and keeps draft controls usable',async({page},info)=>{
  await page.setViewportSize({width:390,height:844});
  await page.addInitScript(()=>localStorage.setItem('satsuniccode.locale','vi'));
- await page.goto(origin);await expect(page.getByRole('textbox',{name:'Mã của bạn',exact:true})).toBeVisible();
+ await page.goto(origin+'?lang=vi');await expect(page.getByRole('textbox',{name:'Mã của bạn',exact:true})).toBeVisible();
  await page.getByRole('textbox',{name:'Mã của bạn',exact:true}).fill('OWNED VI DRAFT');
  await page.getByRole('button',{name:'Đặt lại mã',exact:true}).click();
  await expect(page.getByRole('button',{name:'Khôi phục mã',exact:true})).toBeEnabled();
@@ -142,7 +146,7 @@ test('published Vietnamese mobile workspace wraps expanded text and keeps draft 
  await page.addStyleTag({content:'.studio-public{font-size:200%}.studio-public button,.studio-public select{font-size:inherit}'});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  const accessibility=await new AxeBuilder({page}).include('.studio-public').withTags(['wcag2a','wcag2aa']).analyze();
- const evidence=join(root,'docs/evidence/dsa-execution-ui-v1/published-sdk');await mkdir(evidence,{recursive:true});
+ const evidence=artifactDirectory(join(root,'docs/evidence/dsa-execution-ui-v1/published-sdk'));await mkdir(evidence,{recursive:true});
  await page.screenshot({path:join(evidence,`${info.project.name}-vi-mobile-expanded.png`),fullPage:true});
  await writeFile(join(evidence,`${info.project.name}-accessibility.json`),JSON.stringify({scope:'LOCAL_PUBLISHED_VI_WORKSPACE_WCAG2A_2AA',violations:accessibility.violations},null,2)+'\n');
  expect(accessibility.violations).toEqual([]);
@@ -155,10 +159,10 @@ test('native JS and TS public workspace renders bilingual examples without execu
  const faults:string[]=[];let creates=0;
  page.on('pageerror',e=>faults.push(e.message));
  page.on('request',r=>{if(/\/createDsa(Run|Submission)V1$/.test(new URL(r.url()).pathname))creates++;});
- const evidence=join(root,'docs/evidence/dsa-execution-ui-v1/published-sdk');
+ const evidence=artifactDirectory(join(root,'docs/evidence/dsa-execution-ui-v1/published-sdk'));
  for(const locale of ['en','vi'] as const){
   await page.addInitScript(locale=>localStorage.setItem('satsuniccode.locale',locale),locale);
-  await page.goto(origin+'?native-review');
+  await page.goto(origin+'?native-review&lang='+locale);
   const workspace=page.locator('.studio-public');
   await expect(workspace.getByRole('heading',{name:artifact.title[locale],exact:true})).toBeVisible();
   const language=workspace.getByRole('combobox',{name:locale==='en'?'Programming language':'Ngôn ngữ lập trình',exact:true});

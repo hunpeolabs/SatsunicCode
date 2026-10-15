@@ -1,3 +1,4 @@
+import { repoViteRoot } from "./fixtures/repo-paths";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -272,17 +273,23 @@ test("isolated emulator account control fits320 and mutually dismisses navigatio
   browserName,
 }, info) => {
   await start(page, 320);
-  await page.evaluate(async (email) => {
-    const fixture = await import(
-      /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
-      )
-    );
-    await fixture.createSyntheticIdentity(email);
-    await fixture.setSyntheticProfile(
-      "Navigation synthetic learner with a long display name",
-    );
-  }, `brand-nav-${info.project.name}-${Date.now()}@example.test`);
+  await page.evaluate(
+    async ({ repoRoot, argument: email }) => {
+      const fixture = await import(
+        /* @vite-ignore */ String(
+          repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
+        )
+      );
+      await fixture.createSyntheticIdentity(email);
+      await fixture.setSyntheticProfile(
+        "Navigation synthetic learner with a long display name",
+      );
+    },
+    {
+      repoRoot: repoViteRoot,
+      argument: `brand-nav-${info.project.name}-${Date.now()}@example.test`,
+    },
+  );
   const account = page.locator(".site-header .account-trigger"),
     trigger = page.locator(".menu-toggle");
   await expect(account).toBeVisible();

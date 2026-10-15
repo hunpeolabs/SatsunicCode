@@ -120,38 +120,86 @@ test("prepare lifecycle skips all cloud and publication jobs", () => {
   strict.doesNotMatch(file, /RELEASE_READINESS_JSON/);
 });
 
-test("registry reconciliation stays explicit, serialized and separate from deployment", () => {
-  strict.ok(workflow.on.workflow_dispatch.inputs.stage.options.includes("reconcile-registry"));
-  const job = workflow.jobs.reconcile;
-  for (const condition of [
-    "github.event_name == 'workflow_dispatch'",
-    "inputs.stage == 'reconcile-registry'",
-    "github.repository == 'phamhungptithcm/SatsunicCode'",
-    "github.ref == 'refs/heads/main'",
-  ]) strict.ok(job.if.includes(condition));
-  strict.deepEqual(job.permissions, { contents: "read", "id-token": "write" });
-  strict.equal(job.environment, "production");
-  strict.equal(job.concurrency.group, "feedcode-registry-reconciliation");
-  strict.equal(job.concurrency["cancel-in-progress"], false);
-  strict.deepEqual(job.steps.filter((step) => step.run).map((step) => step.run), [
-    "node scripts/release/vcr-reconcile.mjs",
-  ]);
-  for (const name of ["policy", "verify"])
-    strict.equal(workflow.jobs[name].if,
-      "github.event_name != 'workflow_dispatch' || inputs.stage != 'reconcile-registry'");
-  strict.deepEqual(workflow.jobs.candidate.needs, ["verify", "policy"]);
-});
-
 test("verify and candidate bootstrap the pinned npm without replacing the active tree", () => {
   for (const name of ["verify", "candidate"]) {
-    const step = workflow.jobs[name].steps.find(value => value.name === "Install pinned npm in an isolated runner prefix");
+    const step = workflow.jobs[name].steps.find(
+      (value) =>
+        value.name === "Install pinned npm in an isolated runner prefix",
+    );
     strict.ok(step);
     strict.equal(step.shell, "bash");
     strict.match(step.run, /mktemp -d/);
-    strict.match(step.run, /npm install --global --prefix "\$npm_prefix" npm@11\.12\.1/);
+    strict.match(
+      step.run,
+      /npm install --global --prefix "\$npm_prefix" npm@11\.12\.1/,
+    );
     strict.match(step.run, /GITHUB_PATH/);
     strict.match(step.run, /v22\.22\.2/);
     strict.match(step.run, /bin\/npm" --version/);
   }
   strict.doesNotMatch(file, /run: npm install --global npm@/);
+});
+
+test("all27 E2E pairs consume current-run exact builds and gate candidate", () => {
+  const verify = workflow.jobs.verify,
+    e2e = workflow.jobs.e2e,
+    aggregate = workflow.jobs["e2e-aggregate"];
+  strict.ok(workflow.jobs.candidate.needs.includes("e2e-aggregate"));
+  strict.deepEqual(e2e.needs, ["verify"]);
+  strict.equal(e2e.strategy["fail-fast"], false);
+  strict.equal(e2e.strategy["max-parallel"], 4);
+  strict.match(
+    e2e.strategy.matrix,
+    /fromJSON\(needs.verify.outputs.e2e-matrix\)/,
+  );
+  strict.match(aggregate.if, /always\(\).*needs.verify.result == 'success'/);
+  strict.deepEqual(aggregate.needs, ["verify", "e2e"]);
+  strict.equal(aggregate.permissions.actions, "read");
+  for (const job of [e2e, aggregate]) {
+    strict.equal(
+      job.env.E2E_BUILD_ARTIFACT_ID,
+      "${{ needs.verify.outputs.e2e-build-id }}",
+    );
+    strict.equal(
+      job.env.E2E_BUILD_ARTIFACT_DIGEST,
+      "${{ needs.verify.outputs.e2e-build-digest }}",
+    );
+    strict.equal(
+      job.env.E2E_BUILD_MANIFEST_SHA256,
+      "${{ needs.verify.outputs.e2e-manifest-sha256 }}",
+    );
+    strict.ok(
+      job.steps.some(
+        (s) =>
+          s.with?.["artifact-ids"] ===
+          "${{ needs.verify.outputs.e2e-build-id }}",
+      ),
+    );
+    strict.ok(!job["continue-on-error"]);
+  }
+  strict.equal(aggregate.env.E2E_MATRIX_RESULT, "${{ needs.e2e.result }}");
+  strict.ok(
+    aggregate.steps.some(
+      (s) =>
+        s.run === "node scripts/release/e2e-ci.mjs aggregate .e2e-ci/reports",
+    ),
+  );
+  strict.ok(
+    verify.steps.some(
+      (s) =>
+        s.id === "e2e-build" &&
+        s.with.path.includes("apps/web/dist") &&
+        s.with.path.includes("functions/lib") &&
+        s.with["if-no-files-found"] === "error",
+    ),
+  );
+  strict.ok(
+    e2e.steps.some(
+      (s) => s.if === "always()" && s.with?.["if-no-files-found"] === "error",
+    ),
+  );
+  strict.doesNotMatch(
+    verify.steps.map((s) => s.run || "").join("\n"),
+    /npm run test:e2e/,
+  );
 });

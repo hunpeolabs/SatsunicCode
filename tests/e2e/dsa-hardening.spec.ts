@@ -1,3 +1,4 @@
+import { repoViteRoot } from "./fixtures/repo-paths";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { initializeApp } from "firebase-admin/app";
@@ -12,16 +13,21 @@ const db = getFirestore(
   ),
 );
 async function identity(page: Page) {
-  return page.evaluate(async (email) => {
-    const path =
-      "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts";
-    await (
-      await import(/* @vite-ignore */ path)
-    ).createSyntheticIdentity(email);
-    const firebasePath = "/src/firebase.ts";
-    return (await import(/* @vite-ignore */ firebasePath)).auth.currentUser
-      .uid as string;
-  }, `dsa-hardening-${crypto.randomUUID()}@example.test`);
+  return page.evaluate(
+    async ({ repoRoot, argument: email }) => {
+      const path = repoRoot + "/tests/e2e/fixtures/emulator-identity.ts";
+      await (
+        await import(/* @vite-ignore */ path)
+      ).createSyntheticIdentity(email);
+      const firebasePath = "/src/firebase.ts";
+      return (await import(/* @vite-ignore */ firebasePath)).auth.currentUser
+        .uid as string;
+    },
+    {
+      repoRoot: repoViteRoot,
+      argument: `dsa-hardening-${crypto.randomUUID()}@example.test`,
+    },
+  );
 }
 async function signOut(page: Page) {
   await page.evaluate(async () => {
@@ -631,16 +637,18 @@ test("learner SDK cannot read another owner's submissions or forge private jobs,
   await page.goto("/practice/contains-duplicate");
   const uid = await identity(page);
   const result = await page.evaluate(
-    async ({ uid, other, requestId }) => {
-      const path =
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/dsa-security.ts";
+    async ({ repoRoot, argument: { uid, other, requestId } }) => {
+      const path = repoRoot + "/tests/e2e/fixtures/dsa-security.ts";
       const { checkDsaPermissions } = await import(/* @vite-ignore */ path);
       return checkDsaPermissions(uid, other, requestId);
     },
     {
-      uid,
-      other: `dsa-no-owner-${crypto.randomUUID()}`,
-      requestId: crypto.randomUUID(),
+      repoRoot: repoViteRoot,
+      argument: {
+        uid,
+        other: `dsa-no-owner-${crypto.randomUUID()}`,
+        requestId: crypto.randomUUID(),
+      },
     },
   );
   expect(result).toEqual(Array(5).fill("permission-denied"));

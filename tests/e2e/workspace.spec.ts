@@ -1,3 +1,4 @@
+import { repoViteRoot } from "./fixtures/repo-paths";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test.beforeEach(async ({ page }) => {
@@ -39,7 +40,9 @@ test("workspace restores independent drafts and exposes real hints/custom input"
   await page.getByLabel("Test case", { exact: true }).selectOption("-1");
   await page.getByRole("textbox", { name: "Test input" }).fill('["invalid"]');
   await page.getByRole("button", { name: "Run", exact: true }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText("32-bit integers");
+  await expect(page.locator(".satsunic-toast-content p")).toContainText(
+    "32-bit integers",
+  );
   await expect(page.locator(".satsunic-toast-content p")).toBeVisible();
   await page.getByRole("tab", { name: "Question", exact: true }).click();
   await page.getByRole("tab", { name: "Question", exact: true }).focus();
@@ -141,16 +144,16 @@ test("emulator-only account sync stores and independently reloads authored draft
   page,
 }) => {
   await page.goto("/practice/contains-duplicate");
-  await page.evaluate(async () => {
+  await page.evaluate(async (repoRoot) => {
     const fixture = await import(
       /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
+        repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
       )
     );
     await fixture.createSyntheticIdentity(
       `workspace-${crypto.randomUUID()}@example.test`,
     );
-  });
+  }, repoViteRoot);
   const sync = page.getByRole("button", { name: "Sync draft", exact: true });
   await expect(
     page
@@ -261,16 +264,16 @@ test("peak-requests local drafts survive refresh and cloud save remains real", a
   page,
 }) => {
   await page.goto("/practice/peak-requests");
-  await page.evaluate(async () => {
+  await page.evaluate(async (repoRoot) => {
     const fixture = await import(
       /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
+        repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
       )
     );
     await fixture.createSyntheticIdentity(
       `workspace-peak-${crypto.randomUUID()}@example.test`,
     );
-  });
+  }, repoViteRoot);
   const code = page.getByRole("textbox", {
     name: "Your source code",
     exact: true,
@@ -278,7 +281,9 @@ test("peak-requests local drafts survive refresh and cloud save remains real", a
   await expect(code).toBeEnabled();
   await code.fill("// authored private snapshot");
   await page.getByRole("button", { name: "Save draft", exact: true }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText("Draft synced.");
+  await expect(page.locator(".satsunic-toast-content p")).toContainText(
+    "Draft synced.",
+  );
   await page.reload();
   await expect(code).toHaveValue("// authored private snapshot");
 });

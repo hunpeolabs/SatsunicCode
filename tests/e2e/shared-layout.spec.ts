@@ -1,3 +1,4 @@
+import { repoViteRoot } from "./fixtures/repo-paths";
 import { test, expect } from "@playwright/test";
 test("shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed", async ({
   page,
@@ -69,16 +70,16 @@ test("account routes preserve workspace drafts, shared counts and separate Studi
     localStorage.setItem("satsuniccode.editor", "textarea");
   });
   await page.goto("/account");
-  await page.evaluate(async () => {
+  await page.evaluate(async (repoRoot) => {
     const fixture = await import(
       /* @vite-ignore */ String(
-        "/@fs/Users/hunpeo97/Desktop/Workspace/Coder/SatsunicCode/tests/e2e/fixtures/emulator-identity.ts",
+        repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
       )
     );
     await fixture.createSyntheticIdentity(
       `pp-draft-${Date.now()}@example.test`,
     );
-  });
+  }, repoViteRoot);
   await expect(
     page.getByRole("button", { name: "Edit profile", exact: true }),
   ).toBeVisible();
