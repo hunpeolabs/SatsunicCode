@@ -1,3 +1,4 @@
+import { classifyFirebaseFailure } from "./cli-error.mjs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { readFile, writeFile, mkdtemp, rm } from "node:fs/promises";
@@ -474,8 +475,8 @@ export async function firebaseDeploy(scope, root) {
         env: firebaseDeployEnvironment(),
       },
     );
-  } catch {
-    throw new Error("FIREBASE_DEPLOY_FAILED_OR_UNKNOWN");
+  } catch (error) {
+    throw new Error(classifyFirebaseFailure(error, scope));
   }
 }
 // Activation requires the independently qualified Vercel receipt/readback adapter.

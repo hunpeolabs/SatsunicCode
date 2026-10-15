@@ -8,7 +8,7 @@ on:
       stage:
         description: Preparation, approved closed-bootstrap proof, or exact bootstrap deployment
         type: choice
-        options: [prepare, qualify-bootstrap, deploy-bootstrap, reconcile-registry]
+        options: [prepare, qualify-bootstrap, deploy-bootstrap, reconcile-registry, verify-components]
         default: prepare
       defer_e2e:
         description: Defer browser E2E only for the externally pinned human-approved candidate
@@ -45,7 +45,7 @@ env:
 
 jobs:
   policy:
-    if: github.event_name != 'workflow_dispatch' || inputs.stage != 'reconcile-registry'
+    if: github.event_name != 'workflow_dispatch' || (inputs.stage != 'reconcile-registry' && inputs.stage != 'verify-components')
     name: Validate release lifecycle policy
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -73,7 +73,7 @@ jobs:
         run: node scripts/release/e2e-deferral.mjs
 
   verify:
-    if: github.event_name != 'workflow_dispatch' || inputs.stage != 'reconcile-registry'
+    if: github.event_name != 'workflow_dispatch' || (inputs.stage != 'reconcile-registry' && inputs.stage != 'verify-components')
     name: Required quality checks
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -579,3 +579,49 @@ jobs:
           path: vcr-reconciliation.json
           if-no-files-found: error
           retention-days: 7
+
+  component-preflight:
+    name: Validate all remaining components without deployment
+    if: github.event_name == 'workflow_dispatch' && inputs.stage == 'verify-components' && github.repository == 'phamhungptithcm/SatsunicCode' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APPROVED_OPERATOR_REVISION: ${{ inputs.approved_revision }}
+      PREFLIGHT_EVIDENCE_DIR: .ai-agent-kit/runtime/remaining-components-preflight
+      RELEASE_STAGE: verify-components
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.22.2"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Verify admin approval and exact immutable artifact before cloud authentication
+        id: input
+        run: node scripts/release/component-preflight.mjs precheck
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          project_id: satsuniccode
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+      - name: Nonpersistent validation of all remaining production components
+        env:
+          COMPONENT_CANDIDATE_DIR: ${{ steps.input.outputs.candidate }}
+        run: node scripts/release/component-preflight.mjs validate
+      - name: Preserve sanitized validation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: remaining-component-preflight-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ env.PREFLIGHT_EVIDENCE_DIR }}
+          if-no-files-found: ignore
+          retention-days: 30
