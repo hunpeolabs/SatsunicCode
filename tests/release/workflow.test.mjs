@@ -141,3 +141,17 @@ test("registry reconciliation stays explicit, serialized and separate from deplo
       "github.event_name != 'workflow_dispatch' || inputs.stage != 'reconcile-registry'");
   strict.deepEqual(workflow.jobs.candidate.needs, ["verify", "policy"]);
 });
+
+test("verify and candidate bootstrap the pinned npm without replacing the active tree", () => {
+  for (const name of ["verify", "candidate"]) {
+    const step = workflow.jobs[name].steps.find(value => value.name === "Install pinned npm in an isolated runner prefix");
+    strict.ok(step);
+    strict.equal(step.shell, "bash");
+    strict.match(step.run, /mktemp -d/);
+    strict.match(step.run, /npm install --global --prefix "\$npm_prefix" npm@11\.12\.1/);
+    strict.match(step.run, /GITHUB_PATH/);
+    strict.match(step.run, /v22\.22\.2/);
+    strict.match(step.run, /bin\/npm" --version/);
+  }
+  strict.doesNotMatch(file, /run: npm install --global npm@/);
+});

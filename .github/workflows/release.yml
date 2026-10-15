@@ -74,7 +74,14 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - run: npm install --global npm@11.12.1
+      - name: Install pinned npm in an isolated runner prefix
+        shell: bash
+        run: |
+          test "$(node --version)" = "v22.22.2"
+          npm_prefix="$(mktemp -d "$RUNNER_TEMP/feedcode-npm-11.12.1.XXXXXX")"
+          npm install --global --prefix "$npm_prefix" npm@11.12.1
+          test "$("$npm_prefix/bin/npm" --version)" = "11.12.1"
+          printf '%s\n' "$npm_prefix/bin" >> "$GITHUB_PATH"
       - run: npm ci
       - name: Release safety and workflow contracts
         run: |
@@ -151,7 +158,14 @@ jobs:
         with:
           node-version: "22.22.2"
           cache: npm
-      - run: npm install --global npm@11.12.1
+      - name: Install pinned npm in an isolated runner prefix
+        shell: bash
+        run: |
+          test "$(node --version)" = "v22.22.2"
+          npm_prefix="$(mktemp -d "$RUNNER_TEMP/feedcode-npm-11.12.1.XXXXXX")"
+          npm install --global --prefix "$npm_prefix" npm@11.12.1
+          test "$("$npm_prefix/bin/npm" --version)" = "11.12.1"
+          printf '%s\n' "$npm_prefix/bin" >> "$GITHUB_PATH"
       - run: npm ci
       - name: Validate authoritative Environment configuration and source contract
         run: node scripts/production-config.mjs check
