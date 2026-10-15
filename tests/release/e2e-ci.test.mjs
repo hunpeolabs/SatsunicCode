@@ -23,10 +23,15 @@ const c = context({
   GITHUB_RUN_ATTEMPT: "2",
 });
 const outputs = {
-    "apps/web/dist/index.html": "1".repeat(64),
+    "apps/web/dist/discovery-shell.json": "1".repeat(64),
     "functions/lib/functions/src/index.js": "2".repeat(64),
   },
-  inputs = { harness: "x", workflow: "y", ciHelper: "z" },
+  inputs = {
+    harness: "x",
+    workflow: "y",
+    ciHelper: "z",
+    discoveryValidator: "validator-v1",
+  },
   versions = { node: "v22.22.2", npm: "11.12.1" };
 const manifest = buildManifest(c, outputs, inputs, versions);
 const makePacket = (
@@ -85,12 +90,21 @@ test("output closure requires both entries and rejects symlinks and changed/unli
       recursive: true,
     });
     assert.throws(() => outputSeal(dir));
-    fs.writeFileSync(path.join(dir, "apps/web/dist/index.html"), "web");
+    fs.writeFileSync(
+      path.join(dir, "apps/web/dist/discovery-shell.json"),
+      "web",
+    );
     fs.writeFileSync(
       path.join(dir, "functions/lib/functions/src/index.js"),
       "fn",
     );
     const seal = outputSeal(dir);
+    fs.writeFileSync(
+      path.join(dir, "apps/web/dist/index.html"),
+      "forbidden static bypass",
+    );
+    assert.throws(() => outputSeal(dir), /DISCOVERY_STATIC_BYPASS/);
+    fs.unlinkSync(path.join(dir, "apps/web/dist/index.html"));
     fs.writeFileSync(path.join(dir, "functions/lib/new.js"), "extra");
     assert.notEqual(canonical(seal), canonical(outputSeal(dir)));
     fs.symlinkSync("/etc/hosts", path.join(dir, "apps/web/dist/link"));
@@ -207,5 +221,16 @@ test("artifact response bound cancels streaming before oversized body is buffere
   assert.equal(
     await boundedResponse(new Response('{"ok":true}')),
     '{"ok":true}',
+  );
+});
+
+test("changed discovery validator cannot reuse a prior build manifest", () => {
+  assert.throws(
+    () =>
+      makePacket(c, "42", "a".repeat(64), outputs, {
+        ...inputs,
+        discoveryValidator: "validator-v2",
+      }),
+    /BUILD_PROVENANCE_MISMATCH/,
   );
 });

@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
+import { verifyDiscoveryArtifact } from "../discovery-build.mjs";
 const require = createRequire(import.meta.url);
 const harness = require("../../tests/release/e2e/evidence.cjs");
 const inventory = require("../../tests/release/e2e/inventory.cjs");
@@ -94,10 +95,12 @@ export function outputSeal(base = root) {
   }
   for (const dir of ["apps/web/dist", "functions/lib"]) walk(dir);
   for (const required of [
-    "apps/web/dist/index.html",
+    "apps/web/dist/discovery-shell.json",
     "functions/lib/functions/src/index.js",
   ])
     if (!result[required]) throw Error("BUILD_ENTRY_MISSING");
+  if (result["apps/web/dist/index.html"])
+    throw Error("DISCOVERY_STATIC_BYPASS");
   return result;
 }
 function inputs() {
@@ -107,6 +110,9 @@ function inputs() {
       fs.readFileSync(path.join(root, ".github/workflows/release.yml")),
     ),
     ciHelper: sha(fs.readFileSync(fileURLToPath(import.meta.url))),
+    discoveryValidator: sha(
+      fs.readFileSync(path.join(root, "scripts/discovery-build.mjs")),
+    ),
   };
 }
 const manifestPath = path.join(root, ".e2e-ci-build.json");
@@ -164,7 +170,8 @@ export function packet(
     inputDigest: sha(canonical(currentInputs)),
   };
 }
-function currentPacket() {
+async function currentPacket() {
+  await verifyDiscoveryArtifact(path.join(root, "apps/web/dist"));
   const manifest = JSON.parse(fs.readFileSync(manifestPath));
   if (sha(canonical(manifest)) !== process.env.E2E_BUILD_MANIFEST_SHA256)
     throw Error("TRUSTED_MANIFEST_HASH_MISMATCH");
@@ -294,6 +301,7 @@ export function verifyPairPackets(
 async function main() {
   const [mode, directory, lane, browser] = process.argv.slice(2);
   if (mode === "seal-build") {
+    await verifyDiscoveryArtifact(path.join(root, "apps/web/dist"));
     const manifest = buildManifest();
     writeExclusive(manifestPath, manifest);
     fs.appendFileSync(
@@ -311,7 +319,7 @@ async function main() {
     return;
   }
   if (!directory) throw Error("REPORT_DIRECTORY_REQUIRED");
-  const p = currentPacket(),
+  const p = await currentPacket(),
     key = runKey(p);
   if (mode === "run") {
     inventory.getLane(lane, browser);
@@ -334,7 +342,7 @@ async function main() {
       ],
       { cwd: root, stdio: "inherit", timeout: 2100000 },
     );
-    if (canonical(currentPacket()) !== canonical(p))
+    if (canonical(await currentPacket()) !== canonical(p))
       throw Error("BUILD_CHANGED_DURING_LANE");
     if (child.error || child.status !== 0) throw Error("REQUIRED_LANE_FAILED");
     return;
@@ -375,7 +383,27 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
 )
-  main().catch(() => {
-    console.error("E2E_CI_PROVENANCE_OR_EXECUTION_FAILED");
+  main().catch((error) => {
+    const codes = new Set([
+      "BUILD_ENTRY_MISSING",
+      "DISCOVERY_STATIC_BYPASS",
+      "DISCOVERY_SHELL_INVALID",
+      "DISCOVERY_ASSETS_MISSING",
+      "DISCOVERY_ROBOTS_DRIFT",
+      "TRUSTED_MANIFEST_HASH_MISMATCH",
+      "BUILD_PROVENANCE_MISMATCH",
+      "PINNED_BUILD_TOOLCHAIN_REQUIRED",
+      "REQUIRED_LANE_FAILED",
+      "MATRIX_NOT_SUCCESSFUL",
+      "BUILD_CHANGED_DURING_LANE",
+    ]);
+    console.error(
+      JSON.stringify({
+        stage: "E2E_CI",
+        code: codes.has(error?.message)
+          ? error.message
+          : "E2E_CI_PROVENANCE_OR_EXECUTION_FAILED",
+      }),
+    );
     process.exitCode = 1;
   });

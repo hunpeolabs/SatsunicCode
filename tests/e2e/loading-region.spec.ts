@@ -1,8 +1,10 @@
-import { webBuildDirectory } from "./fixtures/repo-paths";
+import { repoDirectory, webBuildDirectory } from "./fixtures/repo-paths";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { resolve } from "node:path";
-import { readFile } from "node:fs/promises";
+import { isAbsolute, relative, resolve } from "node:path";
+import { readFile, realpath } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { createDiscoveryHandler } from "../../functions/src/discovery/handler";
 
 const fixture =
   "/@fs" + resolve("tests/e2e/fixtures/loading-region/index.html");
@@ -261,7 +263,7 @@ test("actual route Suspense follows the current language and restores existing p
   await expect(page.locator("#main h1")).toBeVisible();
 });
 
-test("built startup is independently localized while the production entry is held", async ({
+test("built discovery startup is localized while the production entry is held", async ({
   page,
 }, info) => {
   await page.addInitScript(() =>
@@ -271,14 +273,44 @@ test("built startup is independently localized while the production entry is hel
   const hold = new Promise<void>((resolve) => {
     release = resolve;
   });
-  const dist = webBuildDirectory;
+  const dist = await realpath(webBuildDirectory);
+  const shell = JSON.parse(
+    await readFile(resolve(dist, "discovery-shell.json"), "utf8"),
+  );
+  expect(shell.version).toBe(1);
+  expect(createHash("sha256").update(shell.template).digest("hex")).toBe(shell.sha256);
+  const unexpectedStoreRead = async (): Promise<never> => {
+    throw new Error("Unexpected public store access in startup fixture");
+  };
+  const render = createDiscoveryHandler({
+    site: async () => null,
+    publication: unexpectedStoreRead,
+    version: unexpectedStoreRead,
+    company: unexpectedStoreRead,
+    page: unexpectedStoreRead,
+    ids: unexpectedStoreRead,
+  }, () => shell);
+  const startup = await render("GET", "/?lang=vi");
+  expect(startup.status).toBe(200);
+  let entryHeld = false;
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== "http://127.0.0.1:5173") return route.abort();
-    const path = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
-    if (/^assets\/index-.*\.js$/.test(path)) await hold;
+    if (url.pathname === "/") {
+      return route.fulfill({ status: startup.status, headers: startup.headers, body: startup.body });
+    }
+    const path = url.pathname.slice(1);
+    if (/^assets\/index-.*\.js$/.test(path)) {
+      entryHeld = true;
+      await hold;
+    }
     try {
-      const body = await readFile(resolve(dist, path));
+      const asset = await realpath(resolve(dist, path));
+      const inside = relative(dist, asset);
+      if (!inside || inside === ".." || inside.startsWith("../") || isAbsolute(inside)) {
+        return route.abort();
+      }
+      const body = await readFile(asset);
       const contentType = path.endsWith(".js")
         ? "application/javascript"
         : path.endsWith(".css")
@@ -294,8 +326,22 @@ test("built startup is independently localized while the production entry is hel
     }
   });
   try {
-    await page.goto("/", { waitUntil: "commit" });
-    await expect(page.locator("[data-loading-label]")).toHaveText("Đang tải…");
+    await page.goto("/?lang=vi", { waitUntil: "commit" });
+    await expect.poll(() => entryHeld).toBe(true);
+    await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+    await expect(page.locator("#main h1")).toHaveText("Feedcode — Học lập trình theo lộ trình");
+    await expect(page.locator(".primary-nav")).toHaveCount(0);
+    await expect(page.locator("[data-loading-bootstrap]")).toHaveCount(0);
+    // This existing, non-sensitive file would be readable if a double-slash
+    // URL could reset resolve() to an absolute path outside the build.
+    expect(await page.evaluate(async (outside) => {
+      try {
+        await fetch(`${location.origin}/${outside}`);
+        return false;
+      } catch {
+        return true;
+      }
+    }, resolve(repoDirectory, "package.json"))).toBe(true);
     // Firefox screenshot capture can await the held production module; the
     // selected-locale assertion above runs before releasing it on every engine.
     if (info.project.name === "chromium")
@@ -307,6 +353,7 @@ test("built startup is independently localized while the production entry is hel
     release();
   }
   await expect(page.locator("[data-loading-bootstrap]")).toHaveCount(0);
+  await expect(page.locator(".primary-nav")).toBeVisible();
   await expect(page.locator("#main h1")).toBeVisible();
 });
 
