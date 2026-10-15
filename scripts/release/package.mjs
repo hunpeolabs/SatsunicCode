@@ -15,7 +15,6 @@ import { policyDigest } from "./policy.mjs";
 import { validateProfileProgressInventory } from "./profile-progress.mjs";
 import { verifyLabArchive } from "./lab-artifact.mjs";
 import {
-  RUNTIME_CONTRACT,
   validateRuntimeContract,
   BUILD_SERVICE_ACCOUNT,
 } from "./runtime.mjs";
@@ -180,16 +179,16 @@ export async function packageCandidate(
     .flatMap(([id, value]) => {
       const endpoint = value.__endpoint;
       assert(endpoint.platform === "gcfv2", "UNREVIEWED_FUNCTION_PLATFORM");
-      validateRuntimeContract({
+      const runtime = validateRuntimeContract({
         serviceAccount: endpoint.serviceAccountEmail,
         minInstances: endpoint.minInstances,
         maxInstances: endpoint.maxInstances,
         concurrency: endpoint.concurrency,
-      });
+      }, id);
       return (endpoint.region ?? ["us-central1"]).map((region) => ({
         id,
         region,
-        runtime: RUNTIME_CONTRACT,
+        runtime,
         buildServiceAccount: BUILD_SERVICE_ACCOUNT,
       }));
     })

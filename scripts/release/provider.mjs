@@ -265,7 +265,7 @@ export async function verifyFunctions(m, root) {
           f.serviceConfig?.revision,
         "FUNCTION_NOT_ACTIVE",
       );
-      validateRuntimeReadback(f.serviceConfig, expected.runtime);
+      validateRuntimeReadback(f.serviceConfig, expected.runtime, expected.id);
       validateBuildIdentity(expected.buildServiceAccount);
       assert(
         [

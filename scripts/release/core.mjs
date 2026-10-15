@@ -140,7 +140,7 @@ export function validateManifest(m) {
   const names = new Set();
   for (const f of m.functions) {
     if (m.releasePolicyHash) {
-      validateRuntimeContract(f.runtime);
+      validateRuntimeContract(f.runtime, f.id);
       validateBuildIdentity(f.buildServiceAccount);
     }
     assert(
