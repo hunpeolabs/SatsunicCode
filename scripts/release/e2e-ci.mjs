@@ -298,6 +298,49 @@ export function verifyPairPackets(
     )
       throw Error("STALE_OR_WRONG_PAIR_PROVENANCE");
 }
+export function failureCode(error) {
+  const codes = new Set([
+    "BUILD_ENTRY_MISSING",
+    "DISCOVERY_STATIC_BYPASS",
+    "DISCOVERY_SHELL_INVALID",
+    "DISCOVERY_ASSETS_MISSING",
+    "DISCOVERY_ROBOTS_DRIFT",
+    "TRUSTED_MANIFEST_HASH_MISMATCH",
+    "BUILD_PROVENANCE_MISMATCH",
+    "PINNED_BUILD_TOOLCHAIN_REQUIRED",
+    "REQUIRED_LANE_FAILED",
+    "MATRIX_NOT_SUCCESSFUL",
+    "BUILD_CHANGED_DURING_LANE",
+  ]);
+  return codes.has(error?.message)
+    ? error.message
+    : "E2E_CI_PROVENANCE_OR_EXECUTION_FAILED";
+}
+export function writeFailure(directory, lane, browser, error, c = context()) {
+  inventory.getLane(lane, browser);
+  fs.mkdirSync(directory, { recursive: true });
+  writeExclusive(path.join(directory, `${lane}-${browser}-failure.json`), {
+    format: "feedcode-e2e-ci-failure-v1",
+    status: "FAILED_NOT_ACCEPTANCE",
+    context: c,
+    lane,
+    browser,
+    code: failureCode(error),
+    qualification: "NOT_VERIFIED",
+  });
+}
+export function beginAttempt(directory, lane, browser, c = context()) {
+  inventory.getLane(lane, browser);
+  fs.mkdirSync(directory, { recursive: true });
+  writeExclusive(path.join(directory, `${lane}-${browser}-attempt.json`), {
+    format: "feedcode-e2e-ci-attempt-v1",
+    context: c,
+    lane,
+    browser,
+    status: "ATTEMPT_STARTED_NOT_ACCEPTANCE",
+    qualification: "NOT_VERIFIED",
+  });
+}
 async function main() {
   const [mode, directory, lane, browser] = process.argv.slice(2);
   if (mode === "seal-build") {
@@ -319,6 +362,10 @@ async function main() {
     return;
   }
   if (!directory) throw Error("REPORT_DIRECTORY_REQUIRED");
+  if (mode === "begin") {
+    beginAttempt(directory, lane, browser);
+    return;
+  }
   const p = await currentPacket(),
     key = runKey(p);
   if (mode === "run") {
@@ -384,26 +431,16 @@ if (
   import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
 )
   main().catch((error) => {
-    const codes = new Set([
-      "BUILD_ENTRY_MISSING",
-      "DISCOVERY_STATIC_BYPASS",
-      "DISCOVERY_SHELL_INVALID",
-      "DISCOVERY_ASSETS_MISSING",
-      "DISCOVERY_ROBOTS_DRIFT",
-      "TRUSTED_MANIFEST_HASH_MISMATCH",
-      "BUILD_PROVENANCE_MISMATCH",
-      "PINNED_BUILD_TOOLCHAIN_REQUIRED",
-      "REQUIRED_LANE_FAILED",
-      "MATRIX_NOT_SUCCESSFUL",
-      "BUILD_CHANGED_DURING_LANE",
-    ]);
+    const [mode, directory, lane, browser] = process.argv.slice(2);
+    if (["begin", "run"].includes(mode)) {
+      try {
+        writeFailure(directory, lane, browser, error);
+      } catch {
+        /* Preserve prior evidence; no raw errors. */
+      }
+    }
     console.error(
-      JSON.stringify({
-        stage: "E2E_CI",
-        code: codes.has(error?.message)
-          ? error.message
-          : "E2E_CI_PROVENANCE_OR_EXECUTION_FAILED",
-      }),
+      JSON.stringify({ stage: "E2E_CI", code: failureCode(error) }),
     );
     process.exitCode = 1;
   });

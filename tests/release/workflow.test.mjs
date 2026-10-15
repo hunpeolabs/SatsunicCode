@@ -203,3 +203,22 @@ test("all27 E2E pairs consume current-run exact builds and gate candidate", () =
     /npm run test:e2e/,
   );
 });
+
+test("build artifact IDs extract into the validated checkout and early attempts survive failure", () => {
+  for (const name of ["e2e", "e2e-aggregate"]) {
+    const job = workflow.jobs[name];
+    const download = job.steps.find(
+      (s) =>
+        s.with?.["artifact-ids"] === "${{ needs.verify.outputs.e2e-build-id }}",
+    );
+    strict.equal(download.with["merge-multiple"], true);
+    strict.equal(download.with.path, ".");
+  }
+  const steps = workflow.jobs.e2e.steps;
+  const begin = steps.findIndex((s) => s.run?.includes("e2e-ci.mjs begin"));
+  const download = steps.findIndex(
+    (s) =>
+      s.with?.["artifact-ids"] === "${{ needs.verify.outputs.e2e-build-id }}",
+  );
+  strict.ok(begin >= 0 && begin < download);
+});

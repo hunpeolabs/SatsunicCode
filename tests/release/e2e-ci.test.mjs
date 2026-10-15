@@ -5,6 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import {
   boundedResponse,
+  beginAttempt,
+  writeFailure,
   context,
   canonical,
   outputSeal,
@@ -233,4 +235,65 @@ test("changed discovery validator cannot reuse a prior build manifest", () => {
       }),
     /BUILD_PROVENANCE_MISMATCH/,
   );
+});
+
+test("early attempt survives missing build without providing passing evidence", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ci-early-attempt-"));
+  try {
+    beginAttempt(dir, "general", "chromium", c);
+    const record = JSON.parse(
+      fs.readFileSync(path.join(dir, "general-chromium-attempt.json")),
+    );
+    assert.equal(record.status, "ATTEMPT_STARTED_NOT_ACCEPTANCE");
+    assert.equal(record.qualification, "NOT_VERIFIED");
+    assert.equal(record.runId, undefined);
+    assert.throws(() =>
+      verifyPairPackets(dir, makePacket(), [
+        { lane: "general", browser: "chromium" },
+      ]),
+    );
+    assert.throws(() => beginAttempt(dir, "general", "chromium", c));
+    assert.throws(() => beginAttempt(dir, "general", "firefox", c));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("early failures keep fixed-code run-bound evidence without raw error data", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ci-failure-record-"));
+  try {
+    writeFailure(
+      dir,
+      "general",
+      "chromium",
+      Error("private arbitrary path or token"),
+      c,
+    );
+    const raw = fs.readFileSync(
+      path.join(dir, "general-chromium-failure.json"),
+      "utf8",
+    );
+    const failure = JSON.parse(raw);
+    assert.equal(failure.status, "FAILED_NOT_ACCEPTANCE");
+    assert.deepEqual(failure.context, c);
+    assert.equal(failure.code, "E2E_CI_PROVENANCE_OR_EXECUTION_FAILED");
+    assert.ok(!raw.includes("private arbitrary"));
+    assert.equal(failure.counts, undefined);
+    assert.throws(() =>
+      verifyPairPackets(dir, makePacket(), [
+        { lane: "general", browser: "chromium" },
+      ]),
+    );
+    assert.throws(() =>
+      writeFailure(
+        dir,
+        "general",
+        "chromium",
+        Error("REQUIRED_LANE_FAILED"),
+        c,
+      ),
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
