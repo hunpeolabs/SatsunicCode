@@ -1,3 +1,10 @@
+import {
+  hostingRetention,
+  copyRetainedAssets,
+  executeAssetCompatibleRollout,
+  validateRetentionContract,
+  validateRetentionHostingConfig,
+} from "./hosting-retention.mjs";
 import { readFile, writeFile, mkdir, cp, symlink, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +19,6 @@ import {
   evidenceDir,
   saveJson,
   safeCode,
-  runStages,
 } from "./core.mjs";
 import {
   precheck,
@@ -46,7 +52,7 @@ import {
   verifyFunctions,
   verifyIndexes,
   verifyRule,
-  verifyHosting,
+  verifyHostingFiles,
   firebaseDeploy,
 } from "./provider.mjs";
 import { policyDigest, loadPolicy } from "./policy.mjs";
@@ -144,8 +150,9 @@ export function validateCandidateDelta(old, m, policy) {
   return true;
 }
 export function validatePublicIntent(i, ctx, m, policy, now = Date.now()) {
+  validateRetentionContract(ctx.retention, m.payloadHash);
   assert(
-    i?.schemaVersion === 1 &&
+    i?.schemaVersion === 2 &&
       i.kind === "scoped-public-application-intent" &&
       i.project === "satsuniccode" &&
       i.revision === ctx.revision &&
@@ -158,13 +165,15 @@ export function validatePublicIntent(i, ctx, m, policy, now = Date.now()) {
     "PUBLIC_APP_INTENT_BINDING_INVALID",
   );
   assert(
-    canonical(i.components) === canonical(["functions", "hosting"]) &&
+    canonical(i.components) === canonical(["hosting-assets", "functions"]) &&
       canonical(i.activation) === canonical(activation.SCOPED_ACTIVATION) &&
       i.noIamWrites === true &&
       i.noRulesWrites === true &&
       i.noIndexWrites === true &&
       i.noRunnerCalls === true &&
-      i.e2e === "DEFERRED_NOT_PASSED",
+      i.e2e === "DEFERRED_NOT_PASSED" &&
+      ctx.retention?.schemaVersion === 1 &&
+      canonical(i.hostingRetention) === canonical(ctx.retention),
     "PUBLIC_APP_INTENT_SCOPE_INVALID",
   );
   assert(
@@ -361,6 +370,12 @@ async function main() {
   }
   const old = await oldInputs();
   validateCandidateDelta(old.m, m, policy);
+  validateRetentionHostingConfig(
+    JSON.parse(await readFile(path.join(old.root, "firebase.json"))),
+    JSON.parse(await readFile(path.join(root, "firebase.json"))),
+  );
+  const retention = hostingRetention(old.m, m);
+  ctx.retention = retention.contract;
   const parseEnv = (text) =>
     Object.fromEntries(
       text
@@ -391,7 +406,7 @@ async function main() {
     const fresh = await freshPrior(root, m),
       now = Date.now();
     const i = {
-      schemaVersion: 1,
+      schemaVersion: 2,
       kind: "scoped-public-application-intent",
       project: "satsuniccode",
       revision: ctx.revision,
@@ -401,7 +416,8 @@ async function main() {
       policyHash: policyDigest(policy),
       previousHosting: PREVIOUS,
       authority: AUTHORITY,
-      components: ["functions", "hosting"],
+      components: ["hosting-assets", "functions"],
+      hostingRetention: retention.contract,
       activation: activation.SCOPED_ACTIVATION,
       noIamWrites: true,
       noRulesWrites: true,
@@ -494,34 +510,36 @@ async function main() {
         deadline: Date.parse(intent.expiresAt),
       });
     };
-    await runStages(
-      [
-        [
-          "functions",
-          async () => {
-            await deploy("functions");
-            const f = await verifyFunctions(m, root),
-              s = await snapshot(root, m);
-            assert(
-              sha256(canonical(s.invariant)) === intent.invariantDigest,
-              "PUBLIC_APP_POSTDEPLOY_SECURITY_DRIFT",
-            );
-            return f;
-          },
-        ],
-        ["unchanged-rules-and-indexes", () => unchangedRules(root)],
-        [
-          "hosting",
-          async () => {
-            assert(
-              (await currentHosting()) === PREVIOUS,
-              "PUBLIC_APP_HOSTING_CONCURRENT_CHANGE",
-            );
-            await deploy("hosting");
-            return verifyHosting(m, "https://feedcode.me");
-          },
-        ],
-      ],
+    await copyRetainedAssets(old.root, workspace, retention);
+    await executeAssetCompatibleRollout(
+      intent,
+      {
+        currentHosting,
+        deploy,
+        verifyHosting: () =>
+          verifyHostingFiles(
+            retention.files,
+            m.revision,
+            "https://feedcode.me",
+          ),
+        verifyBackendUnchanged: async () => {
+          const unchanged = await snapshot(root, m);
+          assert(
+            unchanged.snapshotDigest === intent.snapshotDigest,
+            "RETENTION_PRE_FUNCTION_BACKEND_DRIFT",
+          );
+        },
+        verifyFunctions: async () => {
+          const f = await verifyFunctions(m, root),
+            s = await snapshot(root, m);
+          assert(
+            sha256(canonical(s.invariant)) === intent.invariantDigest,
+            "PUBLIC_APP_POSTDEPLOY_SECURITY_DRIFT",
+          );
+          return f;
+        },
+        verifyRules: () => unchangedRules(root),
+      },
       state,
       persist,
     );

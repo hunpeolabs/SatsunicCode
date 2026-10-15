@@ -20,7 +20,21 @@ import {
 const policy = JSON.parse(
   await readFile(new URL("../../config/release-policy.json", import.meta.url)),
 );
-const ctx = { revision: "a".repeat(40), runId: 123, runAttempt: 1 };
+const ctx = {
+  revision: "a".repeat(40),
+  runId: 123,
+  runAttempt: 1,
+  retention: {
+    schemaVersion: 1,
+    priorApplicationRevision: APP_REVISION,
+    priorPayloadHash: PAYLOAD,
+    currentPayloadHash: "1".repeat(64),
+    unionSha256: "4".repeat(64),
+    retainedSha256: "5".repeat(64),
+    applicationAssets: 156,
+    retainedAssets: 33,
+  },
+};
 const ids = [
   ...activation.STUDIO_FUNCTIONS,
   ...activation.PROFILE_FUNCTIONS,
@@ -72,7 +86,7 @@ function fixture() {
 }
 function intent(m, now = Date.now()) {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     kind: "scoped-public-application-intent",
     project: "satsuniccode",
     revision: ctx.revision,
@@ -82,7 +96,8 @@ function intent(m, now = Date.now()) {
     policyHash: policyDigest(policy),
     previousHosting: "sites/satsuniccode/versions/0e8c0794535f39b0",
     authority: AUTHORITY,
-    components: ["functions", "hosting"],
+    components: ["hosting-assets", "functions"],
+    hostingRetention: ctx.retention,
     activation: activation.SCOPED_ACTIVATION,
     noIamWrites: true,
     noRulesWrites: true,
@@ -155,6 +170,7 @@ test("fresh scoped intent binds exact candidate, run, scope, authority and deadl
     { payloadHash: "0".repeat(64) },
     { noIamWrites: false },
     { components: ["functions", "hosting", "database"] },
+    { hostingRetention: { ...ctx.retention, retainedAssets: 34 } },
     { activation: { ...activation.SCOPED_ACTIVATION, profileFunctions: [] } },
     { e2e: "PASSED" },
     { expiresAt: new Date(now - 1).toISOString() },

@@ -288,6 +288,13 @@ export function publishedHostingFiles(m) {
   );
 }
 export async function verifyHosting(m, origin = `https://${PROJECT}.web.app`) {
+  return verifyHostingFiles(publishedHostingFiles(m), m.revision, origin);
+}
+export async function verifyHostingFiles(
+  expected,
+  revision,
+  origin = `https://${PROJECT}.web.app`,
+) {
   assert(
     [`https://${PROJECT}.web.app`, "https://feedcode.me"].includes(origin),
     "UNAPPROVED_PUBLIC_HOSTING_ORIGIN",
@@ -297,7 +304,6 @@ export async function verifyHosting(m, origin = `https://${PROJECT}.web.app`) {
     `https://firebasehosting.googleapis.com/v1beta1/${version}/files?pageSize=1000`,
     "files",
   );
-  const expected = publishedHostingFiles(m);
   validateHostingInventory(files, expected);
   for (const row of expected) {
     const file = row.path.slice("hosting/".length);
@@ -305,7 +311,7 @@ export async function verifyHosting(m, origin = `https://${PROJECT}.web.app`) {
       files.some((item) => item.path === `/${file}` || item.path === file),
       "HOSTING_FILE_MISSING",
     );
-    const url = `${origin}/${file.split("/").map(encodeURIComponent).join("/")}?release=${m.revision}`;
+    const url = `${origin}/${file.split("/").map(encodeURIComponent).join("/")}?release=${revision}`;
     const response = await fetch(url, {
       redirect: "error",
       signal: AbortSignal.timeout(30000),
