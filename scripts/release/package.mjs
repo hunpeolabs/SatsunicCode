@@ -51,6 +51,31 @@ export function verifyDsaRuntimeImplementation(
   );
 }
 
+// Gen1 Auth endpoint getters need the exact project during local discovery.
+// Reject ambient cross-project input and restore it even when module loading fails.
+export function compiledFunctionEndpoints(root) {
+  for (const key of ["GCLOUD_PROJECT", "GOOGLE_CLOUD_PROJECT"])
+    assert(
+      !process.env[key] || process.env[key] === PROJECT,
+      "FUNCTION_DISCOVERY_PROJECT_MISMATCH",
+    );
+  const previous = process.env.GCLOUD_PROJECT;
+  process.env.GCLOUD_PROJECT = PROJECT;
+  try {
+    const require = createRequire(path.join(root, "package.json"));
+    const values = require(
+      path.join(root, "functions/lib/functions/src/index.js"),
+    );
+    return Object.entries(values).flatMap(([id, value]) => {
+      const endpoint = value?.__endpoint;
+      return endpoint ? [[id, endpoint]] : [];
+    });
+  } finally {
+    if (previous === undefined) delete process.env.GCLOUD_PROJECT;
+    else process.env.GCLOUD_PROJECT = previous;
+  }
+}
+
 export async function packageCandidate(
   root = process.cwd(),
   output = candidateDir(),
@@ -207,14 +232,8 @@ export async function packageCandidate(
       fnPackage.main === "lib/functions/src/index.js",
     "UNREVIEWED_FUNCTION_BUILD",
   );
-  const require = createRequire(path.join(root, "package.json"));
-  const exports = require(
-    path.join(root, "functions/lib/functions/src/index.js"),
-  );
-  const functions = Object.entries(exports)
-    .filter(([, value]) => value?.__endpoint)
-    .flatMap(([id, value]) => {
-      const endpoint = value.__endpoint;
+  const functions = compiledFunctionEndpoints(root)
+    .flatMap(([id, endpoint]) => {
       const metadata = endpointReleaseMetadata(id, endpoint);
       const runtime = validateRuntimeContract(
         {
