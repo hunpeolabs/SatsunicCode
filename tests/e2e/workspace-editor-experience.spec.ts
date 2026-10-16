@@ -3,7 +3,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const evidence = process.env.EDITOR_EVIDENCE_DIR ?? join(tmpdir(), "dsa-editor-v4");
+const evidence =
+  process.env.EDITOR_EVIDENCE_DIR ?? join(tmpdir(), "dsa-editor-v4");
 const origin = process.env.VISUALIZER_APP_ORIGIN ?? "http://127.0.0.1:28861";
 const source = `function containsDuplicate(a) {
     for (let i = 0; i < a.length; i++) {
@@ -140,7 +141,13 @@ test("JavaScript braces auto-indent and Tab reverses selected indentation", asyn
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");
   await page.keyboard.type("return a;");
+  // Wait for the edited line to render before typing into the next line.
+  // Monaco deliberately defers on-type indentation for untokenized new lines.
+  await expect(page.locator(".view-lines > .view-line").nth(1)).toContainText(
+    "return a;",
+  );
   await page.keyboard.press("Enter");
+  await expect(page.locator(".view-lines > .view-line")).toHaveCount(3);
   await page.keyboard.type("}");
   const formatted = "function containsDuplicate(a) {\n    return a;\n}";
   await expect.poll(() => draft(page)).toBe(formatted);
