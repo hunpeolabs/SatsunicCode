@@ -116,7 +116,7 @@ test("roadmap discovers published DSA without restoring Practice navigation",asy
 test("actual roadmap discovery supports Vietnamese narrow expanded text",async({page},info)=>{
   await page.setViewportSize({width:390,height:844});
   await page.addInitScript(()=>localStorage.setItem('satsuniccode.locale','vi'));
-  await page.goto(origin+'/roadmaps/dsa');
+  await page.goto(origin+'/roadmaps/dsa?lang=vi');
   const section=page.getByTestId('published-dsa-catalog');
   await expect(page.getByRole('heading',{name:'Bài DSA đã xuất bản',exact:true})).toHaveCount(0);
   await expect(section.getByRole('link',{name:/Kiểm thử giả lập/})).toHaveAttribute('href','/published/api-vi--1?lang=vi');

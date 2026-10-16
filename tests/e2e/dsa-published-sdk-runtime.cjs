@@ -7,6 +7,8 @@ const command=process.argv[2],allocation=process.argv[3];
 async function main(){
  if(command==='prepare'){
   const directory=createAllocation('published'),functionsDir=path.join(directory,'functions');fs.mkdirSync(functionsDir);
+  const webEnv=path.join(directory,'web-env');fs.mkdirSync(webEnv,{mode:0o700});
+  fs.writeFileSync(path.join(webEnv,'.env.local'),`VITE_FIREBASE_ENV=emulator\nVITE_FIREBASE_EMULATOR_PROJECT_ID=${projectId}\nVITE_FIREBASE_AUTH_EMULATOR_PORT=28611\nVITE_FIREBASE_FUNCTIONS_EMULATOR_PORT=28612\nVITE_FIREBASE_FIRESTORE_EMULATOR_PORT=28613\nVITE_FIREBASE_STORAGE_EMULATOR_PORT=28618\n`,{flag:'wx',mode:0o600});
   fs.symlinkSync(path.join(repo,'node_modules'),path.join(functionsDir,'node_modules'),'dir');
   const sha=bytes=>createHash('sha256').update(bytes).digest('hex'),sourceHashes={};
   const capture=file=>{const clean=file.split('?')[0];if(clean.startsWith(repo+path.sep)&&!clean.includes('/node_modules/')&&fs.existsSync(clean)&&fs.statSync(clean).isFile())sourceHashes[path.relative(repo,clean)]=sha(fs.readFileSync(clean));};
