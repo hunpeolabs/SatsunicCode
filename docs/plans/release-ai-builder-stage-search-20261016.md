@@ -1,6 +1,6 @@
 # Release regression: restore AI Builder stage-number search
 
-Status: PROPOSED; application edit not performed.
+Status: APPROVED. The user answered “Duyệt đúng bản sửa này” to approval question `call_066439e51eec45288b06ef59217c60b0`. Only the exact one-line application repair below and its validation are authorized by that decision.
 
 ## Evidence and exact impact
 

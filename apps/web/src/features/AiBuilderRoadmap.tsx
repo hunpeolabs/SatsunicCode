@@ -113,7 +113,7 @@ export function BuilderCurriculumView({
   const scrollTop = useRef(0);
   const visible = builderStages
     .filter((s) =>
-      JSON.stringify([s.title, s.outcome, s.pilot.lessons])
+      JSON.stringify([s.n, s.title, s.outcome, s.pilot.lessons])
         .toLocaleLowerCase()
         .includes(query.trim().toLocaleLowerCase()),
     )
