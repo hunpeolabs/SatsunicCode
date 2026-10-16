@@ -28,26 +28,26 @@ test.beforeEach(async ({ page }) => {
     localStorage.setItem("satsuniccode.editor", "textarea");
   });
 });
-async function open(page: Page, code = source, language = "javascript") {
-  await page.goto(`${origin}/practice/contains-duplicate?lang=en`);
+async function open(page: Page, code = source, language = "javascript", locale: "en" | "vi" = "en") {
+  await page.goto(`${origin}/practice/contains-duplicate?lang=${locale}`);
   await page.bringToFront();
   await expect
     .poll(() => page.evaluate(() => document.visibilityState))
     .toBe("visible");
   if ((page.viewportSize()?.width ?? 1440) < 760)
-    await page.getByRole("button", { name: "Code", exact: true }).click();
+    await page.getByRole("button", { name: locale === "en" ? "Code" : "Viết mã", exact: true }).click();
   const decline = page.getByRole("button", {
-    name: "Turn off analytics",
+    name: locale === "en" ? "Turn off analytics" : "Tắt phân tích",
     exact: true,
   });
   if (await decline.isVisible()) await decline.click();
   await page
-    .getByLabel("Programming language", { exact: true })
+    .getByLabel(locale === "en" ? "Programming language" : "Ngôn ngữ lập trình", { exact: true })
     .selectOption(language);
   await page
-    .getByRole("textbox", { name: "Your source code", exact: true })
+    .getByRole("textbox", { name: locale === "en" ? "Your source code" : "Mã của bạn", exact: true })
     .fill(code);
-  await page.getByRole("button", { name: "Open editor", exact: true }).click();
+  await page.getByRole("button", { name: locale === "en" ? "Open editor" : "Bật màu cú pháp", exact: true }).click();
   await expect(page.locator(".monaco-editor .view-lines")).toBeVisible();
   await expect(page.locator(".monaco-editor .view-lines")).toContainText(
     code.split("\n")[0]!,
@@ -463,15 +463,8 @@ test("Vietnamese mobile editor labels fit and keep formatting reversible", async
   page,
 }, info) => {
   await page.setViewportSize({ width: 390, height: 900 });
-  await open(page, "function containsDuplicate(a){return a.length>2;}");
-  await page.goto(`${origin}/practice/contains-duplicate?lang=vi`);
-  await page.getByRole("button", { name: "Viết mã", exact: true }).click();
-  await page
-    .getByLabel("Ngôn ngữ lập trình", { exact: true })
-    .selectOption("javascript");
-  await page
-    .getByRole("button", { name: "Bật màu cú pháp", exact: true })
-    .click();
+  await open(page, "function containsDuplicate(a){return a.length>2;}", "javascript", "vi");
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
   await expect(
     page.getByRole("group", { name: "Công cụ soạn mã" }),
   ).toBeVisible();
