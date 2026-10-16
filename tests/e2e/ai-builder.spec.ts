@@ -583,10 +583,20 @@ test("map zoom, pan, keyboard and filter preserve the return context", async ({
     await page.getByRole("button", { name: "Zoom in", exact: true }).click();
   const world = page.locator(".ab-map-world");
   const position = await world.getAttribute("style");
-  const box = await map.boundingBox();
-  await page.mouse.move(box!.x + 20, box!.y + 120);
+  await map.scrollIntoViewIfNeeded();
+  // Locate an exposed canvas point: zoom controls can scroll the old fixed point offscreen.
+  const point = await map.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    for (let y = Math.max(r.top + 80, 80); y < Math.min(r.bottom - 80, innerHeight - 80); y += 40)
+      for (let x = r.left + 20; x < Math.min(r.right - 20, innerWidth - 20); x += 40) {
+        const hit = document.elementFromPoint(x, y);
+        if (hit && el.contains(hit) && !hit.closest(".canvas-controls")) return { x, y };
+      }
+    throw Error("No exposed map surface for native drag");
+  });
+  await page.mouse.move(point.x, point.y);
   await page.mouse.down();
-  await page.mouse.move(box!.x + 20, box!.y + 60, { steps: 8 });
+  await page.mouse.move(point.x, point.y - 60, { steps: 8 });
   await page.mouse.up();
   await expect(world).not.toHaveAttribute("style", position!);
   await map.focus();

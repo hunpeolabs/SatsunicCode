@@ -4,6 +4,7 @@ for (const width of [1440, 390]) {
   test(`Ask capsule and dialog ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
+    await page.getByRole("button", { name: "Turn off analytics", exact: true }).click();
     const input = page.locator("aside textarea");
     await input.fill("How do I practice arrays?");
     await input.press("Enter");
@@ -47,6 +48,7 @@ for (const width of [1440, 390]) {
 test("dark theme, IME and backdrop drag guard", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("/");
+  await page.getByRole("button", { name: "Turn off analytics", exact: true }).click();
   await page.evaluate(() => (document.body.dataset.theme = "dark"));
   const input = page.locator("aside textarea");
   await input.fill("Draft");
@@ -82,6 +84,7 @@ test("dark theme, IME and backdrop drag guard", async ({ page }) => {
 });
 test("measured HunpeoLabs motion and launcher hint", async ({ page }) => {
   await page.goto("/");
+  await page.getByRole("button", { name: "Turn off analytics", exact: true }).click();
   const input = page.locator("aside textarea");
   await input.fill("Motion");
   await input.press("Enter");

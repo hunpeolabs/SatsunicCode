@@ -4,11 +4,10 @@
   "status": "BLOCKED",
   "dimensions": {
     "requirement_match": {
-      "status": "BLOCKED",
-      "summary": "Exact approved one-line change implemented; unchanged search assertions pass, but complete browser acceptance remains blocked.",
+      "status": "PASSED",
+      "summary": "Both user-requested E2E fixes are verified36/36; scoped app assertions preserved.",
       "evidence_refs": [
-        "REPORT.md",
-        "product-content-review.md"
+        "REPORT.md"
       ]
     },
     "security": {
@@ -28,8 +27,8 @@
       ]
     },
     "failure_paths": {
-      "status": "BLOCKED",
-      "summary": "Loader, empty, recovery, offline, locale, keyboard and text expansion tests pass; two unrelated harness interactions failed.",
+      "status": "PASSED",
+      "summary": "Current complete builder group passes recovery, empty/offline, auth boundary, keyboard/mouse/IME and responsive cases; zero skipped/flaky.",
       "evidence_refs": [
         "REPORT.md",
         "product-content-review.md"
@@ -45,10 +44,9 @@
     },
     "production_readiness": {
       "status": "BLOCKED",
-      "summary": "No current full matrix or qualified successor; no push/deploy in this continuation.",
+      "summary": "Studio application delta awaits separate approval; other CI work remains with acknowledged owner. No full exact-candidate aggregate, qualification or deployed acceptance. No push/deploy.",
       "evidence_refs": [
-        "REPORT.md",
-        "product-content-review.md"
+        "REPORT.md"
       ]
     },
     "trade_offs": {
@@ -63,37 +61,55 @@
   "findings": [
     {
       "id": "stage-number-omitted",
-      "status": "FIXED_ASSERTIONS_VERIFIED",
+      "status": "FIXED_CURRENT_GROUP_VERIFIED",
       "severity": "medium",
       "location": "apps/web/src/features/AiBuilderRoadmap.tsx:115",
       "evidence": "Existing query01 count1/status1/dialog query+zoom checks passed before later drag failure."
     },
     {
       "id": "offscreen-test-drag",
-      "status": "OPEN_CI_OWNER",
+      "status": "FIXED_CURRENT_GROUP_VERIFIED",
       "severity": "medium",
       "location": "tests/e2e/ai-builder.spec.ts:591",
       "evidence": "Trace native mouse coordinates y=-174.203125 to -234.203125; world transform unchanged."
     },
     {
       "id": "assistant-consent-overlay",
-      "status": "OPEN_CI_OWNER",
+      "status": "FIXED_CURRENT_GROUP_VERIFIED",
       "severity": "medium",
       "location": "tests/e2e/assistant-adaptation.spec.ts:4",
       "evidence": "390px click intercepted by Allow analytics button, timeout180s."
     }
   ],
   "residual_risks": [
-    "Browser gate remains failed until CI owner repairs and verifies both harness interactions.",
-    "No new commit-wide CI or provider qualification."
+    "Other Studio/CI blockers belong to CI owner and remain open.",
+    "No new exact-commit GitHubCI or provider qualification."
   ],
   "limitations": [
-    "DEGRADED repository indexes for isolated clone; bounded current source/tests used.",
-    "Manual report; governed runtime CLI unavailable.",
-    "34 passed/2 failed Chromium group, zero skips/flakes; not full production acceptance.",
-    "Real screen-reader/audio acceptance not run."
+    "DEGRADED indexes in isolated clone; bounded actual source/tests used.",
+    "Manual review; runtime reporting CLI unavailable.",
+    "36/36 current Chromium group is not a whole-candidate multi-engine aggregate.",
+    "Real screen-reader audio and production/provider acceptance not run."
   ],
-  "scope": "Exact approved one-line application repair; current group acceptance still blocked",
+  "scope": "Both E2E fixes locally verified; overall production release remains blocked",
   "base_commit": "fa09eeae576a423f2f2043b0aad0deaab3cc3e2b",
-  "source_sha256": "562d5da413c6834dfcc2163734b0e4069116771f81b4f38c06e0572b55f2a9b3"
+  "source_sha256": "562d5da413c6834dfcc2163734b0e4069116771f81b4f38c06e0572b55f2a9b3",
+  "review_cycle": 3,
+  "current_handoff_files": {
+    "tests/e2e/ai-builder.spec.ts": "2edb9365a3e2a5fa786b5fcc487394975dc0829e4094b5c7c076448a93db7218",
+    "tests/e2e/assistant-adaptation.spec.ts": "2c91179c71032d0fc48375aea8e7e5d7d57ec5eeb13aa701e969b2a5f112cea6"
+  },
+  "current_browser_receipt": {
+    "runId": "builder-two-fixes-20261016-1",
+    "inputDigest": "6be756eb5890415a075e6cc1b5dd4959878816d8389cc7582d4f27c486c72491",
+    "counts": {
+      "tests": 36,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "cleanup": "FREE_BIND_VERIFIED",
+    "bundleVerification": "PASSED_CURRENT_SOURCE"
+  }
 }

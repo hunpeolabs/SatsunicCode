@@ -23,3 +23,15 @@ The CI chat contains the user's current instruction “Chưa push hay deploy nh�
 Review cycle1: exact source/security/requirements review, typecheck/unit PASS. Cycle2: full builder browser check exposes two harness failures, scope preserved and handed to CI owner; final review BLOCKED. Main release gates and approved <=USD5 successor prerequisites remain unchanged; no paid calls or financial writes.
 
 Weighted progress: Unavailable (no authoritative weights/runtime ledger). Provider token usage: Unavailable. Actual billed cost: Unavailable. Memory candidates: None.
+
+## Current follow-up: both E2E blockers resolved
+
+User requested continued synchronization and completion of both E2E failures, with notice before any push/deploy. CI chat supplied immutable acknowledged fixes: ai-builder.spec.ts SHA256 `2edb9365a3e2a5fa786b5fcc487394975dc0829e4094b5c7c076448a93db7218`; assistant-adaptation.spec.ts SHA256 `2c91179c71032d0fc48375aea8e7e5d7d57ec5eeb13aa701e969b2a5f112cea6`. Intake verified both exact byte sequences into the owned release clone.
+
+The map test scrolls the surface into view and selects an exposed actual hit point before native mouse drag. The assistant tests exercise the real analytics decline button before unrelated interactions. Original pan/keyboard/reset, responsive, IME and route assertions remain. No forced clicks, synthetic application-state edits, timeout increase, skipped test or assertion relaxation.
+
+Current verification: typecheck PASS; complete general-builder Chromium group **36/36 PASS**, zero failures/skips/flakes, actual test duration194.589s, total owned lane211.397s. Run `builder-two-fixes-20261016-1`; input digest `6be756eb5890415a075e6cc1b5dd4959878816d8389cc7582d4f27c486c72491`. The verifier rehashed current source and retained bundle with `verifyBundle`, PASS. Cleanup `FREE_BIND_VERIFIED`; ownership and ports released to CI chat. Both previous failures remain in historical receipts and are resolved by this current run.
+
+Review cycle3: inspect exact two-file diff against actual viewport pointer handler/consent UI; typecheck and full group plus bundle verification PASS. Product-language gate for the approved stage search now PASS with complete current in-context group. Overall release review remains BLOCKED: Studio draft language-switch regression awaits separate approval in CI chat, Firefox editor and other current CI work remain with that owner, full exact-candidate aggregate/qualification/deployment acceptance are not established. No pipeline patch was silently imported.
+
+No push or deploy occurred. Remote branch remains the previously published fa09eea; local source changes are for review only. User will be informed before any push/deploy. Token usage and actual billed cost remain Unavailable; no paid provider calls. Memory candidates: None.
