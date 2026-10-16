@@ -1,6 +1,6 @@
 # DSA successor for the full production candidate
 
-Status: PROPOSED — no financial write, paid call, runtime activation or deployment is authorized by this document alone.
+Status: APPROVED — the user answered “Duyệt đúng kế hoạch, tối đa thêm 5 USD” in the direct reply to approval question `call_3ad252dbc47446a295e4e54ae10df8ba`. Execution remains subject to every prerequisite and stop condition below; approval is not a qualification receipt.
 
 ## Verified problem
 
@@ -36,6 +36,6 @@ The already-approved release delta explicitly excludes billing/provider-budget i
 
 Stop on source drift, insufficient quota/cost headroom, expired authority, credential-scope failure, unresolved old liability, unknown provider result, failed CI or failed acceptance. Preserve original receipts and held amounts. Before deployment, record the currently live Hosting/rules/function revisions and a verified rollback or safe-off roll-forward plan; do not claim a backend rollback that has not been tested.
 
-## Decision requested
+## Recorded decision
 
-Approve this exact successor scope including at most USD 5 additional liability, or retain the current caps and keep full production release BLOCKED. Approval does not permit bypassing failed tests, resetting daily counters or turning a partial release into a full-production claim.
+The user approved this exact successor scope including at most USD 5 additional liability. Approval does not permit bypassing failed tests, resetting daily counters or turning a partial release into a full-production claim.

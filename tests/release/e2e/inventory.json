@@ -3,16 +3,8 @@
   "lanes": {
     "general": {
       "specs": [
-        "account-settings-refresh.spec.ts",
-        "account-v10.spec.ts",
-        "ai-builder-v3.spec.ts",
-        "ai-builder.spec.ts",
         "analytics.spec.ts",
-        "assistant-adaptation.spec.ts",
-        "assistant-routes.spec.ts",
         "community.spec.ts",
-        "dsa-hardening.spec.ts",
-        "dsa-selector.spec.ts",
         "feedcode-brand.spec.ts",
         "google-one-tap-configured.spec.ts",
         "graph-gestures.spec.ts",
@@ -20,16 +12,10 @@
         "loading-region.spec.ts",
         "mobile-navigation.spec.ts",
         "page-transition.spec.ts",
-        "profile.spec.ts",
-        "progress.spec.ts",
         "recaptcha.spec.ts",
         "shared-layout.spec.ts",
         "sidebar-outside.spec.ts",
-        "studio-hardening.spec.ts",
-        "toast-parity.spec.ts",
-        "workspace-controls.spec.ts",
-        "workspace-session.spec.ts",
-        "workspace.spec.ts"
+        "toast-parity.spec.ts"
       ],
       "browsers": [
         "chromium"
@@ -151,6 +137,48 @@
         "chromium",
         "firefox",
         "webkit"
+      ]
+    },
+    "general-account": {
+      "specs": [
+        "account-settings-refresh.spec.ts",
+        "account-v10.spec.ts",
+        "profile.spec.ts",
+        "progress.spec.ts"
+      ],
+      "browsers": [
+        "chromium"
+      ]
+    },
+    "general-builder": {
+      "specs": [
+        "ai-builder-v3.spec.ts",
+        "ai-builder.spec.ts",
+        "assistant-adaptation.spec.ts",
+        "assistant-routes.spec.ts"
+      ],
+      "browsers": [
+        "chromium"
+      ]
+    },
+    "general-workspace": {
+      "specs": [
+        "dsa-hardening.spec.ts",
+        "dsa-selector.spec.ts",
+        "workspace-controls.spec.ts",
+        "workspace-session.spec.ts",
+        "workspace.spec.ts"
+      ],
+      "browsers": [
+        "chromium"
+      ]
+    },
+    "general-studio": {
+      "specs": [
+        "studio-hardening.spec.ts"
+      ],
+      "browsers": [
+        "chromium"
       ]
     }
   }

@@ -1,5 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+// These layout cases operate beneath the privacy banner on narrow screens.
+// Exercise the actual decline button; analytics.spec.ts owns consent coverage.
+test.beforeEach(async ({ page }) => {
+  await page.addLocatorHandler(page.getByRole("button", { name: /^(Turn off analytics|Tắt phân tích)$/ }), async button => { await button.click(); });
+});
 for (const dark of [false, true])
   for (const width of [1440, 390]) {
     test(`workspace controls ${dark ? "dark" : "light"} ${width}`, async ({
@@ -104,7 +109,7 @@ test("Vietnamese controls preserve labels on narrow screens", async ({
     localStorage.setItem("satsuniccode.locale", "vi");
     localStorage.setItem("satsuniccode.editor", "textarea");
   });
-  await page.goto("/practice/contains-duplicate");
+  await page.goto("/practice/contains-duplicate?lang=vi");
   await page.getByRole("button", { name: "Viết mã", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Chạy", exact: true }).locator("svg"),

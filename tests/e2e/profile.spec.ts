@@ -223,7 +223,7 @@ test("terminal learner activation is clear in both locales and hides futile retr
           page.getByRole("alert").filter({ hasText: message }).first(),
         ).toBeVisible();
         await expect(
-          page.getByRole("button", {
+          page.locator(".learner-notice").getByRole("button", {
             name: locale === "vi" ? "Thử lại" : "Retry",
             exact: true,
           }),
@@ -262,9 +262,9 @@ test("terminal learner activation is clear in both locales and hides futile retr
     });
   await page.route("**/us-central1/getLearnerDashboard", transient);
   await page.goto("/account");
-  await expect(page.getByRole("alert")).toContainText("service is unavailable");
+  await expect(page.locator(".learner-notice[role=alert]")).toContainText("service is unavailable");
   await page.unroute("**/us-central1/getLearnerDashboard", transient);
-  await page.getByRole("button", { name: "Retry", exact: true }).click();
+  await page.locator(".learner-notice").getByRole("button", { name: "Retry", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Edit profile", exact: true }),
   ).toBeVisible();
@@ -441,7 +441,7 @@ test("profile save, validation, cancel, safe text, focus and a second isolated s
   await page.getByLabel("Weekly goal").selectOption("3");
   await page.getByLabel("IANA timezone").fill("Invalid/zone");
   await page.getByRole("button", { name: "Save profile", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("valid IANA timezone");
+  await expect(page.getByRole("dialog").getByRole("alert")).toContainText("valid IANA timezone");
   await page.getByLabel("IANA timezone").fill("America/Chicago");
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole("button", { name: "Save profile", exact: true }).click();
@@ -537,7 +537,7 @@ test("profile lost acknowledgement retries the original command, preserves edits
     .getByLabel("Display name", { exact: true })
     .fill("Acknowledged once");
   await page.getByRole("button", { name: "Save profile", exact: true }).click();
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("alert")).toBeVisible();
   await expect(page.getByLabel("Display name", { exact: true })).toHaveValue(
     "Acknowledged once",
   );
@@ -575,7 +575,7 @@ test("profile lost acknowledgement retries the original command, preserves edits
     );
   });
   await page.getByRole("button", { name: "Save profile", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("another session");
+  await expect(page.getByRole("dialog").getByRole("alert")).toContainText("another session");
   await page.route(
     "**/us-central1/getLearnerProfile",
     (route) =>
@@ -594,7 +594,7 @@ test("profile lost acknowledgement retries the original command, preserves edits
     name: "Load latest, keep my input",
   });
   await latest.click();
-  await expect(page.getByRole("alert")).toContainText("service is unavailable");
+  await expect(page.getByRole("dialog").getByRole("alert")).toContainText("service is unavailable");
   await expect(
     page.getByRole("button", { name: "Save profile", exact: true }),
   ).toBeDisabled();
@@ -820,7 +820,7 @@ test("closing an unconfirmed save explains uncertainty and reload reconciles dur
     .getByLabel("Display name", { exact: true })
     .fill("Unconfirmed but saved");
   await page.getByRole("button", { name: "Save profile", exact: true }).click();
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("alert")).toBeVisible();
   const prompt = page.waitForEvent("dialog");
   const cancel = page
     .getByRole("button", { name: "Close", exact: true })

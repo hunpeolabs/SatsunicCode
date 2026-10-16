@@ -149,6 +149,13 @@ for (const locale of ["vi", "en"])
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       ).toBe(true);
+      // Audit the settled route, after its normal 150ms opacity transition.
+      // A mounted list can become readable before its ancestor finishes fading.
+      await expect.poll(() => page.locator("#existing-projects").evaluate(element => {
+        for (let node: Element | null = element; node; node = node.parentElement)
+          if (Number(getComputedStyle(node).opacity) < 1) return false;
+        return true;
+      })).toBe(true);
       const scan = await new AxeBuilder({ page })
         .include("#existing-projects")
         .analyze();

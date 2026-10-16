@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { localizedPath } from "../../packages/domain/src/discovery/policy";
 import { builderVersion } from "../../packages/domain/src/ai-builder-catalog";
 import { mkdirSync, readFileSync } from "node:fs";
 const out =
@@ -62,7 +63,8 @@ for (const locale of ["vi", "en"] as const)
       const moduleUrl =
         /\/(?:src\/features\/AiBuilderRoadmap\.tsx|assets\/AiBuilderRoadmap-[^/]+\.js)(?:\?.*)?$/;
       await page.route(moduleUrl, (route) => route.abort("failed"));
-      await page.goto("/projects?keep=1");
+      await page.goto(`/projects?keep=1&lang=${locale}`);
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
       await expect(
         page.getByRole("heading", {
           name:
@@ -93,8 +95,9 @@ for (const locale of ["vi", "en"] as const)
       await expect(page.locator(".ab-map")).toBeVisible();
       await expect(page.locator("#existing-projects-title")).toBeVisible();
       await expect(page).toHaveURL(/keep=1/);
-      await page.getByRole("banner").locator('a[href="/"]').click();
-      await expect(page).toHaveURL(/\/$/);
+      const home = localizedPath("/", locale);
+      await page.getByRole("banner").locator(`a[href="${home}"]`).click();
+      await expect(page).toHaveURL((url) => url.pathname + url.search === home);
       await expect(page.locator(".ai-builder")).toHaveCount(0);
       await page.goBack();
       await expect(page.locator(".ab-map")).toBeVisible();
@@ -236,7 +239,8 @@ for (const locale of ["vi", "en"] as const)
           { locale, theme },
         );
         await page.setViewportSize({ width, height: 900 });
-        await page.goto("/projects");
+        await page.goto(`/projects?lang=${locale}`);
+        await expect(page.locator("html")).toHaveAttribute("lang", locale);
         await expect(
           page.getByRole("heading", {
             level: 1,
@@ -245,17 +249,17 @@ for (const locale of ["vi", "en"] as const)
           }),
         ).toBeVisible();
         await expect(
-          page.locator('.site-footer a[href="/projects"]'),
+          page.locator(`.site-footer a[href="${localizedPath("/projects", locale)}"]`),
         ).toHaveAccessibleName("AI Builder");
         if (width === 390) {
           await page.locator(".menu-toggle").click();
           await expect(
-            page.locator('#mobile-nav a[href="/projects"]'),
+            page.locator(`#mobile-nav a[href="${localizedPath("/projects", locale)}"]`),
           ).toHaveAccessibleName("AI Builder");
-          await page.locator('#mobile-nav a[href="/projects"]').click();
+          await page.locator(`#mobile-nav a[href="${localizedPath("/projects", locale)}"]`).click();
         } else
           await expect(
-            page.locator('.primary-nav a[href="/projects"]'),
+            page.locator(`.primary-nav a[href="${localizedPath("/projects", locale)}"]`),
           ).toHaveAccessibleName("AI Builder");
         expect(
           await page.evaluate(

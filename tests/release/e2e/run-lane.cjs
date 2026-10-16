@@ -12,6 +12,7 @@ const {
   ready,
 } = require("./runtime.cjs");
 const { getLane, portabilityIssues } = require("./inventory.cjs");
+const { GENERAL_LANES, snapshotGeneralRuntime, verifyGeneralRuntime } = require("./general-runtime.cjs");
 const {
   hash,
   fixtureProof,
@@ -45,8 +46,8 @@ const portsFor = (name) =>
               ? [28815]
               : name === "projects-data"
                 ? [18084, 18085, 18086, 18087, 5344, 5345]
-                : name === "general"
-                  ? [5173, 9099, 8080, 9000, 9199, 5001, 4400, 4500, 9150]
+                : GENERAL_LANES.includes(name)
+                  ? [5173, 9099, 8080, 9000, 9199, 5001, 4400, 4500, 19150]
                   : [];
 function options(args) {
   const name = args.shift();
@@ -180,6 +181,7 @@ async function runOne(name, browser, { list, reportDir, runId }) {
     const source = JSON.parse(
       fs.readFileSync(path.join(repo, "firebase.json"), "utf8"),
     );
+    if (!projects) receipt.generalRuntimeProof = snapshotGeneralRuntime(repo, allocation, source);
     const cfg = projects
       ? {
           firestore: {
@@ -197,16 +199,17 @@ async function runOne(name, browser, { list, reportDir, runId }) {
       : {
           functions: source.functions.map((f) => ({
             ...f,
-            source: path.join(repo, f.source),
+            source: f.source,
           })),
           firestore: {
-            rules: path.join(repo, "firestore.rules"),
-            indexes: path.join(repo, "firestore.indexes.json"),
+            rules: "firestore.rules",
+            indexes: "firestore.indexes.json",
           },
-          database: { rules: path.join(repo, "database.rules.json") },
-          storage: { rules: path.join(repo, "storage.rules") },
+          database: { rules: "database.rules.json" },
+          storage: { rules: "storage.rules" },
           emulators: {
             ...source.emulators,
+            firestore: { ...source.emulators.firestore, websocketPort: 19150 },
             ui: { enabled: false },
             hub: { host: "127.0.0.1", port: 4400 },
             logging: { host: "127.0.0.1", port: 4500 },
@@ -246,6 +249,13 @@ async function runOne(name, browser, { list, reportDir, runId }) {
       },
       { process: p },
     );
+    if (!projects)
+      await ready(async () => {
+        const response = await fetch('http://127.0.0.1:5001/demo-satsuniccode/us-central1/getLearnerDashboard', {
+          method:'POST', headers:{'content-type':'application/json'}, body:'{"data":{}}', signal:AbortSignal.timeout(3000),
+        });
+        return response.status === 401 && (await response.json()).error?.status === 'UNAUTHENTICATED';
+      }, {process:p});
     if (!projects)
       await phase("seed", () =>
         command(node, [path.join(repo, "scripts/seed.mjs")], "seed"),
@@ -370,11 +380,19 @@ async function runOne(name, browser, { list, reportDir, runId }) {
               { process: web },
             );
           });
-      } else if (name === "general") {
+      } else if (GENERAL_LANES.includes(name)) {
         env.GCLOUD_PROJECT = "demo-satsuniccode";
         env.FIRESTORE_EMULATOR_HOST = "127.0.0.1:8080";
         env.FIREBASE_AUTH_EMULATOR_HOST = "127.0.0.1:9099";
-        if (!list) await phase("startup", () => appRuntime(false));
+        if (!list) {
+          await phase("startup", () => appRuntime(false));
+          if (name === "general-studio") {
+            await phase("studio-seed", async () => {
+              await command(node, [path.join(repo, "scripts/studio-phase2-fixture.mjs")], "studio-staff-seed");
+              await command(node, [path.join(__dirname, "seed-general-studio.cjs")], "studio-project-seed");
+            });
+          }
+        }
       }
     });
     env.FEEDCODE_E2E_DISCOVERY = "1";
@@ -414,6 +432,10 @@ async function runOne(name, browser, { list, reportDir, runId }) {
     }
     process.removeListener("SIGINT", onSignal);
     process.removeListener("SIGTERM", onSignal);
+    if (receipt.generalRuntimeProof) {
+      try { verifyGeneralRuntime(allocation, receipt.generalRuntimeProof); }
+      catch (e) { receipt.status = 'FAILED'; receipt.sourceError = e.message; }
+    }
     if (receipt.builtWebDigest) {
       try {
         receipt.endBuiltWebDigest = sealDigest(builtWebSeal());
@@ -439,6 +461,13 @@ async function runOne(name, browser, { list, reportDir, runId }) {
     receipt.evidenceDirectory = `${name}-${browser}${list ? "-discovery" : ""}-evidence`;
     const bundle = path.join(reportDir, receipt.evidenceDirectory);
     fs.mkdirSync(bundle);
+    if (receipt.generalRuntimeProof) {
+      for (const relative of Object.keys(receipt.generalRuntimeProof.files)) {
+        const output = path.join(bundle, 'general-runtime-build', relative);
+        fs.mkdirSync(path.dirname(output), {recursive:true});
+        fs.copyFileSync(path.join(allocation,relative), output);
+      }
+    }
     for (const entry of fs.readdirSync(allocation, { withFileTypes: true })) {
       // Never export source snapshots/seed users: only test output and input hashes.
       if (

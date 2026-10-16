@@ -5,12 +5,12 @@ Scope: `FEEDCODE-CI-E2E-ISOLATION-v1`. No provider qualification, production ide
 Use installed pinned Node22.22.2, npm11.12.1, Java21 and Playwright1.63.0. CI must install Chromium, Firefox and WebKit with OS dependencies using its approved dependency lane; this harness does not install tools. Supported hosts: Linux/macOS POSIX. Windows fails explicitly.
 
 ```sh
-node --test tests/release/e2e/contracts.test.cjs
+node --test tests/release/e2e/*.test.cjs
 node tests/release/e2e/inventory.cjs --matrix
 node tests/release/e2e/inventory.cjs --preflight
 ```
 
-`--matrix` emits every required lane/browser (38 specs, 11 lanes, 27 lane/browser entries at implementation). A new spec, duplicate assignment, missing discovery or unsupported CDP engine fails validation. General remains Chromium as in the existing CI contract. AI native runs in Firefox so its Firefox-only case executes instead of silently skipping. The eight specialized UI lanes explicitly cover all three engines; native CDP observers are Chromium only. This is not a claim that all general application tests run in three engines.
+`--matrix` emits every required lane/browser (40 specs, 17 lanes, 37 lane/browser entries). A new spec, duplicate assignment, missing discovery or unsupported CDP engine fails validation. General remains Chromium, split into five disjoint groups (account, builder, workspace, Studio, and remaining shell tests) with all original specs retained and the unchanged ten-minute process deadline. AI native runs in Firefox so its Firefox-only case executes instead of silently skipping. The eight specialized UI lanes explicitly cover all three engines; native CDP observers are Chromium only. This is not a claim that all general application tests run in three engines.
 
 CI should run every emitted entry on an isolated runner (or serialize on one runner) with a new shared report-directory per workflow attempt. Merge artifacts without overwriting receipt filenames. Example single entry:
 
@@ -35,7 +35,7 @@ Before non-discovery execution the orchestrator verifies fixed lane ports are fr
 - Studio: corresponding28711–18, exact `demo-editorial-ui`, fresh demo roles, synthetic manifests/pins only in copied source. No preseeded content/published pairs.
 - Rights rendering owns28614 without backend.
 - Projects data: Firestore18084, hub18085, logging18086, websocket18087, web5344/5345 (seeded/empty); demo-only Rules changes and44 synthetic publications seeded by the suite. Both web apps use actual supported Firebase emulator environment inputs; no served-module text rewriting.
-- General: existing demo-satsuniccode, web5173/Auth9099/Firestore8080/Database9000/Storage9199/Functions5001, hub4400/log4500/websocket9150. Existing guarded seed executes once in a fresh emulator process. Coordinator owns developer-specific browser import/output path adapters.
+- General: existing demo-satsuniccode, web5173/Auth9099/Firestore8080/Database9000/Storage9199/Functions5001, hub4400/log4500/websocket19150. Existing guarded seed executes once in a fresh emulator process. Coordinator owns developer-specific browser import/output path adapters.
 
 The preflight surfaces remaining nonportable paths or obsolete Projects adapters; no filesystem aliases, source rewriting, silent exclusions or disabled assertions are used to hide them. Full Linux execution remains a required downstream gate.
 
@@ -44,3 +44,7 @@ Input seals include actual test/harness/app/backend/runner/content sources and r
 Dedicated fixture receipts bind initial/final actual compiled fixture/handlers, bootstrap index and package hashes to the captured backend manifest; the compiled bundle must match it and remain unchanged. Artifact bundles retain fixture-proof.json, backend/app input manifests and the exact isolated compiled fixture/bootstrap/package bytes in fixture-build/. The aggregate rehashes those actual copied bytes. These server/test bundles must never be published as frontend assets. The aggregate verifies these exact bindings separately from the CI-owned shared-build provenance packet described in ci-intake-contract.md.
 
 Outputs are copied into `<lane>-<browser>-evidence` under the report-directory: input hashes, Playwright JSON, logs, trace/test artifacts. New DSA screenshots/timing files use the marked allocation rather than overwriting historical evidence. Never upload credentials, full emulator exports, seed identities or entire temporary allocations. Freshness, readback, qualification and production release gates stay with their owners.
+
+General groups copy the actual compiled Functions package and Rules into their owned allocation with config-relative paths. The Functions callable must return its expected unauthenticated error before seeding or browser tests start; a running emulator hub alone is insufficient. Snapshot files are hashed before/after and retained in the evidence bundle for revalidation. Only the CI-installed dependency directory is linked; env/secret files are excluded.
+
+The general-studio group additionally seeds the existing guarded synthetic staff fixture and one parser-validated project template in its fresh owned demo emulator. The template write is create-only; project, loopback endpoints and allocation ownership are checked before initialization. These seed sources and the local sign-in page are included in the input seal. CI executes every `*.test.cjs` harness contract after compiling the backend, including the fixture guards.

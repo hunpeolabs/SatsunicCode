@@ -112,7 +112,7 @@ test("malformed and failed reads show no false metrics, recover without reload",
     route.fulfill({ json: { data: {} } }),
   );
   await page.reload();
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(page.locator(".learner-notice[role=alert]")).toContainText(
     "Your data could not be loaded",
   );
   await expect(
@@ -121,7 +121,7 @@ test("malformed and failed reads show no false metrics, recover without reload",
   await expect(page.locator(".learner-stats")).toHaveCount(0);
   await expect(page.getByText(/Retry the same update/)).toHaveCount(0);
   await page.unroute("**/us-central1/getLearnerDashboard");
-  await page.getByRole("button", { name: "Retry", exact: true }).click();
+  await page.locator(".learner-notice").getByRole("button", { name: "Retry", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Edit profile", exact: true }),
   ).toBeVisible();
@@ -152,7 +152,7 @@ test("in-flight focus bursts make one read; denied refresh removes private profi
   });
   await expect.poll(() => calls).toBe(1);
   release();
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(page.locator(".learner-notice[role=alert]")).toContainText(
     "This account cannot access this data.",
   );
   await expect(page.getByText("INTERNAL DO NOT DISPLAY")).toHaveCount(0);
@@ -161,7 +161,7 @@ test("in-flight focus bursts make one read; denied refresh removes private profi
     page.getByRole("button", { name: "Edit profile", exact: true }),
   ).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: "Retry", exact: true }),
+    page.locator(".learner-notice").getByRole("button", { name: "Retry", exact: true }),
   ).toHaveCount(0);
   expect(calls).toBe(1);
 });
@@ -182,14 +182,14 @@ test("slow read ends in retry state after deadline, late data cannot overwrite r
   );
   const started = Date.now();
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(page.locator(".learner-notice[role=alert]")).toContainText(
     "Loading is taking longer than expected.",
     { timeout: 20000 },
   );
   expect(Date.now() - started).toBeLessThan(19000);
-  await expect(page.getByRole("alert")).toContainText("previously loaded data");
-  await page.getByRole("button", { name: "Retry", exact: true }).click();
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.locator(".learner-notice[role=alert]")).toContainText("previously loaded data");
+  await page.locator(".learner-notice").getByRole("button", { name: "Retry", exact: true }).click();
+  await expect(page.locator(".learner-notice[role=alert]")).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Edit profile", exact: true }),
   ).toBeVisible();
@@ -217,13 +217,13 @@ test("saved list offline refresh keeps confirmed list; retry and empty state are
   ).toBeVisible();
   await context.setOffline(true);
   await page.getByRole("button", { name: "Refresh list", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("You’re offline");
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(page.locator(".learner-notice[role=alert]")).toContainText("You’re offline");
+  await expect(page.locator(".learner-notice[role=alert]")).toContainText(
     "may be incomplete or out of date",
   );
   await context.setOffline(false);
-  await page.getByRole("button", { name: "Retry", exact: true }).click();
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await page.locator(".learner-notice").getByRole("button", { name: "Retry", exact: true }).click();
+  await expect(page.locator(".learner-notice[role=alert]")).toHaveCount(0);
   await page
     .getByLabel("Find saved problems", { exact: true })
     .fill("no-match");
@@ -286,7 +286,7 @@ test("partial progress service failure preserves available sections without a pa
   await expect(page.locator(".learner-overview")).toBeVisible();
   await expect(page.getByText("Quick access", { exact: true })).toHaveCount(0);
   await page.unroute("**/us-central1/getLearningProgress");
-  await page.getByRole("button", { name: "Retry", exact: true }).click();
+  await page.locator(".learner-notice").getByRole("button", { name: "Retry", exact: true }).click();
   await expect(page.getByText("Quick access", { exact: true })).toBeVisible();
   for (const route of [
     "/account",
@@ -350,10 +350,10 @@ test("saved pagination keeps 50 confirmed rows through offline failure and appen
   await expect(page.locator(".account-data-row")).toHaveCount(50);
   await context.setOffline(true);
   await page.getByRole("button", { name: "Load more", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("You’re offline");
+  await expect(page.locator(".learner-notice[role=alert]")).toContainText("You’re offline");
   await expect(page.locator(".account-data-row")).toHaveCount(50);
   await context.setOffline(false);
-  await page.getByRole("button", { name: "Retry", exact: true }).click();
+  await page.locator(".learner-notice").getByRole("button", { name: "Retry", exact: true }).click();
   await expect(page.locator(".account-data-row")).toHaveCount(55);
   await expect(
     page.getByRole("button", { name: "Load more", exact: true }),

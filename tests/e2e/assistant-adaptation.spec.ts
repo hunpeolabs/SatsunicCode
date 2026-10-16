@@ -22,7 +22,7 @@ for (const width of [1440, 390]) {
     await expect(dialog).toHaveCount(0);
     await expect(input).toHaveValue("How do I practice arrays?");
     await expect(input).toBeFocused();
-    await page.locator("aside button[type=button]").click();
+    await page.getByRole("button", { name: "Hide Ask Feedcode", exact: true }).click();
     const launcher = page.getByRole("button", {
       name: /Open Ask Feedcode|Mở Ask Feedcode/,
     });
@@ -94,7 +94,7 @@ test("measured HunpeoLabs motion and launcher hint", async ({ page }) => {
   ).toBe(true);
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
-  await page.locator("aside button[type=button]").click();
+  await page.getByRole("button", { name: "Hide Ask Feedcode", exact: true }).click();
   await expect(page.locator("[data-emerging]")).toBeVisible();
   const launcher = page.getByRole("button", {
     name: /Open Ask Feedcode|Mở Ask Feedcode/,

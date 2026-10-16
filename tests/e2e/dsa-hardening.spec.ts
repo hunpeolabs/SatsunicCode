@@ -68,6 +68,10 @@ test.beforeEach(async ({ page }) => {
       localStorage.setItem("satsuniccode.locale", "en");
     localStorage.setItem("satsuniccode.editor", "textarea");
   });
+  // Exercise the real privacy choice before unrelated workspace controls.
+  // Consent behavior itself is covered by the separate analytics suite.
+  await page.goto("/");
+  await page.getByRole("button", { name: "Turn off analytics", exact: true }).click();
 });
 test("public catalog preserves valid pages and hides malformed or mismatched records", async ({
   page,
@@ -103,36 +107,28 @@ test("public catalog preserves valid pages and hides malformed or mismatched rec
       }),
     ).toBeVisible();
     await expect(
-      catalog.getByRole("link", {
-        name: new RegExp(`DSA catalog ${prefix} item 19`),
-      }),
+      catalog.getByText(`DSA catalog ${prefix} item 19`, { exact: true }),
     ).toBeVisible();
     await expect(
-      catalog.getByRole("link", {
-        name: new RegExp(`DSA catalog ${prefix} item 1 `),
-      }),
+      catalog.getByText(`DSA catalog ${prefix} item 1`, { exact: true }),
     ).toHaveCount(0);
     await expect(
-      catalog.getByRole("link", {
-        name: new RegExp(`DSA catalog ${prefix} item 20`),
-      }),
+      catalog.getByText(`DSA catalog ${prefix} item 20`, { exact: true }),
     ).toHaveCount(0);
     await catalog
       .getByRole("button", { name: "Show more", exact: true })
       .click();
     await expect(
-      catalog.getByRole("link", {
-        name: new RegExp(`DSA catalog ${prefix} item 20`),
-      }),
+      catalog.getByText(`DSA catalog ${prefix} item 20`, { exact: true }),
     ).toBeVisible();
     await expect(
-      catalog.getByRole("link", {
-        name: new RegExp(`DSA catalog ${prefix} item 21`),
-      }),
+      catalog.getByText(`DSA catalog ${prefix} item 21`, { exact: true }),
     ).toBeVisible();
     await expect(
       catalog.getByRole("button", { name: "Retry", exact: true }),
     ).toHaveCount(0);
+    // Practice titles remain visible metadata, without navigation actions.
+    await expect(catalog.locator('a[href^="/practice"]')).toHaveCount(0);
     await page.screenshot({
       path: "docs/evidence/dsa-hardening-v1-catalog-invalid.png",
       fullPage: true,
@@ -373,7 +369,8 @@ test("published DSA editor pins revisions and separates local drafts across vers
     localStorage.setItem("satsuniccode.locale", "vi");
     localStorage.setItem("satsuniccode.theme", "dark");
   });
-  await page.reload();
+  await page.goto(`/published/${id}--2?lang=vi`);
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
   await expect(
     page.getByRole("textbox", { name: "Mã của bạn", exact: true }),
   ).toBeVisible();
@@ -496,7 +493,7 @@ test("Monaco oversized paste is visibly rejected and draft stays equal to the ed
   await expect(page.locator(".monaco-editor")).toBeVisible({ timeout: 30000 });
   await page.locator(".monaco-editor").click();
   await page.keyboard.press("ControlOrMeta+A");
-  await page.locator(".monaco-editor textarea").evaluate((element) => {
+  await page.locator(".monaco-editor").getByRole("textbox", { name: "Source code editor", exact: true }).evaluate((element) => {
     const data = new DataTransfer();
     data.setData("text/plain", "x".repeat(100001));
     element.dispatchEvent(
@@ -551,7 +548,7 @@ test("Monaco restores its model when draft recovery capacity rejects an edit", a
         updatedAt: 1,
       });
   });
-  await page.locator(".monaco-editor textarea").focus();
+  await page.locator(".monaco-editor").getByRole("textbox", { name: "Source code editor", exact: true }).focus();
   await page.keyboard.press("ControlOrMeta+A");
   await page.keyboard.insertText("rejected edit");
   await expect(page.locator(".monaco-editor .view-lines")).toContainText(

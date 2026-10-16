@@ -76,11 +76,15 @@ test("actual app Firebase initialization and direct published URL refresh preser
     try{await expect(page.getByRole("button",{name:"Run",exact:true})).toBeEnabled({timeout:500});break;}
     catch{if(attempt===2)throw new Error('DEMO_CAPABILITY_NOT_FRESH_AFTER_MANUAL_REFRESH');}
   }
-  await page.getByRole("button",{name:"Run",exact:true}).click();
+  // Use native keyboard activation: WebKit's pointer scroll/stability checks
+  // can consume the fixture's one-second capability after the enabled assertion.
+  // The app still enforces expiry and the two create requests are checked below.
+  await page.getByRole("button",{name:"Run",exact:true}).press("Enter");
   await page.getByRole("button",{name:"Check result",exact:true}).click();
   await expect(page.getByRole("status").filter({hasText:"Example passed"})).toBeVisible();
   await page.getByRole("button",{name:"Check availability",exact:true}).click();
-  await page.getByRole("button",{name:"Submit",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Submit",exact:true})).toBeEnabled({timeout:500});
+  await page.getByRole("button",{name:"Submit",exact:true}).press("Enter");
   await page.getByRole("button",{name:"Check result",exact:true}).click();
   await expect(page.getByRole("status").filter({hasText:"Submission accepted"})).toBeVisible();
   expect((await new AxeBuilder({page}).include('.dsa-execution-panel').withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);

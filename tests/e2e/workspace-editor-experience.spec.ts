@@ -53,6 +53,12 @@ async function open(page: Page, code = source, language = "javascript") {
     code.split("\n")[0]!,
   );
 }
+async function editorShortcut(page: Page, key: "A" | "Z") {
+  // Monaco uses the browser user agent, while Playwright ControlOrMeta uses
+  // the runner OS. Linux WebKit can report Macintosh, so bind to Monaco's rule.
+  const modifier = await page.evaluate(() => navigator.userAgent.includes("Macintosh") ? "Meta" : "Control");
+  await page.keyboard.press(`${modifier}+${key}`);
+}
 async function draft(page: Page) {
   return page.evaluate(() => {
     const key = Object.keys(sessionStorage).find(
@@ -86,7 +92,7 @@ test("rich editor colors, formatting and undo", async ({ page }) => {
   await page.getByRole("button", { name: "Format code", exact: true }).click();
   await expect.poll(() => draft(page)).toContain("\n");
   expect(formatterRequests.length).toBeGreaterThan(0);
-  await page.keyboard.press("ControlOrMeta+Z");
+  await editorShortcut(page, "Z");
   await expect.poll(() => draft(page)).toBe(unformatted);
 });
 test("Python Enter and selection indentation preserve source and undo", async ({
@@ -98,7 +104,7 @@ test("Python Enter and selection indentation preserve source and undo", async ({
     exact: true,
   });
   await editor.focus();
-  await page.keyboard.press("ControlOrMeta+A");
+  await editorShortcut(page, "A");
   await page.keyboard.insertText("def solve(a):");
   await expect.poll(() => draft(page)).toBe("def solve(a):");
   await page.keyboard.press("Enter");
@@ -137,7 +143,7 @@ test("JavaScript braces auto-indent and Tab reverses selected indentation", asyn
     exact: true,
   });
   await editor.focus();
-  await page.keyboard.press("ControlOrMeta+A");
+  await editorShortcut(page, "A");
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");
   await page.keyboard.type("return a;");
@@ -151,7 +157,7 @@ test("JavaScript braces auto-indent and Tab reverses selected indentation", asyn
   await page.keyboard.type("}");
   const formatted = "function containsDuplicate(a) {\n    return a;\n}";
   await expect.poll(() => draft(page)).toBe(formatted);
-  await page.keyboard.press("ControlOrMeta+A");
+  await editorShortcut(page, "A");
   await page.keyboard.press("Tab");
   await expect
     .poll(() => draft(page))
@@ -184,7 +190,7 @@ test("typing and paint measurements", async ({ page }, info) => {
       exact: true,
     });
     await editor.focus();
-    await page.keyboard.press("ControlOrMeta+A");
+    await editorShortcut(page, "A");
     await page.keyboard.press("ArrowLeft");
     await page.keyboard.insertText("// ");
     await page.evaluate(() => {
@@ -362,7 +368,7 @@ test("formatter errors and cancelled results preserve current edits", async ({
   });
   await page.getByRole("button", { name: "Format code", exact: true }).click();
   await expect.poll(() => !!release).toBe(true);
-  await page.keyboard.press("ControlOrMeta+A");
+  await editorShortcut(page, "A");
   await page.keyboard.insertText(
     "function containsDuplicate(a) { return true; }",
   );
@@ -389,7 +395,7 @@ test("large source and clipboard paste guard preserve the draft", async ({
     exact: true,
   });
   await editor.focus();
-  await page.keyboard.press("ControlOrMeta+A");
+  await editorShortcut(page, "A");
   const elapsed = syntheticPasteSupported
     ? await editor.evaluate((el, value) => {
         const start = performance.now(),
@@ -472,7 +478,7 @@ test("Vietnamese mobile editor labels fit and keep formatting reversible", async
   const original = await draft(page);
   await page.getByRole("button", { name: "Định dạng", exact: true }).click();
   await expect.poll(() => draft(page)).toContain("\n");
-  await page.keyboard.press("ControlOrMeta+Z");
+  await editorShortcut(page, "Z");
   await expect.poll(() => draft(page)).toBe(original);
   const toolbar = await page.locator(".workspace-code-tools").boundingBox();
   expect(toolbar!.x + toolbar!.width).toBeLessThanOrEqual(390);

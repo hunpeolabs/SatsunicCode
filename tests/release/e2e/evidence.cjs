@@ -3,6 +3,7 @@ const fs = require("node:fs"),
   crypto = require("node:crypto");
 const { repo, assertAllocation } = require("./runtime.cjs");
 const { inventory, validateInventory } = require("./inventory.cjs");
+const { GENERAL_LANES, verifyGeneralRuntime } = require("./general-runtime.cjs");
 const {
   verifyPublishedWebEnv,
   assertBytes: assertPublishedWebEnvBytes,
@@ -79,6 +80,9 @@ function inputSeal() {
     "storage.rules",
     "database.rules.json",
     "apps/web/index.html",
+    "apps/web/studio-test.html",
+    "scripts/seed.mjs",
+    "scripts/studio-phase2-fixture.mjs",
     "apps/web/vite.config.ts",
     "docs/evidence/first-production-release/dsa-editorial-execution-v2/manifest.json",
     "docs/evidence/first-production-release/editorial-operator-preflight.json",
@@ -225,6 +229,11 @@ function verifyBundle(directory, lane, browser, seal, r, expectedRunId) {
     throw Error("WRONG_LANE_RECEIPT");
   const evidence = path.join(directory, r.evidenceDirectory);
   const bytes = (name) => fs.readFileSync(path.join(evidence, name));
+  if (GENERAL_LANES.includes(lane)) {
+    if (JSON.stringify(JSON.parse(bytes('general-runtime-proof.json'))) !== JSON.stringify(r.generalRuntimeProof))
+      throw Error('GENERAL_RUNTIME_PROOF_MISMATCH');
+    verifyGeneralRuntime(path.join(evidence, 'general-runtime-build'), r.generalRuntimeProof);
+  }
   if (
     ["visualizer", "editor"].includes(lane) &&
     (sealDigest(JSON.parse(bytes("built-web-seal.json"))) !==

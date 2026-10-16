@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "task_id": "release-all-20261016-successor-preflight",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "BLOCKED",
+      "summary": "Reviewed release harness checkpoint only; full production request remains incomplete.",
+      "evidence_refs": [
+        "REPORT.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Bounded scoped review: demo project and exact loopback/allocation checks, create-only synthetic seed, excluded env files, no production identity or quota mutations.",
+      "evidence_refs": [
+        "REPORT.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "TypeScript and 553 release/harness contracts pass. Explicit 37-pair inventory preserves all 40 specs.",
+      "evidence_refs": [
+        "REPORT.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "BLOCKED",
+      "summary": "Negative contracts and scoped cleanup pass; Studio mobile navigation failed and remaining exact-source browser matrix is incomplete.",
+      "evidence_refs": [
+        "REPORT.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Actual Functions callable readiness, snapshot byte revalidation, failed receipt retention and owned cleanup inspected and exercised.",
+      "evidence_refs": [
+        "REPORT.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "BLOCKED",
+      "summary": "Current CI, qualified successor, quota headroom, rollback and deployment/readback acceptance remain outstanding.",
+      "evidence_refs": [
+        "REPORT.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Local engine results are separate from Linux exact-commit CI and provider qualification; historical failures are retained.",
+      "evidence_refs": [
+        "REPORT.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "stage-number-search",
+      "severity": "medium",
+      "status": "OPEN_PENDING_SCOPE_APPROVAL",
+      "location": "apps/web/src/features/AiBuilderRoadmap.tsx:115",
+      "evidence": "Existing E2E query 01 yields zero stages; proposed one-line fix awaiting approval."
+    },
+    {
+      "id": "studio-mobile-test",
+      "severity": "medium",
+      "status": "OPEN",
+      "location": "tests/e2e/studio-hardening.spec.ts:215",
+      "evidence": "Owned Studio snapshot8 first test times out targeting old always-visible mobile navigation; cleanup verified."
+    },
+    {
+      "id": "harness-ci-coverage",
+      "severity": "medium",
+      "status": "FIXED",
+      "location": ".github/workflows/release.yml:134",
+      "evidence": "Run all harness test files after compilation; local full suite 553/553."
+    }
+  ],
+  "residual_risks": [
+    "Assistant/workspace selector changes still need browser verification.",
+    "Source-equivalence observations do not renew expired provider qualification.",
+    "Current daily quota observation cannot accommodate both approved Run and Submit."
+  ],
+  "limitations": [
+    "DEGRADED repository intelligence.",
+    "Manual review only: governed runtime CLI unavailable.",
+    "No exact-source aggregate or production deployment success.",
+    "Provider token usage and actual billed cost unavailable."
+  ],
+  "review_kind": "manual-final-checkpoint",
+  "reviewed_base_commit": "f8e520fa898093f09bc5c55b30065634a0878a57",
+  "reviewed_files_sha256": {
+    ".github/workflows/release.yml": "d9de34588fa17a9ac12ada05a5edf94f05fd6ba4aa5699d7eb64343d96b4c3a2",
+    "docs/plans/release-all-dsa-successor-20261016.md": "78614b3899b42681f3b64efbd6008877f04499c6e1696c063d83586669ddd0c9",
+    "docs/plans/release-ai-builder-stage-search-20261016.md": "06467f5a66487f152c43244dc4eae161428a5d52430d7ecef9dec63fd19ba118",
+    "scripts/release/e2e-ci.mjs": "6dcfb48ef964ea16519871754c14c90dccb45559a4051f7ec1039b3192c73535",
+    "tests/e2e/account-settings-refresh.spec.ts": "86f60018d6d434dd6c7dd95e435d0860934f6a6d1fc27ef114502ba711543963",
+    "tests/e2e/ai-builder.spec.ts": "3e87c63fc52df964de4c29d27882a3123d8b08b1809be9b24de90e1af65e4ca2",
+    "tests/e2e/assistant-adaptation.spec.ts": "59c665cdf3fba99df83ea94afbafb6b8d048eb2ec34930880df31aa5f0f2f204",
+    "tests/e2e/dsa-authored-workspace.spec.ts": "97f2c1afa624201bd394ddedc475683f37b407dc7e61af42cc30023db3f50082",
+    "tests/e2e/dsa-hardening.spec.ts": "596936c48092e616366153d198b4313b8686704c276c8589596965ca52e9e982",
+    "tests/e2e/dsa-real-app.spec.ts": "5190a5bea2adbea351656a6809c8f7e2cb784477abca6b34376333aab4b52c65",
+    "tests/e2e/dsa-rights-render.spec.ts": "d7ef49376568cc3cb8dfc4c6d00cc30c39d1f1a18fc8bcfc889646eebb6cc99c",
+    "tests/e2e/profile.spec.ts": "d88eba56c0bf8f7db32e50db59a4b27b4747c70b054291f7e21c2d5d54c23fd6",
+    "tests/e2e/projects-data.spec.ts": "de923c1ec1b14dd37e77bb3abe7c0e501d9a4a3a37d18fcff443cf8cee65f500",
+    "tests/e2e/workspace-controls.spec.ts": "93563460b9c745ff8bef37e2af98b68623bb22c9eef8fd4a3c4c3aa98aa16d40",
+    "tests/e2e/workspace-editor-experience.spec.ts": "b233bb187f7423342ecdbe74d9833e9a15b511ff827e8a10d9cd0fcb66400d2e",
+    "tests/release/e2e-ci.test.mjs": "4d9ac195e9eb886d1b9e828e7b1812947c58f9d057d4459f5bee85d9a2eda91f",
+    "tests/release/e2e/README.md": "160fc1895550c0c3e1a226ec117f614ccf644e1347403298c1add29cf8b2b51f",
+    "tests/release/e2e/evidence.cjs": "d4102da80c07c76b9bbce7b1c7a5e29d632aa341757518d63a1df1d8ff5ddc90",
+    "tests/release/e2e/inventory.json": "4d04364938ad7c9ab3aa8cc5809e10db313c717fac14f0033d2df3bd3f28bfd8",
+    "tests/release/e2e/run-lane.cjs": "6d839c2e89c771739fde7e10b9e3a7d84cedbacd20600f21b23282f84788d7db",
+    "tests/release/e2e/general-runtime.cjs": "dce9378bd1361617cee9f030c9f6269cc3e2a54a8c6a535495c11a9f47690dee",
+    "tests/release/e2e/general-runtime.test.cjs": "92b31424b01c0c01a430679ba7de001668eb883bfb1d3a454c168a9506ee155f",
+    "tests/release/e2e/seed-general-studio.cjs": "fb438d2c43ed21a3f75d6ef135ee34d477f172574c7c4a474ccb3871506e77a4",
+    "tests/release/e2e/seed-general-studio.test.cjs": "f3baac457420fc8ee1e391337233c9dd533b71905f88f7bfc62a73e2febae5d8"
+  }
+}

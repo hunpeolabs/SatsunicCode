@@ -30,7 +30,7 @@ import React from'react';import{createRoot}from'react-dom/client';import{MemoryR
 import ContentView from ${JSON.stringify('/@fs'+join(root,'apps/web/src/studio/ContentView.tsx'))};import{LanguageProvider}from ${JSON.stringify('/@fs'+join(root,'apps/web/src/i18n.tsx'))};
 import ${JSON.stringify('/@fs'+join(root,'apps/web/src/styles.css'))};import ${JSON.stringify('/@fs'+join(root,'apps/web/src/studio/studio.css'))};
 const locale=new URLSearchParams(location.search).get('locale')??'en',previews=${JSON.stringify(previews)};localStorage.setItem('satsuniccode.locale',locale);document.body.dataset.theme='dark';
-createRoot(document.getElementById('root')).render(<MemoryRouter><LanguageProvider><main className="app dark"><section className="narrow studio-public"><ContentView input={previews[locale]}/></section></main></LanguageProvider></MemoryRouter>);
+createRoot(document.getElementById('root')).render(<MemoryRouter initialEntries={['/?lang='+locale]}><LanguageProvider><main className="app dark"><section className="narrow studio-public"><ContentView input={previews[locale]}/></section></main></LanguageProvider></MemoryRouter>);
 `);
  server=await createServer({root:fixture,configFile:false,plugins:[react()],cacheDir:join(fixture,'cache'),server:{host:'127.0.0.1',port,strictPort:true,fs:{strict:true,allow:[fixture,join(root,'apps/web/src'),join(root,'packages'),join(root,'node_modules')]}}});await server.listen();
  await writeFile(join(evidence,'generated-coverage.json'),JSON.stringify({manifestSha256:wanted,recordsChecked:900,localeCounts:{en:450,vi:450},rights:expected,recordSourceUnchanged:true,scope:'SHARED_CONTENTVIEW_PREVIEW_PROJECTION_NOT_MODERN_DSA_ROUTE'},null,2)+'\n');
@@ -38,7 +38,7 @@ createRoot(document.getElementById('root')).render(<MemoryRouter><LanguageProvid
 test.afterAll(async()=>{await server?.close();if(fixture)await rm(fixture,{recursive:true,force:true});});
 for(const locale of ['en','vi'] as const)for(const width of [1280,390])test(`public rights ${locale} ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});const faults:string[]=[];page.on('pageerror',e=>faults.push(e.message));
- await page.goto(origin+'?locale='+locale);const summary=page.getByText(locale==='en'?'Source & rights':'Nguồn & quyền sử dụng',{exact:true});await summary.focus();await page.keyboard.press('Enter');
+ await page.goto(origin+'?locale='+locale);await expect(page.locator('html')).toHaveAttribute('lang',locale);const summary=page.getByText(locale==='en'?'Source & rights':'Nguồn & quyền sử dụng',{exact:true});await summary.focus();await page.keyboard.press('Enter');
  await expect(page.getByText(expected[locale],{exact:true})).toBeVisible();
  const content=await page.locator('.studio-content-view').innerText();expect(content).not.toMatch(/content\/original|\.ts\b|Independently authored|Nguồn:|Source:/);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

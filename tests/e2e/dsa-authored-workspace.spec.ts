@@ -1,6 +1,6 @@
 import { test, expect, type Request } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { createServer, isFileLoadingAllowed, type ViteDevServer } from "vite";
+import { build, createServer, isFileLoadingAllowed, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
 import { mkdtemp, rm, writeFile, realpath, lstat, readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -38,6 +38,7 @@ const INERT_PROBE_BYTES = "inert-dsa-permission-fixture\n";
 const CODICON_HASH = "9d25513c861704be650eacef8c4588aceabdc8b668857747b5e42b299e926918";
 let deniedFixture: string | undefined;
 let fontPath = "";
+let workerBuildProof: { entry: string; sourceHash: string; outputs: Record<string, string> }[] = [];
 let probes: { name: string; file: string; path: string }[] = [];
 type NormalNetwork = {
   window: number; total: number; counts: number[]; documents: number[];
@@ -149,9 +150,44 @@ test.beforeAll(async () => {
     }
     await writeFile(join(fixture, "index.html"), '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolated DSA review</title></head><body><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>');
     await writeFile(join(fixture, "main.tsx"), harnessEntry());
+    // Use the actual pinned workers, bundled as in a production build. Serving
+    // their raw dev import graphs multiplies requests on every worker restart.
+    // Keep the real CodeEditor module available for the exact fault injection.
+    const workerAliases: { find: RegExp; replacement: string }[] = [];
+    workerBuildProof = [];
+    for (const [name, entry] of [
+      ["editor", "monaco-editor/esm/vs/editor/editor.worker"],
+      ["typescript", "monaco-editor/esm/vs/language/typescript/ts.worker"],
+    ]) {
+      const source = requireFromRepository.resolve(`${entry}.js`);
+      const outDir = join(fixture, "monaco-workers", name!);
+      const previousNodeEnv = process.env.NODE_ENV;
+      let result: Awaited<ReturnType<typeof build>>;
+      try {
+        result = await build({
+          configFile: false, envDir: false, logLevel: "error", root: repository,
+          build: { outDir, emptyOutDir: false, minify: false, sourcemap: false,
+            lib: { entry: source, formats: ["es"], fileName: () => "worker.js" } },
+        });
+      } finally {
+        // Vite build supplies NODE_ENV=production when unset. The surrounding
+        // fixture still needs genuine development-mode module fault injection.
+        if (previousNodeEnv === undefined) delete process.env.NODE_ENV;
+        else process.env.NODE_ENV = previousNodeEnv;
+      }
+      if ("on" in result) throw new Error("UNEXPECTED_WORKER_BUILD_WATCHER");
+      const outputs: Record<string, string> = {};
+      for (const bundle of Array.isArray(result) ? result : [result])
+        for (const output of bundle.output)
+          outputs[output.fileName] = createHash("sha256").update(await readFile(join(outDir, output.fileName))).digest("hex");
+      if (!outputs["worker.js"]) throw new Error("MONACO_WORKER_BUILD_MISSING");
+      workerBuildProof.push({ entry: `${entry}.js`, sourceHash: createHash("sha256").update(await readFile(source)).digest("hex"), outputs });
+      workerAliases.push({ find: new RegExp(`^${entry!.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=\\?|$)`), replacement: join(outDir, "worker.js") });
+    }
     server = await createServer({
       configFile: false, envFile: false, root: fixture, cacheDir: join(fixture, ".vite-cache"), plugins: [react()],
-      resolve: { alias: { react: dirname(requireFromRepository.resolve("react/package.json")), "react-dom": dirname(requireFromRepository.resolve("react-dom/package.json")) } },
+      optimizeDeps: { entries: [join(fixture, "main.tsx"), resolve(repository, "apps/web/src/features/CodeEditor.tsx")] },
+      resolve: { alias: [...workerAliases, { find: "react", replacement: dirname(requireFromRepository.resolve("react/package.json")) }, { find: "react-dom", replacement: dirname(requireFromRepository.resolve("react-dom/package.json")) }] },
       server: { host: "127.0.0.1", port, strictPort: true, fs: {
         strict: true,
         allow: [fixture, ...["apps/web/src", "apps/web/node_modules", "content/original", "content/reference", "packages/domain/src", "node_modules"].map(path => resolve(repository, path)), fontPath],
@@ -294,7 +330,7 @@ test("loads registered algorithm and native content through the actual default l
   await page.getByRole("combobox", { name: "Fixture problem" }).selectOption({ label: cache.slug });
   await expect(workspace.getByRole("heading", { name: cache.title.en, exact: true })).toBeVisible();
   expect(count(nativeModule)).toBe(1);
-  await expect(workspace).toContainText("dsa-434-v1");
+  await expect(workspace).toContainText(cache.revision);
   expect(await workspace.locator("pre").first().textContent()).toBe(cache.entrypoint.signature);
   await expect(workspace.getByRole("heading", { name: "Class to implement", exact: true })).toBeVisible();
   await expect(workspace).toContainText("Unpublished draft · Review preview");
@@ -468,8 +504,11 @@ test("rejects oversized paste and keeps the accepted buffer in the editor fallba
   await source(page).evaluate(element => {
     const textarea = element as HTMLTextAreaElement;
     textarea.setSelectionRange(textarea.value.length, textarea.value.length);
-    const clipboard = new DataTransfer(); clipboard.setData("text/plain", "x".repeat(100001));
-    textarea.dispatchEvent(new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: clipboard }));
+    // Firefox strips data from synthetic ClipboardEvents. Supply an explicit
+    // inert event payload to test the real capture guard, not the OS clipboard.
+    const event = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(event, "clipboardData", { value: { getData: (type: string) => type === "text/plain" ? "x".repeat(100001) : "" } });
+    textarea.dispatchEvent(event);
   });
   await expect(source(page)).toHaveValue("accepted code");
   await expect(page.getByRole("alert")).toContainText("oversized edit was not applied");
@@ -717,6 +756,7 @@ test("records a disclosed 200% CSS zoom proxy with narrow VI reader/code reflow"
 test("mounts actual local Monaco and preserves accepted edits through locale/language/reload/fallback", async ({ context, page }) => {
   test.setTimeout(120000);
   const network = normalNetwork!;
+  await test.info().attach("actual-local-monaco-worker-build", { body: JSON.stringify(workerBuildProof), contentType: "application/json" });
   checkProbeConfig();
   await test.info().attach("declared-owned-inert-permission-probes", {
     body: JSON.stringify({ window: 0, data: INERT_PROBE_BYTES, probes: probes.map(probe => ({ name: probe.name, exactFile: probe.file, exactPath: probe.path, expectedHits: 1, expectedStatus: 403 })) }, null, 2), contentType: "application/json",
@@ -777,7 +817,10 @@ test("mounts actual local Monaco and preserves accepted edits through locale/lan
     // Observe actual browser-native selection; never set model/selection via JS.
     await expect.poll(() => input.evaluate(element => {
       const editContext = (element as HTMLElement & { editContext?: { readonly text: string; readonly selectionStart: number; readonly selectionEnd: number } }).editContext;
-      return editContext ? { text: editContext.text, start: editContext.selectionStart, end: editContext.selectionEnd } : null;
+      if (editContext) return { text: editContext.text, start: editContext.selectionStart, end: editContext.selectionEnd };
+      return element instanceof HTMLTextAreaElement
+        ? { text: element.value, start: element.selectionStart, end: element.selectionEnd }
+        : null;
     })).toEqual({ text: expectedPrevious, start: 0, end: expectedPrevious.length });
   }
   await focusMountedEditor("Source code editor");
@@ -793,12 +836,20 @@ test("mounts actual local Monaco and preserves accepted edits through locale/lan
   await page.keyboard.insertText(javascriptMarker);
   await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? "null")?.source, javascriptKey)).toBe(javascriptMarker);
   await expect.poll(() => page.workers().length, { timeout: 30000 }).toBeGreaterThan(0);
-  expect(page.workers().every(worker => {
-    const url = new URL(worker.url());
-    return (url.protocol === "http:" || url.protocol === "blob:") && url.origin === origin;
-  })).toBe(true);
+  // Firefox can announce a worker before its protocol URL is populated.
+  // Read the live worker's own location and require every current worker to
+  // resolve locally; an empty/closed worker never counts as verified.
+  let workerLocations: (string | null)[] = [];
+  await expect.poll(async () => {
+    workerLocations = await Promise.all(page.workers().map(worker => worker.evaluate(() => self.location.href).catch(() => null)));
+    return workerLocations.length > 0 && workerLocations.every(location => {
+      if (!location) return false;
+      const url = new URL(location);
+      return (url.protocol === "http:" || url.protocol === "blob:") && url.origin === origin;
+    });
+  }).toBe(true);
   await test.info().attach("normal-monaco-local-worker-proxy", {
-    body: JSON.stringify({ actualCodeEditorRequested: true, mountedMonaco: true, liveWorkerCount: page.workers().length, allWorkerOriginsLocal: true, requestedLocalWorkerPaths: requestedPaths.filter(path => /monaco.*worker|worker.*monaco|editor\.worker|ts\.worker/i.test(path)), candidateProgramEvaluated: false }, null, 2), contentType: "application/json",
+    body: JSON.stringify({ actualCodeEditorRequested: true, mountedMonaco: true, liveWorkerCount: workerLocations.length, allWorkerOriginsLocal: true, requestedLocalWorkerPaths: requestedPaths.filter(path => /monaco.*worker|worker.*monaco|editor\.worker|ts\.worker/i.test(path)), candidateProgramEvaluated: false }, null, 2), contentType: "application/json",
   });
   await page.getByRole("combobox", { name: "Programming language", exact: true }).selectOption("python");
   await expect(page.locator(".monaco-editor")).toContainText(pythonMarker + " edited");

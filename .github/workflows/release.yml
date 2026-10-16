@@ -131,7 +131,7 @@ jobs:
       - name: Validate complete portable E2E inventory and contracts
         run: |
           node tests/release/e2e/inventory.cjs --preflight
-          node --test tests/release/e2e/contracts.test.cjs
+          node --test tests/release/e2e/*.test.cjs
       - id: e2e-matrix
         run: echo "matrix=$(node scripts/release/e2e-ci.mjs matrix)" >> "$GITHUB_OUTPUT"
       - id: e2e-seal
