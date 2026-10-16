@@ -25,8 +25,9 @@ import type { VerifiedVercelCleanup } from "../../functions/src/execution/vercel
 import { createVercelRecoveryLoader } from "../../functions/src/execution/vercel-recovery-store";
 import { createVercelQualificationBudget } from "../../functions/src/execution/vercel-qualification-budget";
 import { loadPinnedVercelSdk } from "../../functions/src/execution/vercel-sdk";
-import { runVercelQualificationSmoke,qualificationSmokePurpose } from "../../functions/src/execution/vercel-qualification-entry";
-import { vercelRunnerProfileSchema } from "../../functions/src/execution/vercel-identity";
+import { runVercelQualificationFixture,runVercelQualificationSmoke,qualificationSmokePurpose } from "../../functions/src/execution/vercel-qualification-entry";
+import { vercelRunnerProfileHash as importProfileHash,vercelRunnerProfileSchema } from "../../functions/src/execution/vercel-identity";
+import {qualificationFixtureManifest,resolveQualificationFixture,qualificationFixturePurpose} from '../../functions/src/execution/vercel-qualification-fixtures';
 const at = Date.UTC(2026, 9, 13, 12), owner = "api-synthetic-owner", sha = (c = "a") => c.repeat(64);
 afterEach(()=>vi.restoreAllMocks());
 const artifact = parseDsaPublicArtifact({ slug: "synthetic-dsa", revision: "dsa-001-v1", interface: "json-solve-v1",
@@ -165,15 +166,16 @@ async function dispatched(f = fixture(), input = request()) {
   await f.controller.dispatch(permit); return { f, input, prepared, permit };
 }
 describe("internal DSA API; synthetic ports only; never learner or provider execution", () => {
-  it.runIf(Boolean(process.env.DSA_VERCEL_SDK_CANDIDATE)).each([{foreign:false},{foreign:true},{foreign:false,startStatus:403},{foreign:false,startStatus:200},{foreign:false,startStatus:500}])("operator qualification uses genuine reserve/consume/phase gates; metadata/START %j",async({foreign,startStatus})=>{
+  it.runIf(Boolean(process.env.DSA_VERCEL_SDK_CANDIDATE)).each([{foreign:false},{foreign:true},{foreign:false,startStatus:403},{foreign:false,startStatus:200},{foreign:false,startStatus:500}].flatMap(row=>[1,2,4].map(vcpus=>({...row,vcpus,rootFailure:undefined as string|undefined}))).concat(["NORMAL","LOG_ERROR","LOG_OVERSIZE","LOG_DEADLINE","LOG_MALFORMED","FOREIGN"].map(rootFailure=>({foreign:false,startStatus:undefined,vcpus:2,rootFailure}))))("operator qualification uses genuine reserve/consume/phase gates; metadata/START %j",async({foreign,startStatus,vcpus,rootFailure})=>{
+    const wholeVm=vcpus!==1;
     const f=fixture(true),target={provider:"vercel-sandbox" as const,firebaseProject:"satsuniccode" as const,teamId:"team_synthetic",projectId:"prj_synthetic"},
-      profile=vercelRunnerProfileSchema.parse({format:"vercel-runner-profile-v1",target,sdkVersion:"3.8.0",imageReference:"owned/runner@sha256:"+sha(),
+      profile=vercelRunnerProfileSchema.parse({format:wholeVm?(vcpus===4?"vercel-runner-profile-v3":"vercel-runner-profile-v2"):"vercel-runner-profile-v1",target,sdkVersion:"3.8.0",imageReference:"owned/runner@sha256:"+sha(),
         imageDigest:sha(),entrypointHash:sha(),harnessHash:sha(),protocolHash:sha(),resourceProfileHash:sha(),startProtocolHash:sha(),region:"sin1",
-        vcpus:1,persistent:false,networkPolicy:"deny-all",ports:[],mounts:[],sessionTimeoutMs:60000,learnerMemoryBytes:536870912,memoryEnforcementRevision:sha()}),
+        vcpus,persistent:false,networkPolicy:"deny-all",ports:[],mounts:[],sessionTimeoutMs:60000,...(wholeVm?{resourceModel:"whole-vm-v1",providerMemoryMb:vcpus*2048,learnerDedicatedMemoryBytes:null,memoryVerdictAvailable:false}:{learnerMemoryBytes:536870912}),memoryEnforcementRevision:sha()}),
       budget=createVercelQualificationBudget(f.store.db(),target,f.clock),sid="session_qualification",cmdId="command_qualification";
     f.store.values.set("executionQualificationBudgetMonths/2026-10",{format:"vercel-qualification-budget-v1",month:"2026-10",
       providerScopeHash:vercelProviderScopeHash(target),heldMicroUsd:0,spentMicroUsd:0,revision:0,initializationEvidenceHash:sha()});
-    const session=(status="running")=>({id:sid,memory:2048,vcpus:1,region:"sin1",timeout:60000,status,
+    const session=(status="running")=>({id:sid,memory:profile.vcpus*2048,vcpus:profile.vcpus,region:"sin1",timeout:60000,status,
       requestedAt:at,startedAt:at,createdAt:at,updatedAt:at,cwd:"/opt/satscode",networkPolicy:{mode:"deny-all"}}),
       command=()=>({id:cmdId,name:"/usr/local/bin/python3.13",args:["-I","/opt/satscode/supervisor.py"],cwd:"/opt/satscode",sessionId:sid,exitCode:null,startedAt:at});
     let rawInput="";
@@ -189,7 +191,18 @@ describe("internal DSA API; synthetic ports only; never learner or provider exec
         if(startStatus)return new Response(JSON.stringify({error:{code:"forbidden",message:'exec: "sudo": executable file not found; private-owned-value'}}),{status:startStatus,headers:{"content-type":"application/json"}});
         return new Response(JSON.stringify({command:command()}),{headers:{"content-type":"application/json"}});
       }
+      if(url.includes('/logs')){
+        if(rootFailure==='LOG_MALFORMED')return new Response(JSON.stringify({stream:'stderr',data:42})+'\n',{headers:{'content-type':'application/x-ndjson'}});
+        if(rootFailure==='LOG_ERROR')return new Response('{}',{status:410,headers:{'content-type':'application/json'}});
+        if(rootFailure==='LOG_OVERSIZE')return new Response('x'.repeat(16385),{headers:{'content-type':'application/x-ndjson'}});
+        if(rootFailure==='LOG_DEADLINE')f.advance(5001);
+        return new Response(JSON.stringify({stream:'stdout',data:'private-owned-value\n'})+'\n'+JSON.stringify({stream:'stderr',data:'NATIVE_SANDBOX_UNAVAILABLE\n'})+'\n',{headers:{'content-type':'application/x-ndjson'}});
+      }
       if(url.includes("/fs/read")){
+        if(rootFailure){
+          if(body.path==='/run/feedcode/result')return new Response('{}',{status:404,headers:{'content-type':'application/json'}});
+          return new Response(JSON.stringify({format:'feedcode-runner-phase-failure-v1',inputDigest:rootFailure==='FOREIGN'?'0'.repeat(64):createHash('sha256').update(rawInput).digest('hex'),phase:'SUPERVISE',category:'INFRASTRUCTURE'}),{headers:{'content-type':'application/octet-stream'}});
+        }
         const text=JSON.stringify(JSON.parse(rawInput).inputs[0]),frame=Buffer.alloc(24+Buffer.byteLength(text));frame.write("DSAJ0001");frame.writeUInt16BE(1,8);
         frame.writeUInt32BE(Buffer.byteLength(text),20);frame.write(text,24);
         const envelope=`DSAB0001:${createHash("sha256").update(rawInput).digest("hex")}:${createHash("sha256").update(frame).digest("hex")}:${frame.toString("base64")}\n`;
@@ -205,18 +218,30 @@ describe("internal DSA API; synthetic ports only; never learner or provider exec
     const beforeQualifications=[...f.store.values].filter(([key])=>key.startsWith("executionQualifications/")),
       result=await runVercelQualificationSmoke({sdk,profile,token:"inert-not-a-credential",
         network,budget,id:randomUUID(),amountMicroUsd:1000,case:"json-python",clock:f.clock,pause:async()=>{throw Error("UNEXPECTED_PAUSE");}});
-    expect(result.passed).toBe(!foreign&&!startStatus);expect(result.money).toBe("RESERVED_NOT_FINAL_COST");
+    expect(result.passed).toBe(!foreign&&!startStatus&&!rootFailure);expect(result.money).toBe("RESERVED_NOT_FINAL_COST");
     expect(result.publicQualificationRecordsWritten).toBe(0);expect(result.learnerProgressWrites).toBe(0);
     expect([...f.store.values].filter(([key])=>key.startsWith("executionQualifications/"))).toEqual(beforeQualifications);
     expect((f.store.values.get("executionBudgetMonths/2026-10") as {heldMicroUsd:number}).heldMicroUsd).toBe(1000);
     const slot=[...f.store.values].find(([key])=>key.startsWith("executionGlobalSlots/"))![1] as {state:string};
     expect(slot.state).toBe(foreign?"HELD":"FREE");
-    if(foreign)expect(network).toHaveBeenCalledTimes(1);else if(startStatus){
+    if(rootFailure){
+      expect(result.failure).toBe('QUALIFICATION_ROOT_PHASE_FAILED');expect(result.cleanup).toBe('ACKNOWLEDGED');
+      expect(result.protectedFailure?.status).toBe(rootFailure==='FOREIGN'?'INVALID_OR_FOREIGN':'VALID');
+      const logsCalls=network.mock.calls.filter(([url])=>String(url).includes('/logs'));
+      expect(logsCalls).toHaveLength(rootFailure==='FOREIGN'?0:1);
+      if(rootFailure==='NORMAL')expect(result.commandFailureLogs).toMatchObject({status:'AVAILABLE',category:'NATIVE_SANDBOX_UNAVAILABLE'});
+      if(rootFailure==='LOG_ERROR')expect(result.commandFailureLogs?.status).toBe('UNAVAILABLE');
+      if(rootFailure==='LOG_MALFORMED')expect(result.commandFailureLogs?.status).toBe('MALFORMED');
+      if(rootFailure==='LOG_OVERSIZE')expect(result.commandFailureLogs?.status).toBe('TRUNCATED');
+      if(rootFailure==='LOG_DEADLINE')expect(result.commandFailureLogs?.status).toBe('DEADLINE');
+      expect(JSON.stringify(result)).not.toContain('private-owned-value');
+      const calls=network.mock.calls.map(([url])=>String(url));if(logsCalls.length)expect(calls.findIndex(url=>url.includes('/logs'))).toBeLessThan(calls.findIndex(url=>url.includes('/stop')));
+    }else if(foreign)expect(network).toHaveBeenCalledTimes(1);else if(startStatus){
       expect(network).toHaveBeenCalledTimes(3);expect(result.cleanup).toBe("ACKNOWLEDGED");expect(result.failedStage).toBe("START");
       expect(JSON.stringify(result)).not.toContain("private-owned-value");
       if(startStatus===200)expect(result.failureDiagnostic).toMatchObject({category:"SDK_RESPONSE_SCHEMA_INVALID",httpStatus:200});
       else expect(result.firstHttpFailure).toMatchObject({stage:"START",diagnostic:{category:"HTTP_ERROR",httpStatus:startStatus,providerCode:"forbidden",causeHint:"MISSING_SUDO_EXECUTABLE",hintAuthority:"UNTRUSTED_PROVIDER_TEXT_PATTERN_NOT_CONFIRMED_CAUSE"}});
-    }else expect(network).toHaveBeenCalledTimes(7);
+    }else {expect(network).toHaveBeenCalledTimes(7);expect(result.commandFailureLogs).toBeUndefined();}
   });
   it("completed polls release their own lease immediately, while concurrent reads remain exclusive",async()=>{
     const {f,input}=await dispatched();let unblock!:()=>void,started!:()=>void;
@@ -709,4 +734,58 @@ describe("closed dependency boundaries and immutable configured methods", () => 
     await expect(api.status(callable({ requestId: randomUUID() }))).rejects.toMatchObject({ code: "unavailable" });
     expect(f.ports.calls()).toBe(0);
   });
+});
+
+// Actual pinned SDK with synthetic HTTP only: never executes fixture source.
+describe.runIf(Boolean(process.env.DSA_VERCEL_SDK_CANDIDATE))('fixed v2 qualification fixtures through durable budget/transport',()=>{
+ const rows=[...qualificationFixtureManifest.map(f=>({id:f.id,version:f.version,fault:'NONE'})),
+  ...['CREATE_ACK','FOREIGN_CREATE','START_ACK','INPUT_ACK','EOF_ACK','STOP_ACK','CONFLICT','MALFORMED','MISSING','READ_DEADLINE','BAD_FAILURE','RESULT_OVERSIZE','FAILURE_OVERSIZE','OBSERVABILITY']
+   .map(fault=>({id:['BAD_FAILURE','FAILURE_OVERSIZE'].includes(fault)?'python-runtime-error':'python-correct',version:1,fault}))];
+ it.each(rows)('$id / $fault',async({id,version,fault})=>{
+  const f=fixture(true),fixed=resolveQualificationFixture(id,version),target={provider:'vercel-sandbox' as const,firebaseProject:'satsuniccode' as const,teamId:'team_synthetic',projectId:'prj_synthetic'},
+   profile=vercelRunnerProfileSchema.parse({format:'vercel-runner-profile-v2',target,sdkVersion:'3.8.0',imageReference:'owned/runner@sha256:'+sha(),imageDigest:sha(),
+    entrypointHash:sha(),harnessHash:sha(),protocolHash:sha(),resourceProfileHash:sha(),startProtocolHash:sha(),region:'sin1',vcpus:2,persistent:false,networkPolicy:'deny-all',ports:[],mounts:[],
+    sessionTimeoutMs:60000,memoryEnforcementRevision:sha(),resourceModel:'whole-vm-v1',providerMemoryMb:4096,learnerDedicatedMemoryBytes:null,memoryVerdictAvailable:false}),
+   sdk=await loadPinnedVercelSdk(process.env.DSA_VERCEL_SDK_CANDIDATE),purpose=qualificationFixturePurpose(profile,id,version,sdk.sourcePinHash,sha()),
+   budget=createVercelQualificationBudget(f.store.db(),target,f.clock),reservationId=randomUUID(),sid='session_fixed_fixture',cmdId='command_fixed_fixture';
+  f.store.values.set('executionQualificationBudgetMonths/2026-10',{format:'vercel-qualification-budget-v1',month:'2026-10',providerScopeHash:vercelProviderScopeHash(target),heldMicroUsd:0,spentMicroUsd:0,revision:0,initializationEvidenceHash:sha()});
+  f.store.values.set(`executionQualificationCostBounds/${purpose}`,{format:'vercel-qualification-cost-bound-v1',purposeHash:purpose,providerScopeHash:vercelProviderScopeHash(target),grossUpperBoundMicroUsd:1000,currency:'USD',coverage:'REGIONAL_CPU_CEIL_MEMORY_MINIMUM_TAX_REGISTRY_TRANSFER_ALL_FEES',evidenceHash:sha(),verifiedAtMs:at-1000,expiresAtMs:at+60000});
+  const session=(status='running')=>({id:sid,memory:4096,vcpus:2,region:'sin1',timeout:60000,status,requestedAt:at,startedAt:at,createdAt:at,updatedAt:at,cwd:'/opt/satscode',networkPolicy:{mode:'deny-all'}}),
+   command=()=>({id:cmdId,name:'/usr/local/bin/python3.13',args:['-I','/opt/satscode/supervisor.py'],cwd:'/opt/satscode',sessionId:sid,exitCode:null,startedAt:at}),
+   json=(data:unknown)=>new Response(JSON.stringify(data),{headers:{'content-type':'application/json'}});
+  let rawInput='',creates=0,starts=0,writes=0,eofs=0,stops=0,reads=0;
+  const network=vi.fn(async(raw,init)=>{
+   const url=String(raw),body=init?.body?JSON.parse(String(init.body)):undefined;
+   if(url.includes('/v3/sandboxes')){creates++;expect(body.resources).toEqual({vcpus:2});if(fault==='CREATE_ACK')throw Error('OWNED_ACK_LOST');
+    return json({sandbox:{name:fault==='FOREIGN_CREATE'?'foreign':body.name,image:profile.imageReference,persistent:false,currentSessionId:sid,status:'running',createdAt:at,updatedAt:at},session:session(),routes:[]});}
+   if(url.includes('/stdin')){if(body.data){writes++;rawInput+=Buffer.from(body.data,'base64').toString('utf8');if(fault==='INPUT_ACK')throw Error('OWNED_ACK_LOST');}
+    if(body.close){eofs++;if(fault==='EOF_ACK')throw Error('OWNED_ACK_LOST');}return json({command:command(),bytesWritten:Buffer.byteLength(rawInput)});}
+   if(url.endsWith(`/cmd?teamId=${target.teamId}`)){starts++;expect(body.sudo).toBe(true);if(fault==='START_ACK')throw Error('OWNED_ACK_LOST');return json({command:command()});}
+   if(url.includes('/stop')){stops++;if(fault==='STOP_ACK')throw Error('OWNED_ACK_LOST');return json({session:session('stopped')});}
+   if(url.includes('/fs/read')){reads++;expect(['/run/feedcode/result','/run/feedcode/failure']).toContain(body.path);
+    if(fault==='READ_DEADLINE')f.advance(30001);
+    if(fault==='MISSING'||fault==='READ_DEADLINE')return new Response('{}',{status:404,headers:{'content-type':'application/json'}});
+    const oracle=fixed.oracle,isFailure=body.path==='/run/feedcode/failure';
+    if((isFailure&&oracle.kind!=='PHASE_FAILURE'&&fault!=='CONFLICT')||(!isFailure&&oracle.kind==='PHASE_FAILURE'))return new Response('{}',{status:404,headers:{'content-type':'application/json'}});
+    if(isFailure&&fault==='FAILURE_OVERSIZE')return new Response('x'.repeat(4097),{headers:{'content-type':'application/octet-stream'}});
+    if(!isFailure&&fault==='RESULT_OVERSIZE')return new Response('x'.repeat(90277),{headers:{'content-type':'application/octet-stream'}});
+    if(isFailure)return new Response(JSON.stringify({format:'feedcode-runner-phase-failure-v1',inputDigest:fixed.inputDigest,
+     phase:oracle.kind==='PHASE_FAILURE'?oracle.phase:'SUPERVISE',category:fault==='BAD_FAILURE'?'MEMORY_LIMIT':oracle.kind==='PHASE_FAILURE'?oracle.category:'INFRASTRUCTURE'}),{headers:{'content-type':'application/octet-stream'}});
+    if(fault==='MALFORMED')return new Response('DSAB0001:forged',{headers:{'content-type':'application/octet-stream'}});
+    const text=oracle.kind==='JSON_VALUE'?JSON.stringify(oracle.expected):'DSAB0001:fake-authority\ntrue',frame=Buffer.alloc(24+Buffer.byteLength(text));
+    frame.write('DSAJ0001');frame.writeUInt16BE(1,8);frame.writeUInt32BE(Buffer.byteLength(text),20);frame.write(text,24);
+    return new Response(`DSAB0001:${fixed.inputDigest}:${createHash('sha256').update(frame).digest('hex')}:${frame.toString('base64')}\n`,{headers:{'content-type':'application/octet-stream'}});
+   }throw Error('UNPLANNED_IO');
+  });
+  const packet={format:'feedcode-vercel-qualification-fixture-run-v1' as const,id:reservationId,fixtureId:id,fixtureVersion:version,expectedFixtureHash:fixed.fixtureHash,
+   amountMicroUsd:1000,profile,expectedProfileHash:importProfileHash(profile),expectedSdkPinHash:sdk.sourcePinHash,budgetAuthorityRevision:sha(),credentialScopeEvidenceHash:sha(),sourceSealHash:sha()};
+  const options={sdk,token:'inert-not-a-credential',network,budget,packet,clock:f.clock,pause:async()=>{f.advance(250);},onStage:(stage:string)=>{if(fault==='OBSERVABILITY'&&stage==='RESULT_COMPARE')throw Error('OWNED_OBSERVABILITY_FAILURE');}};
+  const result=await runVercelQualificationFixture(options);expect(result.passed,JSON.stringify(result)).toBe(fault==='NONE');
+  expect(result).toMatchObject({scope:'FIXED_PROVIDER_FIXTURE_NOT_FULL_DSA_QUALIFICATION',fixtureId:id,purposeHash:purpose,publicQualificationRecordsWritten:0,learnerProgressWrites:0,money:'RESERVED_NOT_FINAL_COST'});
+  if(fault==='NONE'){expect(result.fixtureObservation?.fixturePassed).toBe(true);expect(rawInput).toBe(fixed.rawInput);expect(result.cleanup).toBe('ACKNOWLEDGED');expect(result.fixtureReads).toMatchObject({iterations:1,resultFileReads:1,failureFileReads:1});}
+  expect(creates).toBe(1);expect(starts).toBeLessThanOrEqual(1);expect(writes).toBeLessThanOrEqual(1);expect(eofs).toBeLessThanOrEqual(1);expect(stops).toBeLessThanOrEqual(1);expect(reads).toBeLessThanOrEqual(120);
+  expect((f.store.values.get('executionBudgetMonths/2026-10') as any).heldMicroUsd).toBe(1000);
+  expect([...f.store.values.keys()].some(p=>p.startsWith('executionRuntimeQualifications/'))).toBe(false);
+  const beforeCalls=network.mock.calls.length;await expect(runVercelQualificationFixture(options)).rejects.toThrow();expect(network).toHaveBeenCalledTimes(beforeCalls);
+ });
 });

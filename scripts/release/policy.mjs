@@ -14,6 +14,7 @@ import {
 
 export const policyDigest = (policy) => sha256(canonical(policy));
 export function validatePolicy(policy) {
+  activation.validateDsaRuntimePolicy(policy);
   if (policy?.scopedActivation) {
     activation.validateScopedActivation(policy.scopedActivation);
     assert(policy.mode !== "prepare", "PREPARE_ACTIVATION_FORBIDDEN");

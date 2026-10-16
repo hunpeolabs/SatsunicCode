@@ -405,11 +405,17 @@ export async function verifyFunctions(m, root) {
             canonical(activation.functionEnvironment(expected.id, runtime)),
           "UNREVIEWED_FUNCTION_ENVIRONMENT",
         );
+      activation.validateDsaRuntimeReadback(
+        desiredEnvironment,
+        f.serviceConfig?.environmentVariables,
+      );
       assert(
-        Object.entries(desiredEnvironment).every(
-          ([key, value]) =>
-            f.serviceConfig?.environmentVariables?.[key] === value,
-        ),
+        Object.entries(desiredEnvironment)
+          .filter(([key]) => !activation.DSA_RUNTIME_KEYS.includes(key))
+          .every(
+            ([key, value]) =>
+              f.serviceConfig?.environmentVariables?.[key] === value,
+          ),
         "FUNCTION_RUNTIME_CONFIG_MISMATCH",
       );
       const source = f.buildConfig?.sourceProvenance?.resolvedStorageSource;

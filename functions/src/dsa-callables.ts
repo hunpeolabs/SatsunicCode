@@ -10,6 +10,7 @@ import { createDsaVersionedHandlers } from "./execution/versioned-handlers";
 import { loadDsaRuntime } from "./dsa-runtime";
 import { dsaExecutionActor, type DsaCallableInput } from "./execution/actor";
 import { getDsaRuntimeSourceIdentity } from "./dsa-runtime-source";
+import { permitsDsaRuntimeCanary } from "./dsa-runtime-canary";
 
 const options = { region: "us-central1", enforceAppCheck: process.env.FUNCTIONS_EMULATOR !== "true", maxInstances: 2 };
 // There is intentionally no ambient token or inferred policy/image configuration.
@@ -36,10 +37,10 @@ async function readPublished(raw: unknown) {
   } catch { return { schemaVersion: DSA_PUBLISHED_READER_PROTOCOL, state: "UNAVAILABLE" as const }; }
 }
 let configured: {revision:string; value:Promise<Awaited<ReturnType<typeof loadDsaRuntime>>>; expiresAtMs:number} | undefined;
-async function executionApi(request:DsaCallableInput): Promise<DsaExecutionApi> {
+async function executionApi(request:DsaCallableInput, newAdmission=false): Promise<DsaExecutionApi> {
   // Authenticate before private configuration reads. No provider secret is
   // bound to or accessed by any learner callable.
-  dsaExecutionActor(request);
+  const ownerUid=dsaExecutionActor(request);
   const revision=process.env.DSA_VERCEL_RUNTIME_REVISION;
   try {
     if(!revision)return api();
@@ -49,7 +50,11 @@ async function executionApi(request:DsaCallableInput): Promise<DsaExecutionApi> 
       void value.then(runtime=>{if(configured===current)current.expiresAtMs=runtime.expiresAtMs;},
         ()=>{if(configured===current)configured=undefined;});
     }
-    return (await configured.value).api;
+    const runtime=await configured.value;
+    // Authorization is per request, outside the shared runtime cache. Existing
+    // jobs remain observable/cancellable after the new-admission window closes.
+    if(newAdmission&&!await permitsDsaRuntimeCanary(getFirestore(),revision,ownerUid,runtime.manifest))return api();
+    return runtime.api;
   } catch {
     // Existing jobs remain observable through the owner-checked closed API.
     // Configuration errors grant no new execution registration.
@@ -57,9 +62,9 @@ async function executionApi(request:DsaCallableInput): Promise<DsaExecutionApi> 
   }
 }
 const handlers = createDsaVersionedHandlers({ reader: readPublished, api: Object.freeze({
-  createRun: async request => (await executionApi(request)).createRun(request),
-  createSubmission: async request => (await executionApi(request)).createSubmission(request),
-  capabilities: async request => (await executionApi(request)).capabilities(request),
+  createRun: async request => (await executionApi(request,true)).createRun(request),
+  createSubmission: async request => (await executionApi(request,true)).createSubmission(request),
+  capabilities: async request => (await executionApi(request,true)).capabilities(request),
   status: async request => (await executionApi(request)).status(request),
   cancel: async request => (await executionApi(request)).cancel(request),
 } satisfies DsaExecutionApi) });

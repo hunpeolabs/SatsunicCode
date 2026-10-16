@@ -63,7 +63,22 @@ export function validateConfig(env, options = {}) {
       return [key, value];
     }),
   );
+  const dsa = activation.dsaRuntimeEnvironment(env);
+  const pins = activation.validateDsaRuntimePolicy(options.policy);
+  const active = !!dsa.DSA_VERCEL_RUNTIME_REVISION;
+  if (
+    (active && !pins) ||
+    (pins && activation.DSA_RUNTIME_KEYS.some((key) => dsa[key] !== pins[key]))
+  )
+    fail("DSA runtime activation differs from reviewed release policy");
+  // Keep legacy closed config digests stable; explicit empty revisions serialize below.
+  if (active) Object.assign(config, dsa);
   for (const key of Object.keys(env)) {
+    if (
+      key.startsWith("DSA_VERCEL_") &&
+      !activation.DSA_RUNTIME_KEYS.includes(key)
+    )
+      fail(`Unexpected DSA runtime variable: ${key}`);
     if (key.startsWith("VITE_") && !keys.includes(key))
       fail(`Unexpected frontend variable: ${key}`);
     if (
@@ -241,12 +256,16 @@ export async function validateSource(root, env, options = {}) {
 }
 
 export function runtimeDotenv(config) {
+  activation.dsaRuntimeEnvironment(config);
   return (
-    keys
+    [...keys, ...activation.DSA_RUNTIME_KEYS]
       .filter(
         (key) => !key.startsWith("VITE_") && !key.startsWith("PRODUCTION_"),
       )
-      .map((key) => `${key}=${config[key] === "disabled" ? "" : config[key]}`)
+      .map(
+        (key) =>
+          `${key}=${config[key] === "disabled" ? "" : (config[key] ?? "")}`,
+      )
       .join("\n") + "\n"
   );
 }

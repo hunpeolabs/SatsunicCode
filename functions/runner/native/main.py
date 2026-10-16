@@ -70,14 +70,18 @@ def browser_pids():
     return result
 
 def cleanup(process):
-    for _ in range(4):
+    # Parent exit does not mean asynchronously killed descendants are reaped.
+    deadline = time.monotonic() + 2
+    while time.monotonic() < deadline:
         if process.poll() is None:
             try: os.killpg(process.pid,signal.SIGKILL)
             except ProcessLookupError: pass
         for pid in browser_pids():
             try: os.kill(pid,signal.SIGKILL)
             except ProcessLookupError: pass
-        try: process.wait(timeout=.5)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0: break
+        try: process.wait(timeout=min(.05, remaining))
         except subprocess.TimeoutExpired: continue
         while True:
             try:
@@ -85,6 +89,8 @@ def cleanup(process):
                 if pid==0: break
             except ChildProcessError: break
         if not browser_pids(): return
+        remaining = deadline - time.monotonic()
+        if remaining > 0: time.sleep(min(.01, remaining))
     raise NativeFailure('CLEANUP_UNCONFIRMED')
 
 def launch(profile, memory_group):
@@ -127,7 +133,7 @@ def launch(profile, memory_group):
         '--password-store=basic','--use-mock-keychain','--no-default-browser-check','about:blank']
     try:
         process=subprocess.Popen(command,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
-            pass_fds=(3,4,command_read,response_write,memory_group.fd),close_fds=True,start_new_session=True,preexec_fn=prepare_child,
+            pass_fds=(3,4,command_read,response_write)+_SUPERVISOR.memory_pass_fds(memory_group),close_fds=True,start_new_session=True,preexec_fn=prepare_child,
             env={'PATH':'/usr/bin:/bin','HOME':str(profile),'TMPDIR':str(profile/'tmp'),
                 'XDG_CACHE_HOME':str(profile/'cache'),'XDG_CONFIG_HOME':str(profile/'config'),'LANG':'C.UTF-8'},umask=0o077)
     except BaseException:
@@ -220,6 +226,7 @@ def execute_native(raw, manifest, supervisor):
             code,parsed,_=supervisor.run_child([str(node),str(parser),data['language']],data['source'].encode('utf-8'),scratch,min(deadline,time.monotonic()+2),104096)
         except supervisor.SupervisorFailure as error:
             if error.category=='MEMORY_LIMIT':raise NativeFailure('MEMORY_LIMIT',137) from None
+            if error.category=='UNKNOWN_CHILD_KILL':raise NativeFailure('NATIVE_SUPERVISION_FAILED') from None
             raise NativeFailure('COMPILE_TIME_LIMIT',124) if error.category=='TIME_LIMIT' else NativeFailure('COMPILE_OUTPUT_LIMIT',125) from None
         if code!=0: raise NativeFailure('COMPILE_ERROR',126)
         if len(parsed)>100000:raise NativeFailure('COMPILER_PROTOCOL_FAILURE')
@@ -227,6 +234,7 @@ def execute_native(raw, manifest, supervisor):
             code,checked,_=supervisor.run_child([str(node),'--input-type=module','--check'],parsed,scratch,min(deadline,time.monotonic()+2),4096)
         except supervisor.SupervisorFailure as error:
             if error.category=='MEMORY_LIMIT':raise NativeFailure('MEMORY_LIMIT',137) from None
+            if error.category=='UNKNOWN_CHILD_KILL':raise NativeFailure('NATIVE_SUPERVISION_FAILED') from None
             raise NativeFailure('COMPILE_TIME_LIMIT',124) if error.category=='TIME_LIMIT' else NativeFailure('COMPILE_OUTPUT_LIMIT',125) from None
         if code!=0: raise NativeFailure('COMPILE_ERROR',126)
         if checked:raise NativeFailure('COMPILER_PROTOCOL_FAILURE')
@@ -252,7 +260,11 @@ def execute_native(raw, manifest, supervisor):
             observer_ms=(time.monotonic()-observe_start)*1000
             if memory_group.oom_killed():raise NativeFailure('MEMORY_LIMIT',137)
         except cdp.CdpFailure as error:
-            if memory_group.oom_killed():raise NativeFailure('MEMORY_LIMIT',137) from None
+            try:
+                supervisor.check_child_exit(memory_group, process.poll() if process else None)
+            except supervisor.SupervisorFailure as failure:
+                if failure.category=='MEMORY_LIMIT':raise NativeFailure('MEMORY_LIMIT',137) from None
+                raise NativeFailure('NATIVE_SUPERVISION_FAILED') from None
             raise NativeFailure('TIME_LIMIT',124) if str(error)=='CDP_DEADLINE' else NativeFailure('NATIVE_SUPERVISION_FAILED') from None
         finally:
             clean_start=time.monotonic()

@@ -5,7 +5,7 @@ import { z } from "zod/v3";
 import { loadDsaRuntime } from "./dsa-runtime";
 import { dsaPrivatePayloadSchema } from "./execution/dsa-identity";
 import { dsaDispatchQueueSchema, ExecutionCoordinator } from "./execution/coordinator";
-import { dsaAttemptSchema, type DsaDispatchAttempt } from "./execution/proofs";
+import { dsaAttemptSchema, qualifiedDsaFixedPolicyHash, type DsaDispatchAttempt } from "./execution/proofs";
 import { createVercelRunSubmitComposition } from "./execution/vercel-composition";
 import { loadPinnedVercelSdk } from "./execution/vercel-sdk";
 import { createRunSubmitRecovery } from "./execution/recovery";
@@ -15,6 +15,7 @@ import { readDsaRuntimeCredential } from "./dsa-runtime-credential";
 import { decodeDsaRuntimeBank } from "./dsa-runtime-bank";
 import { EXECUTION_PHASES } from "./execution/performance";
 import { boundedDsaRuntimeRead } from "./dsa-runtime-read";
+import { initialRuntimeRecoveryEnvelope, reserveRuntimeRecovery } from "./execution/runtime-recovery-envelope";
 
 // CI provisions this dedicated principal only after the credential plan is
 // approved. No learner callable uses this principal or reads a secret payload.
@@ -77,17 +78,22 @@ export async function runDsaRuntimeQueue(db:Firestore,dispatchId:string,token:()
   if(!profile||registration.policy.dsa.registrationDigest!==payload.resolved.registrationDigest||
     (retained&&(retained.profileHash!==registration.policy.vercel?.profileHash||
       retained.registrationDigest!==payload.resolved.registrationDigest)))throw Error("DSA_CONFIGURATION_UNAVAILABLE");
+  const recoveryBinding={dispatchId,ownerUid:queue.ownerUid,requestId:queue.requestId,runtimeRevision:boundRevision,
+    profileHash:registration.policy.vercel!.profileHash,registrationDigest:registration.policy.dsa.registrationDigest,
+    fixedPolicyHash:qualifiedDsaFixedPolicyHash(registration.policy)};
   // Persist original immutable deployment BEFORE any claim/SDK call. Rollout
   // and rollback recover this revision instead of adopting the new manifest.
   const task=await db.runTransaction(async tx=>{
-    const [existing,attempt]=await Promise.all([tx.get(taskRef),tx.get(db.doc(`executionAttempts/${dispatchId}`))]);
+    const envelopeRef=db.doc(`executionRuntimeRecoveryEnvelopes/${dispatchId}`);
+    const [existing,attempt,envelope]=await Promise.all([tx.get(taskRef),tx.get(db.doc(`executionAttempts/${dispatchId}`)),tx.get(envelopeRef)]);
     if(existing.exists){const old=taskSchema.parse(existing.data());
       if(old.dispatchId!==dispatchId||old.runtimeRevision!==boundRevision||old.profileHash!==registration.policy.vercel!.profileHash||
         old.registrationDigest!==payload.resolved.registrationDigest)throw Error("INVALID_RUNTIME_TASK_BINDING");return old;}
-    if(attempt.exists)throw Error("MISSING_ORIGINAL_RUNTIME_BINDING");
+    if(attempt.exists||envelope.exists)throw Error("MISSING_ORIGINAL_RUNTIME_BINDING");
     const created=taskSchema.parse({format:"feedcode-runtime-recovery-task-v1",dispatchId,runtimeRevision:boundRevision,
       profileHash:registration.policy.vercel!.profileHash,registrationDigest:payload.resolved.registrationDigest,state:"PENDING"});
-    tx.create(taskRef,created);return created;
+    tx.create(taskRef,created);
+    tx.create(envelopeRef,initialRuntimeRecoveryEnvelope(recoveryBinding,Date.now()));return created;
   });
   if(task.state==="COMPLETE")return {status:"ALREADY_HANDLED" as const};
   const completed=async(result:{status:string;cleanup?:string})=>{
@@ -95,6 +101,14 @@ export async function runDsaRuntimeQueue(db:Firestore,dispatchId:string,token:()
       await taskRef.set({...task,state:"COMPLETE",completedAtMs:Date.now()});
     return result;
   };
+  const grant=await reserveRuntimeRecovery(db,recoveryBinding,{primaryEligible:!recoveryOnly&&runtime.enabled(),nowMs:Date.now()});
+  if(grant.kind==="WAIT")return {status:"RECOVERY_WAIT" as const};
+  if(grant.kind==="ATTENTION"){
+    if(grant.notify)console.warn(JSON.stringify({event:"DSA_RUNTIME_RECOVERY_ATTENTION_V1",category:"AUTOMATIC_OBSERVATION_EXHAUSTED"}));
+    return {status:"RECOVERY_ATTENTION" as const};
+  }
+  // Duplicate dispatches can observe only; they never regain CREATE authority.
+  recoveryOnly=grant.kind!=="PRIMARY";
   const accessToken=await token();
   if(!accessToken||accessToken.split('.').length===3)
     throw Error("DSA_CONFIGURATION_UNAVAILABLE");
@@ -104,6 +118,12 @@ export async function runDsaRuntimeQueue(db:Firestore,dispatchId:string,token:()
       publications:getServerDsaPublicRegistry().registration,
       limits:runtime.manifest.limits,enabled:runtime.enabled,readiness:runtime.readiness,fixtureBank:bank});
   if(!recoveryOnly)return completed(await composition.worker(dispatchId));
+  if(grant.kind==="FIRST_CLEANUP"){
+    const cleanup=await composition.cleanup(queue.ownerUid,queue.requestId);
+    const observed=await composition.coordinator.readDsaJob(queue.ownerUid,{requestId:queue.requestId});
+    const terminal=observed.kind!=="NOT_FOUND"&&["EVALUATED","FAILED_INFRA","CANCELLED"].includes(observed.job.state);
+    return completed({status:terminal?"TERMINAL":"PENDING",cleanup});
+  }
   const observed=await composition.coordinator.readDsaJob(queue.ownerUid,{requestId:queue.requestId});
   if(observed.kind==="NOT_FOUND"||observed.job.state==="PREPARED")return {status:"NOT_OBSERVABLE" as const};
   const recover=createRunSubmitRecovery(composition.coordinator,composition.controller,bank),result=await recover(queue.ownerUid,queue.requestId);
@@ -133,6 +153,7 @@ export const dispatchDsaExecutionV1=onDocumentCreated({document:"executionDispat
 const cursorSchema=z.object({format:z.literal("feedcode-runtime-recovery-cursor-v1"),after:hash.nullable()}).strict();
 export function dsaRuntimeErrorCategory(error:unknown){
   const code=error instanceof Error?error.message:"";
+  if(code==="RUNTIME_RECOVERY_IDENTITY_MISMATCH")return "RECOVERY_IDENTITY_MISMATCH";
   if(code==="MISSING_ORIGINAL_RUNTIME_BINDING")return "ORIGINAL_RUNTIME_BINDING_MISSING";
   if(code==="DSA_DEPLOYED_SOURCE_MISMATCH")return "DEPLOYED_SOURCE_MISMATCH";
   if(code.includes("CONFIGURATION")||code.includes("QUALIFICATION")||code.includes("CREDENTIAL"))return "RUNTIME_OR_CREDENTIAL_UNAVAILABLE";

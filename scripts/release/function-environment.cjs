@@ -53,7 +53,58 @@ function functionEnvironment(id, env) {
   }
   return result;
 }
+// DSA revisions are backend-only. No partial activation or implicit defaults.
+const DSA_RUNTIME_KEYS = Object.freeze([
+  "DSA_VERCEL_RUNTIME_REVISION",
+  "DSA_VERCEL_IMPLEMENTATION_REVISION",
+  "DSA_VERCEL_CREDENTIAL_REVISION",
+]);
+function dsaRuntimeEnvironment(env) {
+  const values = Object.fromEntries(
+    DSA_RUNTIME_KEYS.map((key) => [
+      key,
+      env?.[key] === undefined ? "" : env[key],
+    ]),
+  );
+  if (DSA_RUNTIME_KEYS.every((key) => values[key] === "")) return values;
+  if (
+    !DSA_RUNTIME_KEYS.every(
+      (key) =>
+        typeof values[key] === "string" && /^[a-f0-9]{64}$/.test(values[key]),
+    )
+  )
+    throw Error("DSA_RUNTIME_REVISIONS_INCOMPLETE_OR_INVALID");
+  return values;
+}
+function validateDsaRuntimePolicy(policy) {
+  const pins = policy?.dsaRuntimeRevisions;
+  if (pins === undefined || pins === null) return null;
+  if (
+    policy.mode !== "automatic" ||
+    !pins ||
+    typeof pins !== "object" ||
+    Array.isArray(pins) ||
+    Object.keys(pins).sort().join() !== [...DSA_RUNTIME_KEYS].sort().join() ||
+    !DSA_RUNTIME_KEYS.every(
+      (key) =>
+        typeof pins[key] === "string" && /^[a-f0-9]{64}$/.test(pins[key]),
+    )
+  )
+    throw Error("UNREVIEWED_DSA_RUNTIME_ACTIVATION");
+  return pins;
+}
+function validateDsaRuntimeReadback(expected, observed) {
+  const desired = dsaRuntimeEnvironment(expected);
+  const actual = dsaRuntimeEnvironment(observed);
+  if (DSA_RUNTIME_KEYS.some((key) => desired[key] !== actual[key]))
+    throw Error("DSA_RUNTIME_PROVIDER_CONFIG_MISMATCH");
+  return desired;
+}
 module.exports = {
+  DSA_RUNTIME_KEYS,
+  dsaRuntimeEnvironment,
+  validateDsaRuntimePolicy,
+  validateDsaRuntimeReadback,
   STUDIO_FUNCTIONS,
   PROFILE_FUNCTIONS,
   SCOPED_ACTIVATION,

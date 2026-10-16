@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod/v3";
 import { isPinnedVercelSdk, type PinnedVercelSdk } from "./vercel-sdk";
 import { createVercelPinnedFetch, vercelRequestBodyHash, type VercelRequestPlan } from "./vercel-transport";
-import { vercelRunnerProfileSchema, vercelRunnerProfileHash, vercelProviderScopeHash,matchesPinnedVercelImage, type VercelRunnerProfile } from "./vercel-identity";
+import { vercelRunnerProfileSchema, vercelRunnerProfileHash, vercelProviderScopeHash,matchesPinnedVercelImage,vercelProviderMemoryMb, type VercelRunnerProfile } from "./vercel-identity";
 import { vercelStartSchema, type VercelStartFence } from "./vercel-start";
 import { inputDeliverySchema, type InputDelivery } from "./input-delivery";
 import { assertAssociation, dsaAttemptSchema, metadataHash, receiptSchema, type DsaDispatchAttempt, type VerifiedProviderReceipt } from "./proofs";
@@ -90,7 +90,7 @@ export function createVercelSdkSessionDriver(options: Readonly<{ sdk: PinnedVerc
     return f;
   };
   return Object.freeze({
-    profileHash, scopeHash,
+    profileHash, scopeHash, memoryVerdictAvailable: profile.format === "vercel-runner-profile-v1",
     startCommandBodyHash: (attempt: DsaDispatchAttempt) => digest(commandBody(attempt)),
     async createOnce(rawAttempt: DsaDispatchAttempt): Promise<OwnedVercelSession> {
       const attempt = dsaAttemptSchema.parse(rawAttempt), p = attempt.policy;
@@ -101,7 +101,7 @@ export function createVercelSdkSessionDriver(options: Readonly<{ sdk: PinnedVerc
         p.resourceProfileHash!==profile.resourceProfileHash||p.vercel.startProtocolHash !== profile.startProtocolHash || metadataHash(p.target) !== metadataHash(profile.target)) denied();
       if (creates.has(attempt.attemptId)) denied(); creates.add(attempt.attemptId);
       const name = `dsa-${attempt.dispatchId.slice(0, 59)}`;
-      const body = JSON.stringify({ projectId: profile.target.projectId, ports: [], timeout: 60000, resources: { vcpus: 1 },
+      const body = JSON.stringify({ projectId: profile.target.projectId, ports: [], timeout: 60000, resources: { vcpus: profile.vcpus },
         image: profile.imageReference, name, persistent: false, networkPolicy: { mode: "deny-all" }, region: profile.region });
       const s = { attempt, profile, phase: "CREATED", busy: false, observations: [] } as unknown as State;
       s.fetch = async (input, init) => {
@@ -114,14 +114,14 @@ export function createVercelSdkSessionDriver(options: Readonly<{ sdk: PinnedVerc
       route(s, [step("CREATE", "/v3/sandboxes", body)], "FENCED_MUTATION", now() + 15000);
       try {
         const box = await sdk.create({ teamId: profile.target.teamId, projectId: profile.target.projectId, token,
-          image: profile.imageReference, name, persistent: false, networkPolicy: "deny-all", resources: { vcpus: 1 },
+          image: profile.imageReference, name, persistent: false, networkPolicy: "deny-all", resources: { vcpus: profile.vcpus },
           timeout: 60000, region: profile.region, fetch: s.fetch }) as Sandbox;
         const observed = s.observations.at(-1), session = box.currentSession();
         id.parse(session.sessionId);
         if (observed?.sandbox?.name !== name || !matchesPinnedVercelImage(profile.imageReference,observed.sandbox.image) ||
           observed.sandbox.persistent !== false || observed.sandbox.currentSessionId !== session.sessionId ||
           observed.session?.id !== session.sessionId || observed.session.status !== "running" ||
-          observed.session.vcpus !== 1 || observed.session.memory!==2048 || observed.session.region !== profile.region || observed.session.timeout !== 60000 ||
+          observed.session.vcpus !== profile.vcpus || observed.session.memory!==vercelProviderMemoryMb(profile) || observed.session.region !== profile.region || observed.session.timeout !== 60000 ||
           observed.session.networkPolicy?.mode !== "deny-all") denied();
         s.session = session;
         s.receipt = receiptSchema.parse({ format: "v1", attemptId: attempt.attemptId, dispatchId: attempt.dispatchId,
@@ -165,7 +165,7 @@ export function createVercelSdkSessionDriver(options: Readonly<{ sdk: PinnedVerc
           observed.sandbox.currentSessionId!==session.sessionId||observed.session?.id!==session.sessionId||
           (receipt&&session.sessionId!==receipt.providerId)||
           !["running","stopped"].includes(String(observed.session.status))||observed.session.region!==profile.region||
-          observed.session.vcpus!==1||observed.session.memory!==2048||observed.session.timeout!==60000||observed.session.networkPolicy?.mode!=="deny-all")denied();
+          observed.session.vcpus!==profile.vcpus||observed.session.memory!==vercelProviderMemoryMb(profile)||observed.session.timeout!==60000||observed.session.networkPolicy?.mode!=="deny-all")denied();
         s.session=session;
         s.observedStopped=observed!.session!.status==="stopped";s.stoppedEvidence=observed!.session;
         s.receipt=receipt??receiptSchema.parse({format:"v1",attemptId:attempt.attemptId,dispatchId:attempt.dispatchId,

@@ -1,7 +1,11 @@
 // Pure local native image preparation. No Vercel import, credentials, paid build or learner execution.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');
-const base=JSON.parse(fs.readFileSync(path.join(root,'.ai-agent-kit/runtime/feedcode-vercel-image-v1/recipe.json'),'utf8'));
+const resourceArgs=process.argv.slice(2);
+if(resourceArgs.length>1||resourceArgs.some(arg=>!['--whole-vm-4gb','--whole-vm-8gb'].includes(arg)))throw Error('INVALID_RECIPE_ARGUMENT');
+const performanceVm=resourceArgs.includes('--whole-vm-8gb'),wholeVm=resourceArgs.length===1,
+  version=performanceVm?'v3':wholeVm?'v2':'v1';
+const base=JSON.parse(fs.readFileSync(path.join(root,`.ai-agent-kit/runtime/feedcode-vercel-image-${version}/recipe.json`),'utf8'));
 const pin=JSON.parse(fs.readFileSync(path.join(root,'functions/runner/native/runtime-pin.json'),'utf8'));
 if(pin.architecture!=='linux/amd64'||pin.sandboxRequired!==true||!/^\d+\.\d+\.\d+\.\d+-\d+~deb12u\d+$/.test(pin.chromiumPackage))throw Error('INVALID_NATIVE_RUNTIME_PIN');
 const names=['native/main.py','native/cdp.py','native/request.py','native/observer.js','native/private-observer.js','native/parse-source.mjs','native/runtime-pin.json'];
@@ -30,15 +34,16 @@ const nativeCommands=[
   python(manifest),
   python(`import json,pathlib; p=pathlib.Path('/opt/satscode/runtime-manifest.json'); m=json.loads(p.read_text()); m['native']['profile']=${JSON.stringify(nativeProfile)}; p.write_text(json.dumps(m,sort_keys=True))`),
 ];
-const recipe={format:'feedcode-vercel-native-image-recipe-v1',status:'PREPARED_NOT_BUILT_NOT_QUALIFIED',platform:base.platform,
+const recipe={format:`feedcode-vercel-native-image-recipe-${version}`,status:'PREPARED_NOT_BUILT_NOT_QUALIFIED',platform:base.platform,
   baseImage:base.baseImage,importedImages:base.importedImages,chromiumPin:pin,nativeProfile,
   assets:[...base.assets,...assets.map(({name,sha256})=>({name,sha256}))],commands:[...base.commands,...nativeCommands],
   entrypoint:['/opt/satscode/entrypoint'],
   start:{cmd:'/usr/local/bin/python3.13',args:['-I','/opt/satscode/native/main.py'],cwd:'/opt/satscode',sudo:true,stdin:true,detached:true},
   memoryEnforcement:base.memoryEnforcement,
+  ...(base.configInstructions?{configInstructions:base.configInstructions,managementUser:base.managementUser,sudoPackage:base.sudoPackage}:{}),
   gates:{vcrImageReady:'NOT_RUN',nativeMemoryEnforcement:'IMPLEMENTED_NOT_QUALIFIED',exactProviderQualification:'NOT_RUN'},paidBuilds:0};
-const out=path.join(root,'.ai-agent-kit/runtime/feedcode-vercel-native-image-v1');fs.mkdirSync(out,{recursive:true});
+const out=path.join(root,`.ai-agent-kit/runtime/feedcode-vercel-native-image-${version}`);fs.mkdirSync(out,{recursive:true});
 for(const asset of assets){const target=path.join(out,'native-assets',asset.name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,Buffer.from(asset.base64,'base64'));}
 fs.writeFileSync(path.join(out,'recipe.json'),JSON.stringify(recipe,null,2)+'\n');
-fs.writeFileSync(path.join(out,'Dockerfile'),`FROM ${recipe.baseImage}\n${recipe.commands.join('\n')}\n`);
+fs.writeFileSync(path.join(out,'Dockerfile'),`FROM ${recipe.baseImage}\n${[...recipe.commands,...(recipe.configInstructions||[])].join('\n')}\n`);
 console.log(JSON.stringify({status:recipe.status,assets:recipe.assets.length,chromium:pin.chromiumPackage,recipeSha256:crypto.createHash('sha256').update(JSON.stringify(recipe)).digest('hex'),paidBuilds:0}));

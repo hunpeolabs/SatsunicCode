@@ -28,6 +28,28 @@ import {
   verifyCandidate,
 } from "./core.mjs";
 
+// Reuse the existing compiled verifier; never treat an operator source seal as this identity.
+export function verifyDsaRuntimeImplementation(
+  root,
+  config,
+  verifierRoot = root,
+) {
+  const revisions = activation.dsaRuntimeEnvironment(config);
+  if (!revisions.DSA_VERCEL_IMPLEMENTATION_REVISION) return { state: "CLOSED" };
+  const compiledRoot = path.join(root, "functions/lib");
+  const require = createRequire(import.meta.url);
+  const { verifyDsaRuntimeSourceFiles } = require(
+    path.join(
+      verifierRoot,
+      "functions/lib/functions/src/dsa-runtime-source.js",
+    ),
+  );
+  return verifyDsaRuntimeSourceFiles(
+    compiledRoot,
+    revisions.DSA_VERCEL_IMPLEMENTATION_REVISION,
+  );
+}
+
 export async function packageCandidate(
   root = process.cwd(),
   output = candidateDir(),
@@ -124,6 +146,7 @@ export async function packageCandidate(
       path.join(output, "functions", name),
       { recursive: true },
     );
+  verifyDsaRuntimeImplementation(output, productionConfig, root);
   await cp(
     path.join(output, "hosting/discovery-shell.json"),
     path.join(output, "functions/discovery-shell.json"),

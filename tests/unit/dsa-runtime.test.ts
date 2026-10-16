@@ -1,8 +1,6 @@
 import { createHash,randomUUID } from "node:crypto";
 import { createRequire } from "node:module";
-import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
-import { afterEach,beforeAll,describe,expect,it,vi } from "vitest";
+import { afterEach,describe,expect,it,vi } from "vitest";
 import type { Firestore } from "firebase-admin/firestore";
 import { loadDsaRuntime } from "../../functions/src/dsa-runtime";
 import { runDsaRuntimeQueue,dsaRuntimeCleanupDue,dsaRuntimeErrorCategory,dsaRuntimeTimingSummary,dispatchDsaExecutionV1,recoverDsaExecutionsV1 } from "../../functions/src/dsa-runtime-workers";
@@ -12,7 +10,7 @@ import { createDsaPrivatePayload } from "../../functions/src/execution/dsa-ident
 import { ExecutionCoordinator } from "../../functions/src/execution/coordinator";
 import { metadataHash,dsaFixedPolicySchema,qualifiedDsaFixedPolicyHash } from "../../functions/src/execution/proofs";
 import { dsaExecutionRegistrationDigest } from "../../functions/src/execution/registration";
-import { vercelRunnerProfileHash,vercelProviderScopeHash } from "../../functions/src/execution/vercel-identity";
+import { vercelRunnerProfileSchema,vercelRunnerProfileHash,vercelProviderScopeHash } from "../../functions/src/execution/vercel-identity";
 import { artifactHashInput,parseDsaPublicArtifact,PUBLIC_ARTIFACT_HASH_FORMAT } from "../../packages/contracts/src/dsa-public";
 import generated from "../../functions/src/execution/public-artifacts.generated.json";
 import { JSON_COMPARISON_REVISION } from "../../packages/domain/src/execution-comparison";
@@ -21,18 +19,18 @@ import { verifyDsaRuntimeSourceFiles } from "../../functions/src/dsa-runtime-sou
 import { mkdtempSync,mkdirSync,writeFileSync,rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const require=createRequire(import.meta.url),{buildProfile}=require("../../scripts/feedcode-vercel-profile.cjs"),
+const require=createRequire(import.meta.url),
   sha=(s:string)=>createHash("sha256").update(s).digest("hex"),at=Date.UTC(2026,9,14,20);
-beforeAll(() => {
-  // Derive the ignored local recipe from source so a clean checkout can run.
-  // This generator does not build an image, access credentials, or call a provider.
-  execFileSync(process.execPath, [fileURLToPath(new URL("../../scripts/feedcode-vercel-image-recipe.cjs", import.meta.url))], { stdio: "pipe" });
-});
 afterEach(()=>{vi.restoreAllMocks();vi.unstubAllEnvs();});
-function seed(){
+function seed(vcpus=2){
   // Synthetic qualification records in a private in-memory read-only test map.
   // No record here is written to Firebase or provider authority.
-  const profile=buildProfile("json",`registry.example/test@sha256:${sha("test-image")}`),
+  const profile=vercelRunnerProfileSchema.parse({format:vcpus===4?"vercel-runner-profile-v3":"vercel-runner-profile-v2",resourceModel:"whole-vm-v1",
+      target:{provider:"vercel-sandbox",firebaseProject:"satsuniccode",teamId:"team_dtLGNjdUdVHnPLE22vOJlugW",projectId:"prj_4AsB83CJcDdimYUe6aqieEoOWoIt"},
+      sdkVersion:"3.8.0",imageReference:`registry.example/test@sha256:${sha("test-image")}`,imageDigest:sha("test-image"),
+      entrypointHash:sha("entrypoint"),harnessHash:sha("harness"),protocolHash:sha("protocol"),resourceProfileHash:sha("resources"),
+      startProtocolHash:sha("start"),region:"sin1",vcpus,providerMemoryMb:vcpus*2048,persistent:false,networkPolicy:"deny-all",ports:[],mounts:[],
+      sessionTimeoutMs:60000,learnerDedicatedMemoryBytes:null,memoryVerdictAvailable:false,memoryEnforcementRevision:sha("memory-policy")}),
     artifact=parseDsaPublicArtifact(generated.artifacts.find(a=>a.interface==="json-solve-v1"&&"python" in a.starters)!);
   if(artifact.interface!=="json-solve-v1")throw Error("JSON_FIXTURE_REQUIRED");
   const binding={slug:artifact.slug,revision:artifact.revision,interface:artifact.interface,
@@ -62,8 +60,8 @@ function seed(){
   return {db,values,reads,revision,manifest,row,qualification,qid,sid};
 }
 describe("source-bound runtime loader; synthetic records only, no SDK or provider calls",()=>{
-  it("loads exact source registration and readiness, then expires without granting a mutation port",async()=>{
-    const s=seed();let now=at;const runtime=await loadDsaRuntime(s.db,s.revision,()=>now,false,{revision:sha("implementation"),compatibleImplementationRevisions:[]}),fixed=qualifiedDsaFixedPolicyHash(s.row.policy);
+  it.each([2,4])("loads %i-vCPU exact source registration and readiness, then expires without granting a mutation port",async(vcpus)=>{
+    const s=seed(vcpus);let now=at;const runtime=await loadDsaRuntime(s.db,s.revision,()=>now,false,{revision:sha("implementation"),compatibleImplementationRevisions:[]}),fixed=qualifiedDsaFixedPolicyHash(s.row.policy);
     expect(runtime.executions.lookup(s.row.policy.dsa.selection)).not.toBeNull();
     expect(runtime.readiness(fixed,now).kind).toBe("READY");
     expect(runtime.readiness(sha("foreign-policy"),now)).toEqual({kind:"UNAVAILABLE"});

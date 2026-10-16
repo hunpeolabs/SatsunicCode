@@ -78,20 +78,35 @@ def learner_memory_group():
     global _MEMORY_GROUP
     require_linux_root()
     if _MEMORY_GROUP is None:
-        path = ROOT / "memory-group.py"
-        require_asset(path)
         require_asset(ROOT / "runtime-manifest.json")
         manifest = json.loads((ROOT / "runtime-manifest.json").read_text())
-        if hashlib.sha256(path.read_bytes()).hexdigest() != manifest["assets"].get("memory-group.py"):
+        # Existing images without this field retain the strict legacy policy.
+        # Unknown or malformed policies never fall back to whole-VM execution.
+        whole_vm = "resourcePolicy" in manifest
+        name = "whole-vm-memory.py" if whole_vm else "memory-group.py"
+        path = ROOT / name
+        require_asset(path)
+        if hashlib.sha256(path.read_bytes()).hexdigest() != manifest["assets"].get(name):
             raise SupervisorFailure("UNQUALIFIED_RUNTIME_IMAGE")
-        spec = importlib.util.spec_from_file_location("feedcode_learner_memory_group", path)
+        spec = importlib.util.spec_from_file_location("feedcode_learner_memory_policy", path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         try:
-            _MEMORY_GROUP = module.LearnerMemoryGroup()
+            _MEMORY_GROUP = module.WholeVmMemory(manifest["resourcePolicy"]) if whole_vm else module.LearnerMemoryGroup()
         except BaseException:
-            raise SupervisorFailure("MEMORY_CGROUP_UNAVAILABLE") from None
+            raise SupervisorFailure("INVALID_RESOURCE_POLICY" if whole_vm else "MEMORY_CGROUP_UNAVAILABLE") from None
     return _MEMORY_GROUP
+
+
+def memory_pass_fds(policy):
+    return policy.pass_fds if hasattr(policy, "pass_fds") else (policy.fd,)
+
+
+def check_child_exit(policy, code):
+    if policy.oom_killed():
+        raise SupervisorFailure("MEMORY_LIMIT", 137)
+    if hasattr(policy, "ambiguous_exit") and policy.ambiguous_exit(code):
+        raise SupervisorFailure("UNKNOWN_CHILD_KILL", 70)
 
 
 def write_protected_output(envelope):
@@ -246,14 +261,20 @@ def cleanup_learners(process):
             os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
-    for _ in range(4):
+    # A completed parent makes wait() return immediately. Give SIGKILL and
+    # subreaper adoption time to finish instead of exhausting four busy scans.
+    cleanup_deadline = time.monotonic() + 2
+    while time.monotonic() < cleanup_deadline:
         for pid in learner_processes():
             try:
                 os.kill(pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
         try:
-            process.wait(timeout=.5)
+            remaining = cleanup_deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            process.wait(timeout=min(.05, remaining))
         except subprocess.TimeoutExpired:
             continue
         while True:
@@ -265,6 +286,9 @@ def cleanup_learners(process):
                 break
         if not learner_processes():
             return
+        remaining = cleanup_deadline - time.monotonic()
+        if remaining > 0:
+            time.sleep(min(.01, remaining))
     raise SupervisorFailure("CLEANUP_UNCONFIRMED")
 
 
@@ -297,7 +321,7 @@ def run_child(command, data: bytes, scratch: Path, deadline: float, remaining_ou
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    cwd=scratch,
                                    env={"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(scratch), "LANG": "C.UTF-8"},
-                                   close_fds=True, pass_fds=(memory_group.fd,), start_new_session=True, preexec_fn=child_limits, umask=0o077)
+                                   close_fds=True, pass_fds=memory_pass_fds(memory_group), start_new_session=True, preexec_fn=child_limits, umask=0o077)
         for stream in (process.stdin, process.stdout, process.stderr):
             os.set_blocking(stream.fileno(), False)
         selector.register(process.stdout, selectors.EVENT_READ, "stdout")
@@ -307,6 +331,7 @@ def run_child(command, data: bytes, scratch: Path, deadline: float, remaining_ou
         else:
             process.stdin.close()
         while selector.get_map():
+            check_child_exit(memory_group, process.poll())
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise SupervisorFailure("TIME_LIMIT", 124)
@@ -335,8 +360,7 @@ def run_child(command, data: bytes, scratch: Path, deadline: float, remaining_ou
             code = process.wait(timeout=remaining)
         except subprocess.TimeoutExpired:
             raise SupervisorFailure("TIME_LIMIT", 124) from None
-        if memory_group.oom_killed():
-            raise SupervisorFailure("MEMORY_LIMIT", 137)
+        check_child_exit(memory_group, code)
         return code if code >= 0 else min(255, 128 - code), bytes(output), bytes(errors)
     finally:
         try:
@@ -368,6 +392,33 @@ def read_input(deadline: float) -> bytes:
                 raise SupervisorFailure("INVALID_REQUEST")
     finally:
         selector.close()
+
+
+def check_typescript_source(source, executable, scratch, deadline, manifest):
+    """Strip and syntax-check without importing candidate code or resetting time."""
+    require_linux_root()
+    parser = ROOT / "native/parse-source.mjs"
+    require_asset(parser)
+    if hashlib.sha256(parser.read_bytes()).hexdigest() != manifest["assets"].get("native/parse-source.mjs"):
+        raise SupervisorFailure("UNQUALIFIED_RUNTIME_IMAGE")
+    code, parsed, _ = run_child([str(executable), str(parser), "typescript"],
+                               source.encode("utf-8"), scratch, deadline, SOURCE_BYTES + DIAGNOSTIC_BYTES)
+    if code == 65:
+        raise SupervisorFailure("COMPILE_ERROR", 126)
+    if code != 0:
+        raise SupervisorFailure("COMPILER_PROTOCOL_FAILURE")
+    if len(parsed) > SOURCE_BYTES:
+        raise SupervisorFailure("COMPILER_PROTOCOL_FAILURE")
+    try:
+        parsed.decode("utf-8", "strict")
+    except UnicodeDecodeError:
+        raise SupervisorFailure("COMPILER_PROTOCOL_FAILURE") from None
+    code, output, _ = run_child([str(executable), "--input-type=module", "--check"],
+                               parsed, scratch, deadline, DIAGNOSTIC_BYTES)
+    if code == 1:
+        raise SupervisorFailure("COMPILE_ERROR", 126)
+    if code != 0 or output:
+        raise SupervisorFailure("COMPILER_PROTOCOL_FAILURE")
 
 
 def execute_one_job(raw: bytes):
@@ -418,16 +469,20 @@ def execute_one_job(raw: bytes):
                                "import ast,sys; ast.parse(open(sys.argv[1],encoding='utf-8').read())", str(submission)]
         elif language == "java":
             compile_command = [str(compiler), "-J-Xmx128m", "-J-XX:ActiveProcessorCount=1", "-J-XX:+UseSerialGC",
+                               "-J-XX:TieredStopAtLevel=1",
                                "-proc:none", "--release", "17", "-encoding", "UTF-8", "-d", str(compile_scratch), str(submission)]
         else:
             compile_command = [str(executable)]
-            if language == "typescript":
-                compile_command.append("--experimental-strip-types")
             compile_command.extend(("--check", str(submission)))
         compile_started = time.monotonic()
         try:
-            code, output, _ = run_child(compile_command, b"", compile_scratch,
-                                        min(started + JOB_SECONDS, compile_started + CASE_SECONDS), PAYLOAD_BYTES)
+            compile_deadline = min(started + JOB_SECONDS, compile_started + CASE_SECONDS)
+            if language == "typescript":
+                check_typescript_source(source, executable, compile_scratch, compile_deadline, manifest)
+                code, output = 0, b""
+            else:
+                code, output, _ = run_child(compile_command, b"", compile_scratch,
+                                            compile_deadline, PAYLOAD_BYTES)
         except SupervisorFailure as failure:
             if failure.category == "TIME_LIMIT":
                 raise SupervisorFailure("COMPILE_TIME_LIMIT", 124) from None

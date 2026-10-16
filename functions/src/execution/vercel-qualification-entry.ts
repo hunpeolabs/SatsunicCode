@@ -1,28 +1,50 @@
 import { createHash } from "node:crypto";
-import { qualificationFailureDiagnostic,type QualificationFailureDiagnostic } from "./vercel-qualification-diagnostics";
+import { qualificationFailureDiagnostic,protectedQualificationFailure,qualificationCommandLogDiagnostic,type QualificationCommandLogDiagnostic,type QualificationLogHandle,type QualificationFailureDiagnostic } from "./vercel-qualification-diagnostics";
 import { z } from "zod/v3";
 import { isPinnedVercelSdk,type PinnedVercelSdk } from "./vercel-sdk";
-import { vercelRunnerProfileSchema,vercelRunnerProfileHash,vercelProviderScopeHash,matchesPinnedVercelImage,type VercelRunnerProfile } from "./vercel-identity";
+import { vercelRunnerProfileSchema,vercelRunnerProfileHash,vercelProviderScopeHash,matchesPinnedVercelImage,vercelProviderMemoryMb,type VercelRunnerProfile } from "./vercel-identity";
 import { createVercelPinnedFetch,type VercelRequestPlan } from "./vercel-transport";
 import { createVercelQualificationBudget,isVercelQualificationBudget } from "./vercel-qualification-budget";
 import { metadataHash } from "./proofs";
 import { decodeAsciiRunnerEnvelope,decodeAsciiNativeRunnerEnvelope } from "./runner-protocol";
 import { resolveNativeBank,prepareNativeInput,compareNativeCases } from "./native-grader";
 import nativePrograms from "./native-public-programs.json";
+import {resolveQualificationFixture,qualificationFixturePurpose,evaluateQualificationFixture} from './vercel-qualification-fixtures';
+export {qualificationFixtureManifest,resolveQualificationFixture,qualificationFixturePurpose} from './vercel-qualification-fixtures';
 export {loadPinnedVercelSdk} from "./vercel-sdk";
 export {createVercelQualificationBudget} from "./vercel-qualification-budget";
 
 const cases=z.enum(["json-python","json-javascript","json-typescript","json-java","native-javascript","native-typescript"]);
 export type QualificationSmokeCase=z.infer<typeof cases>;
 export type QualificationSmokeStage="RESERVE"|"CONSUME"|"CREATE"|"CREATE_ASSOCIATION"|"SESSION_RECORD"|"START_FENCE"|"START"|
-  "START_ASSOCIATION"|"INPUT_FENCE"|"INPUT"|"RESULT_READ"|"RESULT_COMPARE"|"FAILURE_READ"|"STOP_FENCE"|"STOP"|"STOP_ASSOCIATION"|"CAPACITY_RELEASE";
+  "START_ASSOCIATION"|"INPUT_FENCE"|"INPUT"|"RESULT_READ"|"RESULT_COMPARE"|"FAILURE_READ"|"FAILURE_LOG_READ"|"STOP_FENCE"|"STOP"|"STOP_ASSOCIATION"|"CAPACITY_RELEASE";
 export const qualificationRunPacketSchema=z.object({format:z.literal("feedcode-vercel-qualification-run-v1"),
   id:z.string().uuid(),case:cases,amountMicroUsd:z.number().int().positive().max(10000000),profile:vercelRunnerProfileSchema,
   expectedProfileHash:z.string().regex(/^[a-f0-9]{64}$/),expectedSdkPinHash:z.string().regex(/^[a-f0-9]{64}$/),
   budgetAuthorityRevision:z.string().regex(/^[a-f0-9]{64}$/),credentialScopeEvidenceHash:z.string().regex(/^[a-f0-9]{64}$/),
   sourceSealHash:z.string().regex(/^[a-f0-9]{64}$/)}).strict()
   .refine(packet=>packet.expectedProfileHash===vercelRunnerProfileHash(packet.profile),"QUALIFICATION_PROFILE_HASH_MISMATCH");
-type Command={cmdId:string;writeStdin(raw:string):Promise<void>;closeStdin():Promise<void>};
+export const qualificationFixtureRunPacketSchema=z.object({format:z.literal('feedcode-vercel-qualification-fixture-run-v1'),
+  id:z.string().uuid(),fixtureId:z.string().max(100),fixtureVersion:z.number().int().positive(),expectedFixtureHash:z.string().regex(/^[a-f0-9]{64}$/),
+  amountMicroUsd:z.number().int().positive().max(100000),profile:vercelRunnerProfileSchema,
+  expectedProfileHash:z.string().regex(/^[a-f0-9]{64}$/),expectedSdkPinHash:z.string().regex(/^[a-f0-9]{64}$/),
+  budgetAuthorityRevision:z.string().regex(/^[a-f0-9]{64}$/),credentialScopeEvidenceHash:z.string().regex(/^[a-f0-9]{64}$/),sourceSealHash:z.string().regex(/^[a-f0-9]{64}$/)
+}).strict().superRefine((packet,ctx)=>{
+  try{const fixture=resolveQualificationFixture(packet.fixtureId,packet.fixtureVersion);
+    if(packet.profile.format!=='vercel-runner-profile-v2'||packet.expectedProfileHash!==vercelRunnerProfileHash(packet.profile)||packet.expectedFixtureHash!==fixture.fixtureHash)throw Error('MISMATCH');
+  }catch{ctx.addIssue({code:z.ZodIssueCode.custom,message:'QUALIFICATION_FIXTURE_PACKET_MISMATCH'});}
+});
+type SmokeOptions=Readonly<{sdk:PinnedVercelSdk;profile:VercelRunnerProfile;token:string;network:typeof globalThis.fetch;
+  budget:ReturnType<typeof createVercelQualificationBudget>;id:string;amountMicroUsd:number;case:QualificationSmokeCase;
+  clock?:()=>number;pause?:(ms:number)=>Promise<void>;onStage?:(stage:QualificationSmokeStage)=>void}>;
+export function runVercelQualificationFixture(options:Omit<SmokeOptions,'profile'|'id'|'amountMicroUsd'|'case'>&{packet:z.input<typeof qualificationFixtureRunPacketSchema>}){
+  const packet=qualificationFixtureRunPacketSchema.parse(options.packet);
+  if(options.sdk.sourcePinHash!==packet.expectedSdkPinHash)throw Error('QUALIFICATION_SDK_PIN_MISMATCH');
+  const fixture=resolveQualificationFixture(packet.fixtureId,packet.fixtureVersion);
+  return runQualification({...options,profile:packet.profile,id:packet.id,amountMicroUsd:packet.amountMicroUsd,
+    case:cases.parse('json-'+fixture.language),fixture:{id:fixture.id,version:fixture.version,sourceSealHash:packet.sourceSealHash}});
+}
+type Command=QualificationLogHandle&{cmdId:string;writeStdin(raw:string):Promise<void>;closeStdin():Promise<void>};
 type Session={sessionId:string;runCommand(params:unknown):Promise<Command>;readFileToBuffer(params:unknown):Promise<Buffer|null>;stop():Promise<unknown>};
 type Sandbox={currentSession():Session};
 type ResponseMetadata={sandbox?:{name?:unknown;image?:unknown;persistent?:unknown;currentSessionId?:unknown};
@@ -55,10 +77,8 @@ export function qualificationSmokePurpose(profile:VercelRunnerProfile,kind:Quali
  * QUALIFIED DSA record or synthetic learner identity. Fixed owned fixtures only.
  * Success is smoke evidence, never full DSA/security/production qualification.
  * No authoritative cost is inferred; full money hold survives successful STOP. */
-export async function runVercelQualificationSmoke(options:Readonly<{sdk:PinnedVercelSdk;profile:VercelRunnerProfile;
-  token:string;network:typeof globalThis.fetch;budget:ReturnType<typeof createVercelQualificationBudget>;id:string;
-  amountMicroUsd:number;case:QualificationSmokeCase;clock?:()=>number;pause?:(ms:number)=>Promise<void>;
-  onStage?:(stage:QualificationSmokeStage)=>void}>) {
+export function runVercelQualificationSmoke(options:SmokeOptions){return runQualification({...options,fixture:undefined});}
+async function runQualification(options:SmokeOptions&{fixture?:Readonly<{id:string;version:number;sourceSealHash:string}>}) {
   if(!isPinnedVercelSdk(options.sdk)||!isVercelQualificationBudget(options.budget)||!options.token||options.token.split(".").length===3)
     throw Error("QUALIFICATION_CREDENTIAL_MODE_INVALID");
   const sdk=options.sdk,profile=vercelRunnerProfileSchema.parse(options.profile),kind=cases.parse(options.case),clock=options.clock??Date.now,
@@ -68,7 +88,13 @@ export async function runVercelQualificationSmoke(options:Readonly<{sdk:PinnedVe
   const observe=(next:QualificationSmokeStage,cleanup=false)=>{
     stage=next;try{options.onStage?.(next);}catch(error){observabilityFailed=true;if(!cleanup)throw error;}
   };
-  const input=ownedInput(kind,options.id),purpose=qualificationSmokePurpose(profile,kind,sdk.sourcePinHash);
+  const fixture=options.fixture?resolveQualificationFixture(options.fixture.id,options.fixture.version):undefined;
+  const input=fixture?{raw:fixture.rawInput,sourceHash:fixture.sourceHash,native:false,bank:undefined}:ownedInput(kind,options.id),
+    purpose=fixture?qualificationFixturePurpose(profile,fixture.id,fixture.version,sdk.sourcePinHash,options.fixture!.sourceSealHash):qualificationSmokePurpose(profile,kind,sdk.sourcePinHash);
+  let protectedFailure:ReturnType<typeof protectedQualificationFailure>|undefined,
+    commandFailureLogs:QualificationCommandLogDiagnostic|undefined;
+  let fixtureObservation:ReturnType<typeof evaluateQualificationFixture>|undefined;
+  const fixtureReads={iterations:0,resultFileReads:0,failureFileReads:0,resultBytes:0,failureBytes:0};
   observe("RESERVE");
   await budget.reserve(options.id,purpose,options.amountMicroUsd);
   observe("CONSUME");
@@ -93,23 +119,24 @@ export async function runVercelQualificationSmoke(options:Readonly<{sdk:PinnedVe
     if(response.ok&&response.headers.get("content-type")?.includes("application/json"))observations.push(await response.clone().json() as ResponseMetadata);
     return response;
   };
-  const route=(requests:VercelRequestPlan["requests"],mode:VercelRequestPlan["mode"],deadline:number)=>{
+  const route=(requests:VercelRequestPlan["requests"],mode:VercelRequestPlan["mode"],deadline:number,maxResponseBytes=1048576,network:typeof globalThis.fetch=options.network)=>{
     boundary?.close();observations=[];boundary=createVercelPinnedFetch({teamId:profile.target.teamId,projectId:profile.target.projectId,
-      mode,deadlineMs:deadline,maxResponseBytes:1048576,requests},options.network,clock);
+      mode,deadlineMs:deadline,maxResponseBytes,requests},network,clock);
   };
   const measure=async<T>(phase:string,work:()=>Promise<T>)=>{const at=performance.now();try{return await work();}finally{phasesMs[phase]=(phasesMs[phase]??0)+performance.now()-at;}};
   try{
-    const createBody=JSON.stringify({projectId:profile.target.projectId,ports:[],timeout:60000,resources:{vcpus:1},image:profile.imageReference,
+    const vmDeadline=clock()+60000;
+    const createBody=JSON.stringify({projectId:profile.target.projectId,ports:[],timeout:60000,resources:{vcpus:profile.vcpus},image:profile.imageReference,
       name,persistent:false,networkPolicy:{mode:"deny-all"},region:profile.region});
     route([step("CREATE","/v3/sandboxes",createBody)],"FENCED_MUTATION",clock()+15000);
     observe("CREATE");
     const box=await measure("create",()=>sdk.create({teamId:profile.target.teamId,projectId:profile.target.projectId,token,image:profile.imageReference,
-      name,persistent:false,networkPolicy:"deny-all",resources:{vcpus:1},timeout:60000,region:profile.region,fetch:routedFetch})) as Sandbox;
+      name,persistent:false,networkPolicy:"deny-all",resources:{vcpus:profile.vcpus},timeout:60000,region:profile.region,fetch:routedFetch})) as Sandbox;
     session=box.currentSession();id.parse(session.sessionId);const receipt=observations.at(-1);
     observe("CREATE_ASSOCIATION");
     if(receipt?.sandbox?.name!==name||!matchesPinnedVercelImage(profile.imageReference,receipt.sandbox.image)||receipt.sandbox.persistent!==false||
       receipt.sandbox.currentSessionId!==session.sessionId||receipt.session?.id!==session.sessionId||receipt.session.status!=="running"||
-      receipt.session.vcpus!==1||receipt.session.memory!==2048||receipt.session.timeout!==60000||receipt.session.region!==profile.region||receipt.session.networkPolicy?.mode!=="deny-all")
+      receipt.session.vcpus!==profile.vcpus||receipt.session.memory!==vercelProviderMemoryMb(profile)||receipt.session.timeout!==60000||receipt.session.region!==profile.region||receipt.session.networkPolicy?.mode!=="deny-all")
       throw Error("QUALIFICATION_CREATE_ASSOCIATION_FAILED");
     verifiedSession=true;
     observe("SESSION_RECORD");
@@ -135,10 +162,24 @@ export async function runVercelQualificationSmoke(options:Readonly<{sdk:PinnedVe
     await budget.acknowledgePhase(consumed.permit,"INPUT",inputFence.phaseNonce,true);
     const deadline=clock()+30000;
     for(let poll=0;poll<60&&clock()<deadline;poll++){
+      if(fixture){fixtureReads.iterations++;fixtureReads.resultFileReads++;}
       const resultBody=JSON.stringify({path:"/run/feedcode/result"});
-      route([step("READ_FILE",`/v2/sandboxes/sessions/${session.sessionId}/fs/read`,resultBody)],"READ_ONLY",Math.min(deadline,clock()+15000));
+      route([step("READ_FILE",`/v2/sandboxes/sessions/${session.sessionId}/fs/read`,resultBody)],"READ_ONLY",Math.min(deadline,clock()+15000),fixture?90276:1048576);
       observe("RESULT_READ");
       const raw=await measure("read",()=>session!.readFileToBuffer({path:"/run/feedcode/result"}));
+      if(fixture){
+        // Both exact protected files are checked in the same bounded observation budget.
+        fixtureReads.resultBytes+=raw?.length??0;fixtureReads.failureFileReads++;
+        route([step("READ_FILE",`/v2/sandboxes/sessions/${session.sessionId}/fs/read`,JSON.stringify({path:'/run/feedcode/failure'}))],"READ_ONLY",Math.min(deadline,clock()+15000),4096);
+        observe("FAILURE_READ");
+        const failed=await measure("read",()=>session!.readFileToBuffer({path:'/run/feedcode/failure'}));
+        fixtureReads.failureBytes+=failed?.length??0;
+        if(clock()>=deadline)throw Error('QUALIFICATION_OUTPUT_DEADLINE');
+        if(raw!==null||failed!==null){
+          observe("RESULT_COMPARE");fixtureObservation=evaluateQualificationFixture(fixture.id,fixture.version,raw,failed);passed=true;break;
+        }
+        await pause(250);continue;
+      }
       if(raw){
         observe("RESULT_COMPARE");
         if(raw.length>90276||raw.some(byte=>byte>127))throw Error("QUALIFICATION_INVALID_ROOT_OUTPUT");
@@ -149,10 +190,39 @@ export async function runVercelQualificationSmoke(options:Readonly<{sdk:PinnedVe
         if(!passed)throw Error("QUALIFICATION_OWNED_RESULT_MISMATCH");break;
       }
       const failureBody=JSON.stringify({path:"/run/feedcode/failure"});
-      route([step("READ_FILE",`/v2/sandboxes/sessions/${session.sessionId}/fs/read`,failureBody)],"READ_ONLY",Math.min(deadline,clock()+15000));
+      route([step("READ_FILE",`/v2/sandboxes/sessions/${session.sessionId}/fs/read`,failureBody)],"READ_ONLY",Math.min(deadline,clock()+15000),4096);
       observe("FAILURE_READ");
       const failed=await measure("read",()=>session!.readFileToBuffer({path:"/run/feedcode/failure"}));
-      if(failed){failure="QUALIFICATION_ROOT_PHASE_FAILED";failedStage=stage;break;}
+      if(failed){
+        failure="QUALIFICATION_ROOT_PHASE_FAILED";failedStage=stage;
+        protectedFailure=protectedQualificationFailure(failed,hash(input.raw));
+        if(protectedFailure.status==='VALID'){
+          let detach:()=>void=()=>{},boundaryReason:string|undefined;
+          try{
+            const diagnosticDeadline=Math.min(deadline,vmDeadline-15000,clock()+5000);
+            if(diagnosticDeadline<=clock())commandFailureLogs=Object.freeze({status:'DEADLINE'});
+            else{
+              observe('FAILURE_LOG_READ');
+              const diagnosticNetwork:typeof globalThis.fetch=async(raw,init)=>{
+                const signal=init?.signal,onAbort=()=>{boundaryReason??=qualificationFailureDiagnostic(signal?.reason).boundaryCode;};
+                signal?.addEventListener('abort',onAbort,{once:true});detach=()=>signal?.removeEventListener('abort',onAbort);
+                const response=await options.network(raw,init);if(!response.body)return response;
+                let wireBytes=0;
+                const body=response.body.pipeThrough(new TransformStream<Uint8Array,Uint8Array>({transform(chunk,controller){
+                  wireBytes+=chunk.byteLength;if(wireBytes>16384)boundaryReason='VERCEL_RESPONSE_TOO_LARGE';controller.enqueue(chunk);
+                }}));
+                const observed=new Response(body,{status:response.status,statusText:response.statusText,headers:response.headers});
+                Object.defineProperty(observed,'url',{value:response.url});return observed;
+              };
+              route([{operation:'READ',url:url(`/v2/sandboxes/sessions/${session.sessionId}/cmd/${command.cmdId}/logs`)}],
+                'READ_ONLY',diagnosticDeadline,16384,diagnosticNetwork);
+              commandFailureLogs=await measure('failureDiagnosticRead',()=>qualificationCommandLogDiagnostic(command,diagnosticDeadline,clock,()=>boundaryReason));
+            }
+          }catch{commandFailureLogs=Object.freeze({status:'UNAVAILABLE'});}
+          finally{detach();boundary?.close();}
+        }
+        break;
+      }
       await pause(250);
     }
     if(!passed&&!failure)failure="QUALIFICATION_OUTPUT_DEADLINE";
@@ -176,10 +246,13 @@ export async function runVercelQualificationSmoke(options:Readonly<{sdk:PinnedVe
     boundary?.close();
   }
   const totalMs=performance.now()-opened;
-  return Object.freeze({scope:"REAL_SDK_SOURCE_PROFILE_SMOKE_NOT_FULL_DSA_QUALIFICATION" as const,case:kind,
+  return Object.freeze({scope:fixture?'FIXED_PROVIDER_FIXTURE_NOT_FULL_DSA_QUALIFICATION' as const:"REAL_SDK_SOURCE_PROFILE_SMOKE_NOT_FULL_DSA_QUALIFICATION" as const,case:kind,
+    ...(fixture?{fixtureId:fixture.id,fixtureVersion:fixture.version,fixtureHash:fixture.fixtureHash,sourceHash:fixture.sourceHash,inputDigest:fixture.inputDigest,
+      oracleHash:fixture.oracleHash,purposeHash:purpose,sourceSealHash:options.fixture!.sourceSealHash,fixtureObservation,
+      fixtureReads:Object.freeze(fixtureReads),fixtureReadCaps:{iterations:60,resultBytesPerRead:90276,failureBytesPerRead:4096,observationWindowMs:30000}}:{}),
     measurementBoundary:"AFTER_OPERATOR_HOLD_CONSUME_THROUGH_CLEANUP" as const,
     passed:passed&&cleanup==="ACKNOWLEDGED"&&!observabilityFailed,cleanup,...(failure?{failure}:{}),...(failedStage?{failedStage}:{}),
-    observabilityFailed,...(failureDiagnostic?{failureDiagnostic}:{}),...(cleanupDiagnostic?{cleanupDiagnostic}:{}),
+    observabilityFailed,...(protectedFailure?{protectedFailure}:{}),...(commandFailureLogs?{commandFailureLogs}:{}),...(failureDiagnostic?{failureDiagnostic}:{}),...(cleanupDiagnostic?{cleanupDiagnostic}:{}),
     ...(firstHttpFailure?{firstHttpFailure}:{}),totalMs,totalSeconds:totalMs/1000,
     phasesMs:Object.freeze(phasesMs),grossHoldMicroUsd:hold.amountMicroUsd,money:"RESERVED_NOT_FINAL_COST" as const,
     publicQualificationRecordsWritten:0,learnerProgressWrites:0});

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import{describe,it,expect}from"vitest";
 import{vercelProviderScopeHash,vercelRunnerProfileSchema,vercelRunnerProfileHash,matchesPinnedVercelImage}from"../../functions/src/execution/vercel-identity";
 const h="a".repeat(64),target={provider:"vercel-sandbox",firebaseProject:"satsuniccode",teamId:"team_inert",projectId:"prj_inert"};
@@ -28,5 +29,42 @@ describe("Vercel configuration identity; no authority/qualification",()=>{
       {networkPolicy:"allow-all"},{ports:[3000]},{mounts:["shared"]},{env:{TOKEN:"inert"}},
       {sessionTimeoutMs:300000},{vcpus:2},{learnerMemoryBytes:2147483648},{sdkVersion:"latest"}])
       expect(vercelRunnerProfileSchema.safeParse({...profile(),...extra}).success).toBe(false);
+  });
+});
+
+const wholeVm=()=>{const {learnerMemoryBytes:_memory,...base}=profile();return {...base,
+  format:"vercel-runner-profile-v2",resourceModel:"whole-vm-v1",vcpus:2,providerMemoryMb:4096,
+  learnerDedicatedMemoryBytes:null,memoryVerdictAvailable:false};};
+describe("versioned whole VM identity",()=>{
+  it("retains legacy canonical ordering and hash domain for consumed-job recovery",()=>{
+    expect(vercelRunnerProfileHash(profile())).toBe(createHash("sha256").update("feedcode-vercel-runner-profile-v1\n"+JSON.stringify(profile())).digest("hex"));
+    expect(vercelRunnerProfileHash(wholeVm())).not.toBe(vercelRunnerProfileHash(profile()));
+    expect(vercelProviderScopeHash(wholeVm().target)).toBe(vercelProviderScopeHash(profile().target));
+  });
+  it("requires exactly 2 vCPU / 4096 MB with no dedicated learner memory or MLE promise",()=>{
+    expect(vercelRunnerProfileSchema.parse(wholeVm()).format).toBe("vercel-runner-profile-v2");
+    for(const change of [{vcpus:1},{providerMemoryMb:2048},{learnerDedicatedMemoryBytes:4096},
+      {learnerMemoryBytes:536870912},{memoryVerdictAvailable:true},{resourceModel:"fallback"},
+      {format:"vercel-runner-profile-v1"},{networkPolicy:"allow-all"},{persistent:true}])
+      expect(vercelRunnerProfileSchema.safeParse({...wholeVm(),...change}).success).toBe(false);
+  });
+});
+
+
+describe("4 vCPU performance profile preserves historical identities",()=>{
+  const performance=()=>({...wholeVm(),format:"vercel-runner-profile-v3",vcpus:4,providerMemoryMb:8192});
+  it("accepts only the exact 4/8192 pair and prevents v2 reinterpretation",()=>{
+    expect(vercelRunnerProfileSchema.parse(performance()).vcpus).toBe(4);
+    for(const change of [{vcpus:2},{providerMemoryMb:4096},{vcpus:8,providerMemoryMb:16384},
+      {format:"vercel-runner-profile-v2"},{memoryVerdictAvailable:true},{networkPolicy:"allow-all"}])
+      expect(vercelRunnerProfileSchema.safeParse({...performance(),...change}).success).toBe(false);
+    expect(vercelRunnerProfileSchema.safeParse({...wholeVm(),vcpus:4,providerMemoryMb:8192}).success).toBe(false);
+  });
+  it("retains v2 canonical bytes and shares capacity without inheriting qualification",()=>{
+    const parsed=vercelRunnerProfileSchema.parse(wholeVm());
+    const historical=createHash("sha256").update("feedcode-vercel-runner-profile-v2\n"+JSON.stringify(parsed)).digest("hex");
+    expect(vercelRunnerProfileHash(wholeVm())).toBe(historical);
+    expect(vercelRunnerProfileHash(performance())).not.toBe(historical);
+    expect(vercelProviderScopeHash(performance().target)).toBe(vercelProviderScopeHash(wholeVm().target));
   });
 });

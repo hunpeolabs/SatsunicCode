@@ -1,9 +1,10 @@
 import { z } from "zod/v3";
 import type { Firestore } from "firebase-admin/firestore";
 import { isPinnedVercelSdk,type PinnedVercelSdk } from "./vercel-sdk";
-import { vercelRunnerProfileSchema,vercelRunnerProfileHash,vercelProviderScopeHash,matchesPinnedVercelImage,type VercelRunnerProfile } from "./vercel-identity";
+import { vercelRunnerProfileSchema,vercelRunnerProfileHash,vercelProviderScopeHash,matchesPinnedVercelImage,vercelProviderMemoryMb,type VercelRunnerProfile } from "./vercel-identity";
 import { createVercelPinnedFetch } from "./vercel-transport";
 import { metadataHash } from "./proofs";
+import {qualificationFixturePurpose,resolveQualificationFixture} from './vercel-qualification-fixtures';
 import { qualificationSmokePurpose,type QualificationSmokeCase } from "./vercel-qualification-entry";
 import { vercelCapacityBindingSchema,planVercelCapacityRelease } from "./vercel-capacity";
 export {loadPinnedVercelSdk} from "./vercel-sdk";
@@ -15,8 +16,8 @@ const sha=z.string().regex(/^[a-f0-9]{64}$/),id=z.string().regex(/^[a-zA-Z0-9_-]
   sessionSchema=z.object({sessionId:id,sandboxName:z.string().max(63),profileHash:sha,receiptHash:sha}).strict(),
   cases=z.enum(["json-python","json-javascript","json-typescript","json-java","native-javascript","native-typescript"]);
 const observedSchema=z.object({resumed:z.boolean().optional(),sandbox:z.object({name:z.string(),image:z.string(),persistent:z.literal(false),
-  currentSessionId:id,status:z.literal("stopped")}).passthrough(),session:z.object({id,status:z.literal("stopped"),vcpus:z.literal(1),
-    memory:z.literal(2048),timeout:z.literal(60000),region:z.string(),createdAt:instant,startedAt:instant,stoppedAt:instant,
+  currentSessionId:id,status:z.literal("stopped")}).passthrough(),session:z.object({id,status:z.literal("stopped"),vcpus:z.union([z.literal(1),z.literal(2),z.literal(4)]),
+    memory:z.union([z.literal(2048),z.literal(4096),z.literal(8192)]),timeout:z.literal(60000),region:z.string(),createdAt:instant,startedAt:instant,stoppedAt:instant,
     projectId:z.string().nullish(),sourceSandboxName:z.string().nullish(),networkPolicy:z.object({mode:z.literal("deny-all")}).passthrough()}).passthrough()}).passthrough();
 type ProofData=Readonly<{reservationId:string;consumptionId:string;providerScopeHash:string;purposeHash:string;profileHash:string;
   sessionId:string;sandboxName:string;evidenceHash:string;providerObservationHash:string;verifiedAtMs:number;
@@ -27,12 +28,20 @@ const proofs=new WeakMap<object,ProofData>();
  * then an atomic capacity-only release. No CREATE/START/input/STOP authority,
  * financial settlement, refund, fabricated receipt or QUALIFIED state. */
 export async function recoverStoppedVercelQualificationCapacity(options:Readonly<{db:Firestore;sdk:PinnedVercelSdk;
-  profile:VercelRunnerProfile;token:string;network:typeof globalThis.fetch;reservationId:string;case:QualificationSmokeCase;
-  expectedSessionId:string;expectedReservationHash:string;expectedCapacityHash:string;clock?:()=>number}>){
+  profile:VercelRunnerProfile;token:string;network:typeof globalThis.fetch;reservationId:string;
+  expectedSessionId:string;expectedReservationHash:string;expectedCapacityHash:string;clock?:()=>number} &
+  ({case:QualificationSmokeCase;fixture?:never}|{case?:never;fixture:Readonly<{id:string;version:number;expectedFixtureHash:string;sourceSealHash:string}>})>){
   if(!isPinnedVercelSdk(options.sdk)||!options.token||options.token.split('.').length===3)throw Error("QUALIFICATION_RECOVERY_AUTHORITY_UNAVAILABLE");
   const clock=options.clock??Date.now,profile=vercelRunnerProfileSchema.parse(options.profile),reservationId=z.string().uuid().parse(options.reservationId),
-    kind=cases.parse(options.case),sessionId=id.parse(options.expectedSessionId),scope=vercelProviderScopeHash(profile.target),
-    profileHash=vercelRunnerProfileHash(profile),purposeHash=qualificationSmokePurpose(profile,kind,options.sdk.sourcePinHash),
+    sessionId=id.parse(options.expectedSessionId),scope=vercelProviderScopeHash(profile.target),profileHash=vercelRunnerProfileHash(profile);
+  let purposeHash:string;
+  if(options.fixture){
+    if(options.case!==undefined)throw Error('QUALIFICATION_RECOVERY_BINDING_MISMATCH');
+    const f=resolveQualificationFixture(options.fixture.id,options.fixture.version);
+    if(f.fixtureHash!==options.fixture.expectedFixtureHash)throw Error('QUALIFICATION_RECOVERY_BINDING_MISMATCH');
+    purposeHash=qualificationFixturePurpose(profile,f.id,f.version,options.sdk.sourcePinHash,options.fixture.sourceSealHash);
+  }else purposeHash=qualificationSmokePurpose(profile,cases.parse(options.case),options.sdk.sourcePinHash);
+  const
     dispatchId=metadataHash({kind:"qualification",id:reservationId}),name=`dsa-${dispatchId.slice(0,59)}`;
   sha.parse(options.expectedReservationHash);sha.parse(options.expectedCapacityHash);
   const holdRef=options.db.doc(`executionQualificationReservations/${reservationId}`),capacityRef=options.db.doc(`executionQualificationCapacity/${reservationId}`),
@@ -58,6 +67,7 @@ export async function recoverStoppedVercelQualificationCapacity(options:Readonly
     const row=observedSchema.parse(observed),verifiedAtMs=clock(),reported=box.currentSession();instant.parse(verifiedAtMs);
     if(verifiedAtMs>=deadline||row.resumed===true||row.sandbox.name!==name||row.sandbox.currentSessionId!==sessionId||
       row.session.id!==sessionId||reported.sessionId!==sessionId||row.session.region!==profile.region||
+      row.session.vcpus!==profile.vcpus||row.session.memory!==vercelProviderMemoryMb(profile)||
       !matchesPinnedVercelImage(profile.imageReference,row.sandbox.image)||
       (row.session.projectId!=null&&row.session.projectId!==profile.target.projectId)||
       (row.session.sourceSandboxName!=null&&row.session.sourceSandboxName!==name)||

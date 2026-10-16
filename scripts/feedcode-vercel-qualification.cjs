@@ -63,10 +63,12 @@ async function main(){
       formats:['cjs'],fileName:()=> 'entry.cjs'},rolldownOptions:{external:id=>!id.startsWith('.')&&!id.startsWith('/')}}});
     verifySource();
     for(const relative of inputs)if(!Object.hasOwn(seal.files,relative))throw Error('QUALIFICATION_SOURCE_INPUT_UNSEALED');
-    const entry=require(bundle),packet=entry.qualificationRunPacketSchema.parse(JSON.parse(bytes));
+    const entry=require(bundle),rawPacket=JSON.parse(bytes),isFixture=rawPacket?.format==='feedcode-vercel-qualification-fixture-run-v1',
+      packet=(isFixture?entry.qualificationFixtureRunPacketSchema:entry.qualificationRunPacketSchema).parse(rawPacket);
+    if(isFixture){journal.fixtureId=packet.fixtureId;journal.fixtureVersion=packet.fixtureVersion;journal.fixtureHash=packet.expectedFixtureHash;}
     journal.reservationId=packet.id;journal.packetSha256=crypto.createHash('sha256').update(bytes).digest('hex');
     journal.sourceSealHash=packet.sourceSealHash;
-    const requestedResultFile=path.join(evidenceDirectory,`operator-smoke-${packet.id}.json`);
+    const requestedResultFile=path.join(evidenceDirectory,`operator-${isFixture?'fixture':'smoke'}-${packet.id}.json`);
     // Never overwrite a prior result or rerun a reservation under its filename.
     try{fs.writeFileSync(requestedResultFile,JSON.stringify({...journal,status:'VALIDATING_BEFORE_PAID_IO'},null,2)+'\n',{flag:'wx',mode:0o600});}
     catch(error){if(error?.code==='EEXIST')throw Error('QUALIFICATION_EVIDENCE_ALREADY_EXISTS');throw error;}
@@ -108,11 +110,12 @@ async function main(){
     const db=require('firebase-admin/firestore').getFirestore(app),authority=(await db.doc('executionBudgetAuthority/runner-main').get()).data();
     if(authority?.revision!==packet.budgetAuthorityRevision)throw Error('QUALIFICATION_BUDGET_REVISION_MISMATCH');
     const budget=entry.createVercelQualificationBudget(db,packet.profile.target,Date.now,packet.budgetAuthorityRevision),
-      result=await entry.runVercelQualificationSmoke({sdk,profile:packet.profile,token,network:globalThis.fetch,budget,id:packet.id,
-        amountMicroUsd:packet.amountMicroUsd,case:packet.case,onStage:value=>stage('SMOKE_'+value)});
+      common={sdk,token,network:globalThis.fetch,budget,onStage:value=>stage((isFixture?'FIXTURE_':'SMOKE_')+value)},
+      result=isFixture?await entry.runVercelQualificationFixture({...common,packet}):await entry.runVercelQualificationSmoke({...common,profile:packet.profile,id:packet.id,
+        amountMicroUsd:packet.amountMicroUsd,case:packet.case});
     const evidence={recordedAt:new Date().toISOString(),packetSha256:crypto.createHash('sha256').update(bytes).digest('hex'),result,
       providerMode:'ACTUAL_VERIFIED_SCOPE_SDK_CALLS',credentialValuesWritten:false};
-    journal.result=result;journal.status=result.passed?'SMOKE_PASSED_NOT_FULL_QUALIFICATION':'SMOKE_FAILED';
+    journal.result=result;journal.status=result.passed?(isFixture?'FIXTURE_PASSED_NOT_FULL_QUALIFICATION':'SMOKE_PASSED_NOT_FULL_QUALIFICATION'):(isFixture?'FIXTURE_FAILED':'SMOKE_FAILED');
     writeAtomic(resultFile,evidence);stage('COMPLETE');
     console.log(JSON.stringify({status:journal.status,evidenceFile:resultFile,journalFile,
       totalMs:result.totalMs,totalSeconds:result.totalSeconds,cleanup:result.cleanup,money:result.money}));

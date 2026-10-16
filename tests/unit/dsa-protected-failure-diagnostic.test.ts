@@ -1,0 +1,19 @@
+import {describe,it,expect,vi} from 'vitest';
+import {createHash} from 'node:crypto';
+import {protectedQualificationFailure,qualificationCommandLogDiagnostic} from '../../functions/src/execution/vercel-qualification-diagnostics';
+const digest='a'.repeat(64),base={format:'feedcode-runner-phase-failure-v1',inputDigest:digest,phase:'SUPERVISE',category:'INFRASTRUCTURE'};
+describe('protected failure diagnostics retain only exact bound metadata',()=>{
+ it('returns strict field/byte/hash metadata for valid ASCII input',()=>{const raw=Buffer.from(JSON.stringify(base));expect(protectedQualificationFailure(raw,digest)).toEqual({...base,status:'VALID',byteCount:raw.length,sha256:createHash('sha256').update(raw).digest('hex')});});
+ it.each([Buffer.alloc(4097),Buffer.from([193,194,195]),Buffer.from('not JSON'),Buffer.from(JSON.stringify({...base,extra:'private-owned-value'})),Buffer.from(JSON.stringify({...base,inputDigest:'b'.repeat(64)})),Buffer.from(JSON.stringify({...base,phase:'UNKNOWN'})),Buffer.from(JSON.stringify({...base,category:'SECRET'}))])('never retains invalid or foreign bytes',raw=>{expect(protectedQualificationFailure(raw,digest)).toEqual({status:'INVALID_OR_FOREIGN'});});
+});
+const handle=(rows:unknown[])=>({logs:()=>({async *[Symbol.asyncIterator](){yield* rows;},close:vi.fn()})});
+describe('bounded fixed stderr hints',()=>{
+ it('only complete allowlisted stderr is emitted; stdout/arbitrary text excluded',async()=>{const value=await qualificationCommandLogDiagnostic(handle([{stream:'stdout',data:'secret'},{stream:'stderr',data:'private-owned-value\nNATIVE_'},{stream:'stderr',data:'SANDBOX_UNAVAILABLE\n'}]),Date.now()+5000,Date.now);expect(value).toMatchObject({status:'AVAILABLE',category:'NATIVE_SANDBOX_UNAVAILABLE'});expect(JSON.stringify(value)).not.toMatch(/secret|private-owned/);});
+ it.each([[[{stream:'stderr',data:'COMPILE_ERROR'}]],[[{stream:'stderr',data:'x'.repeat(16385)}]]])('reports truncated output without partial code',async rows=>{expect(await qualificationCommandLogDiagnostic(handle(rows),Date.now()+5000,Date.now)).toEqual({status:'TRUNCATED'});});
+ it('does not pick a cause from multiple category lines',async()=>{expect(await qualificationCommandLogDiagnostic(handle([{stream:'stderr',data:'COMPILE_ERROR\nRUNTIME_ERROR\n'}]),Date.now()+5000,Date.now)).toEqual({status:'AMBIGUOUS'});});
+ it('rejects malformed rows and ignores non-ASCII/free text',async()=>{expect(await qualificationCommandLogDiagnostic(handle([{stream:'invalid',data:'secret'}]),Date.now()+5000,Date.now)).toEqual({status:'MALFORMED'});expect(await qualificationCommandLogDiagnostic(handle([{stream:'stderr',data:'ÅBC\nprivate-value\n'}]),Date.now()+5000,Date.now)).toEqual({status:'UNCLASSIFIED'});});
+ it('never starts a read after deadline',async()=>{const logs=vi.fn();expect(await qualificationCommandLogDiagnostic({logs},1,()=>1)).toEqual({status:'DEADLINE'});expect(logs).not.toHaveBeenCalled();});
+ it('aborts a stalled stream at5s and closes handle',async()=>{vi.useFakeTimers();const close=vi.fn();try{const pending=qualificationCommandLogDiagnostic({logs:()=>({[Symbol.asyncIterator](){return{next:()=>new Promise<IteratorResult<unknown>>(()=>{})};},close})},Date.now()+5000,Date.now);await vi.advanceTimersByTimeAsync(5000);expect(await pending).toEqual({status:'DEADLINE'});expect(close).toHaveBeenCalledOnce();}finally{vi.useRealTimers();}});
+ it.each(['private-owned-value',new Proxy(Error('private-owned-value'),{getPrototypeOf(){throw Error('must not invoke');}})])('hostile SDK errors remain unavailable without invoking prototypes',async error=>{expect(await qualificationCommandLogDiagnostic({logs(){throw error;}},Date.now()+5000,Date.now)).toEqual({status:'UNAVAILABLE'});});
+ it('unavailable SDK read never leaks error text',async()=>{expect(await qualificationCommandLogDiagnostic({logs(){throw Error('private-owned-value');}},Date.now()+5000,Date.now)).toEqual({status:'UNAVAILABLE'});});
+});

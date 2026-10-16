@@ -15,10 +15,17 @@ import { nativeBankDigest, NATIVE_COMPARISON_REVISION, NATIVE_GRADER_REVISION } 
 const directory = process.env.DSA_VERCEL_SDK_CANDIDATE;
 const h = "a".repeat(64), at = Date.UTC(2026, 9, 14), sid = "session_owned", cmdId = "command_owned";
 const target = { provider: "vercel-sandbox", firebaseProject: "satsuniccode", teamId: "team_inert", projectId: "prj_inert" };
-const profile = vercelRunnerProfileSchema.parse({ format: "vercel-runner-profile-v1", target, sdkVersion: "3.8.0",
+const legacyProfile = vercelRunnerProfileSchema.parse({ format: "vercel-runner-profile-v1", target, sdkVersion: "3.8.0",
   imageReference: "owned/runner@sha256:" + h, imageDigest: h, entrypointHash: h, harnessHash: h, protocolHash: h,
   resourceProfileHash: h, startProtocolHash: h, region: "sin1", vcpus: 1, persistent: false, networkPolicy: "deny-all",
   ports: [], mounts: [], sessionTimeoutMs: 60000, learnerMemoryBytes: 536870912, memoryEnforcementRevision: h });
+describe.each(["legacy", "whole-vm", "whole-vm-performance"])("%s resource policy", resourceModel=>{
+if(legacyProfile.format!=="vercel-runner-profile-v1")throw Error("LEGACY_FIXTURE_REQUIRED");
+const {learnerMemoryBytes:_legacyMemory,...base}=legacyProfile;
+const profile=resourceModel==="legacy"?legacyProfile:vercelRunnerProfileSchema.parse({...base,
+  format:resourceModel==="whole-vm-performance"?"vercel-runner-profile-v3":"vercel-runner-profile-v2",resourceModel:"whole-vm-v1",
+  vcpus:resourceModel==="whole-vm-performance"?4:2,providerMemoryMb:resourceModel==="whole-vm-performance"?8192:4096,
+  learnerDedicatedMemoryBytes:null,memoryVerdictAvailable:false});
 function attempt(sourceHash=h,suiteDigest=h) {
   const ownerUid = "owned", requestId = randomUUID(), scope = vercelProviderScopeHash(target);
   const policy = qualifiedDsaPolicySchema.parse({ format: "v2", ownerUid, requestId, payloadHash: h, clientFingerprint: h,
@@ -40,7 +47,7 @@ function attempt(sourceHash=h,suiteDigest=h) {
     claimAuthorityHash: h, originMonth: "2026-10", reservedMicroUsd: 1000, liabilityGenerationHash: h,
     claimedAtMs: at - 1, gateState: "CONSUMED", gateRevision: 1, consumeStarted: true, consumedAtMs: at });
 }
-const session = (status = "running") => ({ id: sid, memory: 2048, vcpus: 1, region: "sin1", timeout: 60000,
+const session = (status = "running") => ({ id: sid, memory: profile.vcpus*2048, vcpus: profile.vcpus, region: "sin1", timeout: 60000,
   status, requestedAt: at, startedAt: at, createdAt: at, updatedAt: at, cwd: "/opt/satscode", networkPolicy: { mode: "deny-all" } });
 const command = () => ({ id: cmdId, name: "/usr/local/bin/python3.13", args: ["-I", "/opt/satscode/supervisor.py"],
   cwd: "/opt/satscode", sessionId: sid, exitCode: null, startedAt: at });
@@ -59,12 +66,25 @@ describe.runIf(Boolean(directory))("source-pinned SDK session driver; synthetic 
     const recovered=await cold.hydrateKnown(a,receipt,undefined,at+15000);
     expect(cold.receipt(recovered,a).providerId).toBe(sid);expect(network).toHaveBeenCalledTimes(2);
   });
+  it.each(["memory","vcpus"])("rejects mismatched %s in allocation readback",async(field)=>{
+    const a=attempt(),sdk=await loadPinnedVercelSdk(directory),name=`dsa-${a.dispatchId.slice(0,59)}`;
+    const network=vi.fn(async(_input,init)=>{
+      expect(JSON.parse(String(init?.body)).resources).toEqual({vcpus:profile.vcpus});
+      return new Response(JSON.stringify({sandbox:{name,image:profile.imageReference,persistent:false,
+        currentSessionId:sid,status:"running",createdAt:at,updatedAt:at},routes:[],
+        session:{...session(),[field]:field==="memory"?(profile.vcpus===1?4096:2048):(profile.vcpus===1?2:1)}}),
+        {headers:{"content-type":"application/json"}});
+    });
+    const driver=createVercelSdkSessionDriver({sdk,profile,token:"inert-not-a-credential",network,clock:()=>at});
+    await expect(driver.createOnce(a)).rejects.toThrow();
+    expect(network).toHaveBeenCalledTimes(1);
+  });
   it("rejects JWT/OIDC credentials before the SDK can invoke ambient refresh",async()=>{
     const sdk=await loadPinnedVercelSdk(directory),network=vi.fn(),jwt="e30."+Buffer.from(JSON.stringify({owner_id:"team_inert",project_id:"prj_inert"})).toString("base64url")+".signature";
     expect(()=>createVercelSdkSessionDriver({sdk,profile,token:jwt,network})).toThrow("AUTHORITY_UNAVAILABLE");
     expect(network).not.toHaveBeenCalled();
   });
-  it.each(["COMPLETE","NATIVE","COMPILE_ERROR","FOREIGN_INPUT"])("private SDK ports verify protected %s across fresh worker instances",async(kind)=>{
+  it.each(["COMPLETE","NATIVE","COMPILE_ERROR","FOREIGN_INPUT","MEMORY_LIMIT"])("private SDK ports verify protected %s across fresh worker instances",async(kind)=>{
     const source="owned-inert-source",raw="x",inputDigest=vercelRequestBodyHash(raw),
       bank=kind==="NATIVE"?{format:"dsa-native-bank-v1",binding:{slug:"owned-native",revision:"dsa-421-v1",interface:"js-semantics-v1",
         hashFormat:"dsa-public-artifact-v1",publicArtifactHash:h},mode:"submit",comparison:"native-trace-v1",comparisonRevision:NATIVE_COMPARISON_REVISION,
@@ -91,7 +111,7 @@ describe.runIf(Boolean(directory))("source-pinned SDK session driver; synthetic 
       if(url.includes("/fs/read")){
         if(body.path==="/run/feedcode/result")return ["COMPLETE","NATIVE"].includes(kind)?new Response(output,{headers:{"content-type":"application/octet-stream"}}):new Response(null,{status:404});
         return new Response(JSON.stringify({format:"feedcode-runner-phase-failure-v1",inputDigest:kind==="FOREIGN_INPUT"?h:inputDigest,
-          phase:"COMPILE",category:"COMPILE_ERROR"}),{headers:{"content-type":"application/octet-stream"}});
+          phase:kind==="MEMORY_LIMIT"?"EXECUTE":"COMPILE",category:kind==="MEMORY_LIMIT"?"MEMORY_LIMIT":"COMPILE_ERROR"}),{headers:{"content-type":"application/octet-stream"}});
       }
       const observedCommand=kind==="NATIVE"?{...command(),args:["-I","/opt/satscode/native/main.py"]}:command();
       if(url.includes("/stdin"))return new Response(JSON.stringify({command:observedCommand,bytesWritten:body?.data||body?.close?1:0}),{headers:{"content-type":"application/json"}});
@@ -119,6 +139,7 @@ describe.runIf(Boolean(directory))("source-pinned SDK session driver; synthetic 
           input:inputDeliverySchema.parse({...input,state:"ACKNOWLEDGED",revision:2})})});
     const readsBefore=network.mock.calls.length;
     const read=restarted.provider.readDsaKnown!({attempt:a,providerId:sid,deadlineMs:at+15000,signal:new AbortController().signal});
+    if(kind==="MEMORY_LIMIT"&&resourceModel!=="legacy"){await expect(read).rejects.toThrow("UNSUPPORTED_MEMORY_VERDICT");return;}
     if(kind==="FOREIGN_INPUT"){await expect(read).rejects.toThrow("INVALID_PROTECTED_FAILURE_INPUT");return;}
     const result=await read,verified=await restarted.verifier.outcomeDsa(result.outcome,a);
     expect(verified.metadata.kind).toBe(["COMPLETE","NATIVE"].includes(kind)?"COMPLETE_CASE_BUNDLE":"AUTHENTICATED_PHASE_FAILURE");
@@ -201,4 +222,6 @@ describe.runIf(Boolean(directory))("source-pinned SDK session driver; synthetic 
     expect(driver.cleanup(cleanup)).toMatchObject({ sessionId: sid, dispatchId: a.dispatchId });
     expect(() => driver.cleanup(Object.freeze({}) as typeof cleanup)).toThrow(); expect(network).toHaveBeenCalledTimes(6);
   });
+});
+
 });

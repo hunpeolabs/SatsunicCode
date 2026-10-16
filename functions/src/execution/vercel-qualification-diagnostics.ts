@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {types} from 'node:util';
+import {z} from 'zod/v3';
 /** Fixed vocabulary only. Provider text is an untrusted hint, never execution,
  * fix selection or qualification authority. Never retain raw error values. */
 const providerCodes=new Set(['forbidden','unauthorized','not_found','bad_request','invalid_request','internal_error',
@@ -58,4 +59,58 @@ export function qualificationFailureDiagnostic(error:unknown):QualificationFailu
     if(typeof message==='string'&&boundaryCodes.has(message))return Object.freeze({category:'TRANSPORT_BOUNDARY',boundaryCode:message});
   }catch{/* Hostile or unexpected shapes never become evidence authority. */}
   return Object.freeze({category:'IO_UNCLASSIFIED'});
+}
+
+
+// Trusted root-owned failure file, separate from untrusted provider/log hints.
+const phaseFailureSchema=z.object({format:z.literal('feedcode-runner-phase-failure-v1'),
+ inputDigest:z.string().regex(/^[a-f0-9]{64}$/),phase:z.enum(['COMPILE','EXECUTE','SUPERVISE']),
+ category:z.enum(['COMPILE_ERROR','RUNTIME_ERROR','TIME_LIMIT','MEMORY_LIMIT','INFRASTRUCTURE'])}).strict();
+export function protectedQualificationFailure(raw:Buffer,expectedInputDigest:string){
+ try{
+  if(raw.length>4096||raw.some(byte=>byte>127))throw Error('INVALID');
+  const value=phaseFailureSchema.parse(JSON.parse(raw.toString('ascii')));
+  if(value.inputDigest!==expectedInputDigest)throw Error('FOREIGN');
+  return Object.freeze({status:'VALID' as const,...value,byteCount:raw.length,sha256:createHash('sha256').update(raw).digest('hex')});
+ }catch{return Object.freeze({status:'INVALID_OR_FOREIGN' as const});}
+}
+// Finite vocabulary from immutable supervisor/native source; not a verdict.
+const rootStderrCategories=new Set(["CLEANUP_UNCONFIRMED", "COMPILER_PROTOCOL_FAILURE", "COMPILE_ERROR", "COMPILE_FILE_LIMIT", "COMPILE_OUTPUT_LIMIT", "COMPILE_TIME_LIMIT", "CREDENTIALS_PRESENT", "INPUT_DEADLINE", "INVALID_CDP_IDENTITY", "INVALID_CHILD_RESULT", "INVALID_ENTRYPOINT", "INVALID_ENVELOPE", "INVALID_OBSERVER_RESULT", "INVALID_OBSERVER_STATE", "INVALID_REQUEST", "INVALID_RESOURCE_POLICY", "INVALID_TIMING", "MEMORY_LIMIT", "NATIVE_SANDBOX_UNAVAILABLE", "NATIVE_SUPERVISION_FAILED", "OBSERVER_POLL_LIMIT", "OUTPUT_LIMIT", "PRIOR_CHILD_PRESENT", "PROCESS_LIMIT", "REMOTE_LINUX_IMAGE_REQUIRED", "RUNTIME_ERROR", "SUPERVISION_FAILED", "SUPERVISION_UNAVAILABLE", "TIME_LIMIT", "UNKNOWN_CHILD_KILL", "UNQUALIFIED_RUNTIME_IMAGE", "UNSAFE_CLEANUP_RUNTIME", "UNSAFE_COMPILE_OUTPUT", "UNSAFE_IMAGE", "UNSUPPORTED_INTERFACE"]);
+export type QualificationLogHandle={logs(options:{signal:AbortSignal}):AsyncIterable<unknown>&{close?:()=>void}};
+export type QualificationCommandLogDiagnostic=Readonly<{status:'AVAILABLE'|'AMBIGUOUS'|'UNCLASSIFIED'|'TRUNCATED'|'MALFORMED'|'DEADLINE'|'UNAVAILABLE';
+ category?:string;authority?:'UNTRUSTED_FIXED_STDERR_HINT_NOT_VERDICT'}>;
+export async function qualificationCommandLogDiagnostic(command:QualificationLogHandle,deadline:number,clock:()=>number,
+ boundaryReason:()=>string|undefined=()=>undefined):Promise<QualificationCommandLogDiagnostic>{
+ const remaining=Math.min(5000,deadline-clock());
+ if(!Number.isFinite(remaining)||remaining<=0)return Object.freeze({status:'DEADLINE'});
+ const controller=new AbortController();let timedOut=false,logs:ReturnType<QualificationLogHandle['logs']>|undefined;
+ let rejectAbort:()=>void=()=>{};
+ const aborted=new Promise<never>((_,reject)=>{rejectAbort=()=>reject(Error('DIAGNOSTIC_DEADLINE'));controller.signal.addEventListener('abort',rejectAbort,{once:true});});
+ const timer=setTimeout(()=>{timedOut=true;controller.abort();},remaining);
+ try{
+  logs=command.logs({signal:controller.signal});
+  const read=async():Promise<QualificationCommandLogDiagnostic>=>{
+   let bytes=0,pending='',categories:string[]=[];
+   for await(const row of logs!){
+    if(clock()>=deadline)return {status:'DEADLINE'};
+    const stream=own(row,'stream'),data=own(row,'data');
+    if((stream!=='stdout'&&stream!=='stderr')||typeof data!=='string')return {status:'MALFORMED'};
+    bytes+=Buffer.byteLength(data);if(bytes>16384)return {status:'TRUNCATED'};
+    if(stream!=='stderr')continue;
+    pending+=data;const lines=pending.split('\n');pending=lines.pop()!;
+    for(const line of lines)if(rootStderrCategories.has(line)){if(categories.length<2)categories.push(line);}
+   }
+   if(pending)return {status:'TRUNCATED'};
+   if(categories.length>1)return {status:'AMBIGUOUS'};
+   return categories.length?{status:'AVAILABLE',category:categories[0],authority:'UNTRUSTED_FIXED_STDERR_HINT_NOT_VERDICT'}:{status:'UNCLASSIFIED'};
+  };
+  return Object.freeze(await Promise.race([read(),aborted]));
+ }catch(error){
+  const reason=boundaryReason(),malformed=own(error,'name')==='ZodError'||(types.isNativeError(error)&&own(Object.getPrototypeOf(error),'name')==='SyntaxError');
+  return Object.freeze({status:reason==='VERCEL_RESPONSE_TOO_LARGE'?'TRUNCATED':
+   timedOut||clock()>=deadline||reason==='VERCEL_REQUEST_DEADLINE'?'DEADLINE':malformed?'MALFORMED':'UNAVAILABLE'});
+ }finally{
+  clearTimeout(timer);controller.signal.removeEventListener('abort',rejectAbort);controller.abort();
+  try{logs?.close?.();}catch{/* Diagnostics never block STOP. */}
+ }
 }

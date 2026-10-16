@@ -20,6 +20,10 @@ for (const scenario of [
   "scoped-matching",
   "scoped-config-mismatch",
   "scoped-missing-function",
+  "dsa-matching",
+  "dsa-mismatch",
+  "dsa-partial",
+  "dsa-closed-stale",
 ]) {
   test(`Functions archive readback: ${scenario}`, async () => {
     const temp = await mkdtemp(path.join(os.tmpdir(), "release-readback-"));
@@ -28,7 +32,13 @@ for (const scenario of [
     try {
       const m = await syntheticCandidate(temp),
         source = path.join(temp, "functions");
-      const scoped = scenario.startsWith("scoped-");
+      const scoped =
+        scenario.startsWith("scoped-") || scenario.startsWith("dsa-");
+      const dsa = {
+        DSA_VERCEL_RUNTIME_REVISION: "a".repeat(64),
+        DSA_VERCEL_IMPLEMENTATION_REVISION: "b".repeat(64),
+        DSA_VERCEL_CREDENTIAL_REVISION: "c".repeat(64),
+      };
       if (scoped) {
         m.productionConfigHash = "a".repeat(64);
         m.functions = PROFILE_PROGRESS_FUNCTIONS.map((id) => ({
@@ -38,7 +48,15 @@ for (const scenario of [
         await mkdir(path.join(temp, "runtime"));
         await writeFile(
           path.join(temp, "runtime/backend.env"),
-          "LEARNER_PROGRESS_ENABLED=false\nLEARNER_PROGRESS_ACCESS_MODE=closed\n",
+          "LEARNER_PROGRESS_ENABLED=false\nLEARNER_PROGRESS_ACCESS_MODE=closed\n" +
+            (scenario.startsWith("dsa-")
+              ? Object.entries(dsa)
+                  .map(
+                    ([k, v]) =>
+                      `${k}=${scenario === "dsa-closed-stale" ? "" : v}\n`,
+                  )
+                  .join("")
+              : ""),
         );
       }
       if (scenario === "tampered")
@@ -101,9 +119,16 @@ for (const scenario of [
               environmentVariables: {
                 LEARNER_PROGRESS_ENABLED: "false",
                 LEARNER_PROGRESS_ACCESS_MODE: "closed",
+                ...(scenario.startsWith("dsa-") ? dsa : {}),
               },
             },
           }));
+          if (scenario === "dsa-mismatch")
+            observed.functions[0].serviceConfig.environmentVariables.DSA_VERCEL_RUNTIME_REVISION =
+              "d".repeat(64);
+          if (scenario === "dsa-partial")
+            delete observed.functions[0].serviceConfig.environmentVariables
+              .DSA_VERCEL_CREDENTIAL_REVISION;
           if (scenario === "scoped-config-mismatch")
             observed.functions[0].serviceConfig.environmentVariables.LEARNER_PROGRESS_ACCESS_MODE =
               "public";
@@ -111,7 +136,7 @@ for (const scenario of [
         }
         return new Response(JSON.stringify(observed));
       };
-      if (scenario === "scoped-matching") {
+      if (scenario === "scoped-matching" || scenario === "dsa-matching") {
         const result = await verifyFunctions(m, temp);
         strict.equal(result.functions.length, 5);
         strict.deepEqual(
@@ -131,7 +156,7 @@ for (const scenario of [
       else
         await strict.rejects(
           verifyFunctions(m, temp),
-          /MISMATCH|ACTIVE|PROVENANCE/,
+          /MISMATCH|ACTIVE|PROVENANCE|DSA_RUNTIME_REVISIONS_INCOMPLETE_OR_INVALID/,
         );
     } finally {
       globalThis.fetch = originalFetch;

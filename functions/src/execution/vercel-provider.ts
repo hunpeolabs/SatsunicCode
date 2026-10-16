@@ -73,6 +73,7 @@ export function createVercelExecutionPorts(options: Readonly<{
         if(failureBytes===null)return {receipt:s.handle};
         if(signal.aborted||clock()>=deadlineMs||failureBytes.byteLength>4096||failureBytes.some(byte=>byte>127))throw Error("INVALID_PROTECTED_FAILURE");
         const failure=failureSchema.parse(JSON.parse(failureBytes.toString("ascii")));
+        if(failure.category==="MEMORY_LIMIT"&&!driver.memoryVerdictAvailable)throw Error("UNSUPPORTED_MEMORY_VERDICT");
         if(failure.inputDigest!==s.input.inputDigest)throw Error("INVALID_PROTECTED_FAILURE_INPUT");
         const evidenceHash=createHash("sha256").update(failureBytes).digest("hex"),artifact:VerifiedOutcomeArtifact={metadata:outcomeSchema.parse({
           format:"v1",kind:"AUTHENTICATED_PHASE_FAILURE",origin:"PROVIDER_EXECUTION",attemptId:attempt.attemptId,dispatchId:attempt.dispatchId,
