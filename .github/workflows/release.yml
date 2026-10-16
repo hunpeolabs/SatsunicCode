@@ -103,6 +103,10 @@ jobs:
           test "$("$npm_prefix/bin/npm" --version)" = "11.12.1"
           printf '%s\n' "$npm_prefix/bin" >> "$GITHUB_PATH"
       - run: npm ci
+      - name: Compile and seal backend for release contract checks
+        run: |
+          npm run build -w functions
+          node scripts/feedcode-vercel-runtime-seal.cjs functions/lib
       - name: Release safety and workflow contracts
         run: |
           node --test tests/release/*.test.mjs
