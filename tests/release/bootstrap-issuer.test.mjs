@@ -226,3 +226,56 @@ test("issuer labels provider authentication failure without raw output", async (
     { message: "RECOVERY_ISSUER_PROJECT_READ_FAILED" },
   );
 });
+
+test("issuer binds version pins to reviewed policy and candidate", async () => {
+  const p = structuredClone(policy);
+  p.bootstrap.secretVersions = { FEEDCODE_GROWTH_CAPABILITY_KEY: "1" };
+  const m = {
+    ...manifest,
+    releasePolicyHash: policyDigest(p),
+    functionContractVersion: 1,
+    functions: [
+      {
+        id: "submitFeedback",
+        platform: "gcfv2",
+        secrets: ["FEEDCODE_GROWTH_CAPABILITY_KEY"],
+        runtime: {
+          serviceAccount:
+            "release-runtime@satsuniccode.iam.gserviceaccount.com",
+          minInstances: 0,
+          maxInstances: 2,
+          concurrency: 2,
+        },
+      },
+    ],
+  };
+  const observation = {
+    ...snapshot,
+    requiredSecrets: ["FEEDCODE_GROWTH_CAPABILITY_KEY"],
+    secretVersions: p.bootstrap.secretVersions,
+  };
+  const call = (s) =>
+    issueBootstrap(
+      m,
+      p,
+      context,
+      inputs,
+      s,
+      quality,
+      m.productionSourceHash,
+      true,
+    );
+  const result = await call(observation);
+  strict.deepEqual(result.bindings.secretVersions, p.bootstrap.secretVersions);
+  await strict.rejects(
+    call({
+      ...observation,
+      secretVersions: { FEEDCODE_GROWTH_CAPABILITY_KEY: "2" },
+    }),
+    /BOOTSTRAP_SECRET_POLICY_MISMATCH/,
+  );
+  await strict.rejects(
+    call({ ...observation, requiredSecrets: [] }),
+    /SECRET_INVENTORY/,
+  );
+});

@@ -278,6 +278,7 @@ test("pre-auth recovery/pristine selection and source/closed/record denial do no
   ).manifest;
   // Preserve the exact archived closed policy; current scoped admission is separate.
   delete p.scopedActivation;
+  delete p.bootstrap.secretVersions;
   p.configDigest = m.productionConfigHash;
   const context = {
     repository: p.repository,

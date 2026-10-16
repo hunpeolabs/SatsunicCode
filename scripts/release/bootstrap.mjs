@@ -1,3 +1,4 @@
+import { validateSecretReadiness } from "./growth-contract.mjs";
 import { validateActiveBinding } from "./active-recovery.mjs";
 import { validateRecoveryBinding } from "./bootstrap-recovery.mjs";
 import { readFile } from "node:fs/promises";
@@ -38,10 +39,15 @@ export function validateBootstrapBindings(value, manifest, now = Date.now()) {
       value.activation === "closed",
     "BOOTSTRAP_EFFECTS_FORBIDDEN",
   );
-  assert(
-    Array.isArray(value.requiredSecrets) && value.requiredSecrets.length === 0,
-    "BOOTSTRAP_SECRET_ACCESS_FORBIDDEN",
-  );
+  if (manifest.functionContractVersion === 1)
+    validateSecretReadiness(value, manifest.functions);
+  else
+    assert(
+      Array.isArray(value.requiredSecrets) &&
+        value.requiredSecrets.length === 0 &&
+        Object.keys(value.secretVersions ?? {}).length === 0,
+      "BOOTSTRAP_SECRET_ACCESS_FORBIDDEN",
+    );
   assert(
     Array.isArray(value.requiredServices) &&
       value.requiredServices.length > 0 &&

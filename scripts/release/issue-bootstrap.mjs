@@ -1,4 +1,10 @@
 import {
+  requiredFunctionSecrets,
+  validateSecretReadiness,
+  validateSecretVersionMetadata,
+  validateSecretAccessor,
+} from "./growth-contract.mjs";
+import {
   loadActiveRecord,
   validateActiveRecord,
   reconcileActiveRecovery,
@@ -62,6 +68,7 @@ export const CLOSED_SERVICES = [
   "firestore",
   "firebasehosting",
   "identitytoolkit",
+  "secretmanager",
   "firebasedatabase",
   "storage",
 ].map((name) => `${name}.googleapis.com`);
@@ -79,6 +86,7 @@ export async function readBootstrapPrerequisites(
   },
   manifest = null,
   sourceRoot = process.cwd(),
+  secretVersions = {},
 ) {
   const read = (phase, ...args) =>
     recoveryReadPhase(phase, () => ports.request(...args));
@@ -206,7 +214,13 @@ export async function readBootstrapPrerequisites(
       ports.ruleRelease(`firebase.storage/${bucket}`),
     ),
   };
+  const secretReadiness = await readBootstrapSecretMetadata(
+    manifest,
+    secretVersions,
+    (url) => read("ISSUER_SECRET_METADATA", url),
+  );
   return {
+    ...secretReadiness,
     project: PROJECT,
     storageBucket: bucket,
     databaseUrl: databases[0].databaseUrl.replace(/\/$/, ""),
@@ -229,6 +243,40 @@ export async function readBootstrapPrerequisites(
     providerMutations: 0,
     paidCalls: 0,
   };
+}
+export async function readBootstrapSecretMetadata(
+  manifest,
+  secretVersions,
+  read = request,
+) {
+  const requiredSecrets =
+    manifest?.functionContractVersion === 1
+      ? requiredFunctionSecrets(manifest.functions)
+      : [];
+  const bindings = { requiredSecrets, secretVersions };
+  if (manifest?.functionContractVersion === 1)
+    validateSecretReadiness(bindings, manifest.functions);
+  else
+    assert(
+      Object.keys(secretVersions).length === 0,
+      "BOOTSTRAP_SECRET_ACCESS_FORBIDDEN",
+    );
+  for (const name of requiredSecrets) {
+    const metadata = await read(
+      `https://secretmanager.googleapis.com/v1/projects/${PROJECT}/secrets/${name}/versions/${secretVersions[name]}`,
+    );
+    validateSecretVersionMetadata(name, secretVersions[name], metadata);
+    const iam = await read(
+      `https://secretmanager.googleapis.com/v1/projects/${PROJECT}/secrets/${name}:getIamPolicy?options.requestedPolicyVersion=3`,
+    );
+    for (const account of new Set(
+      manifest.functions
+        .filter((f) => f.secrets.includes(name))
+        .map((f) => f.runtime.serviceAccount),
+    ))
+      validateSecretAccessor(iam, account);
+  }
+  return bindings;
 }
 export function validateBootstrapApproval(
   manifest,
@@ -345,6 +393,14 @@ export async function issueBootstrap(
       providerSnapshot.paidCalls === 0,
     "BOOTSTRAP_PROOF_INPUT_REQUIRED",
   );
+  if (manifest.functionContractVersion === 1) {
+    validateSecretReadiness(providerSnapshot, manifest.functions);
+    assert(
+      canonical(providerSnapshot.secretVersions ?? {}) ===
+        canonical(policy.bootstrap?.secretVersions ?? {}),
+      "BOOTSTRAP_SECRET_POLICY_MISMATCH",
+    );
+  }
   const recovery = policy.bootstrap?.recovery;
   assert(
     recovery?.strategy === "safe-off-roll-forward" &&
@@ -377,7 +433,10 @@ export async function issueBootstrap(
     maxPaidCalls: 0,
     credentialAccessApproved: false,
     activation: "closed",
-    requiredSecrets: [],
+    requiredSecrets: providerSnapshot.requiredSecrets ?? [],
+    ...(manifest.functionContractVersion === 1
+      ? { secretVersions: providerSnapshot.secretVersions ?? {} }
+      : {}),
     requiredServices: providerSnapshot.requiredServices,
     databaseUrl: providerSnapshot.databaseUrl,
     storageBucket: providerSnapshot.storageBucket,
@@ -534,7 +593,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.log("BOOTSTRAP_NO_CLOUD_PREAUTH_CHECK_PASSED");
     } else {
       validateQualificationReader(precheck);
-      const snapshot = await readBootstrapPrerequisites(undefined, manifest);
+      const snapshot = await readBootstrapPrerequisites(
+        undefined,
+        manifest,
+        process.cwd(),
+        policy.bootstrap.secretVersions ?? {},
+      );
       const result = await issueBootstrap(
         manifest,
         policy,

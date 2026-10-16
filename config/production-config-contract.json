@@ -26,6 +26,11 @@
       "VITE_FIREBASE_STORAGE_EMULATOR_PORT",
       "VITE_GOOGLE_CLIENT_ID"
     ],
+    "apps/web/src/growth/api.ts": [
+      "VITE_FEEDCODE_ACHIEVEMENTS_ENABLED",
+      "VITE_FEEDCODE_FEEDBACK_ENABLED",
+      "VITE_FEEDCODE_GROWTH_ENABLED"
+    ],
     "apps/web/src/security/recaptcha.ts": [
       "VITE_RECAPTCHA_CHALLENGE_SITE_KEY",
       "VITE_RECAPTCHA_ENABLED",
@@ -52,6 +57,10 @@
     ],
     "functions/src/execution/actor.ts": [
       "FUNCTIONS_EMULATOR"
+    ],
+    "functions/src/growth/core.ts": [
+      "FUNCTIONS_EMULATOR",
+      "STUDIO_ENABLED"
     ],
     "functions/src/index.ts": [
       "FUNCTIONS_EMULATOR"

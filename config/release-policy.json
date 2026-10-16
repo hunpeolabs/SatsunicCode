@@ -6,7 +6,7 @@
   "project": "satsuniccode",
   "ref": "refs/heads/main",
   "workflow": ".github/workflows/release.yml",
-  "configDigest": "96e2f4508434783e166075a9f93c9c48fc07b45ea7eae11c3003b93998cc49c5",
+  "configDigest": "81246fe404ed58c16b78769be09d512f27059736e8b980e3938740d68b801699",
   "provenance": {
     "adapter": "kms",
     "issuer": "https://token.actions.githubusercontent.com",
@@ -27,6 +27,9 @@
       "evidence": "https://github.com/phamhungptithcm/SatsunicCode/blob/main/docs/plans/production-deploy-e2e-deferral-delta-v1.md",
       "rtoSeconds": 3600,
       "rpoSeconds": 300
+    },
+    "secretVersions": {
+      "FEEDCODE_GROWTH_CAPABILITY_KEY": "1"
     }
   },
   "baseline": null,
