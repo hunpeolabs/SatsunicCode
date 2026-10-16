@@ -1,3 +1,5 @@
+import FeedbackButton from "./feedback/FeedbackButton";
+import { featureFromPath, measureAction } from "../growth/events";
 import { LoadingState } from "../components/LoadingRegion";
 import { useActionNotice } from "../hooks/useToastNotice";
 import { useEffect, useRef, useState } from "react";
@@ -320,6 +322,7 @@ export default function Assistant({ collapsed = false, routeKey = "/" }: { colla
   }
   return createPortal(
     <>
+      <FeedbackButton visible={!open && hidden && !hiding} feature={featureFromPath(window.location.pathname)} />
       {!open && (hidden || hiding) && (
         <button
           className={styles.launcher}
@@ -328,7 +331,7 @@ export default function Assistant({ collapsed = false, routeKey = "/" }: { colla
           disabled={hiding}
           aria-label={t(text("Mở Ask Feedcode", "Open Ask Feedcode"))}
           title="Ask Feedcode"
-          onClick={() => { if (collapsed) setOpen(true); else setHidden(false); }}
+          onClick={() => { measureAction("open", "ask"); if (collapsed) setOpen(true); else setHidden(false); }}
         >
           <Icon kind="chat" />
           <span className={styles.hint} aria-hidden="true">

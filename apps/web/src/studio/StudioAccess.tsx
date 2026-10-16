@@ -32,6 +32,9 @@ export const permissionLabels: Record<string, [string, string]> = {
   import: ["Nhập dữ liệu", "Imports"],
   access: ["Quản lý quyền", "Access management"],
   operations: ["Xem vận hành", "Operations"],
+  "growth-read": ["Xem tăng trưởng", "Growth analytics"],
+  "learners-read": ["Xem người dùng", "Learner directory"],
+  "feedback-manage": ["Xử lý góp ý", "Feedback management"],
 };
 interface Proposal {
   targetName?: string;
@@ -191,6 +194,7 @@ export default function StudioAccess({
         <>
           <ResourceState
             error={staff.error}
+            refreshing={staff.refreshing}
             loading={!staff.value}
             reload={staff.reload}
           />
@@ -383,6 +387,7 @@ export default function StudioAccess({
                     ],
                     [w("Cộng đồng", "Community"), ["community", "salary"]],
                     [w("Hỗ trợ", "Support"), ["support-dispatch", "support"]],
+                    [w("Tăng trưởng", "Growth"), ["growth-read", "learners-read", "feedback-manage"]],
                     [
                       w("Trang chủ", "Homepage"),
                       ["site-edit", "site-review", "site-publish"],
@@ -557,6 +562,7 @@ export default function StudioAccess({
         <>
           <ResourceState
             error={requests.error}
+            refreshing={requests.refreshing}
             loading={!requests.value}
             reload={requests.reload}
           />

@@ -1,3 +1,4 @@
+import StudioCurriculum from "./StudioCurriculum";
 import StaffPicker from "./components/StaffPicker";
 import { confirmLeave } from "./components/Management";
 import { useState } from "react";
@@ -41,21 +42,35 @@ export default function StudioProjects({
   const { w } = useWords(),
     [tab, setTab] = useState(
       access
-        ? "content"
+        ? "curriculum"
         : management?.permissions.includes("project-dispatch")
           ? "dispatch"
           : "review",
     ),
     [selected, setSelected] = useState<string>();
   const tabs: [string, string][] = [];
-  if (access) tabs.push(["content", w("Biên soạn", "Authoring")]);
+  if (access)
+    tabs.push(
+      ["curriculum", w("Chặng học", "Learning stages")],
+      ["content", w("Dự án & bài thực hành", "Projects & labs")],
+    );
   if (management?.permissions.includes("project-dispatch"))
     tabs.push(["dispatch", w("Phân công", "Assignments")]);
   if (management?.permissions.includes("project-review"))
     tabs.push(["review", w("Bài cần chấm", "Assigned attempts")]);
   return (
     <>
-      <h1>{w("Dự án & bài thực hành", "Projects & labs")}</h1>
+      <div className="studio-heading">
+        <div>
+          <h1>AI Builder</h1>
+          <p>
+            {w(
+              "Chương trình học hiện tại, dự án và kết quả đánh giá.",
+              "Current curriculum, projects and assessment results.",
+            )}
+          </p>
+        </div>
+      </div>
       <Tabs
         tabs={tabs}
         value={tab}
@@ -65,7 +80,9 @@ export default function StudioProjects({
           setSelected(undefined);
         }}
       />
-      {tab === "content" && access ? (
+      {tab === "curriculum" && access ? (
+        <StudioCurriculum access={access} />
+      ) : tab === "content" && access ? (
         <StudioLibrary
           access={access}
           reviewOnly={false}
@@ -117,7 +134,12 @@ function AttemptQueue({
   return (
     <>
       {a.messages}
-      <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+      <ResourceState
+        error={r.error}
+        refreshing={r.refreshing}
+        loading={!r.value}
+        reload={r.reload}
+      />
       {!assignedOnly && assignment && (
         <section className="studio-panel">
           <h3>{w("Phân công người chấm", "Assign reviewer")}</h3>
@@ -270,7 +292,12 @@ function AttemptReview({ id, onBack }: { id: string; onBack: () => void }) {
       >
         {w("Về danh sách", "Back to list")}
       </button>
-      <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+      <ResourceState
+        error={r.error}
+        refreshing={r.refreshing}
+        loading={!r.value}
+        reload={r.reload}
+      />
       {attempt && p && (
         <section className="studio-panel">
           <h2>{attempt.title}</h2>

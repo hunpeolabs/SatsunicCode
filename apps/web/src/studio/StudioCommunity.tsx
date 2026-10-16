@@ -105,7 +105,12 @@ export default function StudioCommunity({
               ))}
             </select>
           </Field>
-          <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+          <ResourceState
+            error={r.error}
+            refreshing={r.refreshing}
+            loading={!r.value}
+            reload={r.reload}
+          />
           {r.value && (
             <>
               <DataTable
@@ -192,7 +197,12 @@ function CommunityDetail({
       >
         {w("Về danh sách", "Back to list")}
       </button>
-      <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+      <ResourceState
+        error={r.error}
+        refreshing={r.refreshing}
+        loading={!r.value}
+        reload={r.reload}
+      />
       {r.value && (
         <>
           <Tabs

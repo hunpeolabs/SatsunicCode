@@ -1,3 +1,9 @@
+const {
+  TEXT,
+  writePublishedWebEnv,
+  verifyPublishedWebEnv,
+  assertBytes: assertWebEnvBytes,
+} = require("./published-web-env.cjs");
 const { test } = require("node:test"),
   assert = require("node:assert/strict");
 const fs = require("node:fs"),
@@ -409,6 +415,7 @@ test("cleanup reclaims descendants after the target exits without releasing its 
 test("fixture proof binds actual compiled bytes and rejects byte drift", () => {
   const dir = createAllocation("published");
   try {
+    writePublishedWebEnv(dir, {});
     fs.mkdirSync(path.join(dir, "functions"));
     for (const [file, bytes] of [
       ["fixture.cjs", "module.exports={owned:true}"],
@@ -434,6 +441,66 @@ test("fixture proof binds actual compiled bytes and rejects byte drift", () => {
       () => fixtureProof(dir, "published"),
       /COMPILED_BUNDLE_MISMATCH/,
     );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("published web env is explicit and included in fixture proof", () => {
+  const dir = createAllocation("published");
+  try {
+    const proof = writePublishedWebEnv(dir, {});
+    assert.deepEqual(proof, {
+      path: "web-env/.env.local",
+      sha256: hash(Buffer.from(TEXT)),
+    });
+    assert.equal(
+      assertWebEnvBytes(fs.readFileSync(path.join(dir, "web-env/.env.local"))),
+      proof.sha256,
+    );
+    assert.throws(() => writePublishedWebEnv(dir, {}), /EEXIST/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+test("published web env fails closed on missing/wrong/extra inputs and ambient conflict", () => {
+  const dir = createAllocation("published");
+  try {
+    assert.throws(
+      () => fixtureProof(dir, "published"),
+      /OWNED_BROWSER_ENV_MISSING/,
+    );
+    writePublishedWebEnv(dir, {});
+    const file = path.join(dir, "web-env/.env.local");
+    for (const bad of [
+      TEXT.replace("demo-dsa-ui-sdk", "demo-satsuniccode"),
+      TEXT.replace("28613", "8080"),
+      TEXT + "UNREVIEWED=value\n",
+    ]) {
+      fs.writeFileSync(file, bad);
+      assert.throws(() => verifyPublishedWebEnv(dir, {}), /BYTES_MISMATCH/);
+    }
+    fs.writeFileSync(file, TEXT);
+    assert.throws(
+      () => verifyPublishedWebEnv(dir, { VITE_FIREBASE_ENV: "production" }),
+      /AMBIENT_CONFLICT/,
+    );
+    assert.throws(
+      () =>
+        verifyPublishedWebEnv(dir, {
+          VITE_FIREBASE_FIRESTORE_EMULATOR_PORT: "8080",
+        }),
+      /AMBIENT_CONFLICT/,
+    );
+    fs.writeFileSync(
+      path.join(dir, "web-env/.env.development.local"),
+      "VITE_FIREBASE_ENV=production\n",
+    );
+    assert.throws(() => verifyPublishedWebEnv(dir, {}), /EXTRA_FILE/);
+    fs.unlinkSync(path.join(dir, "web-env/.env.development.local"));
+    fs.unlinkSync(file);
+    fs.symlinkSync(path.join(dir, ".owned-e2e.json"), file);
+    assert.throws(() => verifyPublishedWebEnv(dir, {}), /PATH_INVALID/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

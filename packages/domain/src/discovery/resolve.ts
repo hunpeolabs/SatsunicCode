@@ -1,3 +1,7 @@
+import {
+  curriculumPublication,
+  type CurriculumInput,
+} from "../studio-curriculum";
 import { parseDsaPublication } from "../studio-dsa";
 import {
   parseStudioPublication,
@@ -19,6 +23,7 @@ export type PublicCollection = "publicStudioContent" | "companies";
 export type PublicRow = { id: string; data: unknown };
 /** Capabilities deliberately cannot name private collections or accept arbitrary query fields. */
 export interface PublicStore {
+  curriculum?(): Promise<unknown | null>;
   site(): Promise<unknown | null>;
   publication(key: string): Promise<unknown | null>;
   version(key: string): Promise<unknown | null>;
@@ -199,7 +204,21 @@ export async function resolveDocument(
     const company = /^\/companies\/([a-zA-Z0-9_-]{1,100})$/.exec(path);
     if (company)
       return companyDocument(await store.company(company[1]!), path, locale);
-    const fixed = staticDocument(path, locale);
+    let curriculum: CurriculumInput | undefined;
+    if (
+      (path === "/projects" || path.startsWith("/guides/ai-builder/")) &&
+      store.curriculum
+    ) {
+      try {
+        const parsed = curriculumPublication.safeParse(
+          await store.curriculum(),
+        );
+        if (parsed.success) curriculum = parsed.data.input;
+      } catch {
+        /* Keep the bundled public guide available during a curriculum outage. */
+      }
+    }
+    const fixed = staticDocument(path, locale, curriculum);
     if (fixed?.indexable) {
       if (path === "/") {
         const raw = await store.site();

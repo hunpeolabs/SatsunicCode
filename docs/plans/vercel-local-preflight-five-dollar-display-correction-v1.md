@@ -1,0 +1,11 @@
+# Local preflight qualification-budget display correction v1
+
+Approved scope: existing human lower-budget instruction call_ae9676caf9c94ed0b08c46c622dcbdfb, recorded bootstrap-observation-human-approval.json answer "thu toi da 5$"; root expressly delegates this local display correction. No new money/provider/runtime authority.
+
+Observed: scripts/feedcode-vercel-qualification-preflight.cjs line7 reports qualificationLimitMicroUsd10000000 while the effective all-in testing cap is5000000. This script only reads local recipe/optional candidate files and emits a JSON report; it imports no provider SDK and performs no network/ledger/admission action. Bounded source/consumer search found no runtime consumer of operatorBudget in functions/scripts/tests. The live budget system is separate. Risk low: operator could mistake stale displayed10USD for approved headroom.
+
+Minimal implementation: replace ONLY the report's qualificationLimitMicroUsd literal with5000000. Keep combined monthly100000000, JSON schema/name, source/packet checks, statuses, exit semantics, paidCalls0 and authority NOT_GRANTED_BY_PREFLIGHT unchanged. Do not add admission logic or alter effective compute/shared-reserve policy. No ledger, provider, frozen probe or dependency edits.
+
+Validation: save byte-exact before snapshot outside repo; execute this local script with no packet before/after; assert output differs only in the qualification cap and that status/exit/paidCalls/authority remain identical; Node syntax and diff checks. No implementation-mirroring test file needed for one reversible report literal; actual report comparison is sufficient.
+
+Seal impact: existing backend-operator-source-seal.json contains the old preflight hash. Preserve that historical seal; record this file's new hash and mismatch as a candidate intake delta. Check other source-seal inventories rather than regenerate history. Root/CI must intake this changed script if included in final release/candidate operator packaging. Frozen cgroup probe source set is unchanged unless its actual inventory contains this file. Final scope review covers exact bytes and report comparison. Public production remains NOT_READY. Memory candidates None; token usage/actual billed cost Unavailable.

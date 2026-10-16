@@ -19,13 +19,14 @@ export default function LearnerLayout() {
             : text("Hồ sơ của tôi", "My profile");
   return (
     <section className="learner-page learner-layout">
-      <h1>{t(heading)}</h1>
+      <header className="account-page-heading">
+        <p className="learner-kicker">
+          {t(text("TÀI KHOẢN CỦA BẠN", "YOUR ACCOUNT"))}
+        </p>
+        <h1>{t(heading)}</h1>
+      </header>
       <LearnerNav />
-      <Suspense
-        fallback={
-          <LoadingState className="learner-pending" />
-        }
-      >
+      <Suspense fallback={<LoadingState className="learner-pending" />}>
         <div className="learner-content" key={pathname}>
           <Outlet />
         </div>

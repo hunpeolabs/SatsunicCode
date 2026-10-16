@@ -2,6 +2,7 @@ import { LoadingState } from "../../components/LoadingRegion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   selectCommand,
+  commandOutcomeUncertain,
   refreshConfirmed,
   type CommandRequest,
 } from "./command-state";
@@ -132,9 +133,14 @@ export function useCommand() {
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
-    [uncertain, setUncertain] = useState(false);
+    [uncertain, setUncertain] = useState(false),
+    [refreshNeeded, setRefreshNeeded] = useState(false);
   const pending = useRef<CommandRequest | null>(null),
-    alive = useRef(true);
+    alive = useRef(true),
+    inFlight = useRef(false),
+    confirmed = useRef<{ request: CommandRequest; result: unknown } | null>(
+      null,
+    );
   useEffect(() => {
     alive.current = true;
     return () => {
@@ -146,7 +152,8 @@ export function useCommand() {
     data: Record<string, unknown>,
     success?: (value: T) => void | Promise<void>,
   ) {
-    if (busy) return;
+    if (inFlight.current || confirmed.current) return;
+    inFlight.current = true;
     const request = selectCommand(pending.current, uncertain, {
       name,
       data,
@@ -189,38 +196,46 @@ export function useCommand() {
       if (!/^(?:get|list|lookup)/.test(request.name))
         window.dispatchEvent(new Event("studio:saved"));
       if (!(await refreshConfirmed(request, result))) {
+        confirmed.current = { request, result };
+        setRefreshNeeded(true);
         setError(
           w(
-            "Đã lưu nhưng chưa tải lại được. Tải lại trang để xem kết quả.",
-            "Saved, but the view could not refresh. Reload to see the result.",
+            "Đã lưu nhưng chưa tải lại được. Thử tải lại kết quả; không cần gửi lại thay đổi.",
+            "Saved, but the view could not refresh. Refresh the result without submitting again.",
           ),
         );
       }
     } catch (e) {
       if (!alive.current) return;
       setError(studioError(e, en));
-      const code = String((e as { code?: string }).code ?? "").replace(
-        "functions/",
-        "",
-      );
-      const unknown = ![
-        "aborted",
-        "permission-denied",
-        "unauthenticated",
-        "failed-precondition",
-        "invalid-argument",
-        "already-exists",
-        "not-found",
-        "resource-exhausted",
-      ].includes(code);
+      const unknown = commandOutcomeUncertain(e, uncertain);
       setUncertain(unknown);
       if (!unknown) pending.current = null;
     } finally {
+      inFlight.current = false;
+      if (alive.current) setBusy(false);
+    }
+  }
+  async function retryRefresh() {
+    const saved = confirmed.current;
+    if (!saved || inFlight.current) return;
+    inFlight.current = true;
+    setBusy(true);
+    try {
+      if (await refreshConfirmed(saved.request, saved.result)) {
+        confirmed.current = null;
+        if (alive.current) {
+          setRefreshNeeded(false);
+          setError("");
+        }
+      }
+    } finally {
+      inFlight.current = false;
       if (alive.current) setBusy(false);
     }
   }
   return {
-    busy: busy || uncertain,
+    busy: busy || uncertain || refreshNeeded,
     error,
     notice,
     uncertain,
@@ -234,6 +249,15 @@ export function useCommand() {
           </p>
         )}
         {notice && <p role="status">{notice}</p>}
+        {refreshNeeded && (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void retryRefresh()}
+          >
+            {w("Tải lại kết quả", "Refresh result")}
+          </button>
+        )}
         {uncertain && (
           <p role="status">
             {w(
@@ -262,30 +286,47 @@ export function useResource<T>(
   key = "",
   enabled = true,
 ) {
-  const { en } = useWords(),
-    [value, setValue] = useState<T>(),
-    [error, setError] = useState(""),
-    [retry, setRetry] = useState(0),
-    serialized = JSON.stringify(data),
-    requestKey = JSON.stringify([name, serialized, retry, key, enabled]),
-    [loadedKey, setLoadedKey] = useState("");
+  const { en } = useWords();
+  const [value, setValue] = useState<T>();
+  const [error, setError] = useState("");
+  const [retry, setRetry] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
+  const serialized = JSON.stringify(data);
+  // Refresh may retain data only for the exact same authorized resource/scope.
+  const requestKey = JSON.stringify([name, serialized, key, enabled]);
+  const [loadedKey, setLoadedKey] = useState("");
   useEffect(() => {
     let alive = true;
-    setValue(undefined);
     setError("");
-    if (!enabled) return;
+    setValue((previous) => (loadedKey === requestKey ? previous : undefined));
+    setRefreshing(enabled);
+    if (!enabled) {
+      setValue(undefined);
+      setLoadedKey("");
+      return;
+    }
     void call<T>(name, JSON.parse(serialized))
-      .then((v) => {
+      .then((result) => {
         if (alive) {
-          setValue(v);
+          setValue(result);
           setLoadedKey(requestKey);
         }
       })
-      .catch((e) => {
-        if (alive) {
-          setError(studioReadError(e, en));
-          setLoadedKey(requestKey);
-        }
+      .catch((failure) => {
+        if (!alive) return;
+        const code = String((failure as { code?: string })?.code ?? "");
+        // Authorization/resource failures must never retain a previously visible record.
+        if (
+          !/(?:unavailable|deadline-exceeded|network-request-failed|studio\/offline)$/.test(
+            code,
+          )
+        )
+          setValue(undefined);
+        setError(studioReadError(failure, en));
+        setLoadedKey(requestKey);
+      })
+      .finally(() => {
+        if (alive) setRefreshing(false);
       });
     return () => {
       alive = false;
@@ -294,16 +335,19 @@ export function useResource<T>(
   return {
     value: enabled && loadedKey === requestKey ? value : undefined,
     error: enabled && loadedKey === requestKey ? error : "",
+    refreshing,
     reload: () => setRetry((n) => n + 1),
   };
 }
 export function ResourceState({
   error,
   loading,
+  refreshing = false,
   reload,
 }: {
   error: string;
   loading: boolean;
+  refreshing?: boolean;
   reload: () => void;
 }) {
   const { w } = useWords();
@@ -313,6 +357,10 @@ export function ResourceState({
     </p>
   ) : loading ? (
     <LoadingState label={w("Đang tải…", "Loading…")} />
+  ) : refreshing ? (
+    <p role="status" className="studio-muted">
+      {w("Đang cập nhật…", "Updating…")}
+    </p>
   ) : null;
 }
 export function Pager({

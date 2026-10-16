@@ -1,5 +1,6 @@
 import activation from "./function-environment.cjs";
 import { verifyDiscoveryArtifact } from "../discovery-build.mjs";
+import { endpointReleaseMetadata } from "./growth-contract.mjs";
 import { cp, readFile, mkdir, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -214,19 +215,20 @@ export async function packageCandidate(
     .filter(([, value]) => value?.__endpoint)
     .flatMap(([id, value]) => {
       const endpoint = value.__endpoint;
-      assert(endpoint.platform === "gcfv2", "UNREVIEWED_FUNCTION_PLATFORM");
+      const metadata = endpointReleaseMetadata(id, endpoint);
       const runtime = validateRuntimeContract(
         {
           serviceAccount: endpoint.serviceAccountEmail,
           minInstances: endpoint.minInstances,
           maxInstances: endpoint.maxInstances,
-          concurrency: endpoint.concurrency,
+          concurrency: endpoint.platform === "gcfv1" ? 1 : endpoint.concurrency,
         },
         id,
       );
       return (endpoint.region ?? ["us-central1"]).map((region) => ({
         id,
         region,
+        ...metadata,
         runtime,
         buildServiceAccount: BUILD_SERVICE_ACCOUNT,
         environmentVariables: activation.functionEnvironment(
@@ -271,6 +273,7 @@ export async function packageCandidate(
   }
   const m = {
     schemaVersion: 1,
+    functionContractVersion: 1,
     project: PROJECT,
     revision,
     files,

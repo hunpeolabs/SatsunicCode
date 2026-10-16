@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import type { StudioGrant } from "../../../../packages/domain/src/studio";
-import StudioEditor from "./StudioEditor";
-import StudioDsaPublishing from "./StudioDsaPublishing";
+const StudioEditor = lazy(() => import("./StudioEditor"));
+const StudioDsaPublishing = lazy(() => import("./StudioDsaPublishing"));
 import { editorialDetail } from "./dsa-publishing-client";
 import { useWords } from "./ui";
 type Entry = Awaited<ReturnType<typeof editorialDetail>>;

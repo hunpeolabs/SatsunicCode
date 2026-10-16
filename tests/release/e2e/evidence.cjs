@@ -3,11 +3,17 @@ const fs = require("node:fs"),
   crypto = require("node:crypto");
 const { repo, assertAllocation } = require("./runtime.cjs");
 const { inventory, validateInventory } = require("./inventory.cjs");
+const {
+  verifyPublishedWebEnv,
+  assertBytes: assertPublishedWebEnvBytes,
+} = require("./published-web-env.cjs");
 const hash = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 function fixtureProof(directory, kind) {
   assertAllocation(directory, kind);
   if (!["published", "editorial"].includes(kind))
     throw Error("INVALID_FIXTURE_KIND");
+  const browserEnvironment =
+    kind === "published" ? verifyPublishedWebEnv(directory) : undefined;
   const backendBytes = fs.readFileSync(
     path.join(directory, "backend-input-manifest.json"),
   );
@@ -37,6 +43,7 @@ function fixtureProof(directory, kind) {
     backendManifestSha256: hash(backendBytes),
     appManifestSha256: hash(appBytes),
     compiledFiles: compiled,
+    ...(browserEnvironment ? { browserEnvironment } : {}),
   };
   const composition = path.join(directory, "synthetic-composition.json");
   if (fs.existsSync(composition))
@@ -221,6 +228,15 @@ function verifyBundle(directory, lane, browser, seal, r, expectedRunId) {
         JSON.stringify(r.fixtureProof)
     )
       throw Error("FIXTURE_PROOF_MISMATCH");
+    if (expectedKind === "published") {
+      const envHash = assertPublishedWebEnvBytes(bytes("fixture-web-env.env"));
+      if (
+        r.fixtureProof.browserEnvironment?.path !== "web-env/.env.local" ||
+        r.fixtureProof.browserEnvironment.sha256 !== envHash ||
+        r.initialFixtureProof?.browserEnvironment?.sha256 !== envHash
+      )
+        throw Error("FIXTURE_BROWSER_ENV_PROVENANCE_MISMATCH");
+    }
     const backendBytes = bytes("fixture-backend-input-manifest.json"),
       appBytes = bytes("fixture-app-input-manifest.json"),
       backend = JSON.parse(backendBytes);

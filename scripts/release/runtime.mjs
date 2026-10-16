@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
+import { growthAuthRuntime } from "./growth-contract.mjs";
 export const RUNTIME_CONTRACT = Object.freeze({
   serviceAccount: "release-runtime@satsuniccode.iam.gserviceaccount.com",
   minInstances: 0,
@@ -13,6 +14,8 @@ const dispatchRuntime = Object.freeze({
 });
 const recoveryRuntime = Object.freeze({ ...dispatchRuntime, maxInstances: 1 });
 export function runtimeContractFor(functionId) {
+  const auth = growthAuthRuntime(functionId);
+  if (auth) return auth;
   if (functionId === "dispatchDsaExecutionV1") return dispatchRuntime;
   if (functionId === "recoverDsaExecutionsV1") return recoveryRuntime;
   return RUNTIME_CONTRACT;

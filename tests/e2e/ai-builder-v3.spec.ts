@@ -1,7 +1,30 @@
-import { test, expect } from "@playwright/test";
+import { test as base, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { builderStages } from "../../packages/domain/src/ai-builder-catalog";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const test = base.extend<{ capstoneOrigin: string }>({
+  capstoneOrigin: async ({}, use) => {
+    const { createCapstone } = await import(
+      new URL(
+        "../../content/original/ai-builder/lab/capstone/server.mjs",
+        import.meta.url,
+      ).href
+    );
+    const dir = mkdtempSync(join(tmpdir(), "feedcode-capstone-browser-"));
+    const app = createCapstone({
+      dbPath: join(dir, "lab.sqlite"),
+      faults: true,
+    });
+    try {
+      await use(await app.start());
+    } finally {
+      await app.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  },
+});
 const { workshops: builderWorkshops } = JSON.parse(
   readFileSync(
     new URL(
@@ -42,7 +65,8 @@ for (const [locale, width, theme] of [
       { locale, theme },
     );
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/projects");
+    await page.goto(locale === "vi" ? "/projects?lang=vi" : "/projects");
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
     await expect(page.locator(".ab-map")).toBeVisible();
     await expect(page.locator(".ab-graph-node")).toHaveCount(14);
     await expect(
@@ -55,7 +79,10 @@ for (const [locale, width, theme] of [
         .outputPath(`map-${locale}-${width}-${info.project.name}.png`),
     });
     for (const stage of builderStages) {
-      await page.goto("/projects?stage=" + stage.id);
+      await page.goto(
+        "/projects?stage=" + stage.id + (locale === "vi" ? "&lang=vi" : ""),
+      );
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
       const dialog = page.getByRole("dialog");
       await expect(dialog).toBeVisible();
       await expect(dialog.locator(".ab-lesson")).toHaveCount(3);
@@ -175,9 +202,10 @@ for (const [locale, width] of [
 ] as const)
   test(`capstone ${locale} ${width}: UI → API → DB, unknown readback and owner boundary`, async ({
     page,
+    capstoneOrigin,
   }, info) => {
     await page.setViewportSize({ width, height: 850 });
-    await page.goto("http://127.0.0.1:5342");
+    await page.goto(capstoneOrigin);
     await page.locator("#language").selectOption(locale);
     await page
       .getByRole("button", {
@@ -228,7 +256,7 @@ for (const [locale, width] of [
     await expect(page.locator("#workspace")).toBeVisible();
     await expect(page.locator("#tickets")).not.toContainText(title);
     const denied = await page.request.get(
-      "http://127.0.0.1:5342/api/tickets/" + id,
+      capstoneOrigin + "/api/tickets/" + id,
     );
     expect(denied.status()).toBe(404);
     expect(await denied.text()).not.toContain(title);
@@ -241,8 +269,9 @@ for (const [locale, width] of [
 
 test("capstone session expiry and quota messages preserve input and offer recovery", async ({
   page,
+  capstoneOrigin,
 }) => {
-  await page.goto("http://127.0.0.1:5342");
+  await page.goto(capstoneOrigin);
   await page.locator("#language").selectOption("en");
   await page.locator("#signin").click();
   await expect(page.locator("#workspace")).toBeVisible();
@@ -275,12 +304,13 @@ test("capstone session expiry and quota messages preserve input and offer recove
 for (const locale of ["vi", "en"] as const)
   test(`capstone ${locale} account change clears prior data even when the new read fails`, async ({
     page,
+    capstoneOrigin,
   }, info) => {
     await page.setViewportSize({
       width: locale === "vi" ? 1280 : 320,
       height: 850,
     });
-    await page.goto("http://127.0.0.1:5342");
+    await page.goto(capstoneOrigin);
     await page.locator("#language").selectOption(locale);
     await page.locator("#signin").click();
     await expect(page.locator("#workspace")).toBeVisible();

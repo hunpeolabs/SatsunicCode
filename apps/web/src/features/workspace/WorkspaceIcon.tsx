@@ -1,4 +1,5 @@
 const paths = {
+  visualizer: "M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7M2 21h20",
   back: "m14 6-6 6 6 6M8 12h12",
   previous: "m14 6-6 6 6 6",
   next: "m10 6 6 6-6 6",

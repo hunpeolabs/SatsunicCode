@@ -13,6 +13,7 @@ import {
   saveLearnerProfile,
 } from "./api";
 import { StateNotice } from "./StateNotice";
+import { accountRead, accountReadMessage } from "./account-read";
 
 export default function ProfileForm({
   profile,
@@ -36,6 +37,7 @@ export default function ProfileForm({
     [base, setBase] = useState(profile),
     [busy, setBusy] = useState(false),
     [error, setError] = useState<unknown>(null),
+    [readError, setReadError] = useState(false),
     [invalid, setInvalid] = useState(false),
     [conflict, setConflict] = useState(false),
     [uncertain, setUncertain] = useState(false);
@@ -84,6 +86,7 @@ export default function ProfileForm({
     lock.current = true;
     setBusy(true);
     setError(null);
+    setReadError(false);
     setInvalid(false);
     try {
       await saveLearnerProfile(parsed.data, base.revision);
@@ -107,7 +110,7 @@ export default function ProfileForm({
     lock.current = true;
     setBusy(true);
     try {
-      const value = await getLearnerProfile();
+      const value = await accountRead(getLearnerProfile);
       if (live.current) {
         setBase(value);
         setConflict(false);
@@ -115,7 +118,10 @@ export default function ProfileForm({
         setUncertain(false);
       }
     } catch (e) {
-      if (live.current) setError(e);
+      if (live.current) {
+        setReadError(true);
+        setError(e);
+      }
     } finally {
       lock.current = false;
       if (live.current) setBusy(false);
@@ -252,7 +258,13 @@ export default function ProfileForm({
             )}
           </p>
         )}
-        {!!error && <p role="alert">{learnerError(error, locale === "vi")}</p>}
+        {!!error && (
+          <p role="alert">
+            {readError
+              ? accountReadMessage(error, locale === "vi")
+              : learnerError(error, locale === "vi")}
+          </p>
+        )}
         {conflict && (
           <button type="button" disabled={busy} onClick={() => void latest()}>
             {t(

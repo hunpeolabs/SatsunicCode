@@ -17,17 +17,20 @@ import {
 import type { LearningEvent } from "../../../../../packages/contracts/src/progress";
 import { getLearnerDashboard, getProgress } from "./api";
 import { useLearnerData } from "./useLearnerData";
+import { accountRead, accountProgressSchema } from "./account-read";
 import { StateNotice } from "./StateNotice";
 import ActivityCalendar from "./ActivityCalendar";
 import PracticeProgressList from "./PracticeProgressList";
 import ReviewQueue from "./ReviewQueue";
 import LegacyProgress from "./LegacyProgress";
 import { practiceLabels } from "./PracticeStatusControl";
+const loadAccountProgress = async () =>
+  accountProgressSchema.parse(await getProgress());
 export default function ProgressDashboard() {
   const { t, locale } = useLanguage(),
     user = useSession(),
-    resource = useLearnerData(getLearnerDashboard),
-    legacy = useLearnerData(getProgress),
+    resource = useLearnerData(getLearnerDashboard, true),
+    legacy = useLearnerData(loadAccountProgress, true),
     [set, setSet] = useState<DsaSet>("neetcode150");
   const [history, setHistory] = useState<LearningEvent[]>([]),
     [cursor, setCursor] = useState<string | null>(null),
@@ -57,7 +60,7 @@ export default function ProgressDashboard() {
     const uid = user.uid,
       generation = historyGeneration.current;
     try {
-      const page = await getLearnerDashboard(cursor);
+      const page = await accountRead(() => getLearnerDashboard(cursor));
       if (!page.eventsAvailable)
         throw Object.assign(new Error("History unavailable"), {
           code: "functions/unavailable",
@@ -118,7 +121,9 @@ export default function ProgressDashboard() {
   return (
     <>
       <StateNotice
-        loading={resource.loading && !data}
+        read
+        stale={!!data}
+        loading={resource.loading}
         error={resource.error}
         retry={() => void resource.reload()}
       />
@@ -128,7 +133,9 @@ export default function ProgressDashboard() {
             <div className="learner-overview">
               <div>
                 <span>
-                  {t(text("Đã luyện · Tự ghi nhận", "Practiced · Self-reported"))}
+                  {t(
+                    text("Đã luyện · Tự ghi nhận", "Practiced · Self-reported"),
+                  )}
                 </span>
                 <strong>
                   {count.practiced} <small>/ {count.total}</small>
@@ -240,6 +247,8 @@ export default function ProgressDashboard() {
                 refresh={resource.reload}
               />
               <StateNotice
+                read
+                stale={!!legacy.data}
                 loading={legacy.loading}
                 error={legacy.error}
                 retry={() => void legacy.reload()}
@@ -309,6 +318,7 @@ export default function ProgressDashboard() {
                     </p>
                   ))}
                 <StateNotice
+                  read
                   loading={paging}
                   error={pageError}
                   retry={() => void more()}
@@ -361,8 +371,8 @@ export default function ProgressDashboard() {
                 <p>
                   {t(
                     text(
-                      "Chấm code chưa khả dụng. Tự ghi nhận đã luyện không tạo kết quả Accepted.",
-                      "Code grading is unavailable. Marking a problem as practiced does not create an Accepted result.",
+                      "Đánh dấu đã luyện không tạo kết quả được chấm. Xem kết quả đã lưu trong Bài đã nộp.",
+                      "Marking a problem as practiced does not create a graded result. View stored results in Submissions.",
                     ),
                   )}
                 </p>

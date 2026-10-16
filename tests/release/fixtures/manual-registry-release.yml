@@ -1,0 +1,32 @@
+name: Manual registry reconciliation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: feedcode-registry-reconciliation
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.repository == 'phamhungptithcm/SatsunicCode' && github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.2'
+      - run: node scripts/release/vcr-reconcile.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vcr-read-reconciliation
+          path: vcr-reconciliation.json
+          if-no-files-found: error
+          retention-days: 7

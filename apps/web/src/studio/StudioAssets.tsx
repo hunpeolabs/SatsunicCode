@@ -126,7 +126,9 @@ export function AssetUpload({
         <button>{w("Tải lên & kiểm tra", "Upload & verify")}</button>
       </fieldset>
       {error && <p role="alert">{error}</p>}
-      {reading && !a.busy && !error && <LoadingState className="loading-state--compact" />}
+      {reading && !a.busy && !error && (
+        <LoadingState className="loading-state--compact" />
+      )}
       {a.messages}
     </form>
   );
@@ -222,7 +224,12 @@ export default function StudioAssets({
             </Field>
             <AssetUpload scope={scope} scopeId={scopeId} onReady={r.reload} />
           </section>
-          <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+          <ResourceState
+            error={r.error}
+            refreshing={r.refreshing}
+            loading={!r.value}
+            reload={r.reload}
+          />
           {r.value && (
             <>
               <DataTable
@@ -500,6 +507,7 @@ function ImportWorkspace() {
       <h2>{w("Lịch sử nhập", "Import history")}</h2>
       <ResourceState
         error={history.error}
+        refreshing={history.refreshing}
         loading={!history.value}
         reload={history.reload}
       />

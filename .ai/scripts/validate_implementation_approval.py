@@ -65,8 +65,16 @@ def validate_record(path: Path) -> tuple[list[str], list[str]]:
             errors.append(f"approval field missing or unresolved: {field}")
     if fields.get("Approval status", "").upper() != "APPROVED":
         errors.append("approval status must be APPROVED")
-    if fields.get("Repository intelligence gate status", "").split("—", 1)[0].strip().upper() != "READY":
-        errors.append("repository intelligence gate status must be READY")
+    intelligence = fields.get("Repository intelligence gate status", "").split("—", 1)[0].strip().upper()
+    if intelligence not in {"READY", "DEGRADED"}:
+        errors.append("repository intelligence gate status must be READY or documented DEGRADED")
+    elif intelligence == "DEGRADED":
+        # repository-intelligence-gate.yaml explicitly permits bounded native evidence.
+        # Missing evidence/disclosure still fails closed; this does not waive human approval.
+        for field in ("Degraded evidence", "Intelligence limitation"):
+            value = fields.get(field, "")
+            if not value or "TODO" in value:
+                errors.append(f"degraded intelligence requires {field}")
     if not approved_paths:
         errors.append("approval record has no Approved paths")
     return errors, approved_paths

@@ -160,7 +160,12 @@ export default function StudioSupport({
             </section>
           )}
           {a.messages}
-          <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+          <ResourceState
+            error={r.error}
+            refreshing={r.refreshing}
+            loading={!r.value}
+            reload={r.reload}
+          />
           {r.value && (
             <>
               <DataTable
@@ -299,6 +304,7 @@ function OpenCase({ onSaved }: { onSaved: () => void }) {
           </Field>
           <ResourceState
             error={versions.error || projects.error}
+            refreshing={versions.refreshing || projects.refreshing}
             loading={!versions.value || !projects.value}
             reload={() => {
               versions.reload();
@@ -411,7 +417,12 @@ function SupportDetail({
       >
         {w("Về danh sách", "Back to list")}
       </button>
-      <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+      <ResourceState
+        error={r.error}
+        refreshing={r.refreshing}
+        loading={!r.value}
+        reload={r.reload}
+      />
       {r.value && (
         <>
           <section className="studio-panel">

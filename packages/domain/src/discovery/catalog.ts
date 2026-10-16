@@ -1,7 +1,11 @@
 import { tracks } from "../catalog";
 import { dsaGraph, topicLabels } from "../dsa-catalog";
-import { builderStages, builderSources } from "../ai-builder-catalog";
+import {
+  builderStages as bundledStages,
+  builderSources as bundledSources,
+} from "../ai-builder-catalog";
 import curriculum from "../../../../content/original/ai-builder/curriculum.json";
+import type { CurriculumInput } from "../studio-curriculum";
 import { document, type PublicDocument } from "./model";
 import { localizedPath, type DiscoveryLocale } from "./policy";
 
@@ -12,12 +16,15 @@ export const staticPaths = [
   "/projects",
   "/learn/request-window",
   "/salaries",
-  ...builderStages.map((s) => `/guides/ai-builder/${s.id}`),
+  ...bundledStages.map((s) => `/guides/ai-builder/${s.id}`),
 ];
 export function staticDocument(
   path: string,
   locale: DiscoveryLocale,
+  published?: CurriculumInput,
 ): PublicDocument | null {
+  const builderStages = published?.stages ?? bundledStages;
+  const builderSources = published?.sources ?? bundledSources;
   const vi = locale === "vi";
   const link = (href: string, label: string) => ({
     href: localizedPath(href, locale),
@@ -122,6 +129,7 @@ export function staticDocument(
   );
   if (stage) {
     const lessons =
+      published?.stages.find((s) => s.id === stage.id)?.pilot.lessons ??
       curriculum.lessons[stage.id as keyof typeof curriculum.lessons];
     return {
       ...document(path, locale, stage.title[locale], stage.outcome[locale], [

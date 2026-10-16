@@ -1,6 +1,7 @@
+import { measureAction } from "./growth/events";
 /** Content-free telemetry. No event backlog: consent never replays earlier actions. */
 export type Consent = "granted" | "denied" | null;
-export const consentKey = "feedcode.analytics-consent.v1";
+export const consentKey = "feedcode.analytics-consent.v2";
 const actions = [
   "navigation",
   "track_select",
@@ -299,7 +300,11 @@ export const analytics = createAnalytics(
   analyticsConfigured,
   origin,
 );
-export const trackAction = (action: AnalyticsAction, value?: string) =>
+export const trackAction = (action: AnalyticsAction, value?: string) => {
   analytics.track(action, value);
-export const trackOutcome = (outcome: AnalyticsOutcome, value?: string) =>
+  if (analytics.getConsent() === "granted") measureAction(action);
+};
+export const trackOutcome = (outcome: AnalyticsOutcome, value?: string) => {
   analytics.track(outcome, value);
+  if (analytics.getConsent() === "granted") measureAction(outcome);
+};

@@ -78,7 +78,7 @@ Non-paid actions, in order:
 1. Root/CI finish exact R6 stopped/resume=false, command inventory, phase/slot/admission and retained-hold readback. Preserve the original result and source; no command, resume, additional CREATE or financial correction.
 2. Compare the fingerprint only against a bounded named code from actual official documentation or a provider-supplied code. Record its provenance. No brute-force dictionary attack and no hash of messages, tokens or other raw fields.
 3. Prepare the provider assistance request below. Root assembles the minimum exact case/session/time metadata from verified readback in a private attachment. Missing fields remain explicit placeholders until verified. Do not attach credentials, Firestore documents, financial ledgers, hidden tests, source, network dumps or error bodies.
-4. Obtain explicit user authorization for the reviewed recipient/channel and concrete outbound packet before sending. Existing authority for jobs/deployment or Modal billing email does not silently authorize Vercel support messages. This note is a draft and has not been sent.
+4. Obtain explicit user authorization for the reviewed recipient/channel and concrete outbound packet before sending. Existing authority for jobs/deployment or retired-provider billing email does not silently authorize Vercel support messages. This note is a draft and has not been sent.
 5. Ask for the static original code and exact failed prerequisite/request validation or a read-only diagnostic method that does not create/resume/start a VM. Once the cause is established, select the smallest conditional fix above and obtain its concrete delta approval.
 
 ### Copy-ready support draft — NOT SENT

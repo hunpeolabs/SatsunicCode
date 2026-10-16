@@ -18,6 +18,7 @@ const read = async (collection: string, id: string) => {
   return snapshot.exists ? snapshot.data()! : null;
 };
 export const publicStore: PublicStore = {
+  curriculum: () => read("publicCurricula", "ai-builder"),
   site: () => read("publicSiteConfig", "current"),
   publication: (key) => read("publicStudioContent", key),
   version: (key) => read("publicStudioVersions", key),

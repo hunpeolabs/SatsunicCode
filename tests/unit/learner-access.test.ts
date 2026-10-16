@@ -552,6 +552,27 @@ describe("client terminal versus uncertain commands", () => {
     weeklyDayGoal: null,
     timezone: "UTC",
   };
+  const successfulProfile = {
+    ...input,
+    revision: 1,
+    changedAtMs: 1_790_000_000_000,
+    timezoneSinceMs: 1_790_000_000_000,
+  };
+  it("rejects malformed acknowledgments and retains the command until a valid receipt", async () => {
+    const api = await import("../../apps/web/src/features/learner/api");
+    fixtures.callable
+      .mockResolvedValueOnce({ data: {} })
+      .mockResolvedValueOnce({ data: successfulProfile });
+    await expect(api.saveLearnerProfile(input, 0)).rejects.toThrow();
+    expect(window.dispatchEvent).not.toHaveBeenCalled();
+    await expect(api.saveLearnerProfile(input, 0)).resolves.toEqual(
+      successfulProfile,
+    );
+    expect(fixtures.callable.mock.calls[1]![0].requestId).toBe(
+      fixtures.callable.mock.calls[0]![0].requestId,
+    );
+    expect(window.dispatchEvent).toHaveBeenCalledTimes(1);
+  });
   it("keeps all uncertain IDs at capacity, never expires with time and frees only reconciled slots", async () => {
     const api = await import("../../apps/web/src/features/learner/api");
     fixtures.callable.mockRejectedValue({ code: "functions/unavailable" });
@@ -581,7 +602,7 @@ describe("client terminal versus uncertain commands", () => {
       details: { reason: "LEARNER_PENDING_CAPACITY" },
     });
     expect(fixtures.callable).toHaveBeenCalledTimes(50);
-    fixtures.callable.mockResolvedValue({ data: {} });
+    fixtures.callable.mockResolvedValue({ data: successfulProfile });
     await api.saveLearnerProfile(inputs[0]!, 0);
     expect(fixtures.callable.mock.calls[50]![0].requestId).toBe(ids[0]);
     await api.saveLearnerProfile(next, 0);
@@ -610,7 +631,7 @@ describe("client terminal versus uncertain commands", () => {
       fixtures.callable
         .mockRejectedValueOnce({ code: "functions/unavailable" })
         .mockRejectedValueOnce(denial)
-        .mockResolvedValueOnce({ data: {} });
+        .mockResolvedValueOnce({ data: successfulProfile });
       await expect(api.saveLearnerProfile(input, 0)).rejects.toMatchObject({
         code: "functions/unavailable",
       });
@@ -639,7 +660,7 @@ describe("client terminal versus uncertain commands", () => {
     };
     fixtures.callable
       .mockRejectedValueOnce(error)
-      .mockResolvedValueOnce({ data: {} });
+      .mockResolvedValueOnce({ data: successfulProfile });
     await expect(api.saveLearnerProfile(input, 0)).rejects.toEqual(error);
     await api.saveLearnerProfile(input, 0);
     expect(fixtures.callable.mock.calls[0]![0].requestId).not.toBe(
@@ -663,7 +684,7 @@ describe("client terminal versus uncertain commands", () => {
     const api = await import("../../apps/web/src/features/learner/api");
     fixtures.callable
       .mockRejectedValueOnce(error)
-      .mockResolvedValueOnce({ data: {} });
+      .mockResolvedValueOnce({ data: successfulProfile });
     await expect(api.saveLearnerProfile(input, 0)).rejects.toEqual(error);
     await api.saveLearnerProfile(input, 0);
     expect(fixtures.callable.mock.calls[0]![0].requestId).toBe(

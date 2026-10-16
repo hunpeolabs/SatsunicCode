@@ -1,3 +1,4 @@
+import AchievementPanel from "../achievements/AchievementPanel";
 import { LoadingRegion } from "../../components/LoadingRegion";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -12,7 +13,7 @@ import ProfileForm from "./ProfileForm";
 export default function Profile() {
   const user = useSession(),
     { t } = useLanguage(),
-    resource = useLearnerData(getLearnerDashboard),
+    resource = useLearnerData(getLearnerDashboard, true),
     [editing, setEditing] = useState(false),
     [saved, setSaved] = useState(false),
     trigger = useRef<HTMLButtonElement>(null);
@@ -23,11 +24,14 @@ export default function Profile() {
   return (
     <div className="learner-profile">
       <StateNotice
+        read
+        stale={!!data}
+        loading={resource.loading && !!data}
         error={resource.error}
         retry={() => void resource.reload()}
       />
-      <LoadingRegion loading={resource.loading && !resource.error}>
-        <div className="learner-grid">
+      <LoadingRegion loading={resource.loading && !resource.error && !data}>
+        <div className="learner-grid account-profile-grid">
           <section className="learner-panel">
             <div className="google-profile">
               <Avatar large />
@@ -77,63 +81,74 @@ export default function Profile() {
               )}
             </p>
           </section>
-          <aside className="learner-stack">
-            <section className="learner-panel">
-              <h2>{t(text("Nhịp học của bạn", "Your learning rhythm"))}</h2>
-              {profile && (
-                <>
-                  <p>{profile.timezone}</p>
-                  <p>
-                    {profile.weeklyDayGoal
-                      ? t(
-                          text(
-                            `Mục tiêu ${profile.weeklyDayGoal} ngày học / tuần`,
-                            `Goal: ${profile.weeklyDayGoal} learning days / week`,
-                          ),
-                        )
-                      : t(text("Chưa đặt mục tiêu tuần.", "No weekly goal set."))}
-                  </p>
-                </>
-              )}
-              {count && (
-                <dl className="learner-stats">
-                  <div>
-                    <dt>
-                      {t(
-                        text(
-                          "Bài tự ghi nhận đã luyện",
-                          "Self-reported practiced",
-                        ),
-                      )}
-                    </dt>
-                    <dd>
-                      {count.practiced} / {count.total}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>{t(text("Bài cần ôn", "Problems to review"))}</dt>
-                    <dd>{count.review}</dd>
-                  </div>
-                </dl>
-              )}
-              <Link className="button primary" to="/progress">
-                {t(text("Xem tiến độ học", "View my progress"))}
-              </Link>
-            </section>
-            <section className="learner-panel">
-              <h2>{t(text("Kết quả được chấm", "Graded results"))}</h2>
-              <p>
-                {t(
-                  text(
-                    "Chấm code chưa khả dụng. Tiến độ tự ghi nhận không phải kết quả được chấm.",
-                    "Code grading is unavailable. Self-reported progress is separate from graded results.",
-                  ),
+          {data && (
+            <aside className="learner-stack">
+              <section className="learner-panel">
+                <h2>{t(text("Nhịp học của bạn", "Your learning rhythm"))}</h2>
+                {profile && (
+                  <>
+                    <p>{profile.timezone}</p>
+                    <p>
+                      {profile.weeklyDayGoal
+                        ? t(
+                            text(
+                              `Mục tiêu ${profile.weeklyDayGoal} ngày học / tuần`,
+                              `Goal: ${profile.weeklyDayGoal} learning days / week`,
+                            ),
+                          )
+                        : t(
+                            text(
+                              "Chưa đặt mục tiêu tuần.",
+                              "No weekly goal set.",
+                            ),
+                          )}
+                    </p>
+                  </>
                 )}
-              </p>
-            </section>
-          </aside>
+                {count && (
+                  <dl className="learner-stats">
+                    <div>
+                      <dt>
+                        {t(
+                          text(
+                            "Bài tự ghi nhận đã luyện",
+                            "Self-reported practiced",
+                          ),
+                        )}
+                      </dt>
+                      <dd>
+                        {count.practiced} / {count.total}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>{t(text("Bài cần ôn", "Problems to review"))}</dt>
+                      <dd>{count.review}</dd>
+                    </div>
+                  </dl>
+                )}
+                <Link className="button primary" to="/progress">
+                  {t(text("Xem tiến độ học", "View my progress"))}
+                </Link>
+              </section>
+              <section className="learner-panel">
+                <h2>{t(text("Kết quả được chấm", "Graded results"))}</h2>
+                <p>
+                  {t(
+                    text(
+                      "Tiến độ tự ghi nhận không phải kết quả được chấm. Xem các kết quả đã lưu trong Bài đã nộp.",
+                      "Self-reported progress is separate from graded results. View stored results in Submissions.",
+                    ),
+                  )}
+                </p>
+                <Link to="/account/submissions">
+                  {t(text("Xem bài đã nộp", "View submissions"))}
+                </Link>
+              </section>
+            </aside>
+          )}
         </div>
       </LoadingRegion>
+      <AchievementPanel key={user.uid} />
       {editing && profile && (
         <ProfileForm
           profile={profile}

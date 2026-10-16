@@ -1,3 +1,4 @@
+import { commandOutcomeUncertain } from "./components/command-state";
 import { LoadingRegion, LoadingState } from "../components/LoadingRegion";
 import { useEffect, useState, useRef } from "react";
 import { useLanguage } from "../i18n";
@@ -61,10 +62,14 @@ export default function StudioLibrary({
     };
   }, [kind, appliedSearch, cursor, retry, reviewOnly]);
   const items = page?.items ?? [],
-    pendingCreate = useRef<StudioChange | null>(null);
+    pendingCreate = useRef<StudioChange | null>(null),
+    createInFlight = useRef(false);
   async function create(kind: StudioInput["kind"]) {
+    if (createInFlight.current) return;
+    createInFlight.current = true;
     setBusy(true);
     setError("");
+    const previouslyUnconfirmed = !!pendingCreate.current;
     if (!pendingCreate.current) {
       const input = blankStudioInput(kind);
       input.track = access.tracks.includes("*") ? "dsa" : access.tracks[0]!;
@@ -82,17 +87,11 @@ export default function StudioLibrary({
       pendingCreate.current = null;
       onOpen(c.id);
     } catch (e) {
-      if (
-        [
-          "functions/permission-denied",
-          "functions/invalid-argument",
-          "functions/unauthenticated",
-          "functions/failed-precondition",
-        ].includes((e as { code?: string }).code ?? "")
-      )
+      if (!commandOutcomeUncertain(e, previouslyUnconfirmed))
         pendingCreate.current = null;
       setError(studioError(e, en));
     } finally {
+      createInFlight.current = false;
       setBusy(false);
     }
   }
@@ -101,11 +100,11 @@ export default function StudioLibrary({
       <div className="studio-heading">
         <div>
           <p className="eyebrow">STUDIO</p>
-          <h2>
+          <h1>
             {reviewOnly
               ? w("Duyệt & xuất bản", "Review & publish")
               : w("Nội dung", "Content")}
-          </h2>
+          </h1>
           <p>
             {reviewOnly
               ? w(
@@ -119,17 +118,22 @@ export default function StudioLibrary({
           </p>
         </div>
         {access.roles.includes("editor") && (
-          <div className="studio-actions">
-            {Object.entries(kinds).map(([key, name]) => (
-              <button
-                key={key}
-                disabled={busy || !!pendingCreate.current}
-                onClick={() => void create(key as StudioInput["kind"])}
-              >
-                + {t(name)}
-              </button>
-            ))}
-          </div>
+          <details className="studio-create-menu">
+            <summary className="button primary">
+              {w("Tạo nội dung", "Create content")}
+            </summary>
+            <div className="studio-create-options">
+              {Object.entries(kinds).map(([key, name]) => (
+                <button
+                  key={key}
+                  disabled={busy || !!pendingCreate.current}
+                  onClick={() => void create(key as StudioInput["kind"])}
+                >
+                  + {t(name)}
+                </button>
+              ))}
+            </div>
+          </details>
         )}
       </div>
       <form
@@ -242,7 +246,9 @@ export default function StudioLibrary({
               </table>
               {!items.length && (
                 <div className="studio-empty">
-                  <h2>{w("Chưa có nội dung phù hợp", "No matching content")}</h2>
+                  <h2>
+                    {w("Chưa có nội dung phù hợp", "No matching content")}
+                  </h2>
                   <p>
                     {w(
                       "Đổi bộ lọc hoặc tạo nội dung mới.",

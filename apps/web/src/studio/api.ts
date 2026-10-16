@@ -79,8 +79,12 @@ export interface StudioChange {
   expectedDependencyKeys?: string[];
 }
 export async function call<T>(name: string, data: unknown): Promise<T> {
+  if (typeof navigator !== "undefined" && navigator.onLine === false)
+    throw { code: "studio/offline" };
   if (!studioAppCheckConfigured) throw { code: "studio/not-configured" };
-  return (await httpsCallable<unknown, T>(functions, name)(data)).data;
+  return (
+    await httpsCallable<unknown, T>(functions, name, { timeout: 30_000 })(data)
+  ).data;
 }
 export function studioError(error: unknown, en: boolean): string {
   const code =
@@ -88,6 +92,10 @@ export function studioError(error: unknown, en: boolean): string {
       ? String(error.code).replace("functions/", "")
       : "";
   const messages: Record<string, [string, string]> = {
+    "studio/offline": [
+      "Đang mất kết nối. Kết nối lại rồi thử lại; phần đang sửa vẫn được giữ.",
+      "You are offline. Reconnect and try again; your edits are kept.",
+    ],
     "studio/not-configured": [
       "Studio chưa được mở trên môi trường này.",
       "Studio is not activated in this environment.",

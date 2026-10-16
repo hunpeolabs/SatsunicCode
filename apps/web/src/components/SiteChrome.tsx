@@ -1,3 +1,4 @@
+import GrowthPrivacySettings from "../growth/PrivacySettings";
 import { trackAction } from "../analytics";
 import { usePublicSiteConfig } from "../studio/PublicSiteConfig";
 import AccountMenu from "./AccountMenu";
@@ -149,9 +150,6 @@ export function SiteHeader({
             <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/salaries">
               {t(text("Chia sẻ thu nhập", "Salary Sharing"))}
             </Link>
-            <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/progress">
-              {t(text("Tiến độ của tôi", "My Progress"))}
-            </Link>
           </div>
         </details>
       </nav>
@@ -216,7 +214,6 @@ export function SiteHeader({
             ...primaryLinks,
             ["/companies", text("Đánh giá công ty", "Company Reviews")],
             ["/salaries", text("Thu nhập", "Salaries")],
-            ["/progress", text("Tiến độ", "My Progress")],
           ].map(([to, label]) => (
             <NavLink
               key={to as string}
@@ -286,6 +283,7 @@ export function SiteFooter() {
           <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/interview-board">
             {t(text("Phỏng vấn", "Interviews"))}
           </Link>
+          <GrowthPrivacySettings />
         </nav>
       </div>
       <div className="footer-bottom">

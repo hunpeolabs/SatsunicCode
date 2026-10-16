@@ -114,12 +114,14 @@ test("account routes preserve workspace drafts, shared counts and separate Studi
   await expect(
     page.getByText("No attained outcomes have been recorded.", { exact: true }),
   ).toBeVisible();
+  await expect(page.locator(".learner-resume")).toContainText(
+    "Contains Duplicate",
+  );
+  // Practice is directly addressable but no longer a navigation destination.
   await expect(
     page.getByRole("link", { name: "Continue learning", exact: true }),
-  ).toHaveAttribute("href", "/practice/contains-duplicate");
-  await page
-    .getByRole("link", { name: "Continue learning", exact: true })
-    .click();
+  ).toHaveCount(0);
+  await page.goto("/practice/contains-duplicate");
   await expect(page).toHaveURL(/\/practice\/contains-duplicate$/);
   await expect(source).toHaveValue("# private profile-progress journey");
   await page.getByLabel("Programming language").selectOption("javascript");
@@ -147,7 +149,7 @@ test("account routes preserve workspace drafts, shared counts and separate Studi
     .click();
   await expect(
     page
-      .getByRole("link", { name: /Contains Duplicate/ })
+      .getByText("Contains Duplicate", { exact: true })
       .first()
       .locator("xpath=ancestor::tr"),
   ).toContainText("Practiced");
@@ -157,7 +159,7 @@ test("account routes preserve workspace drafts, shared counts and separate Studi
   ).toBeVisible({ timeout: 30000 });
   await expect(
     page
-      .getByRole("link", { name: /Contains Duplicate/ })
+      .getByText("Contains Duplicate", { exact: true })
       .first()
       .locator("xpath=ancestor::tr"),
   ).toContainText("Practiced");
@@ -167,7 +169,8 @@ test("account routes preserve workspace drafts, shared counts and separate Studi
     "noindex, nofollow",
   );
   await page.goto("/practice");
+  // Execution routes are intentionally private in the current discovery policy.
   await expect(
     page.locator('meta[name="robots"][content="noindex, nofollow"]'),
-  ).toHaveCount(0);
+  ).toHaveCount(1);
 });

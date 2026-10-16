@@ -1,3 +1,5 @@
+import StudioCurrentSources from "./StudioCurrentSources";
+import { Tabs } from "./components/Management";
 import { LoadingState } from "../components/LoadingRegion";
 import { useEffect, useState } from "react";
 import { NavigationLink as Link } from "../components/NavigationLink";
@@ -8,7 +10,44 @@ import type {
 } from "../../../../packages/domain/src/studio";
 import { studioApi, studioError, type StudioList } from "./api";
 import { Field, kinds, useWords } from "./ui";
-export default function StudioCatalog() {
+export default function StudioCatalog({
+  allowedTracks,
+}: {
+  allowedTracks: string[];
+}) {
+  const { w } = useWords();
+  const [view, setView] = useState("current");
+  return (
+    <>
+      <div className="studio-heading">
+        <div>
+          <p className="eyebrow">STUDIO</p>
+          <h1>{w("Thư viện nguồn", "Source library")}</h1>
+          <p>
+            {w(
+              "Tra cứu nội dung ứng dụng và thư viện đã đồng bộ.",
+              "Browse app content and the synced library.",
+            )}
+          </p>
+        </div>
+      </div>
+      <Tabs
+        value={view}
+        onChange={setView}
+        tabs={[
+          ["current", w("Phiên bản ứng dụng", "App version")],
+          ["synced", w("Thư viện đã đồng bộ", "Synced library")],
+        ]}
+      />
+      {view === "current" ? (
+        <StudioCurrentSources allowedTracks={allowedTracks} />
+      ) : (
+        <SyncedCatalog />
+      )}
+    </>
+  );
+}
+function SyncedCatalog() {
   const { w, en, locale } = useWords(),
     { t } = useLanguage();
   const [kind, setKind] = useState<StudioInput["kind"] | "">(""),
@@ -44,18 +83,12 @@ export default function StudioCatalog() {
   }, [kind, applied, cursor, retry]);
   return (
     <>
-      <div className="studio-heading">
-        <div>
-          <p className="eyebrow">STUDIO</p>
-          <h1>{w("Thư viện hiện có", "Existing library")}</h1>
-          <p>
-            {w(
-              "Nội dung đi kèm ứng dụng và đề tham khảo. Các mục này chỉ xem; tạo bài mới ở Nội dung.",
-              "Bundled content and reference problems. These entries are read-only; create new material in Content.",
-            )}
-          </p>
-        </div>
-      </div>
+      <p className="studio-muted">
+        {w(
+          "Dữ liệu từ lần đồng bộ thư viện. Các mục chỉ xem; tạo bài mới ở Nội dung.",
+          "Data from the library sync. Entries are read-only; create new material in Content.",
+        )}
+      </p>
       <form
         className="studio-toolbar"
         onSubmit={(e) => {

@@ -1,0 +1,258 @@
+.launcher,
+.dialog {
+  --ink: var(--fc-ink);
+  --muted: var(--fc-muted);
+  --line: var(--fc-line);
+  --surface: var(--fc-surface);
+  color: var(--ink);
+  font: inherit;
+}
+.launcher {
+  position: fixed;
+  right: 28px;
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 68px);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  z-index: 60;
+  box-shadow: 0 4px 16px #0002;
+}
+.launcher[hidden] {
+  display: none;
+}
+.launcher svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.launcher:hover {
+  border-color: var(--accent);
+}
+.dialog {
+  box-sizing: border-box;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+  margin: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px #0005;
+}
+.dialog::backdrop {
+  background: #0008;
+  backdrop-filter: blur(3px);
+}
+.anchored {
+  position: fixed;
+  inset: auto;
+  width: min(400px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: 0;
+  transform-origin: top left;
+  overscroll-behavior: contain;
+}
+.anchored::backdrop {
+  background: #0003;
+  backdrop-filter: none;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.heading h2 {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.dialog .close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+}
+.dialog .close:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.dialog fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.dialog .field {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  min-width: 0;
+}
+.dialog select,
+.dialog textarea {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.dialog select {
+  appearance: none;
+  min-height: 44px;
+  height: auto;
+  padding: 9px 32px 9px 12px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    right 17px center,
+    right 12px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.dialog textarea {
+  display: block;
+  min-height: 148px;
+  margin-top: 8px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+.dialog textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+.dialog .check {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  min-height: 24px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+}
+.dialog .check input {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+.dialog .check span {
+  flex: 1;
+  min-width: 0;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.dialog .actions button {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 20px;
+}
+.dialog .submit {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.dialog button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.dialog [role="alert"] {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 16px 0 0;
+  color: var(--ink);
+}
+.launcher:focus-visible,
+.dialog :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .launcher {
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 68px);
+  }
+  .dialog {
+    padding: 20px;
+    border-radius: 18px;
+  }
+  .heading {
+    margin-bottom: 20px;
+  }
+  .row {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .launcher,
+  .dialog {
+    transition: none;
+    animation: none;
+  }
+}

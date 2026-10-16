@@ -7,8 +7,15 @@ const {
   RUNTIME_CONTRACT,
   runtimeContractFor,
 } = require("./runtime.mjs");
+const {
+  GROWTH_AUTH_EVENTS,
+  growthAuthRuntime,
+  validateSecretReadback,
+} = require("./growth-contract.mjs");
 const EXPECTED_SHA =
   "c9fd8ed8e6faf0cad70051cdec048a7a222760384a14b45f5f01d38418d22752";
+const EXPECTED_V1_SHA =
+  "2e5c43e3c9fe455a5cd9e96abe2cc8c31b1a9eff3f5f2692d30e870ab3329967";
 function bindBuildIdentity(value) {
   if (
     !/^projects\/satsuniccode\/locations\/us-central1\/functions\/[A-Za-z][A-Za-z0-9_-]{0,62}$/.test(
@@ -41,13 +48,56 @@ function bindBuildIdentity(value) {
     },
   };
 }
-function validateUpstream() {
+function bindAuthBuildIdentity(value) {
+  const id = value?.name?.split("/").at(-1);
+  const runtime = growthAuthRuntime(id);
+  if (
+    !runtime ||
+    value.name !==
+      `projects/satsuniccode/locations/us-central1/functions/${id}` ||
+    value.runtime !== "nodejs22" ||
+    value.entryPoint !== id ||
+    value.eventTrigger?.eventType !== GROWTH_AUTH_EVENTS[id] ||
+    value.eventTrigger.resource !== "projects/satsuniccode" ||
+    JSON.stringify(value.eventTrigger.failurePolicy) !== '{"retry":{}}' ||
+    value.httpsTrigger ||
+    value.serviceAccountEmail !== runtime.serviceAccount ||
+    value.minInstances !== 0 ||
+    value.maxInstances !== 2 ||
+    value.timeout !== "60s" ||
+    (value.secretEnvironmentVariables?.length ?? 0) !== 0
+  )
+    throw new Error("UNTRUSTED_AUTH_BUILD_TARGET");
+  if (
+    value.buildServiceAccount &&
+    value.buildServiceAccount !== BUILD_SERVICE_ACCOUNT
+  )
+    throw new Error("UNREVIEWED_EXISTING_BUILD_IDENTITY");
+  return { ...value, buildServiceAccount: BUILD_SERVICE_ACCOUNT };
+}
+function bindSecretVersions(value, versions = {}) {
+  const config = value.buildConfig ? value.serviceConfig : value;
+  const bindings = config?.secretEnvironmentVariables ?? [];
+  validateSecretReadback(
+    bindings,
+    { secrets: bindings.map((b) => b.key).sort() },
+    versions,
+  );
+  return value;
+}
+function validateUpstream(platform = "gcfv2") {
   if (require("firebase-tools/package.json").version !== "15.33.0")
     throw new Error("UNREVIEWED_FIREBASE_CLI_VERSION");
-  const file = require.resolve("firebase-tools/lib/gcp/cloudfunctionsv2.js");
+  if (!["gcfv1", "gcfv2"].includes(platform))
+    throw new Error("UNREVIEWED_FUNCTION_PLATFORM");
+  const file = require.resolve(
+    platform === "gcfv1"
+      ? "firebase-tools/lib/gcp/cloudfunctions.js"
+      : "firebase-tools/lib/gcp/cloudfunctionsv2.js",
+  );
   if (
     createHash("sha256").update(fs.readFileSync(file)).digest("hex") !==
-    EXPECTED_SHA
+    (platform === "gcfv1" ? EXPECTED_V1_SHA : EXPECTED_SHA)
   )
     throw new Error("UNREVIEWED_FUNCTION_SERIALIZER_BYTES");
   return file;
@@ -161,14 +211,35 @@ function installRecoveryConverter(
   };
 }
 function install() {
+  const versions = JSON.parse(process.env.RELEASE_SECRET_VERSIONS_JSON ?? "{}");
+  if (
+    !versions ||
+    Array.isArray(versions) ||
+    typeof versions !== "object" ||
+    Object.entries(versions).some(
+      ([k, v]) =>
+        !/^[A-Z][A-Z0-9_]{0,99}$/.test(k) ||
+        typeof v !== "string" ||
+        !/^[1-9][0-9]*$/.test(v),
+    )
+  )
+    throw new Error("IMMUTABLE_SECRET_VERSION_REQUIRED");
   validateRecoveryUpstream();
   validateIamUpstream();
-  const api = require(validateUpstream());
-  const original = api.functionFromEndpoint;
-  if (typeof original !== "function")
-    throw new Error("FUNCTION_SERIALIZER_UNAVAILABLE");
-  api.functionFromEndpoint = (...args) => bindBuildIdentity(original(...args));
-  installRecoveryConverter(api);
+  for (const platform of ["gcfv2", "gcfv1"]) {
+    const api = require(validateUpstream(platform));
+    const original = api.functionFromEndpoint;
+    if (typeof original !== "function")
+      throw new Error("FUNCTION_SERIALIZER_UNAVAILABLE");
+    api.functionFromEndpoint = (...args) =>
+      bindSecretVersions(
+        platform === "gcfv1"
+          ? bindAuthBuildIdentity(original(...args))
+          : bindBuildIdentity(original(...args)),
+        versions,
+      );
+    if (platform === "gcfv2") installRecoveryConverter(api);
+  }
   if (process.env.RELEASE_STAGE === "release-public-app")
     require("./public-app-cli-guard.cjs").installPublicAppCliGuard();
   const iam = require("firebase-tools/lib/gcp/iam.js");
@@ -178,6 +249,8 @@ function install() {
 }
 module.exports = {
   bindBuildIdentity,
+  bindAuthBuildIdentity,
+  bindSecretVersions,
   validateUpstream,
   validateIamUpstream,
   checkDedicatedServiceAccountIam,

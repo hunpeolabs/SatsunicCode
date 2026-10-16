@@ -16,6 +16,12 @@ import { validateRuntimeReadback, validateBuildIdentity } from "./runtime.mjs";
 import { profileProgressReadback } from "./profile-progress.mjs";
 import { createFullRunnerReadback } from "./runner-readback.mjs";
 import { LAB_PATH, verifyLabResponse } from "./lab-artifact.mjs";
+import {
+  validateFunctionMetadata,
+  validateSecretReadiness,
+  validateSecretReadback,
+  validateAuthReadback,
+} from "./growth-contract.mjs";
 
 const exec = promisify(execFile);
 const auth = new GoogleAuth({
@@ -350,7 +356,15 @@ export async function verifyHostingFiles(
     managedConfig,
   };
 }
-export async function verifyFunctions(m, root) {
+export async function verifyFunctions(
+  m,
+  root,
+  readiness = { requiredSecrets: [] },
+) {
+  const versions =
+    m.functionContractVersion === 1
+      ? validateSecretReadiness(readiness, m.functions)
+      : {};
   const runtime = m.productionConfigHash
     ? Object.fromEntries(
         (await readFile(path.join(root, "runtime/backend.env"), "utf8"))
@@ -367,6 +381,12 @@ export async function verifyFunctions(m, root) {
     `https://cloudfunctions.googleapis.com/v2/projects/${PROJECT}/locations/us-central1/functions?pageSize=100`,
     "functions",
   );
+  const authFunctions = m.functions.some((f) => f.platform === "gcfv1")
+    ? await listAll(
+        `https://cloudfunctions.googleapis.com/v1/projects/${PROJECT}/locations/us-central1/functions?pageSize=100`,
+        "functions",
+      )
+    : [];
   const profileProgress = m.productionConfigHash
     ? profileProgressReadback(functions, m.functions, runtime)
     : null;
@@ -375,18 +395,29 @@ export async function verifyFunctions(m, root) {
     results = [];
   try {
     for (const expected of m.functions) {
-      const f = functions.find(
+      validateFunctionMetadata(expected);
+      const gen1 = expected.platform === "gcfv1";
+      const f = (gen1 ? authFunctions : functions).find(
         (row) =>
           row.name ===
           `projects/${PROJECT}/locations/${expected.region}/functions/${expected.id}`,
       );
-      assert(
-        f?.state === "ACTIVE" &&
-          f.buildConfig?.runtime === "nodejs22" &&
-          f.serviceConfig?.revision,
-        "FUNCTION_NOT_ACTIVE",
-      );
-      validateRuntimeReadback(f.serviceConfig, expected.runtime, expected.id);
+      if (gen1) validateAuthReadback(f, expected);
+      else {
+        assert(f?.environment !== "GEN_1", "FUNCTION_GENERATION_MISMATCH");
+        assert(
+          f?.state === "ACTIVE" &&
+            f.buildConfig?.runtime === "nodejs22" &&
+            f.serviceConfig?.revision,
+          "FUNCTION_NOT_ACTIVE",
+        );
+        validateRuntimeReadback(f.serviceConfig, expected.runtime, expected.id);
+        if (m.functionContractVersion === 1)
+          assert(
+            f.buildConfig.entryPoint === expected.id,
+            "FUNCTION_ENTRYPOINT_MISMATCH",
+          );
+      }
       validateBuildIdentity(expected.buildServiceAccount);
       assert(
         [
@@ -395,7 +426,7 @@ export async function verifyFunctions(m, root) {
             "projects/satsuniccode/",
             "projects/295420145391/",
           ),
-        ].includes(f.buildConfig.serviceAccount),
+        ].includes(gen1 ? f.buildServiceAccount : f.buildConfig.serviceAccount),
         "FUNCTION_BUILD_IDENTITY_MISMATCH",
       );
       const desiredEnvironment = expected.environmentVariables ?? runtime;
@@ -407,28 +438,71 @@ export async function verifyFunctions(m, root) {
         );
       activation.validateDsaRuntimeReadback(
         desiredEnvironment,
-        f.serviceConfig?.environmentVariables,
+        gen1 ? f.environmentVariables : f.serviceConfig?.environmentVariables,
       );
       assert(
         Object.entries(desiredEnvironment)
           .filter(([key]) => !activation.DSA_RUNTIME_KEYS.includes(key))
           .every(
             ([key, value]) =>
-              f.serviceConfig?.environmentVariables?.[key] === value,
+              (gen1 ? f.environmentVariables : f.serviceConfig?.environmentVariables)?.[key] === value,
           ),
         "FUNCTION_RUNTIME_CONFIG_MISMATCH",
       );
-      const source = f.buildConfig?.sourceProvenance?.resolvedStorageSource;
+      if (expected.secrets !== undefined)
+        validateSecretReadback(
+          (gen1
+            ? f.secretEnvironmentVariables
+            : f.serviceConfig?.secretEnvironmentVariables) ?? [],
+          expected,
+          versions,
+        );
+      const source = gen1
+        ? { function: f.name, versionId: f.versionId }
+        : f.buildConfig?.sourceProvenance?.resolvedStorageSource;
       assert(
-        source?.bucket && source.object && source.generation,
+        gen1 || (source?.bucket && source.object && source.generation),
         "FUNCTION_SOURCE_PROVENANCE_REQUIRED",
       );
       const key = canonical(source);
       if (!archives.has(key)) {
-        const bytes = await request(
-          `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(source.bucket)}/o/${encodeURIComponent(source.object)}?alt=media&generation=${source.generation}`,
-          { binary: true },
-        );
+        let bytes;
+        if (gen1) {
+          // Read the exact deployed version, never the moving current version.
+          const download = await request(
+            `https://cloudfunctions.googleapis.com/v1/${f.name}:generateDownloadUrl`,
+            { method: "POST", body: { versionId: f.versionId } },
+          );
+          let url;
+          try {
+            url = new URL(download.downloadUrl);
+          } catch {
+            throw new Error("UNSAFE_FUNCTION_SOURCE_URL");
+          }
+          assert(
+            url.protocol === "https:" &&
+              url.hostname === "storage.googleapis.com" &&
+              !url.username &&
+              !url.password &&
+              !url.port &&
+              !url.hash,
+            "UNSAFE_FUNCTION_SOURCE_URL",
+          );
+          try {
+            const response = await fetch(url.href, {
+              redirect: "error",
+              signal: AbortSignal.timeout(30000),
+            });
+            assert(response.ok, "FUNCTION_SOURCE_DOWNLOAD_FAILED");
+            bytes = Buffer.from(await response.arrayBuffer());
+          } catch {
+            throw new Error("FUNCTION_SOURCE_DOWNLOAD_FAILED");
+          }
+        } else
+          bytes = await request(
+            `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(source.bucket)}/o/${encodeURIComponent(source.object)}?alt=media&generation=${source.generation}`,
+            { binary: true },
+          );
         const zip = path.join(temp, `${archives.size}.zip`);
         await writeFile(zip, bytes, { mode: 0o600 });
         const { stdout: listing } = await exec("unzip", ["-Z1", zip], {
@@ -460,13 +534,25 @@ export async function verifyFunctions(m, root) {
         }
         archives.set(key, true);
       }
-      assert(
-        f.serviceConfig?.uri?.startsWith("https://"),
-        "FUNCTION_URI_REQUIRED",
-      );
+      if (!gen1)
+        assert(
+          f.serviceConfig?.uri?.startsWith("https://"),
+          "FUNCTION_URI_REQUIRED",
+        );
+      if (gen1) {
+        const current = await request(
+          `https://cloudfunctions.googleapis.com/v1/${f.name}`,
+        );
+        assert(
+          current.versionId === f.versionId,
+          "AUTH_VERSION_CHANGED_DURING_READBACK",
+        );
+        validateAuthReadback(current, expected);
+      }
       results.push({
         id: expected.id,
-        revision: f.serviceConfig.revision,
+        revision: gen1 ? f.versionId : f.serviceConfig.revision,
+        platform: gen1 ? "gcfv1" : "gcfv2",
         sourceHash: sha256(key),
       });
     }
@@ -511,6 +597,7 @@ export function firebaseDeployTimeout(deadline, now = Date.now()) {
 }
 export async function firebaseDeploy(scope, root, options = {}) {
   const timeout = firebaseDeployTimeout(options.deadline);
+  const secretVersions = options.secretVersions ?? {};
   // No --force: deletion prompts or unapproved destructive changes must fail.
   try {
     await exec(
@@ -536,7 +623,7 @@ export async function firebaseDeploy(scope, root, options = {}) {
         cwd: root,
         timeout,
         maxBuffer: 8 * 1024 * 1024,
-        env: firebaseDeployEnvironment(),
+        env: { ...firebaseDeployEnvironment(), RELEASE_SECRET_VERSIONS_JSON: JSON.stringify(secretVersions) },
       },
     );
   } catch (error) {

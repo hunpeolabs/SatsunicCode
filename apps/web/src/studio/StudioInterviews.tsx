@@ -140,7 +140,12 @@ export default function StudioInterviews({
             </button>
           )}
           {a.messages}
-          <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+          <ResourceState
+            error={r.error}
+            refreshing={r.refreshing}
+            loading={!r.value}
+            reload={r.reload}
+          />
           {r.value && (
             <>
               <DataTable
@@ -249,7 +254,12 @@ function InterviewEditor({
   );
   if (!input || !r.value)
     return (
-      <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+      <ResourceState
+        error={r.error}
+        refreshing={r.refreshing}
+        loading={!r.value}
+        reload={r.reload}
+      />
     );
   const record = r.value.record,
     update = <K extends keyof InterviewMaterial>(
@@ -646,6 +656,7 @@ function InterviewEditor({
             <>
               <ResourceState
                 error={questions.error}
+                refreshing={questions.refreshing}
                 loading={!questions.value}
                 reload={questions.reload}
               />

@@ -63,3 +63,49 @@ test("Node preload injects dedicated build identity into real pinned CLI seriali
     "projects/satsuniccode/locations/us-central1/functions/test",
   );
 });
+
+test("pinned v1 serializer accepts only reviewed Auth generation and runtime", () => {
+  const preload = path.resolve("scripts/release/firebase-build-identity.cjs");
+  const source = `const assert=require('node:assert/strict');const api=require('firebase-tools/lib/gcp/cloudfunctions.js');
+  const e={project:'satsuniccode',region:'us-central1',id:'observeGrowthDeletion',entryPoint:'observeGrowthDeletion',runtime:'nodejs22',platform:'gcfv1',serviceAccount:'release-runtime@satsuniccode.iam.gserviceaccount.com',minInstances:0,maxInstances:2,timeoutSeconds:60,eventTrigger:{eventType:'providers/firebase.auth/eventTypes/user.delete',eventFilters:{resource:'projects/satsuniccode'},retry:true}};
+  const f=api.functionFromEndpoint(e,'https://synthetic.invalid/upload');
+  assert.equal(f.buildServiceAccount,'${BUILD_SERVICE_ACCOUNT}');
+  for(const patch of [{id:'other'},{maxInstances:20},{serviceAccount:'default'},{timeoutSeconds:120},{eventTrigger:{...e.eventTrigger,retry:false}}]) assert.throws(()=>api.functionFromEndpoint({...e,...patch}));
+  process.stdout.write('PASS v1 serializer');`;
+  strict.equal(
+    execFileSync(process.execPath, ["--require", preload, "-e", source], {
+      encoding: "utf8",
+      timeout: 10000,
+    }),
+    "PASS v1 serializer",
+  );
+});
+
+test("serializer rejects missing or rotated secret version before any deployment request", () => {
+  const f = {
+    buildConfig: { runtime: "nodejs22" },
+    serviceConfig: {
+      secretEnvironmentVariables: [
+        {
+          key: "FEEDCODE_GROWTH_CAPABILITY_KEY",
+          secret: "FEEDCODE_GROWTH_CAPABILITY_KEY",
+          projectId: "satsuniccode",
+          version: "7",
+        },
+      ],
+    },
+  };
+  strict.throws(() => adapter.bindSecretVersions(f), /SECRET_BINDING/);
+  const unresolved = structuredClone(f);
+  delete unresolved.serviceConfig.secretEnvironmentVariables[0].version;
+  strict.throws(() => adapter.bindSecretVersions(unresolved), /SECRET_BINDING/);
+  strict.throws(
+    () =>
+      adapter.bindSecretVersions(f, { FEEDCODE_GROWTH_CAPABILITY_KEY: "8" }),
+    /SECRET_BINDING/,
+  );
+  strict.equal(
+    adapter.bindSecretVersions(f, { FEEDCODE_GROWTH_CAPABILITY_KEY: "7" }),
+    f,
+  );
+});

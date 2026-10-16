@@ -17,11 +17,14 @@ export const managementPermission = z.enum([
   "import",
   "access",
   "operations",
+  "growth-read",
+  "learners-read",
+  "feedback-manage",
 ]);
 export const managementGrant = z
   .object({
     active: z.boolean(),
-    permissions: z.array(managementPermission).min(1).max(16),
+    permissions: z.array(managementPermission).min(1).max(19),
     tracks: z
       .array(studioId.or(z.literal("*")))
       .min(1)

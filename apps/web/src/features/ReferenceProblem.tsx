@@ -1,6 +1,8 @@
+import SourceLine from "./workspace/visualizer/SourceLine";
+import VisualizerDock from "./workspace/visualizer/VisualizerDock";
+import { authoredSelection } from "./workspace/visualizer/workspace-adapter";
 import { LoadingState } from "../components/LoadingRegion";
 import ComingSoon from "../components/ComingSoon";
-import { trackAction } from "../analytics";
 import PracticeStatusControl from "./learner/PracticeStatusControl";
 import { useLearningActivity } from "../hooks/useLearningActivity";
 import { useActionNotice } from "../hooks/useToastNotice";
@@ -20,8 +22,6 @@ import {
   storeEditorPreference,
 } from "./workspace/drafts";
 import { useLocalDraft } from "./workspace/useLocalDraft";
-import { httpsCallable } from "firebase/functions";
-import { functions } from "../firebase";
 import SubmissionHistory from "./workspace/SubmissionHistory";
 import GuestDraftRecovery from "./workspace/GuestDraftRecovery";
 import CloudDraftControls from "./workspace/CloudDraftControls";
@@ -30,12 +30,15 @@ export default function ReferenceProblem({ problem }: { problem: DsaProblem }) {
   useLearningActivity(`/practice/${problem.slug}`);
   const user = useSession();
   const [language, setLanguage] = useState("python");
+  const [mobileView, setMobileView] = useState("question");
   return (
     <ReferenceWorkspace
       key={`${user?.uid ?? "guest"}:${problem.slug}:${language}`}
       problem={problem}
       language={language}
       setLanguage={setLanguage}
+      mobileView={mobileView}
+      setMobileView={setMobileView}
       owner={user?.uid ?? "guest"}
     />
   );
@@ -44,11 +47,15 @@ function ReferenceWorkspace({
   problem,
   language,
   setLanguage,
+  mobileView,
+  setMobileView,
   owner,
 }: {
   problem: DsaProblem;
   language: string;
   setLanguage: (language: string) => void;
+  mobileView: string;
+  setMobileView: (view: string) => void;
   owner: string;
 }) {
   const { t, locale } = useLanguage();
@@ -66,101 +73,40 @@ function ReferenceWorkspace({
   const [tab, setTab] = useState("question"),
     [consoleOpen, setConsole] = useState(false),
     [wide, setWide] = useState(false);
-  const [mobileView, setMobileView] = useState("question");
   const [hint, setHint] = useState(0),
     [caseIndex, setCaseIndex] = useState(0),
     [custom, setCustom] = useState("[]"),
-    [busy, setBusy] = useState(false),
     [split, setSplit] = useState(45);
   const [plain, setPlain] = useState(prefersTextarea);
+  let visualInput: unknown = duplicateCheck.examples[caseIndex]?.input;
+  if (caseIndex === -1) {
+    try {
+      visualInput = JSON.parse(custom);
+    } catch {
+      visualInput = null;
+    }
+  }
+  const visualSelection = authoredSelection(
+    visualInput ?? null,
+    problem.slug,
+    authored &&
+      Array.isArray(visualInput) &&
+      visualInput.length <= 100000 &&
+      visualInput.every(
+        (v) => Number.isInteger(v) && v >= -2147483648 && v <= 2147483647,
+      ),
+  );
   useEffect(() => {
     setStatus("");
   }, [locale]);
-  async function execute(mode: "run" | "submit") {
-    if (busy) return;
-    trackAction(mode === "run" ? "run_intent" : "submit_intent");
-    setConsole(true);
-    setMobileView("code");
-    if (!authored) {
-      setStatus(
-        t(
-          text(
-            "Bài chưa có nội dung và bộ kiểm thử được duyệt.",
-            "This reference has no approved content and tests.",
-          ),
-        ),
-        "warning",
-      );
-      return;
-    }
-    if (mode === "run" && caseIndex === -1) {
-      try {
-        const input = JSON.parse(custom);
-        if (
-          !Array.isArray(input) ||
-          input.length > 100000 ||
-          input.some(
-            (x) => !Number.isInteger(x) || x < -2147483648 || x > 2147483647,
-          )
-        )
-          throw new Error();
-      } catch {
-        setStatus(
-          t(
-            text(
-              "Nhập mảng số nguyên 32 bit hợp lệ, tối đa 100.000 phần tử.",
-              "Enter a valid array of 32-bit integers, up to 100,000 items.",
-            ),
-          ),
-          "error",
-        );
-        return;
-      }
-    }
-    setBusy(true);
-    try {
-      const response = await httpsCallable(
-        functions,
-        "getExecutionCapabilities",
-      )({});
-      const available = (response.data as { available?: boolean }).available;
-      setStatus(
-        t(
-          text(
-            available
-              ? "Chưa có adapter thực thi được xác minh cho bài này. Mã chưa được chạy hoặc chấm."
-              : "Runner chưa được kết nối. Mã chưa được chạy hoặc chấm.",
-            available
-              ? "No verified execution adapter exists for this problem. Code was not run or graded."
-              : "Runner is not connected. Code was not run or graded.",
-          ),
-        ),
-        "warning",
-      );
-    } catch {
-      setStatus(
-        t(
-          text(
-            "Không kết nối được dịch vụ thực thi. Mã chưa được chạy hoặc chấm; bản nháp được giữ lại.",
-            "Execution service could not be reached. Code was not run or graded; your draft is preserved.",
-          ),
-        ),
-        "error",
-      );
-    } finally {
-      setBusy(false);
-    }
-  }
-  useEffect(() => {
-    const shortcut = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && !e.isComposing) {
-        e.preventDefault();
-        if (!busy && source.trim()) void execute(e.shiftKey ? "submit" : "run");
-      }
-    };
-    window.addEventListener("keydown", shortcut);
-    return () => window.removeEventListener("keydown", shortcut);
-  }, [busy, source, custom, caseIndex, locale]);
+  // Reference problems have no verified execution adapter. The published
+  // workspace owns the runnable path; a capability probe alone cannot enable it.
+  const executionUnavailable = t(
+    text(
+      "Bài này chưa hỗ trợ chạy hoặc nộp mã.",
+      "Running and submitting code is not available for this problem yet.",
+    ),
+  );
   return (
     <section
       className={`reference-workspace ${wide ? "expanded" : ""}`}
@@ -179,13 +125,17 @@ function ReferenceWorkspace({
         <strong>{problem.title}</strong>
         <BookmarkButton slug={problem.slug} workspace />
 
-
         {ready &&
           (userAuthenticated ? (
             <AccountMenu />
           ) : (
             <GoogleAction>
-              {t(text("Đăng nhập bằng Google", "Sign in with Google"))}
+              <span className="workspace-signin-full">
+                {t(text("Đăng nhập bằng Google", "Sign in with Google"))}
+              </span>
+              <span className="workspace-signin-short" aria-hidden="true">
+                {t(text("Đăng nhập", "Sign in"))}
+              </span>
             </GoogleAction>
           ))}
       </header>
@@ -571,33 +521,95 @@ function ReferenceWorkspace({
               </button>
             </div>
           </div>
-          <div className="reference-code">
-            {plain ? (
-              <textarea
-                className="code-input"
-                aria-label={t(text("Mã của bạn", "Your source code"))}
-                spellCheck={false}
-                maxLength={100000}
-                value={source}
-                onChange={(e) => setSource(e.target.value)}
-              />
-            ) : (
-              <Suspense
-                fallback={
-                  <LoadingState label={t(text("Đang tải trình soạn thảo…", "Loading editor…"))} />
-                }
-              >
-                <Editor
-                  height="100%"
-                  path={`${owner}/${problem.slug}/${language}`}
-                  value={source}
-                  language={language}
-                  onChange={(v) => setSource(v ?? "")}
-                  readOnly={false}
-                />
-              </Suspense>
+          <VisualizerDock
+            source={source}
+            language={language}
+            selection={visualSelection}
+            cases={
+              authored ? (
+                <label>
+                  {t(text("Test case", "Test case"))}
+                  <select
+                    aria-label="Visualizer test case"
+                    value={caseIndex}
+                    onChange={(e) => setCaseIndex(Number(e.target.value))}
+                  >
+                    {duplicateCheck.examples.map((_, i) => (
+                      <option key={i} value={i}>
+                        Case {i + 1}
+                      </option>
+                    ))}
+                    <option value={-1}>
+                      {t(
+                        text(
+                          "Tự nhập trong console",
+                          "Custom input in console",
+                        ),
+                      )}
+                    </option>
+                  </select>
+                </label>
+              ) : undefined
+            }
+            renderEditor={(highlight) => (
+              <>
+                <div className="reference-code">
+                  {plain && <SourceLine channel={highlight} />}
+                  {plain && (
+                    <div className="workspace-plain-help">
+                      <span>{t(text("Mã thuần", "Plain text"))}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          storeEditorPreference(false);
+                          setPlain(false);
+                        }}
+                      >
+                        {t(text("Bật màu cú pháp", "Enable syntax colors"))}
+                      </button>
+                    </div>
+                  )}
+                  {plain ? (
+                    <textarea
+                      className="code-input"
+                      aria-label={t(text("Mã của bạn", "Your source code"))}
+                      spellCheck={false}
+                      autoCapitalize="off"
+                      autoCorrect="off"
+                      wrap="off"
+                      maxLength={100000}
+                      value={source}
+                      onChange={(e) => setSource(e.target.value)}
+                    />
+                  ) : (
+                    <Suspense
+                      fallback={
+                        <LoadingState
+                          label={t(
+                            text(
+                              "Đang tải trình soạn thảo…",
+                              "Loading editor…",
+                            ),
+                          )}
+                        />
+                      }
+                    >
+                      <Editor
+                        workspace
+                        traceChannel={highlight}
+                        height="100%"
+                        path={`${owner}/${problem.slug}/${language}`}
+                        value={source}
+                        language={language}
+                        onChange={(v) => setSource(v ?? "")}
+                        readOnly={false}
+                      />
+                    </Suspense>
+                  )}
+                </div>
+              </>
             )}
-          </div>
+          />
           {draft.state === "limit" && (
             <p role="alert">
               {t(
@@ -671,27 +683,23 @@ function ReferenceWorkspace({
                 {status || t(text("Chưa có lần chạy.", "No execution yet."))}
               </p>
             )}
-            <div className="execution-actions">
-              <small className="workspace-runner-state">
-                {t(text("Runner chưa kết nối", "Runner not connected"))}
-              </small>
+            <div className="execution-actions" title={executionUnavailable}>
+              <span id="reference-execution-unavailable" className="sr-only">
+                {executionUnavailable}
+              </span>
               <button
-                disabled={busy || !source.trim()}
-                title={t(text("Chạy · Ctrl/⌘ + Enter", "Run · Ctrl/⌘ + Enter"))}
-                onClick={() => void execute("run")}
+                disabled
+                aria-describedby="reference-execution-unavailable"
+                title={executionUnavailable}
               >
                 <WorkspaceIcon name="play" />
-                {t(
-                  text(
-                    busy ? "Đang kiểm tra…" : "Chạy",
-                    busy ? "Checking…" : "Run",
-                  ),
-                )}
+                {t(text("Chạy", "Run"))}
               </button>
               <button
                 className="primary"
-                disabled={busy || !source.trim()}
-                onClick={() => void execute("submit")}
+                disabled
+                aria-describedby="reference-execution-unavailable"
+                title={executionUnavailable}
               >
                 <WorkspaceIcon name="send" />
                 {t(text("Nộp bài", "Submit"))}

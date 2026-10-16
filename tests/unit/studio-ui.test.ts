@@ -45,6 +45,7 @@ describe("Studio access states", () => {
     state.ready = false;
     expect(render()).toContain("Đang mở Studio");
     state.ready = true;
-    expect(render()).toContain("Đăng nhập để mở Studio");
+    expect(render()).toContain("Đăng nhập vào Studio");
+    expect(render()).not.toContain("Đang mở Studio");
   });
 });

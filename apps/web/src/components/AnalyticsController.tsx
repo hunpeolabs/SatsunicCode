@@ -1,3 +1,4 @@
+import GrowthCollector from "../growth/Collector";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { acquisition, analytics, consentKey } from "../analytics";
@@ -34,5 +35,5 @@ export default function AnalyticsController() {
     window.addEventListener("storage", changed);
     return () => window.removeEventListener("storage", changed);
   }, []);
-  return null;
+  return <GrowthCollector />;
 }

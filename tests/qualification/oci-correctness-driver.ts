@@ -69,11 +69,11 @@ export async function prepareCase(root:string,tuple:Tuple,mode:"run"|"submit",or
 export function compareCase(prepared:Awaited<ReturnType<typeof prepareCase>>,output:Buffer|undefined,failure:Buffer|undefined){
   if(output&&failure)throw Error("AMBIGUOUS_PROTECTED_OUTPUT");
   if(failure){
-    if(failure.byteLength>4096)throw Error("INVALID_PROTECTED_FAILURE");
+    if(failure.byteLength>4096||failure.some(byte=>byte>127))throw Error("INVALID_PROTECTED_FAILURE");
     const row=failureSchema.parse(JSON.parse(failure.toString("ascii")));
     if(row.inputDigest!==prepared.inputDigest)throw Error("INVALID_PROTECTED_FAILURE");
-    const passed=prepared.variant==="invalid"?row.phase==="COMPILE"&&row.category==="COMPILE_ERROR":
-      prepared.variant==="wrong"&&row.phase==="EXECUTE"&&row.category==="RUNTIME_ERROR";
+    // A broken runtime is not evidence that the grader rejected a wrong answer.
+    const passed=prepared.variant==="invalid"&&row.phase==="COMPILE"&&row.category==="COMPILE_ERROR";
     return {passed,observed:row.category};
   }
   if(!output||output.byteLength>90276||output.some(byte=>byte>127))throw Error("PROTECTED_OUTPUT_MISSING_OR_INVALID");
@@ -87,8 +87,12 @@ export function compareCase(prepared:Awaited<ReturnType<typeof prepareCase>>,out
   else{
     const bank=prepared.bank as JsonFixtureBank,projection=runnerInputProjection(bank);
     if(projection.suiteDigest!==prepared.suiteDigest)throw Error("OWNED_BANK_CHANGED");
-    accepted=outputs.length===bank.cases.length&&outputs.every((row,index)=>row.exitCode===0&&row.caseId===bank.cases[index]!.caseId&&
-      matchesJsonFixture(projection.comparison,bank.cases[index]!.input,bank.cases[index]!.expected,parseCandidateJson(row.stdout)));
+    if(outputs.length!==bank.cases.length||outputs.some((row,index)=>row.exitCode!==0||row.caseId!==bank.cases[index]!.caseId))
+      throw Error("INVALID_OWNED_EXECUTION_BUNDLE");
+    // Parse every case before comparison; an early mismatch must not hide a
+    // later malformed payload and turn an incomplete run into a passing test.
+    const values=outputs.map(row=>parseCandidateJson(row.stdout));
+    accepted=values.every((value,index)=>matchesJsonFixture(projection.comparison,bank.cases[index]!.input,bank.cases[index]!.expected,value));
   }
   return {passed:prepared.variant==="valid"?accepted:prepared.variant==="wrong"?!accepted:false,
     observed:accepted?"ACCEPTED":"WRONG_ANSWER"};

@@ -19,6 +19,9 @@ const {
   sealDigest,
   verifyResults,
 } = require("./evidence.cjs");
+const {
+  assertBytes: assertPublishedWebEnvBytes,
+} = require("./published-web-env.cjs");
 const node = path.join(repo, "node_modules/node/bin/node");
 const cli = path.join(repo, "node_modules/@playwright/test/cli.js");
 const config = path.join(__dirname, "playwright.config.cjs");
@@ -424,6 +427,21 @@ async function runOne(name, browser, { list, reportDir, runId }) {
           JSON.stringify(receipt.initialFixtureProof.compiledFiles)
         )
           throw Error("FIXTURE_COMPILED_OUTPUT_CHANGED_DURING_RUN");
+        if (receipt.runtimeKind === "published") {
+          if (
+            JSON.stringify(receipt.fixtureProof.browserEnvironment) !==
+            JSON.stringify(receipt.initialFixtureProof.browserEnvironment)
+          )
+            throw Error("FIXTURE_BROWSER_ENV_CHANGED_DURING_RUN");
+          const webEnvBytes = fs.readFileSync(
+            path.join(receipt.runtime, "web-env/.env.local"),
+          );
+          assertPublishedWebEnvBytes(webEnvBytes);
+          fs.writeFileSync(
+            path.join(bundle, "fixture-web-env.env"),
+            webEnvBytes,
+          );
+        }
         fs.mkdirSync(path.join(bundle, "fixture-build"));
         for (const file of Object.keys(receipt.fixtureProof.compiledFiles))
           fs.copyFileSync(

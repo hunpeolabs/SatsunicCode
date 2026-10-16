@@ -47,7 +47,15 @@ export default function StudioSite({
   }, [dirty, onDirty]);
   if (!input || !r.value)
     return (
-      <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+      <>
+        <h1>{w("Trang chủ & hướng học", "Homepage & paths")}</h1>
+        <ResourceState
+          error={r.error}
+          refreshing={r.refreshing}
+          loading={!r.value}
+          reload={r.reload}
+        />
+      </>
     );
   const record = r.value.record,
     update = <K extends keyof SiteConfig>(key: K, value: SiteConfig[K]) =>
@@ -82,6 +90,7 @@ export default function StudioSite({
       />
       {step === 0 && (
         <fieldset
+          className="studio-site-fields"
           disabled={a.busy || !management.permissions.includes("site-edit")}
         >
           <Tabs
@@ -134,28 +143,30 @@ export default function StudioSite({
                     />
                   </Field>
                   <p>{t.path}</p>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      update(
-                        "tracks",
-                        input.tracks.filter((_, j) => i !== j),
-                      )
-                    }
-                  >
-                    {w("Bỏ hướng học", "Remove path")}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={i === 0}
-                    onClick={() => {
-                      const next = [...input.tracks];
-                      [next[i - 1], next[i]] = [next[i]!, next[i - 1]!];
-                      update("tracks", next);
-                    }}
-                  >
-                    {w("Đưa lên", "Move up")}
-                  </button>
+                  <div className="studio-actions">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        update(
+                          "tracks",
+                          input.tracks.filter((_, j) => i !== j),
+                        )
+                      }
+                    >
+                      {w("Bỏ hướng học", "Remove path")}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={i === 0}
+                      onClick={() => {
+                        const next = [...input.tracks];
+                        [next[i - 1], next[i]] = [next[i]!, next[i - 1]!];
+                        update("tracks", next);
+                      }}
+                    >
+                      {w("Đưa lên", "Move up")}
+                    </button>
+                  </div>
                 </fieldset>
               ))}
               <PublishedPicker
@@ -215,28 +226,30 @@ export default function StudioSite({
                       }
                     />
                   </Field>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      update(
-                        "featured",
-                        input.featured.filter((_, j) => i !== j),
-                      )
-                    }
-                  >
-                    {w("Bỏ", "Remove")}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={i === 0}
-                    onClick={() => {
-                      const next = [...input.featured];
-                      [next[i - 1], next[i]] = [next[i]!, next[i - 1]!];
-                      update("featured", next);
-                    }}
-                  >
-                    {w("Đưa lên", "Move up")}
-                  </button>
+                  <div className="studio-actions">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        update(
+                          "featured",
+                          input.featured.filter((_, j) => i !== j),
+                        )
+                      }
+                    >
+                      {w("Bỏ", "Remove")}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={i === 0}
+                      onClick={() => {
+                        const next = [...input.featured];
+                        [next[i - 1], next[i]] = [next[i]!, next[i - 1]!];
+                        update("featured", next);
+                      }}
+                    >
+                      {w("Đưa lên", "Move up")}
+                    </button>
+                  </div>
                 </fieldset>
               ))}
               <PublishedPicker

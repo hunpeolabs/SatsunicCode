@@ -120,6 +120,7 @@ export default function StudioOperations({
         <>
           <ResourceState
             error={ops.error}
+            refreshing={ops.refreshing}
             loading={!ops.value}
             reload={ops.reload}
           />
@@ -271,6 +272,7 @@ export default function StudioOperations({
           </div>
           <ResourceState
             error={audit.error}
+            refreshing={audit.refreshing}
             loading={!audit.value}
             reload={audit.reload}
           />

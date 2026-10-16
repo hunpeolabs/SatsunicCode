@@ -51,7 +51,7 @@ test("pending command capacity preserves IDs and edits with deliberate browser r
       localStorage.setItem("satsuniccode.locale", vi ? "vi" : "en");
       localStorage.setItem("satsuniccode.theme", vi ? "dark" : "light");
     }, vi);
-    await page.goto("/practice/contains-duplicate");
+    await page.goto(`/practice/contains-duplicate?lang=${vi ? "vi" : "en"}`);
     const select = page.locator(".learner-inline select");
     await expect(select).toBeVisible();
     const failed = await page.evaluate(async (repoRoot) => {

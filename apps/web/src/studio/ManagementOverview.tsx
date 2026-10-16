@@ -14,11 +14,16 @@ export default function ManagementOverview({
   return (
     <section>
       <h2>{w("Việc cần xử lý", "Work queues")}</h2>
-      <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+      <ResourceState
+        error={r.error}
+        refreshing={r.refreshing}
+        loading={!r.value}
+        reload={r.reload}
+      />
       {r.value && (
         <>
           <div
-            className="studio-queue-chart"
+            className="studio-queue-list"
             role="region"
             aria-label={w(
               "Số việc cần xử lý theo mục",
@@ -32,12 +37,6 @@ export default function ManagementOverview({
                     ? w("Bài nộp dự án", "Project submissions")
                     : w("Yêu cầu hỗ trợ", "Support requests")}
                 </span>
-                <span
-                  className="studio-queue-bar"
-                  style={{
-                    width: `${q.count === null ? 100 : Math.max(0, Math.min(100, q.count))}%`,
-                  }}
-                />
                 <strong>{q.count ?? w("Trên 100", "Over 100")}</strong>
               </button>
             ))}

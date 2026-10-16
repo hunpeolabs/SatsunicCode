@@ -31,6 +31,10 @@ function fixture() {
     VITE_FIREBASE_MEASUREMENT_ID: "G-EXAMPLE",
     VITE_FIREBASE_ANALYTICS_REVIEWED: "true",
     VITE_RECAPTCHA_ENABLED: "false",
+    VITE_FEEDCODE_GROWTH_ENABLED: "false",
+    VITE_FEEDCODE_ACHIEVEMENTS_ENABLED: "false",
+    VITE_FEEDCODE_FEEDBACK_ENABLED: "false",
+
     STUDIO_ENABLED: "false",
     COMMUNITY_PROGRESS_ENABLED: "false",
     LEARNER_PROGRESS_ENABLED: "false",
@@ -264,3 +268,21 @@ for (const mode of ["pilot", "PUBLIC", " public", "public ", "unknown", ""])
     );
     assert.throws(() => validateConfig(env));
   });
+
+test("Growth flags fail closed for missing, malformed and unqualified activation", () => {
+  for (const key of [
+    "VITE_FEEDCODE_GROWTH_ENABLED",
+    "VITE_FEEDCODE_ACHIEVEMENTS_ENABLED",
+    "VITE_FEEDCODE_FEEDBACK_ENABLED",
+  ]) {
+    for (const value of [undefined, "", "TRUE", "yes", "true"]) {
+      const env = fixture();
+      if (value === undefined) delete env[key];
+      else env[key] = value;
+      env.PRODUCTION_CONFIG_SHA256 = digest(
+        Object.fromEntries(keys.map((k) => [k, env[k]])),
+      );
+      assert.throws(() => validateConfig(env), undefined, `${key}:${value}`);
+    }
+  }
+});

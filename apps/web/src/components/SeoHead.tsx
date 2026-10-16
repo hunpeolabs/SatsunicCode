@@ -73,9 +73,20 @@ export default function SeoHead({ children }: { children: ReactNode }) {
         if (import.meta.env.DEV) {
           const { staticDocument } =
             await import("../../../../packages/domain/src/discovery/catalog");
+          let curriculum;
+          if (path === "/projects" || path.startsWith("/guides/ai-builder/")) {
+            try {
+              const { readBuilderPublication } =
+                await import("../features/useBuilderCurriculum");
+              curriculum = (await readBuilderPublication())?.input;
+            } catch {
+              /* Bundled guide remains available. */
+            }
+          }
           if (!controller.signal.aborted)
             setValue(
-              staticDocument(path, locale) ?? unavailable(path, locale, 503),
+              staticDocument(path, locale, curriculum) ??
+                unavailable(path, locale, 503),
             );
         } else setValue(unavailable(path, locale, 503));
       } finally {

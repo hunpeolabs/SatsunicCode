@@ -1354,11 +1354,12 @@ export const builderClientGuidance: Record<BuilderClient, Text[]> = {
 export function builderTaskPrompt(
   stage: BuilderStage,
   client: BuilderClient,
+  practice: BuilderPractice | undefined = builderPilot[stage.id]?.lab,
 ): Text {
   const guide = client === "claude" ? "CLAUDE.md" : "AGENTS.md";
   const baseVi = stage.prompt.vi.replace("[AGENTS.md hoặc CLAUDE.md]", guide);
   const baseEn = stage.prompt.en.replace("[AGENTS.md or CLAUDE.md]", guide);
-  const editable = (builderPilot[stage.id]?.lab.edit ?? []).map((file) =>
+  const editable = (practice?.edit ?? []).map((file) =>
     file === "AGENTS.md or CLAUDE.md" ? guide : file,
   );
   const viFiles = editable.map((file) =>

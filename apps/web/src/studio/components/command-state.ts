@@ -23,3 +23,27 @@ export async function refreshConfirmed(
     return false;
   }
 }
+
+/** A rejected retry cannot establish what happened to an earlier lost response. */
+export function commandOutcomeUncertain(
+  error: unknown,
+  previouslyUnconfirmed = false,
+): boolean {
+  if (previouslyUnconfirmed) return true;
+  const code =
+    typeof error === "object" && error && "code" in error
+      ? String(error.code).replace(/^functions\//, "")
+      : "";
+  return ![
+    "aborted",
+    "permission-denied",
+    "unauthenticated",
+    "failed-precondition",
+    "invalid-argument",
+    "already-exists",
+    "not-found",
+    "resource-exhausted",
+    "studio/not-configured",
+    "studio/offline",
+  ].includes(code);
+}

@@ -1,0 +1,52 @@
+{
+  "format": "feedcode-submit-only-successor-window-plan-v1",
+  "status": "REQUIRES_FRESH_HUMAN_WINDOW_APPROVAL_AND_INDEPENDENT_REVIEW_NOT_APPLIED",
+  "observedAt": "2026-10-16T04:37:13.499087+00:00",
+  "reason": "Originalcanaryadmissionexpired0425andfinancialauthority0430; Submitnotcreatedaftercrosschattoolstalled",
+  "proposedFinancialExpiryUtc": "2026-10-16T05:30:00Z",
+  "proposedCanaryExpiryUtc": "2026-10-16T05:25:00Z",
+  "timezoneDisplay": "2026-10-16 00:30 America/Chicago financial /00:25 canary",
+  "unchanged": {
+    "qualificationAllInMicroUsd": 5000000,
+    "monthlyMicroUsd": 100000000,
+    "sharedMicroUsd": 970000,
+    "computeMicroUsd": 4030000,
+    "credentialReserveMicroUsd": 200000,
+    "heldMicroUsd": 3420000,
+    "spentMicroUsd": 0,
+    "concurrent": 1,
+    "sharedOwnerUtcDayQuota": 2,
+    "utcDay": "2026-10-16",
+    "implementationRevision": "5ac3ee118fe759cdd56e9e388b78381bd144f3ae009afc59137f568a1096ef85",
+    "runtimeCredentialRevision": "f2d2f83e7326cb1dc3974e10f3345cbc351d293068aad8e942bb97dd9df735aa",
+    "actorUidSha256": "8f158fe530caaad4b9823291bc6a6e7ff3134c90c4e6643437e58a96f3db0d0d"
+  },
+  "newJobScope": {
+    "run": 0,
+    "submit": 1,
+    "worstHeldMicroUsd": 600000,
+    "ownerDayCounterBefore": 1,
+    "noCounterReset": true,
+    "existingRunRetained": "ff3d6d2c-cced-4caf-b6f2-e880ff119d30"
+  },
+  "scope": [
+    "RefreshGET-onlymetadatafor24alreadycompletedproviderfixtures(noVMrerun)",
+    "Independentlyreviewnewexpires/sourceboundindexandnewqualificationrecords; preserveallhistoricalproofs",
+    "Renewonlyfinancialauthority2docwindowfieldsunderactualhumanapproval; keepcombinedreservationhashcorrect",
+    "Createimmutablequalifiedmanifest/gatewithsameowner/day/daily2; updateonlyruntimeRevisionpinon8existingFunctionswithoutsourcebuild",
+    "Exactly1browserSubmit, thenexactcertificate/STOP/FREE/readback",
+    "OptionalreviewedUIpublicDiscovery+Hostingunionrolloutwithinexistingshareddeploymentreserve; noadditionalfinancialcap",
+    "Finaltag/releasenotesonlyfortheverifiedacceptedscope"
+  ],
+  "deferred": [
+    "Nativeproviderqualification",
+    "Gemini",
+    "Modal",
+    "FullappE2Eclaim"
+  ],
+  "technicalPrerequisite": "Crosschatprovidercoordinationtoolsrecoverorindependentreview/handoffmustbecompletedthroughapprovedchannel; currentmessagedeliveryUNCONFIRMED",
+  "readbackSha256": "4833d19c54bc997f33400df2acc3fcac4ecffbc1ede7c50a93bb0a70dd529377",
+  "applyImplementationPresent": false,
+  "cloudWrites": 0,
+  "providerCalls": 0
+}

@@ -1,5 +1,6 @@
 import { createRequire as createRuntimeRequire } from "node:module";
 const { assertAllocation, artifactDirectory } = createRuntimeRequire(import.meta.url)("../release/e2e/runtime.cjs");
+const { verifyPublishedWebEnv } = createRuntimeRequire(import.meta.url)("../release/e2e/published-web-env.cjs");
 /** Actual main.tsx/App/createBrowserRouter/firebase.ts; local inert backend only. */
 import { test, expect } from "@playwright/test";
 import { createServer, type ViteDevServer } from "vite";
@@ -18,6 +19,7 @@ const origin = "http://127.0.0.1:28614", evidence=artifactDirectory(join(root,"d
 let server: ViteDevServer;
 test.describe.configure({mode:"serial"});test.use({serviceWorkers:"block"});
 test.beforeAll(async () => {
+  verifyPublishedWebEnv(runtime);
   const manifest=JSON.parse(await readFile(join(runtime!,"backend-input-manifest.json"),"utf8"));
   for(const [file,hash] of Object.entries(manifest.sourceHashes))
     expect(createHash("sha256").update(await readFile(join(runtime!,"backend-source-snapshot",file))).digest("hex")).toBe(hash);
@@ -61,10 +63,10 @@ test("actual app Firebase initialization and direct published URL refresh preser
   page.on('requestfinished',r=>{const at=requestStarts.get(r);if(at!==undefined){const durationMs=performance.now()-at;httpTimings.push({endpoint:new URL(r.url()).pathname.split('/').at(-1)!,durationMs,durationSeconds:durationMs/1000});}});
   await page.addInitScript(()=>{localStorage.setItem("satsuniccode.editor","textarea");localStorage.setItem("satsuniccode.locale","en");});
   await page.goto(origin+"/published/api-en--1");
-  await expect(page.getByRole("textbox",{name:"Your source code",exact:true})).toBeVisible({timeout:20000});
-  await expect(page.getByRole("button",{name:"Run",exact:true})).toBeDisabled();
   const configuration=await page.evaluate(async()=>{const m=await import("/__owned-auth.ts" as string);return m.check();});
   expect(configuration).toEqual({projectId:"demo-dsa-ui-sdk",isEmulator:true,authHost:"127.0.0.1",authPort:28611});
+  await expect(page.getByRole("textbox",{name:"Your source code",exact:true})).toBeVisible({timeout:20000});
+  await expect(page.getByRole("button",{name:"Run",exact:true})).toBeDisabled();
   await page.evaluate(async()=>{const m=await import("/__owned-auth.ts" as string);await m.createOwner();});
   await page.getByRole("textbox",{name:"Your source code",exact:true}).fill("OWNED ACCEPTED FIXTURE");
   // Demo readiness lasts only1s. A cold callable can consume it; use the real

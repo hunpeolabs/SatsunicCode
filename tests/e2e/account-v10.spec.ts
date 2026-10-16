@@ -1,10 +1,17 @@
 import { repoViteRoot } from "./fixtures/repo-paths";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem("satsuniccode.theme") === null)
+      localStorage.setItem("satsuniccode.theme", "light");
+  });
+});
 test("guest entry has no Sign in page/button; preferences reuse existing shell", async ({
   page,
 }) => {
   await page.goto("/");
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "light");
   await expect(
     page.getByRole("link", { name: "Sign in", exact: true }),
   ).toHaveCount(0);
@@ -33,6 +40,7 @@ test("synthetic emulator profile/menu, owned saved data and logout clearing; not
   page,
 }) => {
   await page.goto("/");
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "light");
   await page.evaluate(async (repoRoot) => {
     const fixture = await import(
       /* @vite-ignore */ String(
@@ -89,16 +97,30 @@ test("synthetic emulator profile/menu, owned saved data and logout clearing; not
     page.getByRole("button", { name: "Bookmark problem", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.goto("/account/saved");
+  const savedRow = page.locator(".account-data-row").filter({
+    has: page.getByText("Contains Duplicate", { exact: true }),
+  });
+  await expect(savedRow).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Contains Duplicate", exact: true }),
-  ).toBeVisible();
+    savedRow.getByRole("button", { name: "Bookmark problem", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(savedRow.getByRole("link")).toHaveCount(0);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page
-    .getByRole("button", { name: "Toggle light/dark theme", exact: true })
+    .getByRole("button", { name: "Menu — open navigation", exact: true })
+    .click();
+  await page
+    .getByRole("button", {
+      name: "Toggle light/dark theme, currently Light",
+      exact: true,
+    })
     .click();
   await expect(page.locator("body")).toHaveAttribute("data-theme", "dark");
+  await page
+    .getByRole("button", { name: "Close navigation menu", exact: true })
+    .click();
   await account.click();
   await expect(caret).toHaveCSS("transition-duration", "0s");
   await expect(page.locator(".account-popover")).toHaveCSS(
@@ -117,7 +139,5 @@ test("synthetic emulator profile/menu, owned saved data and logout clearing; not
   });
   await page.getByRole("menuitem", { name: "Sign out", exact: true }).click();
   await expect(account).toHaveCount(0);
-  await expect(
-    page.getByRole("link", { name: "Contains Duplicate", exact: true }),
-  ).toHaveCount(0);
+  await expect(savedRow).toHaveCount(0);
 });

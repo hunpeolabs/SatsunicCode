@@ -501,3 +501,304 @@
     animation: none;
   }
 }
+
+/* Account refresh: use Feedcode tokens and keep every rule within this surface. */
+.learner-layout {
+  max-width: 1080px;
+  padding-bottom: 56px;
+}
+.learner-layout .account-page-heading {
+  padding: 12px 0 0;
+}
+.learner-layout .account-page-heading h1 {
+  font-size: 32px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.learner-layout .account-page-heading .learner-kicker {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.learner-layout > .account-page-tabs {
+  gap: 28px;
+  margin: 24px 0 32px;
+  padding: 0 3px;
+  overflow: visible;
+  flex-wrap: wrap;
+}
+.learner-layout > .account-page-tabs a {
+  font-size: 13px;
+  font-weight: 550;
+  padding: 12px 2px;
+  text-decoration: none;
+}
+.learner-layout > .account-page-tabs a:hover {
+  color: var(--ink);
+}
+.learner-layout > .account-page-tabs a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.learner-layout .learner-account {
+  padding: 0;
+  max-width: none;
+}
+.learner-layout .account-panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 28px 32px;
+}
+.learner-layout .account-section-heading {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.learner-layout .account-section-heading h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.learner-layout .account-section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 60ch;
+}
+.learner-layout .account-setting-row {
+  padding: 24px 0;
+  gap: 32px;
+  align-items: center;
+}
+.learner-layout .account-setting-row > div {
+  min-width: 0;
+  flex: 1;
+}
+.learner-layout .account-setting-row label,
+.learner-layout .account-setting-label {
+  font-size: 14px;
+  font-weight: 550;
+}
+.learner-layout .account-setting-row p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 54ch;
+}
+.learner-layout .account-setting-row > button,
+.learner-layout .account-setting-row > select {
+  width: 176px;
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 7px;
+  background: var(--bg);
+}
+.learner-layout .account-setting-row > button {
+  justify-content: space-between;
+}
+.learner-layout .account-footnote {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.learner-layout .account-profile-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.learner-layout .learner-panel {
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: none;
+}
+.learner-layout .learner-panel h2 {
+  font-size: 17px;
+}
+.learner-layout .google-profile {
+  margin: 0 0 24px;
+  align-items: center;
+}
+.learner-layout .google-profile > div {
+  min-width: 0;
+}
+.learner-layout .google-profile h2 {
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+.learner-layout .google-profile .learner-kicker {
+  color: var(--muted);
+  font-size: 10px;
+}
+.learner-layout .user-avatar.large {
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  color: var(--accent);
+}
+.learner-layout .learner-stats {
+  font-size: 13px;
+  gap: 14px;
+}
+.learner-layout .learner-overview {
+  margin: 0 0 24px;
+}
+.learner-layout .learner-overview > div {
+  border-radius: 10px;
+}
+.learner-layout .learner-overview strong {
+  font-weight: 600;
+}
+.learner-layout .learner-panel p {
+  font-size: 13px;
+}
+.learner-layout .learner-resume {
+  border-color: var(--line);
+  border-left: 3px solid var(--accent);
+}
+.learner-layout .account-filter {
+  margin: 22px 0;
+  max-width: 420px;
+}
+.learner-layout .account-filter input {
+  background: var(--bg);
+  min-height: 42px;
+}
+.learner-layout .account-data-row {
+  padding: 17px 0;
+  gap: 20px;
+}
+.learner-layout .account-data-row small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.learner-layout .account-data-row a {
+  font-weight: 550;
+}
+.learner-layout .account-verdict {
+  font-size: 12px;
+  border: 1px solid var(--line);
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: var(--bg);
+}
+.learner-layout .account-empty {
+  padding: 42px 16px;
+  text-align: center;
+}
+.learner-layout .account-empty-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 24px;
+}
+.learner-layout .account-empty h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 550;
+}
+.learner-layout .account-empty p {
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 48ch;
+  margin: 0 auto 20px;
+}
+.learner-layout .account-empty .button {
+  font-size: 13px;
+}
+.learner-layout .account-list-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 12px;
+}
+.learner-layout .account-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.learner-layout .account-list-actions button {
+  font-size: 12px;
+  padding: 8px 12px;
+}
+.learner-layout .learner-notice {
+  border-left-width: 2px;
+  padding: 16px 18px;
+  font-size: 13px;
+}
+.learner-layout .learner-notice p:first-child {
+  margin-top: 0;
+}
+.learner-layout .learner-notice button {
+  font-size: 12px;
+}
+.learner-layout .studio-public {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  background: var(--surface);
+  margin-top: 24px;
+}
+@media (max-width: 700px) {
+  .learner-layout .account-profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learner-layout .account-profile-grid > aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learner-layout .account-panel {
+    padding: 20px;
+  }
+  .learner-layout .account-setting-row {
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 20px 0;
+  }
+  .learner-layout .account-setting-row > div {
+    flex-basis: 100%;
+  }
+  .learner-layout .account-setting-row > button,
+  .learner-layout .account-setting-row > select {
+    width: 100%;
+    font-size: 16px;
+  }
+  .learner-layout > .account-page-tabs {
+    gap: 4px 18px;
+    margin: 18px 0 24px;
+  }
+  .learner-layout .account-page-heading h1 {
+    font-size: 28px;
+  }
+  .learner-layout .account-list-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .learner-layout .account-empty {
+    padding: 32px 0;
+  }
+}
+.learner-layout .studio-public button[aria-pressed="true"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+/* Keep text fully readable during account navigation, including first paint. */
+.page-transition:has(.learner-layout),
+.learner-layout .learner-content {
+  animation: none;
+}

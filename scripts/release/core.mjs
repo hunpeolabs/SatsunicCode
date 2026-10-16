@@ -2,6 +2,11 @@ import { createHash } from "node:crypto";
 import { readdir, readFile, lstat, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { validateRuntimeContract, validateBuildIdentity } from "./runtime.mjs";
+import {
+  isGrowthFunction,
+  validateGrowthInventory,
+  validateSecretReadiness,
+} from "./growth-contract.mjs";
 
 export const PROJECT = "satsuniccode";
 export const REQUIRED_CHECKS = [
@@ -28,6 +33,7 @@ export const payloadDigest = (m) =>
       productionSourceHash: m.productionSourceHash,
       backendBaseline: m.backendBaseline,
       releasePolicyHash: m.releasePolicyHash,
+      functionContractVersion: m.functionContractVersion,
     }),
   );
 export const canonical = (value) =>
@@ -121,7 +127,13 @@ export function validateManifest(m) {
   ])
     assert(paths.has(file), "INCOMPLETE_RELEASE_PAYLOAD");
   // Legacy payloads remain verifiable for rollback. Renderer payloads require both bound shells.
-  assert(paths.has("hosting/index.html") || (paths.has("hosting/discovery-shell.json") && paths.has("functions/discovery-shell.json") && m.functions?.some(f => f.id === "publicDiscovery")), "INCOMPLETE_RELEASE_PAYLOAD");
+  assert(
+    paths.has("hosting/index.html") ||
+      (paths.has("hosting/discovery-shell.json") &&
+        paths.has("functions/discovery-shell.json") &&
+        m.functions?.some((f) => f.id === "publicDiscovery")),
+    "INCOMPLETE_RELEASE_PAYLOAD",
+  );
   assert(
     m.files.some((row) => row.path.startsWith("runner/")),
     "INCOMPLETE_RUNNER_PAYLOAD",
@@ -138,8 +150,23 @@ export function validateManifest(m) {
     "MISSING_FUNCTION_INVENTORY",
   );
   const names = new Set();
+  assert(
+    m.functionContractVersion === undefined || m.functionContractVersion === 1,
+    "UNREVIEWED_FUNCTION_CONTRACT_VERSION",
+  );
+  if (m.functions.some((f) => isGrowthFunction(f.id)))
+    assert(
+      m.functionContractVersion === 1,
+      "GROWTH_FUNCTION_CONTRACT_REQUIRED",
+    );
+  validateGrowthInventory(m.functions);
   for (const f of m.functions) {
-    if (m.releasePolicyHash) {
+    if (m.functionContractVersion === 1)
+      assert(
+        f.platform && Array.isArray(f.secrets),
+        "FUNCTION_METADATA_REQUIRED",
+      );
+    if (m.releasePolicyHash || m.functionContractVersion === 1) {
       validateRuntimeContract(f.runtime, f.id);
       validateBuildIdentity(f.buildServiceAccount);
     }
@@ -216,6 +243,7 @@ export function validateReadiness(r, m, now = Date.now()) {
       r.requiredSecrets.every((name) => /^[A-Z][A-Z0-9_]{0,99}$/.test(name)),
     "INVALID_SECRET_INVENTORY",
   );
+  if (m.functionContractVersion === 1) validateSecretReadiness(r, m.functions);
   assert(
     Array.isArray(r.requiredServices) &&
       r.requiredServices.length > 0 &&

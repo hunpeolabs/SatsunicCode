@@ -1,27 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, type NavigateOptions } from "react-router-dom";
 import { useLanguage, text } from "../i18n";
 import { useBuilderViewport } from "./AiBuilderViewport";
 import {
   availableBuilderStages,
-  builderCheckedAt,
   builderLabDownload,
   builderPhases,
-  builderSources,
-  builderStages,
   builderVersion,
-  findBuilderStage,
-  searchBuilderStages,
   type BuilderClient,
   type BuilderStage,
 } from "../../../../packages/domain/src/ai-builder-catalog";
 import {
   builderClientGuidance,
-  builderPilot,
-  builderWorkshops,
   builderTaskPrompt,
 } from "../../../../content/original/ai-builder/pilot";
 import "./AiBuilderRoadmap.css";
+import { useBuilderCurriculum } from "./useBuilderCurriculum";
+import type { CurriculumInput } from "../../../../packages/domain/src/studio-curriculum";
 const tabs = [
   text("Học", "Learn"),
   text("Thực hành", "Practice"),
@@ -30,8 +25,75 @@ const tabs = [
   text("Nguồn", "Sources"),
 ];
 export default function AiBuilderRoadmap() {
+  const [params] = useSearchParams();
+  const { t } = useLanguage();
+  const resource = useBuilderCurriculum(!!params.get("stage"));
+  if (resource.initialLoading) return <section className="ab-note" aria-busy="true"><p role="status">{t(text("Đang tải chương trình học…", "Loading the curriculum…"))}</p><button onClick={resource.useBundled}>{t(text("Học ngay với bản trong ứng dụng", "Start with the bundled curriculum"))}</button></section>;
+  return (
+    <>
+      <p className="ab-note" role="status">
+        {resource.revision
+          ? t(
+              text(
+                `Chương trình đã xuất bản · phiên bản ${resource.revision}`,
+                `Published curriculum · revision ${resource.revision}`,
+              ),
+            )
+          : t(
+              text(
+                "Đang dùng nội dung đi kèm ứng dụng.",
+                "Using the curriculum bundled with this app.",
+              ),
+            )}
+        {resource.status === "unavailable" && (
+          <>
+            {" "}
+            {t(
+              text(
+                "Chưa tải được bản cập nhật. Bạn vẫn có thể học tiếp.",
+                "Updates could not load. You can keep learning.",
+              ),
+            )}{" "}
+            <button onClick={resource.retry}>
+              {t(text("Thử tải lại", "Retry update"))}
+            </button>
+          </>
+        )}
+        {resource.updatePending &&
+          t(
+            text(
+              " Bản cập nhật sẽ áp dụng khi đóng bài học.",
+              " Updates apply when you close the lesson.",
+            ),
+          )}
+      </p>
+      <BuilderCurriculumView
+        key={resource.revision}
+        curriculum={resource.curriculum}
+      />
+    </>
+  );
+}
+export function BuilderCurriculumView({
+  curriculum,
+  preview = false,
+}: {
+  curriculum: CurriculumInput;
+  preview?: boolean;
+}) {
+  const builderStages = curriculum.stages;
+  const findBuilderStage = (id: string | null) =>
+    builderStages.find((s) => s.id === id);
   const { t, locale } = useLanguage();
-  const [params, setParams] = useSearchParams();
+  const [routeParams, setRouteParams] = useSearchParams();
+  const [previewParams, setPreviewParams] = useState(
+    () => new URLSearchParams(),
+  );
+  const params = preview ? previewParams : routeParams;
+  const setParams = (next: URLSearchParams, options?: NavigateOptions) => {
+    if (preview) setPreviewParams(next);
+    else setRouteParams(next, options);
+  };
   const rawStage = params.get("stage");
   const selected = findBuilderStage(rawStage);
   const [query, setQuery] = useState("");
@@ -49,14 +111,18 @@ export default function AiBuilderRoadmap() {
   const restoreFocusFrame = useRef<number | null>(null);
   const pushed = useRef(false);
   const scrollTop = useRef(0);
-  const visible = searchBuilderStages(query).filter(
-    (s) => phase === "all" || s.phase === Number(phase),
-  );
-  const pilot = selected ? builderPilot[selected.id] : undefined;
+  const visible = builderStages
+    .filter((s) =>
+      JSON.stringify([s.title, s.outcome, s.pilot.lessons])
+        .toLocaleLowerCase()
+        .includes(query.trim().toLocaleLowerCase()),
+    )
+    .filter((s) => phase === "all" || s.phase === Number(phase));
+  const pilot = selected?.pilot;
   function open(stage: BuilderStage, trigger: HTMLElement) {
     opener.current = trigger;
     scrollTop.current = window.scrollY;
-    pushed.current = true;
+    pushed.current = !preview;
     setTab(0);
     setCopyState("idle");
     const next = new URLSearchParams(params);
@@ -264,6 +330,7 @@ export default function AiBuilderRoadmap() {
             </p>
           )}
           <BuilderMap
+            stages={builderStages}
             visible={visible}
             renderStage={stageButton}
             clearFilters={() => {
@@ -362,7 +429,11 @@ export default function AiBuilderRoadmap() {
                   <h3>{t(text("Đầu ra dự kiến", "Planned artifact"))}</h3>
                   <p>{t(selected.lab)}</p>
                   <code>{selected.artifact}</code>
-                  <Sources stage={selected} client={client} />
+                  <Sources
+                    stage={selected}
+                    client={client}
+                    curriculum={curriculum}
+                  />
                 </div>
               ) : (
                 <>
@@ -478,7 +549,10 @@ export default function AiBuilderRoadmap() {
                         </details>
                         <h3>{t(text("Bài làm", "Your artifact"))}</h3>
                         <code>{selected.artifact}</code>
-                        <WorkshopPractice stage={selected} />
+                        <WorkshopPractice
+                          stage={selected}
+                          workshops={selected.workshops}
+                        />
                         <p className="ab-note">
                           {t(
                             text(
@@ -504,12 +578,24 @@ export default function AiBuilderRoadmap() {
                           )}
                         </p>
                         <pre tabIndex={0} data-testid="ab-prompt">
-                          {t(builderTaskPrompt(selected, client))}
+                          {t(
+                            builderTaskPrompt(
+                              selected,
+                              client,
+                              selected.pilot.lab,
+                            ),
+                          )}
                         </pre>
                         <button
                           onClick={() =>
                             void copyPrompt(
-                              t(builderTaskPrompt(selected, client)),
+                              t(
+                                builderTaskPrompt(
+                                  selected,
+                                  client,
+                                  selected.pilot.lab,
+                                ),
+                              ),
                             )
                           }
                         >
@@ -582,7 +668,13 @@ export default function AiBuilderRoadmap() {
                         </p>
                       </>
                     )}
-                    {tab === 4 && <Sources stage={selected} client={client} />}
+                    {tab === 4 && (
+                      <Sources
+                        stage={selected}
+                        client={client}
+                        curriculum={curriculum}
+                      />
+                    )}
                   </div>
                 </>
               )}
@@ -623,7 +715,13 @@ export default function AiBuilderRoadmap() {
     </section>
   );
 }
-function WorkshopPractice({ stage }: { stage: BuilderStage }) {
+function WorkshopPractice({
+  stage,
+  workshops,
+}: {
+  stage: BuilderStage;
+  workshops: CurriculumInput["stages"][number]["workshops"];
+}) {
   const { t } = useLanguage();
   return (
     <section
@@ -631,7 +729,7 @@ function WorkshopPractice({ stage }: { stage: BuilderStage }) {
       aria-label={t(text("Bài tập mở rộng", "Workshop exercises"))}
     >
       <h3>{t(text("Thử sâu hơn", "Go further"))}</h3>
-      {builderWorkshops
+      {workshops
         .filter((workshop) => workshop.nodeId === stage.id)
         .map((workshop) => (
           <details key={workshop.id} data-testid={`ab-workshop-${workshop.id}`}>
@@ -718,10 +816,14 @@ function WorkshopPractice({ stage }: { stage: BuilderStage }) {
 function Sources({
   stage,
   client,
+  curriculum,
 }: {
   stage: BuilderStage;
   client: BuilderClient;
+  curriculum: CurriculumInput;
 }) {
+  const builderSources = curriculum.sources,
+    builderCheckedAt = curriculum.checkedAt;
   const { t } = useLanguage();
   return (
     <section className="ab-sources">
@@ -802,10 +904,12 @@ function Sources({
   );
 }
 function BuilderMap({
+  stages: builderStages,
   visible,
   renderStage,
   clearFilters,
 }: {
+  stages: BuilderStage[];
   visible: BuilderStage[];
   renderStage: (s: BuilderStage) => React.ReactNode;
   clearFilters: () => void;
@@ -905,7 +1009,7 @@ function BuilderMap({
                     visible.some((s) => s.id === id),
                 )
                 .map((id) => {
-                  const parent = findBuilderStage(id)!;
+                  const parent = builderStages.find((s) => s.id === id)!;
                   const horizontal = parent.y === stage.y;
                   const fromX = horizontal ? parent.x + 180 : parent.x + 90,
                     fromY = horizontal ? parent.y + 35 : parent.y + 70;

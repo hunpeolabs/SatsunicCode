@@ -2,13 +2,13 @@
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto'),{spawn}=require('node:child_process');
 const repo=path.resolve(__dirname,'../..'),node=path.join(repo,'node_modules/node/bin/node');
 const {createAllocation,assertAllocation}=require('../release/e2e/runtime.cjs');
+const {writePublishedWebEnv,verifyPublishedWebEnv}=require('../release/e2e/published-web-env.cjs');
 const projectId='demo-dsa-ui-sdk',host='127.0.0.1:28613';
 const command=process.argv[2],allocation=process.argv[3];
 async function main(){
  if(command==='prepare'){
   const directory=createAllocation('published'),functionsDir=path.join(directory,'functions');fs.mkdirSync(functionsDir);
-  const webEnv=path.join(directory,'web-env');fs.mkdirSync(webEnv,{mode:0o700});
-  fs.writeFileSync(path.join(webEnv,'.env.local'),`VITE_FIREBASE_ENV=emulator\nVITE_FIREBASE_EMULATOR_PROJECT_ID=${projectId}\nVITE_FIREBASE_AUTH_EMULATOR_PORT=28611\nVITE_FIREBASE_FUNCTIONS_EMULATOR_PORT=28612\nVITE_FIREBASE_FIRESTORE_EMULATOR_PORT=28613\nVITE_FIREBASE_STORAGE_EMULATOR_PORT=28618\n`,{flag:'wx',mode:0o600});
+  writePublishedWebEnv(directory);
   fs.symlinkSync(path.join(repo,'node_modules'),path.join(functionsDir,'node_modules'),'dir');
   const sha=bytes=>createHash('sha256').update(bytes).digest('hex'),sourceHashes={};
   const capture=file=>{const clean=file.split('?')[0];if(clean.startsWith(repo+path.sep)&&!clean.includes('/node_modules/')&&fs.existsSync(clean)&&fs.statSync(clean).isFile())sourceHashes[path.relative(repo,clean)]=sha(fs.readFileSync(clean));};
@@ -49,6 +49,7 @@ return result;});
   console.log(directory);return;
  }
  assertAllocation(allocation,'published');
+ verifyPublishedWebEnv(allocation);
  if(command==='start'){
   const child=spawn(node,[path.join(repo,'node_modules/firebase-tools/lib/bin/firebase.js'),'emulators:start','--only','auth,functions,firestore','--project',projectId,'--config',path.join(allocation,'firebase.json')],{cwd:allocation,stdio:'inherit',env:{...process.env,PATH:path.dirname(node)+path.delimiter+process.env.PATH,GOOGLE_APPLICATION_CREDENTIALS:'/dev/null'}});
   for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>child.kill(signal));child.on('exit',code=>{process.exitCode=code??1;});return;

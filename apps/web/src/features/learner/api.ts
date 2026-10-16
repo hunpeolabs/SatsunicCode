@@ -31,7 +31,11 @@ async function call<I, O>(name: string, input: I) {
     });
   return result;
 }
-async function command<O>(name: string, input: Record<string, unknown>) {
+async function command<O>(
+  name: string,
+  input: Record<string, unknown>,
+  validate?: (value: unknown) => O,
+) {
   const uid = auth.currentUser?.uid;
   const digest = await crypto.subtle.digest(
     "SHA-256",
@@ -57,9 +61,12 @@ async function command<O>(name: string, input: Record<string, unknown>) {
       ...input,
       requestId: pending.requestId,
     });
+    // Keep the receipt ID on malformed acknowledgements: the write may have
+    // committed even though the response cannot establish success.
+    const checked = validate ? validate(result) : result;
     retryIds.delete(key);
     window.dispatchEvent(new CustomEvent("learner:changed", { detail: uid }));
-    return result;
+    return checked;
   } catch (error) {
     const code = (error as { code?: string }).code?.replace("functions/", "");
     // Admission runs before receipts. A denial now cannot disprove an earlier
@@ -106,7 +113,11 @@ export const saveLearnerProfile = (
   input: LearnerProfileInput,
   expectedRevision: number,
 ) =>
-  command<LearnerProfile>("changeLearnerProfile", { input, expectedRevision });
+  command<LearnerProfile>(
+    "changeLearnerProfile",
+    { input, expectedRevision },
+    (value) => learnerProfileSchema.parse(value),
+  );
 export const getProgress = () =>
   call<Record<string, never>, ProgressSummary>("getLearningProgress", {});
 export const changeProgress = (input: Record<string, unknown>) =>

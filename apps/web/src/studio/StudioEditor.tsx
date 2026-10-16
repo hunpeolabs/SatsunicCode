@@ -1,4 +1,5 @@
 import { LoadingState } from "../components/LoadingRegion";
+import { commandOutcomeUncertain } from "./components/command-state";
 import ProjectFields from "./components/ProjectFields";
 import { useEffect, useState, useRef } from "react";
 import { useLanguage } from "../i18n";
@@ -63,6 +64,7 @@ export default function StudioEditor({
     [uncertain, setUncertain] = useState(false),
     [refreshNeeded, setRefreshNeeded] = useState(false);
   const pending = useRef<StudioChange | null>(null);
+  const commandInFlight = useRef(false);
   const dirty =
     !!input &&
     !!detail &&
@@ -97,7 +99,8 @@ export default function StudioEditor({
     };
   }, [id, load]);
   async function execute(command: StudioChange) {
-    if (busy || refreshNeeded) return;
+    if (commandInFlight.current || busy || refreshNeeded) return;
+    commandInFlight.current = true;
     pending.current = command;
     setBusy(true);
     setError("");
@@ -144,20 +147,11 @@ export default function StudioEditor({
       }
     } catch (e) {
       setError(studioError(e, en));
-      const code =
-        typeof e === "object" && e && "code" in e ? String(e.code) : "";
-      const retryable = ![
-        "aborted",
-        "permission-denied",
-        "unauthenticated",
-        "failed-precondition",
-        "invalid-argument",
-        "already-exists",
-        "not-found",
-      ].some((c) => code.endsWith(c));
+      const retryable = commandOutcomeUncertain(e, uncertain);
       if (retryable) setUncertain(true);
       else pending.current = null;
     } finally {
+      commandInFlight.current = false;
       setBusy(false);
     }
   }
@@ -313,7 +307,7 @@ export default function StudioEditor({
   );
   return (
     <>
-      <div className="studio-heading">
+      <div className="studio-heading studio-editor-heading">
         <div>
           <button className="studio-back" onClick={onBack}>
             ← {w("Nội dung", "Content")}
@@ -327,8 +321,11 @@ export default function StudioEditor({
             · {w("Phiên bản", "Revision")} {r.revision}
           </p>
         </div>
-        <div className="studio-actions">
-          <span className="studio-muted">
+        <div className="studio-actions studio-editor-actions">
+          <button type="button" onClick={() => setStep(3)}>
+            {w("Xem trước", "Preview")}
+          </button>
+          <span className="studio-muted" role="status">
             {dirty
               ? w("Chưa lưu thay đổi", "Unsaved changes")
               : w("Đã lưu", "Saved")}
@@ -499,8 +496,8 @@ export default function StudioEditor({
                   w("Hướng học", "Track"),
                   false,
                   w(
-                    "Ví dụ: dsa, web-developer, data-engineering.",
-                    "For example: dsa, web-developer, data-engineering.",
+                    "Ví dụ: dsa, ai-engineer, web-developer.",
+                    "For example: dsa, ai-engineer, web-developer.",
                   ),
                 )}
                 <Field label={w("Ngôn ngữ nội dung", "Content language")}>

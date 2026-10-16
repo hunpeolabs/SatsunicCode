@@ -19,12 +19,10 @@ const cases = [
 ] as const;
 const destinations = [
   "/roadmaps",
-  "/practice",
   "/projects",
   "/interview-board",
   "/companies",
   "/salaries",
-  "/progress",
 ];
 
 async function start(
@@ -45,7 +43,7 @@ async function start(
     },
     { locale, theme },
   );
-  await page.goto(path);
+  await page.goto(`${path}${path.includes("?") ? "&" : "?"}lang=${locale}`);
   await expect(page.locator(".site-header .brand")).toBeVisible();
 }
 async function settled(page: Page) {
@@ -102,12 +100,16 @@ for (const [width, locale, theme] of cases) {
       // Measure final layout after the short reveal; fractional transforms can
       // otherwise make a 56px row's DOMRect height differ by a rounding epsilon.
       await settled(page);
-      await expect(panel.locator("nav a")).toHaveCount(7);
+      await expect(panel.locator("nav a")).toHaveCount(5);
       expect(
         await panel
           .locator("nav a")
           .evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
-      ).toEqual(destinations);
+      ).toEqual(
+        destinations.map((path) =>
+          locale === "vi" ? `${path}?lang=vi` : path,
+        ),
+      );
       const rows = await panel.locator("nav a").evaluateAll((links) =>
         links.map((a) => ({
           x: a.getBoundingClientRect().x,
@@ -189,13 +191,15 @@ test("link navigation, history and desktop resize dismiss without hidden focus",
   const trigger = page.locator(".menu-toggle"),
     panel = page.locator("#mobile-nav");
   await trigger.click();
-  await panel.getByRole("link", { name: "Practice", exact: true }).click();
-  await expect(page).toHaveURL(/\/practice$/);
-  await expect(page.locator(".practice-clean")).toBeVisible();
+  await panel.getByRole("link", { name: "Roadmaps", exact: true }).click();
+  await expect(page).toHaveURL(/\/roadmaps(?:\?lang=en)?$/);
+  await expect(
+    page.getByRole("region", { name: "DSA graph", exact: true }),
+  ).toBeVisible();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await trigger.click();
   await expect(
-    panel.getByRole("link", { name: "Practice", exact: true }),
+    panel.getByRole("link", { name: "Roadmaps", exact: true }),
   ).toHaveAttribute("aria-current", "page");
   await page.goBack();
   await expect(page.locator(".hero")).toBeVisible();
@@ -239,7 +243,7 @@ test("mobile settings use existing preferences through reload and navigation", a
     .locator("#mobile-nav")
     .getByRole("link", { name: "AI Builder", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page).toHaveURL(/\/projects(?:\?lang=vi)?$/);
   await expect(page.locator("body")).toHaveAttribute("data-theme", "light");
 });
 
@@ -355,13 +359,13 @@ for (const configured of [false, true]) {
     await page.locator(".menu-toggle").click();
     const links = page.locator("#mobile-nav nav a");
     if (configured) {
-      await expect(links).toHaveCount(5);
+      await expect(links).toHaveCount(4);
       await expect(links.nth(0)).toHaveText(navigation[0]!.label.en);
       await expect(links.nth(1)).toHaveText("Custom projects");
       await expect(links.nth(1)).toHaveAttribute("href", "/projects");
     } else {
-      await expect(links).toHaveCount(7);
-      await expect(links.nth(2)).toHaveText("AI Builder");
+      await expect(links).toHaveCount(5);
+      await expect(links.nth(1)).toHaveText("AI Builder");
     }
     await noOverflow(page);
     await checkAxe(page);

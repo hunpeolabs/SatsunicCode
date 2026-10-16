@@ -1,10 +1,7 @@
+import { growthEnabled } from "../growth/api";
+import { chooseMeasurement } from "../growth/PrivacySettings";
 import { useState, useSyncExternalStore } from "react";
-import {
-  analytics,
-  analyticsConfigured,
-  consentKey,
-  type Consent,
-} from "../analytics";
+import { analytics, analyticsConfigured, type Consent } from "../analytics";
 import { text, useLanguage } from "../i18n";
 export default function AnalyticsConsent() {
   const { t } = useLanguage();
@@ -14,15 +11,13 @@ export default function AnalyticsConsent() {
     () => null,
   );
   const [temporary, setTemporary] = useState(false);
-  if (!analyticsConfigured || (consent !== null && !temporary)) return null;
+  if (
+    (!analyticsConfigured && !growthEnabled("growth")) ||
+    (consent !== null && !temporary)
+  )
+    return null;
   const choose = (value: Consent) => {
-    analytics.setConsent(value);
-    try {
-      localStorage.setItem(consentKey, value!);
-      setTemporary(false);
-    } catch {
-      setTemporary(true);
-    }
+    setTemporary(!chooseMeasurement(value));
   };
   return (
     <aside
@@ -41,11 +36,21 @@ export default function AnalyticsConsent() {
           <p>
             {t(
               text(
-                "Feedcode dùng cookie Google Analytics để hiểu lượt truy cập, thao tác và nguồn truy cập, gồm vị trí gần đúng. Không gửi mã bạn viết, nội dung chat hay thông tin hồ sơ.",
-                "Feedcode uses Google Analytics cookies to understand visits, actions and traffic sources, including approximate location. Your code, chat and profile contents are excluded.",
+                "Feedcode đo lượt truy cập và hoạt động học để cải thiện sản phẩm. Khi đăng nhập, hoạt động được liên kết với tài khoản. Không thu nội dung mã hay chat.",
+                "Feedcode measures visits and learning activity to improve the product. When you sign in, activity is linked to your account. Code and chat contents are excluded.",
               ),
             )}
           </p>
+          {analyticsConfigured && (
+            <p>
+              {t(
+                text(
+                  "Google Analytics cũng dùng cookie và vị trí gần đúng.",
+                  "Google Analytics also uses cookies and approximate location.",
+                ),
+              )}
+            </p>
+          )}
           <p>
             {t(
               consent === "granted"
@@ -72,8 +77,8 @@ export default function AnalyticsConsent() {
         <p role="status">
           {t(
             text(
-              "Lựa chọn chỉ áp dụng đến khi tải lại trang vì trình duyệt không lưu được.",
-              "Your choice applies until you reload because browser storage is unavailable.",
+              "Trình duyệt chưa lưu được lựa chọn. Phân tích vẫn tắt.",
+              "Your browser could not save the choice. Analytics stays off.",
             ),
           )}
         </p>

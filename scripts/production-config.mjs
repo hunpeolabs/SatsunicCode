@@ -28,6 +28,10 @@ export const keys = [
   "VITE_FIREBASE_ANALYTICS_REVIEWED",
   "VITE_FIREBASE_APPCHECK_SITE_KEY",
   "VITE_RECAPTCHA_ENABLED",
+  "VITE_FEEDCODE_GROWTH_ENABLED",
+  "VITE_FEEDCODE_ACHIEVEMENTS_ENABLED",
+  "VITE_FEEDCODE_FEEDBACK_ENABLED",
+
   "VITE_RECAPTCHA_SCORE_SITE_KEY",
   "VITE_RECAPTCHA_CHALLENGE_SITE_KEY",
   "STUDIO_ENABLED",
@@ -114,6 +118,17 @@ export function validateConfig(env, options = {}) {
     "RECAPTCHA_LIVE_ENABLED",
   ])
     check(key, /^(true|false)$/);
+  // Growth stays closed until its secret/runtime/provider contract is qualified.
+  // Explicit false values are reviewed baseline inputs, never inferred defaults.
+  for (const key of [
+    "VITE_FEEDCODE_GROWTH_ENABLED",
+    "VITE_FEEDCODE_ACHIEVEMENTS_ENABLED",
+    "VITE_FEEDCODE_FEEDBACK_ENABLED",
+  ]) {
+    check(key, /^(true|false)$/);
+    if (config[key] !== "false")
+      fail("Growth activation requires a qualified release contract");
+  }
   check("LEARNER_PROGRESS_ACCESS_MODE", /^(closed|pilot|public)$/);
   check("RECAPTCHA_MODE", /^(off|observe|enforce)$/);
   check(

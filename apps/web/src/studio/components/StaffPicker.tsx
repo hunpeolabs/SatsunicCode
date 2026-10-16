@@ -59,7 +59,12 @@ export default function StaffPicker({
           ))}
         </select>
       </Field>
-      <ResourceState error={r.error} loading={!r.value} reload={r.reload} />
+      <ResourceState
+        error={r.error}
+        refreshing={r.refreshing}
+        loading={!r.value}
+        reload={r.reload}
+      />
       {r.value?.cursor && (
         <button type="button" onClick={() => setCursor(r.value!.cursor!)}>
           {w("Xem thêm người", "More people")}

@@ -183,7 +183,7 @@ test("saved pagination reaches starred matches beyond first page", async ({
   ).toBeVisible();
   await page.getByLabel("Find saved problems").fill(dsaProblems[0]!.title);
   await expect(
-    page.getByText(/No matching problems in the loaded items/),
+    page.getByRole("heading", { name: "No matching problems", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Load more", exact: true }).click();
   await expect(
@@ -248,10 +248,10 @@ for (const section of ["saved", "submissions"] as const) {
       });
       await page.goto(`/account/${section}`);
       const account = page.locator(".learner-account");
-      await expect(account.getByRole("alert")).toHaveText(
+      await expect(account.getByRole("alert")).toContainText(
         vi
-          ? "Chưa tải được dữ liệu. Kiểm tra kết nối và thử tải lại trang."
-          : "Your data could not be loaded. Check your connection and reload the page.",
+          ? /Chưa kết nối được dịch vụ|Tải dữ liệu lâu hơn dự kiến/
+          : /The service is unavailable|Loading is taking longer than expected/,
         { timeout: 20000 },
       );
       expect(blocked).toBeGreaterThan(0);
@@ -293,7 +293,7 @@ for (const section of ["saved", "submissions"] as const) {
         ).toBeVisible();
       else {
         await expect(account.locator(".account-data-row")).toContainText(
-          "duplicate-check-v1",
+          vi ? "Bài nộp" : "Submission",
         );
         await expect(account.locator(".account-data-row")).toContainText(
           vi ? "Chưa có kết quả chấm" : "No graded result",
@@ -372,7 +372,7 @@ test("stale and partial sections keep available progress, then recover", async (
   await expect(
     page
       .getByRole("alert")
-      .filter({ hasText: /could not be confirmed|unavailable/ }),
+      .filter({ hasText: /could not be loaded|unavailable/ }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Problem progress" }),

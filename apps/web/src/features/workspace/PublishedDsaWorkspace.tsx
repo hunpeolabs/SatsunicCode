@@ -1,3 +1,6 @@
+import SourceLine from "./visualizer/SourceLine";
+import VisualizerDock from "./visualizer/VisualizerDock";
+import { publishedSelection } from "./visualizer/workspace-adapter";
 import { useMemo, useState } from "react";
 import type { DsaPublishedReaderResult } from "../../../../../packages/contracts/src/dsa-published-reader";
 import type { DsaCapabilitiesInput } from "../../../../../packages/contracts/src/execution";
@@ -182,27 +185,60 @@ function PublishedEditor({
             : text("Ô nhập mã", "Code textarea"),
         )}
       </button>
-      {plain ? (
-        <textarea
-          className="code-input"
-          aria-label={t(text("Mã của bạn", "Your source code"))}
-          spellCheck={false}
-          maxLength={100000}
-          value={draft.source}
-          onChange={(e) => draft.edit(e.target.value)}
-        />
-      ) : (
-        <RecoverableCodeEditor
-          value={draft.source}
+      <div style={{ height: "min(80vh, 720px)", minHeight: 520 }}>
+        <VisualizerDock
+          source={draft.source}
           language={language}
-          onChange={(value) =>
-            value === undefined ? false : draft.edit(value)
+          selection={publishedSelection(artifact, ordinal)}
+          cases={
+            <label>
+              {t(text("Ví dụ để chạy", "Example to run"))}
+              <select
+                aria-label="Visualizer test case"
+                value={ordinal}
+                onChange={(e) => setOrdinal(Number(e.target.value))}
+              >
+                {artifact.examples.map((_, i) => (
+                  <option key={i} value={i}>
+                    {i + 1}
+                  </option>
+                ))}
+              </select>
+            </label>
           }
-          readOnly={false}
-          path={`feedcode-dsa://workspace/${encodeURIComponent(owner ?? "guest")}/${binding.revision}/${binding.publicArtifactHash}/${language}`}
-          height="360px"
+          renderEditor={(highlight) => (
+            <>
+              {plain && <SourceLine channel={highlight} />}
+              {plain ? (
+                <textarea
+                  className="code-input"
+                  aria-label={t(text("Mã của bạn", "Your source code"))}
+                  spellCheck={false}
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  wrap="off"
+                  maxLength={100000}
+                  value={draft.source}
+                  onChange={(e) => draft.edit(e.target.value)}
+                />
+              ) : (
+                <RecoverableCodeEditor
+                  workspace
+                  traceChannel={highlight}
+                  value={draft.source}
+                  language={language}
+                  onChange={(value) =>
+                    value === undefined ? false : draft.edit(value)
+                  }
+                  readOnly={false}
+                  path={`feedcode-dsa://workspace/${encodeURIComponent(owner ?? "guest")}/${binding.revision}/${binding.publicArtifactHash}/${language}`}
+                  height="100%"
+                />
+              )}
+            </>
+          )}
         />
-      )}
+      </div>
       <div className="dsa-execution-actions">
         <button type="button" onClick={draft.reset}>
           {t(text("Đặt lại mã", "Reset code"))}

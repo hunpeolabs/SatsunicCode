@@ -1,6 +1,8 @@
+import type { HighlightChannel } from "./visualizer/editor-integration";
 import { LoadingState } from "../../components/LoadingRegion";
 import { Component, lazy, Suspense, type ReactNode } from "react";
 import { text, useLanguage } from "../../i18n";
+import SourceLine from "./visualizer/SourceLine";
 const Monaco = lazy(() => import("../CodeEditor"));
 type Props = {
   value: string;
@@ -9,6 +11,8 @@ type Props = {
   readOnly: boolean;
   path?: string;
   height?: string;
+  traceChannel?: HighlightChannel;
+  workspace?: boolean;
 };
 class EditorBoundary extends Component<
   { children: ReactNode; fallback: ReactNode },
@@ -25,15 +29,21 @@ class EditorBoundary extends Component<
 export default function RecoverableCodeEditor(props: Props) {
   const { t } = useLanguage();
   const textarea = (
-    <textarea
-      className="code-input"
-      aria-label={t(text("Mã của bạn", "Your source code"))}
-      spellCheck={false}
-      maxLength={100000}
-      value={props.value}
-      readOnly={props.readOnly}
-      onChange={(e) => props.onChange(e.target.value)}
-    />
+    <>
+      {props.traceChannel && <SourceLine channel={props.traceChannel} />}
+      <textarea
+        className="code-input"
+        aria-label={t(text("Mã của bạn", "Your source code"))}
+        spellCheck={false}
+        autoCapitalize="off"
+        autoCorrect="off"
+        wrap="off"
+        maxLength={100000}
+        value={props.value}
+        readOnly={props.readOnly}
+        onChange={(e) => props.onChange(e.target.value)}
+      />
+    </>
   );
   return (
     <EditorBoundary

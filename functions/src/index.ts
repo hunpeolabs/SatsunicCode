@@ -231,3 +231,15 @@ export { dispatchDsaExecutionV1, recoverDsaExecutionsV1 } from "./dsa-runtime-wo
 
 // Public read-only HTML/discovery endpoint. Its adapter enforces the public data boundary.
 export { publicDiscovery } from "./discovery/http";
+
+export { getStudioCurriculum, changeStudioCurriculum } from "./studio-curriculum";
+
+// Consent-aware growth, private feedback and server-verified achievements (default off).
+export {createGrowthSession,ingestGrowthEvents,linkGrowthAccount,revokeGrowthSession,projectGrowthEvents,reconcileGrowthEvents} from "./growth/ingest";
+export {getGrowthSnapshot,getGrowthReportStatus,startGrowthReport,continueGrowthReports,listGrowthLearners,getGrowthLearner,getGrowthHealth} from "./growth/reports";
+export {observeGrowthRegistration,observeGrowthLearning,observeGrowthRoadmap,observeGrowthProject,observeGrowthExecutionFailure,observeGrowthDeletion,startGrowthDeletion,maintainGrowthData} from "./growth/lifecycle";
+export {issueFeedbackCapability,submitFeedback,getFeedbackReceipt,listFeedback,getFeedback,changeFeedback,listFeedbackAssignees,getFeedbackStats} from "./feedback";
+export {awardDsaAchievement,getOwnAchievements,changeAchievementPreferences} from "./achievements/awards";
+export {getLeaderboard,refreshAchievementRanking} from "./achievements/ranking";
+
+export {collectGrowthBaseline,excludeGrowthStaff} from "./growth/baseline";

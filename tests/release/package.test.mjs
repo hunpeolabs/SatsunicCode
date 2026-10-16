@@ -12,6 +12,11 @@ import {
 } from "../../scripts/production-config.mjs";
 import { packageCandidate } from "../../scripts/release/package.mjs";
 import {
+  GROWTH_FUNCTION_IDS,
+  GROWTH_AUTH_EVENTS,
+  GROWTH_SECRET,
+} from "../../scripts/release/growth-contract.mjs";
+import {
   canonical,
   inventory,
   payloadDigest,
@@ -21,6 +26,10 @@ import {
 
 for (const scenario of [
   "valid",
+  "valid-growth",
+  "growth-missing-auth",
+  "growth-secret-removed",
+  "growth-wrong-event",
   "prepared-bytes-changed",
   "private-public-file",
   "lockfile-drift",
@@ -40,6 +49,9 @@ for (const scenario of [
         VITE_FIREBASE_MEASUREMENT_ID: "G-EXAMPLE",
         VITE_FIREBASE_ANALYTICS_REVIEWED: "true",
         VITE_RECAPTCHA_ENABLED: "false",
+        VITE_FEEDCODE_GROWTH_ENABLED: "false",
+        VITE_FEEDCODE_ACHIEVEMENTS_ENABLED: "false",
+        VITE_FEEDCODE_FEEDBACK_ENABLED: "false",
         STUDIO_ENABLED: "false",
         COMMUNITY_PROGRESS_ENABLED: "false",
         LEARNER_PROGRESS_ENABLED: "false",
@@ -88,7 +100,19 @@ for (const scenario of [
           },
           database: { rules: "database.rules.json" },
           storage: { rules: "storage.rules" },
-          hosting: { public: "apps/web/dist", ignore: ["discovery-shell.json"], rewrites: [{source:"**", function:{functionId:"publicDiscovery",region:"us-central1"}}] },
+          hosting: {
+            public: "apps/web/dist",
+            ignore: ["discovery-shell.json"],
+            rewrites: [
+              {
+                source: "**",
+                function: {
+                  functionId: "publicDiscovery",
+                  region: "us-central1",
+                },
+              },
+            ],
+          },
         }),
       );
       for (const file of [
@@ -120,10 +144,73 @@ for (const scenario of [
         "functions/lib/functions/src/index.js",
         'module.exports = {publicDiscovery:{__endpoint:{platform:"gcfv2",region:["us-central1"],serviceAccountEmail:"release-runtime@satsuniccode.iam.gserviceaccount.com",minInstances:0,maxInstances:2,concurrency:2}},getLearnerDashboard:{__endpoint:{platform:"gcfv2",region:["us-central1"],serviceAccountEmail:"release-runtime@satsuniccode.iam.gserviceaccount.com",minInstances:0,maxInstances:2,concurrency:2}}};',
       );
+      if (scenario.includes("growth")) {
+        const exports = Object.fromEntries(
+          GROWTH_FUNCTION_IDS.map((id) => [
+            id,
+            {
+              __endpoint: {
+                platform: GROWTH_AUTH_EVENTS[id] ? "gcfv1" : "gcfv2",
+                region: ["us-central1"],
+                serviceAccountEmail:
+                  "release-runtime@satsuniccode.iam.gserviceaccount.com",
+                minInstances: 0,
+                maxInstances: 2,
+                timeoutSeconds: 60,
+                ...(GROWTH_AUTH_EVENTS[id]
+                  ? {
+                      eventTrigger: {
+                        eventType: GROWTH_AUTH_EVENTS[id],
+                        eventFilters: { resource: "projects/satsuniccode" },
+                        retry: true,
+                      },
+                    }
+                  : {
+                      concurrency: 2,
+                      secretEnvironmentVariables: [{ key: GROWTH_SECRET }],
+                    }),
+              },
+            },
+          ]),
+        );
+        exports.publicDiscovery = {
+          __endpoint: {
+            platform: "gcfv2",
+            region: ["us-central1"],
+            serviceAccountEmail:
+              "release-runtime@satsuniccode.iam.gserviceaccount.com",
+            minInstances: 0,
+            maxInstances: 2,
+            concurrency: 2,
+          },
+        };
+        if (scenario === "growth-missing-auth")
+          delete exports.observeGrowthDeletion;
+        if (scenario === "growth-secret-removed")
+          exports.submitFeedback.__endpoint.secretEnvironmentVariables = [];
+        if (scenario === "growth-wrong-event")
+          exports.observeGrowthDeletion.__endpoint.eventTrigger.eventType =
+            GROWTH_AUTH_EVENTS.observeGrowthRegistration;
+        await put(
+          "functions/lib/functions/src/index.js",
+          `module.exports = ${JSON.stringify(exports)};`,
+        );
+      }
       await put("functions/runner/supervisor.py", "# synthetic fixture");
-      const template = '<html><head><!--discovery-head--><link rel="stylesheet" href="/assets/app.css"></head><body><!--discovery-root--><script src="/assets/app.js"></script></body></html>';
-      await put("production-candidate/hosting/discovery-shell.json", JSON.stringify({version:1,template,sha256:createHash("sha256").update(template).digest("hex")}));
-      await put("production-candidate/hosting/robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://feedcode.me/sitemap.xml\n");
+      const template =
+        '<html><head><!--discovery-head--><link rel="stylesheet" href="/assets/app.css"></head><body><!--discovery-root--><script src="/assets/app.js"></script></body></html>';
+      await put(
+        "production-candidate/hosting/discovery-shell.json",
+        JSON.stringify({
+          version: 1,
+          template,
+          sha256: createHash("sha256").update(template).digest("hex"),
+        }),
+      );
+      await put(
+        "production-candidate/hosting/robots.txt",
+        "User-agent: *\nAllow: /\n\nSitemap: https://feedcode.me/sitemap.xml\n",
+      );
       await put("production-candidate/hosting/assets/app.js", "// fixture");
       await put("production-candidate/hosting/assets/app.css", "body{}");
       if (scenario === "private-public-file")
@@ -160,12 +247,24 @@ for (const scenario of [
         { cwd: root },
       );
       const output = path.join(root, "output");
-      if (scenario === "valid") {
+      if (scenario === "valid" || scenario === "valid-growth") {
         const m = await packageCandidate(root, output);
         await verifyCandidate(output, m.revision);
         strict.equal(m.productionConfigHash, digest(config));
         strict.equal(m.backendBaseline, "not-deployed");
         strict.equal(m.payloadHash, payloadDigest(m));
+        strict.equal(m.functionContractVersion, 1);
+        if (scenario === "valid-growth") {
+          strict.equal(m.functions.length, 37);
+          strict.equal(
+            m.functions.filter((f) => f.platform === "gcfv1").length,
+            2,
+          );
+          strict.deepEqual(
+            m.functions.find((f) => f.id === "submitFeedback").secrets,
+            [GROWTH_SECRET],
+          );
+        }
         const packaged = JSON.parse(
           await readFile(path.join(output, "firebase.json")),
         );
@@ -188,7 +287,7 @@ for (const scenario of [
       } else
         await strict.rejects(
           packageCandidate(root, output),
-          /CHANGED|PRIVATE|LOCKFILE/,
+          /CHANGED|PRIVATE|LOCKFILE|GROWTH|AUTH_TRIGGER/,
         );
     } finally {
       for (const key of Object.keys(process.env))

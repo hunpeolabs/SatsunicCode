@@ -1,0 +1,13 @@
+# Selected v2 release readback compatibility
+
+Scope: complete the user's explicitly authorized 2 vCPU / 4 GB runner and production release. Root owns `scripts/release/runner-readback.mjs` and its direct test file only after CI lane acknowledgement. No provider call, budget/config write, qualification grant, dependency change or deployment occurs in this change.
+
+Observed current release schema permits only `vercel-runner-profile-v1`, uses a fixed v1 hash domain and does not compare observed VM memory. Backend `vercel-identity.ts` already defines v2 with 2 vCPU / 4096 MB, explicit whole-VM semantics, null dedicated learner memory and no precise MLE. Backend also accepts the provider's canonical hostless VCR image reference; release readback currently requires the original hostname. Thus an actual selected v2 witness cannot pass the release validator.
+
+Small change: retain exact v1 field order/hash semantics; add the exact v2 schema in matching backend field order; calculate profile hash from the parsed profile version. Reject v3 in release selection because it is not selected by the user. Compare observed allocation with 2048 MB for legacy v1 and 4096 MB for v2. Accept only the identical pinned reference or the backend's narrowly recognized hostless hunpeolabs/feedcode-dsa feedcode-json/native form; never another namespace, digest, registry or tag. Keep target, stopped-session, no-resume, no-network, no-ports/mounts, qualification validity and independent native companion checks.
+
+Tests: legacy regression, actual backend schema/hash parity, v2 successful stopped witness, combined JSON/native v2, wrong CPU/RAM/unknown resource claim, missing memory, injected legacy learner cap, v3 rejection, hostname normalization exact allowlist and wrong-digest/namespace denial. Static readback remains read-only. Profile metadata proves allocation only, not workload memory isolation or real qualification.
+
+Approval basis: direct user instruction in this chat to finish 2 vCPU / 4 GB, test actual behavior and release production; this is necessary compatibility work inside that scope, not a request for new access or spend. Latest selected runner evidence and consolidated release plan are preserved.
+
+Repository intelligence: CodeGraph and CocoIndex queries succeeded but metadata stale; DEGRADED bounded source and tests. Quality profiles: universal, TypeScript/JavaScript, infrastructure, DevOps. No product strings change. Run targeted tests and independent final review against exact diff before CI integration. Rollback is reverting this two-file additive change; never use rollback to activate an unqualified older runner.

@@ -45,6 +45,43 @@ import {
 } from "./provider.mjs";
 
 import { admitCandidate, requireVerifiedAdmission } from "./admission.mjs";
+import {
+  validateSecretReadiness,
+  validateSecretVersionMetadata,
+  validateSecretAccessor,
+} from "./growth-contract.mjs";
+
+export async function verifyRuntimeSecretBindings(r, m, read = request) {
+  const request = read;
+  assert(
+    Array.isArray(r.requiredSecrets) &&
+      r.requiredSecrets.every((s) => /^[A-Z][A-Z0-9_]{0,99}$/.test(s)),
+    "INVALID_SECRET_INVENTORY",
+  );
+  const secretVersions =
+    m.functionContractVersion === 1
+      ? validateSecretReadiness(r, m.functions)
+      : null;
+  for (const secret of r.requiredSecrets) {
+    const version = await request(
+      `https://secretmanager.googleapis.com/v1/projects/${PROJECT}/secrets/${secret}/versions/${secretVersions?.[secret] ?? "latest"}`,
+    );
+    assert(version.state === "ENABLED", "RUNTIME_SECRET_NOT_ENABLED"); // Metadata only; never :access.
+    if (secretVersions) {
+      validateSecretVersionMetadata(secret, secretVersions[secret], version);
+      const policy = await request(
+        `https://secretmanager.googleapis.com/v1/projects/${PROJECT}/secrets/${secret}:getIamPolicy?options.requestedPolicyVersion=3`,
+      );
+      for (const account of new Set(
+        m.functions
+          .filter((f) => f.secrets.includes(secret))
+          .map((f) => f.runtime.serviceAccount),
+      ))
+        validateSecretAccessor(policy, account);
+    }
+  }
+  return { checked: r.requiredSecrets.length, secretValuesRead: 0 };
+}
 
 export async function preflight(
   r,
@@ -153,12 +190,7 @@ export async function preflight(
       ),
     "DATABASE_PROJECT_MISMATCH",
   );
-  for (const secret of r.requiredSecrets) {
-    const version = await request(
-      `https://secretmanager.googleapis.com/v1/projects/${PROJECT}/secrets/${secret}/versions/latest`,
-    );
-    assert(version.state === "ENABLED", "RUNTIME_SECRET_NOT_ENABLED"); // Metadata only; never :access.
-  }
+  await verifyRuntimeSecretBindings(r, m, request);
   const previousHosting = await currentHosting();
   assert(
     /^sites\/satsuniccode\/versions\/[A-Za-z0-9]+$/.test(previousHosting),
@@ -170,6 +202,24 @@ export async function preflight(
     `https://cloudfunctions.googleapis.com/v2/projects/${PROJECT}/locations/us-central1/functions?pageSize=100`,
     "functions",
   );
+  const authFunctions =
+    m.functionContractVersion === 1
+      ? await listAll(
+          `https://cloudfunctions.googleapis.com/v1/projects/${PROJECT}/locations/us-central1/functions?pageSize=100`,
+          "functions",
+        )
+      : [];
+  for (const f of m.functions) {
+    const name = `projects/${PROJECT}/locations/${f.region}/functions/${f.id}`;
+    const gen1 = authFunctions.find((v) => v.name === name);
+    const gen2 = functions.find(
+      (v) => v.name === name && v.environment !== "GEN_1",
+    );
+    assert(
+      f.platform === "gcfv1" ? !gen2 : !gen1,
+      "FUNCTION_GENERATION_CHANGE_REQUIRES_SEPARATE_MIGRATION",
+    );
+  }
   if (admission.policy.mode === "bootstrap") {
     if (r.bootstrapActiveContinuation) {
       const observed = await reconcileActiveRecovery(
@@ -195,7 +245,7 @@ export async function preflight(
       );
     } else
       assert(
-        functions.length === 0,
+        functions.length === 0 && authFunctions.length === 0,
         "BOOTSTRAP_ALREADY_STARTED_RECONCILE_FIRST",
       );
   }
@@ -206,10 +256,22 @@ export async function preflight(
       firestore: firestore.rulesetName,
       storage: storage.rulesetName,
     },
-    previousFunctions: functions.map((f) => ({
-      name: f.name,
-      revision: f.serviceConfig?.revision ?? null,
-    })),
+    previousFunctions: functions
+      .filter((f) => f.environment !== "GEN_1")
+      .map((f) => ({
+        name: f.name,
+        platform: "gcfv2",
+        revision: f.serviceConfig?.revision ?? null,
+        secretBindings: f.serviceConfig?.secretEnvironmentVariables ?? [],
+      }))
+      .concat(
+        authFunctions.map((f) => ({
+          name: f.name,
+          platform: "gcfv1",
+          revision: f.versionId ?? null,
+          secretBindings: f.secretEnvironmentVariables ?? [],
+        })),
+      ),
     candidate: m.payloadHash,
     billingEnabled: true,
     projectVerified: true,
@@ -354,7 +416,7 @@ async function main() {
               admission,
               m,
               workspace,
-              { request, verifyFunctions, firebaseDeploy },
+              { request, verifyFunctions: (manifest, root) => verifyFunctions(manifest, root, r), firebaseDeploy: (scope, root, options = {}) => firebaseDeploy(scope, root, { ...options, secretVersions: r.secretVersions ?? {} }) },
               evidenceDir(),
             );
             recoveryInvokerReceipt = result.recoveryInvokers;
@@ -400,7 +462,7 @@ async function main() {
           async () => {
             await verifyCandidate(root);
             await verifyIndexes(workspace);
-            await verifyFunctions(m, workspace);
+            await verifyFunctions(m, workspace, r);
             await verifyRecoveryInvokers(
               admission,
               m,

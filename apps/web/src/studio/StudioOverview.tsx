@@ -98,9 +98,11 @@ export default function StudioOverview({
                 ))}
               </div>
               <div className="studio-grid">
-                <section className="studio-panel">
+                <details className="studio-panel studio-publication-details">
+                  <summary>
+                    {w("Nhịp xuất bản", "Publication activity")}
+                  </summary>
                   <div className="studio-section-head">
-                    <h2>{w("Nhịp xuất bản", "Publication activity")}</h2>
                     <label>
                       <span className="studio-sr">
                         {w("Khoảng thời gian", "Time range")}
@@ -130,7 +132,7 @@ export default function StudioOverview({
                       "Published versions per day · UTC",
                     )}
                   </small>
-                </section>
+                </details>
                 <section className="studio-panel">
                   <h2>{w("Trạng thái nội dung", "Content status")}</h2>
                   {data.groups.map((g) => {

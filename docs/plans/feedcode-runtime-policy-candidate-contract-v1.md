@@ -1,0 +1,13 @@
+# Pure policy candidate input contract
+
+Implementation of approved activation input-map step 2 only. Ownership: scripts/lib/feedcode-runtime-policy-candidate.ts and tests/unit/dsa-runtime-policy-candidate.test.ts. Frozen assembler, provider operators, cloud state and release configuration remain with their assigned owners.
+
+`buildRuntimePolicyCandidate(inputUtf8, pins)` accepts at most 16 MiB of private JSON. `pins` supplies independently reviewed inputMetadataHash, descriptorHash, profileHash, implementationRevision and current nowMs. Hashes establish correspondence, not authenticity. The input format is feedcode-runtime-policy-candidate-input-v1 with descriptor, exact profile, publicBinding, Run banks in public ordinal order, Submit bank and actual publication/dependency snapshot keyed by document path. Each bank has suiteDigest and encoded runtime record.
+
+The strict feedcode-runtime-driver-descriptor-v1 descriptor contains implementationRevision, profileHash, language, interface, runtimeRevision, preIoProfileHash, qualificationRevision, verifiedAtMs, expiresAtMs, worstCostMicroUsd, plus observerHash/clockHash/schemaHash in native for JS semantics only. All values are explicit reviewed inputs; there are no timing, cost, pre-I/O or qualification defaults. Profile must select the approved Vercel team/project, sin1, 2 vCPU and 4096 MB, with the existing profile schema's isolation settings.
+
+Output is DRAFT_NOT_QUALIFIED with implementationIdentity EXTERNALLY_ASSERTED_NOT_VERIFIED. It includes complete candidate entries, policy hashes, encoded-bank record hashes and publication precondition hashes. It contains no hidden bank payloads, qualification records, credentials or activation manifest. The qualification ID binds descriptor, public binding, selection, bank and publication evidence, avoiding a dependency on policyHash or registrationDigest. Existing runtime validators validate the candidate.
+
+CI must independently verify the actual compiled source seal, reviewed descriptor provenance, fresh authenticated publication bytes, actual correctness/provider coverage and budget admission. JSON Submit provenance is an external gate; decoding its valid format is not proof of correct answers. Callers must redact thrown validation errors and must never log private inputs. This helper does not qualify, publish, execute code or activate Firebase.
+
+Frozen implementation, checks and review cycles: docs/evidence/vercel-run-submit-continuation-v1/policy-candidate-source.json and policy-candidate-final-review.json. No new production authority is created by this contract.
