@@ -43,8 +43,8 @@ const makePacket = (
   seal = outputs,
   source = inputs,
 ) => packet(manifest, ctx, id, digest, seal, source);
-test("complete explicit engine matrix contains exactly27 unique required pairs", () => {
-  assert.equal(pairs().length, 27);
+test("complete explicit engine matrix contains exactly33 unique required pairs", () => {
+  assert.equal(pairs().length, 33);
   assert.equal(
     pairs().filter((x) => x.lane === "native-observers")[0].browser,
     "chromium",
@@ -124,7 +124,7 @@ const artifacts = () =>
     workflow_run: { id: 123, head_sha: c.sha },
   }));
 test("artifact index rejects missing duplicate expired wrong-run and wrong-SHA pairs", () => {
-  assert.equal(validateArtifactIndex(artifacts(), c).length, 27);
+  assert.equal(validateArtifactIndex(artifacts(), c).length, 33);
   const variants = [
     artifacts().slice(1),
     [...artifacts(), artifacts()[0]],
@@ -173,7 +173,7 @@ test("PR build merge SHA and API source head SHA are independently bound", () =>
     ...x,
     workflow_run: { ...x.workflow_run, head_sha: pr.headSha },
   }));
-  assert.equal(validateArtifactIndex(rows, pr).length, 27);
+  assert.equal(validateArtifactIndex(rows, pr).length, 33);
   assert.throws(() => validateArtifactIndex(artifacts(), pr));
   assert.throws(() =>
     context({

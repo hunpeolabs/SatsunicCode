@@ -16,6 +16,7 @@ const {
   hash,
   fixtureProof,
   inputSeal,
+  builtWebSeal,
   sealDigest,
   verifyResults,
 } = require("./evidence.cjs");
@@ -30,21 +31,23 @@ const firebase = path.join(
   "node_modules/firebase-tools/lib/bin/firebase.js",
 );
 const portsFor = (name) =>
-  name === "studio-publishing"
-    ? [28711, 28712, 28713, 28714, 28715, 28716, 28717, 28718]
-    : ["published-sdk", "real-app"].includes(name)
-      ? [28611, 28612, 28613, 28614, 28615, 28616, 28617, 28618]
-      : ["editorial-render", "rights-render"].includes(name)
-        ? [28614]
-        : name === "execution-panel"
-          ? [28814]
-          : name === "authored-workspace"
-            ? [28815]
-            : name === "projects-data"
-              ? [18084, 18085, 18086, 18087, 5344, 5345]
-              : name === "general"
-                ? [5173, 9099, 8080, 9000, 9199, 5001, 4400, 4500, 9150]
-                : [];
+  ["visualizer", "editor"].includes(name)
+    ? [28861, 28862]
+    : name === "studio-publishing"
+      ? [28711, 28712, 28713, 28714, 28715, 28716, 28717, 28718]
+      : ["published-sdk", "real-app"].includes(name)
+        ? [28611, 28612, 28613, 28614, 28615, 28616, 28617, 28618]
+        : ["editorial-render", "rights-render"].includes(name)
+          ? [28614]
+          : name === "execution-panel"
+            ? [28814]
+            : name === "authored-workspace"
+              ? [28815]
+              : name === "projects-data"
+                ? [18084, 18085, 18086, 18087, 5344, 5345]
+                : name === "general"
+                  ? [5173, 9099, 8080, 9000, 9199, 5001, 4400, 4500, 9150]
+                  : [];
 function options(args) {
   const name = args.shift();
   let browsers = [],
@@ -337,6 +340,36 @@ async function runOne(name, browser, { list, reportDir, runId }) {
         env.FIRESTORE_EMULATOR_HOST = "127.0.0.1:18084";
         env.FEEDCODE_PROJECTS_EMPTY_ORIGIN = "http://127.0.0.1:5345";
         if (!list) await phase("startup", () => appRuntime(true));
+      } else if (["visualizer", "editor"].includes(name)) {
+        env.VISUALIZER_APP_ORIGIN = "http://127.0.0.1:28861";
+        env.VISUALIZER_FIXTURE_PORT = "28862";
+        env.VISUALIZER_EVIDENCE_DIR = path.join(allocation, "artifacts");
+        env.EDITOR_EVIDENCE_DIR = path.join(allocation, "artifacts");
+        if (!list) {
+          const seal = builtWebSeal();
+          receipt.builtWebDigest = sealDigest(seal);
+          fs.writeFileSync(
+            path.join(allocation, "built-web-seal.json"),
+            JSON.stringify(seal),
+          );
+        }
+        if (!list)
+          await phase("startup", async () => {
+            const web = startProcess(
+              node,
+              [path.join(repo, "tests/fixtures/visualizer/serve-built.mjs")],
+              "built-web",
+            );
+            await ready(
+              async () => {
+                const response = await fetch(env.VISUALIZER_APP_ORIGIN, {
+                  signal: AbortSignal.timeout(1000),
+                });
+                return response.ok;
+              },
+              { process: web },
+            );
+          });
       } else if (name === "general") {
         env.GCLOUD_PROJECT = "demo-satsuniccode";
         env.FIRESTORE_EMULATOR_HOST = "127.0.0.1:8080";
@@ -381,6 +414,17 @@ async function runOne(name, browser, { list, reportDir, runId }) {
     }
     process.removeListener("SIGINT", onSignal);
     process.removeListener("SIGTERM", onSignal);
+    if (receipt.builtWebDigest) {
+      try {
+        receipt.endBuiltWebDigest = sealDigest(builtWebSeal());
+      } catch {
+        receipt.endBuiltWebDigest = null;
+      }
+      if (receipt.endBuiltWebDigest !== receipt.builtWebDigest) {
+        receipt.status = "FAILED";
+        receipt.buildError = "BUILT_WEB_CHANGED_DURING_RUN";
+      }
+    }
     receipt.endInputDigest = sealDigest(inputSeal());
     if (receipt.endInputDigest !== receipt.inputDigest) {
       receipt.status = "FAILED";

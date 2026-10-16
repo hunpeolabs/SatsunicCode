@@ -10,9 +10,25 @@ wif = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(wif)
 
 
+def synthetic_inputs():
+    # Unit data only: operational load_approved remains untouched and fail-closed.
+    condition = " && ".join([
+        "assertion.repository_id=='1403508327'",
+        "assertion.repository_owner_id=='32831453'",
+        "assertion.ref=='refs/heads/main'",
+        "assertion.job_workflow_ref=='phamhungptithcm/SatsunicCode/.github/workflows/release.yml@refs/heads/main'",
+        f"assertion.sub=='{wif.OLD_SUBJECT}'",
+    ])
+    old = {'name': wif.PROVIDER, 'state': 'ACTIVE', 'disabled': False,
+           'oidc': {'issuerUri': 'https://token.actions.githubusercontent.com'},
+           'attributeMapping': {'google.subject': 'assertion.sub'},
+           'attributeCondition': condition}
+    return old, condition.replace(wif.OLD_SUBJECT, wif.NEW_SUBJECT)
+
+
 class UpdateTests(unittest.TestCase):
     def scenario(self, fault=None):
-        old, condition = wif.load_approved()
+        old, condition = synthetic_inputs()
         calls = []
         state = copy.deepcopy(old)
         operation = {'name': wif.PROVIDER + '/operations/test_1', 'done': True}
@@ -69,7 +85,7 @@ class UpdateTests(unittest.TestCase):
     def test_iam_drift(self): self.scenario('iam')
 
     def test_exact_predicate_claims(self):
-        _, condition = wif.load_approved()
+        _, condition = synthetic_inputs()
         clauses = dict(part.strip().removeprefix('assertion.').split('==') for part in condition.split(' && '))
         expected = {key: value.strip("'") for key, value in clauses.items()}
         self.assertEqual(len(expected), 5)
@@ -81,7 +97,7 @@ class UpdateTests(unittest.TestCase):
             self.assertFalse(accepts(invalid))
         for subject in [wif.OLD_SUBJECT, wif.NEW_SUBJECT.replace('@32831453', '@1'), wif.NEW_SUBJECT.replace('@1403508327', '@1'), wif.NEW_SUBJECT.replace(':production', ':preview')]:
             self.assertFalse(accepts({**valid, 'sub': subject}))
-        old, _ = wif.load_approved()
+        old, _ = synthetic_inputs()
         self.assertEqual(old['oidc']['issuerUri'], 'https://token.actions.githubusercontent.com')
         self.assertEqual(condition, old['attributeCondition'].replace(wif.OLD_SUBJECT, wif.NEW_SUBJECT))
 

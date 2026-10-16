@@ -30,6 +30,7 @@ const {
   verifyBundle,
   fixtureProof,
   sourceFiles,
+  builtWebSeal,
   hash,
 } = require("./evidence.cjs");
 const { options, portsFor } = require("./run-lane.cjs");
@@ -501,6 +502,40 @@ test("published web env fails closed on missing/wrong/extra inputs and ambient c
     fs.unlinkSync(file);
     fs.symlinkSync(path.join(dir, ".owned-e2e.json"), file);
     assert.throws(() => verifyPublishedWebEnv(dir, {}), /PATH_INVALID/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("visualizer/editor use three engines, dedicated ports and require actual built workers", () => {
+  for (const name of ["visualizer", "editor"]) {
+    assert.deepEqual(getLane(name, "webkit").browsers, [
+      "chromium",
+      "firefox",
+      "webkit",
+    ]);
+    assert.deepEqual(portsFor(name), [28861, 28862]);
+    assert.throws(
+      () => verifyReceipt({ lane: name }, {}, "run"),
+      /BUILT_WEB_EVIDENCE_REQUIRED/,
+    );
+  }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "built-editor-contract-"));
+  try {
+    fs.mkdirSync(path.join(dir, "apps/web/dist/assets"), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, "apps/web/dist/discovery-shell.json"),
+      "{}",
+    );
+    assert.throws(() => builtWebSeal(dir), /REAL_BUILT_EDITOR_REQUIRED/);
+    const worker = path.join(
+      dir,
+      "apps/web/dist/assets/format-code.worker-test.js",
+    );
+    fs.writeFileSync(worker, "first");
+    const before = builtWebSeal(dir);
+    fs.writeFileSync(worker, "changed");
+    assert.notDeepEqual(builtWebSeal(dir), before);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

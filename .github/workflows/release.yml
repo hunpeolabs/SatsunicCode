@@ -260,7 +260,7 @@ jobs:
           artifact-ids: ${{ steps.artifacts.outputs.artifact-ids }}
           merge-multiple: true
           path: .e2e-ci/reports
-      - name: Require all27 pairs and current build/run/attempt evidence
+      - name: Require all33 pairs and current build/run/attempt evidence
         run: node scripts/release/e2e-ci.mjs aggregate .e2e-ci/reports
       - name: Preserve aggregation diagnostics
         if: always()

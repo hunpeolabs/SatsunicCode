@@ -4,7 +4,7 @@ import { fixtures } from "../fixtures/visualizer/programs";
 import AxeBuilder from "@axe-core/playwright";
 import { createServer, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
-import { mkdtemp, writeFile, mkdir } from "node:fs/promises";
+import { mkdtemp, writeFile, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -23,9 +23,11 @@ const code = `function containsDuplicate(a) {
   return false;
 }`;
 let server: ViteDevServer;
+let ownedFixture: string | undefined;
 test.beforeAll(async () => {
   await mkdir(evidence, { recursive: true });
   const fixture = await mkdtemp(join(tmpdir(), "feedcode-visualizer-"));
+  ownedFixture = fixture;
   await writeFile(
     join(fixture, "index.html"),
     '<html lang="en"><head><title>Owned published workspace integration</title></head><body><div id="root"></div><script type="module" src="/entry.jsx"></script></body></html>',
@@ -66,6 +68,7 @@ createRoot(document.getElementById('root')).render(<MemoryRouter><LanguageProvid
 });
 test.afterAll(async () => {
   await server?.close();
+  if (ownedFixture) await rm(ownedFixture, { recursive: true, force: true });
 });
 test.beforeEach(async ({ page }) => {
   await page.route("**/*", (route) => {

@@ -91,6 +91,7 @@ function inputSeal() {
   for (const dir of [
     "tests/release/e2e",
     "tests/e2e",
+    "tests/fixtures/visualizer",
     "tests/integration",
     "apps/web/src",
     "apps/web/public",
@@ -110,6 +111,18 @@ function inputSeal() {
   );
 }
 const sealDigest = (seal) => hash(JSON.stringify(seal));
+function builtWebSeal(base = repo) {
+  const files = sourceFiles(base, "apps/web/dist");
+  if (
+    !files.includes("apps/web/dist/discovery-shell.json") ||
+    !files.some((f) => /format-code\.worker-[^/]+\.js$/.test(f))
+  )
+    throw Error("REAL_BUILT_EDITOR_REQUIRED");
+  return Object.fromEntries(
+    files.sort().map((f) => [f, hash(fs.readFileSync(path.join(base, f)))]),
+  );
+}
+
 function flatten(report) {
   const rows = [];
   function visit(suites) {
@@ -169,6 +182,12 @@ function verifyResults(discovery, report, specs, browser) {
 function verifyReceipt(r, currentSeal, expectedRunId) {
   const lane = inventory.lanes[r.lane];
   if (
+    ["visualizer", "editor"].includes(r.lane) &&
+    (!/^[a-f0-9]{64}$/.test(r.builtWebDigest ?? "") ||
+      r.endBuiltWebDigest !== r.builtWebDigest)
+  )
+    throw Error("BUILT_WEB_EVIDENCE_REQUIRED");
+  if (
     typeof expectedRunId !== "string" ||
     !expectedRunId ||
     r.runId !== expectedRunId ||
@@ -206,6 +225,13 @@ function verifyBundle(directory, lane, browser, seal, r, expectedRunId) {
     throw Error("WRONG_LANE_RECEIPT");
   const evidence = path.join(directory, r.evidenceDirectory);
   const bytes = (name) => fs.readFileSync(path.join(evidence, name));
+  if (
+    ["visualizer", "editor"].includes(lane) &&
+    (sealDigest(JSON.parse(bytes("built-web-seal.json"))) !==
+      r.builtWebDigest ||
+      sealDigest(builtWebSeal()) !== r.builtWebDigest)
+  )
+    throw Error("BUILT_WEB_PROVENANCE_MISMATCH");
   if (
     hash(bytes("discovery.json")) !== r.evidenceHashes?.discovery ||
     hash(bytes("results.json")) !== r.evidenceHashes?.results ||
@@ -320,6 +346,7 @@ module.exports = {
   fixtureProof,
   sourceFiles,
   inputSeal,
+  builtWebSeal,
   sealDigest,
   flatten,
   verifyResults,

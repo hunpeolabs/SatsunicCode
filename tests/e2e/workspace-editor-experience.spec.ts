@@ -1,8 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
-const evidence = "/private/tmp/dsa-editor-v4";
-const origin = "http://127.0.0.1:28861";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const evidence = process.env.EDITOR_EVIDENCE_DIR ?? join(tmpdir(), "dsa-editor-v4");
+const origin = process.env.VISUALIZER_APP_ORIGIN ?? "http://127.0.0.1:28861";
 const source = `function containsDuplicate(a) {
     for (let i = 0; i < a.length; i++) {
         for (let j = i + 1; j < a.length; j++) {
@@ -475,7 +477,7 @@ test("Vietnamese mobile editor labels fit and keep formatting reversible", async
 
 for (const locale of ["en", "vi"] as const) {
   test(`compact execution actions ${locale}`, async ({ page, browserName }) => {
-    const output = "/private/tmp/dsa-actions-v5";
+    const output = join(evidence, "actions");
     await mkdir(output, { recursive: true });
     const executionRequests: string[] = [];
     page.on("request", (request) => {
