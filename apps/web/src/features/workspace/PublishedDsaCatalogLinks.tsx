@@ -41,12 +41,11 @@ export default function PublishedDsaCatalogLinks() {
       if (generation.current === at) inFlight.current = false;
     }
   }
-  return <section className="studio-public" aria-label={t(text("Bài DSA đã xuất bản", "Published DSA problems"))}>
-    <h2>{t(text("Bài DSA đã xuất bản", "Published DSA problems"))}</h2>
+  if (current && !current.busy && !current.failed && !current.invalid && !current.items.length && !current.more) return null;
+  return <div className="studio-public" data-testid="published-dsa-catalog">
     {current?.failed && <p role="status">{t(text("Chưa tải được danh sách bài.", "Published problems could not be loaded."))} <button type="button" disabled={current.busy} onClick={() => current.cursor ? void load(generation.current,locale,current) : setRetry(value=>value+1)}>{t(text("Thử lại", "Retry"))}</button></p>}
     {current?.invalid && <p role="status">{t(text("Một số bài chưa xác minh được nên chưa hiển thị.", "Some problems could not be verified and are hidden."))}</p>}
-    {current && !current.busy && !current.failed && !current.invalid && !current.items.length && <p role="status">{t(current.more ? text("Trang này chưa có bài DSA đã xuất bản.", "This page has no published DSA problems.") : text("Chưa có bài DSA được xuất bản.", "No DSA problems have been published yet."))}</p>}
     <LoadingRegion loading={(!current || current.busy) && !current?.failed} label={text("Đang tải danh sách bài…", "Loading published problems…")}><div className="studio-catalog">{current?.items.map(item => <NavigationLink className="studio-panel" key={item.key} to={item.href}><strong>{item.title}</strong><p>{item.outcome}</p></NavigationLink>)}</div></LoadingRegion>
     {current?.more && !current.failed && <button type="button" disabled={current.busy} onClick={()=>void load(generation.current,locale,current)}>{t(text("Xem thêm bài", "More problems"))}</button>}
-  </section>;
+  </div>;
 }
