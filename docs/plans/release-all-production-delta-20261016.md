@@ -1,6 +1,6 @@
 # Release toàn bộ code — phần cần xử lý trước production
 
-Ngày: 2026-10-16. Trạng thái: PROPOSED; production BLOCKED.
+Ngày: 2026-10-16. Trạng thái: APPROVED bởi người dùng qua tin nhắn “apporved”; production vẫn BLOCKED đến khi có đủ bằng chứng.
 
 ## Phạm vi đã thực hiện
 
@@ -28,3 +28,7 @@ Compile/build/unit/release-contract/Rules/E2E phải có kết quả hiện hàn
 ## Rủi ro và ranh giới
 
 Rủi ro cao: production secret/IAM, Auth triggers, toàn bộ backend và rollback. Ba flags giữ false; đưa code lên không đồng nghĩa bật Growth hoặc DSA. Không đổi billing/provider budget, không xóa dữ liệu, không force push hay vô hiệu hóa guard. Các quyền production mới và chỉnh workflow/bootstrap nêu trên cần approval theo `.ai/workflows/plan-existing-system-change.md`, bước 15: "Stop and request developer-team approval."
+
+## Bổ sung sau kiểm tra Python
+
+110 Python checks đạt; 9 WIF checks lỗi vì tests/release/wif-immutable-subject.test.py gọi load_approved() phụ thuộc các file approval/provider snapshot lịch sử không được đưa vào candidate. Đề xuất tách fixture synthetic cho unit tests và giữ nguyên kiểm tra approval/hash trước mutation thật. Không sao chép hoặc giả mạo approval production cũ để làm test xanh.
