@@ -36,7 +36,7 @@ async function main(args) {
   const fileHash = filename => createHash('sha256').update(fs.readFileSync(filename)).digest('hex');
   const provenanceFiles = [__filename, path.join(root, 'scripts/lib/feedcode-runtime-activation.ts'), path.join(root, 'package-lock.json')];
   const beforeHashes = provenanceFiles.map(fileHash);
-  const directory = fs.mkdtempSync('/private/tmp/feedcode-runtime-activation-');
+  const directory = fs.mkdtempSync(path.join(fs.realpathSync(require('node:os').tmpdir()), 'feedcode-runtime-activation-'));
   fs.chmodSync(directory, 0o700);
   let complete = false;
   try {

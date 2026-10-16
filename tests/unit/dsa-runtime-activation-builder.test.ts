@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { mkdtempSync, writeFileSync, chmodSync, rmSync, statSync, readFileSync, symlinkSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, chmodSync, rmSync, statSync, readFileSync, symlinkSync, realpathSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
@@ -182,7 +183,7 @@ describe('offline activation composition, no provider or Firebase authority', ()
 describe('private offline CLI', () => {
   const node = resolve('node_modules/node/bin/node'), script = resolve('scripts/feedcode-runtime-activation.cjs');
   it('writes only an owner-private package and sanitized summary', () => {
-    const dir = mkdtempSync('/private/tmp/activation-cli-test-'); let outputDir: string | undefined;
+    const dir = mkdtempSync(join(realpathSync(tmpdir()), 'activation-cli-test-')); let outputDir: string | undefined;
     try {
       const input = JSON.stringify(fixture(1, Date.now())), inputPath = join(dir, 'input.json');
       writeFileSync(inputPath, input, { mode: 0o600 });
@@ -200,7 +201,7 @@ describe('private offline CLI', () => {
     } finally { rmSync(dir, { recursive: true, force: true }); if (outputDir) rmSync(outputDir, { recursive: true, force: true }); }
   }, 40000);
   it.each(['public', 'symlink', 'bad-pin'])('rejects %s input without leaking its contents', kind => {
-    const dir = mkdtempSync('/private/tmp/activation-cli-reject-');
+    const dir = mkdtempSync(join(realpathSync(tmpdir()), 'activation-cli-reject-'));
     try {
       let inputPath = join(dir, 'input.json'); const input = 'PRIVATE_SENTINEL_DO_NOT_PRINT';
       writeFileSync(inputPath, input, { mode: 0o600 });
