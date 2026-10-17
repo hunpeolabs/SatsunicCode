@@ -163,7 +163,20 @@ export function StudioNavigationTools(
         ref={dialog}
         className="studio-navigation-dialog"
         aria-labelledby="studio-navigation-title"
-        onClose={() => trigger.current?.isConnected && trigger.current.focus()}
+        onClose={(event) => {
+          const closedDialog = event.currentTarget;
+          if (closedDialog.open) return;
+          const ownerDocument = closedDialog.ownerDocument;
+          const active = ownerDocument.activeElement;
+          if (
+            active &&
+            active !== ownerDocument.body &&
+            active !== ownerDocument.documentElement &&
+            !closedDialog.contains(active)
+          )
+            return;
+          if (trigger.current?.isConnected) trigger.current.focus();
+        }}
       >
         <div className="studio-section-head">
           <h2 id="studio-navigation-title">
