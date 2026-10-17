@@ -1,0 +1,156 @@
+{
+  "format": "private-diagnostic-source-review-v1",
+  "baseCommit": "656abdc132c9720a3df0c5d83eddb8443d76c456",
+  "scope": "PRIVATE_SOURCE_PURE_MOCK_AND_LOCAL_GIT_FIXTURE_ONLY",
+  "decision": "PASSED_WITH_EXECUTION_BLOCKED",
+  "executionReadiness": "BLOCKED_PENDING_ROOT_REVIEW_AND_HUMAN_AUTHORIZATION",
+  "production": "NOT_READY",
+  "intelligence": {
+    "status": "DEGRADED",
+    "evidence": "Bounded Git-pinned source and dependency reads; current-copy-qualified indexes unavailable"
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "decision": "CHANGES_REQUESTED",
+      "findings": [
+        {
+          "id": "CLOCK",
+          "severity": "medium",
+          "issue": "Relative origins across streams cannot be aligned",
+          "fix": "Shared host monotonic origin brackets added to all three strict schemas; browser clocks remain separate",
+          "status": "FIXED"
+        },
+        {
+          "id": "LOG_START",
+          "severity": "medium",
+          "issue": "Log file may not exist on initial sample",
+          "fix": "Not-yet-created state until disposal; still absent becomes INCOMPLETE",
+          "status": "FIXED"
+        },
+        {
+          "id": "SOURCE_BASE",
+          "severity": "medium",
+          "issue": "Default cwd can select concurrent dirty checkout",
+          "fix": "Tests use explicit Git-extracted base656 snapshot; source hashes from git show, not mutable files",
+          "status": "FIXED"
+        },
+        {
+          "id": "LOG_FORMAT",
+          "severity": "medium",
+          "issue": "Pinned logger metadata suffix prevents exact marker matching",
+          "fix": "Discard suffix without JSON parsing; fixed markers and real-format mock regression",
+          "status": "FIXED"
+        },
+        {
+          "id": "LOG_BUFFER",
+          "severity": "medium",
+          "issue": "Oversized partial line must not grow retained buffer on subsequent reads",
+          "fix": "Discard until newline with explicit LOG_LINE_LIMIT loss; continue bounded later marker capture",
+          "status": "FIXED"
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "decision": "PASSED",
+      "scope": "source preparation only",
+      "openFindings": [],
+      "dimensions": {
+        "requirements": "PASSED",
+        "securityPrivacy": "PASSED",
+        "correctnessQuality": "PASSED",
+        "failurePaths": "PASSED",
+        "cleanup": "PASSED_SOURCE_AND_MOCK_ONLY",
+        "compatibility": "PASSED_PRIVATE_COPY",
+        "productLanguage": "NOT_APPLICABLE",
+        "database": "NOT_APPLICABLE",
+        "productionExecution": "NOT_RUN",
+        "tradeoffs": "PASSED_DOCUMENTED"
+      },
+      "evidence": {
+        "pureChecks": {
+          "passed": 135,
+          "failed": 0,
+          "skipped": 0,
+          "node": "v22.22.2",
+          "logSha256": "f4018a83b80a4a3b5302ad1860cf4f2aea7856f36ca33621903e0deac89a6620"
+        },
+        "syntaxFiles": 13,
+        "workflowActionlint": "PASSED",
+        "baseSourceHashes": "PASSED",
+        "oldPacketIntegrity": "PASSED"
+      }
+    },
+    {
+      "cycle": 3,
+      "decision": "CHANGES_REQUESTED",
+      "reviewer": "root coordination source review",
+      "findings": [
+        {
+          "id": "CHECKOUT_ANCESTRY",
+          "severity": "high",
+          "location": "release.yml checkout / prepare.cjs ancestry preflight",
+          "issue": "Default depth1 checkout lacks pinned base history, so diagnostics fail before tests",
+          "fix": "Explicit fetch-depth0; extracted unchanged preflight into testable assertDiagnosticBase; real local shallow Git negative control and full-history positive control plus dirty/out-of-scope rejection",
+          "status": "FIXED"
+        }
+      ]
+    },
+    {
+      "cycle": 4,
+      "decision": "PASSED",
+      "scope": "source preparation and local-only verification",
+      "reviewedPreviousManifestSha256": "2febd4d3995d2444e4267985cfd2f5c73619bf16dfb881e3feb8aa0103575ac4",
+      "openFindings": [],
+      "dimensions": {
+        "requirements": "PASSED",
+        "securityPrivacy": "PASSED",
+        "correctnessQuality": "PASSED",
+        "failurePaths": "PASSED",
+        "cleanup": "PASSED_SOURCE_AND_MOCK_ONLY",
+        "compatibility": "PASSED_PRIVATE_COPY",
+        "productLanguage": "NOT_APPLICABLE",
+        "database": "NOT_APPLICABLE",
+        "productionExecution": "NOT_RUN",
+        "tradeoffs": "PASSED_DOCUMENTED"
+      },
+      "evidence": {
+        "checks": {
+          "passed": 137,
+          "failed": 0,
+          "skipped": 0,
+          "pureMockChecks": 135,
+          "checkoutRegressions": 2,
+          "node": "v22.22.2",
+          "logSha256": "9e21f149bc3a3209c536fd8a7df60459e2461dd8f376a30db8bae007661f2bfc"
+        },
+        "syntaxFiles": 14,
+        "workflowActionlint": "PASSED",
+        "localGitScenario": "DEPTH1_FAIL_FULL_HISTORY_PASS_DIRTY_AND_SCOPE_DRIFT_FAIL",
+        "networkBrowserEmulatorExecution": "NOT_RUN"
+      }
+    }
+  ],
+  "residuals": [
+    "Real Linux ownership/proc/worker termination NOT_RUN",
+    "Real Vite/CDP mapping and real diagnostic discovery NOT_RUN",
+    "Log timestamps are observation times, not occurrence times",
+    "No exact PID-to-function or network-to-hook mapping",
+    "CPU lower-bound and summed RSS cannot prove resource causality",
+    "Oversized lines/logs/caps fail incomplete; diagnostic may need a reviewed scope adjustment",
+    "Instrumentation has overhead; diagnostic only",
+    "Canonical governed runtime ledger NOT_RUN for external private preparation"
+  ],
+  "progress": {
+    "sourcePreparation": "COMPLETE",
+    "mockAndStaticVerification": "COMPLETE",
+    "rootIndependentReview": "PENDING_RESEALED_CHECKOUT_FIX",
+    "runtimeExecution": "NOT_RUN",
+    "fullE2EAcceptance": "BLOCKED"
+  },
+  "unchangedOldManifestSha256": "58c2915a5b72b59d475c5ecbdbaf3ce2c13212da57481900165180ec493234a3",
+  "tokenUsage": "Unavailable",
+  "actualCost": "Unavailable",
+  "memoryCandidates": "None"
+}
