@@ -504,7 +504,16 @@ for (const locale of ["en", "vi"] as const) {
         name: locale === "en" ? "Turn off analytics" : "Tắt phân tích",
         exact: true,
       });
-      if (await decline.isVisible()) await decline.click();
+      // Fresh context chooses once; later full navigations restore the saved choice.
+      // The observed lane exposes this choice. No opt-in or provider call.
+      if (width === 320) {
+        await expect(decline).toBeVisible();
+        await decline.click();
+      }
+      await expect.poll(() => page.evaluate(() =>
+        localStorage.getItem("feedcode.analytics-consent.v2"),
+      )).toBe("denied");
+      await expect(page.locator(".analytics-choice")).toHaveCount(0);
       const editor = page.getByRole("textbox", {
         name: locale === "en" ? "Your source code" : "Mã của bạn",
         exact: true,

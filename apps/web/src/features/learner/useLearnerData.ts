@@ -57,8 +57,14 @@ export function useLearnerData<T>(loader: () => Promise<T>, reliable = false) {
     return promise;
   }, [uid, reliable]);
   useEffect(() => {
-    void reload();
     let active = true;
+    // Do not dispatch a reliable read for an effect already cleaned up.
+    // Strict Mode replays mount effects before this microtask runs.
+    if (reliable) {
+      void Promise.resolve().then(() => {
+        if (active) void reload();
+      });
+    } else void reload();
     const changed = async (event: Event) => {
       if ((event as CustomEvent).detail !== uid) return;
       // A successful write may arrive during an older read. Refresh after it,

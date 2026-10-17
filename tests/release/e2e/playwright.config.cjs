@@ -5,6 +5,17 @@ const name = process.env.FEEDCODE_E2E_LANE,
   browser = process.env.FEEDCODE_E2E_BROWSER;
 const lane = getLane(name, browser),
   allocation = assertAllocation(process.env.FEEDCODE_E2E_ALLOCATION, "lane");
+const studioSegment = process.env.FEEDCODE_E2E_STUDIO_SEGMENT;
+const remainingBrowser = Number(process.env.FEEDCODE_E2E_BROWSER_BUDGET_MS);
+if (
+  studioSegment &&
+  (name !== "general-studio" ||
+    !Object.hasOwn(require("./studio-segments.cjs").GROUPS, studioSegment) ||
+    !Number.isSafeInteger(remainingBrowser) ||
+    remainingBrowser < 1 ||
+    remainingBrowser > 540000)
+)
+  throw Error("INVALID_STUDIO_BROWSER_BUDGET");
 module.exports = {
   testDir: path.join(repo, "tests/e2e"),
   testMatch: lane.specs,
@@ -13,7 +24,7 @@ module.exports = {
   retries: 0,
   forbidOnly: true,
   // Leave one minute for reporter flush before the process owner deadline.
-  globalTimeout: PROCESS_TIMEOUT_MS - 60000,
+  globalTimeout: studioSegment ? remainingBrowser : PROCESS_TIMEOUT_MS - 60000,
   timeout: 180000,
   expect: { timeout: 45000 },
   use: {
@@ -27,7 +38,14 @@ module.exports = {
     trace: "retain-on-failure",
   },
   projects: [{ name: browser, use: { browserName: browser } }],
-  outputDir: path.join(allocation, "playwright-output"),
+  outputDir: studioSegment
+    ? path.join(
+        allocation,
+        "studio-segments",
+        studioSegment,
+        "playwright-output",
+      )
+    : path.join(allocation, "playwright-output"),
   reporter: [
     ["list"],
     [

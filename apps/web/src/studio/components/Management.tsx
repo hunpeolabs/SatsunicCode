@@ -305,7 +305,9 @@ export function useResource<T>(
       setLoadedKey("");
       return;
     }
-    void call<T>(name, JSON.parse(serialized))
+    // A replaced or unmounted effect must not start an obsolete request.
+    void Promise.resolve()
+      .then(() => (alive ? call<T>(name, JSON.parse(serialized)) : undefined))
       .then((result) => {
         if (alive) {
           setValue(result);
@@ -353,7 +355,10 @@ export function ResourceState({
   const { w } = useWords();
   return error ? (
     <p role="alert" className="studio-alert">
-      {error} <button onClick={reload}>{w("Thử lại", "Retry")}</button>
+      {error}{" "}
+      <button type="button" onClick={reload}>
+        {w("Thử lại", "Retry")}
+      </button>
     </p>
   ) : loading ? (
     <LoadingState label={w("Đang tải…", "Loading…")} />

@@ -6,12 +6,10 @@
         "analytics.spec.ts",
         "google-one-tap-configured.spec.ts",
         "graph-gestures.spec.ts",
-        "learning.spec.ts",
         "loading-region.spec.ts",
         "mobile-navigation.spec.ts",
         "page-transition.spec.ts",
         "recaptcha.spec.ts",
-        "shared-layout.spec.ts",
         "sidebar-outside.spec.ts",
         "toast-parity.spec.ts"
       ],
@@ -142,7 +140,8 @@
         "account-settings-refresh.spec.ts",
         "account-v10.spec.ts",
         "profile.spec.ts",
-        "progress.spec.ts"
+        "progress.spec.ts",
+        "shared-layout.spec.ts"
       ],
       "browsers": [
         "chromium"
@@ -176,6 +175,14 @@
     "general-studio": {
       "specs": [
         "studio-hardening.spec.ts"
+      ],
+      "browsers": [
+        "chromium"
+      ]
+    },
+    "general-learning": {
+      "specs": [
+        "learning.spec.ts"
       ],
       "browsers": [
         "chromium"

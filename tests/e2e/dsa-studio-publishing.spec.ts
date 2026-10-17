@@ -100,7 +100,7 @@ test.afterAll(async () => {
   await server?.close();
 });
 async function openPage(page: import("@playwright/test").Page, url: string) {
-  if (page.url().startsWith(origin)) await page.waitForLoadState("networkidle");
+  // Navigation does not depend on unrelated discovery traffic. Callers await destination UI.
   await page.goto(url);
 }
 async function login(

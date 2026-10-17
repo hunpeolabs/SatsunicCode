@@ -42,11 +42,20 @@ test('general groups keep every existing spec on Chromium and own the same isola
       GENERAL_LANES.filter((n) => inventory.lanes[n].specs.includes(spec)),
       ["general-workspace"],
     );
-  for (const spec of ["recaptcha.spec.ts", "shared-layout.spec.ts"])
+  for (const spec of ["recaptcha.spec.ts"])
     assert.deepEqual(
       GENERAL_LANES.filter((n) => inventory.lanes[n].specs.includes(spec)),
       ["general"],
     );
+  // Keep authenticated draft/progress journeys with the account fixture group.
+  assert.deepEqual(
+    GENERAL_LANES.filter((n) => inventory.lanes[n].specs.includes("shared-layout.spec.ts")),
+    ["general-account"],
+  );
+  assert.deepEqual(
+    GENERAL_LANES.filter((n) => inventory.lanes[n].specs.includes("learning.spec.ts")),
+    ["general-learning"],
+  );
   for(const name of GENERAL_LANES) {
     assert.deepEqual(inventory.lanes[name].browsers,['chromium']);
     assert.deepEqual(portsFor(name),portsFor('general'));

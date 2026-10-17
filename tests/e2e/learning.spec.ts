@@ -104,6 +104,11 @@ test("Synthetic emulator identity (not Google OAuth) → enrollment → next act
     "Đã lưu lộ trình DSA",
   );
   await page.goto("/progress?lang=vi");
+  // Finish both account reads before leaving this successful learning journey.
+  await expect(page.locator(".learner-overview").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Mở lại nhanh", exact: true })).toBeVisible();
+  await expect(page.locator("main .loading-state")).toHaveCount(0);
+  await expect(page.locator('main .learner-notice[role="alert"]')).toHaveCount(0);
   // Practice remains directly addressable, but is intentionally absent from navigation.
   await expect(page.locator('a[href^="/practice"]')).toHaveCount(0);
   await page.goto("/practice/peak-requests?lang=vi");

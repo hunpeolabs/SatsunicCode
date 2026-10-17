@@ -239,6 +239,7 @@ export default function StudioSupport({
 function OpenCase({ onSaved }: { onSaved: () => void }) {
   const { w } = useWords(),
     [category, setCategory] = useState("technical"),
+    [openedOnce, setOpenedOnce] = useState(false),
     [versionKey, setVersionKey] = useState(""),
     [track, setTrack] = useState("dsa"),
     [message, setMessage] = useState(""),
@@ -247,14 +248,24 @@ function OpenCase({ onSaved }: { onSaved: () => void }) {
     projectPages = useCursor(),
     projects = useResource<
       Page<{ versionKey: string; title: string; track: string }>
-    >("listOwnProjectWork", {
-      ...(projectPages.cursor ? { cursor: projectPages.cursor } : {}),
-    }),
+    >(
+      "listOwnProjectWork",
+      {
+        ...(projectPages.cursor ? { cursor: projectPages.cursor } : {}),
+      },
+      "",
+      openedOnce,
+    ),
     versions = useResource<{
       enrollments: Page<{ versionKey: string; title: string; track: string }>;
-    }>("getOwnVersionedProgress", {
-      ...(versionPages.cursor ? { cursor: versionPages.cursor } : {}),
-    });
+    }>(
+      "getOwnVersionedProgress",
+      {
+        ...(versionPages.cursor ? { cursor: versionPages.cursor } : {}),
+      },
+      "",
+      openedOnce,
+    );
   const choices = [
     ...(versions.value?.enrollments.items ?? []),
     ...(projects.value?.items ?? []),
@@ -262,7 +273,12 @@ function OpenCase({ onSaved }: { onSaved: () => void }) {
     (v, i, all) => all.findIndex((x) => x.versionKey === v.versionKey) === i,
   );
   return (
-    <details className="studio-panel">
+    <details
+      className="studio-panel"
+      onToggle={(event) => {
+        if (event.currentTarget.open) setOpenedOnce(true);
+      }}
+    >
       <summary>{w("Gửi yêu cầu hỗ trợ", "Request support")}</summary>
       <SupportDraftGuard dirty={!!message} />
       <form
@@ -305,7 +321,7 @@ function OpenCase({ onSaved }: { onSaved: () => void }) {
           <ResourceState
             error={versions.error || projects.error}
             refreshing={versions.refreshing || projects.refreshing}
-            loading={!versions.value || !projects.value}
+            loading={openedOnce && (!versions.value || !projects.value)}
             reload={() => {
               versions.reload();
               projects.reload();

@@ -3,7 +3,10 @@ const fs = require("node:fs"),
   crypto = require("node:crypto");
 const { repo, assertAllocation } = require("./runtime.cjs");
 const { inventory, validateInventory } = require("./inventory.cjs");
-const { GENERAL_LANES, verifyGeneralRuntime } = require("./general-runtime.cjs");
+const {
+  GENERAL_LANES,
+  verifyGeneralRuntime,
+} = require("./general-runtime.cjs");
 const {
   verifyPublishedWebEnv,
   assertBytes: assertPublishedWebEnvBytes,
@@ -230,9 +233,15 @@ function verifyBundle(directory, lane, browser, seal, r, expectedRunId) {
   const evidence = path.join(directory, r.evidenceDirectory);
   const bytes = (name) => fs.readFileSync(path.join(evidence, name));
   if (GENERAL_LANES.includes(lane)) {
-    if (JSON.stringify(JSON.parse(bytes('general-runtime-proof.json'))) !== JSON.stringify(r.generalRuntimeProof))
-      throw Error('GENERAL_RUNTIME_PROOF_MISMATCH');
-    verifyGeneralRuntime(path.join(evidence, 'general-runtime-build'), r.generalRuntimeProof);
+    if (
+      JSON.stringify(JSON.parse(bytes("general-runtime-proof.json"))) !==
+      JSON.stringify(r.generalRuntimeProof)
+    )
+      throw Error("GENERAL_RUNTIME_PROOF_MISMATCH");
+    verifyGeneralRuntime(
+      path.join(evidence, "general-runtime-build"),
+      r.generalRuntimeProof,
+    );
   }
   if (
     ["visualizer", "editor"].includes(lane) &&
@@ -312,6 +321,15 @@ function verifyBundle(directory, lane, browser, seal, r, expectedRunId) {
     )
       throw Error("FIXTURE_COMPILED_PROVENANCE_MISMATCH");
   }
+  if (lane === "general-studio")
+    require("./studio-segments.cjs").verifySegments(
+      evidence,
+      JSON.parse(bytes("discovery.json")),
+      JSON.parse(bytes("results.json")),
+      JSON.parse(bytes("studio-segments.json")),
+      r.inputDigest,
+      browser,
+    );
   const counts = verifyResults(
     JSON.parse(bytes("discovery.json")),
     JSON.parse(bytes("results.json")),

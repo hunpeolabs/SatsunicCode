@@ -55,6 +55,7 @@ export function pairs() {
   );
   const expected = {
     general: ["chromium"],
+    "general-learning": ["chromium"],
     "general-account": ["chromium"],
     "general-builder": ["chromium"],
     "general-workspace": ["chromium"],
@@ -81,10 +82,10 @@ export function pairs() {
   )
     throw Error("REQUIRED_ENGINE_SET_CHANGED");
   if (
-    result.length !== 37 ||
-    new Set(result.map((x) => `${x.lane}/${x.browser}`)).size !== 37
+    result.length !== 38 ||
+    new Set(result.map((x) => `${x.lane}/${x.browser}`)).size !== 38
   )
-    throw Error("EXACT_37_PAIR_INVENTORY_REQUIRED");
+    throw Error("EXACT_38_PAIR_INVENTORY_REQUIRED");
   return result;
 }
 export function outputSeal(base = root) {
@@ -424,7 +425,7 @@ async function main() {
       throw Error("ARTIFACT_INDEX_PAIR_MISMATCH");
     verifyPairPackets(directory, p);
     const result = harness.aggregate(directory, key);
-    if (result.lanes !== 37) throw Error("INCOMPLETE_AGGREGATE");
+    if (result.lanes !== 38) throw Error("INCOMPLETE_AGGREGATE");
     writeExclusive(path.join(directory, "ci-provenance.json"), p);
     writeExclusive(path.join(directory, "ci-aggregate.json"), {
       ...result,

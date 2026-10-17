@@ -11,8 +11,14 @@ const {
   cleanupOwned,
   ready,
 } = require("./runtime.cjs");
+const studioSegments = require("./studio-segments.cjs");
+const { projectsReady } = require("./projects-ready.cjs");
 const { getLane, portabilityIssues } = require("./inventory.cjs");
-const { GENERAL_LANES, snapshotGeneralRuntime, verifyGeneralRuntime } = require("./general-runtime.cjs");
+const {
+  GENERAL_LANES,
+  snapshotGeneralRuntime,
+  verifyGeneralRuntime,
+} = require("./general-runtime.cjs");
 const {
   hash,
   fixtureProof,
@@ -118,6 +124,8 @@ async function runOne(name, browser, { list, reportDir, runId }) {
     DSA_EDITORIAL_BROWSER: browser,
   };
   for (const k of [
+    "FEEDCODE_E2E_STUDIO_SEGMENT",
+    "FEEDCODE_E2E_BROWSER_BUDGET_MS",
     "VERCEL_TOKEN",
     "FIREBASE_TOKEN",
     "GOOGLE_OAUTH_ACCESS_TOKEN",
@@ -146,18 +154,23 @@ async function runOne(name, browser, { list, reportDir, runId }) {
       phasesMs[name] = (phasesMs[name] ?? 0) + performance.now() - t;
     }
   };
-  const startProcess = (command, args, label) => {
+  let segmentName;
+  const startProcess = (command, args, label, timeoutMs) => {
     if (signalError) throw signalError;
     const p = launch(command, args, {
       env,
-      log: path.join(allocation, `${label}.log`),
+      log: path.join(
+        allocation,
+        `${segmentName ? segmentName + "-" : ""}${label}.log`,
+      ),
+      ...(timeoutMs === undefined ? {} : { timeoutMs }),
     });
     owned.push(p);
     receipt.pids.push({ label, pid: p.pid });
     return p;
   };
-  async function command(command, args, label) {
-    const p = startProcess(command, args, label);
+  async function command(command, args, label, timeoutMs) {
+    const p = startProcess(command, args, label, timeoutMs);
     const r = await p.wait();
     if (signalError) throw signalError;
     if (r.code !== 0) throw Error(`OWNED_COMMAND_FAILED:${label}:${r.code}`);
@@ -182,7 +195,16 @@ async function runOne(name, browser, { list, reportDir, runId }) {
     const source = JSON.parse(
       fs.readFileSync(path.join(repo, "firebase.json"), "utf8"),
     );
-    if (!projects) receipt.generalRuntimeProof = snapshotGeneralRuntime(repo, allocation, source);
+    if (!projects) {
+      if (receipt.generalRuntimeProof)
+        verifyGeneralRuntime(allocation, receipt.generalRuntimeProof);
+      else
+        receipt.generalRuntimeProof = snapshotGeneralRuntime(
+          repo,
+          allocation,
+          source,
+        );
+    }
     const cfg = projects
       ? {
           firestore: {
@@ -235,8 +257,19 @@ async function runOne(name, browser, { list, reportDir, runId }) {
       ],
       "emulator",
     );
+    // One existing readiness budget; the live Firestore read is inside it.
+    const projectsDeadline = Date.now() + 90000;
+    const expectedRules = projects
+      ? fs.readFileSync(path.join(repo, "firestore.rules"), "utf8")
+      : null;
     await ready(
       async () => {
+        if (projects)
+          return projectsReady({
+            process: p,
+            deadline: projectsDeadline,
+            expectedRules,
+          });
         const r = await fetch(
           `http://127.0.0.1:${projects ? 18085 : 4400}/emulators`,
           { signal: AbortSignal.timeout(1000) },
@@ -250,13 +283,29 @@ async function runOne(name, browser, { list, reportDir, runId }) {
       },
       { process: p },
     );
+    if (projects && p.finished)
+      throw Error("OWNED_PROCESS_EXITED_BEFORE_READY");
+    if (projects && Date.now() >= projectsDeadline)
+      throw Error("OWNED_RUNTIME_NOT_READY");
     if (!projects)
-      await ready(async () => {
-        const response = await fetch('http://127.0.0.1:5001/demo-satsuniccode/us-central1/getLearnerDashboard', {
-          method:'POST', headers:{'content-type':'application/json'}, body:'{"data":{}}', signal:AbortSignal.timeout(3000),
-        });
-        return response.status === 401 && (await response.json()).error?.status === 'UNAUTHENTICATED';
-      }, {process:p});
+      await ready(
+        async () => {
+          const response = await fetch(
+            "http://127.0.0.1:5001/demo-satsuniccode/us-central1/getLearnerDashboard",
+            {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: '{"data":{}}',
+              signal: AbortSignal.timeout(3000),
+            },
+          );
+          return (
+            response.status === 401 &&
+            (await response.json()).error?.status === "UNAUTHENTICATED"
+          );
+        },
+        { process: p },
+      );
     if (!projects)
       await phase("seed", () =>
         command(node, [path.join(repo, "scripts/seed.mjs")], "seed"),
@@ -390,8 +439,16 @@ async function runOne(name, browser, { list, reportDir, runId }) {
           await phase("startup", () => appRuntime(false));
           if (name === "general-studio") {
             await phase("studio-seed", async () => {
-              await command(node, [path.join(repo, "scripts/studio-phase2-fixture.mjs")], "studio-staff-seed");
-              await command(node, [path.join(__dirname, "seed-general-studio.cjs")], "studio-project-seed");
+              await command(
+                node,
+                [path.join(repo, "scripts/studio-phase2-fixture.mjs")],
+                "studio-staff-seed",
+              );
+              await command(
+                node,
+                [path.join(__dirname, "seed-general-studio.cjs")],
+                "studio-project-seed",
+              );
             });
           }
         }
@@ -407,9 +464,131 @@ async function runOne(name, browser, { list, reportDir, runId }) {
       receipt.status = "DISCOVERED_NOT_EXECUTED";
       return receipt;
     }
-    await phase("browser", () =>
-      command(node, [cli, "test", "--config", config], "browser"),
-    );
+    if (name === "general-studio") {
+      const discovery = JSON.parse(
+        fs.readFileSync(path.join(allocation, "discovery.json"), "utf8"),
+      );
+      const groups = studioSegments.plan(discovery),
+        reports = [];
+      const proof = {
+        format: "feedcode-studio-segments-v1",
+        segments: [],
+        browserMs: 0,
+      };
+      fs.writeFileSync(
+        path.join(allocation, "studio-segments.json"),
+        JSON.stringify(proof),
+      );
+      for (const group of groups) {
+        segmentName = group.name;
+        const dir = path.join(allocation, "studio-segments", group.name);
+        fs.mkdirSync(dir, { recursive: true });
+        const discoveryBytes = JSON.stringify(group.discovery);
+        fs.writeFileSync(path.join(dir, "discovery.json"), discoveryBytes, {
+          flag: "wx",
+        });
+        const budget = studioSegments.remaining(proof.browserMs);
+        env.FEEDCODE_E2E_STUDIO_SEGMENT = group.name;
+        env.FEEDCODE_E2E_BROWSER_BUDGET_MS = String(budget.globalTimeout);
+        const record = {
+          name: group.name,
+          inputDigest: sealDigest(inputSeal()),
+          ...budget,
+          cleanup: "NOT_RUN",
+        };
+        proof.segments.push(record);
+        fs.rmSync(path.join(allocation, "results.json"), { force: true });
+        const browserStart = performance.now();
+        try {
+          await phase("browser", () =>
+            command(
+              node,
+              [cli, "test", "--config", config, "--grep", group.grep],
+              "browser",
+              budget.processTimeout,
+            ),
+          );
+        } finally {
+          record.browserMs = performance.now() - browserStart;
+          proof.browserMs += record.browserMs;
+          const resultPath = path.join(allocation, "results.json");
+          if (fs.existsSync(resultPath)) {
+            const bytes = fs.readFileSync(resultPath);
+            fs.writeFileSync(path.join(dir, "results.json"), bytes, {
+              flag: "wx",
+            });
+            record.resultsHash = hash(bytes);
+          }
+          record.discoveryHash = hash(discoveryBytes);
+          try {
+            await phase("segment-teardown", () =>
+              cleanupOwned(owned, portsFor(name)),
+            );
+            owned.length = 0;
+            record.cleanup = "FREE_BIND_VERIFIED";
+            verifyGeneralRuntime(allocation, receipt.generalRuntimeProof);
+            record.endInputDigest = sealDigest(inputSeal());
+          } catch (error) {
+            record.error = error.message;
+            if (record.cleanup !== "FREE_BIND_VERIFIED")
+              record.cleanup = "FAILED";
+            throw error;
+          } finally {
+            // Preserve the failing segment even when cleanup/source verification fails.
+            fs.writeFileSync(
+              path.join(allocation, "studio-segments.json"),
+              JSON.stringify(proof),
+            );
+          }
+        }
+        const result = JSON.parse(
+          fs.readFileSync(path.join(dir, "results.json"), "utf8"),
+        );
+        verifyResults(group.discovery, result, lane.specs, browser);
+        if (
+          record.inputDigest !== receipt.inputDigest ||
+          record.endInputDigest !== receipt.inputDigest
+        )
+          throw Error("INPUT_CHANGED_DURING_SEGMENT");
+        reports.push(result);
+        if (group !== groups.at(-1)) {
+          // Same immutable source, entirely new emulator state and guarded fixtures.
+          segmentName = groups[groups.indexOf(group) + 1].name;
+          await phase("startup", () => appRuntime(false));
+          await phase("studio-seed", async () => {
+            await command(
+              node,
+              [path.join(repo, "scripts/studio-phase2-fixture.mjs")],
+              "studio-staff-seed",
+            );
+            await command(
+              node,
+              [path.join(__dirname, "seed-general-studio.cjs")],
+              "studio-project-seed",
+            );
+          });
+        }
+      }
+      const combined = studioSegments.merge(reports);
+      studioSegments.verifySegments(
+        allocation,
+        discovery,
+        combined,
+        proof,
+        receipt.inputDigest,
+        browser,
+      );
+      fs.writeFileSync(
+        path.join(allocation, "results.json"),
+        JSON.stringify(combined),
+      );
+      delete env.FEEDCODE_E2E_STUDIO_SEGMENT;
+      delete env.FEEDCODE_E2E_BROWSER_BUDGET_MS;
+    } else {
+      await phase("browser", () =>
+        command(node, [cli, "test", "--config", config], "browser"),
+      );
+    }
     const discovery = JSON.parse(
       fs.readFileSync(path.join(allocation, "discovery.json"), "utf8"),
     );
@@ -435,8 +614,12 @@ async function runOne(name, browser, { list, reportDir, runId }) {
     process.removeListener("SIGINT", onSignal);
     process.removeListener("SIGTERM", onSignal);
     if (receipt.generalRuntimeProof) {
-      try { verifyGeneralRuntime(allocation, receipt.generalRuntimeProof); }
-      catch (e) { receipt.status = 'FAILED'; receipt.sourceError = e.message; }
+      try {
+        verifyGeneralRuntime(allocation, receipt.generalRuntimeProof);
+      } catch (e) {
+        receipt.status = "FAILED";
+        receipt.sourceError = e.message;
+      }
     }
     if (receipt.builtWebDigest) {
       try {
@@ -465,9 +648,9 @@ async function runOne(name, browser, { list, reportDir, runId }) {
     fs.mkdirSync(bundle);
     if (receipt.generalRuntimeProof) {
       for (const relative of Object.keys(receipt.generalRuntimeProof.files)) {
-        const output = path.join(bundle, 'general-runtime-build', relative);
-        fs.mkdirSync(path.dirname(output), {recursive:true});
-        fs.copyFileSync(path.join(allocation,relative), output);
+        const output = path.join(bundle, "general-runtime-build", relative);
+        fs.mkdirSync(path.dirname(output), { recursive: true });
+        fs.copyFileSync(path.join(allocation, relative), output);
       }
     }
     for (const entry of fs.readdirSync(allocation, { withFileTypes: true })) {
@@ -483,7 +666,9 @@ async function runOne(name, browser, { list, reportDir, runId }) {
         );
       if (
         entry.isDirectory() &&
-        ["artifacts", "playwright-output"].includes(entry.name)
+        ["artifacts", "playwright-output", "studio-segments"].includes(
+          entry.name,
+        )
       )
         fs.cpSync(
           path.join(allocation, entry.name),

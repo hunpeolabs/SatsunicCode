@@ -1,6 +1,6 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
-const GENERAL_LANES = ['general', 'general-account', 'general-builder', 'general-workspace', 'general-studio'];
+const GENERAL_LANES = ['general', 'general-learning', 'general-account', 'general-builder', 'general-workspace', 'general-studio'];
 function snapshotGeneralRuntime(repo, allocation, config) {
   if (!Array.isArray(config.functions) || config.functions.length !== 1 || config.functions[0].source !== 'functions')
     throw Error('GENERAL_FUNCTION_SOURCE_CONTRACT_CHANGED');

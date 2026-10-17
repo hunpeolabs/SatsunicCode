@@ -43,8 +43,8 @@ const makePacket = (
   seal = outputs,
   source = inputs,
 ) => packet(manifest, ctx, id, digest, seal, source);
-test("complete explicit engine matrix contains exactly37 unique required pairs", () => {
-  assert.equal(pairs().length, 37);
+test("complete explicit engine matrix contains exactly38 unique required pairs", () => {
+  assert.equal(pairs().length, 38);
   assert.equal(
     pairs().filter((x) => x.lane === "native-observers")[0].browser,
     "chromium",
@@ -124,7 +124,7 @@ const artifacts = () =>
     workflow_run: { id: 123, head_sha: c.sha },
   }));
 test("artifact index rejects missing duplicate expired wrong-run and wrong-SHA pairs", () => {
-  assert.equal(validateArtifactIndex(artifacts(), c).length, 37);
+  assert.equal(validateArtifactIndex(artifacts(), c).length, 38);
   const variants = [
     artifacts().slice(1),
     [...artifacts(), artifacts()[0]],
@@ -138,6 +138,14 @@ test("artifact index rejects missing duplicate expired wrong-run and wrong-SHA p
   ];
   for (const rows of variants)
     assert.throws(() => validateArtifactIndex(rows, c));
+});
+test("learning lane artifact is required and cannot be substituted by a general result", () => {
+  const name = artifactName(c, "general-learning", "chromium");
+  const rows = artifacts().filter((row) => row.name !== name);
+  assert.equal(rows.length, 37);
+  assert.throws(() => validateArtifactIndex(rows, c));
+  const general = artifacts().find((row) => row.name === artifactName(c, "general", "chromium"));
+  assert.throws(() => validateArtifactIndex([...rows, general], c));
 });
 test("pair provenance rejects stale run key missing and extra pair records", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ci-pair-test-")),
@@ -173,7 +181,7 @@ test("PR build merge SHA and API source head SHA are independently bound", () =>
     ...x,
     workflow_run: { ...x.workflow_run, head_sha: pr.headSha },
   }));
-  assert.equal(validateArtifactIndex(rows, pr).length, 37);
+  assert.equal(validateArtifactIndex(rows, pr).length, 38);
   assert.throws(() => validateArtifactIndex(artifacts(), pr));
   assert.throws(() =>
     context({

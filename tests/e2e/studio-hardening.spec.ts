@@ -51,9 +51,13 @@ async function signIn(page: Page) {
     await page.getByRole("button", { name: "VI", exact: true }).click();
 }
 async function studioNavigation(page: Page) {
-  const menu = page.getByRole("button", { name: /^(Mở menu Studio|Open Studio menu)$/ });
+  const menu = page.getByRole("button", {
+    name: /^(Mở menu Studio|Open Studio menu)$/,
+  });
   if (await menu.isVisible()) {
-    const dialog = page.getByRole("dialog", { name: /^(Menu Studio|Studio menu)$/ });
+    const dialog = page.getByRole("dialog", {
+      name: /^(Menu Studio|Studio menu)$/,
+    });
     if (!(await dialog.isVisible())) await menu.click();
     await expect(dialog).toBeVisible();
     return dialog.getByRole("navigation");
@@ -65,11 +69,17 @@ async function navVisible(page: Page) {
   await expect(nav).toBeVisible();
   const active = nav.locator('[aria-current="page"]');
   await expect(active).toBeVisible();
-  await expect.poll(() => active.evaluate((a) => {
-    const ar = a.getBoundingClientRect();
-    return { visible: ar.left >= 0 && ar.right <= innerWidth,
-      overflow: document.documentElement.scrollWidth > innerWidth };
-  })).toEqual({ visible: true, overflow: false });
+  await expect
+    .poll(() =>
+      active.evaluate((a) => {
+        const ar = a.getBoundingClientRect();
+        return {
+          visible: ar.left >= 0 && ar.right <= innerWidth,
+          overflow: document.documentElement.scrollWidth > innerWidth,
+        };
+      }),
+    )
+    .toEqual({ visible: true, overflow: false });
 }
 async function navigateStudio(page: Page, name: string) {
   const nav = await studioNavigation(page);
@@ -230,6 +240,28 @@ test("mobile deep link, breakpoint, all destinations, keyboard and semantic tabl
   page,
   browserName,
 }) => {
+  const canvasReady = async (name: string) => {
+    const canvas = page.locator(".studio-canvas");
+    // Require loaded content, not just a heading or an absent loading indicator.
+    const readyContent: Record<string, string> = {
+      "Tổng quan": ".studio-metrics",
+      "Biên tập DSA": 'input[type="file"]',
+      "AI Builder": ".studio-curriculum",
+      "Trang chủ": ".studio-site-fields",
+      "Nhật ký & vận hành": ".studio-data-grid, .studio-table-wrap",
+    };
+    await expect(
+      canvas.locator(readyContent[name] ?? ".studio-table-wrap").first(),
+    ).toBeVisible();
+    await expect(canvas.locator(".loading-state")).toHaveCount(0);
+    await expect(
+      canvas.getByRole("status").filter({
+        hasText: /Đang tải|Đang mở|Đang cập nhật|Loading|Opening|Updating/,
+      }),
+    ).toHaveCount(0);
+    await expect(canvas.getByRole("alert")).toHaveCount(0);
+  };
+  await canvasReady("Tổng quan");
   // macOS WebKit uses Option-Tab to include buttons in keyboard navigation.
   const optionTab = browserName === "webkit" && process.platform === "darwin";
   await page.setViewportSize({ width: 390, height: 844 });
@@ -237,6 +269,7 @@ test("mobile deep link, breakpoint, all destinations, keyboard and semantic tabl
   await expect(
     page.getByRole("heading", { name: "Nhật ký & vận hành", exact: true }),
   ).toBeVisible();
+  await canvasReady("Nhật ký & vận hành");
   await navVisible(page);
   await page.getByRole("dialog").press("Escape");
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -246,23 +279,36 @@ test("mobile deep link, breakpoint, all destinations, keyboard and semantic tabl
   for (const name of navItems) {
     await navigateStudio(page, name);
     await expect(page.getByRole("dialog")).not.toBeVisible();
+    await canvasReady(name);
     await navVisible(page);
-    await expect((await studioNavigation(page)).getByRole("button", { name, exact: true }))
-      .toHaveAttribute("aria-current", "page");
+    await expect(
+      (await studioNavigation(page)).getByRole("button", { name, exact: true }),
+    ).toHaveAttribute("aria-current", "page");
   }
   // The mobile menu is a modal: Escape restores focus to its trigger.
   await page.getByRole("dialog").press("Escape");
-  const menu = page.getByRole("button", { name: "Mở menu Studio", exact: true });
+  const menu = page.getByRole("button", {
+    name: "Mở menu Studio",
+    exact: true,
+  });
   await expect(menu).toBeFocused();
   await menu.press("Enter");
-  await expect(page.getByRole("textbox", { name: "Tìm mục quản lý", exact: true })).toBeFocused();
+  await expect(
+    page.getByRole("textbox", { name: "Tìm mục quản lý", exact: true }),
+  ).toBeFocused();
   await page.getByRole("dialog").press("Escape");
   await menu.press(optionTab ? "Alt+Tab" : "Tab");
-  await expect(page.getByRole("button", { name: "Đi đến một mục", exact: true })).toBeFocused();
+  await expect(
+    page.getByRole("button", { name: "Đi đến một mục", exact: true }),
+  ).toBeFocused();
   await page.keyboard.press(optionTab ? "Alt+Tab" : "Tab");
-  await expect(page.getByRole("button", { name: "EN", exact: true })).toBeFocused();
+  await expect(
+    page.getByRole("button", { name: "EN", exact: true }),
+  ).toBeFocused();
   await page.keyboard.press(optionTab ? "Alt+Shift+Tab" : "Shift+Tab");
-  await expect(page.getByRole("button", { name: "Đi đến một mục", exact: true })).toBeFocused();
+  await expect(
+    page.getByRole("button", { name: "Đi đến một mục", exact: true }),
+  ).toBeFocused();
   await page.getByRole("button", { name: "Nhật ký", exact: true }).click();
   await expect(page.getByRole("columnheader").first()).toBeAttached();
   await page.screenshot({
@@ -270,9 +316,7 @@ test("mobile deep link, breakpoint, all destinations, keyboard and semantic tabl
     fullPage: false,
   });
 });
-test("axe WCAG AA on Studio modules and learner readers, VI/EN light/dark", async ({
-  page,
-}) => {
+test("axe WCAG AA on Studio modules, VI/EN light/dark", async ({ page }) => {
   const violations: unknown[] = [];
   for (const variant of [
     { width: 1280, lang: "vi", dark: false },
@@ -282,10 +326,14 @@ test("axe WCAG AA on Studio modules and learner readers, VI/EN light/dark", asyn
     await page.setViewportSize({ width: variant.width, height: 900 });
     await page.goto("/studio?view=overview");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    const language = page.locator(".studio-topbar").getByRole("button", { name: /^(EN|VI)$/ });
+    const language = page
+      .locator(".studio-topbar")
+      .getByRole("button", { name: /^(EN|VI)$/ });
     if ((await language.innerText()) !== (variant.lang === "vi" ? "EN" : "VI"))
       await language.click();
-    const theme = page.locator(".studio-topbar").getByRole("button", { name: /^(Tối|Dark|Sáng|Light)$/ });
+    const theme = page
+      .locator(".studio-topbar")
+      .getByRole("button", { name: /^(Tối|Dark|Sáng|Light)$/ });
     if (
       (await theme.innerText()) === (variant.lang === "vi" ? "Tối" : "Dark") &&
       variant.dark
@@ -314,8 +362,9 @@ test("axe WCAG AA on Studio modules and learner readers, VI/EN light/dark", asyn
     ] as const) {
       await navigateStudio(page, variant.lang === "vi" ? vi : en);
       await expect(page).toHaveURL(new RegExp(`[?&]view=${view}(?:&|$)`));
-      await expect(page.locator(".studio-sidebar nav button[aria-current=page]"))
-        .toHaveText(variant.lang === "vi" ? vi : en);
+      await expect(
+        page.locator(".studio-sidebar nav button[aria-current=page]"),
+      ).toHaveText(variant.lang === "vi" ? vi : en);
       await expect(page.locator(".studio-canvas")).toBeVisible();
       await expect(
         page
@@ -344,6 +393,28 @@ test("axe WCAG AA on Studio modules and learner readers, VI/EN light/dark", asyn
         });
     }
   }
+  await test.info().attach("axe-findings", {
+    body: JSON.stringify(violations, null, 2),
+    contentType: "application/json",
+  });
+  expect(violations).toEqual([]);
+});
+test("axe WCAG AA on published project and roadmap readers, EN dark at390px", async ({
+  page,
+}) => {
+  const violations: unknown[] = [];
+  // The original composite test reached readers after the390px/EN/dark variant.
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page
+    .locator(".studio-topbar")
+    .getByRole("button", { name: "EN", exact: true })
+    .click();
+  const theme = page
+    .locator(".studio-topbar")
+    .getByRole("button", { name: /^(Dark|Light)$/ });
+  if ((await theme.innerText()) === "Dark") await theme.click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "dark");
   for (const p of [project, roadmap]) {
     await page.goto(`/published/${p.id}--1`);
     await expect(
@@ -390,13 +461,21 @@ test("project language change protects canceled draft and permits explicit disca
   await checkbox.check();
   accept = false;
   const currentUrl = page.url();
-  await page.getByRole("link", { name: "Roadmaps", exact: true }).first().click();
+  await page
+    .getByRole("link", { name: "Roadmaps", exact: true })
+    .first()
+    .click();
   await expect(page).toHaveURL(currentUrl);
   await expect(checkbox).toBeChecked();
-  await expect.poll(() => dialogs.at(-1)).toBe("Your edits have not been saved. Leave this page?");
+  await expect
+    .poll(() => dialogs.at(-1))
+    .toBe("Your edits have not been saved. Leave this page?");
   expect(dialogs).toHaveLength(3);
   accept = true;
-  await page.getByRole("link", { name: "Roadmaps", exact: true }).first().click();
+  await page
+    .getByRole("link", { name: "Roadmaps", exact: true })
+    .first()
+    .click();
   await expect(page).toHaveURL(/\/roadmaps(?:\?|$)/);
   await expect.poll(() => dialogs.length).toBe(4);
 });
@@ -412,7 +491,9 @@ test("project offline before write then retry keeps exact intent and one durable
   await page.getByRole("button", { name: "Lưu tiến độ", exact: true }).click();
   await expect(page.getByRole("alert")).toContainText("Đang mất kết nối");
   await expect(checkbox).toBeEnabled();
-  await expect(page.getByRole("button", { name: "Kiểm tra lại", exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Kiểm tra lại", exact: true }),
+  ).toHaveCount(0);
   await expect(checkbox).toBeChecked();
   expect((await work()).revision).toBe(before.revision);
   await context.setOffline(false);
@@ -1393,7 +1474,11 @@ async function seedIdentityWork(
       },
     });
 }
-async function openIdentity(page: Page, p: StudioPublication, locale: "vi" | "en" = "vi") {
+async function openIdentity(
+  page: Page,
+  p: StudioPublication,
+  locale: "vi" | "en" = "vi",
+) {
   await page.goto(`/published/${p.id}--1?lang=${locale}`);
   await expect(
     page.getByRole("heading", { name: p.input.title, exact: true }),
