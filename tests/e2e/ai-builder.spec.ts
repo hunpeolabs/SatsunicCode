@@ -534,10 +534,32 @@ test("deep links, history, tab keyboard, clipboard failure, offline and text exp
       .locator(".ab-dialog")
       .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
   ).toBe(true);
+  const geometry = await page.locator(".ab-dialog").evaluate((dialog) => {
+    const header = dialog.querySelector<HTMLElement>(".ab-dialog-head")!;
+    const title = dialog.querySelector<HTMLElement>("#ab-stage-title")!;
+    const close = dialog.querySelector<HTMLElement>(".ab-close")!;
+    const panel = dialog.getBoundingClientRect();
+    const button = close.getBoundingClientRect();
+    return {
+      headerFits: header.scrollWidth <= header.clientWidth + 1,
+      titleFits: title.scrollWidth <= title.clientWidth + 1,
+      closeInside: button.left >= panel.left && button.right <= panel.right + 1,
+      closeWidth: button.width,
+      closeHeight: button.height,
+    };
+  });
+  expect(geometry.headerFits).toBe(true);
+  expect(geometry.titleFits).toBe(true);
+  expect(geometry.closeInside).toBe(true);
+  expect(geometry.closeWidth).toBeGreaterThanOrEqual(44);
+  expect(geometry.closeHeight).toBeGreaterThanOrEqual(44);
   await page.screenshot({
     path: `${out}/text-expansion-320.png`,
     fullPage: true,
   });
+  await page.getByRole("button", { name: "Close stage", exact: true }).click();
+  await expect(page.locator(".ab-dialog")).not.toBeVisible();
+  expect(new URL(page.url()).searchParams.has("stage")).toBe(false);
 });
 test("map zoom, pan, keyboard and filter preserve the return context", async ({
   page,

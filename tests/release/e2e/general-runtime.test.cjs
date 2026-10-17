@@ -6,7 +6,47 @@ const {inventory, validateInventory} = require('./inventory.cjs');
 const {portsFor} = require('./run-lane.cjs');
 test('general groups keep every existing spec on Chromium and own the same isolated ports', () => {
   validateInventory();
-  assert.equal(GENERAL_LANES.flatMap(n=>inventory.lanes[n].specs).length,27);
+  const allSpecs = GENERAL_LANES.flatMap((n) => inventory.lanes[n].specs);
+  assert.equal(new Set(allSpecs).size, allSpecs.length);
+  assert.deepEqual([...allSpecs].sort(), [
+    "account-settings-refresh.spec.ts",
+    "account-v10.spec.ts",
+    "ai-builder-v3.spec.ts",
+    "ai-builder.spec.ts",
+    "analytics.spec.ts",
+    "assistant-adaptation.spec.ts",
+    "assistant-routes.spec.ts",
+    "community.spec.ts",
+    "dsa-hardening.spec.ts",
+    "dsa-selector.spec.ts",
+    "feedcode-brand.spec.ts",
+    "google-one-tap-configured.spec.ts",
+    "graph-gestures.spec.ts",
+    "learning.spec.ts",
+    "loading-region.spec.ts",
+    "mobile-navigation.spec.ts",
+    "page-transition.spec.ts",
+    "profile.spec.ts",
+    "progress.spec.ts",
+    "recaptcha.spec.ts",
+    "shared-layout.spec.ts",
+    "sidebar-outside.spec.ts",
+    "studio-hardening.spec.ts",
+    "toast-parity.spec.ts",
+    "workspace-controls.spec.ts",
+    "workspace-session.spec.ts",
+    "workspace.spec.ts",
+  ]);
+  for (const spec of ["community.spec.ts", "feedcode-brand.spec.ts"])
+    assert.deepEqual(
+      GENERAL_LANES.filter((n) => inventory.lanes[n].specs.includes(spec)),
+      ["general-workspace"],
+    );
+  for (const spec of ["recaptcha.spec.ts", "shared-layout.spec.ts"])
+    assert.deepEqual(
+      GENERAL_LANES.filter((n) => inventory.lanes[n].specs.includes(spec)),
+      ["general"],
+    );
   for(const name of GENERAL_LANES) {
     assert.deepEqual(inventory.lanes[name].browsers,['chromium']);
     assert.deepEqual(portsFor(name),portsFor('general'));

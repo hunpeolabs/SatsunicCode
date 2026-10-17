@@ -237,6 +237,10 @@
   border-bottom: 1px solid var(--line);
   flex-shrink: 0;
 }
+.ab-dialog-head > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .ab-dialog-head h2 {
   font-size: 27px;
   letter-spacing: -0.03em;

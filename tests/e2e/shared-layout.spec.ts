@@ -1,5 +1,5 @@
 import { repoViteRoot } from "./fixtures/repo-paths";
-import { test, expect } from "@playwright/test";
+import { test, expect, type Route } from "@playwright/test";
 test("shared chrome on public pages, excluded on code workspace and Studio; roadmap copy removed", async ({
   page,
 }) => {
@@ -173,4 +173,153 @@ test("account routes preserve workspace drafts, shared counts and separate Studi
   await expect(
     page.locator('meta[name="robots"][content="noindex, nofollow"]'),
   ).toHaveCount(1);
+});
+
+test("late legacy progress is ignored after timeout; one native Retry restores the durable resume", async ({
+  page,
+}) => {
+  test.setTimeout(75000);
+  await page.addInitScript(() => {
+    localStorage.setItem("satsuniccode.locale", "en");
+    localStorage.setItem("satsuniccode.theme", "light");
+    localStorage.setItem("satsuniccode.editor", "textarea");
+  });
+  await page.goto("/account");
+  await page.evaluate(async (repoRoot) => {
+    const fixture = await import(
+      /* @vite-ignore */ String(
+        repoRoot + "/tests/e2e/fixtures/emulator-identity.ts",
+      )
+    );
+    await fixture.createSyntheticIdentity(
+      `pp-recovery-${Date.now()}@example.test`,
+    );
+  }, repoViteRoot);
+  await expect(
+    page.getByRole("button", { name: "Edit profile", exact: true }),
+  ).toBeVisible();
+  await page.goto("/practice/contains-duplicate");
+  const source = page.getByRole("textbox", {
+    name: "Your source code",
+    exact: true,
+  });
+  await source.fill("# durable draft survives a read timeout");
+  await page
+    .getByLabel("Self-reported progress · Contains Duplicate", { exact: true })
+    .selectOption("PRACTICED");
+  await expect(
+    page.getByLabel("Self-reported progress · Contains Duplicate", {
+      exact: true,
+    }),
+  ).toHaveValue("PRACTICED");
+
+  const endpoint =
+    "http://127.0.0.1:5001/demo-satsuniccode/us-central1/getLearningProgress";
+  let releaseInitial!: () => void;
+  const initialGate = new Promise<void>((resolve) => {
+    releaseInitial = resolve;
+  });
+  let delayInitial = true;
+  let readCount = 0;
+  const initialDeliveries: Promise<void>[] = [];
+  const browserCompletions: Promise<unknown>[] = [];
+  const onResponse = (response: import("@playwright/test").Response) => {
+    if (response.url() === endpoint && response.request().method() === "POST")
+      browserCompletions.push(response.finished());
+  };
+  const handler = async (route: Route) => {
+    if (route.request().method() !== "POST") return route.continue();
+    readCount++;
+    if (!delayInitial) return route.continue();
+    // Hold every initial read, including duplicate mounts. Forward real bytes;
+    // the application's unchanged 15-second deadline drives the fault.
+    const delivery = (async () => {
+      const response = await route.fetch();
+      expect(response.ok()).toBeTruthy();
+      expect((await response.json()).result.resume).toBe(
+        "/practice/contains-duplicate",
+      );
+      await initialGate;
+      await route.fulfill({ response });
+    })();
+    initialDeliveries.push(delivery);
+    await delivery;
+  };
+  page.on("response", onResponse);
+  await page.route(endpoint, handler);
+  try {
+    await page.goto("/progress");
+    await expect(page.locator(".learner-overview").first()).toContainText(
+      "1 / 150",
+    );
+    const timeoutNotice = page
+      .locator(".learner-grid > .learner-stack")
+      .first()
+      .getByRole("alert")
+      .filter({
+        hasText: "Loading is taking longer than expected. You can try again.",
+      });
+    await expect(timeoutNotice).toHaveCount(1);
+    await expect(
+      timeoutNotice.getByText(
+        "Loading is taking longer than expected. You can try again.",
+        { exact: true },
+      ),
+    ).toBeVisible();
+    const retry = timeoutNotice.getByRole("button", {
+      name: "Retry",
+      exact: true,
+    });
+    await expect(retry).toBeEnabled();
+    expect(initialDeliveries.length).toBeGreaterThan(0);
+
+    delayInitial = false;
+    releaseInitial();
+    await Promise.all(initialDeliveries);
+    await expect
+      .poll(() => browserCompletions.length)
+      .toBe(initialDeliveries.length);
+    await Promise.all(browserCompletions);
+    // Let React commit after the late network completions; no timed sleep.
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    );
+    await expect(timeoutNotice).toBeVisible();
+    await expect(page.locator(".learner-resume")).not.toContainText(
+      "Contains Duplicate",
+    );
+
+    const beforeRetry = readCount;
+    const nextRead = page.waitForResponse(
+      (response) =>
+        response.url() === endpoint && response.request().method() === "POST",
+    );
+    await retry.click();
+    const recovered = await nextRead;
+    await recovered.finished();
+    expect(recovered.ok()).toBeTruthy();
+    expect((await recovered.json()).result.resume).toBe(
+      "/practice/contains-duplicate",
+    );
+    await expect(timeoutNotice).toHaveCount(0);
+    await expect(page.locator(".learner-resume")).toContainText(
+      "Contains Duplicate",
+    );
+    expect(readCount).toBe(beforeRetry + 1);
+    await page.goto("/practice/contains-duplicate");
+    await expect(source).toHaveValue("# durable draft survives a read timeout");
+    await page.goto("/practice/peak-requests");
+    await expect(source).not.toHaveValue(
+      "# durable draft survives a read timeout",
+    );
+  } finally {
+    delayInitial = false;
+    releaseInitial();
+    await Promise.allSettled(initialDeliveries);
+    await page.unroute(endpoint, handler);
+    page.off("response", onResponse);
+  }
 });

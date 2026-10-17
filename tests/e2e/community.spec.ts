@@ -344,7 +344,13 @@ test("community real UI → company suggestion → moderation → review → com
   await d.getByLabel("Website · Optional").fill("https://example.test");
   await captureStep(page, "company", "details");
   const websiteField = d.getByLabel("Website · Optional");
-  await websiteField.focus();
+  // captureStep resets scrolling while Website may still own focus. Exercise
+  // a new keyboard focus transition so the form's focus-reveal handler runs.
+  const phoneField = d.getByLabel("Business phone");
+  await phoneField.focus();
+  await expect(phoneField).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(websiteField).toBeFocused();
   await expect(websiteField).toBeInViewport();
   await expect
     .poll(async () => {
