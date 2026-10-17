@@ -2,6 +2,10 @@ import test from "node:test";
 import strict from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { parse } from "yaml";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const { GENERAL_LANES } = require("./e2e/general-runtime.cjs");
+const { inventory } = require("./e2e/inventory.cjs");
 import { keys } from "../../scripts/production-config.mjs";
 import { buildManifest, pairs } from "../../scripts/release/e2e-ci.mjs";
 
@@ -96,18 +100,32 @@ test("Java setup covers emulator pairs while browser-only pairs keep all engines
     "published-sdk", "real-app", "studio-publishing", "projects-data",
   ]);
   const needsJava = ({ lane }) => lane.startsWith("general") || lanes.includes(lane);
-  strict.equal(pairs().filter(needsJava).length, 17);
-  strict.equal(pairs().filter((pair) => !needsJava(pair)).length, 20);
+  const expectedEmulatorLanes = [...GENERAL_LANES, ...lanes].sort();
+  const expectedEmulatorPairs = expectedEmulatorLanes.flatMap(lane =>
+    inventory.lanes[lane].browsers.map(browser => ({lane, browser})),
+  );
+  const key = ({lane, browser}) => `${lane}/${browser}`;
+  const emulatorPairs = pairs().filter(needsJava), browserPairs = pairs().filter(pair => !needsJava(pair));
+  strict.deepEqual(emulatorPairs.map(key).sort(), expectedEmulatorPairs.map(key).sort());
+  strict.deepEqual([...new Set(emulatorPairs.map(pair => pair.lane))].sort(), expectedEmulatorLanes);
+  const declaredPairs = Object.entries(inventory.lanes).flatMap(([lane, value]) => value.browsers.map(browser => ({lane, browser})));
+  strict.deepEqual([...emulatorPairs, ...browserPairs].map(key).sort(), declaredPairs.map(key).sort());
+  strict.equal(new Set([...emulatorPairs, ...browserPairs].map(key)).size, declaredPairs.length);
+  strict.deepEqual(browserPairs.map(key).sort(), declaredPairs.filter(pair => !expectedEmulatorLanes.includes(pair.lane)).map(key).sort());
   const rulesJava = workflow.jobs.verify.steps.find((step) =>
     step.uses?.startsWith("actions/setup-java@"),
   );
   strict.ok(rulesJava);
   strict.equal(rulesJava.if, undefined);
 });
-test("actions use immutable SHA pins and checkout cannot leave write credentials", () => {
+test("actions use immutable SHA pins and checkout cannot leave write credentials", async () => {
+  const local = parse(await readFile(new URL("../../.github/actions/successor-step/action.yml", import.meta.url), "utf8"));
+  for (const step of local.runs.steps)
+    if (step.uses) strict.match(step.uses, /^[\w/-]+@[a-f0-9]{40}$/);
   for (const job of Object.values(workflow.jobs))
     for (const step of job.steps) {
-      if (step.uses) strict.match(step.uses, /^[\w/-]+@[a-f0-9]{40}$/);
+      if (step.uses && step.uses !== "./.github/actions/successor-step")
+        strict.match(step.uses, /^[\w/-]+@[a-f0-9]{40}$/);
       if (step.uses?.startsWith("actions/checkout@"))
         strict.equal(step.with["persist-credentials"], false);
     }

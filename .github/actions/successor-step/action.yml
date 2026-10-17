@@ -1,0 +1,85 @@
+name: One confirmed successor operation
+description: Upload and confirm immutable WAL snapshots around one exact request or bounded staged upload group
+inputs:
+  index:
+    description: Exact planned operation index
+    required: true
+  mode:
+    description: Forward or rollback
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: arm
+      if: ${{ !cancelled() }}
+      shell: bash
+      env:
+        SUCCESSOR_STEP: ${{ inputs.index }}
+        SUCCESSOR_MODE: ${{ inputs.mode }}
+      run: node scripts/release/successor-cli.mjs arm
+    - id: armed
+      if: ${{ !cancelled() && steps.arm.outcome == 'success' && steps.arm.outputs.ready == 'true' }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: ${{ steps.arm.outputs.name }}
+        path: |
+          ${{ steps.arm.outputs.directory }}/checkpoint.json
+          ${{ steps.arm.outputs.directory }}/intent.json
+          ${{ steps.arm.outputs.directory }}/intent.signature.json
+        overwrite: false
+        if-no-files-found: error
+        retention-days: 30
+        compression-level: 0
+    - id: dispatch
+      if: ${{ !cancelled() && steps.armed.outcome == 'success' }}
+      shell: bash
+      env:
+        SUCCESSOR_STEP: ${{ inputs.index }}
+        SUCCESSOR_MODE: ${{ inputs.mode }}
+        SUCCESSOR_ARTIFACT_ID: ${{ steps.armed.outputs.artifact-id }}
+        SUCCESSOR_ARTIFACT_DIGEST: ${{ steps.armed.outputs.artifact-digest }}
+      run: node scripts/release/successor-cli.mjs dispatch
+    - id: returned
+      if: ${{ !cancelled() && steps.dispatch.outcome == 'success' && steps.dispatch.outputs.group == 'false' }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: ${{ steps.dispatch.outputs.name }}
+        path: |
+          ${{ steps.dispatch.outputs.directory }}/checkpoint.json
+          ${{ steps.dispatch.outputs.directory }}/intent.json
+          ${{ steps.dispatch.outputs.directory }}/intent.signature.json
+        overwrite: false
+        if-no-files-found: error
+        retention-days: 30
+        compression-level: 0
+    - id: verify
+      if: ${{ !cancelled() && steps.returned.outcome == 'success' }}
+      shell: bash
+      env:
+        SUCCESSOR_STEP: ${{ inputs.index }}
+        SUCCESSOR_MODE: ${{ inputs.mode }}
+        SUCCESSOR_ARTIFACT_ID: ${{ steps.returned.outputs.artifact-id }}
+        SUCCESSOR_ARTIFACT_DIGEST: ${{ steps.returned.outputs.artifact-digest }}
+      run: node scripts/release/successor-cli.mjs verify
+    - id: verified
+      if: ${{ !cancelled() && ((steps.dispatch.outcome == 'success' && steps.dispatch.outputs.group == 'true') || steps.verify.outcome == 'success') }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: ${{ steps.verify.outputs.name || steps.dispatch.outputs.name }}
+        path: |
+          ${{ steps.verify.outputs.directory || steps.dispatch.outputs.directory }}/checkpoint.json
+          ${{ steps.verify.outputs.directory || steps.dispatch.outputs.directory }}/intent.json
+          ${{ steps.verify.outputs.directory || steps.dispatch.outputs.directory }}/intent.signature.json
+        overwrite: false
+        if-no-files-found: error
+        retention-days: 30
+        compression-level: 0
+    - id: seal
+      if: ${{ !cancelled() && steps.verified.outcome == 'success' }}
+      shell: bash
+      env:
+        SUCCESSOR_STEP: ${{ inputs.index }}
+        SUCCESSOR_MODE: ${{ inputs.mode }}
+        SUCCESSOR_ARTIFACT_ID: ${{ steps.verified.outputs.artifact-id }}
+        SUCCESSOR_ARTIFACT_DIGEST: ${{ steps.verified.outputs.artifact-digest }}
+      run: node scripts/release/successor-cli.mjs seal

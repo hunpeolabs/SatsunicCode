@@ -11,6 +11,9 @@ const SUBJECTS = new Set([
   "postdeploy-assessment.json",
   "component-intent.json",
   "public-app-intent.json",
+  "successor-intent.json",
+  "successor-acceptance.json",
+  "successor-observation.json",
 ]);
 const MESSAGE_KEYS = [
   "schemaVersion",

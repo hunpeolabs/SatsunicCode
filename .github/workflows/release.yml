@@ -9,8 +9,23 @@ on:
       stage:
         description: Preparation, approved closed-bootstrap proof, or exact bootstrap deployment
         type: choice
-        options: [prepare, qualify-bootstrap, deploy-bootstrap, reconcile-registry, verify-components, finish-components, verify-public-release, release-public-app]
+        options:
+          [
+            prepare,
+            qualify-bootstrap,
+            deploy-bootstrap,
+            reconcile-registry,
+            verify-components,
+            finish-components,
+            verify-public-release,
+            release-public-app,
+            release-reviewed-successor,
+            recover-reviewed-successor,
+          ]
         default: prepare
+      successor_reference:
+        description: Exact producer reference JSON for successor release, or original run/attempt/intent hash for read-only recovery
+        type: string
       defer_e2e:
         description: Defer browser E2E only for the externally pinned human-approved candidate
         type: boolean
@@ -46,7 +61,7 @@ env:
 
 jobs:
   policy:
-    if: github.event_name != 'workflow_dispatch' || (inputs.stage != 'reconcile-registry' && inputs.stage != 'verify-components' && inputs.stage != 'finish-components' && inputs.stage != 'verify-public-release')
+    if: github.event_name != 'workflow_dispatch' || (inputs.stage != 'reconcile-registry' && inputs.stage != 'verify-components' && inputs.stage != 'finish-components' && inputs.stage != 'verify-public-release' && inputs.stage != 'release-reviewed-successor' && inputs.stage != 'recover-reviewed-successor')
     name: Validate release lifecycle policy
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -74,7 +89,7 @@ jobs:
         run: node scripts/release/e2e-deferral.mjs
 
   verify:
-    if: github.event_name != 'workflow_dispatch' || (inputs.stage != 'reconcile-registry' && inputs.stage != 'verify-components' && inputs.stage != 'finish-components' && inputs.stage != 'verify-public-release')
+    if: github.event_name != 'workflow_dispatch' || (inputs.stage != 'reconcile-registry' && inputs.stage != 'verify-components' && inputs.stage != 'finish-components' && inputs.stage != 'verify-public-release' && inputs.stage != 'release-reviewed-successor' && inputs.stage != 'recover-reviewed-successor')
     name: Required quality checks
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -558,7 +573,7 @@ jobs:
   reconcile:
     if: github.event_name == 'workflow_dispatch' && inputs.stage == 'reconcile-registry' && github.repository == 'phamhungptithcm/SatsunicCode' && github.ref == 'refs/heads/main'
     concurrency:
-      group: feedcode-registry-reconciliation
+      group: satsuniccode-production
       cancel-in-progress: false
     environment: production
     runs-on: ubuntu-24.04
@@ -572,7 +587,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: '22.22.2'
+          node-version: "22.22.2"
       - run: node scripts/release/vcr-reconcile.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -821,3 +836,171 @@ jobs:
           path: ${{ env.RELEASE_EVIDENCE_DIR }}
           if-no-files-found: ignore
           retention-days: 30
+
+  successor-admission:
+    name: Verify completed successor artifacts without OIDC
+    if: github.event_name == 'workflow_dispatch' && inputs.stage == 'release-reviewed-successor' && github.repository == 'phamhungptithcm/SatsunicCode' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      admission-hash: ${{ steps.admit.outputs.admission-hash }}
+      authority-hash: ${{ steps.admit.outputs.authority-hash }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      RELEASE_STAGE: release-reviewed-successor
+      SUCCESSOR_REFERENCE_JSON: ${{ inputs.successor_reference }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.22.2"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - id: admit
+        run: node scripts/release/successor-cli.mjs admit
+
+  reviewed-successor:
+    name: Release completed CI candidate with retained rollback
+    needs: [successor-admission]
+    if: needs.successor-admission.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.stage == 'release-reviewed-successor' && github.repository == 'phamhungptithcm/SatsunicCode' && github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    concurrency:
+      group: satsuniccode-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      SUCCESSOR_ADMISSION_RESULT: ${{ needs.successor-admission.result }}
+      SUCCESSOR_ADMISSION_HASH: ${{ needs.successor-admission.outputs.admission-hash }}
+      SUCCESSOR_AUTHORITY_HASH: ${{ needs.successor-admission.outputs.authority-hash }}
+      RELEASE_STAGE: release-reviewed-successor
+      SUCCESSOR_REFERENCE_JSON: ${{ inputs.successor_reference }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.22.2"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Verify completed exact producer and fresh main admin authority before credentials
+        run: node scripts/release/successor-cli.mjs admit
+      - run: npx --no-install playwright install --with-deps chromium
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          project_id: satsuniccode
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+      - name: Read complete baseline, retained rollback generation and actual checkpoint capacity
+        run: node scripts/release/successor-cli.mjs prepare
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          project_id: satsuniccode
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_RELEASE_SIGNER_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+      - run: node scripts/release/successor-cli.mjs sign
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          project_id: satsuniccode
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+      - run: node scripts/release/successor-cli.mjs init
+      - name: Create non-live Hosting version
+        uses: ./.github/actions/successor-step
+        with:
+          index: "0"
+          mode: forward
+      - name: Populate exact union map
+        uses: ./.github/actions/successor-step
+        with:
+          index: "1"
+          mode: forward
+      - name: Upload missing staged bytes
+        uses: ./.github/actions/successor-step
+        with:
+          index: "2"
+          mode: forward
+      - name: Finalize verified version
+        uses: ./.github/actions/successor-step
+        with:
+          index: "3"
+          mode: forward
+      - name: Release old and new asset union
+        uses: ./.github/actions/successor-step
+        with:
+          index: "4"
+          mode: forward
+      - name: Generate Function source upload
+        uses: ./.github/actions/successor-step
+        with:
+          index: "5"
+          mode: forward
+      - name: Upload exact Function source
+        uses: ./.github/actions/successor-step
+        with:
+          index: "6"
+          mode: forward
+      - name: Patch only publicDiscovery source
+        uses: ./.github/actions/successor-step
+        with:
+          index: "7"
+          mode: forward
+      - id: finish
+        run: node scripts/release/successor-cli.mjs finish
+      - id: smoke
+        name: Public EN/VI routes and anonymous denial; authenticated acceptance stays pending
+        run: node scripts/release/successor-cli.mjs smoke
+      - id: rollback-init
+        if: failure() && !cancelled() && steps.finish.outcome == 'success' && steps.smoke.outcome == 'failure'
+        run: node scripts/release/successor-cli.mjs rollback-init
+      - id: rollback-server
+        if: failure() && !cancelled() && steps.rollback-init.outcome == 'success'
+        uses: ./.github/actions/successor-step
+        with:
+          index: "0"
+          mode: rollback
+      - id: rollback-hosting
+        if: failure() && !cancelled() && steps.rollback-server.outcome == 'success'
+        uses: ./.github/actions/successor-step
+        with:
+          index: "1"
+          mode: rollback
+      - if: failure() && !cancelled() && steps.rollback-hosting.outcome == 'success'
+        run: node scripts/release/successor-cli.mjs finish
+
+  successor-recovery:
+    name: Read retained successor checkpoints without cloud credentials or writes
+    if: github.event_name == 'workflow_dispatch' && inputs.stage == 'recover-reviewed-successor' && github.repository == 'phamhungptithcm/SatsunicCode' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      RELEASE_STAGE: recover-reviewed-successor
+      SUCCESSOR_REFERENCE_JSON: ${{ inputs.successor_reference }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.22.2"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/release/successor-cli.mjs recover
