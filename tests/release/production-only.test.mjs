@@ -17,6 +17,7 @@ import { parse } from "yaml";
 import {
   loadPolicy,
   validatePolicy,
+  assertWorkflowSupport,
   policyDigest,
 } from "../../scripts/release/policy.mjs";
 import {
@@ -476,4 +477,28 @@ test("workflow has a nondeploying issuer and an explicit same-source bootstrap d
       /release\/(run|recover|publish)\.mjs/.test(step.run ?? ""),
     ),
   );
+});
+
+
+test("workflow rejects unsupported automatic activation before emitting deploy outputs", async () => {
+  strict.doesNotThrow(() => assertWorkflowSupport({ mode: "prepare" }));
+  strict.doesNotThrow(() => assertWorkflowSupport({ mode: "bootstrap" }));
+  const automatic = structuredClone(policy);
+  automatic.mode = "automatic";
+  automatic.baseline = automatic.bootstrap;
+  automatic.bootstrap = null;
+  automatic.qualification.credentialAccessApproved = true;
+  strict.doesNotThrow(() => validatePolicy(automatic));
+  const root = await mkdtemp(path.join(os.tmpdir(), "unsupported-automatic-"));
+  try {
+    await mkdir(path.join(root, "config"));
+    await saveJson(path.join(root, "config/release-policy.json"), automatic);
+    const output = path.join(root, "github-output");
+    await writeFile(output, "");
+    await strict.rejects(promisify(execFile)(process.execPath,
+      [new URL("../../scripts/release/policy.mjs", import.meta.url).pathname],
+      { cwd: root, env: { ...process.env, GITHUB_OUTPUT: output } }),
+      (error) => error.code === 1 && error.stderr.trim() === "POSTDEPLOY_ACQUISITION_NOT_CONFIGURED");
+    strict.equal(await readFile(output, "utf8"), "");
+  } finally { await rm(root, { recursive: true, force: true }); }
 });

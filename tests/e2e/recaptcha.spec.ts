@@ -1,12 +1,11 @@
+import { repoViteRoot } from "./fixtures/repo-paths";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { randomUUID } from "node:crypto";
 if (
   process.env.RECAPTCHA_S1_COMPONENT_TEST === "true" &&
   process.env.FIREBASE_AUTH_EMULATOR_HOST !==
-    (process.env.RECAPTCHA_S1_PRIVATE === "true"
-      ? "127.0.0.1:19082"
-      : "127.0.0.1:9099")
+    "127.0.0.1:9099"
 )
   throw new Error(
     "Named UI fixtures require explicit local Auth emulator; no production browser test.",
@@ -76,9 +75,22 @@ if (process.env.RECAPTCHA_S1_COMPONENT_TEST === "true") {
         await route.abort("blockedbyclient");
         return;
       }
+      if (url.pathname.endsWith("/src/security/recaptcha.ts")) {
+        // Only this browser fixture enables the real component's client config.
+        // Keep its implementation intact; the Google SDK and callable are intercepted.
+        const response = await route.fetch();
+        const body = await response.text();
+        const env = /^import\.meta\.env = [^\n]+;$/m;
+        if (!response.ok() || !env.test(body))
+          throw new Error("Expected Vite development environment injection");
+        await route.fulfill({ response, body: body.replace(env, (line) =>
+          line + '\nObject.assign(import.meta.env, { VITE_RECAPTCHA_ENABLED: "true", VITE_RECAPTCHA_SCORE_SITE_KEY: "local-fixture-score", VITE_RECAPTCHA_CHALLENGE_SITE_KEY: "local-fixture-policy" });'),
+        });
+        return;
+      }
       if (url.pathname.endsWith("/changeCommunity")) {
         const headers = {
-          "Access-Control-Allow-Origin": "http://127.0.0.1:4399",
+          "Access-Control-Allow-Origin": "http://127.0.0.1:5173",
           "Access-Control-Allow-Headers":
             "authorization,content-type,firebase-instance-id-token,x-firebase-appcheck",
           "Access-Control-Allow-Methods": "POST,OPTIONS",
@@ -174,7 +186,7 @@ if (process.env.RECAPTCHA_S1_COMPONENT_TEST === "true") {
       await route.continue();
     });
     await page.goto(
-      `/.ai/local/recaptcha-risk-v1/ui.html?fixtureEmail=${email}`,
+      `${repoViteRoot}/tests/e2e/fixtures/recaptcha/ui.html?fixtureEmail=${email}`,
     );
     await expect(
       page.getByRole("button", { name: "Open review", exact: true }),
@@ -183,12 +195,12 @@ if (process.env.RECAPTCHA_S1_COMPONENT_TEST === "true") {
   test.afterEach(async ({ page }) => {
     const email = emails.get(page);
     if (!email) return;
-    await page.evaluate(async (email) => {
+    await page.evaluate(async ({ email, repoViteRoot }) => {
       const fixture = await import(
-        /* @vite-ignore */ String("/.ai/local/recaptcha-risk-v1/ui-controls.ts")
+        /* @vite-ignore */ String(repoViteRoot + "/tests/e2e/fixtures/recaptcha/ui-controls.ts")
       );
       await fixture.removeFixture(email);
-    }, email);
+    }, { email, repoViteRoot });
   });
   test("S1-01 ordinary editing and preview load no Google; silent final send has no verification popup", async ({
     page,
@@ -488,12 +500,12 @@ if (process.env.RECAPTCHA_S1_COMPONENT_TEST === "true") {
       .include(".verification-card")
       .analyze();
     expect(audit.violations).toEqual([]);
-    const denied = await page.evaluate(async () => {
+    const denied = await page.evaluate(async (repoViteRoot) => {
       const fixture = await import(
-        /* @vite-ignore */ String("/.ai/local/recaptcha-risk-v1/ui-controls.ts")
+        /* @vite-ignore */ String(repoViteRoot + "/tests/e2e/fixtures/recaptcha/ui-controls.ts")
       );
       return fixture.checkProtectionDenied();
-    });
+    }, repoViteRoot);
     expect(Object.keys(denied)).toHaveLength(8);
     expect(
       Object.values(denied).every((code) => code === "permission-denied"),
@@ -568,12 +580,12 @@ if (process.env.RECAPTCHA_S1_COMPONENT_TEST === "true") {
     await host
       .getByRole("button", { name: "Verify and send", exact: true })
       .click();
-    await page.evaluate(async () => {
+    await page.evaluate(async (repoViteRoot) => {
       const control = await import(
-        /* @vite-ignore */ String("/.ai/local/recaptcha-risk-v1/ui-controls.ts")
+        /* @vite-ignore */ String(repoViteRoot + "/tests/e2e/fixtures/recaptcha/ui-controls.ts")
       );
       await control.logoutFixture();
-    });
+    }, repoViteRoot);
     await expect(host).toHaveCount(0);
     await page.evaluate(() => {
       (window as any).__recaptchaFixture.callbacks.at(-1).run();

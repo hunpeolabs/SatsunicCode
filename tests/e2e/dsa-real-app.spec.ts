@@ -99,39 +99,31 @@ test("actual app Firebase initialization and direct published URL refresh preser
   await writeFile(join(evidence,`${info.project.name}-result.json`),JSON.stringify({scope:"ACTUAL_MAIN_APP_FIREBASE_BROWSERROUTER_LOCAL_SYNTHETIC_BACKEND",configuration,createCount:creates.length,pageErrors:faults,publicSdkScripts,staffDenials,httpTimings,timingMeaning:'Local HTTP request duration; synthetic provider; real provider latency NOT_MEASURED',staffFixture:'ALWAYS_DENIED_CALLABLE_PROTOCOL',productionGoogleAppCheck:"NOT_RUN",sourceExecution:false},null,2)+"\n");
   expect(faults).toEqual([]);
 });
-test("roadmap discovers published DSA without restoring Practice navigation",async({page},info)=>{
+test("roadmap omits supplementary catalog without restoring Practice navigation",async({page},info)=>{
   const faults:string[]=[];
   page.on("pageerror",e=>faults.push(e.message));
   await page.addInitScript(()=>{localStorage.setItem("satsuniccode.editor","textarea");localStorage.setItem("satsuniccode.locale","en");});
   await page.goto(origin+"/roadmaps/dsa");
   const discovery=page.getByTestId("published-dsa-catalog");
   await expect(page.getByRole("heading",{name:"Published DSA problems",exact:true})).toHaveCount(0);
-  const entry=discovery.getByRole("link",{name:/Synthetic test/});
-  await expect(entry).toHaveAttribute("href","/published/api-en--1?lang=en");
-  expect((await new AxeBuilder({page}).include('[data-testid="published-dsa-catalog"]').withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
+  await expect(page.locator('.dsa-roadmap')).toBeVisible();
+  await expect(discovery).toHaveCount(0);
   const hrefs=await page.getByRole("link").evaluateAll(nodes=>nodes.map(node=>node.getAttribute("href")??""));
   expect(hrefs.filter(href=>/^\/practice(?:\/|\?|$)/.test(href))).toEqual([]);
-  await entry.focus();await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(origin+"/published/api-en--1?lang=en");
-  await expect(page.getByRole("textbox",{name:"Your source code",exact:true})).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole("textbox",{name:"Your source code",exact:true})).toBeVisible();
   expect(faults).toEqual([]);
   await page.screenshot({path:join(evidence,`${info.project.name}-roadmap-discovery.png`),fullPage:true});
 });
-test("actual roadmap discovery supports Vietnamese narrow expanded text",async({page},info)=>{
+test("Vietnamese narrow roadmap omits supplementary catalog with expanded text",async({page},info)=>{
   await page.setViewportSize({width:390,height:844});
   await page.addInitScript(()=>localStorage.setItem('satsuniccode.locale','vi'));
   await page.goto(origin+'/roadmaps/dsa?lang=vi');
   const section=page.getByTestId('published-dsa-catalog');
   await expect(page.getByRole('heading',{name:'Bài DSA đã xuất bản',exact:true})).toHaveCount(0);
-  await expect(section.getByRole('link',{name:/Kiểm thử giả lập/})).toHaveAttribute('href','/published/api-vi--1?lang=vi');
-  await page.addStyleTag({content:'[data-testid="published-dsa-catalog"]{font-size:200%}[data-testid="published-dsa-catalog"] button{font-size:inherit}'});
+  await expect(page.locator('.dsa-roadmap')).toBeVisible();
+  await expect(section).toHaveCount(0);
+  await page.addStyleTag({content:'.dsa-roadmap{font-size:200%}.dsa-roadmap button{font-size:inherit}'});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  const accessibility=await new AxeBuilder({page}).include('[data-testid="published-dsa-catalog"]').withTags(['wcag2a','wcag2aa']).analyze();
-  expect(accessibility.violations).toEqual([]);
   await page.screenshot({path:join(evidence,`${info.project.name}-discovery-vi-expanded.png`),fullPage:true});
-  await writeFile(join(evidence,`${info.project.name}-discovery-a11y.json`),JSON.stringify({scope:'ACTUAL_APP_DISCOVERY_VI_390PX_200_PERCENT',violations:accessibility.violations},null,2)+'\n');
 });
 test("public site config remains server-fresh and falls back for missing malformed or denied reads",async({page},info)=>{
   process.env.FIRESTORE_EMULATOR_HOST='127.0.0.1:28613';process.env.GOOGLE_APPLICATION_CREDENTIALS='/dev/null';

@@ -165,6 +165,18 @@ function storeFor(p:Packet){
 }
 describe('synthetic-only qualification join and immutable six-document transaction',()=>{
   it('prepares exact six documents with independent pins; no writes or activation',async()=>{const p=await syntheticPacket(),plan=await prepareSynthetic(p);expect(plan.documents).toHaveLength(6);expect(plan.documents.filter(d=>d.path.startsWith('executionQualifications/'))).toHaveLength(4);expect(plan.status).toBe('PREPARED_REQUIRES_AUTHORIZED_APPLY');expect(JSON.stringify(plan)).not.toContain('def solve');});
+  it.each(['exact-total','over-total','monthly-drift','reservation-drift'])('enforces approved all-in budget %s',async kind=>{
+    const p=await syntheticPacket();
+    const authority=p.dynamic['executionBudgetAuthority/runner-main']!.value as any;
+    authority.combined.qualificationLimitMicroUsd=9030000;
+    authority.combined.otherExternalExposureMicroUsd=kind==='over-total'?970001:970000;
+    authority.untrackedUsageMicroUsd=authority.combined.otherExternalExposureMicroUsd;
+    if(kind==='monthly-drift')authority.combined.limitMicroUsd=100000001;
+    const coverage=p.dynamic['executionLiabilityAuthority/runner-main']!.value as any;
+    if(kind!=='reservation-drift')coverage.externalReservationEvidenceHash=metadataHash(authority.combined);
+    if(kind==='exact-total')await expect(prepareSynthetic(p)).resolves.toMatchObject({status:'PREPARED_REQUIRES_AUTHORIZED_APPLY'});
+    else await expect(prepareSynthetic(p)).rejects.toThrow();
+  });
   it.each(['wrong-index','wrong-review','wrong-seal'])('rejects externally mismatched %s',async kind=>{const p=await syntheticPacket();const pins={inputSha256:sha(JSON.stringify(p)),indexSha256:sha(p.indexUtf8),independentReviewSha256:sha(p.reviewUtf8),validatorSealSha256:sha('synthetic-validator-seal'),nowMs:now};if(kind==='wrong-index')pins.indexSha256=sha('wrong');if(kind==='wrong-review')pins.independentReviewSha256=sha('wrong');if(kind==='wrong-seal')pins.validatorSealSha256=sha('wrong');await expect(prepareQualificationPublication(JSON.stringify(p),pins)).rejects.toThrow();});
   it.each(['image','provider-memory','phase','generation','source-seal','false-pass','wrong-oracle','stale','unknown-hold','resume','cleanup','unexpected-read'])('rejects consistent repinned invalid evidence %s',async kind=>{const p=await syntheticPacket();
     if(kind==='image')editArtifact(p,'mapping',v=>{v.platformManifestDigest=sha('old-image');});

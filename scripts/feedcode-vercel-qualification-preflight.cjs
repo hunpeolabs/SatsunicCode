@@ -7,7 +7,7 @@ if(performanceVm&&legacyWholeVm)throw Error('CONFLICTING_RESOURCE_FLAGS');
 const wholeVm=performanceVm||legacyWholeVm,version=performanceVm?'v3':wholeVm?'v2':'v1',vcpus=performanceVm?4:2,providerMemoryMb=vcpus*2048;
 const target={provider:'vercel-sandbox',firebaseProject:'satsuniccode',teamId:'team_dtLGNjdUdVHnPLE22vOJlugW',projectId:'prj_4AsB83CJcDdimYUe6aqieEoOWoIt'};
 const report={format:'feedcode-vercel-qualification-preflight-v1',status:'NOT_READY',target,region:'sin1',
-  operatorBudget:{combinedLimitMicroUsd:100000000,qualificationLimitMicroUsd:5000000},
+  operatorBudget:{combinedLimitMicroUsd:100000000,qualificationLimitMicroUsd:10000000},
   sourceRecipes:{},blockers:[],paidCalls:0,qualification:'NOT_RUN',authority:'NOT_GRANTED_BY_PREFLIGHT'};
 report.nonimplementedPorts=['AUTHORITATIVE_FINAL_BILLING_PORT','PRODUCTION_RUNTIME_ACTIVATION'];
 report.releaseBlockers=[...report.nonimplementedPorts,'FULL_DSA_SECURITY_PERFORMANCE_QUALIFICATION_NOT_RUN','AUTHENTICATED_PRODUCTION_ACCEPTANCE_NOT_RUN'];

@@ -48,7 +48,7 @@ for (const choice of ["granted", "denied"] as const) {
     await expect(page.locator(".analytics-preferences")).toHaveCount(0);
     expect(
       await page.evaluate(() =>
-        localStorage.getItem("feedcode.analytics-consent.v1"),
+        localStorage.getItem("feedcode.analytics-consent.v2"),
       ),
     ).toBe(choice);
     if (choice === "granted") {
@@ -111,9 +111,9 @@ test("preferences persist on reload; private routes suppress events; cross-tab r
   await expect(page.locator(".analytics-preferences")).toHaveCount(0);
   expect(await events(page)).toEqual([]);
   await page.evaluate(() => {
-    localStorage.setItem("feedcode.analytics-consent.v1", "denied");
+    localStorage.setItem("feedcode.analytics-consent.v2", "denied");
     window.dispatchEvent(
-      new StorageEvent("storage", { key: "feedcode.analytics-consent.v1" }),
+      new StorageEvent("storage", { key: "feedcode.analytics-consent.v2" }),
     );
   });
   expect(await events(page)).toEqual([]);
@@ -125,7 +125,8 @@ test("Vietnamese desktop choice and native accessibility", async ({ page }) => {
     localStorage.setItem("satsuniccode.locale", "vi");
     localStorage.setItem("satsuniccode.theme", "light");
   });
-  await page.goto("/");
+  await page.goto("/?lang=vi");
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
   await expect(page.locator("#analytics-title")).toHaveText(
     "Cho phép phân tích sử dụng?",
   );
@@ -140,7 +141,7 @@ test("Vietnamese desktop choice and native accessibility", async ({ page }) => {
   await page.locator("#analytics-choice button").nth(0).click();
   await expect(page.locator(".analytics-preferences")).toHaveCount(0);
 });
-test("unconfigured emulator never exposes analytics or loads Google tracking", async ({
+test("Google-unconfigured emulator keeps first-party consent and never loads Google tracking", async ({
   page,
 }) => {
   await page.unroute("**/src/analytics.ts*");
@@ -151,6 +152,10 @@ test("unconfigured emulator never exposes analytics or loads Google tracking", a
   });
   await page.goto("/");
   await expect(page.locator(".site-footer")).toBeVisible();
+  // Growth measurement is enabled in emulators independently of Google Analytics.
+  await expect(page.locator("#analytics-choice")).toBeVisible();
+  expect(requests).toEqual([]);
+  await page.getByRole("button", { name: "Turn off analytics", exact: true }).click();
   await expect(page.locator(".analytics-preferences")).toHaveCount(0);
   expect(requests).toEqual([]);
 });

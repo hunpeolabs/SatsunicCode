@@ -36,6 +36,8 @@ async function start(
   await page.setViewportSize({ width, height });
   await page.addInitScript(
     ({ locale, theme }) => {
+      // Navigation geometry is tested after the separate consent decision.
+      localStorage.setItem("feedcode.analytics-consent.v2", "denied");
       if (!localStorage.getItem("satsuniccode.locale"))
         localStorage.setItem("satsuniccode.locale", locale);
       if (!localStorage.getItem("satsuniccode.theme"))

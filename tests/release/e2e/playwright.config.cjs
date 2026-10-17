@@ -1,5 +1,5 @@
 const path = require("node:path");
-const { repo, assertAllocation } = require("./runtime.cjs");
+const { repo, assertAllocation, PROCESS_TIMEOUT_MS } = require("./runtime.cjs");
 const { getLane } = require("./inventory.cjs");
 const name = process.env.FEEDCODE_E2E_LANE,
   browser = process.env.FEEDCODE_E2E_BROWSER;
@@ -12,6 +12,8 @@ module.exports = {
   fullyParallel: false,
   retries: 0,
   forbidOnly: true,
+  // Leave one minute for reporter flush before the process owner deadline.
+  globalTimeout: PROCESS_TIMEOUT_MS - 60000,
   timeout: 180000,
   expect: { timeout: 45000 },
   use: {

@@ -1,0 +1,72 @@
+{
+  "status": "PASSED_SCOPED_LOCAL",
+  "ownerBase": "7080afedaa7833a6f348bc701efd802d247f2c33",
+  "integrationBase": "a83a027530a14615bb8d08d0404a51d5f71f9994",
+  "ownerInputDigest": "07f81d2d3f8d50d9af794dd3efaae578b69eb7735d4aeb15d35415d9364ec0d6",
+  "finalPatchSha256": "d53204de96abc8cb247d7225be5a6ef08bfe8910da7070955eb3e31a93ae9cd2",
+  "ownerReviewSha256": "d344e841f908a30f980f6fbb2b69e7511dde08493bb8f3274d3af1c20e361922",
+  "ownerReviewStatus": "PASSED_SCOPED_LOCAL_CYCLE16",
+  "exactOwnerSourceHashesMatched": 30,
+  "intentionalOwnerSourceDifference": [
+    "apps/web/src/features/DsaRoadmap.tsx",
+    "tests/e2e/community.spec.ts"
+  ],
+  "e2eSealDifferences": [
+    "apps/web/src/features/DsaRoadmap.tsx",
+    "apps/web/src/seo/DiscoveryContent.tsx",
+    "tests/e2e/dsa-real-app.spec.ts",
+    "tests/e2e/community.spec.ts"
+  ],
+  "integratedRequiredPairs": [
+    [
+      "real-app",
+      "chromium"
+    ],
+    [
+      "real-app",
+      "firefox"
+    ],
+    [
+      "real-app",
+      "webkit"
+    ],
+    [
+      "general",
+      "chromium"
+    ],
+    [
+      "general-builder",
+      "chromium"
+    ],
+    [
+      "general-workspace",
+      "chromium"
+    ],
+    [
+      "projects-data",
+      "chromium"
+    ],
+    [
+      "projects-data",
+      "firefox"
+    ],
+    [
+      "projects-data",
+      "webkit"
+    ]
+  ],
+  "impactEvidence": [
+    "General and builder specs exercise both changed root routes.",
+    "Three Workspace specs visit /roadmaps/dsa; old receipt is not relabeled for integrated app.",
+    "projects-data setup loads the actual app at /projects in seeded/empty demo environments, so validate all three registered engines.",
+    "Studio project detail URLs /projects/:slug were never in the exact DiscoveryOverview root-route allowlist and remain outside this deletion."
+  ],
+  "unifiedFinal37Aggregate": "NOT_PRODUCED_LOCAL; REQUIRED_ON_PUSHED_SHA",
+  "ports": "ALL_NINE_PAIRS_FREE_BIND_VERIFIED",
+  "integrationDeltaReview": {
+    "file": "tests/e2e/community.spec.ts",
+    "sha256": "90079641679ecaeafd02c1d2e54e565c46e1e13a9451979427059e0f1a3ee019",
+    "decision": "PASSED_WITH_FRESH_GENERAL96_OF96",
+    "summary": "One native UI consent helper and three fresh-context calls only; original assertions retained."
+  }
+}

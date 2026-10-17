@@ -1,0 +1,34 @@
+{
+  "status": "APPLIED_FOCUSED_TESTS_AND_TYPECHECK_PASSED",
+  "baseCommit": "a1de9a5e50dd770dffb14af8f4ccd2d82a97b56c",
+  "patchSha256": "6088375b22937c67383ebf5cf7d58d6e54589ce75c8e229349db22feb881c2f1",
+  "files": {
+    "scripts/lib/feedcode-qualification-evidence.ts": {
+      "baseSha256": "0f93f6dff38a8e417a17730a974eff066bd69d1310ee57f112edbe72ff71034b",
+      "candidateSha256": "a0dcea85bd08f7485b193000fd51cd5baeeba09328b1044b814fef705aa02251"
+    },
+    "scripts/feedcode-vercel-qualification-preflight.cjs": {
+      "baseSha256": "0a58ea9a37c01dd8171c8d550232360814848afd7e4af543f4d2040886385a4b",
+      "candidateSha256": "80e62d41f02d359f361698c2530405fd99da93522d91dfd0fea76d1fd37c69d7"
+    },
+    "tests/unit/dsa-qualification-publisher.test.ts": {
+      "baseSha256": "6524e97a483dfba9f3cb3ceca91835e700e5617369a9faf4fb121ab074b8a2cd",
+      "candidateSha256": "d5a8bf8824ae893232e9fb2955a5378b7c8f0f07a7b6fd63ec4493a349c9fae9"
+    }
+  },
+  "tests": "41/41 publisher unit tests passed; no app/runtime source changed",
+  "excluded": "One-off credential/funding/capture/postjob/controller/activation scripts remain private, not part of source handoff",
+  "approval": {
+    "kind": "verified_direct_human_message_in_authorized_root_chat",
+    "thread": "01a13ad5-10ac-7082-a3c8-64cbd977d627",
+    "message": "01a147d7-aa7a-7991-804e-9033d2aaba5e",
+    "scope": "Total test budget USD10, monthly ceiling USD100; this intake performs no paid/provider operation."
+  },
+  "validation": {
+    "publisherTests": "41/41 PASSED",
+    "runtimeChange": false,
+    "webBuildChange": false,
+    "e2eInputDigestUnchanged": "d6a6eb1daf38af755c6255bcbaf37e7c6bfb71af365a9f855cc83d5173eeec06",
+    "typecheck": "PASSED"
+  }
+}

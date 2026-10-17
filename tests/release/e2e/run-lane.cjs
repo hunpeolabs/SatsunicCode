@@ -133,7 +133,8 @@ async function runOne(name, browser, { list, reportDir, runId }) {
     signalError;
   const onSignal = () => {
     signalError = Error("OWNED_RUN_INTERRUPTED");
-    for (const p of owned) void p.stop().catch(() => {});
+    // Stop browser callers before their emulator dependencies, as in finally.
+    void cleanupOwned(owned, []).catch(() => {});
   };
   process.once("SIGINT", onSignal);
   process.once("SIGTERM", onSignal);
@@ -381,6 +382,7 @@ async function runOne(name, browser, { list, reportDir, runId }) {
             );
           });
       } else if (GENERAL_LANES.includes(name)) {
+        if (name === "general") env.RECAPTCHA_S1_COMPONENT_TEST = "true";
         env.GCLOUD_PROJECT = "demo-satsuniccode";
         env.FIRESTORE_EMULATOR_HOST = "127.0.0.1:8080";
         env.FIREBASE_AUTH_EMULATOR_HOST = "127.0.0.1:9099";

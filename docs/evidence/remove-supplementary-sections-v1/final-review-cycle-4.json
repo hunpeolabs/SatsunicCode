@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "task_id": "REMOVE-SUPPLEMENTARY-SECTIONS-V1",
+  "status": "PASSED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "PASSED",
+      "summary": "Both complete supplementary UI blocks removed. Reviewed local source integrated without overwriting newer fixes. Source-ready; authorized one push and exact-SHA CI remain next task steps.",
+      "evidence_refs": [
+        "final-local-validation.json",
+        "final-code-manifest.json",
+        "quality-gates.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Bounded review preserves auth, consent, data, secret, artifact and deployment guards. Signature scan found no credential signatures. Bootstrap policy and automatic-mode rejection retained; moderate dependency findings are recorded.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Typecheck,2299unit with189existing conditional skips,41focusedbudget tests, backend/web build,537release,15config,22harness, preflight/actionlint pass. Final test-only delta passed typecheck and General96.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "PASSED",
+      "summary": "All210 affected tests passed with no skip/flaky; privacy, auth, unknown response, expiry, reload, quota, denied/network/empty/pagination paths retained. General consent failure fixed through actual UI; prior WebKit scope defect fixed without filtering errors.",
+      "evidence_refs": [
+        "final-local-validation.json",
+        "final-code-manifest.json",
+        "quality-gates.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Cleanup/report deadline and fail-closed packaging/provenance preserved. Local validation environment error diagnosed and corrected without source/control changes.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "PASSED",
+      "summary": "Scoped source publication boundary reviewed and preserved: bootstrap policy, unsupported automatic mode rejected before writes; no deployment, provider action, DSA134 overwrite, tag or Growth activation in this lane. Actual production readiness NOT_READY.",
+      "evidence_refs": [
+        "final-local-validation.json",
+        "final-code-manifest.json",
+        "quality-gates.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Retain primary roadmaps, direct guides/published URLs and server/no-JS discovery. Preserve newer source instead of overwriting it with older WIP. Local browser coverage and index limitations explicit.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "product_content": {
+      "status": "PASSED",
+      "summary": "Both locales, responsive views, positive primary headings, direct guide and all eight principles validated; unchanged application bytes after manual proof. No new copy or false success.",
+      "evidence_refs": [
+        "product-content-review.md",
+        "final-ui-proof.json"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "WEBKIT-DOCUMENT-TEARDOWN",
+      "severity": "P2",
+      "status": "FIX_VERIFIED",
+      "summary": "Redundant newly introduced hard navigation aborts two old-document publicSiteConfig reads; WebKit emits access-control pageError. Subsequent reads200; application catches failures.",
+      "evidence": "/private/tmp/feedcode-final-ui-e2e-3gffhiel/real-app-webkit-evidence",
+      "fix": "Remove only duplicate substitute hard-navigation/reload from removed-catalog test; independent first directURL/Run/Submit/reload/error coverage unchanged.",
+      "peerReview": "CI owner and root code-review scope GO",
+      "fixedInputDigest": "4698b3e27c79d3a55fd2e0b9abf1cf975b5a014e306eecadd172a60c3633f57b"
+    },
+    {
+      "id": "COMMUNITY-FRESH-CONTEXT-CONSENT",
+      "severity": "P2",
+      "status": "FIX_VERIFIED",
+      "summary": "Fresh moderator Privacy consent overlay intercepts Save decision. Source review found all3fresh contexts lack consent initialization.",
+      "evidence": "/private/tmp/feedcode-final-ui-e2e-v2-vvyxn3yp/general-chromium-evidence/results.json",
+      "fix": "Native UI decline helper for contributor/moderator/guest before first interaction; no forceclick or timeout increase.",
+      "fixedInputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "peerReview": "CI owner and root reviewed scope/context lifecycle"
+    }
+  ],
+  "residual_risks": [
+    "26 moderate dependency audit findings remain; configured high-severity gate passes, no dependency update in scope.",
+    "Existing large web chunks remain."
+  ],
+  "limitations": [
+    "Repository intelligence DEGRADED; bounded source/Git/compiler/test evidence.",
+    "Runtime CLI reporter unavailable; manual ledger per fail-open rendering rule.",
+    "Local macOS/Java24 does not certify Ubuntu/Java21, live provider or production. Full37 exact-SHA GitHub run pending.",
+    "No uniform final-source local37 aggregate claimed; dependency reuse is explicit."
+  ],
+  "cycle": 4,
+  "inputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+  "scope": "PREPUBLICATION_SOURCE_REVIEW; TASK_PUBLICATION_AND_REMOTE_CI_PENDING",
+  "codeDigest": "47406332d4a74def0f103ac4943b94bd461f5339d9e34c8f733b933beaaec13d",
+  "remainingTaskSteps": [
+    "Commit reviewed explicit allowlist",
+    "One normal main push and exact SHA readback",
+    "Monitor automatically triggered CI; record any failure with concrete delta plan; no blind rerun"
+  ]
+}

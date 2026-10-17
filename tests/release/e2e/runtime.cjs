@@ -75,11 +75,12 @@ async function freePorts(ports) {
     });
   }
 }
+const PROCESS_TIMEOUT_MS = 600000;
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 function launch(
   command,
   args,
-  { env = process.env, cwd = repo, log, timeoutMs = 600000 } = {},
+  { env = process.env, cwd = repo, log, timeoutMs = PROCESS_TIMEOUT_MS } = {},
 ) {
   if (process.platform === "win32") throw Error("POSIX_PROCESS_GROUP_REQUIRED");
   const fd = fs.openSync(log, "a");
@@ -278,6 +279,7 @@ function artifactFile(fallback) {
   );
 }
 module.exports = {
+  PROCESS_TIMEOUT_MS,
   repo,
   artifactDirectory,
   artifactFile,

@@ -19,7 +19,6 @@ import {
 import { useLanguage, text } from "../i18n";
 import { functions } from "../firebase";
 import { useSession } from "../session";
-import PublishedDsaCatalogLinks from "./workspace/PublishedDsaCatalogLinks";
 export default function DsaRoadmap() {
   const progress = useLearnerData(getLearnerDashboard);
   const { t, locale } = useLanguage();
@@ -73,7 +72,11 @@ export default function DsaRoadmap() {
     }
   }
   const close = () => {
-    setParams({});
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      next.delete("topic");
+      return next;
+    });
   };
   const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   return (
@@ -159,7 +162,14 @@ export default function DsaRoadmap() {
                 key={n.topic}
                 className="dsa-topic"
                 style={{ left: n.x, top: n.y }}
-                onClick={() => { trackAction("topic_select"); setParams({ topic: n.topic }); }}
+                onClick={() => {
+                  trackAction("topic_select");
+                  setParams((current) => {
+                    const next = new URLSearchParams(current);
+                    next.set("topic", n.topic);
+                    return next;
+                  });
+                }}
               >
                 <strong>{t(topicLabels[n.topic]!)}</strong>
                 <span className="dsa-topic-line" aria-hidden="true" />
@@ -406,7 +416,6 @@ export default function DsaRoadmap() {
           </table>
         </div>
       </dialog>
-      <PublishedDsaCatalogLinks />
     </section>
   );
 }

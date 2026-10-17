@@ -9,7 +9,7 @@ export function DiscoveryOverview() {
     doc = useDiscovery();
   if (
     !doc ||
-    !["/", "/roadmaps", "/roadmaps/dsa", "/projects"].includes(pathname) ||
+    !["/", "/roadmaps", "/roadmaps/dsa"].includes(pathname) ||
     doc.status !== 200
   )
     return null;

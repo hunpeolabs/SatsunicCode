@@ -3,6 +3,8 @@ import { logoPng } from "../helpers/logo";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { createHash } from "node:crypto";
+import { initializeApp } from "firebase-admin/app";
+import { getFirestore } from "firebase-admin/firestore";
 if (
   process.env.FIRESTORE_EMULATOR_HOST !== "127.0.0.1:8080" ||
   process.env.FIREBASE_AUTH_EMULATOR_HOST !== "127.0.0.1:9099"
@@ -11,6 +13,14 @@ if (
     "Use explicit localhost emulators for community E2E fixtures",
   );
 const stamp = Date.now();
+const db = getFirestore(initializeApp({ projectId: "demo-satsuniccode" }, `community-e2e-${stamp}`));
+// Each fresh context makes its own privacy choice through the real UI.
+async function declineAnalytics(page: Page) {
+  const choice = page.getByRole("region", { name: "Allow usage analytics?", exact: true });
+  await expect(choice).toBeVisible();
+  await choice.getByRole("button", { name: "Turn off analytics", exact: true }).click();
+  await expect(choice).toHaveCount(0);
+}
 async function createCompany(page: Page, vi = false, name = "New UI company") {
   const search = page.getByRole("combobox", {
     name: vi ? "Tìm công ty" : "Find a company",
@@ -62,17 +72,16 @@ async function identity(page: Page, name: string) {
     },
   );
 }
-async function approve(page: Page, match: string) {
+async function approve(page: Page, match: string, kind: "company" | "review" = "company") {
   await page.goto("/community/moderation");
-  const article = page.locator("article").filter({ hasText: match });
-  await expect(article).toHaveCount(1);
-  await article.getByRole("button", { name: "Review and decide" }).click();
-  const d = page.getByRole("dialog");
-  await d
-    .getByLabel("Reason · Visible to the contributor")
-    .fill("Reviewed synthetic fixture content");
-  await d.getByRole("button", { name: "Save decision" }).click();
-  await expect(d).not.toBeVisible();
+  if (kind === "review") await page.getByRole("button", { name: "Reviews", exact: true }).click();
+  const row = page.getByRole("row").filter({ hasText: match });
+  await expect(row).toHaveCount(1);
+  await row.getByRole("button", { name: "Review & decide", exact: true }).click();
+  await page.getByRole("combobox", { name: /^Decision/ }).selectOption("PUBLISHED");
+  await page.getByLabel("Reason · Visible to the contributor").fill("Reviewed synthetic fixture content");
+  await page.getByRole("button", { name: "Save decision", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Saved." })).toBeVisible();
 }
 async function auditForm(
   page: Page,
@@ -301,6 +310,7 @@ test("community real UI → company suggestion → moderation → review → com
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/companies");
+  await declineAnalytics(page);
   await identity(page, "owner");
   await page.reload();
   const name = `UI Company ${stamp}`,
@@ -354,23 +364,13 @@ test("community real UI → company suggestion → moderation → review → com
   const mc = await browser.newContext(),
     mp = await mc.newPage();
   await mp.goto("/companies");
+  await declineAnalytics(mp);
   const muid = await identity(mp, "moderator");
-  const claimResponse = await mp.request.post(
-    "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/projects/demo-satsuniccode/accounts:update",
-    {
-      headers: { Authorization: "Bearer owner" },
-      data: {
-        localId: muid,
-        customAttributes: JSON.stringify({ communityModerator: true }),
-      },
-    },
-  );
-  expect(claimResponse.ok()).toBe(true);
-  await mp.evaluate(async () => {
-    const { auth } = await import(
-      /* @vite-ignore */ String("/src/firebase.ts")
-    );
-    await auth.currentUser.getIdToken(true);
+  // The current moderator contract is an expiring Studio grant, not a legacy claim.
+  // Guarded localhost/demo environment above; create only this synthetic identity's grant.
+  await db.doc(`studioManagementAccess/${muid}`).create({
+    active: true, permissions: ["community", "salary"], tracks: ["*"], orgs: [],
+    expiresAtMs: Date.now() + 3600000, revision: 1,
   });
   await approve(mp, name);
   await page.goto(`/companies/${companyId}`);
@@ -463,16 +463,35 @@ test("community real UI → company suggestion → moderation → review → com
   await expect(rd.locator(".community-preview")).toContainText(
     "An excellent team",
   );
-  await page.context().setOffline(true);
+  // Commit once, then lose the response: recovery may only read that receipt.
+  const submissions: { requestId: string; protection?: { stage: string } }[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith("/changeCommunity") && request.method() === "POST") {
+      const data = request.postDataJSON().data;
+      if (data.action === "saveReview") submissions.push(data);
+    }
+  });
+  await page.route("**/changeCommunity", async (route) => {
+    const response = await route.fetch();
+    expect(response.ok()).toBe(true);
+    expect((await response.json()).result.id).toBeTruthy();
+    await page.context().setOffline(true);
+    await route.abort("failed");
+  }, { times: 1 });
   await rd.getByRole("button", { name: "Send review", exact: true }).click();
   await expect(rd.getByRole("alert")).toBeVisible();
   await expect(rd.getByLabel("Headline")).toHaveValue(
     "An excellent team for learning",
   );
+  await expect(rd.getByLabel("Headline")).toBeDisabled();
+  await expect(rd.getByRole("button", { name: "Send review", exact: true })).toHaveCount(0);
   await page.context().setOffline(false);
-  await rd.getByRole("button", { name: "Send review", exact: true }).click();
+  await rd.getByRole("button", { name: "Check result", exact: true }).click();
   await expect(rd).not.toBeVisible();
-  await approve(mp, "An excellent team for learning");
+  expect(submissions).toHaveLength(2);
+  expect(submissions[1]!.requestId).toBe(submissions[0]!.requestId);
+  expect(submissions[1]!.protection?.stage).toBe("receipt");
+  await approve(mp, "An excellent team for learning", "review");
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "An excellent team for learning" }),
@@ -490,8 +509,10 @@ test("community real UI → company suggestion → moderation → review → com
     name: "Company",
     exact: true,
   });
-  await companyPicker.fill(name);
+  // The deep link selects this company once its published label loads.
+  await expect(companyPicker).toHaveValue(name);
   await companyPicker.press("ArrowDown");
+  await expect(page.getByRole("option", { name, exact: true })).toBeVisible();
   await companyPicker.press("Enter");
   await expect(companyPicker).toHaveValue(name);
   await page
@@ -554,6 +575,7 @@ test("guest company/salary/progress, mobile icons, dark mode and reduced motion"
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/companies");
+  await declineAnalytics(page);
   await createCompany(page);
   await expect(
     page
@@ -573,7 +595,9 @@ test("guest company/salary/progress, mobile icons, dark mode and reduced motion"
   await page.goto("/salaries");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.getByRole("button", { name: "Toggle light/dark theme" }).click();
+  await page.locator(".menu-toggle").click();
+  await page.getByRole("button", { name: /^Toggle light\/dark theme, currently/ }).click();
+  await page.locator(".menu-toggle").click();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(
     await page.evaluate(
@@ -582,6 +606,6 @@ test("guest company/salary/progress, mobile icons, dark mode and reduced motion"
   ).toBe(true);
   await page.goto("/progress");
   await expect(
-    page.getByRole("button", { name: "Sign in with Google" }),
+    page.getByRole("button", { name: "Continue with Google", exact: true }),
   ).toBeVisible();
 });

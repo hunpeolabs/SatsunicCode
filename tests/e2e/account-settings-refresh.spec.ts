@@ -2,8 +2,8 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { repoViteRoot } from "./fixtures/repo-paths";
 
-async function identity(page: Page) {
-  await page.goto("/account");
+async function identity(page: Page, destination: "/account" | "/settings" = "/account") {
+  await page.goto(destination);
   await page.evaluate(async (root) => {
     const fixture = await import(
       /* @vite-ignore */ String(
@@ -16,7 +16,9 @@ async function identity(page: Page) {
     await fixture.setSyntheticProfile("Feedcode Learner");
   }, repoViteRoot);
   await expect(
-    page.getByRole("button", { name: "Edit profile", exact: true }),
+    destination === "/account"
+      ? page.getByRole("button", { name: "Edit profile", exact: true })
+      : page.getByRole("heading", { name: "Preferences", exact: true }),
   ).toBeVisible();
 }
 test.beforeEach(async ({ page }) => {
@@ -72,8 +74,8 @@ test("preferences work, storage failure stays honest, Community excludes persona
 test("settings desktop and mobile, both themes and locales, keyboard and accessibility", async ({
   page,
 }) => {
-  await identity(page);
-  await page.goto("/settings");
+  // Settings has no dashboard dependency; authenticate on the surface under test.
+  await identity(page, "/settings");
   for (const locale of ["en", "vi"]) {
     if (locale === "vi")
       await page.getByRole("button", { name: "English", exact: true }).click();

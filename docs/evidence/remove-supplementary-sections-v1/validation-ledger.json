@@ -1,0 +1,154 @@
+{
+  "status": "CORE_AND_AFFECTED_LOCAL_PASSED",
+  "builtWebDigest": "c4f72602a1bb76f53dcfa3acf47608255562441f9fc8e2e3db2b2e75331f0d3d",
+  "unit": {
+    "passed": 2299,
+    "conditionalSkipped": 189
+  },
+  "releaseContracts": 537,
+  "productionConfigContracts": 15,
+  "harnessContracts": 22,
+  "dependencyAudit": {
+    "threshold": "high",
+    "exitCode": 0,
+    "moderateFindings": 26,
+    "dependencyChanges": false
+  },
+  "checks": [
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-typecheck.log",
+      "logSha256": "2f4714d7e1dd9a7710472ffb5122c83be2ee774b2ca18e2225656a9c6a673edd"
+    },
+    {
+      "name": "unit",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-unit.log",
+      "logSha256": "ea8cf03ee53bd1601f1cf7374b8f4fa1f9c7b06aac00e5907d6cc5eb89c4ff7c"
+    },
+    {
+      "name": "backend-build",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-backend-build.log",
+      "logSha256": "796300c6b36053ab3f25e32e7ff9e56c9a90c260c4eb946c71841108dfd158b9"
+    },
+    {
+      "name": "backend-seal",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-backend-seal.log",
+      "logSha256": "ac42cadcf15653a091d9c1bd780dd7788a622dbed7b2ac44fe070b72e2b9c2e8"
+    },
+    {
+      "name": "release-contracts",
+      "exitCode": 1,
+      "log": "/private/tmp/feedcode-integrated-release-contracts-env-scope-failed.log",
+      "rootCause": "Local orchestration passed demo-only VITE environment to production packaging contracts; repository workflow already scopes it correctly.",
+      "logSha256": "0ace4a7561424d81ce6f6d54d7bc28c9d2331686967f2ce66685a8ec89002f09"
+    },
+    {
+      "name": "release-contracts",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-release-contracts.log",
+      "environment": "no-demo-web-variables",
+      "logSha256": "68b5b56c75d9beeceb3a176b1133aa29de8497089c4ec09a77ca5f4de6493c87"
+    },
+    {
+      "name": "production-config",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-production-config.log",
+      "environment": "no-demo-web-variables",
+      "logSha256": "bd7a02c6a9a5d87494738aa526ed63818342ef1e7c104db951d4288c3c72da13"
+    },
+    {
+      "name": "release-check",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-release-check.log",
+      "environment": "no-demo-web-variables",
+      "logSha256": "e1859fc72dd433e8711133e1e49234d91f60087e08f79fee09d61dd5642fe312"
+    },
+    {
+      "name": "harness-contracts",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-harness-contracts.log",
+      "environment": "no-demo-web-variables",
+      "logSha256": "73dc4764ed1a455bbbb3bcb49fbf189211fb6f57f3f592c68786e7e55dd899f1"
+    },
+    {
+      "name": "preflight",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-preflight.log",
+      "environment": "no-demo-web-variables",
+      "logSha256": "80d106c86ab750b6bfe67a9eb02ee75a45f0dfd37a05deffb50959b75161c2df"
+    },
+    {
+      "name": "web-build",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-web-build.log",
+      "environment": "demo-web-only",
+      "logSha256": "1e84e1c1db89a609d37755eaafcce09fc00585d78a865720ab411cc63a837fef"
+    },
+    {
+      "name": "discovery-artifact",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-discovery-artifact.log",
+      "environment": "no-demo-web-variables",
+      "logSha256": "e3d051faf7b6e509701b479dbc3a515bb7dc8772ef865c3977a721497e01baef"
+    },
+    {
+      "name": "audit",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-audit.log",
+      "logSha256": "ebfb7e7025ea4b891365b2a9fb98757fe4f8746fb1f08b59f147d17005d45401"
+    },
+    {
+      "name": "actionlint",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-actionlint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "final-typecheck",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-final-typecheck.log",
+      "logSha256": "2f4714d7e1dd9a7710472ffb5122c83be2ee774b2ca18e2225656a9c6a673edd"
+    },
+    {
+      "name": "budget-guard-tests",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-budget-guard-tests.log",
+      "logSha256": "a612fe4eb6aa2ccf3657f19a021625d783401cdff4c121ff4542406849bf4537"
+    },
+    {
+      "name": "budget-typecheck",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-budget-typecheck.log",
+      "logSha256": "2f4714d7e1dd9a7710472ffb5122c83be2ee774b2ca18e2225656a9c6a673edd"
+    },
+    {
+      "name": "consent-fixture-typecheck",
+      "exitCode": 0,
+      "log": "/private/tmp/feedcode-integrated-consent-typecheck.log",
+      "logSha256": "2f4714d7e1dd9a7710472ffb5122c83be2ee774b2ca18e2225656a9c6a673edd"
+    }
+  ],
+  "limitations": [
+    "Local macOS results are not Ubuntu, provider, deployment or production evidence.",
+    "Existing large web bundle warnings retained; bundle redesign outside scope."
+  ],
+  "finalE2eInputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+  "postCoreDeltas": [
+    "Two E2E fixture corrections; app/runtime/build unchanged.",
+    "Three operator-budget source/test files; focused41tests and typecheck pass; E2E input/build seal unchanged.",
+    "Community-only consent setup for three fresh contexts; current typecheck passed; full General rerun and remaining five pairs running. Prior three real-app receipts reverified with sole unrelated community spec delta."
+  ],
+  "coreInputDigest": "5bc21dfa03c8dd99fe2495db1f0b38d083deb0751e7cf81655031ed777b4a5c5",
+  "latestPeerReview": {
+    "scope": "community fixture consent delta",
+    "status": "PASSED_WITH_FRESH_GENERAL96_OF96",
+    "sourceSha256": "90079641679ecaeafd02c1d2e54e565c46e1e13a9451979427059e0f1a3ee019",
+    "scopeChanges": "7line helper + 3calls only; original assertions preserved"
+  },
+  "finalLocalBrowserSummary": "final-local-validation.json",
+  "githubExactShaCI": "PENDING_PUBLICATION"
+}

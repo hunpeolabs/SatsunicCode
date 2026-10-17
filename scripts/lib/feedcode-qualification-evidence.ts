@@ -61,7 +61,8 @@ function financial(values: Record<string, Snapshot>, at: number) {
   const admitted = requirePaidAdmission({ authority, month: values[`executionBudgetMonths/${month}`]?.value,
     admission: values['executionAdmissionControl/runner-main']?.value, liabilities: values['executionLiabilities/runner-main']?.value,
     liabilityAuthority: values['executionLiabilityAuthority/runner-main']?.value }, at);
-  if ((admitted.authority.combined?.qualificationLimitMicroUsd ?? 0) <= 0 || (admitted.authority.combined?.qualificationLimitMicroUsd ?? Infinity) > 5000000 || admitted.authority.combined?.limitMicroUsd !== 100000000)
+  const combined = admitted.authority.combined;
+  if ((combined?.qualificationLimitMicroUsd ?? 0) <= 0 || (combined?.qualificationLimitMicroUsd ?? Infinity) + (combined?.otherExternalExposureMicroUsd ?? Infinity) > 10000000 || combined?.limitMicroUsd !== 100000000)
     fail('BUDGET_CONTRACT_MISMATCH');
   if (integritySchema.parse(values['executionResultIntegrity/current']?.value).mode !== 'OPEN') fail('INTEGRITY_UNAVAILABLE');
   return month;

@@ -1,0 +1,63 @@
+{
+  "status": "UNAFFECTED_DEPENDENCIES_VERIFIED_NOT_UNIFIED_AGGREGATE",
+  "currentInputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+  "receipts": [
+    {
+      "lane": "real-app",
+      "browser": "webkit",
+      "runId": "ui-removal-final-e87b713a086a",
+      "inputDigest": "4698b3e27c79d3a55fd2e0b9abf1cf975b5a014e306eecadd172a60c3633f57b",
+      "counts": {
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "receipt": "/private/tmp/feedcode-final-ui-e2e-v2-vvyxn3yp/real-app-webkit.json",
+      "deltaFromCurrent": [
+        "tests/e2e/community.spec.ts"
+      ],
+      "dependencyImpact": "NONE: General-only spec is neither imported nor assigned to real-app; application/runtime/fixture/harness/assigned spec hashes identical"
+    },
+    {
+      "lane": "real-app",
+      "browser": "chromium",
+      "runId": "ui-removal-final-e87b713a086a",
+      "inputDigest": "4698b3e27c79d3a55fd2e0b9abf1cf975b5a014e306eecadd172a60c3633f57b",
+      "counts": {
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "receipt": "/private/tmp/feedcode-final-ui-e2e-v2-vvyxn3yp/real-app-chromium.json",
+      "deltaFromCurrent": [
+        "tests/e2e/community.spec.ts"
+      ],
+      "dependencyImpact": "NONE: General-only spec is neither imported nor assigned to real-app; application/runtime/fixture/harness/assigned spec hashes identical"
+    },
+    {
+      "lane": "real-app",
+      "browser": "firefox",
+      "runId": "ui-removal-final-e87b713a086a",
+      "inputDigest": "4698b3e27c79d3a55fd2e0b9abf1cf975b5a014e306eecadd172a60c3633f57b",
+      "counts": {
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "receipt": "/private/tmp/feedcode-final-ui-e2e-v2-vvyxn3yp/real-app-firefox.json",
+      "deltaFromCurrent": [
+        "tests/e2e/community.spec.ts"
+      ],
+      "dependencyImpact": "NONE: General-only spec is neither imported nor assigned to real-app; application/runtime/fixture/harness/assigned spec hashes identical"
+    }
+  ]
+}

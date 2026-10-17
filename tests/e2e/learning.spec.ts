@@ -7,6 +7,7 @@ test.beforeEach(async ({ page }, info) => {
   await page.addInitScript(() => {
     localStorage.setItem("satsuniccode.locale", "vi");
     localStorage.setItem("satsuniccode.editor", "textarea");
+    localStorage.setItem("feedcode.analytics-consent.v2", "denied");
   });
 });
 async function syntheticIdentity(
@@ -30,8 +31,8 @@ test("homepage track destinations, composer draft/minimize, locale and responsiv
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
-  await expect(page).toHaveTitle(/SatsunicCode/);
+  await page.goto("/?lang=vi");
+  await expect(page).toHaveTitle(/Feedcode/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Chọn lộ trình",
   );
@@ -41,23 +42,23 @@ test("homepage track destinations, composer draft/minimize, locale and responsiv
     .click();
   await expect(page).toHaveURL(/roadmaps\/ai-engineer/);
   await expect(
-    page.getByText("Chưa có bài được công bố.", { exact: false }),
+    page.getByRole("heading", { name: "Sắp ra mắt...", exact: true }),
   ).toBeVisible();
-  await page.goto("/");
-  await page.getByLabel("Hỏi Ask Satsunic").fill("Giải thích sliding window");
-  await page.getByRole("button", { name: "Ẩn Ask Satsunic" }).click();
-  await page.getByRole("button", { name: "Ask Satsunic", exact: true }).click();
-  await expect(page.getByLabel("Hỏi Ask Satsunic")).toHaveValue(
+  await page.goto("/?lang=vi");
+  await page.getByRole("textbox", { name: "Hỏi Ask Feedcode", exact: true }).fill("Giải thích sliding window");
+  await page.getByRole("button", { name: "Ẩn Ask Feedcode" }).click();
+  await page.getByRole("button", { name: "Mở Ask Feedcode", exact: true }).click();
+  await expect(page.getByRole("textbox", { name: "Hỏi Ask Feedcode", exact: true })).toHaveValue(
     "Giải thích sliding window",
   );
   await page.getByRole("button", { name: "Gửi câu hỏi" }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText(
+  await expect(page.getByRole("dialog").getByRole("status")).toContainText(
     "chưa có câu trả lời hoặc lịch sử được lưu",
   );
   await page.keyboard.press("Escape");
-  await expect(page.getByLabel("Hỏi Ask Satsunic")).toBeFocused();
+  await expect(page.getByRole("textbox", { name: "Hỏi Ask Feedcode", exact: true })).toBeFocused();
   await page.getByRole("button", { name: "Đổi ngôn ngữ" }).click();
-  await expect(page.getByPlaceholder("Ask anything…")).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Ask Feedcode a question", exact: true })).toBeVisible();
   await page.screenshot({
     path: "docs/evidence/homepage-desktop.png",
     fullPage: true,
@@ -88,34 +89,31 @@ test("Synthetic emulator identity (not Google OAuth) → enrollment → next act
   page,
   browser,
 }) => {
-  await page.goto("/settings");
+  await page.goto("/settings?lang=vi");
   await syntheticIdentity(page, `learner-${stamp}@example.test`);
   await expect(
     page.getByRole("button", { name: "Tài khoản Google", exact: true }),
   ).toBeVisible();
-  await page.goto("/roadmaps/dsa");
-  await page.getByRole("button", { name: "Theo học DSA" }).click();
+  await page.goto("/roadmaps/dsa?lang=vi");
+  await page.getByRole("button", { name: "Bắt đầu lộ trình", exact: true }).click();
   await expect(page.locator(".satsunic-toast-content p")).toContainText(
     "Đã lưu lộ trình DSA",
   );
-  await page.getByRole("button", { name: "Theo học DSA" }).click();
+  await page.getByRole("button", { name: "Bắt đầu lộ trình", exact: true }).click();
   await expect(page.locator(".satsunic-toast-content p")).toContainText(
     "Đã lưu lộ trình DSA",
   );
-  await page.goto("/progress");
-  await page.getByRole("link", { name: "Tiếp tục học" }).click();
-  await expect(page).toHaveURL(/peak-requests/);
+  await page.goto("/progress?lang=vi");
+  // Practice remains directly addressable, but is intentionally absent from navigation.
+  await expect(page.locator('a[href^="/practice"]')).toHaveCount(0);
+  await page.goto("/practice/peak-requests?lang=vi");
   await page
     .getByLabel("Mã của bạn", { exact: true })
     .fill("// private draft A\nfunction peakRequests(){ return 123; }");
-  await page.getByRole("button", { name: "Lưu bản nháp" }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText(
-    "Đã đồng bộ",
-  );
+  await page.getByRole("button", { name: "Đồng bộ bản nháp", exact: true }).click();
+  await expect(page.locator(".workspace-cloud-draft").getByRole("status")).toContainText("Đã đồng bộ");
   await page.reload();
-  await expect(page.getByLabel("Mã của bạn", { exact: true })).toContainText(
-    "private draft A",
-  );
+  await expect(page.getByRole("textbox", { name: "Mã của bạn", exact: true })).toHaveValue(/private draft A/);
   await page
     .getByRole("button", { name: "Kiểm tra khả năng chấm", exact: true })
     .click();
@@ -130,42 +128,44 @@ test("Synthetic emulator identity (not Google OAuth) → enrollment → next act
   await other.addInitScript(() => {
     localStorage.setItem("satsuniccode.locale", "vi");
     localStorage.setItem("satsuniccode.editor", "textarea");
+    localStorage.setItem("feedcode.analytics-consent.v2", "denied");
   });
   const b = await other.newPage();
-  await b.goto("/settings");
+  await b.goto("/settings?lang=vi");
   await syntheticIdentity(b, `other-${stamp}@example.test`);
   await expect(
     b.getByRole("button", { name: "Tài khoản Google", exact: true }),
   ).toBeVisible();
-  await b.goto("/practice/peak-requests");
-  await expect(b.getByLabel("Mã của bạn", { exact: true })).not.toContainText(
-    "private draft A",
-  );
+  await b.goto("/practice/peak-requests?lang=vi");
+  await expect(b.getByRole("textbox", { name: "Mã của bạn", exact: true })).not.toHaveValue(/private draft A/);
   await other.close();
-  await page.goto("/settings");
+  await page.goto("/settings?lang=vi");
   await page
     .getByRole("button", { name: "Tài khoản Google", exact: true })
     .click();
   await page.getByRole("menuitem", { name: "Đăng xuất", exact: true }).click();
-  await page.goto("/practice/peak-requests");
-  await expect(
-    page.getByLabel("Mã của bạn", { exact: true }),
-  ).not.toContainText("private draft A");
+  await page.goto("/practice/peak-requests?lang=vi");
+  await expect(page.getByRole("textbox", { name: "Mã của bạn", exact: true })).not.toHaveValue(/private draft A/);
 });
 test("DSA full reference graph, topic drawer, sets and workspace tabs", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/roadmaps/dsa");
+  await page.goto("/roadmaps/dsa?lang=vi&source=e2e-topic");
   await expect(page.locator(".dsa-topic")).toHaveCount(18);
   await page.getByRole("button", { name: "Hai con trỏ", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page).toHaveURL(/topic=Two/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+  expect(new URL(page.url()).searchParams.get("source")).toBe("e2e-topic");
   await expect(
     page.getByRole("dialog").getByRole("heading", { level: 2 }),
   ).toContainText("Hai con trỏ");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).not.toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+  expect(new URL(page.url()).searchParams.get("source")).toBe("e2e-topic");
+  expect(new URL(page.url()).searchParams.has("topic")).toBe(false);
   await page.getByRole("button", { name: "Phóng to", exact: true }).click();
   await page.getByRole("button", { name: "Đặt lại sơ đồ" }).click();
   await page.selectOption("#dsa-set", "blind75");
@@ -185,10 +185,11 @@ test("DSA full reference graph, topic drawer, sets and workspace tabs", async ({
     path: "docs/evidence/roadmap-topic-drawer.png",
     fullPage: true,
   });
-  await page
-    .getByRole("dialog")
-    .getByRole("link", { name: "Contains Duplicate", exact: true })
-    .click();
+  const topicDialog = page.getByRole("dialog");
+  await expect(topicDialog.getByRole("cell", { name: "Contains Duplicate", exact: true })).toBeVisible();
+  // Practice remains directly addressable; NavigationLink renders its titles as text.
+  await expect(topicDialog.locator('a[href^="/practice/"]')).toHaveCount(0);
+  await page.goto("/practice/contains-duplicate?lang=vi");
   await expect(page).toHaveURL(/practice\/contains-duplicate/);
   await expect(
     page.getByRole("tab", { name: "Đề bài", exact: true }),
@@ -197,29 +198,29 @@ test("DSA full reference graph, topic drawer, sets and workspace tabs", async ({
   await expect(page.getByRole("tabpanel")).toContainText(
     "Đăng nhập để xem bài nộp",
   );
-  await page.getByRole("button", { name: "Chạy", exact: true }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText(
-    "chưa được chạy",
-  );
+  await expect(page.getByRole("button", { name: "Chạy", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Nộp bài", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Chạy", exact: true }))
+    .toHaveAccessibleDescription("Bài này chưa hỗ trợ chạy hoặc nộp mã.");
   await page.getByRole("tab", { name: "Đề bài", exact: true }).click();
   await page.screenshot({
     path: "docs/evidence/reference-workspace.png",
     fullPage: true,
   });
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.goto("/practice");
+  await page.goto("/practice?lang=vi");
   await page.getByLabel("Tìm bài tập").fill("không có bài này");
   await expect(page.getByRole("status").first()).toContainText(
     "Không có bài tập khớp",
   );
   await page.getByLabel("Tìm bài tập").fill("");
   await expect(
-    page.getByRole("link", { name: "Đỉnh lưu lượng yêu cầu" }),
+    page.getByText("Đỉnh lưu lượng yêu cầu", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Kỹ sư AI", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText(
-    "chưa có bài được công bố",
-  );
+  await expect(
+    page.getByRole("heading", { name: "Sắp ra mắt...", exact: true }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "DSA & Phỏng vấn lập trình" }).click();
   await page.screenshot({
     path: "docs/evidence/practice-catalog.png",
@@ -232,7 +233,7 @@ test("all target viewports and bundled Monaco editor fallback", async ({
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/?lang=vi");
   for (const width of [1440, 1280, 768, 390]) {
     await page.setViewportSize({ width, height: 900 });
     expect(
@@ -240,12 +241,12 @@ test("all target viewports and bundled Monaco editor fallback", async ({
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
-    await expect(page.getByLabel("Hỏi Ask Satsunic")).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "Hỏi Ask Feedcode", exact: true })).toBeVisible();
     const scan = await new AxeBuilder({ page }).analyze();
     expect(scan.violations).toEqual([]);
   }
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/practice/peak-requests");
+  await page.goto("/practice/peak-requests?lang=vi");
   await page.getByRole("button", { name: "Mở Monaco Editor" }).click();
   await expect(page.locator(".monaco-editor").first()).toBeVisible({
     timeout: 30000,
@@ -262,19 +263,19 @@ test("all target viewports and bundled Monaco editor fallback", async ({
 test("clean navigation, footer credit and Google-only availability", async ({
   page,
 }) => {
-  await page.goto("/");
-  await expect(page.locator(".footer-brand")).toContainText("by HunpeoLabs");
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+  await page.goto("/?lang=vi");
+  await expect(page.locator(".footer-brand")).toContainText("HunpeoLabs");
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
     "href",
-    "/satsunic-mark.svg",
+    "/brand/feedcode/favicon.svg",
   );
-  for (const icon of await page.locator(".brand-icon img").all()) {
+  for (const icon of await page.locator(".feedcode-logo:visible").all()) {
     await expect(icon).toHaveJSProperty("complete", true);
     expect(
       await icon.evaluate((el) => (el as HTMLImageElement).naturalWidth),
     ).toBeGreaterThan(0);
   }
-  const iconResponse = await page.request.get("/satsunic-mark.svg");
+  const iconResponse = await page.request.get("/brand/feedcode/favicon.svg");
   expect(iconResponse.ok()).toBeTruthy();
   expect(iconResponse.headers()["content-type"]).toContain("image/svg+xml");
   const header = page.locator(".clean-header");
@@ -289,16 +290,17 @@ test("clean navigation, footer credit and Google-only availability", async ({
   await expect(header).toHaveCSS("transition-duration", "0s");
 
   await page.setViewportSize({ width: 390, height: 844 });
-  const menu = page.getByRole("button", { name: "Mở menu điều hướng" });
+  const menu = page.locator(".menu-toggle");
+  await expect(menu).toHaveAccessibleName("Menu — mở điều hướng");
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
   await page
     .getByRole("navigation", { name: "Điều hướng di động" })
-    .getByRole("link", { name: "Luyện tập", exact: true })
+    .getByRole("link", { name: "Lộ trình", exact: true })
     .click();
-  await expect(page).toHaveURL(/practice$/);
+  await expect(page).toHaveURL(/roadmaps\?lang=vi$/);
   await expect(menu).toHaveAttribute("aria-expanded", "false");
-  await page.goto("/settings");
+  await page.goto("/settings?lang=vi");
   await expect(
     page.getByRole("heading", { name: "Cài đặt", exact: true }),
   ).toBeVisible();
@@ -318,7 +320,7 @@ test("clean navigation, footer credit and Google-only availability", async ({
 test("track switcher: six real destinations and native keyboard", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?lang=vi");
   const choices = page.getByRole("radio");
   await expect(choices).toHaveCount(6);
   await expect(choices.nth(0)).toBeChecked();
@@ -337,7 +339,7 @@ test("track switcher: six real destinations and native keyboard", async ({
     await choices.nth(i).check();
     await expect(
       page.getByRole("link", { name: "Khám phá lộ trình", exact: false }),
-    ).toHaveAttribute("href", `/roadmaps/${slugs[i]}`);
+    ).toHaveAttribute("href", `/roadmaps/${slugs[i]}?lang=vi`);
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -390,9 +392,9 @@ test("owner bookmark persists after Firebase ack and stays isolated across users
   page,
   browser,
 }) => {
-  await page.goto("/settings");
+  await page.goto("/settings?lang=vi");
   await syntheticIdentity(page, `bookmark-${stamp}@example.test`);
-  await page.goto("/practice/contains-duplicate");
+  await page.goto("/practice/contains-duplicate?lang=vi");
   const star = page.getByRole("button", {
     name: "Đánh dấu bài tập",
     exact: true,
@@ -407,9 +409,9 @@ test("owner bookmark persists after Firebase ack and stays isolated across users
     localStorage.setItem("satsuniccode.locale", "vi"),
   );
   const other = await ctx.newPage();
-  await other.goto("/settings");
+  await other.goto("/settings?lang=vi");
   await syntheticIdentity(other, `bookmark-other-${stamp}@example.test`);
-  await other.goto("/practice/contains-duplicate");
+  await other.goto("/practice/contains-duplicate?lang=vi");
   await expect(
     other.getByRole("button", { name: "Đánh dấu bài tập", exact: true }),
   ).toHaveAttribute("aria-pressed", "false");

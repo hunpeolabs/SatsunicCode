@@ -7,8 +7,9 @@ test("content transitions with stable shell and reduced motion", async ({
   await expect(header).toBeVisible();
   const before = await header.boundingBox();
   const originalHeader = await header.elementHandle();
-  await page.locator(".practice-text-link").click();
-  await expect(page).toHaveURL(/\/practice$/);
+  await page.getByRole("navigation", { name: "Product navigation" })
+    .getByRole("link", { name: "Roadmaps", exact: true }).click();
+  await expect(page).toHaveURL(/\/roadmaps$/);
   const content = page.locator(".page-transition");
   await expect(content).toBeVisible();
   await expect(content).toHaveCSS("animation-name", "page-enter");
@@ -33,11 +34,6 @@ test("cold and rapid account navigation keeps tabs, focus, history and reduced m
   const fs = await import("node:fs/promises");
   const evidence =
     "docs/evidence/profile-progress-v1-navigation-" + browserName;
-  await context.tracing.start({
-    screenshots: true,
-    snapshots: true,
-    sources: false,
-  });
   await page.addInitScript(() => {
     localStorage.setItem("satsuniccode.locale", "en");
     localStorage.setItem("satsuniccode.theme", "light");
@@ -137,9 +133,10 @@ test("cold and rapid account navigation keeps tabs, focus, history and reduced m
     page.getByRole("heading", { name: "Save your progress" }),
   ).toBeVisible();
   await expect(page.locator(".learner-content")).toHaveCSS(
-    "animation-duration",
-    "0.15s",
+    "animation-name",
+    "none",
   );
+  await expect(page.locator(".learner-content")).toHaveCSS("opacity", "1");
   // Consecutive router transitions may coalesce; test deterministic history separately.
   await tabs.getByRole("link", { name: "Submissions", exact: true }).click();
   await expect(page).toHaveURL(/\/account\/submissions$/);
@@ -179,5 +176,4 @@ test("cold and rapid account navigation keeps tabs, focus, history and reduced m
       2,
     ),
   );
-  await context.tracing.stop({ path: evidence + ".zip" });
 });

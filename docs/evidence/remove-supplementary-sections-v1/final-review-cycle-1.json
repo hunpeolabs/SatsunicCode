@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "task_id": "REMOVE-SUPPLEMENTARY-SECTIONS-V1",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "BLOCKED",
+      "summary": "Two UI removals and source intake implemented; final CI patch, integrated browser validation and publication pending.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Bounded review preserves auth, consent, data, secret, artifact and deployment guards. Signature scan found no credential signatures. Bootstrap policy and automatic-mode rejection retained; moderate dependency findings are recorded.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Current typecheck, 2299 unit tests, backend/web builds, 537 release contracts, 15 config contracts, 22 harness contracts, preflight and actionlint pass.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "BLOCKED",
+      "summary": "Removed block states are intentionally absent; primary unavailable states retained. Owner fixture observer and company hydration fixes await final evidence; no fake full-matrix pass.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Cleanup/report deadline and fail-closed packaging/provenance preserved. Local validation environment error diagnosed and corrected without source/control changes.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "BLOCKED",
+      "summary": "Source push and exact-SHA CI not yet executed; no deployment, provider qualification or Growth activation authorized or claimed.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Retain primary roadmaps, direct guides/published URLs and server/no-JS discovery. Preserve newer source instead of overwriting it with older WIP. Local browser coverage and index limitations explicit.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "FINAL-BROWSER",
+      "severity": "P2",
+      "status": "OPEN",
+      "summary": "Final two-test delta and source-bound affected browser lanes remain pending."
+    },
+    {
+      "id": "LOCAL-ENV-SCOPE",
+      "severity": "P2",
+      "status": "FIXED",
+      "summary": "Demo variables were incorrectly scoped by a local command; preserved failed log and reran production contracts without demo variables:537/537."
+    }
+  ],
+  "residual_risks": [
+    "26 moderate dependency audit findings remain; configured high-severity gate passes, no dependency update in scope.",
+    "Existing large web chunks remain."
+  ],
+  "limitations": [
+    "Repository intelligence DEGRADED; bounded source/Git/compiler/test evidence.",
+    "CLI runtime reporter unavailable on PATH; manual evidence report retained per fail-open rendering rule.",
+    "Final success handoff remains blocked until current review and required evidence pass."
+  ],
+  "cycle": 1,
+  "inputDigest": "5bc21dfa03c8dd99fe2495db1f0b38d083deb0751e7cf81655031ed777b4a5c5"
+}

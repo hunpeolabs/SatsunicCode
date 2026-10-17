@@ -2,6 +2,7 @@ name: CI and full production release
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -119,7 +120,7 @@ jobs:
         env:
           VITE_FIREBASE_ENV: emulator
           VITE_FIREBASE_EMULATOR_PROJECT_ID: demo-satsuniccode
-        run: npm run build
+        run: npm run build -w apps/web
       - name: Isolated Rules security checks
         env:
           FIRESTORE_TEST_PORT: "18309"
@@ -148,17 +149,6 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
-      - name: Preserve current-run test evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: quality-${{ github.sha }}-${{ github.run_attempt }}
-          path: |
-            test-results
-            playwright-report
-            docs/evidence/browser-results.json
-          retention-days: 14
-          if-no-files-found: ignore
 
   e2e:
     name: E2E ${{ matrix.lane }} / ${{ matrix.browser }}
@@ -188,6 +178,7 @@ jobs:
           E2E_BROWSER: ${{ matrix.browser }}
         run: node scripts/release/e2e-ci.mjs begin .e2e-ci/reports "$E2E_LANE" "$E2E_BROWSER"
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        if: startsWith(matrix.lane, 'general') || contains(fromJSON('["published-sdk", "real-app", "studio-publishing", "projects-data"]'), matrix.lane)
         with:
           distribution: temurin
           java-version: "21"
@@ -227,7 +218,7 @@ jobs:
   e2e-aggregate:
     name: Required complete E2E evidence
     needs: [verify, e2e, policy]
-    if: always() && needs.verify.result == 'success' && needs.policy.result == 'success' && needs.policy.outputs.e2e-deferred != 'true'
+    if: always() && !cancelled() && needs.verify.result == 'success' && needs.policy.result == 'success' && needs.policy.outputs.e2e-deferred != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -345,11 +336,12 @@ jobs:
         if: needs.policy.outputs.mode == 'prepare'
         run: node scripts/release-gate.mjs
       - name: Preserve qualification blocker report
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: preparation-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ env.RELEASE_EVIDENCE_DIR }}
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 30
       - id: upload
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

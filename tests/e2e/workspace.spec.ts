@@ -39,11 +39,11 @@ test("workspace restores independent drafts and exposes real hints/custom input"
   await page.getByRole("button", { name: "Console", exact: false }).click();
   await page.getByLabel("Test case", { exact: true }).selectOption("-1");
   await page.getByRole("textbox", { name: "Test input" }).fill('["invalid"]');
-  await page.getByRole("button", { name: "Run", exact: true }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText(
-    "32-bit integers",
-  );
-  await expect(page.locator(".satsunic-toast-content p")).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Test input" })).toHaveValue('["invalid"]');
+  // Reference problems have no execution contract; even custom input cannot run.
+  await expect(page.getByRole("button", { name: "Run", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Run", exact: true }))
+    .toHaveAccessibleDescription("Running and submitting code is not available for this problem yet.");
   await page.getByRole("tab", { name: "Question", exact: true }).click();
   await page.getByRole("tab", { name: "Question", exact: true }).focus();
   await page.keyboard.press("ArrowRight");
@@ -125,9 +125,13 @@ test("Monaco loads selected runtimes, fills pane and releases route UI", async (
   }
   const heights = await page.locator(".reference-code").evaluate((el) => ({
     pane: el.clientHeight,
+    surface: el.querySelector(".workspace-code-surface")?.clientHeight ?? 0,
+    canvas: el.querySelector(".workspace-code-canvas")?.clientHeight ?? 0,
     editor: el.querySelector(".monaco-editor")?.clientHeight ?? 0,
   }));
-  expect(Math.abs(heights.pane - heights.editor)).toBeLessThan(5);
+  expect(heights.editor).toBeGreaterThan(100);
+  expect(Math.abs(heights.pane - heights.surface)).toBeLessThan(5);
+  expect(Math.abs(heights.canvas - heights.editor)).toBeLessThan(5);
   await page.getByRole("tab", { name: "Question", exact: true }).click();
   await page.screenshot({
     path: "docs/evidence/workspace-monaco.png",
@@ -161,10 +165,11 @@ test("emulator-only account sync stores and independently reloads authored draft
       .getByRole("button", { name: "Sync draft", exact: true }),
   ).toHaveCount(1);
   await expect(sync.locator("svg")).toHaveCount(1);
-  expect(
+  // Measure the compact toolbar after the initial cloud-draft read has settled.
+  await expect(sync).toBeEnabled();
+  await expect.poll(async () =>
     (await page.locator(".editor-toolbar").boundingBox())!.height,
   ).toBeLessThanOrEqual(100);
-  await expect(sync).toBeEnabled();
   const code = page.getByRole("textbox", {
     name: "Your source code",
     exact: true,
@@ -280,22 +285,25 @@ test("peak-requests local drafts survive refresh and cloud save remains real", a
   });
   await expect(code).toBeEnabled();
   await code.fill("// authored private snapshot");
-  await page.getByRole("button", { name: "Save draft", exact: true }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText(
-    "Draft synced.",
-  );
+  await page.getByRole("button", { name: "Sync draft", exact: true }).click();
+  await expect(page.locator(".workspace-cloud-draft").getByRole("status")).toHaveText("The code snapshot was synced.");
   await page.reload();
   await expect(code).toHaveValue("// authored private snapshot");
 });
 
-test("execution capability reports no configured runner and creates no verdict", async ({
+test("reference-only execution stays disabled and creates no execution request", async ({
   page,
 }) => {
+  const executionRequests: string[] = [];
+  page.on("request", (request) => {
+    if (/\/createDsa(?:Run|Submission)V1(?:\?|$)/.test(request.url())) executionRequests.push(request.url());
+  });
   await page.goto("/practice/contains-duplicate");
-  await page.getByRole("button", { name: "Run", exact: true }).click();
-  await expect(page.locator(".satsunic-toast-content p")).toContainText(
-    "Code was not run or graded",
-  );
+  await expect(page.getByRole("button", { name: "Run", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Submit", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Run", exact: true }))
+    .toHaveAccessibleDescription("Running and submitting code is not available for this problem yet.");
+  expect(executionRequests).toEqual([]);
   await expect(
     page.getByRole("textbox", { name: "Your source code", exact: true }),
   ).toHaveValue(/def contains_duplicate/);

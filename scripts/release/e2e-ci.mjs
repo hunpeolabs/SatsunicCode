@@ -139,7 +139,11 @@ export function buildManifest(
     inputs: source,
     outputs: seal,
     toolchain: versions,
-    commands: ["npm run build"],
+    commands: [
+      "npm run build -w functions",
+      "node scripts/feedcode-vercel-runtime-seal.cjs functions/lib",
+      "npm run build -w apps/web",
+    ],
     environment: "DEMO_EMULATOR_ONLY",
   };
 }

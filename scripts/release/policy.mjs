@@ -10,6 +10,7 @@ import {
   REQUIRED_CHECKS,
   PROJECT,
   sha256,
+  safeCode,
 } from "./core.mjs";
 
 export const policyDigest = (policy) => sha256(canonical(policy));
@@ -187,17 +188,24 @@ export function authorizePolicy(
     );
   return { allowed: true, mode: policy.mode };
 }
+// The workflow has no trusted postdeploy evidence producer/acquisition yet.
+// Reject activation before candidate/deploy work, rather than failing after writes.
+// Pure policy validation remains available to verify existing signed records.
+export function assertWorkflowSupport(policy) {
+  assert(policy.mode !== "automatic", "POSTDEPLOY_ACQUISITION_NOT_CONFIGURED");
+}
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const policy = await loadPolicy();
+    assertWorkflowSupport(policy);
     if (process.env.GITHUB_OUTPUT)
       await appendFile(
         process.env.GITHUB_OUTPUT,
         `mode=${policy.mode}\nprovenance=${policy.provenance.adapter}\npolicy-hash=${policyDigest(policy)}\n`,
       );
     console.log(`RELEASE_MODE_${policy.mode.toUpperCase()}`);
-  } catch {
-    console.error("RELEASE_POLICY_REJECTED");
+  } catch (error) {
+    console.error(safeCode(error));
     process.exitCode = 1;
   }
 }

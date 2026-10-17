@@ -4,13 +4,17 @@ Scope: `FEEDCODE-CI-E2E-ISOLATION-v1`. No provider qualification, production ide
 
 Use installed pinned Node22.22.2, npm11.12.1, Java21 and Playwright1.63.0. CI must install Chromium, Firefox and WebKit with OS dependencies using its approved dependency lane; this harness does not install tools. Supported hosts: Linux/macOS POSIX. Windows fails explicitly.
 
+CI runs automatically for pull requests and pushes to `main`. For a branch without a pull request, dispatch the existing workflow with `stage=prepare`. The verify job compiles and seals Functions once, then builds the demo web app; both outputs remain bound to the same run's build manifest. Java setup runs only for Rules checks and all `general*` groups and the `published-sdk`, `real-app`, `studio-publishing`, and `projects-data` emulator lanes. Browser coverage and production build/admission requirements are unchanged.
+
+Use the current run's `e2e-*` pair and aggregate artifacts for browser evidence. Tracked reports under `docs/evidence` are historical and are not uploaded as current CI results. For a new GitHub run attempt, choose **Re-run all jobs**: rerunning only failed E2E jobs retains an older build/provenance packet, which the current-attempt checks intentionally reject.
+
 ```sh
 node --test tests/release/e2e/*.test.cjs
 node tests/release/e2e/inventory.cjs --matrix
 node tests/release/e2e/inventory.cjs --preflight
 ```
 
-`--matrix` emits every required lane/browser (40 specs, 17 lanes, 37 lane/browser entries). A new spec, duplicate assignment, missing discovery or unsupported CDP engine fails validation. General remains Chromium, split into five disjoint groups (account, builder, workspace, Studio, and remaining shell tests) with all original specs retained and the unchanged ten-minute process deadline. AI native runs in Firefox so its Firefox-only case executes instead of silently skipping. The eight specialized UI lanes explicitly cover all three engines; native CDP observers are Chromium only. This is not a claim that all general application tests run in three engines.
+`--matrix` emits every required lane/browser (40 specs, 17 lanes, 37 lane/browser entries). A new spec, duplicate assignment, missing discovery or unsupported CDP engine fails validation. General remains Chromium, split into five disjoint groups (account, builder, workspace, Studio, and remaining shell tests) with all original specs retained and the unchanged ten-minute process deadline. Playwright stops at nine minutes so its failure report can flush before the owner deadline; timeouts still fail qualification. AI native runs in Firefox so its Firefox-only case executes instead of silently skipping. The eight specialized UI lanes explicitly cover all three engines; native CDP observers are Chromium only. This is not a claim that all general application tests run in three engines.
 
 CI should run every emitted entry on an isolated runner (or serialize on one runner) with a new shared report-directory per workflow attempt. Merge artifacts without overwriting receipt filenames. Example single entry:
 
@@ -48,3 +52,9 @@ Outputs are copied into `<lane>-<browser>-evidence` under the report-directory: 
 General groups copy the actual compiled Functions package and Rules into their owned allocation with config-relative paths. The Functions callable must return its expected unauthenticated error before seeding or browser tests start; a running emulator hub alone is insufficient. Snapshot files are hashed before/after and retained in the evidence bundle for revalidation. Only the CI-installed dependency directory is linked; env/secret files are excluded.
 
 The general-studio group additionally seeds the existing guarded synthetic staff fixture and one parser-validated project template in its fresh owned demo emulator. The template write is create-only; project, loopback endpoints and allocation ownership are checked before initialization. These seed sources and the local sign-in page are included in the input seal. CI executes every `*.test.cjs` harness contract after compiling the backend, including the fixture guards.
+
+Automatic release activation is rejected in the policy job with `POSTDEPLOY_ACQUISITION_NOT_CONFIGURED` until a trusted postdeploy acceptance producer and acquisition path are implemented. This avoids deploying a candidate that cannot finish signed acceptance. It does not replace the existing signature, freshness, journal-binding or publication checks; bootstrap and prepare remain available under their existing gates.
+
+The general Google One Tap test uses the owned local app and a deterministic GIS script fixture; it verifies the real loader/adapter without exchanging credentials. An explicitly configured localhost `GOOGLE_TEST_ORIGIN` retains the separate real-GIS check. Local CI evidence is not Google OAuth/provider acceptance. Playwright owns tracing; specs do not start a second trace session.
+
+The general lane enables all 16 reCAPTCHA component checks using tracked fixtures and the existing local Vite/Auth/Firestore services. Only that browser context injects synthetic reCAPTCHA client keys; all non-local requests are blocked except the intercepted fake Google SDK. These checks cover component behavior and emulator rules, not live Google assessments.

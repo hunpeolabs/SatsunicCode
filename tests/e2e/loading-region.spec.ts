@@ -226,7 +226,7 @@ test("actual app bootstrap uses saved VI before the React entry arrives", async 
   await expect(page.locator("#main h1")).toBeVisible();
 });
 
-test("actual route Suspense follows the current language and restores existing page", async ({
+test("language switch cancels pending route; the next navigation loads in the new language", async ({
   page,
 }, info) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -242,7 +242,7 @@ test("actual route Suspense follows the current language and restores existing p
     await hold;
     await route.continue();
   });
-  await page.goto("/");
+  await page.goto("/?lang=vi");
   await expect(page.locator("#main h1")).toBeVisible();
   await page
     .locator(".primary-nav")
@@ -251,6 +251,12 @@ test("actual route Suspense follows the current language and restores existing p
   await expect(overlay(page)).toHaveAttribute("data-loading-scope", "page");
   await expect(page.locator(".loading-capsule")).toHaveText("Đang tải…");
   await page.getByRole("button", { name: "Đổi ngôn ngữ", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveURL(/\/$/);
+  await expect(overlay(page)).toHaveCount(0);
+  await expect(page.locator("#main h1")).toBeVisible();
+  await page.locator(".primary-nav")
+    .getByRole("link", { name: "AI Builder", exact: true }).click();
   await expect(page.locator(".loading-capsule")).toHaveText("Loading…");
   await page.screenshot({
     path: `${evidence}/${info.project.name}-actual-route-en.png`,

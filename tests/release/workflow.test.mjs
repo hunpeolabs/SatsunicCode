@@ -3,6 +3,7 @@ import strict from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { parse } from "yaml";
 import { keys } from "../../scripts/production-config.mjs";
+import { buildManifest, pairs } from "../../scripts/release/e2e-ci.mjs";
 
 const file = await readFile(
   new URL("../../.github/workflows/release.yml", import.meta.url),
@@ -30,6 +31,9 @@ test("authoritative production guard is absorbed with every Environment input", 
 });
 test("single flow checks pull requests and pushes; deploy requires protected main push", () => {
   strict.ok("push" in workflow.on && "pull_request" in workflow.on);
+  strict.deepEqual(workflow.on.push, { branches: ["main"] });
+  strict.equal(workflow.on.pull_request, null);
+  strict.ok("workflow_dispatch" in workflow.on);
   strict.deepEqual(workflow.jobs.production.needs, [
     "verify",
     "candidate",
@@ -47,6 +51,58 @@ test("single flow checks pull requests and pushes; deploy requires protected mai
     workflow.jobs.production.concurrency["cancel-in-progress"],
     false,
   );
+});
+test("verify compiles backend once before contracts and seals both build outputs", () => {
+  const steps = workflow.jobs.verify.steps;
+  const commands = steps.flatMap(
+    (step) => step.run?.split("\n").filter(Boolean) ?? [],
+  );
+  const backend = commands.indexOf("npm run build -w functions");
+  const runtimeSeal = commands.indexOf(
+    "node scripts/feedcode-vercel-runtime-seal.cjs functions/lib",
+  );
+  const contracts = commands.indexOf("node --test tests/release/*.test.mjs");
+  const web = commands.indexOf("npm run build -w apps/web");
+  const artifactSeal = commands.findIndex((line) =>
+    line.includes("e2e-ci.mjs seal-build"),
+  );
+  strict.ok(backend >= 0 && backend < runtimeSeal && runtimeSeal < contracts);
+  strict.ok(contracts < web && web < artifactSeal);
+  strict.deepEqual(
+    commands.filter((line) => line.startsWith("npm run build")),
+    ["npm run build -w functions", "npm run build -w apps/web"],
+  );
+  const manifest = buildManifest(
+    {}, {}, {}, { node: "v22.22.2", npm: "11.12.1" },
+  );
+  strict.deepEqual(
+    manifest.commands,
+    commands.filter((line) =>
+      line.startsWith("npm run build") ||
+      line.includes("feedcode-vercel-runtime-seal.cjs"),
+    ),
+  );
+});
+test("Java setup covers emulator pairs while browser-only pairs keep all engines", () => {
+  const java = workflow.jobs.e2e.steps.filter((step) =>
+    step.uses?.startsWith("actions/setup-java@"),
+  );
+  strict.equal(java.length, 1);
+  strict.ok(java[0].if.startsWith("startsWith(matrix.lane, 'general') || "));
+  const match = java[0].if.match(/contains\(fromJSON\('([^']+)'\), matrix\.lane\)$/);
+  strict.ok(match);
+  const lanes = JSON.parse(match[1]);
+  strict.deepEqual(lanes, [
+    "published-sdk", "real-app", "studio-publishing", "projects-data",
+  ]);
+  const needsJava = ({ lane }) => lane.startsWith("general") || lanes.includes(lane);
+  strict.equal(pairs().filter(needsJava).length, 17);
+  strict.equal(pairs().filter((pair) => !needsJava(pair)).length, 20);
+  const rulesJava = workflow.jobs.verify.steps.find((step) =>
+    step.uses?.startsWith("actions/setup-java@"),
+  );
+  strict.ok(rulesJava);
+  strict.equal(rulesJava.if, undefined);
 });
 test("actions use immutable SHA pins and checkout cannot leave write credentials", () => {
   for (const job of Object.values(workflow.jobs))
@@ -107,6 +163,20 @@ test("publication depends on successful verified deployment, evidence survives f
   strict.equal(upload.with.path, "${{ env.RELEASE_EVIDENCE_DIR }}");
 });
 
+test("verify uploads only its sealed build, never historical browser reports", () => {
+  const uploads = workflow.jobs.verify.steps.filter((step) =>
+    step.uses?.startsWith("actions/upload-artifact@"),
+  );
+  strict.deepEqual(uploads.map((step) => step.id), ["e2e-build"]);
+  strict.equal(uploads[0].with["if-no-files-found"], "error");
+  strict.doesNotMatch(uploads[0].with.path, /docs\/evidence|test-results|playwright-report/);
+  for (const name of ["e2e", "e2e-aggregate", "production"]) {
+    strict.ok(workflow.jobs[name].steps.some((step) =>
+      step.uses?.startsWith("actions/upload-artifact@") && step.if === "always()",
+    ));
+  }
+});
+
 test("prepare lifecycle skips all cloud and publication jobs", () => {
   strict.match(
     workflow.jobs.production.if,
@@ -140,7 +210,7 @@ test("verify and candidate bootstrap the pinned npm without replacing the active
   strict.doesNotMatch(file, /run: npm install --global npm@/);
 });
 
-test("all27 E2E pairs consume current-run exact builds and gate candidate", () => {
+test("all required E2E pairs consume current-run exact builds and gate candidate", () => {
   const verify = workflow.jobs.verify,
     e2e = workflow.jobs.e2e,
     aggregate = workflow.jobs["e2e-aggregate"];
@@ -153,6 +223,8 @@ test("all27 E2E pairs consume current-run exact builds and gate candidate", () =
     /fromJSON\(needs.verify.outputs.e2e-matrix\)/,
   );
   strict.match(aggregate.if, /always\(\).*needs.verify.result == 'success'/);
+  strict.match(aggregate.if, /^always\(\) && !cancelled\(\)/);
+  strict.doesNotMatch(aggregate.if, /needs\.e2e\.result\s*==\s*'success'/);
   strict.deepEqual(aggregate.needs, ["verify", "e2e", "policy"]);
   strict.equal(aggregate.permissions.actions, "read");
   for (const job of [e2e, aggregate]) {
@@ -236,4 +308,17 @@ test("temporary deferral cannot bypass retained quality and signed bootstrap dep
   for (const name of ['e2e', 'e2e-aggregate']) strict.match(workflow.jobs[name].if, /needs.policy.outputs.e2e-deferred != 'true'/);
   strict.doesNotMatch(workflow.jobs.production.if, /e2e-deferred|defer_e2e/);
   strict.ok(workflow.jobs.production.steps.some(s => s.run?.includes('node scripts/release/run.mjs')));
+});
+
+
+test("candidate diagnostics survive failure without publishing an incomplete candidate", () => {
+  const steps = workflow.jobs.candidate.steps;
+  const report = steps.find((s) => s.name === "Preserve qualification blocker report");
+  strict.equal(report.if, "always()");
+  strict.equal(report.with.path, "${{ env.RELEASE_EVIDENCE_DIR }}");
+  strict.equal(report.with["if-no-files-found"], "ignore");
+  const candidate = steps.find((s) => s.id === "upload");
+  strict.equal(candidate.if, undefined);
+  strict.equal(candidate.with["if-no-files-found"], "error");
+  strict.ok(steps.indexOf(report) < steps.indexOf(candidate));
 });

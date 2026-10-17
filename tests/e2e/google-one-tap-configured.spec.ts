@@ -1,19 +1,50 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("configured production build loads real GIS on allowed localhost origin; no OAuth success claim", async ({
+const configuredOrigin = process.env.GOOGLE_TEST_ORIGIN;
+test(configuredOrigin
+  ? "configured origin loads real GIS; no OAuth success claim"
+  : "local Google adapter loads once; no OAuth success claim", async ({
   page,
 }) => {
-  const origin = process.env.GOOGLE_TEST_ORIGIN ?? "http://localhost:5000";
+  const origin = configuredOrigin ?? "http://127.0.0.1:5173";
+  expect(new URL(origin).hostname).toMatch(/^(localhost|127\.0\.0\.1)$/);
   if (origin === "http://localhost:5173") {
     await page.goto("http://127.0.0.1:5173/settings?local=1");
     await expect(page).toHaveURL("http://localhost:5173/settings?local=1");
   }
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  if (!configuredOrigin) {
+    // Exercise the real script loader with a deterministic provider fixture.
+    // No credential callback or Firebase sign-in is invoked by this fixture.
+    await page.route("https://accounts.google.com/gsi/client", (route) => route.fulfill({
+      contentType: "application/javascript",
+      body: `window.__gisFixture = {initializations: [], prompts: 0};
+        window.google = {accounts: {id: {
+          initialize: o => window.__gisFixture.initializations.push(o.client_id),
+          prompt: () => window.__gisFixture.prompts++,
+          cancel: () => {}, disableAutoSelect: () => {}
+        }}};`,
+    }));
+  }
   const gis = page.waitForResponse(
     (r) => r.url() === "https://accounts.google.com/gsi/client",
   );
   await page.goto(`${origin}/`);
+  if (!configuredOrigin) {
+    await expect(page.locator('script[src="https://accounts.google.com/gsi/client"]')).toHaveCount(0);
+    await page.evaluate(async () => {
+      const adapter = await import(/* @vite-ignore */ String("/src/google-one-tap.ts"));
+      const syntheticAuth = { app: { options: { projectId: "satsuniccode" } }, emulatorConfig: null };
+      const stop = await adapter.startGoogleOneTap(syntheticAuth, "295420145391-local-fixture.apps.googleusercontent.com", () => {
+        throw Error("Unexpected fixture adapter error");
+      });
+      stop();
+    });
+    expect(await page.evaluate(() => (window as any).__gisFixture)).toEqual({
+      initializations: ["295420145391-local-fixture.apps.googleusercontent.com"], prompts: 1,
+    });
+  }
   expect((await gis).status()).toBe(200);
   await expect(
     page.locator('script[src="https://accounts.google.com/gsi/client"]'),
@@ -22,7 +53,7 @@ test("configured production build loads real GIS on allowed localhost origin; no
     page.getByRole("link", { name: "Sign in", exact: true }),
   ).toHaveCount(0);
   await page
-    .getByRole("link", { name: "Practice", exact: true })
+    .getByRole("link", { name: "Roadmaps", exact: true })
     .first()
     .click();
   await expect(

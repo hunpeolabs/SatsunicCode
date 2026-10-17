@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "task_id": "REMOVE-SUPPLEMENTARY-SECTIONS-V1",
+  "status": "BLOCKED",
+  "dimensions": {
+    "requirement_match": {
+      "status": "BLOCKED",
+      "summary": "Two UI removals and source intake implemented; final CI patch, integrated browser validation and publication pending.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "security": {
+      "status": "PASSED",
+      "summary": "Bounded review preserves auth, consent, data, secret, artifact and deployment guards. Signature scan found no credential signatures. Bootstrap policy and automatic-mode rejection retained; moderate dependency findings are recorded.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "code_quality": {
+      "status": "PASSED",
+      "summary": "Current typecheck, 2299 unit tests, backend/web builds, 537 release contracts, 15 config contracts, 22 harness contracts, preflight and actionlint pass.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "failure_paths": {
+      "status": "BLOCKED",
+      "summary": "Fresh complete WebKit and all nine directly affected integrated pairs pending after test-scope correction.",
+      "evidence_refs": [
+        "final-ci-intake.json"
+      ]
+    },
+    "error_handling": {
+      "status": "PASSED",
+      "summary": "Cleanup/report deadline and fail-closed packaging/provenance preserved. Local validation environment error diagnosed and corrected without source/control changes.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "production_readiness": {
+      "status": "BLOCKED",
+      "summary": "Source push and exact-SHA CI not yet executed; no deployment, provider qualification or Growth activation authorized or claimed.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    },
+    "trade_offs": {
+      "status": "PASSED",
+      "summary": "Retain primary roadmaps, direct guides/published URLs and server/no-JS discovery. Preserve newer source instead of overwriting it with older WIP. Local browser coverage and index limitations explicit.",
+      "evidence_refs": [
+        "validation-ledger.json",
+        "local-source-intake.json",
+        "ci-intake-review.md",
+        "product-content-review.md"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "WEBKIT-DOCUMENT-TEARDOWN",
+      "severity": "P2",
+      "status": "FIX_IMPLEMENTED_VERIFICATION_PENDING",
+      "summary": "Redundant newly introduced hard navigation aborts two old-document publicSiteConfig reads; WebKit emits access-control pageError. Subsequent reads200; application catches failures.",
+      "evidence": "/private/tmp/feedcode-final-ui-e2e-3gffhiel/real-app-webkit-evidence",
+      "fix": "Remove only duplicate substitute hard-navigation/reload from removed-catalog test; independent first directURL/Run/Submit/reload/error coverage unchanged.",
+      "peerReview": "CI owner and root code-review scope GO",
+      "fixedInputDigest": "4698b3e27c79d3a55fd2e0b9abf1cf975b5a014e306eecadd172a60c3633f57b"
+    }
+  ],
+  "residual_risks": [
+    "26 moderate dependency audit findings remain; configured high-severity gate passes, no dependency update in scope.",
+    "Existing large web chunks remain."
+  ],
+  "limitations": [
+    "Repository intelligence DEGRADED; bounded source/Git/compiler/test evidence.",
+    "CLI runtime reporter unavailable on PATH; manual evidence report retained per fail-open rendering rule.",
+    "Final success handoff remains blocked until current review and required evidence pass."
+  ],
+  "cycle": 2,
+  "inputDigest": "d6a6eb1daf38af755c6255bcbaf37e7c6bfb71af365a9f855cc83d5173eeec06"
+}

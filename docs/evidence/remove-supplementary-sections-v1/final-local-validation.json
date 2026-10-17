@@ -1,0 +1,172 @@
+{
+  "status": "PASSED_SCOPED_LOCAL",
+  "inputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+  "codeDigest": "47406332d4a74def0f103ac4943b94bd461f5339d9e34c8f733b933beaaec13d",
+  "pairs": [
+    {
+      "lane": "general",
+      "browser": "chromium",
+      "status": "PASSED",
+      "counts": {
+        "tests": 96,
+        "passed": 96,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "inputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "endInputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "totalSeconds": 328.979406,
+      "exitCode": 0
+    },
+    {
+      "lane": "general-builder",
+      "browser": "chromium",
+      "status": "PASSED",
+      "counts": {
+        "tests": 36,
+        "passed": 36,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "inputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "endInputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "totalSeconds": 246.824270625,
+      "exitCode": 0
+    },
+    {
+      "lane": "general-workspace",
+      "browser": "chromium",
+      "status": "PASSED",
+      "counts": {
+        "tests": 33,
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "inputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "endInputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "totalSeconds": 138.21585454200002,
+      "exitCode": 0
+    },
+    {
+      "lane": "projects-data",
+      "browser": "chromium",
+      "status": "PASSED",
+      "counts": {
+        "tests": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "inputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "endInputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "totalSeconds": 26.134417040999995,
+      "exitCode": 0
+    },
+    {
+      "lane": "projects-data",
+      "browser": "firefox",
+      "status": "PASSED",
+      "counts": {
+        "tests": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "inputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "endInputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "totalSeconds": 47.681934958,
+      "exitCode": 0
+    },
+    {
+      "lane": "projects-data",
+      "browser": "webkit",
+      "status": "PASSED",
+      "counts": {
+        "tests": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "inputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "endInputDigest": "cef69c79cff09251406a2ddc9ee94ccb65472f027c2977b6e6bbe259e2c514da",
+      "totalSeconds": 32.772526917,
+      "exitCode": 0
+    },
+    {
+      "lane": "real-app",
+      "browser": "webkit",
+      "runId": "ui-removal-final-e87b713a086a",
+      "inputDigest": "4698b3e27c79d3a55fd2e0b9abf1cf975b5a014e306eecadd172a60c3633f57b",
+      "counts": {
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "receipt": "/private/tmp/feedcode-final-ui-e2e-v2-vvyxn3yp/real-app-webkit.json",
+      "deltaFromCurrent": [
+        "tests/e2e/community.spec.ts"
+      ],
+      "dependencyImpact": "NONE: General-only spec is neither imported nor assigned to real-app; application/runtime/fixture/harness/assigned spec hashes identical"
+    },
+    {
+      "lane": "real-app",
+      "browser": "chromium",
+      "runId": "ui-removal-final-e87b713a086a",
+      "inputDigest": "4698b3e27c79d3a55fd2e0b9abf1cf975b5a014e306eecadd172a60c3633f57b",
+      "counts": {
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "receipt": "/private/tmp/feedcode-final-ui-e2e-v2-vvyxn3yp/real-app-chromium.json",
+      "deltaFromCurrent": [
+        "tests/e2e/community.spec.ts"
+      ],
+      "dependencyImpact": "NONE: General-only spec is neither imported nor assigned to real-app; application/runtime/fixture/harness/assigned spec hashes identical"
+    },
+    {
+      "lane": "real-app",
+      "browser": "firefox",
+      "runId": "ui-removal-final-e87b713a086a",
+      "inputDigest": "4698b3e27c79d3a55fd2e0b9abf1cf975b5a014e306eecadd172a60c3633f57b",
+      "counts": {
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "cleanup": "FREE_BIND_VERIFIED",
+      "receipt": "/private/tmp/feedcode-final-ui-e2e-v2-vvyxn3yp/real-app-firefox.json",
+      "deltaFromCurrent": [
+        "tests/e2e/community.spec.ts"
+      ],
+      "dependencyImpact": "NONE: General-only spec is neither imported nor assigned to real-app; application/runtime/fixture/harness/assigned spec hashes identical"
+    }
+  ],
+  "tests": 210,
+  "coverage": "Six pairs executed on current source; three real-app receipts reverified against original4698 seal with only unrelated community.spec.ts changed. This is not a uniform current-source full37 aggregate.",
+  "currentRunId": "ui-consent-fixed-7fdb19df2a91",
+  "currentReportDirectory": "/private/tmp/feedcode-final-ui-e2e-v3-yyhq1boz",
+  "provider": "NOT_RUN",
+  "production": "NOT_VERIFIED"
+}

@@ -43,7 +43,7 @@ test("shared chrome on public pages, excluded on code workspace and Studio; road
     await expect(page.locator(".site-footer")).toHaveCount(0);
     await expect(
       page.getByRole("heading", {
-        name: /Sign in to open Studio|Đăng nhập để mở Studio/,
+        name: "Sign in to Studio", exact: true,
       }),
     ).toBeVisible();
   }

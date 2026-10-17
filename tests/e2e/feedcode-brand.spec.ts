@@ -15,8 +15,10 @@ for (const locale of ["vi", "en"]) {
           },
           { locale, theme },
         );
-        await page.goto("/");
-        await expect(page).toHaveTitle("Feedcode by HunpeoLabs");
+        await page.goto(`/?lang=${locale}`);
+        await expect(page).toHaveTitle(locale === "vi"
+          ? "Feedcode — Học lập trình theo lộ trình"
+          : "Feedcode — Learn programming with a roadmap");
         await expect(page.locator("html")).toHaveAttribute("lang", locale);
         await expect(page.locator("body")).toHaveAttribute("data-theme", theme);
         const logo = page.locator(".site-header .feedcode-logo:visible");
@@ -70,7 +72,7 @@ test("new visitors see dark; existing light preference and locale survive naviga
   await page.reload();
   await expect(page.locator("body")).toHaveAttribute("data-theme", "light");
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
-  await page.goto("/practice");
+  await page.goto("/practice?lang=vi");
   await expect(page.locator("body")).toHaveAttribute("data-theme", "light");
   await expect(page.locator(".site-header .brand")).toHaveAccessibleName(
     "Feedcode — trang chủ",
@@ -96,9 +98,9 @@ for (const theme of ["light", "dark"]) {
         "/progress",
         "/studio",
       ]) {
-        await page.goto(route);
+        await page.goto(`${route}?lang=vi`);
         await expect(page.locator("main h1").first()).toBeVisible();
-        await page.locator(".page-transition").evaluate(async (el) => {
+        await page.locator(".page-transition, .learner-route").evaluate(async (el) => {
           await Promise.all(
             el.getAnimations().map((animation) => animation.finished),
           );
