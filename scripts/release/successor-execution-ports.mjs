@@ -178,7 +178,7 @@ export async function successorExecutionPorts({
     );
     return current;
   }
-  async function staged(s, status, { complete = false, empty = false } = {}) {
+  async function staged(s, status, { complete = false, initial = false } = {}) {
     const name = hostName(s),
       before = await http(HOST + name);
     assert(
@@ -189,10 +189,17 @@ export async function successorExecutionPorts({
     );
     const active = await readSuccessorHostingFiles(http, name, "ACTIVE"),
       pending = await readSuccessorHostingFiles(http, name, "EXPECTED");
+    // Firebase creates its reserved init files with each version. Before populate,
+    // accept only those exact baseline paths/hashes, already ACTIVE; no app files.
+    const initialFiles = Object.fromEntries(
+      ["/__/firebase/init.js", "/__/firebase/init.json"]
+        .filter((p) => Object.hasOwn(comp.snapshot.files, p))
+        .map((p) => [p, comp.snapshot.files[p]]),
+    );
     assert(
       !Object.keys(active).some((p) => Object.hasOwn(pending, p)) &&
-        same({ ...active, ...pending }, empty ? {} : comp.files) &&
-        (!complete || Object.keys(pending).length === 0),
+        same({ ...active, ...pending }, initial ? initialFiles : comp.files) &&
+        (!(complete || initial) || Object.keys(pending).length === 0),
       "SUCCESSOR_STAGED_FILES_DRIFT",
     );
     assert(
@@ -547,7 +554,7 @@ export async function successorExecutionPorts({
         },
         http,
       );
-    if (s.index === 1) await staged(s, "CREATED", { empty: true });
+    if (s.index === 1) await staged(s, "CREATED", { initial: true });
     if (s.index === 2) {
       const inspection = await inspectUploadGroup(
         s.operation.group,

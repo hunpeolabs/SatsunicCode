@@ -272,7 +272,12 @@ async function fixture(t, { cached = false } = {}) {
         name: newName,
         status: "CREATED",
         config: options.body.config,
-        active: {},
+        active: Object.fromEntries(
+          ["/__/firebase/init.js", "/__/firebase/init.json"].map((p) => [
+            p,
+            oldMap[p],
+          ]),
+        ),
         pending: {},
       });
       return { name: newName };
@@ -481,6 +486,7 @@ async function fixture(t, { cached = false } = {}) {
       return state;
     },
     rows,
+    versions,
     oldSourceHash,
     newSourceHash,
     run,
@@ -698,3 +704,53 @@ test("tampered retained shell cannot release old Hosting after prior server roll
   assert.equal(f.provider.mutationCount, before);
   assert.equal(f.provider.live, "sites/satsuniccode/versions/new123");
 });
+
+for (const [label, mutate] of [
+  [
+    "changed init hash",
+    (v) => {
+      v.active["/__/firebase/init.js"] = H;
+    },
+  ],
+  [
+    "missing init file",
+    (v) => {
+      delete v.active["/__/firebase/init.json"];
+    },
+  ],
+  [
+    "unexpected reserved path",
+    (v) => {
+      v.active["/__/firebase/other.js"] = H;
+    },
+  ],
+  [
+    "app file before populate",
+    (v) => {
+      v.active["/assets/new-abcdefgh.js"] = H;
+    },
+  ],
+  [
+    "pending init file",
+    (v) => {
+      v.pending["/__/firebase/init.js"] = v.active["/__/firebase/init.js"];
+      delete v.active["/__/firebase/init.js"];
+    },
+  ],
+  [
+    "duplicate active and pending",
+    (v) => {
+      v.pending["/__/firebase/init.js"] = v.active["/__/firebase/init.js"];
+    },
+  ],
+]) {
+  test(`initial staging denies ${label} before populate dispatch`, async (t) => {
+    const f = await fixture(t);
+    await f.advance();
+    mutate(f.versions.get("sites/satsuniccode/versions/new123"));
+    const writes = f.provider.mutationCount;
+    await assert.rejects(f.advance(), /STAGED_FILES_DRIFT/);
+    assert.equal(f.provider.mutationCount, writes);
+    assert.equal(f.provider.live, "sites/satsuniccode/versions/old123");
+  });
+}
