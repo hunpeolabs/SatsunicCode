@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { generateKeyPairSync, sign, constants } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { gunzipSync } from "node:zlib";
 import { canonical, sha256 } from "../../scripts/release/core.mjs";
 import { keyFingerprint } from "../../scripts/release/kms.mjs";
 import { publicDiscoveryPartition } from "../../scripts/release/successor-contract.mjs";
@@ -652,4 +653,42 @@ test("two-request rollback preparation binds original source generation and fina
   assert.equal(f.calls.length, calls);
   f.versions.get(input.intent.previousHosting).status = "DELETED";
   await assert.rejects(prepareSuccessorRollbackRequests(args), /VERSION_DRIFT/);
+});
+
+test("Hosting composition preserves prior Builder TSX and uploads exact new immutable bytes", () => {
+  const priorPath = "/assets/AiBuilderRoadmap-ZFKNf2oC.tsx";
+  const nextPath = "/assets/AiBuilderRoadmap-Dnzn301Z.tsx";
+  const oldBytes = {
+    "/robots.txt": Buffer.from("stable"),
+    [priorPath]: Buffer.from("old public client source"),
+  };
+  const candidateBytes = {
+    "/robots.txt": oldBytes["/robots.txt"],
+    [nextPath]: Buffer.from("new public client source"),
+  };
+  const snapshot = {
+    name: "sites/satsuniccode/versions/old123",
+    config: {},
+    files: { "/robots.txt": H, [priorPath]: "d".repeat(64) },
+  };
+  const composition = composeSuccessorHosting(
+    snapshot,
+    oldBytes,
+    candidateBytes,
+  );
+  assert.equal(composition.files[priorPath], snapshot.files[priorPath]);
+  assert.deepEqual(composition.raw[priorPath], oldBytes[priorPath]);
+  assert.deepEqual(
+    gunzipSync(composition.objects[composition.files[nextPath]]),
+    candidateBytes[nextPath],
+  );
+  assert.equal(Object.keys(composition.objects).length, 1);
+  assert.throws(
+    () =>
+      composeSuccessorHosting(snapshot, oldBytes, {
+        ...candidateBytes,
+        [priorPath]: Buffer.from("changed old bytes"),
+      }),
+    /SUCCESSOR_UNSAFE_ASSET_CHANGE/,
+  );
 });

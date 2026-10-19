@@ -10,8 +10,10 @@ import {
 
 const hash = (v) => typeof v === "string" && /^[a-f0-9]{64}$/.test(v);
 const digest = (v) => sha256(canonical(v));
+// Vite also emits the existing public Builder source URL as a hashed asset.
+// Keep this exception narrow; stable paths and arbitrary source files stay denied.
 const immutable =
-  /^hosting\/assets\/[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8}\.(?:js|css)$/;
+  /^hosting\/assets\/(?:[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8}\.(?:js|css)|AiBuilderRoadmap-[A-Za-z0-9_-]{8}\.tsx)$/;
 function files(rows) {
   assert(
     Array.isArray(rows) && rows.length > 0 && rows.length <= 10000,

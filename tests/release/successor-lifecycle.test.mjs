@@ -158,6 +158,54 @@ test("asset union preserves prior chunks and rejects unsafe stable changes", () 
   ])
     assert.throws(() => successorAssetUnion(old, changed), /SUCCESSOR_/);
 });
+test("asset union retains both hashed AI Builder source assets without admitting arbitrary TSX", () => {
+  const priorSource = {
+    path: "hosting/assets/AiBuilderRoadmap-ZFKNf2oC.tsx",
+    sha256: H,
+  };
+  const nextSource = {
+    path: "hosting/assets/AiBuilderRoadmap-Dnzn301Z.tsx",
+    sha256: "c".repeat(64),
+  };
+  const previous = [...old, priorSource];
+  const candidate = [...next, nextSource];
+  const union = successorAssetUnion(previous, candidate);
+  assert.deepEqual(
+    union.files.find((f) => f.path === priorSource.path),
+    priorSource,
+  );
+  assert.deepEqual(
+    union.files.find((f) => f.path === nextSource.path),
+    nextSource,
+  );
+  for (const pathname of [
+    "hosting/assets/Other-Dnzn301Z.tsx",
+    "hosting/assets/AiBuilderRoadmap.tsx",
+    "hosting/assets/AiBuilderRoadmap-short.tsx",
+    "hosting/assets/AiBuilderRoadmap-Dnzn301Z.tsx.map",
+    "hosting/assets/nested/AiBuilderRoadmap-Dnzn301Z.tsx",
+  ])
+    assert.throws(
+      () =>
+        successorAssetUnion(previous, [
+          ...next,
+          { ...nextSource, path: pathname },
+        ]),
+      /SUCCESSOR_UNSAFE_ASSET_CHANGE/,
+    );
+  assert.throws(
+    () =>
+      successorAssetUnion(previous, [
+        ...next,
+        { ...priorSource, sha256: nextSource.sha256 },
+      ]),
+    /SUCCESSOR_UNSAFE_ASSET_CHANGE/,
+  );
+  assert.throws(
+    () => successorAssetUnion(previous, [nextSource]),
+    /SUCCESSOR_STABLE_ASSET_REMOVAL/,
+  );
+});
 test("projection includes runtime/secret/IAM/unknown config drift but ignores only version output", () => {
   const raw = {
     name: "projects/satsuniccode/locations/us-central1/functions/publicDiscovery",
