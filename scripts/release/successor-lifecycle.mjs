@@ -66,6 +66,28 @@ export function successorAssetUnion(previous, candidate) {
   };
 }
 
+// Eventarc filters are conjunctions; provider response order is not configuration.
+// Preserve complete objects and multiplicity so real or newly introduced fields
+// still participate in every comparison. Never mutate the provider response.
+export function normalizeSuccessorFunctionRecord(record) {
+  const normalized = structuredClone(record);
+  if (
+    normalized?.environment === "GEN_2" &&
+    normalized.eventTrigger?.eventFilters !== undefined
+  ) {
+    assert(
+      Array.isArray(normalized.eventTrigger.eventFilters),
+      "SUCCESSOR_EVENT_FILTERS_INVALID",
+    );
+    normalized.eventTrigger.eventFilters.sort((a, b) => {
+      const left = canonical(a),
+        right = canonical(b);
+      return left < right ? -1 : left > right ? 1 : 0;
+    });
+  }
+  return normalized;
+}
+
 // Project only authenticated, fully collected records; do not treat these hashes
 // as proof of acquisition. Preserve all nonvolatile config fields, including
 // newly introduced fields. Source members are independently verified byte hashes.
@@ -103,7 +125,7 @@ export function projectSuccessorFunction(record, members, iam) {
       ),
     "SUCCESSOR_SOURCE_MEMBERS_INVALID",
   );
-  const config = structuredClone(record);
+  const config = normalizeSuccessorFunctionRecord(record);
   // Only provider-assigned operation/build/source-location fields are excluded.
   delete config.updateTime;
   delete config.createTime;

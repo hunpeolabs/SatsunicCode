@@ -179,3 +179,77 @@ test("IAM changes during archive acquisition reject an otherwise stable Function
   );
   assert([...seen.values()].some((count) => count === 2));
 });
+
+async function eventFilterFixture(t, change) {
+  const f = await fixture(t);
+  f.state.gen2.eventTrigger = {
+    eventType: "google.cloud.firestore.document.v1.created",
+    eventFilters: [
+      { attribute: "database", value: "(default)" },
+      {
+        attribute: "document",
+        value: "jobs/{jobId}",
+        operator: "match-path-pattern",
+      },
+      { attribute: "namespace", value: "(default)" },
+    ],
+  };
+  const original = f.ports.request;
+  let reads = 0;
+  f.ports.request = async (url, options) => {
+    const response = await original(url, options);
+    if (!url.includes("/v2/") || !url.includes("/functions?pageSize"))
+      return response;
+    const result = structuredClone(response);
+    if (++reads > 1) change(result.functions[0].eventTrigger.eventFilters);
+    return result;
+  };
+  return f;
+}
+test("baseline accepts provider reorder of identical complete Eventarc filters", async (t) => {
+  const f = await eventFilterFixture(t, (filters) => filters.reverse());
+  const original = structuredClone(f.state.gen2);
+  const result = await acquireSuccessorBaseline(f.directory, f.ports);
+  assert.equal(result.functions.length, 2);
+  assert.deepEqual(f.state.gen2, original);
+});
+for (const [label, change] of [
+  [
+    "attribute",
+    (filters) => {
+      filters[0].attribute = "other";
+    },
+  ],
+  [
+    "value",
+    (filters) => {
+      filters[0].value = "other";
+    },
+  ],
+  [
+    "operator",
+    (filters) => {
+      delete filters[1].operator;
+    },
+  ],
+  ["addition", (filters) => filters.push({ attribute: "extra", value: "x" })],
+  ["removal", (filters) => filters.pop()],
+  ["duplicate", (filters) => filters.push(structuredClone(filters[0]))],
+  [
+    "unknown field",
+    (filters) => {
+      filters[0].futurePolicy = "changed";
+    },
+  ],
+]) {
+  test(`baseline rejects real Eventarc filter ${label} drift`, async (t) => {
+    const f = await eventFilterFixture(t, (filters) => {
+      change(filters);
+      filters.reverse();
+    });
+    await assert.rejects(
+      acquireSuccessorBaseline(f.directory, f.ports),
+      /CHANGED_DURING_READ/,
+    );
+  });
+}

@@ -6,7 +6,10 @@ import path from "node:path";
 import { assert, canonical, sha256, inventory } from "./core.mjs";
 import { request as providerRequest } from "./provider.mjs";
 import { extractSuccessorArchive } from "./successor-bundle.mjs";
-import { projectSuccessorFunction } from "./successor-lifecycle.mjs";
+import {
+  projectSuccessorFunction,
+  normalizeSuccessorFunctionRecord,
+} from "./successor-lifecycle.mjs";
 
 const ROOT = "projects/satsuniccode/locations/us-central1";
 async function list(port, version) {
@@ -43,7 +46,10 @@ async function listBoth(port) {
   const rows = [
     ...v2
       .filter((r) => r.environment === "GEN_2")
-      .map((r) => ({ version: "v2", record: r })),
+      .map((r) => ({
+        version: "v2",
+        record: normalizeSuccessorFunctionRecord(r),
+      })),
     ...v1.map((r) => ({ version: "v1", record: r })),
   ];
   assert(

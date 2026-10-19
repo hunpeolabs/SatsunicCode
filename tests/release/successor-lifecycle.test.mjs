@@ -225,6 +225,17 @@ test("projection includes runtime/secret/IAM/unknown config drift but ignores on
       secretEnvironmentVariables: [],
       availableMemory: "256M",
     },
+    eventTrigger: {
+      eventType: "google.cloud.firestore.document.v1.created",
+      eventFilters: [
+        { attribute: "database", value: "(default)" },
+        {
+          attribute: "document",
+          value: "jobs/{jobId}",
+          operator: "match-path-pattern",
+        },
+      ],
+    },
     updateTime: "today",
   };
   const members = [{ path: "index.js", sha256: H }],
@@ -234,6 +245,8 @@ test("projection includes runtime/secret/IAM/unknown config drift but ignores on
     };
   const a = projectSuccessorFunction(raw, members, iam),
     output = structuredClone(raw);
+  const original = structuredClone(raw);
+  output.eventTrigger.eventFilters.reverse();
   output.updateTime = "later";
   output.serviceConfig.revision = "rev2";
   output.buildConfig.build = "new";
@@ -246,6 +259,15 @@ test("projection includes runtime/secret/IAM/unknown config drift but ignores on
     (r) => r.serviceConfig.secretEnvironmentVariables.push({ secret: "new" }),
     (r) => (r.serviceConfig.availableMemory = "1G"),
     (r) => (r.newConfig = true),
+    (r) => (r.eventTrigger.eventFilters[0].attribute = "other"),
+    (r) => (r.eventTrigger.eventFilters[0].value = "other"),
+    (r) => delete r.eventTrigger.eventFilters[1].operator,
+    (r) => r.eventTrigger.eventFilters.pop(),
+    (r) =>
+      r.eventTrigger.eventFilters.push(
+        structuredClone(r.eventTrigger.eventFilters[0]),
+      ),
+    (r) => (r.eventTrigger.eventFilters[0].futurePolicy = "changed"),
   ]) {
     const r = structuredClone(raw);
     change(r);
@@ -254,6 +276,7 @@ test("projection includes runtime/secret/IAM/unknown config drift but ignores on
       a.configHash,
     );
   }
+  assert.deepEqual(raw, original);
   assert.notEqual(
     projectSuccessorFunction(raw, members, { bindings: [] }).configHash,
     a.configHash,
