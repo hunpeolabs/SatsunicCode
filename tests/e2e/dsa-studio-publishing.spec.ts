@@ -72,6 +72,13 @@ test.beforeAll(async () => {
       react(),
       {
         name: "owned-editorial-auth-controls",
+        configureServer(vite) {
+          vite.middlewares.use((request, response, next) => {
+            if (request.url !== "/__owned-auth-entry") return next();
+            response.setHeader("Content-Type", "text/html; charset=utf-8");
+            response.end("<!doctype html><html><head><title>Owned demo auth bootstrap</title></head><body></body></html>");
+          });
+        },
         resolveId(id) {
           if (id === "/__owned-auth.ts") return "\0owned-editorial-auth";
         },
@@ -107,7 +114,8 @@ async function login(
   page: import("@playwright/test").Page,
   role: "author" | "reviewer" | "foreign",
 ) {
-  await openPage(page, origin + "/");
+  // Authenticate without mounting Home effects that a document navigation would cancel.
+  await openPage(page, origin + "/__owned-auth-entry");
   await page.evaluate(async (role) => {
     const modulePath = "/__owned-auth.ts";
     const m = await import(/* @vite-ignore */ modulePath);
