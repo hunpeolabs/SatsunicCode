@@ -2,7 +2,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import {
   canonical,
@@ -100,7 +100,10 @@ for (const { lane, browser } of pairs()) {
         specs: (studioSegments.isStudioLane(lane)
           ? studioSegments.LANES[lane].groups
               .flatMap((name) => studioSegments.GROUPS[name])
-              .map((title) => ({ file: studioSegments.LANES[lane].spec, title }))
+              .map((title) => ({
+                file: studioSegments.LANES[lane].spec,
+                title,
+              }))
           : specs.map((file) => ({ file, title: "synthetic verifier fixture" }))
         ).map(({ file, title }, i) => ({
           id: `fixture-${i}`,
@@ -266,17 +269,52 @@ for (const { lane, browser } of pairs()) {
     workflow_run: { id: 100, head_sha: revision },
   });
 }
-const aggregate = harness.aggregate(reports, key);
-await write(path.join(reports, "ci-provenance.json"), proof);
-await write(path.join(reports, "ci-aggregate.json"), {
-  ...aggregate,
-  provenanceSha256: key,
-  source: "CURRENT_GITHUB_RUN_DEMO_E2E_NOT_PRODUCTION",
-});
 await write(path.join(directory, "aggregate/metadata/artifact-index.json"), {
   context,
   artifacts: artifacts.map(({ id, name, digest }) => ({ id, name, digest })),
 });
+// Exercise the actual CLI: constructing its output by hand hid stale cardinality.
+await write(path.join(root, ".e2e-ci-build.json"), build);
+const aggregateCli = () =>
+  spawnSync(
+    process.execPath,
+    ["scripts/release/e2e-ci.mjs", "aggregate", reports],
+    {
+      cwd: root,
+      encoding: "utf8",
+      timeout: 15000,
+      env: {
+        ...process.env,
+        GITHUB_REPOSITORY: context.repository,
+        GITHUB_SHA: context.sha,
+        E2E_WORKFLOW_HEAD_SHA: context.headSha,
+        GITHUB_RUN_ID: context.runId,
+        GITHUB_RUN_ATTEMPT: context.runAttempt,
+        E2E_BUILD_ARTIFACT_ID: "3",
+        E2E_BUILD_ARTIFACT_DIGEST: "a".repeat(64),
+        E2E_BUILD_MANIFEST_SHA256: sha256(canonical(build)),
+        E2E_MATRIX_RESULT: "success",
+      },
+    },
+  );
+const identityReceipt = path.join(
+  reports,
+  "general-studio-identity-chromium.json",
+);
+await fs.rename(identityReceipt, identityReceipt + ".withheld");
+assert.equal(aggregateCli().status, 1, "missing identity receipt must fail");
+await assert.rejects(fs.stat(path.join(reports, "ci-aggregate.json")), {
+  code: "ENOENT",
+});
+await fs.rename(identityReceipt + ".withheld", identityReceipt);
+const aggregated = aggregateCli();
+assert.equal(aggregated.status, 0, aggregated.stderr);
+assert.equal(JSON.parse(aggregated.stdout).lanes, 39);
+assert.equal(
+  JSON.parse(await fs.readFile(path.join(reports, "ci-aggregate.json"), "utf8"))
+    .lanes,
+  39,
+);
 const candidateRoot = path.join(directory, "candidate"),
   policy = JSON.parse(await fs.readFile("config/release-policy.json", "utf8")),
   source = await validateSource(root, {}, await productionOptions(root));

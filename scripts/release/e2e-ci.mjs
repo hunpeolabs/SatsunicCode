@@ -426,7 +426,7 @@ async function main() {
       throw Error("ARTIFACT_INDEX_PAIR_MISMATCH");
     verifyPairPackets(directory, p);
     const result = harness.aggregate(directory, key);
-    if (result.lanes !== 38) throw Error("INCOMPLETE_AGGREGATE");
+    if (result.lanes !== pairs().length) throw Error("INCOMPLETE_AGGREGATE");
     writeExclusive(path.join(directory, "ci-provenance.json"), p);
     writeExclusive(path.join(directory, "ci-aggregate.json"), {
       ...result,

@@ -9,7 +9,7 @@ import { promisify } from "node:util";
 const exec = promisify(execFile),
   root = fileURLToPath(new URL("../../", import.meta.url));
 test(
-  "complete synthetic bundle reaches actual receipt/candidate validators; skipped receipt fails",
+  "actual aggregate CLI rejects a missing lane and admits the complete matrix before candidate validation",
   { timeout: 60000 },
   async (t) => {
     const temp = await fs.mkdtemp(
