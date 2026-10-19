@@ -32,6 +32,7 @@ test('general groups keep every existing spec on Chromium and own the same isola
     "shared-layout.spec.ts",
     "sidebar-outside.spec.ts",
     "studio-hardening.spec.ts",
+    "studio-identity.spec.ts",
     "toast-parity.spec.ts",
     "workspace-controls.spec.ts",
     "workspace-session.spec.ts",

@@ -97,10 +97,10 @@ for (const { lane, browser } of pairs()) {
   const report = {
     suites: [
       {
-        specs: (lane === "general-studio"
-          ? Object.values(studioSegments.GROUPS)
-              .flat()
-              .map((title) => ({ file: "studio-hardening.spec.ts", title }))
+        specs: (studioSegments.isStudioLane(lane)
+          ? studioSegments.LANES[lane].groups
+              .flatMap((name) => studioSegments.GROUPS[name])
+              .map((title) => ({ file: studioSegments.LANES[lane].spec, title }))
           : specs.map((file) => ({ file, title: "synthetic verifier fixture" }))
         ).map(({ file, title }, i) => ({
           id: `fixture-${i}`,
@@ -121,14 +121,15 @@ for (const { lane, browser } of pairs()) {
   };
   let results = report,
     segmentProof;
-  if (lane === "general-studio") {
+  if (studioSegments.isStudioLane(lane)) {
     segmentProof = {
-      format: "feedcode-studio-segments-v1",
+      format: "feedcode-studio-segments-v2",
+      lane,
       segments: [],
       browserMs: 0,
     };
     const reports = [];
-    for (const group of studioSegments.plan(report)) {
+    for (const group of studioSegments.plan(report, lane)) {
       const raw = JSON.stringify(group.discovery);
       const segmentDirectory = path.join(
         evidence,
@@ -159,11 +160,13 @@ for (const { lane, browser } of pairs()) {
       segmentProof,
       harness.sealDigest(seal),
       browser,
+      lane,
     );
-    assert.equal(studioSegments.rows(results).length, 32);
+    const expectedCount = lane === "general-studio" ? 22 : 10;
+    assert.equal(studioSegments.rows(results).length, expectedCount);
     assert.equal(
       new Set(studioSegments.rows(results).map((row) => row.id)).size,
-      32,
+      expectedCount,
     );
   }
   const body = JSON.stringify(report),

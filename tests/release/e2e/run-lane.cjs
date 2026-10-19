@@ -437,7 +437,7 @@ async function runOne(name, browser, { list, reportDir, runId }) {
         env.FIREBASE_AUTH_EMULATOR_HOST = "127.0.0.1:9099";
         if (!list) {
           await phase("startup", () => appRuntime(false));
-          if (name === "general-studio") {
+          if (studioSegments.isStudioLane(name)) {
             await phase("studio-seed", async () => {
               await command(
                 node,
@@ -464,14 +464,15 @@ async function runOne(name, browser, { list, reportDir, runId }) {
       receipt.status = "DISCOVERED_NOT_EXECUTED";
       return receipt;
     }
-    if (name === "general-studio") {
+    if (studioSegments.isStudioLane(name)) {
       const discovery = JSON.parse(
         fs.readFileSync(path.join(allocation, "discovery.json"), "utf8"),
       );
-      const groups = studioSegments.plan(discovery),
+      const groups = studioSegments.plan(discovery, name),
         reports = [];
       const proof = {
-        format: "feedcode-studio-segments-v1",
+        format: "feedcode-studio-segments-v2",
+        lane: name,
         segments: [],
         browserMs: 0,
       };
@@ -577,6 +578,7 @@ async function runOne(name, browser, { list, reportDir, runId }) {
         proof,
         receipt.inputDigest,
         browser,
+        name,
       );
       fs.writeFileSync(
         path.join(allocation, "results.json"),

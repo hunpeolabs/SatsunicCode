@@ -321,7 +321,7 @@ function verifyBundle(directory, lane, browser, seal, r, expectedRunId) {
     )
       throw Error("FIXTURE_COMPILED_PROVENANCE_MISMATCH");
   }
-  if (lane === "general-studio")
+  if (require("./studio-segments.cjs").isStudioLane(lane))
     require("./studio-segments.cjs").verifySegments(
       evidence,
       JSON.parse(bytes("discovery.json")),
@@ -329,6 +329,7 @@ function verifyBundle(directory, lane, browser, seal, r, expectedRunId) {
       JSON.parse(bytes("studio-segments.json")),
       r.inputDigest,
       browser,
+      lane,
     );
   const counts = verifyResults(
     JSON.parse(bytes("discovery.json")),

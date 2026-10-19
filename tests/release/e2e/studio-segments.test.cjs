@@ -5,22 +5,23 @@ const { test } = require("node:test"),
   path = require("node:path");
 const {
   GROUPS,
+  LANES,
   plan,
   remaining,
   merge,
   verifySegments,
 } = require("./studio-segments.cjs");
 const { hash } = require("./evidence.cjs");
-function fixture() {
-  const titles = Object.values(GROUPS).flat();
+function fixture(lane = "general-studio") {
+  const titles = LANES[lane].groups.flatMap((name) => GROUPS[name]);
   const report = {
     errors: [],
     suites: [
       {
-        file: "studio-hardening.spec.ts",
+        file: LANES[lane].spec,
         specs: titles.map((title, i) => ({
           id: "id" + i,
-          file: "studio-hardening.spec.ts",
+          file: LANES[lane].spec,
           title,
           tests: [
             {
@@ -33,16 +34,17 @@ function fixture() {
         })),
       },
     ],
-    stats: { expected: 32, duration: 1234 },
+    stats: { expected: titles.length, duration: 1234 },
   };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "studio-segments-test-")),
     proof = {
-      format: "feedcode-studio-segments-v1",
+      format: "feedcode-studio-segments-v2",
+      lane,
       segments: [],
       browserMs: 0,
     },
     reports = [];
-  for (const group of plan(report)) {
+  for (const group of plan(report, lane)) {
     const dest = path.join(dir, "studio-segments", group.name);
     fs.mkdirSync(dest, { recursive: true });
     const d = JSON.stringify(group.discovery),
@@ -62,7 +64,7 @@ function fixture() {
     proof.browserMs += 1000;
     reports.push(group.discovery);
   }
-  return { dir, report, proof, combined: merge(reports) };
+  return { lane, dir, report, proof, combined: merge(reports) };
 }
 function check(f) {
   return verifySegments(
@@ -72,6 +74,7 @@ function check(f) {
     f.proof,
     "seal",
     "chromium",
+    f.lane,
   );
 }
 function using(fn) {
@@ -82,7 +85,7 @@ function using(fn) {
     fs.rmSync(f.dir, { recursive: true, force: true });
   }
 }
-test("exact32 tests assigned once; original dependent learner steps retain order", () =>
+test("exact22 primary tests assigned once; original dependent learner steps retain order", () =>
   using((f) => {
     a.equal(check(f), true);
     const g = GROUPS.learner;
@@ -187,4 +190,44 @@ test("one shared browser and reporter budget, never fresh per group", () => {
   });
   for (const v of [-1, NaN, Infinity, 540000, 600000])
     a.throws(() => remaining(v));
+});
+
+test("two owned lanes preserve the exact disjoint32-case Studio union", () => {
+  const selected = Object.values(LANES).flatMap((l) => l.groups);
+  a.deepEqual(selected, Object.keys(GROUPS));
+  const titles = selected.flatMap((n) => GROUPS[n]);
+  a.equal(titles.length, 32);
+  a.equal(new Set(titles).size, 32);
+  a.deepEqual(LANES["general-studio"].groups, [
+    "navigation",
+    "management",
+    "learner",
+  ]);
+  a.deepEqual(LANES["general-studio-identity"].groups, ["identity"]);
+});
+test("identity lane verifies all10 raw cases and rejects foreign lane or filename", () => {
+  const f = fixture("general-studio-identity");
+  try {
+    a.equal(check(f), true);
+    a.equal(f.report.suites[0].specs.length, 10);
+    a.throws(() => plan(f.report, "general-studio"), /COVERAGE/);
+    f.proof.lane = "general-studio";
+    a.throws(() => check(f), /MISSING_STUDIO_SEGMENTS/);
+    f.proof.lane = f.lane;
+    const file = path.join(f.dir, "studio-segments/identity/results.json");
+    const raw = JSON.parse(fs.readFileSync(file));
+    raw.suites[0].specs[0].file = "studio-hardening.spec.ts";
+    const bytes = JSON.stringify(raw);
+    fs.writeFileSync(file, bytes);
+    f.proof.segments[0].resultsHash = hash(bytes);
+    a.throws(() => check(f));
+  } finally {
+    fs.rmSync(f.dir, { recursive: true, force: true });
+  }
+});
+test("unknown Studio lane cannot select or validate an alternate partition", () => {
+  a.throws(
+    () => plan({ suites: [] }, "general-studio-foreign"),
+    /UNKNOWN_STUDIO_LANE/,
+  );
 });

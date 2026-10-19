@@ -4,7 +4,7 @@ const {blankStudioInput, parseStudioPublication} = require(path.join(repo, 'func
 const {emptyProject} = require(path.join(repo, 'functions/lib/packages/domain/src/studio-projects.js'));
 
 function assertEnvironment(env) {
-  if (env.GCLOUD_PROJECT !== 'demo-satsuniccode' || env.FEEDCODE_E2E_LANE !== 'general-studio' ||
+  if (env.GCLOUD_PROJECT !== 'demo-satsuniccode' || !require('./studio-segments.cjs').isStudioLane(env.FEEDCODE_E2E_LANE) ||
       env.FIRESTORE_EMULATOR_HOST !== '127.0.0.1:8080' || env.FIREBASE_AUTH_EMULATOR_HOST !== '127.0.0.1:9099')
     throw Error('OWNED_STUDIO_DEMO_ENV_REQUIRED');
   assertAllocation(env.FEEDCODE_E2E_ALLOCATION, 'lane');

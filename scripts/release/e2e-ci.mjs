@@ -60,6 +60,7 @@ export function pairs() {
     "general-builder": ["chromium"],
     "general-workspace": ["chromium"],
     "general-studio": ["chromium"],
+    "general-studio-identity": ["chromium"],
     visualizer: ["chromium", "firefox", "webkit"],
     editor: ["chromium", "firefox", "webkit"],
     "execution-panel": ["chromium", "firefox", "webkit"],
@@ -82,10 +83,10 @@ export function pairs() {
   )
     throw Error("REQUIRED_ENGINE_SET_CHANGED");
   if (
-    result.length !== 38 ||
-    new Set(result.map((x) => `${x.lane}/${x.browser}`)).size !== 38
+    result.length !== 39 ||
+    new Set(result.map((x) => `${x.lane}/${x.browser}`)).size !== 39
   )
-    throw Error("EXACT_38_PAIR_INVENTORY_REQUIRED");
+    throw Error("EXACT_39_PAIR_INVENTORY_REQUIRED");
   return result;
 }
 export function outputSeal(base = root) {

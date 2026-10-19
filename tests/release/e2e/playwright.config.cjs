@@ -9,8 +9,10 @@ const studioSegment = process.env.FEEDCODE_E2E_STUDIO_SEGMENT;
 const remainingBrowser = Number(process.env.FEEDCODE_E2E_BROWSER_BUDGET_MS);
 if (
   studioSegment &&
-  (name !== "general-studio" ||
-    !Object.hasOwn(require("./studio-segments.cjs").GROUPS, studioSegment) ||
+  (!require("./studio-segments.cjs").isStudioLane(name) ||
+    !require("./studio-segments.cjs").LANES[name].groups.includes(
+      studioSegment,
+    ) ||
     !Number.isSafeInteger(remainingBrowser) ||
     remainingBrowser < 1 ||
     remainingBrowser > 540000)

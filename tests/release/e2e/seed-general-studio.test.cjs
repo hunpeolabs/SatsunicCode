@@ -8,6 +8,7 @@ test('Studio seed requires its exact owned demo allocation and local endpoints',
     FIRESTORE_EMULATOR_HOST:'127.0.0.1:8080', FIREBASE_AUTH_EMULATOR_HOST:'127.0.0.1:9099', FEEDCODE_E2E_ALLOCATION:allocation};
   try {
     assertEnvironment(env);
+    assertEnvironment({...env,FEEDCODE_E2E_LANE:"general-studio-identity"});
     for (const field of Object.keys(env)) assert.throws(()=>assertEnvironment({...env,[field]:'unapproved'}));
     assert.throws(()=>assertEnvironment({}));
   } finally { fs.rmSync(allocation,{recursive:true,force:true}); }

@@ -45,6 +45,21 @@ const GROUPS = Object.freeze({
   ],
 });
 for (const titles of Object.values(GROUPS)) Object.freeze(titles);
+const LANES = Object.freeze({
+  "general-studio": Object.freeze({
+    spec: "studio-hardening.spec.ts",
+    groups: Object.freeze(["navigation", "management", "learner"]),
+  }),
+  "general-studio-identity": Object.freeze({
+    spec: "studio-identity.spec.ts",
+    groups: Object.freeze(["identity"]),
+  }),
+});
+const isStudioLane = (name) => Object.hasOwn(LANES, name);
+function laneGroups(lane) {
+  if (!isStudioLane(lane)) throw Error("UNKNOWN_STUDIO_LANE");
+  return LANES[lane].groups;
+}
 const BROWSER_BUDGET_MS = 540000,
   PROCESS_BUDGET_MS = 600000;
 const sha = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
@@ -82,8 +97,9 @@ function select(report, name) {
   result.suites = filter(result.suites);
   return result;
 }
-function plan(discovery) {
-  const expected = Object.values(GROUPS).flat(),
+function plan(discovery, lane = "general-studio") {
+  const names = laneGroups(lane),
+    expected = names.flatMap((name) => GROUPS[name]),
     found = rows(discovery).map((r) => r.title);
   if (
     discovery.errors?.length ||
@@ -91,7 +107,7 @@ function plan(discovery) {
     JSON.stringify([...found].sort()) !== JSON.stringify([...expected].sort())
   )
     throw Error("STUDIO_COVERAGE_CHANGED");
-  return Object.keys(GROUPS).map((name) => ({
+  return names.map((name) => ({
     name,
     discovery: select(discovery, name),
     grep:
@@ -132,12 +148,14 @@ function verifySegments(
   proof,
   inputDigest,
   browser,
+  lane = "general-studio",
 ) {
   const { verifyResults } = require("./evidence.cjs");
-  const expected = plan(discovery),
+  const expected = plan(discovery, lane),
     reports = [];
   if (
-    proof?.format !== "feedcode-studio-segments-v1" ||
+    proof?.format !== "feedcode-studio-segments-v2" ||
+    proof.lane !== lane ||
     proof.segments?.length !== expected.length
   )
     throw Error("MISSING_STUDIO_SEGMENTS");
@@ -166,7 +184,7 @@ function verifySegments(
       result = JSON.parse(b);
     if (JSON.stringify(parsed) !== JSON.stringify(group.discovery))
       throw Error("STUDIO_SEGMENT_DISCOVERY_MISMATCH");
-    verifyResults(parsed, result, ["studio-hardening.spec.ts"], browser);
+    verifyResults(parsed, result, [LANES[lane].spec], browser);
     reports.push(result);
     spent += record.browserMs;
   });
@@ -176,11 +194,13 @@ function verifySegments(
     JSON.stringify(merge(reports)) !== JSON.stringify(combined)
   )
     throw Error("STUDIO_SEGMENT_UNION_MISMATCH");
-  verifyResults(discovery, combined, ["studio-hardening.spec.ts"], browser);
+  verifyResults(discovery, combined, [LANES[lane].spec], browser);
   return true;
 }
 module.exports = {
   GROUPS,
+  LANES,
+  isStudioLane,
   BROWSER_BUDGET_MS,
   PROCESS_BUDGET_MS,
   rows,

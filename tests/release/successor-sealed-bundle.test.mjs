@@ -34,6 +34,13 @@ test(
     await git(["checkout", "--detach", head.trim()], copy);
     const files = [
       "scripts/release/kms.mjs",
+      "scripts/release/e2e-ci.mjs",
+      "tests/e2e/studio-hardening.spec.ts",
+      "tests/e2e/studio-identity.spec.ts",
+      "tests/e2e/studio-hardening-fixture.ts",
+      ...(await fs.readdir(path.join(root, "tests/release/e2e")))
+        .filter((name) => /\.(?:cjs|json)$/.test(name))
+        .map((name) => `tests/release/e2e/${name}`),
       ...(await fs.readdir(path.join(root, "scripts/release")))
         .filter((n) => /^successor-[a-z-]+\.(mjs|py)$/.test(n))
         .map((n) => `scripts/release/${n}`),
