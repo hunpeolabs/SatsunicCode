@@ -37,3 +37,49 @@ export function Field({
     </label>
   );
 }
+
+export function PageHeading({
+  title,
+  description,
+  actions,
+}: {
+  title: string;
+  description?: string;
+  actions?: ReactNode;
+}) {
+  return (
+    <header className="studio-heading">
+      <div>
+        <h1>{title}</h1>
+        {description && <p>{description}</p>}
+      </div>
+      {actions && <div className="studio-actions">{actions}</div>}
+    </header>
+  );
+}
+export function WorkflowProgress({
+  labels,
+  current,
+}: {
+  labels: string[];
+  current: number;
+}) {
+  const { w } = useWords();
+  return (
+    <ol
+      className="studio-workflow-progress"
+      aria-label={w("Tiến trình", "Progress")}
+    >
+      {labels.map((label, i) => (
+        <li
+          key={label}
+          aria-current={i === current ? "step" : undefined}
+          data-complete={i < current}
+        >
+          <span aria-hidden="true">{i < current ? "✓" : i + 1}</span>
+          {label}
+        </li>
+      ))}
+    </ol>
+  );
+}

@@ -1,5 +1,5 @@
 import { featureLabel } from "../../growth/labels";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type {
   FeedbackCase,
   FeedbackStatus,
@@ -30,7 +30,9 @@ export default function FeedbackInbox({
 }: {
   scope?: string;
 }) {
+  const detailRef = useRef<HTMLElement>(null);
   const { w, en } = useWords(),
+    [statsOpen, setStatsOpen] = useState(false),
     [status, setStatus] = useState(""),
     [cursor, setCursor] = useState<string>(),
     [selected, setSelected] = useState<string>(),
@@ -56,13 +58,17 @@ export default function FeedbackInbox({
       { scope: detail.value?.case.feature },
       !!detail.value,
     );
+  useEffect(() => {
+    if (selected && detail.value?.case.caseRef === selected)
+      detailRef.current?.focus();
+  }, [selected, detail.value?.case.caseRef]);
   const stats = useGrowth<{
     statuses: { status: FeedbackStatus; count: number }[];
     ratings: { rating: number; count: number }[];
     rated: number;
     average: number | null;
     asOf: number;
-  }>("getFeedbackStats", { scope, days: 30 });
+  }>("getFeedbackStats", { scope, days: 30 }, statsOpen);
   const dirty =
     !!note || next !== undefined || assignee !== undefined || !!pending;
   useEffect(() => {
@@ -156,233 +162,271 @@ export default function FeedbackInbox({
     );
   return (
     <div className={styles.root}>
-      <h1>{w("Góp ý", "Feedback")}</h1>
-      {stats.value && (
-        <div className={styles.grid}>
-          <Panel title={w("Góp ý trong 30 ngày", "Feedback · 30 days")}>
-            <Bars
-              items={stats.value.statuses.map((s) => ({
-                label: label(s.status),
-                value: s.count,
-              }))}
-            />
-          </Panel>
-          <Panel
-            title={w("Trải nghiệm", "Experience")}
-            note={w(
-              "Đánh giá tự nguyện · không đại diện cho mọi người dùng",
-              "Optional ratings · not representative of all users",
-            )}
-          >
-            <Stat
-              label={w("Điểm trung bình", "Average rating")}
-              value={
-                stats.value.average === null
-                  ? w("Chưa đủ đánh giá", "Not enough ratings")
-                  : `${stats.value.average.toFixed(1)} / 5`
-              }
-            />
-            <p>
-              {stats.value.rated} {w("đánh giá", "ratings")}
-            </p>
-            {stats.value.rated >= 5 && (
+      <details
+        className="studio-insights"
+        onToggle={(e) => setStatsOpen(e.currentTarget.open)}
+      >
+        <summary>{w("Thống kê 30 ngày", "30-day summary")}</summary>
+        {stats.value && (
+          <div className={styles.grid}>
+            <Panel title={w("Góp ý trong 30 ngày", "Feedback · 30 days")}>
               <Bars
-                items={stats.value.ratings.map((r) => ({
-                  label: `${r.rating} / 5`,
-                  value: r.count,
+                items={stats.value.statuses.map((s) => ({
+                  label: label(s.status),
+                  value: s.count,
                 }))}
               />
-            )}
-          </Panel>
-        </div>
-      )}
-      {!!stats.error && <p role="alert">{growthError(stats.error, en)}</p>}
-      <div className={styles.filters}>
-        <label>
-          {w("Trạng thái", "Status")}
-          <select
-            value={status}
-            onChange={(e) => {
-              setStatus(e.target.value);
-              setCursor(undefined);
-            }}
-          >
-            <option value="">{w("Tất cả", "All")}</option>
-            {(Object.keys(names) as FeedbackStatus[]).map((s) => (
-              <option value={s} key={s}>
-                {label(s)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button onClick={list.reload}>{w("Làm mới", "Refresh")}</button>
-      </div>
-      {!!list.error && <p role="alert">{growthError(list.error, en)}</p>}
-      <DataTable
-        headers={[
-          w("Nội dung", "Message"),
-          w("Tính năng", "Feature"),
-          w("Trạng thái", "Status"),
-          w("Đánh giá", "Rating"),
-          "",
-        ]}
-        rows={(list.value?.items ?? []).map((c) => [
-          c.body.slice(0, 90),
-          featureLabel(c.feature, en),
-          label(c.status),
-          c.rating ? `${c.rating}/5` : "—",
-          <button
-            disabled={busy}
-            onClick={() => {
-              if (
-                dirty &&
-                !confirm(w("Rời góp ý đang sửa?", "Leave this draft?"))
-              )
-                return;
-              setSelected(c.caseRef);
-              setHistoryCursor(undefined);
-              setNote("");
-              setNext(undefined);
-              setAssignee(undefined);
-              setPending(undefined);
-              setError("");
-              setSaved(false);
-            }}
-          >
-            {w("Xem", "View")}
-          </button>,
-        ])}
-      />
-      <div className={styles.filters}>
-        <button disabled={!cursor} onClick={() => setCursor(undefined)}>
-          {w("Về đầu", "First page")}
-        </button>
-        <button
-          disabled={!list.value?.nextCursor || list.loading}
-          onClick={() => setCursor(list.value!.nextCursor!)}
-        >
-          {w("Tiếp", "Next")}
-        </button>
-      </div>
-      {!!detail.error && <p role="alert">{growthError(detail.error, en)}</p>}
-      {detail.value && (
-        <Panel title={w("Chi tiết góp ý", "Feedback detail")}>
-          <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-            {detail.value.case.body}
-          </p>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void save();
-            }}
-          >
-            <fieldset disabled={busy || !!pending || detail.loading}>
-              <div className={styles.filters}>
-                <label>
-                  {w("Trạng thái", "Status")}
-                  <select
-                    value={next ?? detail.value.case.status}
-                    onChange={(e) => {
-                      setNext(e.target.value as FeedbackStatus);
-                      mark();
-                    }}
-                  >
-                    {(Object.keys(names) as FeedbackStatus[]).map((s) => (
-                      <option
-                        key={s}
-                        value={s}
-                        disabled={
-                          !transitionAllowed(
-                            detail.value!.case.status,
-                            s,
-                            "reason",
-                          )
-                        }
-                      >
-                        {label(s)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  {w("Người xử lý", "Assignee")}
-                  <select
-                    value={
-                      assignee === undefined
-                        ? (detail.value.case.assignee ?? "")
-                        : (assignee ?? "")
-                    }
-                    onChange={(e) => {
-                      setAssignee(e.target.value || null);
-                      mark();
-                    }}
-                  >
-                    <option value="">
-                      {w("Chưa phân công", "Unassigned")}
-                    </option>
-                    {(staff.value?.items ?? []).map((s) => (
-                      <option key={s.uid} value={s.uid}>
-                        {s.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <label>
-                {w("Ghi chú nội bộ", "Internal note")}
-                <textarea
-                  value={note}
-                  maxLength={1000}
-                  onChange={(e) => {
-                    setNote(e.target.value);
-                    mark();
-                  }}
-                  style={{ display: "block", width: "100%", minHeight: 100 }}
-                />
-              </label>
-            </fieldset>
-            {!!error && (
-              <p role="alert">
-                {error}{" "}
-                <button type="button" onClick={detail.reload}>
-                  {w("Tải bản mới", "Reload latest")}
-                </button>
-              </p>
-            )}
-            {saved && (
-              <p role="status">{w("Đã lưu thay đổi.", "Changes saved.")}</p>
-            )}
-            <button disabled={busy || detail.loading}>
-              {busy
-                ? w("Đang lưu…", "Saving…")
-                : pending
-                  ? w("Kiểm tra lại", "Check again")
-                  : w("Lưu thay đổi", "Save changes")}
-            </button>
-          </form>
-          <h3>{w("Lịch sử xử lý", "History")}</h3>
-          <ul>
-            {detail.value.history.map((h) => (
-              <li key={h.revision}>
-                {label(h.status)} · {new Date(h.at).toLocaleString()}{" "}
-                {h.note && <p>{h.note}</p>}
-              </li>
-            ))}
-          </ul>
-          {historyCursor && (
-            <button onClick={() => setHistoryCursor(undefined)}>
-              {w("Mới nhất", "Latest")}
-            </button>
-          )}{" "}
-          {detail.value.nextHistoryCursor && (
-            <button
-              onClick={() => setHistoryCursor(detail.value!.nextHistoryCursor!)}
+            </Panel>
+            <Panel
+              title={w("Trải nghiệm", "Experience")}
+              note={w(
+                "Đánh giá tự nguyện · không đại diện cho mọi người dùng",
+                "Optional ratings · not representative of all users",
+              )}
             >
-              {w("Xem trước đó", "Older updates")}
-            </button>
+              <Stat
+                label={w("Điểm trung bình", "Average rating")}
+                value={
+                  stats.value.average === null
+                    ? w("Chưa đủ đánh giá", "Not enough ratings")
+                    : `${stats.value.average.toFixed(1)} / 5`
+                }
+              />
+              <p>
+                {stats.value.rated} {w("đánh giá", "ratings")}
+              </p>
+              {stats.value.rated >= 5 && (
+                <Bars
+                  items={stats.value.ratings.map((r) => ({
+                    label: `${r.rating} / 5`,
+                    value: r.count,
+                  }))}
+                />
+              )}
+            </Panel>
+          </div>
+        )}
+        {!!stats.error && <p role="alert">{growthError(stats.error, en)}</p>}
+      </details>
+      <div className="studio-queue-layout">
+        <section aria-label={w("Danh sách góp ý", "Feedback list")}>
+          <div className={styles.filters}>
+            <label>
+              {w("Trạng thái", "Status")}
+              <select
+                value={status}
+                onChange={(e) => {
+                  setStatus(e.target.value);
+                  setCursor(undefined);
+                }}
+              >
+                <option value="">{w("Tất cả", "All")}</option>
+                {(Object.keys(names) as FeedbackStatus[]).map((s) => (
+                  <option value={s} key={s}>
+                    {label(s)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button onClick={list.reload}>{w("Làm mới", "Refresh")}</button>
+          </div>
+          {!!list.error && <p role="alert">{growthError(list.error, en)}</p>}
+          {list.loading && <p role="status">{w("Đang tải…", "Loading…")}</p>}
+          {!list.loading && !list.error && (
+            <DataTable
+              headers={[
+                w("Nội dung", "Message"),
+                w("Tính năng", "Feature"),
+                w("Trạng thái", "Status"),
+                w("Đánh giá", "Rating"),
+                "",
+              ]}
+              rows={(list.value?.items ?? []).map((c) => [
+                c.body.slice(0, 90),
+                featureLabel(c.feature, en),
+                label(c.status),
+                c.rating ? `${c.rating}/5` : "—",
+                <button
+                  disabled={busy}
+                  onClick={() => {
+                    if (
+                      dirty &&
+                      !confirm(w("Rời góp ý đang sửa?", "Leave this draft?"))
+                    )
+                      return;
+                    setSelected(c.caseRef);
+                    setHistoryCursor(undefined);
+                    setNote("");
+                    setNext(undefined);
+                    setAssignee(undefined);
+                    setPending(undefined);
+                    setError("");
+                    setSaved(false);
+                  }}
+                >
+                  {w("Xem", "View")}
+                </button>,
+              ])}
+            />
           )}
-        </Panel>
-      )}
+          <div className={styles.filters}>
+            <button disabled={!cursor} onClick={() => setCursor(undefined)}>
+              {w("Về đầu", "First page")}
+            </button>
+            <button
+              disabled={!list.value?.nextCursor || list.loading}
+              onClick={() => setCursor(list.value!.nextCursor!)}
+            >
+              {w("Tiếp", "Next")}
+            </button>
+          </div>
+        </section>
+        <section
+          ref={detailRef}
+          tabIndex={-1}
+          aria-label={w("Góp ý đang chọn", "Selected feedback")}
+        >
+          {!selected && (
+            <div className="studio-empty">
+              {w(
+                "Chọn góp ý để xem và xử lý.",
+                "Select feedback to view and triage.",
+              )}
+            </div>
+          )}
+          {detail.loading && <p role="status">{w("Đang tải…", "Loading…")}</p>}
+          {!!detail.error && (
+            <p role="alert">
+              {growthError(detail.error, en)}{" "}
+              <button onClick={detail.reload}>{w("Thử lại", "Retry")}</button>
+            </p>
+          )}
+          {detail.value && (
+            <Panel title={w("Chi tiết góp ý", "Feedback detail")}>
+              <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                {detail.value.case.body}
+              </p>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void save();
+                }}
+              >
+                <fieldset disabled={busy || !!pending || detail.loading}>
+                  <div className={styles.filters}>
+                    <label>
+                      {w("Trạng thái", "Status")}
+                      <select
+                        value={next ?? detail.value.case.status}
+                        onChange={(e) => {
+                          setNext(e.target.value as FeedbackStatus);
+                          mark();
+                        }}
+                      >
+                        {(Object.keys(names) as FeedbackStatus[]).map((s) => (
+                          <option
+                            key={s}
+                            value={s}
+                            disabled={
+                              !transitionAllowed(
+                                detail.value!.case.status,
+                                s,
+                                "reason",
+                              )
+                            }
+                          >
+                            {label(s)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      {w("Người xử lý", "Assignee")}
+                      <select
+                        value={
+                          assignee === undefined
+                            ? (detail.value.case.assignee ?? "")
+                            : (assignee ?? "")
+                        }
+                        onChange={(e) => {
+                          setAssignee(e.target.value || null);
+                          mark();
+                        }}
+                      >
+                        <option value="">
+                          {w("Chưa phân công", "Unassigned")}
+                        </option>
+                        {(staff.value?.items ?? []).map((s) => (
+                          <option key={s.uid} value={s.uid}>
+                            {s.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+                  <label>
+                    {w("Ghi chú nội bộ", "Internal note")}
+                    <textarea
+                      value={note}
+                      maxLength={1000}
+                      onChange={(e) => {
+                        setNote(e.target.value);
+                        mark();
+                      }}
+                      style={{
+                        display: "block",
+                        width: "100%",
+                        minHeight: 100,
+                      }}
+                    />
+                  </label>
+                </fieldset>
+                {!!error && (
+                  <p role="alert">
+                    {error}{" "}
+                    <button type="button" onClick={detail.reload}>
+                      {w("Tải bản mới", "Reload latest")}
+                    </button>
+                  </p>
+                )}
+                {saved && (
+                  <p role="status">{w("Đã lưu thay đổi.", "Changes saved.")}</p>
+                )}
+                <button disabled={busy || detail.loading}>
+                  {busy
+                    ? w("Đang lưu…", "Saving…")
+                    : pending
+                      ? w("Kiểm tra lại", "Check again")
+                      : w("Lưu thay đổi", "Save changes")}
+                </button>
+              </form>
+              <h3>{w("Lịch sử xử lý", "History")}</h3>
+              <ul>
+                {detail.value.history.map((h) => (
+                  <li key={h.revision}>
+                    {label(h.status)} · {new Date(h.at).toLocaleString()}{" "}
+                    {h.note && <p>{h.note}</p>}
+                  </li>
+                ))}
+              </ul>
+              {historyCursor && (
+                <button onClick={() => setHistoryCursor(undefined)}>
+                  {w("Mới nhất", "Latest")}
+                </button>
+              )}{" "}
+              {detail.value.nextHistoryCursor && (
+                <button
+                  onClick={() =>
+                    setHistoryCursor(detail.value!.nextHistoryCursor!)
+                  }
+                >
+                  {w("Xem trước đó", "Older updates")}
+                </button>
+              )}
+            </Panel>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

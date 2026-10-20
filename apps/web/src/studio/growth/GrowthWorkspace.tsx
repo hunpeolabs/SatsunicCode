@@ -1,6 +1,6 @@
 import { featureLabel } from "../../growth/labels";
 import { useState } from "react";
-import { useWords } from "../ui";
+import { useWords, PageHeading } from "../ui";
 import GrowthOverview from "./GrowthOverview";
 import UserDirectory from "./UserDirectory";
 import FeedbackInbox from "../feedback/FeedbackInbox";
@@ -48,6 +48,21 @@ export default function GrowthWorkspace({
     );
   return (
     <>
+      {view === "feedback" && (
+        <PageHeading
+          title={w("Góp ý", "Feedback")}
+          description={w("Xem và xử lý góp ý.", "Review and triage feedback.")}
+        />
+      )}
+      {view === "users" && (
+        <PageHeading
+          title={w("Người dùng", "Users")}
+          description={w(
+            "Tra cứu hồ sơ và tiến độ học tập.",
+            "Find profiles and learning progress.",
+          )}
+        />
+      )}
       <div className={styles.filters}>
         <label>
           {w("Phạm vi", "Scope")}

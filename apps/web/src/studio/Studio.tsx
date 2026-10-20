@@ -18,6 +18,7 @@ import type { StudioGrant } from "../../../../packages/domain/src/studio";
 import { studioError } from "./api";
 import { useWords } from "./ui";
 import "./studio.css";
+import "./studio-patterns.css";
 import { growthEnabled } from "../growth/api";
 const GrowthWorkspace = lazy(() => import("./growth/GrowthWorkspace"));
 const StudioProjects = lazy(() => import("./StudioProjects"));
@@ -55,6 +56,7 @@ export default function Studio({
     [error, setError] = useState(""),
     [attempt, setAttempt] = useState(0);
   const [params, setParams] = useSearchParams();
+  const [analyticsOpen, setAnalyticsOpen] = useState(false);
   const [dirty, setDirty] = useState(false);
   const view = params.get("view") ?? "overview",
     id = params.get("id");
@@ -111,7 +113,10 @@ export default function Studio({
     const changed = () => setDirty(true);
     window.addEventListener("studio:saved", saved);
     window.addEventListener("studio:changed", changed);
-    return () => { window.removeEventListener("studio:saved", saved); window.removeEventListener("studio:changed", changed); };
+    return () => {
+      window.removeEventListener("studio:saved", saved);
+      window.removeEventListener("studio:changed", changed);
+    };
   }, []);
   useEffect(() => {
     document.body.dataset.studioDirty = String(dirty);
@@ -166,7 +171,10 @@ export default function Studio({
                 "Manage Feedcode content.",
               )}
               <br />
-              {w("Dành cho tài khoản được cấp quyền.", "For authorized accounts.")}
+              {w(
+                "Dành cho tài khoản được cấp quyền.",
+                "For authorized accounts.",
+              )}
             </p>
             <GoogleAction className="button studio-login__google">
               {w("Đăng nhập bằng Google", "Sign in with Google")}
@@ -197,8 +205,24 @@ export default function Studio({
     permissions.some((p) => management?.permissions.includes(p as never));
   const destinations: StudioDestination[] = [
     { id: "overview", label: w("Tổng quan", "Overview"), group: "home" },
-    ...(growthEnabled("growth") && has("learners-read") ? [{id:"growth-users",label:w("Người dùng","Users"),group:"people" as const}]:[]),
-    ...(growthEnabled("feedback") && has("feedback-manage") ? [{id:"feedback",label:w("Góp ý","Feedback"),group:"people" as const}]:[]),
+    ...(growthEnabled("growth") && has("learners-read")
+      ? [
+          {
+            id: "growth-users",
+            label: w("Người dùng", "Users"),
+            group: "people" as const,
+          },
+        ]
+      : []),
+    ...(growthEnabled("feedback") && has("feedback-manage")
+      ? [
+          {
+            id: "feedback",
+            label: w("Góp ý", "Feedback"),
+            group: "people" as const,
+          },
+        ]
+      : []),
     ...(access
       ? [
           {
@@ -208,12 +232,12 @@ export default function Studio({
           },
           {
             id: "catalog",
-            label: w("Thư viện nguồn", "Source library"),
+            label: w("Thư viện", "Library"),
             group: "content" as const,
           },
           {
             id: "review",
-            label: w("Duyệt & xuất bản", "Review & publish"),
+            label: w("Duyệt bài", "Review"),
             group: "content" as const,
           },
           {
@@ -239,7 +263,7 @@ export default function Studio({
       ? [
           {
             id: "community",
-            label: w("Công ty & đánh giá", "Companies & reviews"),
+            label: w("Công ty", "Companies"),
             group: "people" as const,
           },
         ]
@@ -257,7 +281,7 @@ export default function Studio({
       ? [
           {
             id: "support",
-            label: w("Hỗ trợ học viên", "Learner support"),
+            label: w("Hỗ trợ", "Support"),
             group: "people" as const,
           },
         ]
@@ -275,7 +299,7 @@ export default function Studio({
       ? [
           {
             id: "assets",
-            label: w("Tệp & nhập dữ liệu", "Files & imports"),
+            label: w("Tệp & nhập liệu", "Files & imports"),
             group: "manage" as const,
           },
         ]
@@ -293,7 +317,7 @@ export default function Studio({
       ? [
           {
             id: "audit",
-            label: w("Nhật ký & vận hành", "Activity & operations"),
+            label: w("Hoạt động", "Activity"),
             group: "manage" as const,
           },
         ]
@@ -339,7 +363,12 @@ export default function Studio({
           </div>
         </header>
         <ScopeLabelsProvider capabilities={capabilities}>
-          <div className="studio-canvas" id="studio-main" tabIndex={-1}>
+          <div
+            className="studio-canvas"
+            data-studio-view={view}
+            id="studio-main"
+            tabIndex={-1}
+          >
             <StudioModuleBoundary
               key={`${view}:${id ?? ""}:${user.uid}`}
               title={w("Chưa mở được mục này", "This section could not open")}
@@ -361,12 +390,28 @@ export default function Studio({
                     access={access}
                     uid={user.uid}
                     onDirty={setDirty}
-                    onBack={() => navigate("content")}
+                    onBack={() =>
+                      navigate(view === "review" ? "review" : "content")
+                    }
                   />
-                ) : view === "feedback" && management && has("feedback-manage") && growthEnabled("feedback") ? (
-                  <GrowthWorkspace key={user.uid} tracks={management.tracks} view="feedback" />
-                ) : view === "growth-users" && management && has("learners-read") && growthEnabled("growth") ? (
-                  <GrowthWorkspace key={user.uid} tracks={management.tracks} view="users" />
+                ) : view === "feedback" &&
+                  management &&
+                  has("feedback-manage") &&
+                  growthEnabled("feedback") ? (
+                  <GrowthWorkspace
+                    key={user.uid}
+                    tracks={management.tracks}
+                    view="feedback"
+                  />
+                ) : view === "growth-users" &&
+                  management &&
+                  has("learners-read") &&
+                  growthEnabled("growth") ? (
+                  <GrowthWorkspace
+                    key={user.uid}
+                    tracks={management.tracks}
+                    view="users"
+                  />
                 ) : view === "dsa-publishing" && access ? (
                   <StudioDsaPublishing
                     key={user.uid}
@@ -414,7 +459,6 @@ export default function Studio({
                 ) : view === "overview" ? (
                   <>
                     {!access && <h1>{w("Tổng quan", "Overview")}</h1>}
-                    {management && has("growth-read") && growthEnabled("growth") && <GrowthWorkspace key={user.uid} tracks={management.tracks} canReadLearners={has("learners-read")} />}
                     {!access && management && (
                       <ManagementOverview onOpen={navigate} />
                     )}
@@ -427,6 +471,25 @@ export default function Studio({
                         onOpen={(id) => navigate("content", id)}
                       />
                     )}
+                    {management &&
+                      has("growth-read") &&
+                      growthEnabled("growth") && (
+                        <details
+                          className="studio-insights"
+                          onToggle={(e) =>
+                            setAnalyticsOpen(e.currentTarget.open)
+                          }
+                        >
+                          <summary>{w("Thống kê", "Analytics")}</summary>
+                          {analyticsOpen && (
+                            <GrowthWorkspace
+                              key={user.uid}
+                              tracks={management.tracks}
+                              canReadLearners={has("learners-read")}
+                            />
+                          )}
+                        </details>
+                      )}
                   </>
                 ) : view === "audit" ? (
                   management ? (
@@ -441,7 +504,7 @@ export default function Studio({
                   <StudioLibrary
                     access={access}
                     reviewOnly={view === "review"}
-                    onOpen={(id) => navigate("content", id)}
+                    onOpen={(id) => navigate(view, id)}
                   />
                 ) : (
                   <p role="alert">

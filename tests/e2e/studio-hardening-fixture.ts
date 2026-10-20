@@ -24,18 +24,18 @@ let uid: string, project: StudioPublication, roadmap: StudioPublication;
 const navItems = [
   "Tổng quan",
   "Nội dung",
-  "Thư viện nguồn",
-  "Duyệt & xuất bản",
+  "Thư viện",
+  "Duyệt bài",
   "Biên tập DSA",
   "AI Builder",
   "Phỏng vấn",
-  "Công ty & đánh giá",
+  "Công ty",
   "Thu nhập",
-  "Hỗ trợ học viên",
+  "Hỗ trợ",
   "Trang chủ",
-  "Tệp & nhập dữ liệu",
+  "Tệp & nhập liệu",
   "Đội ngũ",
-  "Nhật ký & vận hành",
+  "Hoạt động",
 ];
 async function signIn(page: Page) {
   await page.goto("/studio-test.html");

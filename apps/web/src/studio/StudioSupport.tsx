@@ -67,9 +67,9 @@ export default function StudioSupport({
   return (
     <>
       {learner ? (
-        <h2>{w("Hỗ trợ học viên", "Learner support")}</h2>
+        <h2>{w("Hỗ trợ", "Support")}</h2>
       ) : (
-        <h1>{w("Hỗ trợ học viên", "Learner support")}</h1>
+        <h1>{w("Hỗ trợ", "Support")}</h1>
       )}
       <Tabs
         value={tab}
@@ -96,6 +96,10 @@ export default function StudioSupport({
           {learner && <OpenCase onSaved={r.reload} />}{" "}
           {tab === "triage" && assignment && (
             <section className="studio-panel" data-studio-dirty>
+              <h2>
+                {w("Phân công yêu cầu", "Assign request")} #
+                {assignment.id.slice(0, 8)}
+              </h2>
               <StaffPicker
                 kind="support"
                 track={assignment.track}
@@ -209,6 +213,9 @@ export default function StudioSupport({
                         <button
                           disabled={a.busy}
                           onClick={() => {
+                            if (!confirmLeave()) return;
+                            setReason("");
+                            setHours(24);
                             setAssignment(x);
                             setAssignee("");
                           }}

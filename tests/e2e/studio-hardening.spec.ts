@@ -36,7 +36,7 @@ test("mobile deep link, breakpoint, all destinations, keyboard and semantic tabl
       "Biên tập DSA": 'input[type="file"]',
       "AI Builder": ".studio-curriculum",
       "Trang chủ": ".studio-site-fields",
-      "Nhật ký & vận hành": ".studio-data-grid, .studio-table-wrap",
+      "Hoạt động": ".studio-data-grid, .studio-table-wrap",
     };
     await expect(
       canvas.locator(readyContent[name] ?? ".studio-table-wrap").first(),
@@ -55,9 +55,9 @@ test("mobile deep link, breakpoint, all destinations, keyboard and semantic tabl
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/studio?view=audit");
   await expect(
-    page.getByRole("heading", { name: "Nhật ký & vận hành", exact: true }),
+    page.getByRole("heading", { name: "Hoạt động", exact: true }),
   ).toBeVisible();
-  await canvasReady("Nhật ký & vận hành");
+  await canvasReady("Hoạt động");
   await navVisible(page);
   await page.getByRole("dialog").press("Escape");
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -136,17 +136,17 @@ test("axe WCAG AA on Studio modules, VI/EN light/dark", async ({ page }) => {
     for (const [view, vi, en] of [
       ["overview", "Tổng quan", "Overview"],
       ["content", "Nội dung", "Content"],
-      ["catalog", "Thư viện nguồn", "Source library"],
-      ["review", "Duyệt & xuất bản", "Review & publish"],
+      ["catalog", "Thư viện", "Library"],
+      ["review", "Duyệt bài", "Review"],
       ["projects", "AI Builder", "AI Builder"],
       ["interviews", "Phỏng vấn", "Interviews"],
-      ["community", "Công ty & đánh giá", "Companies & reviews"],
+      ["community", "Công ty", "Companies"],
       ["salary", "Thu nhập", "Compensation"],
-      ["support", "Hỗ trợ học viên", "Learner support"],
+      ["support", "Hỗ trợ", "Support"],
       ["site", "Trang chủ", "Homepage"],
-      ["assets", "Tệp & nhập dữ liệu", "Files & imports"],
+      ["assets", "Tệp & nhập liệu", "Files & imports"],
       ["access", "Đội ngũ", "Team"],
-      ["audit", "Nhật ký & vận hành", "Activity & operations"],
+      ["audit", "Hoạt động", "Activity"],
     ] as const) {
       await navigateStudio(page, variant.lang === "vi" ? vi : en);
       await expect(page).toHaveURL(new RegExp(`[?&]view=${view}(?:&|$)`));
@@ -786,7 +786,7 @@ test("community and compensation navigation resets kind, details and paging", as
     exact: true,
   });
   await nav
-    .getByRole("button", { name: "Công ty & đánh giá", exact: true })
+    .getByRole("button", { name: "Công ty", exact: true })
     .click();
   await expect.poll(() => requests.at(-1)?.kind).toBe("company");
   await expect(page.locator(".studio-canvas").getByRole("status")).toHaveCount(
@@ -795,7 +795,7 @@ test("community and compensation navigation resets kind, details and paging", as
   await page
     .getByRole("row")
     .filter({ hasText: companyName })
-    .getByRole("button", { name: "Xem & quyết định", exact: true })
+    .getByRole("button", { name: "Xem", exact: true })
     .click();
   await expect(
     page.getByRole("button", { name: "Về danh sách", exact: true }),
@@ -815,14 +815,14 @@ test("community and compensation navigation resets kind, details and paging", as
   await page
     .getByRole("row")
     .filter({ hasText: salaryName })
-    .getByRole("button", { name: "Xem & quyết định", exact: true })
+    .getByRole("button", { name: "Xem", exact: true })
     .click();
   await expect(
     page.getByRole("button", { name: "Về danh sách", exact: true }),
   ).toBeVisible();
   await expect(page.getByText(salaryName, { exact: true })).toBeVisible();
   await nav
-    .getByRole("button", { name: "Công ty & đánh giá", exact: true })
+    .getByRole("button", { name: "Công ty", exact: true })
     .click();
   await expect.poll(() => requests.at(-1)?.kind).toBe("company");
   expect(requests.at(-1).cursor).toBeUndefined();
@@ -1050,14 +1050,14 @@ test("management tabs load only visible authorized resources and share labels", 
     exact: true,
   });
   await nav
-    .getByRole("button", { name: "Nhật ký & vận hành", exact: true })
+    .getByRole("button", { name: "Hoạt động", exact: true })
     .click();
   await expect(
     page.getByRole("heading", { name: "Trạng thái môi trường", exact: true }),
   ).toBeVisible();
   expect(calls).not.toContain("listStudioAudit");
   await nav
-    .getByRole("button", { name: "Tệp & nhập dữ liệu", exact: true })
+    .getByRole("button", { name: "Tệp & nhập liệu", exact: true })
     .click();
   await expect.poll(() => calls.includes("listStudioAssets")).toBe(true);
   expect(calls).not.toContain("listStudioImports");
@@ -1086,7 +1086,7 @@ test("account change hides previous management scope while capabilities load", a
   await page.goto("/studio?view=access");
   await expect(
     page.getByRole("heading", {
-      name: "Đội ngũ & quyền truy cập",
+      name: "Đội ngũ",
       exact: true,
     }),
   ).toBeVisible();
@@ -1111,7 +1111,7 @@ test("account change hides previous management scope while capabilities load", a
   await expect(page.getByRole("status")).toHaveText("Đang mở Studio…");
   await expect(
     page.getByRole("heading", {
-      name: "Đội ngũ & quyền truy cập",
+      name: "Đội ngũ",
       exact: true,
     }),
   ).toHaveCount(0);

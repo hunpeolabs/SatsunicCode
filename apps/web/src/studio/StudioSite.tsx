@@ -5,7 +5,7 @@ import {
   type SiteConfigRecord,
 } from "../../../../packages/domain/src/studio-site";
 import type { ManagementGrant } from "../../../../packages/domain/src/studio-management";
-import { Field, useWords } from "./ui";
+import { Field, useWords, PageHeading } from "./ui";
 import {
   useResource,
   useCommand,
@@ -48,7 +48,13 @@ export default function StudioSite({
   if (!input || !r.value)
     return (
       <>
-        <h1>{w("Trang chủ & hướng học", "Homepage & paths")}</h1>
+        <PageHeading
+          title={w("Trang chủ", "Homepage")}
+          description={w(
+            "Biên tập nội dung hiển thị trên trang chủ.",
+            "Edit homepage content.",
+          )}
+        />
         <ResourceState
           error={r.error}
           refreshing={r.refreshing}
@@ -78,14 +84,26 @@ export default function StudioSite({
       );
   return (
     <>
-      <h1>{w("Trang chủ & hướng học", "Homepage & paths")}</h1>
+      <PageHeading
+        title={w("Trang chủ", "Homepage")}
+        description={w(
+          "Biên tập nội dung hiển thị trên trang chủ.",
+          "Edit homepage content.",
+        )}
+      />
+      <ResourceState
+        error={r.error}
+        refreshing={r.refreshing}
+        loading={false}
+        reload={r.reload}
+      />
       <Stepper
         step={step}
         onChange={setStep}
         labels={[
           w("Nội dung", "Content"),
           w("Xem trước", "Preview"),
-          w("Duyệt & xuất bản", "Review & publish"),
+          w("Duyệt bài", "Review"),
         ]}
       />
       {step === 0 && (

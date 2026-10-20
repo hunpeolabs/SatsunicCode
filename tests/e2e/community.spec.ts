@@ -77,7 +77,7 @@ async function approve(page: Page, match: string, kind: "company" | "review" = "
   if (kind === "review") await page.getByRole("button", { name: "Reviews", exact: true }).click();
   const row = page.getByRole("row").filter({ hasText: match });
   await expect(row).toHaveCount(1);
-  await row.getByRole("button", { name: "Review & decide", exact: true }).click();
+  await row.getByRole("button", { name: "View", exact: true }).click();
   await page.getByRole("combobox", { name: /^Decision/ }).selectOption("PUBLISHED");
   await page.getByLabel("Reason · Visible to the contributor").fill("Reviewed synthetic fixture content");
   await page.getByRole("button", { name: "Save decision", exact: true }).click();

@@ -49,8 +49,8 @@ export default function StudioCommunity({
     <>
       <h1>
         {w(
-          salary ? "Thu nhập" : "Công ty & đánh giá",
-          salary ? "Compensation" : "Companies & reviews",
+          salary ? "Thu nhập" : "Công ty",
+          salary ? "Compensation" : "Companies",
         )}
       </h1>
       {!salary && (
@@ -131,7 +131,7 @@ export default function StudioCommunity({
                     label: w("Thao tác", "Action"),
                     render: (x) => (
                       <button onClick={() => setId(x.id)}>
-                        {w("Xem & quyết định", "Review & decide")}
+                        {w("Xem", "View")}
                       </button>
                     ),
                   },

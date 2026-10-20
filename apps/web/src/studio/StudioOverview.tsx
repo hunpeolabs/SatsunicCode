@@ -50,7 +50,6 @@ export default function StudioOverview({
     <>
       <div className="studio-heading">
         <div>
-          <p className="eyebrow">STUDIO</p>
           <h1>
             {auditOnly ? w("Nhật ký", "Activity") : w("Tổng quan", "Overview")}
           </h1>

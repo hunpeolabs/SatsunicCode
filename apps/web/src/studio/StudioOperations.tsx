@@ -5,7 +5,7 @@ import type {
   ManagementGrant,
   StudioAuditEvent,
 } from "../../../../packages/domain/src/studio-management";
-import { Field, useWords } from "./ui";
+import { Field, useWords, PageHeading } from "./ui";
 import {
   DataTable,
   Tabs,
@@ -105,7 +105,13 @@ export default function StudioOperations({
   };
   return (
     <>
-      <h1>{w("Nhật ký & vận hành", "Activity & operations")}</h1>
+      <PageHeading
+        title={w("Hoạt động", "Activity")}
+        description={w(
+          "Tra cứu thay đổi và kết quả xử lý.",
+          "Review changes and processing results.",
+        )}
+      />
       <Tabs
         value={tab}
         onChange={setTab}

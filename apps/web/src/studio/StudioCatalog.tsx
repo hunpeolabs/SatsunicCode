@@ -21,8 +21,7 @@ export default function StudioCatalog({
     <>
       <div className="studio-heading">
         <div>
-          <p className="eyebrow">STUDIO</p>
-          <h1>{w("Thư viện nguồn", "Source library")}</h1>
+          <h1>{w("Thư viện", "Library")}</h1>
           <p>
             {w(
               "Tra cứu nội dung ứng dụng và thư viện đã đồng bộ.",

@@ -2,7 +2,7 @@ import { useScopeLabels } from "./components/scope-labels";
 import { confirmLeave } from "./components/Management";
 import { useEffect, useRef, useState } from "react";
 import { type ManagementGrant } from "../../../../packages/domain/src/studio-management";
-import { Field, useWords } from "./ui";
+import { Field, useWords, PageHeading } from "./ui";
 import {
   DataTable,
   Tabs,
@@ -24,7 +24,7 @@ export const permissionLabels: Record<string, [string, string]> = {
   community: ["Duyệt cộng đồng", "Community moderation"],
   salary: ["Duyệt thu nhập", "Compensation moderation"],
   "support-dispatch": ["Phân công hỗ trợ", "Support assignment"],
-  support: ["Hỗ trợ học viên", "Learner support"],
+  support: ["Hỗ trợ", "Support"],
   "site-edit": ["Sửa trang chủ", "Homepage editing"],
   "site-review": ["Duyệt trang chủ", "Homepage review"],
   "site-publish": ["Xuất bản trang chủ", "Homepage publishing"],
@@ -172,7 +172,13 @@ export default function StudioAccess({
   };
   return (
     <>
-      <h1>{w("Đội ngũ & quyền truy cập", "Team & access")}</h1>
+      <PageHeading
+        title={w("Đội ngũ", "Team")}
+        description={w(
+          "Vai trò và phạm vi công việc.",
+          "Roles and work scopes.",
+        )}
+      />
       <p>
         {w(
           "Mỗi thay đổi cần người khác duyệt. Không thể tự cấp quyền.",
@@ -387,7 +393,10 @@ export default function StudioAccess({
                     ],
                     [w("Cộng đồng", "Community"), ["community", "salary"]],
                     [w("Hỗ trợ", "Support"), ["support-dispatch", "support"]],
-                    [w("Tăng trưởng", "Growth"), ["growth-read", "learners-read", "feedback-manage"]],
+                    [
+                      w("Tăng trưởng", "Growth"),
+                      ["growth-read", "learners-read", "feedback-manage"],
+                    ],
                     [
                       w("Trang chủ", "Homepage"),
                       ["site-edit", "site-review", "site-publish"],

@@ -84,6 +84,7 @@ export default function StudioProjects({
         <StudioCurriculum access={access} />
       ) : tab === "content" && access ? (
         <StudioLibrary
+          embedded
           access={access}
           reviewOnly={false}
           onOpen={onOpen}

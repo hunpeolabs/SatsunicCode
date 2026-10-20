@@ -10,7 +10,7 @@ import {
   type StudioInput,
 } from "../../../../packages/domain/src/studio";
 import { z } from "zod";
-import { Field, useWords } from "./ui";
+import { Field, useWords, PageHeading } from "./ui";
 import {
   DataTable,
   Tabs,
@@ -162,7 +162,13 @@ export default function StudioAssets({
     );
   return (
     <>
-      <h1>{w("Tệp & nhập dữ liệu", "Files & imports")}</h1>
+      <PageHeading
+        title={w("Tệp & nhập liệu", "Files & imports")}
+        description={w(
+          "Quản lý tệp và kiểm tra dữ liệu nhập.",
+          "Manage files and check imports.",
+        )}
+      />
       <Tabs
         value={tab}
         onChange={(value) => {

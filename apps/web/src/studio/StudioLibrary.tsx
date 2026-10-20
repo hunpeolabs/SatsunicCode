@@ -16,11 +16,13 @@ import {
 } from "./api";
 export default function StudioLibrary({
   access,
+  embedded = false,
   reviewOnly,
   onOpen,
   initialKind = "",
 }: {
   access: StudioGrant;
+  embedded?: boolean;
   reviewOnly: boolean;
   onOpen: (id: string) => void;
   initialKind?: StudioInput["kind"] | "";
@@ -99,12 +101,13 @@ export default function StudioLibrary({
     <>
       <div className="studio-heading">
         <div>
-          <p className="eyebrow">STUDIO</p>
-          <h1>
-            {reviewOnly
-              ? w("Duyệt & xuất bản", "Review & publish")
-              : w("Nội dung", "Content")}
-          </h1>
+          {embedded ? (
+            <h2>{w("Dự án", "Projects")}</h2>
+          ) : (
+            <h1>
+              {reviewOnly ? w("Duyệt bài", "Review") : w("Nội dung", "Content")}
+            </h1>
+          )}
           <p>
             {reviewOnly
               ? w(

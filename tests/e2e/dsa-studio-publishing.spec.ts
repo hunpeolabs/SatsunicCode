@@ -128,15 +128,15 @@ async function login(
 }
 async function admit(page: import("@playwright/test").Page) {
   await page
-    .getByLabel("Approved manifest", { exact: true })
+    .getByLabel("Approved content package", { exact: true })
     .setInputFiles(join(runtime!, "synthetic-manifest.json"));
   await expect(
     page.getByRole("combobox", { name: "Record", exact: true }),
   ).toBeVisible();
   await page
-    .getByLabel("CI reconciliation packet", { exact: true })
+    .getByLabel("Release confirmation file", { exact: true })
     .setInputFiles(join(runtime!, "synthetic-preflight.json"));
-  await expect(page.getByText(/Reconciliation is a baseline/)).toBeVisible();
+  await expect(page.getByText(/Status at the time of checking/)).toBeVisible();
 }
 test("genuine twoactor StudioSDK lostACK/reload/exactretry then STAGED/PROMOTED and bound entrylinks", async ({
   page,
@@ -193,7 +193,7 @@ test("genuine twoactor StudioSDK lostACK/reload/exactretry then STAGED/PROMOTED 
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Start / resume package" }).click();
   await expect(
-    page.getByText(/A command has an unknown outcome/),
+    page.getByText(/Outcome unknown/),
   ).toBeVisible();
   await page.getByText("Review unresolved command", { exact: true }).click();
   await expect(
@@ -210,7 +210,7 @@ test("genuine twoactor StudioSDK lostACK/reload/exactretry then STAGED/PROMOTED 
   await page.reload();
   await admit(page);
   await expect(
-    page.getByText(/A command has an unknown outcome/),
+    page.getByText(/Outcome unknown/),
   ).toBeVisible();
   await page
     .getByRole("button", { name: "Resend exact unresolved command" })
@@ -243,7 +243,7 @@ test("genuine twoactor StudioSDK lostACK/reload/exactretry then STAGED/PROMOTED 
     page.getByRole("heading", { name: "DSA publishing", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByLabel("Approved manifest", { exact: true }),
+    page.getByLabel("Approved content package", { exact: true }),
   ).toBeVisible();
   await expect(page.getByLabel("Body", { exact: true })).toHaveCount(0);
   await page.evaluate(async () => {
@@ -256,7 +256,7 @@ test("genuine twoactor StudioSDK lostACK/reload/exactretry then STAGED/PROMOTED 
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Start / resume package" }).click();
   await expect(
-    page.getByText(/A command has an unknown outcome/),
+    page.getByText(/Outcome unknown/),
   ).toBeVisible();
   const publishUuid = commands.at(-1)!.requestId;
   await page.waitForLoadState("networkidle");
@@ -287,7 +287,7 @@ test("genuine twoactor StudioSDK lostACK/reload/exactretry then STAGED/PROMOTED 
     .click();
   await expect(
     page.getByText(
-      /The server acknowledged the command, but public readback is not verified/,
+      /Command received; the published version is not yet verified/,
     ),
   ).toBeVisible();
   await expect(
@@ -384,16 +384,16 @@ test("mobileVI keyboard/zoom/Axe and invalid localmanifest failclosed", async ({
   await expect(
     page.getByRole("heading", { name: "Biên tập DSA", exact: true }),
   ).toBeVisible();
-  await page.getByLabel("Manifest đã duyệt", { exact: true }).setInputFiles({
+  await page.getByLabel("Gói nội dung đã duyệt", { exact: true }).setInputFiles({
     name: "foreign.json",
     mimeType: "application/json",
     buffer: Buffer.from("{}"),
   });
   await expect(
-    page.getByRole("alert").filter({ hasText: "Không thể xác minh dữ liệu" }),
+    page.getByRole("alert").filter({ hasText: "Chưa xác minh được dữ liệu" }),
   ).toBeVisible();
   await page
-    .getByLabel("Manifest đã duyệt", { exact: true })
+    .getByLabel("Gói nội dung đã duyệt", { exact: true })
     .setInputFiles(join(runtime!, "synthetic-manifest.json"));
   const manifest = JSON.parse(
     await readFile(join(runtime!, "synthetic-manifest.json"), "utf8"),
@@ -443,7 +443,7 @@ test("actorproject cross-tab lease and storagefailure block writes; SDK role enf
   await login(page, "author");
   await admit(page);
   await page.getByRole("checkbox").check();
-  await page.getByLabel("Approved manifest", { exact: true }).setInputFiles({
+  await page.getByLabel("Approved content package", { exact: true }).setInputFiles({
     name: "foreign.json",
     mimeType: "application/json",
     buffer: Buffer.from("{}"),
@@ -571,7 +571,7 @@ test("overview activity and content ID entry reopen bound records without legacy
     page.getByRole("heading", { name: "DSA publishing", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByLabel("Approved manifest", { exact: true }),
+    page.getByLabel("Approved content package", { exact: true }),
   ).toBeVisible();
   await expect(page.getByLabel("Title", { exact: true })).toHaveCount(0);
 });
@@ -590,7 +590,7 @@ test("current rendered mismatched actor and expired grant states remain read onl
   await admit(page);
   await expect(
     page.getByText(
-      "This account does not match the manifest author or reviewer.",
+      "This account is not the package author or reviewer.",
       { exact: true },
     ),
   ).toBeVisible();

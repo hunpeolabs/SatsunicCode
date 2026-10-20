@@ -1,3 +1,5 @@
+import { createContext, useContext } from "react";
+export const CurriculumValidation = createContext<Record<string, string>>({});
 import { useWords } from "../ui";
 type Value =
   | string
@@ -77,6 +79,14 @@ export function CurriculumFields({
   path?: string;
 }) {
   const { w } = useWords();
+  const errors = useContext(CurriculumValidation);
+  const error = errors[path];
+  const field = {
+    id: `curriculum-${path}`,
+    "data-curriculum-path": path,
+    "aria-invalid": error ? (true as const) : undefined,
+    "aria-describedby": error ? `curriculum-error-${path}` : undefined,
+  };
   const label = labels[name] ? w(...labels[name]) : name;
   if (value === null || typeof value === "string")
     return (
@@ -86,6 +96,7 @@ export function CurriculumFields({
           name,
         ) ? (
           <input
+            {...field}
             type={
               name === "url" ? "url" : name === "checkedAt" ? "date" : "text"
             }
@@ -97,6 +108,7 @@ export function CurriculumFields({
           />
         ) : (
           <textarea
+            {...field}
             aria-label={label}
             rows={name === "prompt" ? 8 : 3}
             value={value ?? ""}
@@ -104,6 +116,11 @@ export function CurriculumFields({
               onChange(e.target.value || (value === null ? null : ""))
             }
           />
+        )}
+        {error && (
+          <small id={`curriculum-error-${path}`} className="studio-field-error">
+            {error}
+          </small>
         )}
       </label>
     );
@@ -126,7 +143,12 @@ export function CurriculumFields({
     );
   if (Array.isArray(value))
     return (
-      <div className="studio-cms-fields">
+      <div
+        className="studio-cms-fields"
+        id={`curriculum-${path}`}
+        tabIndex={-1}
+      >
+        {error && <p className="studio-field-error">{error}</p>}
         <h4>{label}</h4>
         {value.map((item, i) => (
           <details key={`${path}-${i}`} open={typeof item === "string"}>
@@ -180,7 +202,7 @@ export function CurriculumFields({
     return (
       <CurriculumFields
         name={name}
-        path={path}
+        path={`${path}.${locale}`}
         value={value[locale]!}
         locale={locale}
         onChange={(v) => onChange({ ...value, [locale]: v })}
@@ -190,7 +212,7 @@ export function CurriculumFields({
     return (
       <CurriculumFields
         name={name}
-        path={path}
+        path={`${path}.${locale}`}
         value={value[locale]!}
         locale={locale}
         onChange={(v) => onChange({ ...value, [locale]: v })}

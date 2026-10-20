@@ -37,7 +37,7 @@ export default function DsaProblemContent({ artifact }: { artifact: DsaPublicArt
     <h2>{t(text("Đề bài", "Problem"))}</h2>
     <p className="dsa-review-prose">{t(artifact.statement)}</p>
     <h3>{t(entryLabel)}</h3>
-    <pre><code>{native ? artifact.entrypoint.signature : "solve(data)"}</code></pre>
+    <pre tabIndex={0} aria-label={t(entryLabel)}><code>{native ? artifact.entrypoint.signature : "solve(data)"}</code></pre>
     <h3>{t(text("Giới hạn", "Constraints"))}</h3>
     <p className="dsa-review-prose">{t(artifact.constraints)}</p>
     {native && <details><summary>{t(text("Giới hạn thực thi", "Execution limits"))}</summary>
@@ -49,14 +49,14 @@ export default function DsaProblemContent({ artifact }: { artifact: DsaPublicArt
     {artifact.interface === "json-solve-v1" ? artifact.examples.map((example, index) => <section className="dsa-review-example" key={index}
       aria-label={t(text(`Ví dụ ${index + 1}`, `Example ${index + 1}`))}>
       <h4>{t(text(`Ví dụ ${index + 1}`, `Example ${index + 1}`))}</h4>
-      <h5>{t(text("Đầu vào", "Input"))}</h5><pre data-dsa-example="input"><code>{JSON.stringify(example.input, null, 2)}</code></pre>
-      <h5>{t(text("Kết quả", "Output"))}</h5><pre data-dsa-example="output"><code>{JSON.stringify(example.output, null, 2)}</code></pre>
+      <h5>{t(text("Đầu vào", "Input"))}</h5><pre tabIndex={0} aria-label={t(text("Đầu vào", "Input"))} data-dsa-example="input"><code>{JSON.stringify(example.input, null, 2)}</code></pre>
+      <h5>{t(text("Kết quả", "Output"))}</h5><pre tabIndex={0} aria-label={t(text("Kết quả", "Output"))} data-dsa-example="output"><code>{JSON.stringify(example.output, null, 2)}</code></pre>
     </section>) : artifact.examples.map((example, index) => <section className="dsa-review-example" key={index}
       aria-label={t(text(`Ví dụ ${index + 1}`, `Example ${index + 1}`))}>
       <h4>{t(text(`Ví dụ ${index + 1}`, `Example ${index + 1}`))}</h4>
-      <h5>{t(text("Chuẩn bị", "Setup"))}</h5><pre><code>{t(example.setup)}</code></pre>
-      <h5>{t(text("Lời gọi", "Calls"))}</h5><pre><code>{t(example.calls)}</code></pre>
-      <h5>{t(text("Kết quả quan sát", "Observed result"))}</h5><pre><code>{t(example.observed)}</code></pre>
+      <h5>{t(text("Chuẩn bị", "Setup"))}</h5><pre tabIndex={0} aria-label={t(text("Chuẩn bị", "Setup"))}><code>{t(example.setup)}</code></pre>
+      <h5>{t(text("Lời gọi", "Calls"))}</h5><pre tabIndex={0} aria-label={t(text("Lời gọi", "Calls"))}><code>{t(example.calls)}</code></pre>
+      <h5>{t(text("Kết quả quan sát", "Observed result"))}</h5><pre tabIndex={0} aria-label={t(text("Kết quả quan sát", "Observed result"))}><code>{t(example.observed)}</code></pre>
     </section>)}
     <h3>{t(text("Gợi ý", "Hints"))}</h3>
     <ol aria-live="polite">{artifact.hints.slice(0, shownHints).map((hint, index) => <li key={index}>{t(hint)}</li>)}</ol>
