@@ -73,10 +73,10 @@ function nextNetworkWindow(next: number) {
 function checkProbeConfig() {
   if (!server) throw new Error("FIXTURE_SERVER_NOT_READY");
   // Pinned Vite implementation checks this private Set before its allow entries.
-  const safeModules = (server.config as unknown as { safeModulePaths?: unknown }).safeModulePaths;
+  const safeModules = (server.environments.client!.config as unknown as { safeModulePaths?: unknown }).safeModulePaths;
   if (!(safeModules instanceof Set)) throw new Error("VITE_SAFE_MODULE_CONTRACT_CHANGED");
   for (const probe of probes) {
-    if (safeModules.has(probe.file) || isFileLoadingAllowed(server.config, probe.file))
+    if (safeModules.has(probe.file) || isFileLoadingAllowed(server.environments.client!.config, probe.file))
       throw new Error("INERT_PERMISSION_PROBE_WOULD_BE_SERVED");
   }
 }

@@ -4,11 +4,10 @@ import { getFirestore, FieldValue } from "firebase-admin/firestore";
 import {
   onCall,
   HttpsError,
-  onCallGenkit,
   type CallableRequest,
 } from "firebase-functions/https";
 import { learnerActor, admitLearnerRead } from "./learner-access";
-import { genkit, z } from "genkit";
+import { rejectUnavailableAssistant } from "./assistant-unavailable";
 import {
   enrollSchema,
   executionInputSchema,
@@ -97,30 +96,9 @@ export const createSubmission = onCall(opts, async (request) => {
 });
 // The actual exported streaming callable is fail-closed until quota, assessment,
 // App Check and approved model/project evidence are complete. No canned response.
-const ai = genkit({ plugins: [] });
-const assistantFlow = ai.defineFlow(
-  {
-    name: "sendAssistantMessage",
-    inputSchema: z
-      .object({
-        message: z.string().min(1).max(8000),
-        clientRequestId: z.string().uuid(),
-        locale: z.enum(["vi", "en"]),
-      })
-      .strict(),
-    outputSchema: z.string(),
-    streamSchema: z.string(),
-  },
-  async () => {
-    throw new HttpsError(
-      "unavailable",
-      "Ask Satsunic has no approved Gemini configuration yet.",
-    );
-  },
-);
-export const sendAssistantMessage = onCallGenkit(
+export const sendAssistantMessage = onCall(
   { ...opts, authPolicy: (auth) => !!auth },
-  assistantFlow,
+  rejectUnavailableAssistant,
 );
 
 // Availability exposes no secrets and never creates jobs or graded evidence.
