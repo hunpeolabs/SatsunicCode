@@ -7,9 +7,10 @@ test("content transitions with stable shell and reduced motion", async ({
   await expect(header).toBeVisible();
   const before = await header.boundingBox();
   const originalHeader = await header.elementHandle();
-  await page.getByRole("navigation", { name: "Product navigation" })
-    .getByRole("link", { name: "Roadmaps", exact: true }).click();
-  await expect(page).toHaveURL(/\/roadmaps$/);
+  const navigation = page.getByRole("navigation", { name: "Product navigation" });
+  await navigation.locator(".roadmap-nav > summary").click();
+  await navigation.getByRole("link", { name: "DSA", exact: true }).click();
+  await expect(page).toHaveURL(/\/roadmaps\/dsa$/);
   const content = page.locator(".page-transition");
   await expect(content).toBeVisible();
   await expect(content).toHaveCSS("animation-name", "page-enter");

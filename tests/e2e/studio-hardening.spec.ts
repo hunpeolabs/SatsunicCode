@@ -249,10 +249,13 @@ test("project language change protects canceled draft and permits explicit disca
   await checkbox.check();
   accept = false;
   const currentUrl = page.url();
-  await page
-    .getByRole("link", { name: "Roadmaps", exact: true })
-    .first()
-    .click();
+  const roadmapMenu = page.locator(".primary-nav .roadmap-nav");
+  async function leaveThroughDsa() {
+    if (!(await roadmapMenu.evaluate((node) => (node as HTMLDetailsElement).open)))
+      await roadmapMenu.locator("summary").click();
+    await roadmapMenu.getByRole("link", { name: "DSA", exact: true }).click();
+  }
+  await leaveThroughDsa();
   await expect(page).toHaveURL(currentUrl);
   await expect(checkbox).toBeChecked();
   await expect
@@ -260,11 +263,8 @@ test("project language change protects canceled draft and permits explicit disca
     .toBe("Your edits have not been saved. Leave this page?");
   expect(dialogs).toHaveLength(3);
   accept = true;
-  await page
-    .getByRole("link", { name: "Roadmaps", exact: true })
-    .first()
-    .click();
-  await expect(page).toHaveURL(/\/roadmaps(?:\?|$)/);
+  await leaveThroughDsa();
+  await expect(page).toHaveURL(/\/roadmaps\/dsa(?:\?|$)/);
   await expect.poll(() => dialogs.length).toBe(4);
 });
 test("project offline before write then retry keeps exact intent and one durable revision", async ({

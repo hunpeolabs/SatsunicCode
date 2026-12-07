@@ -52,10 +52,9 @@ test(configuredOrigin
   await expect(
     page.getByRole("link", { name: "Sign in", exact: true }),
   ).toHaveCount(0);
-  await page
-    .getByRole("link", { name: "Roadmaps", exact: true })
-    .first()
-    .click();
+  const navigation = page.locator(".primary-nav");
+  await navigation.locator(".roadmap-nav > summary").click();
+  await navigation.getByRole("link", { name: "DSA", exact: true }).click();
   await expect(
     page.locator('script[src="https://accounts.google.com/gsi/client"]'),
   ).toHaveCount(1);

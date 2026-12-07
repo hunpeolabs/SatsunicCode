@@ -297,11 +297,10 @@ test("clean navigation, footer credit and Google-only availability", async ({
   await expect(menu).toHaveAccessibleName("Menu — mở điều hướng");
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
-  await page
-    .getByRole("navigation", { name: "Điều hướng di động" })
-    .getByRole("link", { name: "Lộ trình", exact: true })
-    .click();
-  await expect(page).toHaveURL(/roadmaps\?lang=vi$/);
+  const mobileNavigation = page.getByRole("navigation", { name: "Điều hướng di động" });
+  await mobileNavigation.locator(".roadmap-nav > summary").click();
+  await mobileNavigation.getByRole("link", { name: "DSA", exact: true }).click();
+  await expect(page).toHaveURL(/roadmaps\/dsa\?lang=vi$/);
   await expect(menu).toHaveAttribute("aria-expanded", "false");
   await page.goto("/settings?lang=vi");
   await expect(

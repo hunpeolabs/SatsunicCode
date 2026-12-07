@@ -8,6 +8,7 @@ import {
   beginAttempt,
   writeFailure,
   context,
+  failureCode,
   canonical,
   outputSeal,
   buildManifest,
@@ -19,7 +20,7 @@ import {
   verifyPairPackets,
 } from "../../scripts/release/e2e-ci.mjs";
 const c = context({
-  GITHUB_REPOSITORY: "phamhungptithcm/SatsunicCode",
+  GITHUB_REPOSITORY: "hunpeolabs/SatsunicCode",
   GITHUB_SHA: "a".repeat(40),
   GITHUB_RUN_ID: "123",
   GITHUB_RUN_ATTEMPT: "2",
@@ -57,6 +58,34 @@ test("complete explicit engine matrix contains exactly39 unique required pairs",
 test("context rejects missing run/attempt or foreign repository", () => {
   for (const env of [{}, { GITHUB_REPOSITORY: "other/repo" }])
     assert.throws(() => context(env));
+});
+test("current CI binds the transferred repository and rejects old identity and forks", () => {
+  const valid = {
+    GITHUB_REPOSITORY: "hunpeolabs/SatsunicCode",
+    GITHUB_SHA: "a".repeat(40),
+    GITHUB_RUN_ID: "123",
+    GITHUB_RUN_ATTEMPT: "1",
+  };
+  assert.equal(context(valid).repository, valid.GITHUB_REPOSITORY);
+  for (const repository of [
+    "phamhungptithcm/SatsunicCode",
+    "attacker/SatsunicCode",
+    "hunpeolabs/Other",
+    "hunpeolabs/SatsunicCode-fork",
+  ]) {
+    assert.throws(
+      () => context({ ...valid, GITHUB_REPOSITORY: repository }),
+      /CURRENT_WORKFLOW_CONTEXT_REQUIRED/,
+    );
+  }
+  assert.equal(
+    failureCode(new Error("CURRENT_WORKFLOW_CONTEXT_REQUIRED")),
+    "CURRENT_WORKFLOW_CONTEXT_REQUIRED",
+  );
+  assert.equal(
+    failureCode(new Error("untrusted arbitrary provider diagnostic")),
+    "E2E_CI_PROVENANCE_OR_EXECUTION_FAILED",
+  );
 });
 test("canonical provenance key binds artifact ID/digest, run and attempt", () => {
   assert.equal(canonical({ b: 2, a: 1 }), canonical({ a: 1, b: 2 }));
@@ -144,7 +173,9 @@ test("learning lane artifact is required and cannot be substituted by a general 
   const rows = artifacts().filter((row) => row.name !== name);
   assert.equal(rows.length, 38);
   assert.throws(() => validateArtifactIndex(rows, c));
-  const general = artifacts().find((row) => row.name === artifactName(c, "general", "chromium"));
+  const general = artifacts().find(
+    (row) => row.name === artifactName(c, "general", "chromium"),
+  );
   assert.throws(() => validateArtifactIndex([...rows, general], c));
 });
 test("Studio identity lane artifact is required and cannot be substituted by a general result", () => {
@@ -152,7 +183,9 @@ test("Studio identity lane artifact is required and cannot be substituted by a g
   const rows = artifacts().filter((row) => row.name !== name);
   assert.equal(rows.length, 38);
   assert.throws(() => validateArtifactIndex(rows, c));
-  const general = artifacts().find((row) => row.name === artifactName(c, "general", "chromium"));
+  const general = artifacts().find(
+    (row) => row.name === artifactName(c, "general", "chromium"),
+  );
   assert.throws(() => validateArtifactIndex([...rows, general], c));
 });
 test("pair provenance rejects stale run key missing and extra pair records", () => {

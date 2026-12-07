@@ -38,7 +38,7 @@ export function context(env = process.env) {
     workflow: ".github/workflows/release.yml",
   };
   if (
-    c.repository !== "phamhungptithcm/SatsunicCode" ||
+    c.repository !== "hunpeolabs/SatsunicCode" ||
     !/^[a-f0-9]{40}$/.test(c.sha ?? "") ||
     !/^[a-f0-9]{40}$/.test(c.headSha ?? "") ||
     (env.GITHUB_EVENT_NAME === "pull_request" && !env.E2E_WORKFLOW_HEAD_SHA) ||
@@ -312,6 +312,7 @@ export function verifyPairPackets(
 }
 export function failureCode(error) {
   const codes = new Set([
+    "CURRENT_WORKFLOW_CONTEXT_REQUIRED",
     "BUILD_ENTRY_MISSING",
     "DISCOVERY_STATIC_BYPASS",
     "DISCOVERY_SHELL_INVALID",

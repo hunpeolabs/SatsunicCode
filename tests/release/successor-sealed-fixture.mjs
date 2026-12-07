@@ -42,7 +42,7 @@ const revision = execFileSync("git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
 }).trim();
 const context = {
-  repository: "phamhungptithcm/SatsunicCode",
+  repository: "hunpeolabs/SatsunicCode",
   workflow: ".github/workflows/release.yml",
   sha: revision,
   headSha: revision,
