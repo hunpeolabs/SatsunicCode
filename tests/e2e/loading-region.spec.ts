@@ -10,6 +10,13 @@ const fixture =
   "/@fs" + resolve("tests/e2e/fixtures/loading-region/index.html");
 const evidence = resolve("output/playwright/feedcode-loading-implementation");
 const overlay = (page: Page) => page.locator(".loading-region__overlay");
+// Companies is a true lazy route; Projects is also imported by the roadmap fallback.
+async function openCompanyRoute(page: Page, name: string) {
+  const menu = page.locator(".primary-nav .more-nav:not(.roadmap-nav)");
+  if (!(await menu.evaluate(element => (element as HTMLDetailsElement).open)))
+    await menu.locator("summary").click();
+  await menu.getByRole("link", { name, exact: true }).click();
+}
 async function start(page: Page, locale = "vi") {
   await page.addInitScript(
     (value) => localStorage.setItem("satsuniccode.locale", value),
@@ -238,35 +245,35 @@ test("language switch cancels pending route; the next navigation loads in the ne
   const hold = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route("**/src/features/Projects.tsx*", async (route) => {
+  await page.route("**/src/features/Companies.tsx*", async (route) => {
     await hold;
     await route.continue();
   });
-  await page.goto("/?lang=vi");
-  await expect(page.locator("#main h1")).toBeVisible();
-  await page
-    .locator(".primary-nav")
-    .getByRole("link", { name: "AI Builder", exact: true })
-    .click();
-  await expect(overlay(page)).toHaveAttribute("data-loading-scope", "page");
-  await expect(page.locator(".loading-capsule")).toHaveText("Đang tải…");
-  await page.getByRole("button", { name: "Đổi ngôn ngữ", exact: true }).click();
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page).toHaveURL(/\/$/);
-  await expect(overlay(page)).toHaveCount(0);
-  await expect(page.locator("#main h1")).toBeVisible();
-  await page.locator(".primary-nav")
-    .getByRole("link", { name: "AI Builder", exact: true }).click();
-  await expect(page.locator(".loading-capsule")).toHaveText("Loading…");
-  await page.screenshot({
-    path: `${evidence}/${info.project.name}-actual-route-en.png`,
-    fullPage: false,
-  });
-  release();
-  await expect(
-    page.locator(".loading-region__overlay[data-loading-scope=page]"),
-  ).toHaveCount(0);
-  await expect(page.locator("#main h1")).toBeVisible();
+  try {
+    await page.goto("/?lang=vi");
+    await expect(page.locator("#main h1")).toBeVisible();
+    await openCompanyRoute(page, "Đánh giá công ty");
+    await expect(overlay(page)).toHaveAttribute("data-loading-scope", "page");
+    await expect(page.locator(".loading-capsule")).toHaveText("Đang tải…");
+    await page.getByRole("button", { name: "Đổi ngôn ngữ", exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page).toHaveURL(/\/$/);
+    await expect(overlay(page)).toHaveCount(0);
+    await expect(page.locator("#main h1")).toBeVisible();
+    await openCompanyRoute(page, "Company Reviews");
+    await expect(page.locator(".loading-capsule")).toHaveText("Loading…");
+    await page.screenshot({
+      path: `${evidence}/${info.project.name}-actual-route-en.png`,
+      fullPage: false,
+    });
+    release();
+    await expect(
+      page.locator(".loading-region__overlay[data-loading-scope=page]"),
+    ).toHaveCount(0);
+    await expect(page.locator("#main h1")).toBeVisible();
+  } finally {
+    release();
+  }
 });
 
 test("built discovery startup is localized while the production entry is held", async ({
@@ -371,17 +378,14 @@ test("navigation away from a slow route removes its loading without awaiting the
   const hold = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route("**/src/features/Projects.tsx*", async (route) => {
+  await page.route("**/src/features/Companies.tsx*", async (route) => {
     await hold;
     await route.continue();
   });
   try {
     await page.goto("/");
     await expect(page.locator("#main h1")).toBeVisible();
-    await page
-      .locator(".primary-nav")
-      .getByRole("link", { name: "AI Builder", exact: true })
-      .click();
+    await openCompanyRoute(page, "Company Reviews");
     await expect(overlay(page)).toHaveAttribute("data-loading-scope", "page");
     await page.locator(".site-header .brand").click();
     await expect(page).toHaveURL(/\/$/);

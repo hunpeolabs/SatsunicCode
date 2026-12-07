@@ -326,6 +326,8 @@ async function runOne(name, browser, { list, reportDir, runId }) {
           "--port",
           String(port),
           "--strictPort",
+          // This lane intentionally owns two origins for one source tree.
+          ...(projects ? ["--bypass-lock"] : []),
         ],
         `web-${port}`,
       );
