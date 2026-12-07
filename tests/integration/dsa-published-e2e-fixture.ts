@@ -27,9 +27,11 @@ export async function createPublishedDsaE2eFixture(db: Firestore, projectId: str
       !/^demo-dsa-(ui|api)-[a-z0-9-]{1,30}$/.test(projectId) || process.env.FUNCTIONS_EMULATOR !== "true")
     throw Error("DEDICATED_DEMO_EMULATOR_REQUIRED");
   db.settings({host:process.env.FIRESTORE_EMULATOR_HOST,ssl:false,projectId});
-  if (new Date(clock()).toISOString().slice(0,7) !== "2026-10") throw Error("FIXTURE_BILLING_MONTH_EXPIRED");
 const at = options.baselineAtMs ?? clock(), sha = (c = "a") => c.repeat(64);
 if (!Number.isSafeInteger(at) || at <= 0 || at > clock() || clock()-at >= 3600000) throw Error("INVALID_FIXTURE_BASELINE");
+// Derive every synthetic ledger record from the same validated baseline.
+// Production month/expiry checks still reject stale authority after rollover.
+const billingMonth = new Date(at).toISOString().slice(0, 7);
 const artifact = parseDsaPublicArtifact({ slug: "synthetic-dsa", revision: "dsa-001-v1", interface: "json-solve-v1",
   title: { en: "Synthetic test", vi: "Kiểm thử giả lập" }, topic: "Arrays", difficulty: "Easy", comparison: "exact-json-v1",
   statement: { en: "Data-only fixture.", vi: "Dữ liệu kiểm thử." }, constraints: { en: "Bounded fixture.", vi: "Dữ liệu giới hạn." },
@@ -88,12 +90,12 @@ function seedData() {
   const rows = [entry("run"), entry("submit")];
   const values = new Map<string, unknown>([
     [`publicDsaBindings/${artifact.slug}--${artifact.revision}`, pair], ["publicStudioVersions/api-en--1", publication("en")], ["publicStudioVersions/api-vi--1", publication("vi")],
-    ["executionBudgetAuthority/runner-main", { workspace: "hunpeo97", environment: "main", enabled: true, revision: sha(), billingMonth: "2026-10", verifiedAtMs: at - 1000,
+    ["executionBudgetAuthority/runner-main", { workspace: "hunpeo97", environment: "main", enabled: true, revision: sha(), billingMonth, verifiedAtMs: at - 1000,
       expiresAtMs: at + 3600000, totalUsageLimitMicroUsd: 42000000, netSpendLimitMicroUsd: 12000000, ledgerLimitMicroUsd: 42000000, untrackedUsageMicroUsd: 0 }],
-    ["executionBudgetMonths/2026-10", { month: "2026-10", heldMicroUsd: 0, spentMicroUsd: 0, revision: 0, initializationEvidenceHash: sha() }],
+    [`executionBudgetMonths/${billingMonth}`, { month: billingMonth, heldMicroUsd: 0, spentMicroUsd: 0, revision: 0, initializationEvidenceHash: sha() }],
     ["executionAdmissionControl/runner-main", { format: "v1", revision: 1, enabled: true, overrunLatched: false }],
     ["executionLiabilities/runner-main", { format: "v1", generationHash: sha(), revision: 1, openByOriginMonth: {}, allocationReviewRevision: 0 }],
-    ["executionLiabilityAuthority/runner-main", { format: "v1", generationHash: sha(), coveredBillingMonth: "2026-10", coverage: "COMPLETE", externalUnknownResolved: true,
+    ["executionLiabilityAuthority/runner-main", { format: "v1", generationHash: sha(), coveredBillingMonth: billingMonth, coverage: "COMPLETE", externalUnknownResolved: true,
       externalEvidenceHash: sha(), clearedAllocationReviewRevision: 0, budgetAuthorityRevision: sha(), periodExpenseEvidenceHash: sha(), verifiedAtMs: at - 1000, expiresAtMs: at + 3600000 }],
     ["executionResultIntegrity/current", { format: "v1", revision: 1, mode: "OPEN" }],
   ]);
