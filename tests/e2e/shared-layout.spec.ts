@@ -25,6 +25,22 @@ test("shared chrome on public pages, excluded on code workspace and Studio; road
     await page.goto(route);
     await expect(page.locator(".site-header")).toBeVisible();
     await expect(page.locator(".site-footer")).toBeVisible();
+    await expect(page.locator(".discovery-overview")).toHaveCount(0);
+    if (route === "/") {
+      await expect(page.locator(".paths-editorial")).toHaveCount(0);
+      await expect(page.getByRole("heading", { name: "Find your focus.", exact: true })).toHaveCount(0);
+      await expect(page.getByRole("link", { name: "Explore roadmap", exact: true })).toHaveCount(0);
+    }
+    if (route === "/roadmaps" || route === "/roadmaps/dsa") {
+      await expect(page.locator(".dsa-canvas")).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Programming roadmaps", exact: true })).toHaveCount(0);
+    }
+    if (route === "/projects") {
+      await expect(page.locator(".ai-builder")).toBeVisible();
+      await expect(page.locator("#existing-projects")).toHaveCount(0);
+      await expect(page.locator('a[href="#existing-projects"]')).toHaveCount(0);
+      await expect(page.getByText("Using the curriculum bundled with this app.", { exact: true })).toHaveCount(0);
+    }
   }
   await page.goto("/roadmaps/dsa");
   await expect(
@@ -43,7 +59,7 @@ test("shared chrome on public pages, excluded on code workspace and Studio; road
     await expect(page.locator(".site-footer")).toHaveCount(0);
     await expect(
       page.getByRole("heading", {
-        name: "Sign in to Studio", exact: true,
+        name: /Sign in to Studio|Đăng nhập vào Studio/,
       }),
     ).toBeVisible();
   }
@@ -156,13 +172,13 @@ test("account routes preserve workspace drafts, shared counts and separate Studi
   await page.goto("/roadmaps/dsa?topic=Arrays%20%26%20Hashing");
   await expect(
     page.getByRole("link", { name: "View my progress", exact: true }),
-  ).toBeVisible({ timeout: 30000 });
+  ).toHaveCount(0);
   await expect(
     page
       .getByText("Contains Duplicate", { exact: true })
       .first()
       .locator("xpath=ancestor::tr"),
-  ).toContainText("Practiced");
+  ).toContainText("Practiced", { timeout: 30000 });
   await page.goto("/progress");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",

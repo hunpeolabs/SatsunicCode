@@ -8,6 +8,56 @@ import { useLocation } from "react-router-dom";
 import { LocaleLink as Link, LocaleNavLink as NavLink } from "../seo/LocaleLink";
 import { useLanguage, text } from "../i18n";
 import { isPracticePath } from "./NavigationLink";
+import { learningRoadmaps } from "../../../../packages/domain/src/learning-roadmaps";
+function RoadmapMenu({ label, onNavigate }: { label: ReturnType<typeof text>; onNavigate?: () => void }) {
+  const { t } = useLanguage();
+  const location = useLocation();
+  const root = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const closeOutside = (event: Event) => {
+      if (root.current?.open && !root.current.contains(event.target as Node)) root.current.open = false;
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !root.current?.open) return;
+      event.preventDefault();
+      root.current.open = false;
+      root.current.querySelector("summary")?.focus();
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
+  const active = location.pathname === "/roadmaps" || location.pathname.startsWith("/roadmaps/");
+  return (
+    <details ref={root} key={location.key} name="site-navigation" className={`more-nav roadmap-nav${active ? " is-active" : ""}`}>
+      <summary>
+        <span className="nav-symbol" aria-hidden="true">⌘</span>
+        <span className="roadmap-label">{t(label)}</span>
+        <svg className="community-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6 L8 10 L12 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </summary>
+      <div>
+        {learningRoadmaps.map(track => (
+          <NavLink key={track.slug} to={track.slug === "dsa" && location.pathname === "/roadmaps" ? "/roadmaps" : `/roadmaps/${track.slug}`} end
+            onClick={event => {
+              trackAction("navigation", event.currentTarget.pathname);
+              if (root.current) root.current.open = false;
+              onNavigate?.();
+            }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={track.icon} /></svg>
+            {t(track.title)}
+          </NavLink>
+        ))}
+      </div>
+    </details>
+  );
+}
 const links = [
   ["/roadmaps", text("Lộ trình", "Roadmaps")],
   ["/projects", text("AI Builder", "AI Builder")],
@@ -25,7 +75,7 @@ export function SiteHeader({
   const header = useRef<HTMLElement>(null);
   const menuTrigger = useRef<HTMLButtonElement>(null);
   const config = usePublicSiteConfig();
-  const primaryLinks = config
+  const configuredLinks: ReadonlyArray<readonly [string, ReturnType<typeof text>]> = config
     ? config.navigation.filter((n) => !isPracticePath(n.path)).map(
         (n) =>
           [
@@ -39,6 +89,8 @@ export function SiteHeader({
           ] as const,
       )
     : links;
+  const primaryLinks = configuredLinks.filter(([path]) => path !== "/roadmaps" && !path.startsWith("/roadmaps/"));
+  const roadmapLabel = configuredLinks.find(([path]) => path === "/roadmaps")?.[1] ?? text("Lộ trình", "Roadmaps");
   const location = useLocation();
   const [compact, setCompact] = useState(false);
   useEffect(() => setOpen(false), [location.key]);
@@ -110,19 +162,19 @@ export function SiteHeader({
         className="primary-nav"
         aria-label={t(text("Điều hướng sản phẩm", "Product navigation"))}
       >
+        <RoadmapMenu label={roadmapLabel} />
         {primaryLinks.map(([to, label]) => (
-          <NavLink onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} key={to} to={to}>
+          <NavLink onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} key={to}
+            to={to}>
             <span className="nav-symbol" aria-hidden="true">
-              {to === "/roadmaps"
-                ? "⌘"
-                : to === "/projects"
+              {to === "/projects"
                   ? "◇"
                   : "▱"}
             </span>
             {t(label)}
           </NavLink>
         ))}
-        <details className="more-nav" key={location.pathname}>
+        <details className="more-nav" name="site-navigation" key={location.pathname}>
           <summary>
             {t(text("Cộng đồng", "Community"))}
             <svg
@@ -210,6 +262,7 @@ export function SiteHeader({
           className="mobile-nav-links"
           aria-label={t(text("Điều hướng di động", "Mobile navigation"))}
         >
+          <RoadmapMenu label={roadmapLabel} onNavigate={() => setOpen(false)} />
           {[
             ...primaryLinks,
             ["/companies", text("Đánh giá công ty", "Company Reviews")],

@@ -27,7 +27,6 @@ import {
   type ProjectReviewRecord,
 } from "../../../../packages/domain/src/studio-projects";
 import type { StudioAsset } from "../../../../packages/domain/src/studio-management";
-import { PublishedCatalogLinks } from "../studio/PublicContent";
 import ContentView from "../studio/ContentView";
 import { Field, useWords } from "../studio/ui";
 import {
@@ -222,25 +221,6 @@ export default function Projects() {
           <Roadmap />
         </Suspense>
       </BuilderBoundary>
-      <section
-        id="existing-projects"
-        className="ab-existing projects-library"
-        aria-labelledby="existing-projects-title"
-      >
-        <h2 id="existing-projects-title">
-          {w("Dự án & bài thực hành", "Projects & labs")}
-        </h2>
-        <p>
-          {w(
-            "Làm theo từng mốc, nộp minh chứng và nhận phản hồi.",
-            "Work through milestones, submit evidence and receive feedback.",
-          )}
-        </p>
-        <div className="projects-library-grid">
-          <PublishedCatalogLinks kind="project" embedded />
-          <PublishedCatalogLinks kind="lab" embedded />
-        </div>
-      </section>
     </>
   );
 }

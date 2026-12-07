@@ -133,22 +133,22 @@ test("public site config remains server-fresh and falls back for missing malform
   const settle=async()=>{await expect(page.locator('.studio-public .monaco-editor')).toBeVisible({timeout:20000});await page.waitForLoadState('networkidle');};
   const visit=async()=>{await page.goto(origin+'/published/api-en--1');await settle();};
   try{
-    await config.delete();await visit();await expect(page.getByRole('link',{name:'Roadmaps',exact:true}).first()).toBeVisible();
+    await config.delete();await visit();await expect(page.locator('.primary-nav .roadmap-nav summary')).toHaveAccessibleName('Roadmaps');
     const input=(label:string)=>({tracks:[],featured:[],navigation:[{path:'/roadmaps',label:{en:label,vi:label}}]});
     await config.set({input:input('Owned navigation one')});await visit();
-    await expect(page.getByRole('link',{name:'Owned navigation one',exact:true}).first()).toBeVisible();
+    await expect(page.locator('.primary-nav .roadmap-nav summary')).toHaveAccessibleName('Owned navigation one');
     await config.set({input:input('Owned navigation two')});await page.reload();await settle();
-    await expect(page.getByRole('link',{name:'Owned navigation two',exact:true}).first()).toBeVisible();
-    await expect(page.getByRole('link',{name:'Owned navigation one',exact:true})).toHaveCount(0);
-    await config.set({input:{unexpected:true}});await page.reload();await settle();await expect(page.getByRole('link',{name:'Roadmaps',exact:true}).first()).toBeVisible();
+    await expect(page.locator('.primary-nav .roadmap-nav summary')).toHaveAccessibleName('Owned navigation two');
+    await expect(page.getByRole('button',{name:'Owned navigation one',exact:true})).toHaveCount(0);
+    await config.set({input:{unexpected:true}});await page.reload();await settle();await expect(page.locator('.primary-nav .roadmap-nav summary')).toHaveAccessibleName('Roadmaps');
     // Inject a typed REST failure only for this public singleton, not a Rules claim.
     await config.set({input:input('Owned navigation denied')});
     await page.route('**/documents:batchGet*',route=>{
       if(route.request().postDataJSON()?.documents?.includes('projects/demo-dsa-ui-sdk/databases/(default)/documents/publicSiteConfig/current'))return route.fulfill({status:403,contentType:'application/json',headers:{'access-control-allow-origin':origin},body:JSON.stringify({error:{code:403,status:'PERMISSION_DENIED',message:'Owned demo injected denial'}})});
       return route.continue();
     });
-    await page.reload();await settle();await expect(page.getByRole('link',{name:'Roadmaps',exact:true}).first()).toBeVisible();
-    await expect(page.getByRole('link',{name:'Owned navigation denied',exact:true})).toHaveCount(0);
+    await page.reload();await settle();await expect(page.locator('.primary-nav .roadmap-nav summary')).toHaveAccessibleName('Roadmaps');
+    await expect(page.getByRole('button',{name:'Owned navigation denied',exact:true})).toHaveCount(0);
     expect(faults).toEqual([]);
     await writeFile(join(evidence,`${info.project.name}-site-config.json`),JSON.stringify({serverFreshReload:true,missingFallback:true,malformedFallback:true,deniedFallback:'INJECTED_REST_NOT_RULES_PROOF',pageErrors:faults},null,2)+'\n');
   }finally{await config.delete();await db.terminate();}

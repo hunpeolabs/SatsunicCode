@@ -1,5 +1,5 @@
 import SeoHead from "./components/SeoHead";
-import DiscoveryGuide, { DiscoveryOverview } from "./seo/DiscoveryContent";
+import DiscoveryGuide from "./seo/DiscoveryContent";
 import { LoadingRegion, LoadingState } from "./components/LoadingRegion";
 import AnalyticsController from "./components/AnalyticsController";
 import AnalyticsConsent from "./components/AnalyticsConsent";
@@ -148,21 +148,11 @@ function Shell() {
             >
               <Routes>
                 <Route path="/" element={<Homepage />} />
-                <Route
-                  path="/roadmaps"
-                  element={
-                    <>
-                      <DsaRoadmap />
-                      <PublishedCatalogLinks kind="roadmap" />
-                    </>
-                  }
-                />
+                <Route path="/roadmaps" element={<DsaRoadmap />} />
                 <Route path="/roadmaps/dsa" element={<DsaRoadmap />} />
                 <Route
                   path="/roadmaps/:trackSlug"
-                  element={
-                    <PublishedRoute kind="roadmap" fallback={<Roadmap />} />
-                  }
+                  element={<Roadmap />}
                 />
                 <Route
                   path="/practice"
@@ -239,7 +229,6 @@ function Shell() {
                 ))}
                 <Route path="*" element={<Pending type="404" />} />
               </Routes>
-              <DiscoveryOverview />
             </div>
           </Suspense>
         </main>

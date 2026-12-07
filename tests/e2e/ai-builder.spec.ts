@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page, type Route } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { localizedPath } from "../../packages/domain/src/discovery/policy";
 import { builderVersion } from "../../packages/domain/src/ai-builder-catalog";
@@ -51,9 +51,28 @@ test.afterEach(async ({ page, browserName }, info) => {
     });
 });
 
+test("bundled curriculum stays quiet and update failures retain recovery", async ({ page }) => {
+  const failCurriculum = async (route: Route) => {
+    if ((route.request().postData() || "").includes("/publicCurricula/ai-builder"))
+      await route.abort();
+    else await route.fallback();
+  };
+  await page.route("**/*", failCurriculum);
+  await page.goto("/projects");
+  const note = page.locator(".ab-note");
+  await expect(note).toContainText("Updates could not load. You can keep learning.");
+  await expect(note).not.toHaveText(/^\s*0/);
+  await expect(page.getByText("Using the curriculum bundled with this app.", { exact: true })).toHaveCount(0);
+  await expect(page.locator(".ab-map")).toBeVisible();
+  await page.unroute("**/*", failCurriculum);
+  await page.getByRole("button", { name: "Retry update", exact: true }).click();
+  await expect(note).toHaveCount(0);
+  await expect(page.locator(".ab-map")).toBeVisible();
+});
+
 for (const locale of ["vi", "en"] as const)
   for (const width of [1280, 320])
-    test(`${locale} ${width}: roadmap load failure keeps legacy projects and can reload`, async ({
+    test(`${locale} ${width}: roadmap load failure keeps recovery visible and can reload`, async ({
       page,
     }) => {
       await page.addInitScript((locale) => {
@@ -74,7 +93,7 @@ for (const locale of ["vi", "en"] as const)
           exact: true,
         }),
       ).toBeVisible();
-      await expect(page.locator("#existing-projects-title")).toBeVisible();
+      await expect(page.locator("#existing-projects")).toHaveCount(0);
       await expect(page.locator(".site-footer")).toBeVisible();
       expect(
         await page.evaluate(
@@ -93,7 +112,7 @@ for (const locale of ["vi", "en"] as const)
         })
         .click();
       await expect(page.locator(".ab-map")).toBeVisible();
-      await expect(page.locator("#existing-projects-title")).toBeVisible();
+      await expect(page.locator("#existing-projects")).toHaveCount(0);
       await expect(page).toHaveURL(/keep=1/);
       const home = localizedPath("/", locale);
       await page.getByRole("banner").locator(`a[href="${home}"]`).click();
@@ -102,10 +121,10 @@ for (const locale of ["vi", "en"] as const)
       await page.goBack();
       await expect(page.locator(".ab-map")).toBeVisible();
       await expect(page.locator(".ab-map")).toHaveCSS("position", "relative");
-      await expect(page.locator("#existing-projects-title")).toBeVisible();
+      await expect(page.locator("#existing-projects")).toHaveCount(0);
       await expect(page).toHaveURL(/keep=1/);
     });
-test("failed retries stay bounded and preserve legacy projects", async ({
+test("failed retries stay bounded without the removed projects library", async ({
   page,
 }) => {
   await page.addInitScript(() =>
@@ -139,7 +158,7 @@ test("failed retries stay bounded and preserve legacy projects", async ({
     // Count actual manual retries, one fresh nonce and request per click.
     await expect.poll(() => manualRequests.length).toBe(attempt);
     expect(new Set(manualRequests).size).toBe(attempt);
-    await expect(page.locator("#existing-projects-title")).toBeVisible();
+    await expect(page.locator("#existing-projects")).toHaveCount(0);
     await expect(
       page.getByRole("button", {
         name: attempt < 3 ? "Retry AI Builder" : "Reload page",
@@ -160,7 +179,7 @@ test("failed retries stay bounded and preserve legacy projects", async ({
   // Older WebKit retains the original poisoned preload even across a document reload.
   if (await retry.isVisible()) await retry.click();
   await expect(map).toBeVisible();
-  await expect(page.locator("#existing-projects-title")).toBeVisible();
+  await expect(page.locator("#existing-projects")).toHaveCount(0);
   await expect(page).toHaveURL(/keep=bounded/);
 });
 test("stylesheet failure reloads before rendering the roadmap", async ({
@@ -181,7 +200,7 @@ test("stylesheet failure reloads before rendering the roadmap", async ({
       exact: true,
     }),
   ).toBeVisible();
-  await expect(page.locator("#existing-projects-title")).toBeVisible();
+  await expect(page.locator("#existing-projects")).toHaveCount(0);
   await page.unroute(stylesheet, fail);
   const map = page.locator(".ab-map");
   const recovery = page.getByRole("button", {
@@ -193,7 +212,7 @@ test("stylesheet failure reloads before rendering the roadmap", async ({
   }
   await expect(map).toBeVisible();
   await expect(map).toHaveCSS("position", "relative");
-  await expect(page.locator("#existing-projects-title")).toBeVisible();
+  await expect(page.locator("#existing-projects")).toHaveCount(0);
   await expect(page).toHaveURL(/keep=styles/);
   expect(
     await page
@@ -266,7 +285,7 @@ for (const locale of ["vi", "en"] as const)
             () => document.documentElement.scrollWidth <= innerWidth + 1,
           ),
         ).toBe(true);
-        await expect(page.locator("#existing-projects-title")).toBeVisible();
+        await expect(page.locator("#existing-projects")).toHaveCount(0);
         await expect(page.locator(".page-transition")).toHaveCSS(
           "opacity",
           "1",

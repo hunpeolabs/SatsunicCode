@@ -10,7 +10,16 @@ import { functions } from "../firebase";
 import { useSession } from "../session";
 import { useLanguage, text } from "../i18n";
 import RoadmapCanvas from "./RoadmapCanvas";
+import { learningRoadmaps } from "../../../../packages/domain/src/learning-roadmaps";
+import TrackRoadmap from "./TrackRoadmap";
+import { PublishedRoute } from "../studio/PublicContent";
 export default function Roadmap() {
+  const { trackSlug } = useParams();
+  const roadmap = learningRoadmaps.find(track => track.slug === trackSlug && track.slug !== "dsa");
+  return roadmap ? <TrackRoadmap key={roadmap.slug} roadmap={roadmap} />
+    : <PublishedRoute kind="roadmap" fallback={<LegacyRoadmap />} />;
+}
+function LegacyRoadmap() {
   const { trackSlug = "dsa" } = useParams();
   const { t, locale } = useLanguage();
   const user = useSession();

@@ -1,3 +1,4 @@
+import "./dsa/dsa-roadmap.css";
 import { trackAction } from "../analytics";
 import { getLearnerDashboard } from "./learner/api";
 import { useLearnerData } from "./learner/useLearnerData";
@@ -5,6 +6,7 @@ import { practiceLabels } from "./learner/PracticeStatusControl";
 import { StateNotice } from "./learner/StateNotice";
 import { useActionNotice } from "../hooks/useToastNotice";
 import { useGraphViewport } from "../hooks/useGraphViewport";
+import { roadmapEdge } from "../components/roadmap-geometry";
 import BookmarkButton from "../components/BookmarkButton";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -32,7 +34,7 @@ export default function DsaRoadmap() {
       () => new Date(new Date().getFullYear(), new Date().getMonth(), 1),
     );
   const dialog = useRef<HTMLDialogElement>(null);
-  const { canvas, viewport, zoom, reset } = useGraphViewport();
+  const { canvas, viewport, zoom, reveal, reset } = useGraphViewport();
   const list = problemsFor(set);
   const topic = dsaGraph.find((n) => n.topic === selected);
   const rows = list
@@ -111,18 +113,8 @@ export default function DsaRoadmap() {
           ),
         )}
       </p>
-      <StateNotice
-        error={progress.error}
-        retry={() => void progress.reload()}
-      />
-      {progress.data && (
-        <p>
-          <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} to="/progress">
-            {t(text("Xem tiến độ của tôi", "View my progress"))}
-          </Link>
-        </p>
-      )}
       <div className="dsa-layout">
+        <div className="dsa-map">
         <div
           className="dsa-canvas"
           ref={canvas}
@@ -151,7 +143,7 @@ export default function DsaRoadmap() {
                   return (
                     <path
                       key={n.topic + parent}
-                      d={`M${p.x + 80} ${p.y + 58} C${p.x + 80} ${p.y + 100},${n.x + 80} ${n.y - 40},${n.x + 80} ${n.y}`}
+                      d={roadmapEdge(p, n)}
                     />
                   );
                 }),
@@ -162,6 +154,10 @@ export default function DsaRoadmap() {
                 key={n.topic}
                 className="dsa-topic"
                 style={{ left: n.x, top: n.y }}
+                onFocus={(event) => {
+                  if (event.currentTarget.matches(":focus-visible"))
+                    reveal(event.currentTarget);
+                }}
                 onClick={() => {
                   trackAction("topic_select");
                   setParams((current) => {
@@ -196,6 +192,7 @@ export default function DsaRoadmap() {
               ⛶
             </button>
           </div>
+        </div>
         </div>
         <aside
           className="dsa-side"
@@ -249,6 +246,7 @@ export default function DsaRoadmap() {
           </section>
 
           <section className="dsa-calendar">
+            <StateNotice error={progress.error} retry={() => void progress.reload()} />
             <div className="calendar-head">
               <button
                 aria-label={t(text("Tháng trước", "Previous month"))}

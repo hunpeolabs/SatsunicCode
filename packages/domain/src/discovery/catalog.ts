@@ -1,4 +1,5 @@
 import { tracks } from "../catalog";
+import { learningRoadmaps } from "../learning-roadmaps";
 import { dsaGraph, topicLabels } from "../dsa-catalog";
 import {
   builderStages as bundledStages,
@@ -13,6 +14,7 @@ export const staticPaths = [
   "/",
   "/roadmaps",
   "/roadmaps/dsa",
+  ...learningRoadmaps.filter(track => track.slug !== "dsa").map(track => `/roadmaps/${track.slug}`),
   "/projects",
   "/learn/request-window",
   "/salaries",
@@ -33,6 +35,14 @@ export function staticDocument(
   const guides = builderStages.map((s) =>
     link(`/guides/ai-builder/${s.id}`, s.title[locale]),
   );
+  const roadmap = learningRoadmaps.find(track => track.slug !== "dsa" && path === `/roadmaps/${track.slug}`);
+  if (roadmap) return {
+    ...document(path, locale,
+      vi ? `Lộ trình ${roadmap.title[locale]}` : `${roadmap.title[locale]} Roadmap`,
+      roadmap.description[locale],
+      roadmap.topics.map(topic => ({ heading: topic.title[locale], paragraphs: [topic.focus[locale]] }))),
+    kind: "CollectionPage",
+  };
   if (path === "/")
     return document(
       path,

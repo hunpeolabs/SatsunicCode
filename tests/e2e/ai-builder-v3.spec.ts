@@ -72,7 +72,7 @@ for (const [locale, width, theme] of [
     await expect(
       page.getByRole("button", { name: "List", exact: true }),
     ).toHaveCount(0);
-    await expect(page.locator("#existing-projects-title")).toBeVisible();
+    await expect(page.locator("#existing-projects")).toHaveCount(0);
     await page.screenshot({
       path: test
         .info()

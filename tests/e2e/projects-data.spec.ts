@@ -48,7 +48,7 @@ test.beforeAll(async () => {
   const batch = db.batch();
   for (const locale of ["vi", "en"] as const)
     for (const kind of ["project", "lab"] as const)
-      for (let n = 1; n <= (kind === "project" ? 21 : 1); n++) {
+      for (let n = 1; n <= 1; n++) {
         const input = {
           ...blankStudioInput(kind),
           locale,
@@ -107,199 +107,39 @@ async function setup(page: Page, locale = "en", width = 1280, empty = false) {
     localStorage.setItem("satsuniccode.theme", "dark");
   }, locale);
   await page.route(/https:\/\/.*/, (r) => r.abort());
-  await page.goto(`${empty ? emptyOrigin : ""}/projects?lang=${locale}`);
+  await page.goto(`${empty ? emptyOrigin : ""}/projects/layout-01?lang=${locale}`);
 }
+// The homepage catalog was deliberately removed. Exercise the retained direct
+// publication route against the same dedicated Firestore fixture instead.
 for (const locale of ["vi", "en"])
   for (const width of [1280, 320]) {
-    test(`${locale} ${width} actual Firestore: denied -> retry -> rows`, async ({
-      page,
-      browserName,
-    }) => {
-      await setRules(
-        'rules_version = "2"; service cloud.firestore { match /databases/{database}/documents { match /{doc=**} { allow read, write: if false; } } }',
-      );
+    test(`${locale} ${width} direct project: denied -> retry -> publication`, async ({ page, browserName }) => {
+      await setRules('rules_version = "2"; service cloud.firestore { match /databases/{database}/documents { match /{doc=**} { allow read, write: if false; } } }');
       await setup(page, locale, width);
-      const cards = page.locator(".projects-library-card");
-      await expect(cards).toHaveCount(2);
-      await expect(cards.first()).toContainText(
-        locale === "vi"
-          ? "Danh sách hiện chưa truy cập được."
-          : "This list is currently unavailable.",
-      );
+      const content = page.locator(".studio-public");
+      const retry = content.getByRole("button", { name: locale === "vi" ? "Thử lại" : "Retry", exact: true });
+      await expect(content.getByRole("alert")).toBeVisible();
+      await expect(retry).toBeVisible();
       await setRules(rules);
-      for (const card of [cards.first(), cards.nth(1)]) {
-        const retry = card.getByRole("button", {
-          name: locale === "vi" ? "Thử lại" : "Retry",
-          exact: true,
-        });
-        await retry.focus();
-        await expect(retry).toBeFocused();
-        await page.keyboard.press("Enter");
-      }
-      await expect(cards.first().locator(".studio-panel")).toHaveCount(20);
-      await expect(cards.nth(1).locator(".studio-panel")).toHaveCount(1);
-      await expect(cards.first()).not.toContainText(
-        locale === "vi" ? "Chưa tải" : "Could not load",
-      );
-      await page
-        .locator("#existing-projects")
-        .evaluate((e) => e.scrollIntoView({ block: "start" }));
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-      // Audit the settled route, after its normal 150ms opacity transition.
-      // A mounted list can become readable before its ancestor finishes fading.
-      await expect.poll(() => page.locator("#existing-projects").evaluate(element => {
-        for (let node: Element | null = element; node; node = node.parentElement)
-          if (Number(getComputedStyle(node).opacity) < 1) return false;
-        return true;
-      })).toBe(true);
-      const scan = await new AxeBuilder({ page })
-        .include("#existing-projects")
-        .analyze();
-      expect(scan.violations).toEqual([]);
-      await page.screenshot({
-        path: `${out}/recovered-${locale}-${width}-${browserName}.png`,
-      });
-      await cards
-        .first()
-        .getByRole("button", {
-          name: locale === "vi" ? "Xem thêm" : "Show more",
-        })
-        .click();
-      await expect(cards.first().locator(".studio-panel")).toHaveCount(21);
-      const expectedLinks = Array.from(
-        { length: 21 },
-        (_, i) =>
-          `/projects/layout-${String(i + 1).padStart(2, "0")}${locale === "vi" ? "?lang=vi" : ""}`,
-      );
-      expect(
-        await cards
-          .first()
-          .locator("a")
-          .evaluateAll((es) => es.map((e) => e.getAttribute("href"))),
-      ).toEqual(expectedLinks);
-      await cards.first().locator("a").first().click();
-      await expect(page).toHaveURL(`http://127.0.0.1:5344${expectedLinks[0]}`);
-      const heading = page.getByRole("heading", {
-        level: 1,
-        name: `${locale === "vi" ? "Thực hành" : "Practice"} project 1`,
-        exact: true,
-      });
+      await retry.focus();
+      await page.keyboard.press("Enter");
+      const heading = page.getByRole("heading", { level: 1, name: `${locale === "vi" ? "Thực hành" : "Practice"} project 1`, exact: true });
       await expect(heading).toBeVisible();
       await expect(heading).toHaveAttribute("lang", locale);
       await expect(page.locator("html")).toHaveAttribute("lang", locale);
-      await expect(
-        page.locator(".studio-content-view > div.studio-prose"),
-      ).toHaveText("Synthetic local exercise.");
-      await expect(page.locator(".studio-outcome")).toHaveText(
-        "Check a saved result.",
-      );
+      await expect(page.locator(".studio-content-view > div.studio-prose")).toHaveText("Synthetic local exercise.");
+      await expect(page.locator(".studio-outcome")).toHaveText("Check a saved result.");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect((await new AxeBuilder({ page }).include(".studio-public").analyze()).violations).toEqual([]);
+      await page.screenshot({ path: `${out}/direct-project-${locale}-${width}-${browserName}.png` });
+      await content.getByRole("link", { name: locale === "vi" ? "← Dự án" : "← Projects", exact: true }).click();
+      await expect(page.locator(".ai-builder")).toBeVisible();
+      await expect(page.locator("#existing-projects")).toHaveCount(0);
     });
-    test(`${locale} ${width} authoritative empty`, async ({
-      page,
-      browserName,
-    }) => {
+    test(`${locale} ${width} direct project: missing publication`, async ({ page, browserName }) => {
       await setup(page, locale, width, true);
-      await expect(
-        page.locator(".projects-library-card").first(),
-      ).toContainText(
-        locale === "vi"
-          ? "Chưa có dự án được đăng."
-          : "No projects published yet.",
-      );
-      await expect(page.locator(".projects-library-card").nth(1)).toContainText(
-        locale === "vi"
-          ? "Chưa có bài thực hành được đăng."
-          : "No labs published yet.",
-      );
-      await page.locator("#existing-projects").scrollIntoViewIfNeeded();
-      await page.screenshot({
-        path: `${out}/empty-${locale}-${width}-${browserName}.png`,
-      });
+      await expect(page.getByRole("heading", { level: 1, name: locale === "vi" ? "Không tìm thấy dự án" : "Project not found", exact: true })).toBeVisible();
+      await expect(page.locator(".studio-content-view")).toHaveCount(0);
+      await page.screenshot({ path: `${out}/missing-project-${locale}-${width}-${browserName}.png` });
     });
   }
-test("pagination denial retries same page and retains existing rows", async ({
-  page,
-}) => {
-  await setup(page);
-  const card = page.locator(".projects-library-card").first();
-  await expect(card.locator(".studio-panel")).toHaveCount(20);
-  await setRules(
-    'rules_version = "2"; service cloud.firestore { match /databases/{database}/documents { match /{doc=**} { allow read, write: if false; } } }',
-  );
-  await card.getByRole("button", { name: "Show more" }).click();
-  await expect(
-    card.getByRole("button", { name: "Retry", exact: true }),
-  ).toBeVisible();
-  await expect(card.locator(".studio-panel")).toHaveCount(20);
-  await setRules(rules);
-  await card.getByRole("button", { name: "Retry", exact: true }).click();
-  await expect(card.locator(".studio-panel")).toHaveCount(21);
-  expect(
-    new Set(
-      await card
-        .locator("a")
-        .evaluateAll((es) => es.map((e) => e.getAttribute("href"))),
-    ).size,
-  ).toBe(21);
-});
-test("network failure has a deadline and can recover", async ({ page }) => {
-  await page.route("http://127.0.0.1:18084/**", (r) => r.abort());
-  await setup(page);
-  const card = page.locator(".projects-library-card").first();
-  await expect(
-    card.getByRole("button", { name: "Retry", exact: true }),
-  ).toBeVisible({ timeout: 20000 });
-  await expect(card).not.toContainText("No projects published");
-  await page.unroute("http://127.0.0.1:18084/**");
-  await card.getByRole("button", { name: "Retry", exact: true }).click();
-  await expect(card.locator(".studio-panel")).toHaveCount(20, {
-    timeout: 20000,
-  });
-});
-test("switch language while first load is delayed; stale rows never replace new locale", async ({
-  page,
-}) => {
-  let release!: () => void;
-  const gate = new Promise<void>((r) => {
-    release = r;
-  });
-  await page.route("http://127.0.0.1:18084/**", async (r) => {
-    await gate;
-    await r.continue().catch(() => {});
-  });
-  await setup(page, "vi");
-  await expect(page.locator(".projects-library-card").first()).toContainText(
-    "Đang tải danh sách…",
-  );
-  await page.getByRole("button", { name: "Đổi ngôn ngữ", exact: true }).click();
-  release();
-  const card = page.locator(".projects-library-card").first();
-  await expect(card.locator(".studio-panel")).toHaveCount(20);
-  await expect(card.locator(".studio-panel").first()).toContainText("Practice");
-  const expectedLinks = Array.from(
-    { length: 20 },
-    (_, i) => `/projects/layout-${String(i + 1).padStart(2, "0")}`,
-  );
-  expect(
-    await card
-      .locator("a")
-      .evaluateAll((es) => es.map((e) => e.getAttribute("href"))),
-  ).toEqual(expectedLinks);
-  await card.locator("a").first().click();
-  await expect(page).toHaveURL("http://127.0.0.1:5344/projects/layout-01");
-  const heading = page.getByRole("heading", {
-    level: 1,
-    name: "Practice project 1",
-    exact: true,
-  });
-  await expect(heading).toBeVisible();
-  await expect(heading).toHaveAttribute("lang", "en");
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(
-    page.locator(".studio-content-view > div.studio-prose"),
-  ).toHaveText("Synthetic local exercise.");
-});

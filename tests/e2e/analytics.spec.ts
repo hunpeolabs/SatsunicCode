@@ -167,12 +167,14 @@ test("mobile navigation records the activated destination", async ({
   await page.goto("/");
   await page.locator("#analytics-choice button").nth(1).click();
   await page.locator(".menu-toggle").click();
-  await page.locator(".mobile-nav a[href='/roadmaps']").click();
+  await page.locator(".mobile-nav .roadmap-nav summary").click();
+  await page.locator(".mobile-nav a[href='/roadmaps/dsa']").click();
+  await expect(page).toHaveURL(/\/roadmaps\/dsa$/);
   await expect
     .poll(async () =>
       (await events(page)).some(
         (e) =>
-          e.name === "navigation" && e.params.destination_route === "/roadmaps",
+          e.name === "navigation" && e.params.destination_route === "/roadmaps/:track",
       ),
     )
     .toBe(true);

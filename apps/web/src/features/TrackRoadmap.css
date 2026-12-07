@@ -1,0 +1,12 @@
+.track-roadmap { max-width: 1120px; margin: 0 auto; }
+.track-topic-dialog .eyebrow { text-align: center; }
+.track-topic-focus { max-width: 56ch; margin: 24px auto 36px; line-height: 1.8; }
+.track-topic-practice, .track-topic-sources { max-width: 56ch; margin: 24px auto; }
+.track-topic-practice p { line-height: 1.8; }
+.track-topic-sources summary { cursor: pointer; color: var(--muted); }
+.track-topic-sources li { margin-block: 10px; }
+.track-topic-sources p { font-size: 12px; color: var(--muted); }
+.track-topic-dialog .prerequisite-cards > button { min-height: 44px; }
+@media (max-width: 600px) {
+  .track-topic-dialog .prerequisite-cards > button { width: 100%; }
+}

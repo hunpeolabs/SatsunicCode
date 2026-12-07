@@ -18,7 +18,10 @@ const cases = [
   [1440, "vi", "dark"],
 ] as const;
 const destinations = [
-  "/roadmaps",
+  "/roadmaps/dsa",
+  "/roadmaps/ai-engineer",
+  "/roadmaps/cybersecurity",
+  "/roadmaps/system-design",
   "/projects",
   "/interview-board",
   "/companies",
@@ -47,6 +50,9 @@ async function start(
   );
   await page.goto(`${path}${path.includes("?") ? "&" : "?"}lang=${locale}`);
   await expect(page.locator(".site-header .brand")).toBeVisible();
+  // Resolve the real consent overlay before measuring and operating navigation.
+  const decline = page.getByRole("button", { name: /^(Turn off analytics|Tắt phân tích)$/ });
+  if (await decline.isVisible()) await decline.click();
 }
 async function settled(page: Page) {
   await page.locator(".site-header").evaluate(async (root) => {
@@ -102,7 +108,10 @@ for (const [width, locale, theme] of cases) {
       // Measure final layout after the short reveal; fractional transforms can
       // otherwise make a 56px row's DOMRect height differ by a rounding epsilon.
       await settled(page);
-      await expect(panel.locator("nav a")).toHaveCount(5);
+      await expect(panel.locator(".roadmap-nav summary")).toBeVisible();
+      await expect(panel.locator("nav a:visible")).toHaveCount(4);
+      await panel.locator(".roadmap-nav summary").click();
+      await expect(panel.locator("nav a")).toHaveCount(8);
       expect(
         await panel
           .locator("nav a")
@@ -119,7 +128,8 @@ for (const [width, locale, theme] of cases) {
           height: a.getBoundingClientRect().height,
         })),
       );
-      expect(new Set(rows.map((r) => r.x)).size).toBe(1);
+      expect(new Set(rows.slice(0, 4).map((r) => r.x)).size).toBe(1);
+      expect(new Set(rows.slice(4).map((r) => r.x)).size).toBe(1);
       expect(rows.every((r) => r.height >= 56)).toBe(true);
       expect(rows.every((r, i) => i === 0 || r.y > rows[i - 1]!.y)).toBe(true);
       const bounds = await page.locator(".site-header").boundingBox();
@@ -166,7 +176,7 @@ test("keyboard, Escape, outside pointer/focus and rapid reversal", async ({
   await settled(page);
   await expect(trigger).toBeFocused();
   await tabForward(page, browserName);
-  await expect(panel.locator("nav a").first()).toBeFocused();
+  await expect(panel.locator(".roadmap-nav summary")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
   await expect(panel).toHaveAttribute("inert", "");
@@ -193,21 +203,23 @@ test("link navigation, history and desktop resize dismiss without hidden focus",
   const trigger = page.locator(".menu-toggle"),
     panel = page.locator("#mobile-nav");
   await trigger.click();
-  await panel.getByRole("link", { name: "Roadmaps", exact: true }).click();
-  await expect(page).toHaveURL(/\/roadmaps(?:\?lang=en)?$/);
+  await panel.locator(".roadmap-nav summary").click();
+  await panel.getByRole("link", { name: "DSA", exact: true }).click();
+  await expect(page).toHaveURL(/\/roadmaps\/dsa(?:\?lang=en)?$/);
   await expect(
     page.getByRole("region", { name: "DSA graph", exact: true }),
   ).toBeVisible();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await trigger.click();
+  await panel.locator(".roadmap-nav summary").click();
   await expect(
-    panel.getByRole("link", { name: "Roadmaps", exact: true }),
+    panel.getByRole("link", { name: "DSA", exact: true }),
   ).toHaveAttribute("aria-current", "page");
   await page.goBack();
   await expect(page.locator(".hero")).toBeVisible();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await trigger.click();
-  await panel.locator("nav a").first().focus();
+  await panel.locator(".roadmap-nav summary").focus();
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(trigger).toBeHidden();
   expect(
@@ -359,15 +371,18 @@ for (const configured of [false, true]) {
     );
     await start(page, 320, "en", "dark", 900, "/companies");
     await page.locator(".menu-toggle").click();
+    const summary = page.locator("#mobile-nav .roadmap-nav summary");
+    await expect(summary).toHaveAccessibleName(configured ? navigation[0]!.label.en : "Roadmaps");
+    await summary.click();
     const links = page.locator("#mobile-nav nav a");
     if (configured) {
-      await expect(links).toHaveCount(4);
-      await expect(links.nth(0)).toHaveText(navigation[0]!.label.en);
-      await expect(links.nth(1)).toHaveText("Custom projects");
-      await expect(links.nth(1)).toHaveAttribute("href", "/projects");
+      await expect(links).toHaveCount(7);
+      await expect(links.nth(0)).toHaveText("DSA");
+      await expect(links.nth(4)).toHaveText("Custom projects");
+      await expect(links.nth(4)).toHaveAttribute("href", "/projects");
     } else {
-      await expect(links).toHaveCount(5);
-      await expect(links.nth(1)).toHaveText("AI Builder");
+      await expect(links).toHaveCount(8);
+      await expect(links.nth(4)).toHaveText("AI Builder");
     }
     await noOverflow(page);
     await checkAxe(page);

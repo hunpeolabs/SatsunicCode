@@ -31,18 +31,12 @@ export default function AiBuilderRoadmap() {
   if (resource.initialLoading) return <section className="ab-note" aria-busy="true"><p role="status">{t(text("Đang tải chương trình học…", "Loading the curriculum…"))}</p><button onClick={resource.useBundled}>{t(text("Học ngay với bản trong ứng dụng", "Start with the bundled curriculum"))}</button></section>;
   return (
     <>
+      {(resource.revision > 0 || resource.status === "unavailable" || resource.updatePending) && (
       <p className="ab-note" role="status">
-        {resource.revision
-          ? t(
+        {resource.revision > 0 && t(
               text(
                 `Chương trình đã xuất bản · phiên bản ${resource.revision}`,
                 `Published curriculum · revision ${resource.revision}`,
-              ),
-            )
-          : t(
-              text(
-                "Đang dùng nội dung đi kèm ứng dụng.",
-                "Using the curriculum bundled with this app.",
               ),
             )}
         {resource.status === "unavailable" && (
@@ -67,6 +61,7 @@ export default function AiBuilderRoadmap() {
             ),
           )}
       </p>
+      )}
       <BuilderCurriculumView
         key={resource.revision}
         curriculum={resource.curriculum}
@@ -297,10 +292,6 @@ export function BuilderCurriculumView({
               13–14 · {t(text("Tùy chọn", "Optional"))}
             </span>
           </div>
-          <a className="ab-project-link" href="#existing-projects">
-            {t(text("Dự án & bài thực hành", "Projects & labs"))}
-            <span aria-hidden="true">↓</span>
-          </a>
         </aside>
         <div className="ab-main">
           <p className="ab-sr" role="status">

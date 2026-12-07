@@ -26,7 +26,7 @@ async function syntheticIdentity(
     { repoRoot: repoViteRoot, argument: email },
   );
 }
-test("homepage track destinations, composer draft/minimize, locale and responsive keyboard", async ({
+test("homepage track previews, composer draft/minimize, locale and responsive keyboard", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -37,12 +37,10 @@ test("homepage track destinations, composer draft/minimize, locale and responsiv
     "Chọn lộ trình",
   );
   await page.getByRole("radio", { name: "Kỹ sư AI", exact: true }).check();
-  await page
-    .getByRole("link", { name: "Khám phá lộ trình", exact: false })
-    .click();
-  await expect(page).toHaveURL(/roadmaps\/ai-engineer/);
+  await expect(page.locator("#selected-roadmap")).toHaveAttribute("data-roadmap", "ai-engineer");
+  await page.goto("/roadmaps/ai-engineer?lang=vi");
   await expect(
-    page.getByRole("heading", { name: "Sắp ra mắt...", exact: true }),
+    page.locator('.track-roadmap[data-roadmap="ai-engineer"] .dsa-canvas'),
   ).toBeVisible();
   await page.goto("/?lang=vi");
   await page.getByRole("textbox", { name: "Hỏi Ask Feedcode", exact: true }).fill("Giải thích sliding window");
@@ -322,12 +320,12 @@ test("clean navigation, footer credit and Google-only availability", async ({
   });
 });
 
-test("track switcher: six real destinations and native keyboard", async ({
+test("track switcher: four matching graphs with explore links and native keyboard", async ({
   page,
 }) => {
   await page.goto("/?lang=vi");
   const choices = page.getByRole("radio");
-  await expect(choices).toHaveCount(6);
+  await expect(choices).toHaveCount(4);
   await expect(choices.nth(0)).toBeChecked();
   await choices.nth(0).focus();
   await page.keyboard.press("ArrowRight");
@@ -336,16 +334,19 @@ test("track switcher: six real destinations and native keyboard", async ({
     "dsa",
     "ai-engineer",
     "cybersecurity",
-    "web-developer",
-    "mobile-developer",
-    "game-developer",
+    "system-design",
   ];
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < slugs.length; i++) {
     await choices.nth(i).check();
-    await expect(
-      page.getByRole("link", { name: "Khám phá lộ trình", exact: false }),
-    ).toHaveAttribute("href", `/roadmaps/${slugs[i]}?lang=vi`);
+    await expect(page.locator("#selected-roadmap")).toHaveAttribute("data-roadmap", slugs[i]!);
+    await expect(page.locator(".home-dsa-node")).toHaveCount(i === 0 ? 18 : 20);
   }
+  await expect(page.locator(".track-explore")).toHaveCount(4);
+  for (const slug of slugs) {
+    await expect(page.locator(`.track-explore[href^="/roadmaps/${slug}"]`)).toHaveAttribute("aria-label", /Khám phá lộ trình/);
+  }
+  await expect(page.getByText("Choose your direction", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Chọn hướng đi của bạn", { exact: true })).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
   expect(

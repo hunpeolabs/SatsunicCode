@@ -1,18 +1,17 @@
-import { trackAction } from "../analytics";
 import {
   usePublicSiteConfig,
   SiteConfigPreview,
 } from "../studio/PublicSiteConfig";
 import { useState } from "react";
-import { LocaleLink as Link } from "../seo/LocaleLink";
-import { tracks } from "../../../../packages/domain/src/catalog";
 import { useLanguage, text } from "../i18n";
 import TrackSwitcher from "../components/TrackSwitcher";
-import DsaRoadmapPreview from "../components/DsaRoadmapPreview";
+import RoadmapPreview from "../components/RoadmapPreview";
+import { learningRoadmaps } from "../../../../packages/domain/src/learning-roadmaps";
 export default function Homepage() {
   const { t } = useLanguage();
   const site = usePublicSiteConfig();
   const [slug, setSlug] = useState("dsa");
+  const roadmap = learningRoadmaps.find(track => track.slug === slug) ?? learningRoadmaps[0]!;
   return (
     <>
       <section className="hero">
@@ -41,76 +40,16 @@ export default function Homepage() {
           )}
         </p>
         <div className="hero-graph">
-          <DsaRoadmapPreview />
+          <RoadmapPreview roadmap={roadmap} />
         </div>
         <div className="path-picker">
           <TrackSwitcher slug={slug} onChange={setSlug} />
         </div>
       </section>
-      {site ? (
+      {site && (
         <div className="narrow">
           <SiteConfigPreview input={site} />
         </div>
-      ) : (
-        <section
-          className="track-section paths-editorial"
-          aria-labelledby="paths-title"
-        >
-          <div className="paths-intro">
-            <p className="eyebrow">
-              {t(text("LỘ TRÌNH HỌC", "LEARNING PATHS"))}
-            </p>
-            <h2 id="paths-title">
-              {t(text("Chọn hướng học.", "Find your focus."))}
-            </h2>
-          </div>
-          <div className="paths-composition">
-            <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)} className="paths-featured" to="/roadmaps/dsa">
-              <span className="paths-status">
-                {t(text("Đang phát triển", "Work in progress"))}
-              </span>
-              <h3>
-                DSA <span>&amp;</span>
-                <br />
-                {t(text("Phỏng vấn lập trình", "Coding Interviews"))}
-              </h3>
-              <p>
-                {t(
-                  text(
-                    "Thuật toán, cấu trúc dữ liệu và bài lập trình.",
-                    "Algorithms, data structures and coding challenges.",
-                  ),
-                )}
-              </p>
-              <span className="paths-action">
-                {t(text("Xem lộ trình", "Explore roadmap"))}
-                <span aria-hidden="true">↗</span>
-              </span>
-            </Link>
-            <div
-              className="paths-upcoming"
-              role="group"
-              aria-labelledby="paths-preparation"
-            >
-              <p id="paths-preparation" className="paths-group-label">
-                {t(text("Sắp ra mắt", "Coming soon"))}
-              </p>
-              {tracks
-                .filter((track) => track.slug !== "dsa")
-                .map((track) => (
-                  <Link onClick={(e) => trackAction("navigation", e.currentTarget.pathname)}
-                    className="paths-row"
-                    key={track.slug}
-                    to={`/roadmaps/${track.slug}`}
-                    aria-describedby="paths-preparation"
-                  >
-                    <h3>{t(track.title)}</h3>
-                    <span aria-hidden="true">↗</span>
-                  </Link>
-                ))}
-            </div>
-          </div>
-        </section>
       )}
     </>
   );

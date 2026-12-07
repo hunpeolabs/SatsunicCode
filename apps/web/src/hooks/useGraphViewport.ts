@@ -31,6 +31,29 @@ export function useGraphViewport() {
         }),
       );
   };
+  const reveal = (target: HTMLElement) => {
+    const el = canvas.current;
+    if (!el || !el.contains(target)) return;
+    const bounds = el.getBoundingClientRect();
+    const node = target.getBoundingClientRect();
+    const left = bounds.left + el.clientLeft + 8;
+    const top = bounds.top + el.clientTop + 8;
+    const right = left + el.clientWidth - 16;
+    const bottom = top + el.clientHeight - 16;
+    const dx = node.left < left ? left - node.left : Math.min(0, right - node.right);
+    const dy = node.top < top ? top - node.top : Math.min(0, bottom - node.bottom);
+    // Native focus may scroll the clipped canvas. Keep one pan coordinate system.
+    const scrollX = el.scrollLeft, scrollY = el.scrollTop;
+    if (dx || dy || scrollX || scrollY) {
+      el.scrollLeft = 0;
+      el.scrollTop = 0;
+      change({
+        ...current.current,
+        x: current.current.x + dx - scrollX,
+        y: current.current.y + dy - scrollY,
+      });
+    }
+  };
   useEffect(() => {
     const el = canvas.current;
     if (!el) return;
@@ -177,8 +200,9 @@ export function useGraphViewport() {
           });
           break;
         case "0":
-          next = initial;
-          break;
+          e.preventDefault();
+          reset.current();
+          return;
         default:
           return;
       }
@@ -211,6 +235,8 @@ export function useGraphViewport() {
     };
     reset.current = () => {
       clear();
+      el.scrollLeft = 0;
+      el.scrollTop = 0;
       change(initial);
     };
     el.addEventListener("wheel", wheel, { passive: false });
@@ -242,5 +268,5 @@ export function useGraphViewport() {
       frame.current = null;
     };
   }, []);
-  return { canvas, viewport, zoom, reset: () => reset.current() };
+  return { canvas, viewport, zoom, reveal, reset: () => reset.current() };
 }
